@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securitylearning.invalid/contracts/integration-v1.schema.json",
+  "title": "SecurityLearning Canonical Integration DTO Candidate v1",
+  "description": "Candidate-only schema. It does not grant publication or database authority.",
+  "$defs": {
+    "schemaVersion": { "const": "1" },
+    "reviewState": { "enum": ["PROPOSED", "SOURCE_VERIFIED", "EXPERT_APPROVED", "PUBLISHABLE", "REJECTED", "SUPERSEDED"] },
+    "publicationStatus": { "enum": ["HOLD", "PUBLISHABLE", "WITHDRAWN"] },
+    "rightsStatus": { "enum": ["UNKNOWN", "PENDING", "AUTHORIZED", "RESTRICTED", "DENIED", "EXPIRED"] },
+    "dataLane": { "enum": ["SYNTHETIC", "OPERATIONAL"] },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceKind", "title", "version", "locator", "capturedAt"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^source:[A-Za-z0-9._:-]+$" },
+        "sourceKind": { "enum": ["OFFICIAL", "LICENSED", "SYNTHETIC"] },
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "version": { "type": ["string", "null"] },
+        "locator": { "type": ["string", "null"] },
+        "capturedAt": { "type": "string", "format": "date-time" },
+        "digestSha256": { "type": ["string", "null"], "pattern": "^[A-Fa-f0-9]{64}$" }
+      }
+    },
+    "credentialSummary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "kind", "displayName", "reviewState", "dataLane", "sourceRefs"],
+      "properties": {
+        "dtoType": { "const": "CredentialSummary" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "kind": { "enum": ["credential", "program"] }, "displayName": { "type": "string", "minLength": 1 },
+        "authorityId": { "type": ["string", "null"] }, "reviewState": { "$ref": "#/$defs/reviewState" },
+        "dataLane": { "$ref": "#/$defs/dataLane" }, "sourceRefs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+      }
+    },
+    "credentialDetail": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "kind", "displayName", "description", "reviewState", "dataLane", "sourceRefs", "examStandardVersionIds"],
+      "properties": {
+        "dtoType": { "const": "CredentialDetail" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "kind": { "enum": ["credential", "program"] }, "displayName": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" }, "authorityId": { "type": ["string", "null"] },
+        "reviewState": { "$ref": "#/$defs/reviewState" }, "dataLane": { "$ref": "#/$defs/dataLane" },
+        "sourceRefs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } },
+        "examStandardVersionIds": { "type": "array", "items": { "type": "string", "pattern": "^standard:[A-Za-z0-9._:-]+$" } }
+      }
+    },
+    "examStandardVersion": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "programmeId", "versionLabel", "validFrom", "validTo", "capturedAt", "reviewState", "dataLane", "sourceRefs"],
+      "properties": {
+        "dtoType": { "const": "ExamStandardVersion" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^standard:[A-Za-z0-9._:-]+$" },
+        "programmeId": { "type": "string", "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "versionLabel": { "type": "string", "minLength": 1 }, "validFrom": { "type": "string", "format": "date" },
+        "validTo": { "type": ["string", "null"], "format": "date" },
+        "capturedAt": { "type": "string", "format": "date-time" },
+        "reviewState": { "$ref": "#/$defs/reviewState" }, "dataLane": { "$ref": "#/$defs/dataLane" },
+        "sourceRefs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceRef" } }
+      }
+    },
+    "conceptSummary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "preferredLabel", "language", "reviewState", "dataLane", "sourceRefs"],
+      "properties": {
+        "dtoType": { "const": "ConceptSummary" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^concept:[A-Za-z0-9._:-]+$" },
+        "preferredLabel": { "type": "string", "minLength": 1 }, "language": { "type": "string", "minLength": 2 },
+        "reviewState": { "$ref": "#/$defs/reviewState" }, "dataLane": { "$ref": "#/$defs/dataLane" },
+        "sourceRefs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+      }
+    },
+    "conceptDetail": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "preferredLabel", "language", "definition", "reviewState", "dataLane", "sourceRefs"],
+      "properties": {
+        "dtoType": { "const": "ConceptDetail" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^concept:[A-Za-z0-9._:-]+$" },
+        "preferredLabel": { "type": "string", "minLength": 1 }, "language": { "type": "string", "minLength": 2 },
+        "definition": { "type": "string", "minLength": 1 }, "reviewState": { "$ref": "#/$defs/reviewState" },
+        "dataLane": { "$ref": "#/$defs/dataLane" }, "sourceRefs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+      }
+    },
+    "conceptRelation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "relationContractVersion", "relationContractDigest", "relationType", "direction", "subjectId", "objectId", "anchorConceptId", "relatedConceptId", "confidence", "validFrom", "validTo", "reviewState", "dataLane", "sourceRefs"],
+      "properties": {
+        "dtoType": { "const": "ConceptRelation" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^relation:[A-Za-z0-9._:-]+$" },
+        "relationContractVersion": { "type": "integer", "minimum": 1 }, "relationContractDigest": { "type": "string", "minLength": 1 },
+        "relationType": { "enum": ["broader", "narrower", "related", "prerequisiteOf", "implements", "mitigates"] },
+        "direction": { "enum": ["OUTGOING", "INCOMING"] },
+        "subjectId": { "type": "string", "minLength": 1 }, "objectId": { "type": "string", "minLength": 1 },
+        "anchorConceptId": { "type": "string", "pattern": "^concept:[A-Za-z0-9._:-]+$" },
+        "relatedConceptId": { "type": "string", "pattern": "^concept:[A-Za-z0-9._:-]+$" },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "validFrom": { "type": ["string", "null"], "format": "date" }, "validTo": { "type": ["string", "null"], "format": "date" },
+        "reviewState": { "$ref": "#/$defs/reviewState" }, "dataLane": { "$ref": "#/$defs/dataLane" },
+        "sourceRefs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceRef" } }
+      }
+    },
+    "examItemConceptMappingRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "examItemId", "conceptId", "programmeVersionId", "mappingState", "mappingOrigin", "dataLane", "reviewerId", "reviewRationale", "humanApprovalId", "sourceRefs"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^mapping:[A-Za-z0-9._:-]+$" },
+        "examItemId": { "type": "string", "pattern": "^item:[A-Za-z0-9._:-]+$" },
+        "conceptId": { "type": "string", "pattern": "^concept:[A-Za-z0-9._:-]+$" },
+        "programmeVersionId": { "type": "string", "pattern": "^standard:[A-Za-z0-9._:-]+$" },
+        "mappingState": { "$ref": "#/$defs/reviewState" },
+        "mappingOrigin": { "enum": ["human", "automated"] },
+        "dataLane": { "$ref": "#/$defs/dataLane" },
+        "reviewerId": { "type": ["string", "null"] },
+        "reviewRationale": { "type": ["string", "null"] },
+        "humanApprovalId": { "type": ["string", "null"] },
+        "sourceRefs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceRef" } }
+      }
+    },
+    "learningContent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "contentKind", "title", "programmeId", "examStandardVersionId", "publicationStatus", "rightsStatus", "reviewState", "dataLane", "demoLabel", "sourceRefs"],
+      "properties": {
+        "dtoType": { "const": "LearningContent" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^content:[A-Za-z0-9._:-]+$" },
+        "contentKind": { "enum": ["lesson", "question", "explanation", "practical_exercise"] },
+        "title": { "type": "string", "minLength": 1 }, "programmeId": { "type": ["string", "null"], "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "examStandardVersionId": { "type": ["string", "null"], "pattern": "^standard:[A-Za-z0-9._:-]+$" },
+        "publicationStatus": { "enum": ["HOLD", "PUBLISHABLE", "WITHDRAWN"] },
+        "rightsStatus": { "enum": ["UNKNOWN", "PENDING", "AUTHORIZED", "RESTRICTED", "DENIED", "EXPIRED"] },
+        "reviewState": { "$ref": "#/$defs/reviewState" }, "dataLane": { "$ref": "#/$defs/dataLane" },
+        "demoLabel": { "type": "boolean" }, "sourceRefs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+      }
+    },
+    "question": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "learningContentId", "prompt", "choices", "examItemId", "conceptIds", "examItemMappings", "programmeId", "examStandardVersionId", "publicationStatus", "rightsStatus", "reviewState", "dataLane", "demoLabel", "sourceRefs"],
+      "properties": {
+        "dtoType": { "const": "Question" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^question:[A-Za-z0-9._:-]+$" },
+        "learningContentId": { "type": "string", "pattern": "^content:[A-Za-z0-9._:-]+$" },
+        "prompt": { "type": "string", "minLength": 1 }, "choices": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "examItemId": { "type": ["string", "null"], "pattern": "^item:[A-Za-z0-9._:-]+$" },
+        "conceptIds": { "type": "array", "items": { "type": "string", "pattern": "^concept:[A-Za-z0-9._:-]+$" } },
+        "examItemMappings": { "type": "array", "items": { "$ref": "#/$defs/examItemConceptMappingRef" } },
+        "programmeId": { "type": ["string", "null"], "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "examStandardVersionId": { "type": ["string", "null"], "pattern": "^standard:[A-Za-z0-9._:-]+$" },
+        "publicationStatus": { "enum": ["HOLD", "PUBLISHABLE", "WITHDRAWN"] },
+        "rightsStatus": { "enum": ["UNKNOWN", "PENDING", "AUTHORIZED", "RESTRICTED", "DENIED", "EXPIRED"] },
+        "reviewState": { "$ref": "#/$defs/reviewState" }, "dataLane": { "$ref": "#/$defs/dataLane" },
+        "demoLabel": { "type": "boolean" }, "sourceRefs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+      }
+    },
+    "explanation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "learningContentId", "questionId", "body", "programmeId", "examStandardVersionId", "publicationStatus", "rightsStatus", "reviewState", "dataLane", "demoLabel", "sourceRefs"],
+      "properties": {
+        "dtoType": { "const": "Explanation" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^explanation:[A-Za-z0-9._:-]+$" },
+        "learningContentId": { "type": "string", "pattern": "^content:[A-Za-z0-9._:-]+$" },
+        "questionId": { "type": "string", "pattern": "^question:[A-Za-z0-9._:-]+$" },
+        "body": { "type": "string", "minLength": 1 },
+        "programmeId": { "type": ["string", "null"], "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "examStandardVersionId": { "type": ["string", "null"], "pattern": "^standard:[A-Za-z0-9._:-]+$" },
+        "publicationStatus": { "$ref": "#/$defs/publicationStatus" }, "rightsStatus": { "$ref": "#/$defs/rightsStatus" },
+        "reviewState": { "$ref": "#/$defs/reviewState" }, "dataLane": { "$ref": "#/$defs/dataLane" },
+        "demoLabel": { "type": "boolean" }, "sourceRefs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+      }
+    },
+    "learningEvidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "learnerId", "eventKind", "conceptId", "learningContentId", "programmeId", "programmeVersionId", "occurredAt", "recordedAt", "evidenceState", "dataLane"],
+      "properties": {
+        "dtoType": { "const": "LearningEvidence" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^evidence:[A-Za-z0-9._:-]+$" }, "learnerId": { "type": "string", "minLength": 1 },
+        "eventKind": { "enum": ["ATTEMPT", "RESPONSE", "CONFIDENCE_SELF_REPORT", "REVIEW", "INVALIDATION", "CORRECTION"] },
+        "conceptId": { "type": "string", "pattern": "^concept:[A-Za-z0-9._:-]+$" },
+        "learningContentId": { "type": "string", "pattern": "^content:[A-Za-z0-9._:-]+$" },
+        "programmeId": { "type": "string", "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "programmeVersionId": { "type": "string", "pattern": "^standard:[A-Za-z0-9._:-]+$" },
+        "occurredAt": { "type": "string", "format": "date-time" }, "recordedAt": { "type": "string", "format": "date-time" },
+        "evidenceState": { "enum": ["ACTIVE", "INVALIDATED", "CORRECTED"] }, "dataLane": { "$ref": "#/$defs/dataLane" },
+        "rubricVersion": { "type": ["string", "null"] }, "eventData": { "type": "object" }
+      }
+    },
+    "conceptMasteryProjection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "learnerId", "conceptId", "programmeId", "programmeVersionId", "masteryEstimate", "confidence", "evidenceCount", "evidenceIds", "inputGeneration", "projectionVersion", "computedAt", "dirty", "competenceClaim", "dataLane"],
+      "properties": {
+        "dtoType": { "const": "ConceptMasteryProjection" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^projection:[A-Za-z0-9._:-]+$" }, "learnerId": { "type": "string", "minLength": 1 },
+        "conceptId": { "type": "string", "pattern": "^concept:[A-Za-z0-9._:-]+$" },
+        "programmeId": { "type": "string", "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "programmeVersionId": { "type": "string", "pattern": "^standard:[A-Za-z0-9._:-]+$" },
+        "masteryEstimate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }, "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "evidenceCount": { "type": "integer", "minimum": 0 }, "evidenceIds": { "type": "array", "items": { "type": "string", "pattern": "^evidence:[A-Za-z0-9._:-]+$" } },
+        "inputGeneration": { "type": "integer", "minimum": 0 }, "projectionVersion": { "type": "string", "minLength": 1 },
+        "computedAt": { "type": "string", "format": "date-time" }, "dirty": { "type": "boolean" }, "competenceClaim": { "const": false },
+        "dataLane": { "$ref": "#/$defs/dataLane" }
+      }
+    },
+    "skillStateProjection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "id", "learnerId", "skillId", "programmeId", "programmeVersionId", "stateEstimate", "confidence", "evidenceIds", "approvedMappingIds", "inputGeneration", "projectionVersion", "computedAt", "dirty", "competenceClaim", "dataLane"],
+      "properties": {
+        "dtoType": { "const": "SkillStateProjection" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "id": { "type": "string", "pattern": "^projection:[A-Za-z0-9._:-]+$" }, "learnerId": { "type": "string", "minLength": 1 },
+        "skillId": { "type": "string", "pattern": "^skill:[A-Za-z0-9._:-]+$" },
+        "programmeId": { "type": "string", "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "programmeVersionId": { "type": "string", "pattern": "^standard:[A-Za-z0-9._:-]+$" },
+        "stateEstimate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }, "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "evidenceIds": { "type": "array", "items": { "type": "string", "pattern": "^evidence:[A-Za-z0-9._:-]+$" } },
+        "approvedMappingIds": { "type": "array", "items": { "type": "string", "pattern": "^mapping:[A-Za-z0-9._:-]+$" } },
+        "inputGeneration": { "type": "integer", "minimum": 0 }, "projectionVersion": { "type": "string", "minLength": 1 },
+        "computedAt": { "type": "string", "format": "date-time" }, "dirty": { "type": "boolean" }, "competenceClaim": { "const": false },
+        "dataLane": { "$ref": "#/$defs/dataLane" }
+      }
+    },
+    "userCredentialProgress": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dtoType", "schemaVersion", "learnerId", "programmeId", "programmeVersionId", "scopeKey", "completedConceptIds", "completedCount", "totalConceptCount", "updatedAt", "dataLane"],
+      "properties": {
+        "dtoType": { "const": "UserCredentialProgress" }, "schemaVersion": { "$ref": "#/$defs/schemaVersion" },
+        "learnerId": { "type": "string", "minLength": 1 }, "programmeId": { "type": "string", "pattern": "^(cred|prog):[A-Za-z0-9._:-]+$" },
+        "programmeVersionId": { "type": "string", "pattern": "^standard:[A-Za-z0-9._:-]+$" }, "scopeKey": { "type": "string", "minLength": 1 },
+        "completedConceptIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^concept:[A-Za-z0-9._:-]+$" } },
+        "completedCount": { "type": "integer", "minimum": 0 }, "totalConceptCount": { "type": "integer", "minimum": 0 },
+        "updatedAt": { "type": "string", "format": "date-time" }, "dataLane": { "$ref": "#/$defs/dataLane" }
+      }
+    }
+  }
+}

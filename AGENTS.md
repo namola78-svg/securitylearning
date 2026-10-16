@@ -1,0 +1,11 @@
+# SecurityLearning workspace rules
+- New independent project. Never modify D:\Securium, D:\REA installations, VANTYQ, production DBs, or remote deployments.
+- Use REA only for publicly observable behavior or authorized local artifacts. Record evidence and unknowns; never invent access to private features.
+- No copying proprietary lessons, questions, explanations, audio, images, binaries, code, or branding from JLabs or elsewhere without verified rights.
+- Seven programmes: ISMS-P, CPPG, Information Security Engineer, Information Security Industrial Engineer, SW security weakness diagnosis, Information Processing Engineer, Information Processing Industrial Engineer. Preserve programme types and verified concept distinctions.
+- Exclude all audio/TTS/STT/voice/microphone features, APIs, assets and dependencies.
+- UI stack: Next.js App Router + TypeScript, Tailwind CSS v4, shadcn/ui, and Iconify (@iconify/tailwind4 with bundled minimal icon set).
+- PostgreSQL is proposed canonical authority; avoid applying remote migrations or creating cloud resources before authorization.
+- Separate facts from hypotheses, official criteria from interpretations, and learning evidence from claims of competence.
+- Preserve references, copyright/license source metadata, version, and review status. Default publication to HOLD.
+- This repository starts with independent worktrees. Do not merge, force push or rewrite main without explicit authorization.

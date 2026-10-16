@@ -1,0 +1,22 @@
+{
+  "fixtureStatus": "SYNTHETIC",
+  "schemaVersion": "1",
+  "warning": "Validation fixture only; these are not official criterion mappings or claims about any programme.",
+  "concepts": [
+    { "id": "concept:synthetic.database.transaction", "label": "Synthetic database transaction", "definition": "Placeholder concept for validator fixtures." },
+    { "id": "concept:synthetic.access.control", "label": "Synthetic access control", "definition": "Placeholder concept for validator fixtures." },
+    { "id": "concept:synthetic.input.validation", "label": "Synthetic input validation", "definition": "Placeholder concept for validator fixtures." }
+  ],
+  "relations": [
+    { "id": "rel:synthetic.prereq.1", "subject": "concept:synthetic.database.transaction", "type": "prerequisiteOf", "object": "concept:synthetic.access.control", "state": "PROPOSED", "authority": "SYNTHETIC", "source": null },
+    { "id": "rel:synthetic.related.1", "subject": "concept:synthetic.input.validation", "type": "related", "object": "concept:synthetic.access.control", "state": "PROPOSED", "authority": "SYNTHETIC", "source": null }
+  ],
+  "invalidCases": [
+    { "id": "case:missing-concept", "relationObject": "concept:synthetic.missing", "expectedError": "DANGLING_CONCEPT_REFERENCE" },
+    { "id": "case:reversed-prerequisite", "expectedError": "RELATION_DIRECTION_REVIEW_REQUIRED" },
+    { "id": "case:prerequisite-cycle", "cycle": ["concept:synthetic.database.transaction", "concept:synthetic.access.control", "concept:synthetic.database.transaction"], "expectedError": "PREREQUISITE_CYCLE" },
+    { "id": "case:source-less-publishable", "state": "PUBLISHABLE", "source": null, "expectedError": "PUBLISHABLE_SOURCE_REQUIRED" },
+    { "id": "case:unreviewed-auto-map", "origin": "automated", "state": "PROPOSED", "expectedError": "UNREVIEWED_MAPPING_NOT_PUBLISHABLE" },
+    { "id": "case:rights-unknown", "contentRights": "UNKNOWN", "publishable": true, "expectedError": "RIGHTS_NOT_AUTHORIZED" }
+  ]
+}

@@ -1,0 +1,1 @@
+export function Progress({ value, label }: { value: number; label?: string }) { return <div className="progress-track" role="progressbar" aria-label={label ?? "학습 진도"} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><span className="progress-value" style={{ width: `${value}%` }} /></div>; }
