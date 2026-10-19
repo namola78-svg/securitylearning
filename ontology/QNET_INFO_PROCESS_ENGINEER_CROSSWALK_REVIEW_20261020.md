@@ -168,6 +168,8 @@ D01~D06은 위와 같이 원문 근거가 더 구체화됐다. 다만 **전문�
 
 ## 후속 작업자가 사용할 수 있는 입력과 남은 입력
 
+별도 검토된 개념 목록이 없다는 사용자 확인에 따라 [개념 초안 1차](QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.md)와 짝인 검토용 JSON을 추가했다. 16개 개념 후보와 38개 원문 위치 연결 후보를 포함한다. 이 후보들은 전문가 검토 전 단계이며 아래 33개 주요항목 검토행의 `targetConceptId=null`, `PROPOSED / UNRESOLVED`를 바꾸지 않는다.
+
 원문 신원·적용기간·주요항목 위치·관찰된 차이까지 준비됐다. 실제 `CredentialConceptMapping`을 작성하려면 각 source locator에서 더 좁은 항목 범위를 정하고, 기존 canonical Concept의 ID·정의·버전을 조회해 비교해야 한다. 이번 표에는 검증된 canonical 대상이 없으므로 Concept ID를 추정해 채우지 않았고, synthetic 데모 Concept을 공식 개념으로 승격하지 않았다.
 
 전문가가 결론을 남길 때는 검토행 ID, 검토한 정확한 source locator, 대상 Concept ID/버전, `IDENTICAL_SCOPE` 등 계약상 관계, 근거, 검토자 신원과 시점을 기록해야 한다. 이름·승인·판정은 실제 증거 없이 채우지 않는다. 저작권자·허락 문서·허용 이용행위·지역·기간·상업적 이용·변형·재배포 조건은 별도 권리 기록으로 확인해야 한다.
