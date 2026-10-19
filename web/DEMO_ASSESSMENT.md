@@ -119,3 +119,19 @@ CI retains history-specific screenshots, source hashes and browser/server logs f
 The dashboard hero description and duration caption used grey `#53677d` on blue `#274c7d`. Browser-computed contrast was 1.492:1 against the declared solid surface and 1.399:1 at the white-gradient endpoint. The new Development browser assertion reproduced the failure on the previous source after restoring a missing local Chromium executable from the already cached package. Browser-launch failure was an environment problem; the measured low contrast was a CSS defect.
 
 Change only those two foreground colors to `#e7eff8`. Production browser measurements improved to 7.491:1 on the solid surface and 7.025:1 at the gradient endpoint, consistently across all eight checks. The existing UI browser suite now measures both computed opaque sRGB text colors at 320, 375, 768 and 1440px using relative luminance and the 4.5:1 normal-text target in [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). It checks the declared card surface and maximum white-gradient endpoint, retains all eight numeric measurements in `hero-contrast.json`, and captures 320/1440px card screenshots for decorative-layer visual review. Existing responsive, keyboard and Axe assertions remain active. This follow-up changes CSS, its browser regression and this document, with no dependency or workflow changes.
+
+
+## Filtered result review and direct retry
+
+The submitted-result screen now offers all, incorrect and unanswered review lists with server-derived counts. Filtering keeps the original item numbers and distinct occurrences of repeated questions. Previous/next controls move within the selected list; changing the filter starts at its first item. A zero-item list offers an explicit return to all items, and changing the attempt ID resets the filter with the other result state. These are additions to the learning flow, not newly established authorization or grading defects. Filter button foreground/background colors change together without a background-color transition, avoiding the transient contrast loss found by Axe during implementation. Filtering makes no API call, grades no answer, and writes no completion/wrong/review/history state.
+
+The current item offers a fresh quiz link only when its public question ID, canonical question ID and concept match a known synthetic quiz and the server page's current canonical question allowlist. Opening the link starts with no selected answer; the existing quiz creates a new attempt and server-grades only after submission. The prior server result remains immutable, and reopening its retained history does not reapply old local wrong flags. Neither a filter nor a link grants result access or content eligibility. Expired/unowned/ineligible server lookups still render no review items.
+
+Eight new component cases cover original numbering, repeated-question occurrences, stored selections and null answers, filter/index reset, zero-item recovery, direct-link eligibility/identity and rejected lookup. Five existing result-navigation cases were rerun because the changed component owns those state transitions; the completed locale/grading matrices were not repeated locally. A separate two-group Production review suite uses a real eight-item result, filters with keyboard controls, retries its repeated wrong item through a fresh server-graded quiz, verifies the old server result is unchanged, and checks empty filters, state/history preservation, 320/375/1440px layouts and Axe. CI retains screenshots, source hashes and logs for seven days.
+
+```sh
+npm test -- --run tests/demo-result-review.test.tsx tests/demo-result-navigation.test.tsx
+npm run test:assessment-review
+```
+
+Canonical DTO V1, access cookies, POST source validation, current rights/manifest checks, SYNTHETIC/HOLD metadata, dependencies, and release boundaries are unchanged.
