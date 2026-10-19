@@ -179,11 +179,11 @@ Eleven added component cases cover repeated occurrences/choice zero, all navigat
 
 ```sh
 npm test -- --run tests/demo-resume.test.tsx
-# POSIX: run only the new browser group locally; default/CI runs all three.
+# POSIX: run only the new browser group locally; default/CI runs all restoration groups.
 RESUME_CASE=position npm run test:assessment-resume
 ```
 
-The selector accepts only `all` or `position`; CI rejects filtered selection. Completed local locale/grading matrices were not repeated. Server ownership, canonical/rights checks, DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD and release boundaries are unchanged.
+The selector accepts `all`, `position` or `leave`; CI rejects filtered selection. Completed local locale/grading matrices were not repeated. Server ownership, canonical/rights checks, DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD and release boundaries are unchanged.
 
 
 ## Server request body lifecycle
@@ -209,3 +209,20 @@ The 12 route cases cover partial-body stalls, total deadlines under trickling, i
 The loopback harness runs a test-only custom Next Production server to observe handler return alongside TCP events, without adding product diagnostics. It checks three stalled/trickled create/submit requests, TCP reset, premature EOF, real fetch abort, subsequent healthy creation, and an accelerated Node-only receiving-timeout control. Node's five-minute default is inspected, not waited out. `--baseline` observes the original handler for 11.5 seconds and expects the first three requests to remain pending; it is for reproducing the pre-patch source only. CI runs the patched harness and retains its JSON evidence for seven days. No public server, deployment or database is involved.
 
 References: [Node HTTP server timeouts](https://nodejs.org/docs/latest-v24.x/api/http.html#serverrequesttimeout), [Next maxDuration](https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/maxDuration). The installed Next adapter and start-server sources were checked alongside these documents.
+
+
+## Confirming exam exit
+
+The explicit exam-exit action previously cleared this tab's active ID, draft and last item immediately. It now opens an inline confirmation before the existing best-effort cleanup. Continuing preserves the current question, choices and original practice deadline. Discarding clears only the current attempt's convenience records and returns focus to the exam chooser; it neither submits nor deletes the server attempt. Other attempts' records stay separate, and the existing server TTL still applies. This reduces accidental draft loss; no authorization bypass was identified. It does not add a browser-wide unload/navigation guard or server persistence.
+
+The confirmation is a labeled, described non-modal region with focus on opening, keyboard access to both actions, focus return on continuing and explicit destructive wording. The practice timer keeps running, with visible automatic-submission guidance. Both actions are disabled during a pending manual or timer submission, and the discard handler also checks the existing submission lock. The timer submits the current draft once through the unchanged owned server API even when the region is open.
+
+Four focused component cases failed before implementation and now pass: continue/no writes with focus and saved zero choice; per-attempt discard without server mutation; pending-submission exclusion; original-deadline automatic submission while confirming exit. The existing position-cleanup case now explicitly confirms discard. The restoration browser suite adds two groups for actual cancel/reload/discard/fresh start and timer/submission overlap. Keyboard/focus behavior, Axe and 320/375/1440px layouts are checked, with a 375px confirmation screenshot. Existing UI/assessment flows now explicitly confirm their intended exit.
+
+```sh
+npm test -- --run tests/demo-resume.test.tsx
+# POSIX: only the two new exit groups locally; default/CI runs all five restoration groups.
+RESUME_CASE=leave npm run test:assessment-resume
+```
+
+`RESUME_CASE` now accepts only `all`, `position` or `leave`; CI still requires `all`. Only the new browser groups ran locally; completed locale/grading matrices were not repeated. No dependency, server API, access/rights gate, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release-boundary change is introduced by this UI follow-up.

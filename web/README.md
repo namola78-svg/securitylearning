@@ -83,9 +83,10 @@ Browser JSON reports, logs and screenshots are written beneath `web/test-results
 1. Open `/exams`, select a synthetic practice exam and start it. Choose some answers and leave others unanswered.
 2. Open **답안 점검**, navigate among original item numbers and use **선택 지우기**. This checks response status only; it does not grade or submit.
 3. Move to a later item and reload in the same tab to recover its saved draft and last viewed item when sessionStorage is available. Unknown saved item IDs fall back to item one; position storage is best effort. After a failed server lookup, use **저장된 시도 다시 확인** to retry the same owned attempt; its original practice countdown continues. If a write is denied, the latest in-memory change remains usable but may be lost on reload.
-4. Submit, inspect correct/incorrect/unanswered server results, then filter the review list. Repeated questions remain separate occurrences.
-5. Use an eligible **새 시도로 다시 풀기** link for an empty fresh quiz. Reopening the earlier result must preserve its submitted answers.
-6. Reopen a submitted result from the recent list on `/exams`. Copying local history to a browser without that attempt's access cookie must not grant access.
+4. **이 시도 나가기** opens a confirmation. **계속 풀기** preserves the same answers, item and countdown; **답안 지우고 나가기** clears this tab's draft without submitting or deleting the server attempt. The practice timer continues while the confirmation is open.
+5. Submit, inspect correct/incorrect/unanswered server results, then filter the review list. Repeated questions remain separate occurrences.
+6. Use an eligible **새 시도로 다시 풀기** link for an empty fresh quiz. Reopening the earlier result must preserve its submitted answers.
+7. Reopen a submitted result from the recent list on `/exams`. Copying local history to a browser without that attempt's access cookie must not grant access.
 
 ## Storage and release boundaries
 

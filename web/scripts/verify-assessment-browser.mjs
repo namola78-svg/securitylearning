@@ -115,6 +115,7 @@ try {
   const newId = await page.evaluate(() => sessionStorage.getItem("securitylearning-demo-active-v1")); assert.notEqual(newId, attempt.attemptId);
   await page.getByRole("button", { name: "8번 문제로 이동" }).click(); await page.getByText("문제 8 / 8").waitFor(); await checkLayout();
   await page.getByRole("button", { name: "이 시도 나가기" }).click();
+  await page.getByRole("button", { name: "답안 지우고 나가기", exact: true }).click();
   console.log("PASS retry creates a fresh eight-item attempt with empty answers and preserves prior history");
 
   await page.goto(`${base}/quiz`); await page.getByRole("radio").nth(0).check(); await page.getByRole("button", { name: "답안 제출" }).click();

@@ -150,6 +150,7 @@ try {
   assert.equal(await page.getByText("문제 2 / 5").count(), 1, "question navigation should change the active question");
   await page.goto(`${base}/exams`);
   await page.getByRole("button", { name: "이 시도 나가기" }).click();
+  await page.getByRole("button", { name: "답안 지우고 나가기", exact: true }).click();
   await page.getByRole("button", { name: /접근 통제 미니 모의고사/ }).click();
   await page.getByRole("button", { name: "데모 시작" }).click();
   await page.getByText("문제 1 / 8").waitFor();
