@@ -1,0 +1,2119 @@
+{
+  "format": "REVIEW_ONLY_CONCEPT_PROPOSALS",
+  "formatRevision": 1,
+  "createdOn": "2026-10-20",
+  "timeZone": "Asia/Seoul",
+  "snapshotCommit": "c050514e2547adbf71bc4c613c31152e03eec3bb",
+  "authoringMethod": "AI_ASSISTED_EDITORIAL_DRAFT",
+  "canonicalWrites": 0,
+  "officialMappingsCreated": 0,
+  "publicationDecision": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "notes": [
+    "Cxx/Mxx/Rxx는 이 묶음 안의 검토 식별자이며 canonical ID가 아니다.",
+    "학습자 표시·DB 가져오기·DTO fixture 입력 자료가 아니다.",
+    "문서 검증·개념 정의 검토·매핑 의미 판정·권리·공개 승인은 각각 독립이다."
+  ],
+  "officialSources": [
+    {
+      "sourceId": "qnet-info-process-engineer-2026",
+      "version": "2026",
+      "reportId": 991,
+      "pages": 24,
+      "file": "qnet-info-process-engineer-2026.pdf",
+      "sha256": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+      "effectiveStartInclusive": "2026-01-01",
+      "effectiveEndInclusive": "2026-12-31",
+      "canonicalEndExclusiveProposal": "2027-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=991",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "version": "2027-2029",
+      "reportId": 1453,
+      "pages": 23,
+      "file": "qnet-info-process-engineer-2027-2029.pdf",
+      "sha256": "1fe8466be9b169a68cf87fdc27df66c931b8b84b041acab4a34b07bec1eccf4f",
+      "effectiveStartInclusive": "2027-01-01",
+      "effectiveEndInclusive": "2029-12-31",
+      "canonicalEndExclusiveProposal": "2030-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=1453",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "technicalDefinitionReferences": [
+    {
+      "basisId": "B01",
+      "title": "NIST DADS: data structure",
+      "url": "https://xlinux.nist.gov/dads/HTML/dataStructure.html",
+      "pinpoint": "Definition; examples",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "정보를 조직하는 기술 개념의 참고다. Q-net의 평가 범위나 출제비중을 정하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B02",
+      "title": "NIST DADS: stack",
+      "url": "https://xlinux.nist.gov/dads/HTML/stack.html",
+      "pinpoint": "Definition; push/pop",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "LIFO 동작의 참고다. 구현 언어와 용량을 한정하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B03",
+      "title": "NIST DADS: queue",
+      "url": "https://xlinux.nist.gov/dads/HTML/queue.html",
+      "pinpoint": "Definition; enqueue/dequeue",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "FIFO 동작의 참고다. 우선순위 큐까지 같은 제거 규칙으로 취급하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B04",
+      "title": "NIST DADS: list",
+      "url": "https://xlinux.nist.gov/dads/HTML/list.html",
+      "pinpoint": "Definition; implementations",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "순서 있는 열이며 연결 리스트만을 뜻하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B05",
+      "title": "NASA SWE Handbook: 8.54 Software Requirements Analysis",
+      "url": "https://swehb.nasa.gov/pages/viewpage.action?pageId=207291050",
+      "pinpoint": "2.2 Peer Reviews; 2.3 Requirements Quality; 2.4 Traceability; 2.6 Models and Diagrams",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "NASA의 요구사항 분석 지침이다. Q-net 용어와의 동등성이나 C03 정의 전체를 확립하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B06",
+      "title": "PostgreSQL 18: CREATE PROCEDURE",
+      "url": "https://www.postgresql.org/docs/18/sql-createprocedure.html",
+      "pinpoint": "Description; Parameters; Notes (CALL)",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "제품별 구현 사례다. 모든 DBMS의 사양이나 Q-net 프로시저의 범위를 확정하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B07",
+      "title": "PostgreSQL 18: Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "pinpoint": "14.1; 14.1.1 EXPLAIN Basics",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "실행계획과 추정 비용의 사례다. 추정 비용을 실측 시간으로 취급하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B08",
+      "title": "PostgreSQL 18: Concepts",
+      "url": "https://www.postgresql.org/docs/18/tutorial-concepts.html",
+      "pinpoint": "2.2 Concepts",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "관계·테이블·행·열의 입문 설명이다. 관계 모델의 형식 정의나 SQL 전체 사양을 확립하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B09",
+      "title": "Microsoft ADO.NET: Entity Data Model",
+      "url": "https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/entity-data-model",
+      "pinpoint": "Entity Data Model; conceptual model; updated 2021-09-15",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "EDM의 개체와 관계 표현을 참고한다. 제품별 모델을 일반 데이터 모델링 전체와 동일시하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B10",
+      "title": "GNU Bash manual: Shell Scripts",
+      "url": "https://www.gnu.org/s/bash/manual/html_node/Shell-Scripts.html",
+      "pinpoint": "3.8 Shell Scripts (search snippet only)",
+      "inspectionStatus": "SEARCH_SNIPPET_ONLY_BODY_UNVERIFIED",
+      "scopeLimit": "검색 결과의 파일·셸 명령 설명만 확인했다. 본문은 timeout으로 확보하지 못했고 절 본문·판·실행 방법은 미검증이다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B11",
+      "title": "ITU-T X.200 (07/1994)",
+      "url": "https://www.itu.int/rec/T-REC-X.200-199407-I/en",
+      "pinpoint": "Recommendation approved 1994-07-01; §1.4 and §6",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "OSI 개념 체계의 참고다. 구현·적합성 증명이나 구판 Q-net 표기의 OSI 동등성 증거가 아니다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B12",
+      "title": "NIST SP 800-218, SSDF v1.1 (2022-02)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "pinpoint": "PW.1; PW.1.1; PW.1.2 (PDF printed p.11 / physical p.20)",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "보안 요구와 위험을 반영하는 설계 실무다. Q-net 평가 대상 전체와 같다는 근거가 아니다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B13",
+      "title": "OWASP Input Validation Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "pinpoint": "Introduction; Input Validation Strategies",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "입력의 구문·의미 제약을 참고한다. 출력 인코딩·인가·SQL 매개변수화와 구분한다. 변동 웹 문서의 판 고정·전체 보존은 미완료다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B14",
+      "title": "PostgreSQL 18: CREATE FUNCTION",
+      "url": "https://www.postgresql.org/docs/18/sql-createfunction.html",
+      "pinpoint": "RETURNS rettype; SETOF; RETURNS TABLE",
+      "inspectionStatus": "BODY_READ",
+      "scopeLimit": "반환 형식의 제품별 사례다. 스칼라를 집합·테이블 반환까지 확대하지 않는다. Q-net의 PostgreSQL 지정을 의미하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "conceptCandidates": [
+    {
+      "candidateId": "C01",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "현행 시스템 분석",
+      "proposedLabelEn": "As-is system analysis",
+      "definitionKo": "변경 대상 시스템의 기능·구성·운영 환경과 제약을 조사하여 현재 상태와 변경 시 고려사항을 기술하는 활동.",
+      "includedScope": [
+        "기능과 구성 파악",
+        "운영 환경·성능 제약 조사",
+        "목표 시스템 검토에 필요한 현황 정리"
+      ],
+      "excludedScope": [
+        "목표 시스템 설계 전체",
+        "성능 튜닝 자체",
+        "보안 진단 전부"
+      ],
+      "aliasCandidates": [
+        "현행 시스템 분석하기"
+      ],
+      "definitionBasisIds": [],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "현황 조사와 목표 시스템 기술을 하나의 개념으로 둘지, 별도 개념으로 나눌지? Q-net의 비즈니스 융합 분석 범위를 모두 포함하는가?",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C02",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "소프트웨어 요구사항 검토",
+      "proposedLabelEn": "Software requirements review",
+      "definitionKo": "소프트웨어 요구사항의 명확성·일관성·검증 가능성과 개발 영향을 정해진 기준으로 살피고 문제점을 기록하는 활동.",
+      "includedScope": [
+        "요구사항 품질 검토",
+        "기준·절차에 따른 확인",
+        "개발 영향 검토"
+      ],
+      "excludedScope": [
+        "완성 소프트웨어의 동작 시험",
+        "요구 도출·협상 전부",
+        "형식 증명"
+      ],
+      "aliasCandidates": [
+        "요구사항 확인",
+        "요구사항 확인하기"
+      ],
+      "definitionBasisIds": [
+        "B05"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "Q-net 필기 세부항목의 요구분석기법·UML·애자일은 이 정의보다 넓다. 해당 항목을 분할해야 하는가?",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C03",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "분석모델 검토",
+      "proposedLabelEn": "Analysis model review",
+      "definitionKo": "요구와 업무를 표현한 분석모델의 적절성·일관성과 개발 영향을 살피고 보완 의견을 기록하는 활동.",
+      "includedScope": [
+        "모델과 요구의 대응 검토",
+        "기술 타당성·영향 검토",
+        "보완 의견 제시"
+      ],
+      "excludedScope": [
+        "모든 모델링 기법 숙련",
+        "UML 전체",
+        "요구사항 관리 도구 전부",
+        "모델의 수학적 형식 검증 전체"
+      ],
+      "aliasCandidates": [
+        "분석모델 확인",
+        "분석모델 확인하기"
+      ],
+      "definitionBasisIds": [
+        "B05"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "모델 작성·검토·도구 사용을 나눌 필요가 있는가? NASA 모델 절은 배경 참고이며 이 정의 전체의 검증 근거는 아니다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C04",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "자료구조",
+      "proposedLabelEn": "Data structure",
+      "definitionKo": "데이터를 저장·접근·갱신하는 연산과 함께 데이터 요소를 조직하는 방식.",
+      "includedScope": [
+        "구조와 연산의 관계",
+        "추상적 동작과 구현의 구분",
+        "스택·큐·리스트 등 구조의 분류"
+      ],
+      "excludedScope": [
+        "개별 언어 문법 전체",
+        "알고리즘 전체",
+        "데이터베이스 스키마 전체"
+      ],
+      "aliasCandidates": [
+        "데이터 구조"
+      ],
+      "definitionBasisIds": [
+        "B01"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "신판의 단일 자료구조 세세항목이 구판 스택·큐·리스트와 어느 정도 겹치는가? 포함 관계를 공식 범위로 추론하지 않는다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C05",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "스택",
+      "proposedLabelEn": "Stack",
+      "definitionKo": "가장 나중에 추가한 요소를 먼저 제거하는 LIFO 규칙의 자료구조.",
+      "includedScope": [
+        "push·pop의 추상 동작",
+        "최상단 요소 접근"
+      ],
+      "excludedScope": [
+        "프로세스 호출 스택의 구체 구현 전체",
+        "FIFO 큐",
+        "스레드 안전성 자동 보장"
+      ],
+      "aliasCandidates": [
+        "stack"
+      ],
+      "definitionBasisIds": [
+        "B02"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "추상 자료형과 배열·연결 구조 구현을 어느 깊이까지 포함할지? 신판에 스택 명시가 없다는 점을 유지한다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C06",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "큐",
+      "proposedLabelEn": "Queue",
+      "definitionKo": "먼저 추가한 요소를 먼저 제거하는 FIFO 규칙의 자료구조.",
+      "includedScope": [
+        "추가·제거 연산",
+        "선입선출 순서"
+      ],
+      "excludedScope": [
+        "우선순위 큐의 우선순위 규칙",
+        "분산 메시지 브로커 전체",
+        "LIFO 스택"
+      ],
+      "aliasCandidates": [
+        "queue"
+      ],
+      "definitionBasisIds": [
+        "B03"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "단순 FIFO 큐와 원형 큐·덱·우선순위 큐를 별도 개념으로 둘지? 신판의 상위 표현만으로 연결하지 않는다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C07",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "리스트",
+      "proposedLabelEn": "List",
+      "definitionKo": "요소를 순서 있는 열로 다루며 위치와 순서에 따라 접근·삽입·삭제를 정의하는 자료구조.",
+      "includedScope": [
+        "순서 있는 요소 열",
+        "배열 기반·연결 기반 구현 가능성"
+      ],
+      "excludedScope": [
+        "연결 리스트만으로 범위 한정",
+        "집합의 무순서 의미",
+        "프로그래밍 언어별 list API 전체"
+      ],
+      "aliasCandidates": [
+        "list"
+      ],
+      "definitionBasisIds": [
+        "B04"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "구판의 리스트 등에서 등으로 열린 범위와 이 개념의 차이는 무엇인가? 리스트와 연결 리스트를 분리할지?",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C08",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "데이터베이스 프로시저",
+      "proposedLabelEn": "Database procedure",
+      "definitionKo": "DBMS에 정의하여 호출하는 이름 있는 루틴으로 데이터베이스 작업 등의 절차를 수행하는 프로그램 단위.",
+      "includedScope": [
+        "프로시저 정의와 호출",
+        "매개변수와 본문의 구분"
+      ],
+      "excludedScope": [
+        "애플리케이션의 모든 함수",
+        "모든 프로시저가 출력이 없다는 가정",
+        "제품별 트랜잭션 동작 일반화"
+      ],
+      "aliasCandidates": [
+        "저장 프로시저",
+        "stored procedure"
+      ],
+      "definitionBasisIds": [
+        "B06"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "구판 필기 프로시저와 실기 데이터 조작 프로시저가 DBMS 저장 프로시저만을 뜻하는지 미판정이다. 실기 SQL 문맥의 명시적 근거와 구분할 것.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C09",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "쿼리 성능 분석·측정",
+      "proposedLabelEn": "Query performance analysis and measurement",
+      "definitionKo": "쿼리 처리 비용과 실행 특성을 계획 정보 또는 측정값으로 조사하여 병목과 성능 특성을 설명하는 활동.",
+      "includedScope": [
+        "실행계획 해석",
+        "추정 비용과 실측값 구분",
+        "비교 조건과 병목 기록"
+      ],
+      "excludedScope": [
+        "인덱스·쿼리 변경 자체",
+        "성능 개선 보장",
+        "추정 비용을 경과 시간으로 환산"
+      ],
+      "aliasCandidates": [
+        "쿼리 성능 측정",
+        "쿼리 실행계획 분석"
+      ],
+      "definitionBasisIds": [
+        "B07"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "계획 분석과 성능 측정을 나눌지? Q-net 측정 항목보다 초안 범위가 넓으므로 동등성을 승인하지 않는다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C10",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "관계형 데이터 모델",
+      "proposedLabelEn": "Relational data model",
+      "definitionKo": "데이터를 속성으로 구성된 튜플의 관계로 표현하고 관계의 구조·제약·연산을 다루는 모델.",
+      "includedScope": [
+        "관계·튜플·속성",
+        "키와 무결성 제약의 개념",
+        "관계 연산의 기초"
+      ],
+      "excludedScope": [
+        "SQL 테이블과 수학적 관계의 완전 동일시",
+        "행 순서 보장",
+        "데이터 모델링 활동 전체"
+      ],
+      "aliasCandidates": [
+        "관계 데이터 모델",
+        "relational model"
+      ],
+      "definitionBasisIds": [
+        "B08"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [
+        {
+          "existingId": "concept:demo.relational_data_model",
+          "decision": "UNRESOLVED",
+          "reason": "정보처리산업기사 데모 개념. 이름 유사성만으로 동일 개념이나 기사 공식 매핑 대상으로 승격하지 않는다."
+        }
+      ],
+      "reviewQuestion": "형식적 관계 모델 정의를 추가 1차 문헌으로 보완할지? PostgreSQL 입문만으로 관계대수·정규화 전부를 검증했다고 볼 수 없다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C11",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "데이터 모델링",
+      "proposedLabelEn": "Data modeling",
+      "definitionKo": "업무의 데이터와 관계·제약을 식별하여 개념적 또는 논리적 표현으로 조직하고 설계를 검토하는 활동.",
+      "includedScope": [
+        "개체·관계·제약 식별",
+        "개념·논리 수준 표현",
+        "모델 품질 검토"
+      ],
+      "excludedScope": [
+        "관계형 모델 자체와의 동일시",
+        "물리 저장공간 구현 전체",
+        "정규화 한 기법만으로 한정"
+      ],
+      "aliasCandidates": [
+        "데이터 모델링 및 설계",
+        "data modelling"
+      ],
+      "definitionBasisIds": [
+        "B09"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "개념 모델링·논리 모델링·정규화·품질 검증을 각각 나눌지? 원문 세부항목은 이 초안보다 여러 기법을 포괄한다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C12",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "셸 스크립트",
+      "proposedLabelEn": "Shell script",
+      "definitionKo": "셸이 해석하는 명령을 텍스트 파일에 기록하여 실행할 수 있게 한 프로그램.",
+      "includedScope": [
+        "셸 명령의 파일화",
+        "해석할 셸과 실행 환경의 구분"
+      ],
+      "excludedScope": [
+        "모든 스크립트 언어",
+        "Bash 문법을 모든 셸에 일반화",
+        "운영체제 전체"
+      ],
+      "aliasCandidates": [
+        "shell script",
+        "쉘 스크립트"
+      ],
+      "definitionBasisIds": [
+        "B10"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "표준 셸과 Bash 등 구현별 범위를 나눌지? 기술 출처 본문 확보가 필요하며 원문 쉘 표기를 편집 명칭 셸로 덮어쓰지 않는다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C13",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "OSI 기본참조모델",
+      "proposedLabelEn": "OSI basic reference model",
+      "definitionKo": "개방형 시스템 간 통신 기능을 일곱 계층으로 나누고 계층 간 관계를 설명하는 개념적 참조 체계.",
+      "includedScope": [
+        "일곱 계층의 역할",
+        "서비스·인터페이스·프로토콜 구분"
+      ],
+      "excludedScope": [
+        "인터넷 프로토콜 스택과의 일대일 동일시",
+        "특정 구현의 적합성 보장",
+        "구판 네트워크 7계층이 OSI라는 자동 판정"
+      ],
+      "aliasCandidates": [
+        "OSI 계층형 모델",
+        "OSI 7계층 모델"
+      ],
+      "definitionBasisIds": [
+        "B11"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "구판 네트워크 7 계층을 OSI 별칭으로 승인할 근거가 있는가? 원문 표기 차이와 동등성 판정을 구분한다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C14",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "소프트웨어 보안 설계",
+      "proposedLabelEn": "Software security design",
+      "definitionKo": "소프트웨어의 보안 요구와 위험을 분석하여 구조·구성요소·데이터 흐름의 보호 방식을 결정하고 근거를 기록하는 활동.",
+      "includedScope": [
+        "보안 요구와 설계 결정 연결",
+        "위협·위험을 고려한 설계",
+        "설계 근거 기록"
+      ],
+      "excludedScope": [
+        "보안 코딩·시험 전체",
+        "인프라 보안 설계 전체",
+        "시스템 인증·법적 적합성 보장"
+      ],
+      "aliasCandidates": [
+        "SW개발 보안 설계"
+      ],
+      "definitionBasisIds": [
+        "B12"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [
+        {
+          "existingId": "concept:demo.secure_design",
+          "decision": "UNRESOLVED",
+          "reason": "일반 보안 설계 데모와 소프트웨어 개발 범위 차이를 검토해야 한다."
+        }
+      ],
+      "reviewQuestion": "Q-net 실기 세부항목의 구현 환경·일정 계획까지 포함할지, 분리할지? 일반 보안 설계 데모와 소프트웨어 범위를 비교해야 한다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C15",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "입력값 검증",
+      "proposedLabelEn": "Input validation",
+      "definitionKo": "입력 데이터를 사용하기 전에 기대한 형식·자료형과 업무 의미상의 제약을 만족하는지 확인하여 부적합 입력을 처리하는 통제.",
+      "includedScope": [
+        "구문·의미 제약 확인",
+        "허용 값·범위 규칙",
+        "부적합 입력 처리"
+      ],
+      "excludedScope": [
+        "출력 인코딩 자체",
+        "인가 판단",
+        "SQL 매개변수화 자체",
+        "입력 정제와의 자동 동일시"
+      ],
+      "aliasCandidates": [
+        "입력 데이터 검증"
+      ],
+      "definitionBasisIds": [
+        "B13"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [
+        {
+          "existingId": "concept:demo.input_validation",
+          "decision": "UNRESOLVED",
+          "reason": "SW 보안약점 데모 문맥의 정의와 범위를 대조해야 한다."
+        },
+        {
+          "existingId": "concept:synthetic.input.validation",
+          "decision": "UNRESOLVED",
+          "reason": "synthetic fixture이며 정식 승인 기록이 없다. demo ID와 별개 ID다."
+        }
+      ],
+      "reviewQuestion": "Q-net 입력데이터 검증 및 표현의 표현 범위를 별도 개념으로 나눌지? 검증보다 넓은 원문 범위를 축소 매핑하지 않는다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "candidateId": "C16",
+      "canonicalConceptId": null,
+      "proposedLabelKo": "스칼라 사용자 정의 DB 함수",
+      "proposedLabelEn": "Scalar user-defined database function",
+      "definitionKo": "사용자가 DBMS에 정의하고 인자에 대한 연산 결과를 단일 값으로 반환하도록 한 함수.",
+      "includedScope": [
+        "함수 정의·인자·반환 형식",
+        "쿼리에서 함수 호출"
+      ],
+      "excludedScope": [
+        "집합·테이블 반환 함수 전체",
+        "프로시저와의 동일시",
+        "입력에 대한 출력의 불변성·무부작용 자동 보장"
+      ],
+      "aliasCandidates": [
+        "스칼라 사용자 정의 함수"
+      ],
+      "definitionBasisIds": [
+        "B14"
+      ],
+      "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+      "duplicateReviewCandidates": [],
+      "reviewQuestion": "필기의 사용자 정의 함수는 더 넓을 수 있다. 실기의 단일 값 반환 문맥과 분리해 검토하고 작성ㄴ할 표기의 교정 의도는 미검증으로 둔다.",
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "mappingCandidates": [
+    {
+      "mappingCandidateId": "M01",
+      "candidateConceptRef": "C01",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어설계",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 현행 시스템 분석",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 1
+          },
+          {
+            "page": 1,
+            "row": 2
+          },
+          {
+            "page": 1,
+            "row": 3
+          },
+          {
+            "page": 1,
+            "row": 4
+          },
+          {
+            "page": 1,
+            "row": 5
+          },
+          {
+            "page": 1,
+            "row": 6
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "현행 시스템 분석의 필기 구판 근거. 신판 필기에는 이 세부항목의 직접 근거를 만들지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M02",
+      "candidateConceptRef": "C02",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어설계",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "2. 요구사항 확인",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 7
+          },
+          {
+            "page": 1,
+            "row": 8
+          },
+          {
+            "page": 1,
+            "row": 9
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "원문은 요구분석기법·UML·애자일을 포함한다. 검토 활동이라는 초안보다 넓을 수 있다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M03",
+      "candidateConceptRef": "C03",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어설계",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "3. 분석모델 확인",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 10
+          },
+          {
+            "page": 1,
+            "row": 11
+          },
+          {
+            "page": 1,
+            "row": 12
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "기법·분석자동화·요구사항 관리 도구까지 포괄하는 원문과 검토 활동 초안의 범위 차이를 검토한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M04",
+      "candidateConceptRef": "C04",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "1. 자료구조",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          2,
+          3
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 2,
+            "row": 20
+          },
+          {
+            "page": 2,
+            "row": 21
+          },
+          {
+            "page": 3,
+            "row": 1
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "스택·큐·리스트 등을 담는 세부항목. 신판 단일 자료구조 세세항목과의 동일 범위는 미판정.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M05",
+      "candidateConceptRef": "C05",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "1. 자료구조",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "1. 스택",
+        "pdfPhysicalPages": [
+          2
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 2,
+            "row": 20
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "구판의 명시적 열거다. 신판 자료구조 상위 표기에서 이 하위 연결을 자동 생성하지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M06",
+      "candidateConceptRef": "C06",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "1. 자료구조",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "2. 큐",
+        "pdfPhysicalPages": [
+          2
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 2,
+            "row": 21
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "구판의 명시적 열거다. 신판 자료구조 상위 표기에서 이 하위 연결을 자동 생성하지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M07",
+      "candidateConceptRef": "C07",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "1. 자료구조",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "3. 리스트 등",
+        "pdfPhysicalPages": [
+          3
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 3,
+            "row": 1
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "구판의 명시적 열거다. 신판 자료구조 상위 표기에서 이 하위 연결을 자동 생성하지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M08",
+      "candidateConceptRef": "C08",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "2. 데이터 조작 프로시저작성",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": "1. 프로시저",
+        "pdfPhysicalPages": [
+          3
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 3,
+            "row": 2
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "프로시저가 반드시 DBMS 저장 프로시저인지 미판정. 실기 SQL 명시 문맥과 구분한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M09",
+      "candidateConceptRef": "C09",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "3. 데이터 조작 프로시저최적화",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "leafRaw": "1. 쿼리(Query) 성능 측정",
+        "pdfPhysicalPages": [
+          3
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 3,
+            "row": 5
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "초안의 계획 분석이 원문 성능 측정보다 넓다. 신판의 튜닝·최적화 항목을 동일시하지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M10",
+      "candidateConceptRef": "C10",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "1. 관계데이터베이스 모델",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "1. 관계 데이터 모델",
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 13
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "구판 세부번호 1., 신판 번호 없음. 관계 모델과 데이터 모델링 활동은 별개 후보다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M11",
+      "candidateConceptRef": "C11",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "1. 데이터모델링 및 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 16
+          },
+          {
+            "page": 5,
+            "row": 17
+          },
+          {
+            "page": 5,
+            "row": 18
+          },
+          {
+            "page": 5,
+            "row": 19
+          },
+          {
+            "page": 5,
+            "row": 20
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "구판 두 번째 세부항목도 원문 번호 1.이다. 신판은 2.이며 번호 충돌을 형제 순서로 구분한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M12",
+      "candidateConceptRef": "C12",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍언어활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "1. 운영체제 기초 활용",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "5. shell script",
+        "pdfPhysicalPages": [
+          8
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 6
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "원문 영문/한글 표기를 그대로 보존한다. 별칭 채택과 의미 동등성은 미승인이다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M13",
+      "candidateConceptRef": "C13",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍언어활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "2. 네트워크 기초 활용",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": "2. 네트워크 7 계층",
+        "pdfPhysicalPages": [
+          8
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 8
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "구판 표현을 OSI로 자동 확정하지 않는다. 동일 위치의 표기 관찰만 확인됐다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M14",
+      "candidateConceptRef": "C14",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "정보시스템구축관리",
+        "majorRaw": "3. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          9
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 9,
+            "row": 9
+          },
+          {
+            "page": 9,
+            "row": 10
+          },
+          {
+            "page": 9,
+            "row": 11
+          },
+          {
+            "page": 9,
+            "row": 12
+          },
+          {
+            "page": 9,
+            "row": 13
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "원문 아래 입력·보안 기능·예외·데이터·코드·캡슐화·API 범주가 있다. 설계 활동 초안과 범위 비교가 필요하다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M15",
+      "candidateConceptRef": "C15",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "정보시스템구축관리",
+        "majorRaw": "3. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "2. 입력데이터 검증 및 표현",
+        "pdfPhysicalPages": [
+          9
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 9,
+            "row": 10
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "원문 검증 및 표현이 입력값 검증 초안보다 넓을 수 있다. 출력 표현까지 이 개념으로 흡수하지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M16",
+      "candidateConceptRef": "C16",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스구축",
+        "majorRaw": "1. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "3. 사용자 정의 함수",
+        "pdfPhysicalPages": [
+          4
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 4,
+            "row": 17
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "스칼라로 한정하지 않은 필기 표현이다. 실기의 단일 값 반환보다 넓을 가능성을 유지한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M17",
+      "candidateConceptRef": "C02",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어 개발",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 요구사항 확인",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 1
+          },
+          {
+            "page": 1,
+            "row": 2
+          },
+          {
+            "page": 1,
+            "row": 3
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "원문은 요구분석기법·UML·애자일을 포함한다. 검토 활동이라는 초안보다 넓을 수 있다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M18",
+      "candidateConceptRef": "C03",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어 개발",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "2. 분석모델 확인",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 4
+          },
+          {
+            "page": 1,
+            "row": 5
+          },
+          {
+            "page": 1,
+            "row": 6
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "기법·분석자동화·요구사항 관리 도구까지 포괄하는 원문과 검토 활동 초안의 범위 차이를 검토한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M19",
+      "candidateConceptRef": "C04",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍 언어 활용",
+        "majorRaw": "2. 프로그래밍 언어 활용",
+        "detailRaw": "1. 기본문법 활용",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "2. 자료구조",
+        "pdfPhysicalPages": [
+          7
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 7,
+            "row": 6
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "단일 세세항목 표현이다. 구판의 각 구조를 신판 평가 범위에 자동 포함하지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M20",
+      "candidateConceptRef": "C10",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스 구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "관계데이터베이스 모델",
+        "detailPrintedOrdinalRaw": null,
+        "detailSiblingPosition": 1,
+        "leafRaw": "1. 관계 데이터 모델",
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 6
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "구판 세부번호 1., 신판 번호 없음. 관계 모델과 데이터 모델링 활동은 별개 후보다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M21",
+      "candidateConceptRef": "C11",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스 구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "2. 데이터모델링 및 설계",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 9
+          },
+          {
+            "page": 5,
+            "row": 10
+          },
+          {
+            "page": 5,
+            "row": 11
+          },
+          {
+            "page": 5,
+            "row": 12
+          },
+          {
+            "page": 5,
+            "row": 13
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "구판 두 번째 세부항목도 원문 번호 1.이다. 신판은 2.이며 번호 충돌을 형제 순서로 구분한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M22",
+      "candidateConceptRef": "C12",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍 언어 활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "1. 운영체제 기초 활용",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "5. 쉘 스크립트",
+        "pdfPhysicalPages": [
+          7
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 7,
+            "row": 21
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "원문 영문/한글 표기를 그대로 보존한다. 별칭 채택과 의미 동등성은 미승인이다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M23",
+      "candidateConceptRef": "C13",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍 언어 활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "2. 네트워크 기초 활용",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": "2. OSI 계층형 모델",
+        "pdfPhysicalPages": [
+          8
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 2
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "구판 표현을 OSI로 자동 확정하지 않는다. 동일 위치의 표기 관찰만 확인됐다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M24",
+      "candidateConceptRef": "C14",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "정보시스템 구축관리",
+        "majorRaw": "2. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          8,
+          9
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 17
+          },
+          {
+            "page": 8,
+            "row": 18
+          },
+          {
+            "page": 8,
+            "row": 19
+          },
+          {
+            "page": 8,
+            "row": 20
+          },
+          {
+            "page": 9,
+            "row": 1
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "원문 아래 입력·보안 기능·예외·데이터·코드·캡슐화·API 범주가 있다. 설계 활동 초안과 범위 비교가 필요하다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M25",
+      "candidateConceptRef": "C15",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "정보시스템 구축관리",
+        "majorRaw": "2. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "2. 입력데이터 검증 및 표현",
+        "pdfPhysicalPages": [
+          8
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 18
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "원문 검증 및 표현이 입력값 검증 초안보다 넓을 수 있다. 출력 표현까지 이 개념으로 흡수하지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M26",
+      "candidateConceptRef": "C16",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스 구축",
+        "majorRaw": "1. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "3. 사용자 정의 함수",
+        "pdfPhysicalPages": [
+          4
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 4,
+            "row": 10
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "스칼라로 한정하지 않은 필기 표현이다. 실기의 단일 값 반환보다 넓을 가능성을 유지한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M27",
+      "candidateConceptRef": "C01",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 현행 시스템 분석하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          11,
+          12
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "실기의 현행 시스템 분석 근거는 양 판에 남는다. 필기 구판 항목 부재와 구분한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M28",
+      "candidateConceptRef": "C02",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "2. 요구사항 확인하기",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          12
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "검증 기준·절차와 영향 검토가 있는 실기 세부항목. 정의 전체와 동일 범위는 미판정.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M29",
+      "candidateConceptRef": "C03",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "3. 분석모델 확인하기",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          12
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "모델 확인·영향·타당성과 보완 의견의 문맥. 필기 도구 범위와 각각 비교해야 한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M30",
+      "candidateConceptRef": "C08",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "8. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          20
+        ],
+        "locatorScope": "PERFORMANCE_CRITERION"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "SQL 명령을 담는 프로시저와 호출문의 명시적 근거다. P.2 데이터 접근 루틴 전체와 자동 동일시하지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M31",
+      "candidateConceptRef": "C14",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "9. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          21
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "보안 요구·설계 외에 구현 환경과 일정 계획도 포함하는 원문이다. 분할 가능성을 검토한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M32",
+      "candidateConceptRef": "C16",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "8. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          20
+        ],
+        "locatorScope": "PERFORMANCE_CRITERION"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "단일 값 반환 문맥이다. 구판 작성할 / 신판 작성ㄴ할 표기 차이와 교정 의도 미검증을 보존한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M33",
+      "candidateConceptRef": "C01",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 현행 시스템 분석하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          10,
+          11
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "실기의 현행 시스템 분석 근거는 양 판에 남는다. 필기 구판 항목 부재와 구분한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M34",
+      "candidateConceptRef": "C02",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "2. 요구사항 확인하기",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          11
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "검증 기준·절차와 영향 검토가 있는 실기 세부항목. 정의 전체와 동일 범위는 미판정.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M35",
+      "candidateConceptRef": "C03",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "3. 분석모델 확인하기",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          11
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "모델 확인·영향·타당성과 보완 의견의 문맥. 필기 도구 범위와 각각 비교해야 한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M36",
+      "candidateConceptRef": "C08",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "8. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          19
+        ],
+        "locatorScope": "PERFORMANCE_CRITERION"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "SQL 명령을 담는 프로시저와 호출문의 명시적 근거다. P.2 데이터 접근 루틴 전체와 자동 동일시하지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M37",
+      "candidateConceptRef": "C14",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "9. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          20
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "보안 요구·설계 외에 구현 환경과 일정 계획도 포함하는 원문이다. 분할 가능성을 검토한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateId": "M38",
+      "candidateConceptRef": "C16",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "8. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          19
+        ],
+        "locatorScope": "PERFORMANCE_CRITERION"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "단일 값 반환 문맥이다. 구판 작성할 / 신판 작성ㄴ할 표기 차이와 교정 의도 미검증을 보존한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "conceptRelationCandidates": [
+    {
+      "relationCandidateId": "R01",
+      "sourceCandidateRef": "C05",
+      "targetCandidateRef": "C04",
+      "proposedRelationType": "broader",
+      "state": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rationale": "스택을 자료구조의 구체 유형으로 분류하는 초안."
+    },
+    {
+      "relationCandidateId": "R02",
+      "sourceCandidateRef": "C06",
+      "targetCandidateRef": "C04",
+      "proposedRelationType": "broader",
+      "state": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rationale": "FIFO 큐를 자료구조의 구체 유형으로 분류하는 초안."
+    },
+    {
+      "relationCandidateId": "R03",
+      "sourceCandidateRef": "C07",
+      "targetCandidateRef": "C04",
+      "proposedRelationType": "broader",
+      "state": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rationale": "리스트를 자료구조의 구체 유형으로 분류하는 초안."
+    },
+    {
+      "relationCandidateId": "R04",
+      "sourceCandidateRef": "C10",
+      "targetCandidateRef": "C11",
+      "proposedRelationType": "related",
+      "state": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rationale": "관계형 모델과 모델링 활동은 연관되지만 같은 개념은 아니다."
+    },
+    {
+      "relationCandidateId": "R05",
+      "sourceCandidateRef": "C14",
+      "targetCandidateRef": "C15",
+      "proposedRelationType": "related",
+      "state": "PROPOSED",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "rationale": "입력값 검증은 보안 설계에서 다룰 수 있으나 두 개념의 동등성은 아니다."
+    }
+  ]
+}
