@@ -151,3 +151,19 @@ npm run test:assessment-answer-check
 ```
 
 These are additions to the synthetic practice flow. Server ownership, source/body validation, current canonical/rights checks, DTO V1, immutable results, SYNTHETIC/UNKNOWN/PROPOSED/HOLD, dependencies and the no-release boundary remain unchanged.
+
+
+## Retrying an initial exam lookup
+
+An initial owned-attempt lookup could fail transiently while its local draft remained intact, but the exam chooser offered no in-place retry: a refresh was needed to try restoration again. This was a recovery-flow availability gap; no unauthorized read or grading bypass was demonstrated. The chooser and pre-start screen now retain a separate restoration notice with an explicit retry action. Each retry reruns the owned server GET and existing current eligibility checks; it does not create an attempt, post answers or infer a server result from storage. A successful in-progress read restores the saved draft; a submitted read opens the immutable server result and applies retained history once. The original creation time/practice deadline and server TTL are unchanged.
+
+Pending recovery shows the existing loading state. A failed retry retains the exact active ID/draft and remains available. The existing abort guard ignores a late response after unmount. Starting a fresh demo still begins with empty answers and clears the restoration notice only after successful creation. A 404/503 response continues to reveal no local questions/results; those initial-rejection behaviors already passed before this fix and received test coverage rather than a new authorization fix.
+
+Six component cases cover transient failure followed by in-progress/submitted recovery, repeated server failure followed by success, an aborted late result and initial 404/503 rejection. Four failed on the old missing-retry UI; two rejection cases already passed. A separate two-group Production browser suite aborts an initial real owned lookup after saving two answers, retries via keyboard, confirms the same attempt/draft and original remaining time, and verifies one timer submission at the original deadline. A browser with a copied active ID/draft but no access cookie receives 404 on both initial and retry reads, writes no learning history and leaves the owner's attempt in progress. Responsive 320/375/1440px layouts, Axe, screenshots, logs and source hashes are retained in CI. Completed local locale/grading matrices were not repeated.
+
+```sh
+npm test -- --run tests/demo-resume.test.tsx
+npm run test:assessment-resume
+```
+
+Ownership cookies, POST source/body checks, current canonical/rights validation, DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD, dependencies and the no-release boundary remain unchanged.

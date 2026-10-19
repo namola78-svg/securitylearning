@@ -134,6 +134,22 @@ jobs:
           BROWSER_MODE: production
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Production synthetic exam restoration (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:assessment-resume
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain synthetic exam restoration evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-resume-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-resume-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Retain synthetic answer check evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

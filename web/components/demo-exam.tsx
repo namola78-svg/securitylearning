@@ -20,6 +20,8 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const [busy, setBusy] = useState(false);
   const [recovering, setRecovering] = useState(true);
   const [error, setError] = useState("");
+  const [recoveryError, setRecoveryError] = useState("");
+  const [recoveryVersion, setRecoveryVersion] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [checking, setChecking] = useState(false);
   const [draftSaved, setDraftSaved] = useState(true);
@@ -46,12 +48,12 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
           setSelectedId(restored.assessmentId); setAttempt(restored); setAnswers(readDemoAnswers(restored));
         }
       } catch (cause) {
-        if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "데모를 복구하지 못했습니다.");
+        if (!controller.signal.aborted) setRecoveryError(cause instanceof Error ? cause.message : "데모를 복구하지 못했습니다.");
       } finally { if (!controller.signal.aborted) setRecovering(false); }
     }
     void recover();
     return () => controller.abort();
-  }, [router]);
+  }, [router, recoveryVersion]);
   useEffect(() => {
     if (!attempt) return;
     function tick() {
@@ -79,7 +81,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
         throw new Error("검증된 합성 문항 집합과 데모 구성이 일치하지 않습니다.");
       }
       const old = activeDemoId(); if (old) forgetDemo(old);
-      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setAttempt(created);
+      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setRecoveryError(""); setAttempt(created);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }
     finally { setBusy(false); }
   }
@@ -103,13 +105,21 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     delete next[attempt.items[index].itemId];
     setAnswers(next); setDraftSaved(rememberDemoAnswers(attempt.attemptId, next));
   }
+  function retryRecovery() {
+    setRecovering(true); setRecoveryError(""); setError(""); setRecoveryVersion(value => value + 1);
+  }
+  const recoveryNotice = recoveryError ? <section className="demo-recovery-notice" aria-labelledby={`${checkId}-recovery-title`}>
+    <h2 id={`${checkId}-recovery-title`}>저장된 시도 복구</h2><p role="alert">{recoveryError}</p>
+    <Button variant="secondary" onClick={retryRecovery}>저장된 시도 다시 확인</Button>
+    <p className="muted small">기존 답안을 이어가려면 다시 확인하세요. 새 데모는 빈 답안으로 시작합니다.</p>
+  </section> : null;
   const alert = error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
   if (recovering) return <p>이 탭의 데모 기록을 확인하고 있습니다…</p>;
-  if (!selectedId) return <div className="exam-picker">{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2>연습 유형을 선택하세요</h2>
+  if (!selectedId) return <div className="exam-picker">{recoveryNotice}{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2>연습 유형을 선택하세요</h2>
     <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); }}>
       <span className="exam-choice-icon icon-[lucide--clipboard-list]" aria-hidden="true"/><span><strong>{exam.title}</strong><small>{exam.label} · {exam.questions}문항 · {exam.duration}분 · DEMO ONLY</small></span>
     </button>)}</div><p className="muted small">합성 문항을 반복 사용하는 연습입니다. 실제 시험 체계와 무관합니다.</p></div>;
-  if (!attempt) return <div className="exam-start" aria-busy={busy}>{alert}<h2>{selected?.title}</h2>
+  if (!attempt) return <div className="exam-start" aria-busy={busy}>{recoveryNotice}{alert}<h2>{selected?.title}</h2>
     <p>서버가 합성 데모를 채점합니다. 시도와 결과는 30분 뒤 만료되며 서버 재시작 시 사라집니다.</p>
     <div className="exam-facts"><span>문제 <strong>{selected?.questions}문항</strong></span><span>시간 <strong>{selected?.duration}분</strong></span><span>기록 <strong>이 브라우저의 데모</strong></span></div>
     <div className="row-actions exam-start-actions"><Button variant="secondary" disabled={busy} onClick={() => setSelectedId("")}>다른 시험 선택</Button><Button onClick={start} disabled={busy}>{busy ? "준비 중…" : "데모 시작"}</Button></div>

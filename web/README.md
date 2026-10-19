@@ -69,6 +69,7 @@ npm run test:assessment-tabs
 npm run test:assessment-history
 npm run test:assessment-review
 npm run test:assessment-answer-check
+npm run test:assessment-resume
 ```
 
 `test:http`, `test:locale-browser`, `test:browser:ci` and the assessment runners start and stop their own loopback server on an available port. They default to Production mode and require the existing build. `test:browser` is the separate direct UI script: it requires an already running local server and accepts `BASE_URL`; the owned runners choose their own URL.
@@ -81,7 +82,7 @@ Browser JSON reports, logs and screenshots are written beneath `web/test-results
 
 1. Open `/exams`, select a synthetic practice exam and start it. Choose some answers and leave others unanswered.
 2. Open **답안 점검**, navigate among original item numbers and use **선택 지우기**. This checks response status only; it does not grade or submit.
-3. Reload in the same tab to recover a saved draft when sessionStorage is available. If a write is denied, the latest in-memory change remains usable but may be lost on reload.
+3. Reload in the same tab to recover a saved draft when sessionStorage is available. After a failed server lookup, use **저장된 시도 다시 확인** to retry the same owned attempt; its original practice countdown continues. If a write is denied, the latest in-memory change remains usable but may be lost on reload.
 4. Submit, inspect correct/incorrect/unanswered server results, then filter the review list. Repeated questions remain separate occurrences.
 5. Use an eligible **새 시도로 다시 풀기** link for an empty fresh quiz. Reopening the earlier result must preserve its submitted answers.
 6. Reopen a submitted result from the recent list on `/exams`. Copying local history to a browser without that attempt's access cookie must not grant access.
