@@ -54,6 +54,20 @@ jobs:
         id: build
         run: npm run build -- --webpack
 
+      - name: Production request body lifecycle (loopback)
+        run: node scripts/verify-demo-body-lifecycle.mjs
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain request body lifecycle evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: body-lifecycle-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/lifecycle-review/
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Production HTTP regression (loopback)
         run: npm run test:http
         env:

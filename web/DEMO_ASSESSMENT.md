@@ -184,3 +184,28 @@ RESUME_CASE=position npm run test:assessment-resume
 ```
 
 The selector accepts only `all` or `position`; CI rejects filtered selection. Completed local locale/grading matrices were not repeated. Server ownership, canonical/rights checks, DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD and release boundaries are unchanged.
+
+
+## Server request body lifecycle
+
+The two JSON mutation handlers retain same-origin validation and the 4096-byte limit, and now bound body reading to **10 seconds total from reader acquisition**, independently of the client's 15-second request/response timeout. Receiving another chunk does not reset this deadline. This is a body-read limit, not an overall connection, header, routing or grading deadline.
+
+A stalled/slow body returns `408 BODY_READ_TIMEOUT`; an observed request abort returns `400 REQUEST_ABORTED` when a response can still be delivered. Both paths leave the attempt store untouched. A transport already disconnected cannot receive an error response; a completed submission is not rolled back by a later client abort. Stream errors retain `400 INVALID_JSON`, and oversize data retains `413 BODY_TOO_LARGE`.
+
+Every acquired reader releases its lock and removes its timer and abort listener on completion or failure. Failed reads request source cancellation without awaiting it, handling rejection locally. A pending source cancellation cannot hold up an error response, although the application cannot force arbitrary custom source cleanup to complete. The Node adapter may close an interrupted transport before an error is delivered.
+
+Next.js 16.4.0's Node adapter propagates premature response close through an AbortSignal. Node also errors incomplete/disconnected incoming request streams. Actual disconnection and fetch cancellation released the old handler in loopback testing; the missing application deadline did not establish a service-denial exploit. Node 24's HTTP defaults (`requestTimeout=300000`, `headersTimeout=60000`, `timeout=0`, `connectionsCheckingInterval=30000`) provide a separate, much longer receiving boundary. Header and post-response keep-alive timeouts do not replace a body-read deadline. `maxDuration` is deployment-platform metadata, not a standalone body cancellation mechanism.
+
+Focused regression commands (after the existing locked install):
+
+```sh
+npx --no-install vitest run tests/demo-body-lifecycle.test.ts
+npm run build -- --webpack
+node scripts/verify-demo-body-lifecycle.mjs
+```
+
+The 12 route cases cover partial-body stalls, total deadlines under trickling, independent abort signals, already-aborted bodies, EOF/abort ordering, exact 4096-byte success, source errors, and pending/rejected cancellation cleanup. They observe store calls only to prove interrupted reads do not create or submit; existing ownership and grading tests are reused unchanged.
+
+The loopback harness runs a test-only custom Next Production server to observe handler return alongside TCP events, without adding product diagnostics. It checks three stalled/trickled create/submit requests, TCP reset, premature EOF, real fetch abort, subsequent healthy creation, and an accelerated Node-only receiving-timeout control. Node's five-minute default is inspected, not waited out. `--baseline` observes the original handler for 11.5 seconds and expects the first three requests to remain pending; it is for reproducing the pre-patch source only. CI runs the patched harness and retains its JSON evidence for seven days. No public server, deployment or database is involved.
+
+References: [Node HTTP server timeouts](https://nodejs.org/docs/latest-v24.x/api/http.html#serverrequesttimeout), [Next maxDuration](https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/maxDuration). The installed Next adapter and start-server sources were checked alongside these documents.

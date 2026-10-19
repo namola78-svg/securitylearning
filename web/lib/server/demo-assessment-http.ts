@@ -8,6 +8,8 @@ export const DEMO_SESSION_COOKIE = "securitylearning-demo-session";
 const attemptCookieName = (id: string) => `securitylearning-demo-attempt-${id}`;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const maxBodyBytes = 4096;
+// Total body-read deadline, independent of the client's 15-second request timeout.
+const bodyReadTimeoutMs = 10_000;
 const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow", "Vary": "Cookie" };
 function reply(value: unknown, status = 200) { return NextResponse.json(value, { status, headers }); }
 function failure(error: unknown) {
@@ -38,24 +40,45 @@ async function readBody(request: NextRequest): Promise<unknown> {
   if (length && (!/^\d+$/.test(length) || Number(length) > maxBodyBytes)) throw new DemoError(413, "BODY_TOO_LARGE");
   const reader = request.body?.getReader();
   if (!reader) throw new DemoError(400, "INVALID_JSON");
-  const chunks: Uint8Array[] = [];
-  let size = 0;
+  let completed = false;
+  let interrupt!: (error: DemoError) => void;
+  const interrupted = new Promise<never>((_resolve, reject) => { interrupt = reject; });
+  const abort = () => interrupt(new DemoError(400, "REQUEST_ABORTED"));
+  const timeout = setTimeout(() => interrupt(new DemoError(408, "BODY_READ_TIMEOUT")), bodyReadTimeoutMs);
+  request.signal.addEventListener("abort", abort, { once: true });
   try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > maxBodyBytes) { await reader.cancel(); throw new DemoError(413, "BODY_TOO_LARGE"); }
-      chunks.push(value);
-    }
-    const bytes = new Uint8Array(size);
-    let offset = 0;
-    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    // AbortSignal does not itself cancel an arbitrary Request body stream.
+    if (request.signal.aborted) throw new DemoError(400, "REQUEST_ABORTED");
+    const consume = async () => {
+      const chunks: Uint8Array[] = [];
+      let size = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > maxBodyBytes) throw new DemoError(413, "BODY_TOO_LARGE");
+        chunks.push(value);
+      }
+      const bytes = new Uint8Array(size);
+      let offset = 0;
+      for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+      return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    };
+    const body = await Promise.race([consume(), interrupted]);
+    if (request.signal.aborted) throw new DemoError(400, "REQUEST_ABORTED");
+    completed = true;
+    return body;
   } catch (error) {
     if (error instanceof DemoError) throw error;
     throw new DemoError(400, "INVALID_JSON");
-  } finally { reader.releaseLock(); }
+  } finally {
+    clearTimeout(timeout);
+    request.signal.removeEventListener("abort", abort);
+    // Cancel pending reads, but never let slow/rejected source cleanup hold the response.
+    // In the Node adapter this may close the transport before an error can be delivered.
+    if (!completed) void reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
 }
 export async function createAttempt(request: NextRequest) {
   try {
