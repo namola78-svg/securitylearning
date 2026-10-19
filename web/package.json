@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:http": "node --test scripts/verify-http.mjs",
     "test:browser": "node scripts/verify-browser.mjs"
   },
   "dependencies": {
