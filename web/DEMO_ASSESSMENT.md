@@ -135,3 +135,19 @@ npm run test:assessment-review
 ```
 
 Canonical DTO V1, access cookies, POST source validation, current rights/manifest checks, SYNTHETIC/HOLD metadata, dependencies, and release boundaries are unchanged.
+
+
+## Optional in-progress answer checking
+
+The exam toolbar now opens an optional, inline answer-check panel with answered/unanswered counts and one navigation button per original item. Choice zero counts as answered, repeated canonical questions retain distinct item IDs, and the panel never grades, reveals answer keys or changes local learning history. Selecting an item leaves the panel open and updates the current-item indication. Closing it returns to the unchanged exam controls; the existing explicit submission and practice-timer behavior remain available.
+
+A selected answer can be cleared back to unanswered. Only that item is removed from the in-memory and available sessionStorage draft; a later manual or timer submission sends an explicit null through the existing server grading API. Checking, clearing and item navigation are disabled while a submission is pending. A failed draft write retains usable in-memory choices and shows an explicit refresh-risk message instead of promising recovery of the latest change. An older saved draft can remain after a denied write; refreshing cannot preserve unsaved changes. This is display/persistence feedback, not a new persistence or server-identity guarantee.
+
+Seven new component cases cover zero-valued choices, original/repeated-item navigation, clearing only the current item, same-attempt remount recovery, the exact manual null payload, denied writes, pending-submission controls and the all-answered/close state. The existing timer-zero component case was rerun because this change affects its draft input. Other completed local locale/grading matrices were not repeated. A separate two-group Production browser suite performs actual checking/clearing/reload/manual submission, then denies writes after saving a choice and verifies timer zero submits the latest cleared in-memory draft once rather than restoring the stale stored choice. Keyboard operation, 320/375/1440px layouts, Axe, logs, screenshots and source hashes are retained in CI.
+
+```sh
+npm test -- --run tests/demo-answer-check.test.tsx
+npm run test:assessment-answer-check
+```
+
+These are additions to the synthetic practice flow. Server ownership, source/body validation, current canonical/rights checks, DTO V1, immutable results, SYNTHETIC/UNKNOWN/PROPOSED/HOLD, dependencies and the no-release boundary remain unchanged.

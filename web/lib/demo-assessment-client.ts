@@ -72,5 +72,6 @@ export function readDemoAnswers(attempt: DemoAttempt): Record<string, number> {
   } catch { return {}; }
 }
 export function rememberDemoAnswers(attemptId: string, answers: Record<string, number>) {
-  try { sessionStorage.setItem(draftKey(attemptId), JSON.stringify(answers)); } catch { /* In-memory answers remain usable. */ }
+  try { sessionStorage.setItem(draftKey(attemptId), JSON.stringify(answers)); return true; }
+  catch { return false; /* In-memory answers remain usable; callers can explain refresh limitations. */ }
 }

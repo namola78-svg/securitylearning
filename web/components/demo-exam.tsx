@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,9 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const [recovering, setRecovering] = useState(true);
   const [error, setError] = useState("");
   const [seconds, setSeconds] = useState(0);
+  const [checking, setChecking] = useState(false);
+  const [draftSaved, setDraftSaved] = useState(true);
+  const checkId = useId();
   const submitting = useRef(false);
   const attemptedTimeout = useRef<string | null>(null);
   const selected = exams.find(exam => exam.id === selectedId);
@@ -76,7 +79,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
         throw new Error("검증된 합성 문항 집합과 데모 구성이 일치하지 않습니다.");
       }
       const old = activeDemoId(); if (old) forgetDemo(old);
-      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setAttempt(created);
+      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setAttempt(created);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }
     finally { setBusy(false); }
   }
@@ -90,9 +93,15 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     finally { submitting.current = false; setBusy(false); }
   }
   function choose(choice: number) {
-    if (!attempt) return;
+    if (!attempt || busy || submitting.current) return;
     const next = { ...answers, [attempt.items[index].itemId]: choice };
-    setAnswers(next); rememberDemoAnswers(attempt.attemptId, next);
+    setAnswers(next); setDraftSaved(rememberDemoAnswers(attempt.attemptId, next));
+  }
+  function clearChoice() {
+    if (!attempt || busy || submitting.current) return;
+    const next = { ...answers };
+    delete next[attempt.items[index].itemId];
+    setAnswers(next); setDraftSaved(rememberDemoAnswers(attempt.attemptId, next));
   }
   const alert = error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
   if (recovering) return <p>이 탭의 데모 기록을 확인하고 있습니다…</p>;
@@ -107,16 +116,26 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   </div>;
   const item = attempt.items[index];
   if (!item || !canonicalQuestions.some(question => question.id === item.canonicalQuestionId)) return <p role="alert">검증된 합성 문항을 사용할 수 없습니다.</p>;
+  const answered = attempt.items.filter(entry => answers[entry.itemId] !== undefined).length;
+  const unanswered = attempt.items.length - answered;
   return <div className="quiz-panel" data-canonical-question={item.canonicalQuestionId} aria-busy={busy}>{alert}
-    <div className="exam-toolbar"><span>문제 {index + 1} / {attempt.items.length}</span><span className="timer">남은 시간 {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span><Button variant="secondary" disabled={busy} onClick={submit}>시험 제출</Button></div>
+    <div className="exam-toolbar"><span>문제 {index + 1} / {attempt.items.length}</span><span className="timer">남은 시간 {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span><div className="exam-toolbar-actions"><Button variant="secondary" disabled={busy} aria-expanded={checking} aria-controls={checking ? checkId : undefined} onClick={() => setChecking(value => !value)}>{checking ? "점검 닫기" : "답안 점검"}</Button><Button variant="secondary" disabled={busy} onClick={submit}>시험 제출</Button></div></div>
+    <p className="exam-progress muted small" aria-live="polite" aria-atomic="true">응답 {answered} / {attempt.items.length} · 미응답 {unanswered}</p>
+    {checking && <section className="exam-answer-check" id={checkId} aria-labelledby={`${checkId}-title`}>
+      <h2 id={`${checkId}-title`}>제출 전 답안 점검</h2><p className="muted small">응답 여부를 확인하고 문항으로 이동하세요. 답안은 제출 전까지 바꿀 수 있으며 미응답 문항도 제출할 수 있습니다.</p>
+      {unanswered === 0 && <p className="muted small">미응답 문항이 없습니다.</p>}
+      <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}`} onClick={() => setIndex(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}</Button>)}</div>
+    </section>}
     <h2 className="question-title">{item.prompt}</h2>
     <fieldset className="options" disabled={busy}><legend className="sr-only">답을 선택하세요</legend>{item.options.map((option, choice) => <label key={choice} className={`option ${answers[item.itemId] === choice ? "selected" : ""}`}>
       <input type="radio" name={item.itemId} checked={answers[item.itemId] === choice} onChange={() => choose(choice)}/><span className="option-index">{String.fromCharCode(65 + choice)}</span><span>{option}</span>
     </label>)}</fieldset>
-    <p className="muted small">미응답 문항도 제출할 수 있습니다. 새로고침하면 이 탭에 저장된 답안을 복구합니다.</p>
+    <div className="row-actions"><Button variant="secondary" disabled={busy || answers[item.itemId] === undefined} onClick={clearChoice}>선택 지우기</Button></div>
+    {!draftSaved && <p className="muted small" role="status">이 탭의 답안은 유지됩니다. 브라우저 저장을 확인할 수 없어 새로고침하면 마지막 변경을 잃을 수 있습니다.</p>}
+    <p className="muted small">미응답 문항도 제출할 수 있습니다. {draftSaved ? "새로고침하면 이 탭에 저장된 답안을 복구합니다." : "현재 탭에서 계속 풀거나 답안을 제출할 수 있습니다."}</p>
     <div className="exam-bottom"><div className="question-jump" aria-label="문제 이동">{attempt.items.map((item, number) => <button key={item.itemId} disabled={busy} aria-current={index === number ? "step" : undefined} className={index === number ? "current" : answers[item.itemId] !== undefined ? "answered" : ""} onClick={() => setIndex(number)} aria-label={`${number + 1}번 문제로 이동`}>{number + 1}</button>)}</div>
       <div className="row-actions"><Button variant="secondary" disabled={index === 0 || busy} onClick={() => setIndex(index - 1)}>이전</Button><Button disabled={busy} onClick={() => index === attempt.items.length - 1 ? void submit() : setIndex(index + 1)}>{index === attempt.items.length - 1 ? "결과 보기" : "다음"}</Button></div>
     </div>
-    <div className="row-actions"><Button variant="secondary" disabled={busy} onClick={() => { forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0); setError(""); }}>이 시도 나가기</Button></div>
+    <div className="row-actions"><Button variant="secondary" disabled={busy} onClick={() => { forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setError(""); }}>이 시도 나가기</Button></div>
   </div>;
 }
