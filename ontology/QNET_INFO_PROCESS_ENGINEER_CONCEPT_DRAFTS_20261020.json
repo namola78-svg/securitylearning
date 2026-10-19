@@ -122,7 +122,10 @@
       "scopeLimit": "실행계획과 추정 비용의 사례다. 추정 비용을 실측 시간으로 취급하지 않는다.",
       "checkedOn": "2026-10-20",
       "rightsStatus": "UNKNOWN",
-      "publicationDecision": "HOLD"
+      "publicationDecision": "HOLD",
+      "additionalInspectedPinpoints": [
+        "14.1.2 EXPLAIN ANALYZE: actual rows/time vs arbitrary-unit cost estimates"
+      ]
     },
     {
       "basisId": "B08",
@@ -197,6 +200,63 @@
       "pinpoint": "RETURNS rettype; SETOF; RETURNS TABLE",
       "inspectionStatus": "BODY_READ",
       "scopeLimit": "반환 형식의 제품별 사례다. 스칼라를 집합·테이블 반환까지 확대하지 않는다. Q-net의 PostgreSQL 지정을 의미하지 않는다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B15",
+      "title": "NASA Systems Engineering Handbook: 4.1 Stakeholder Expectations Definition",
+      "url": "https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/",
+      "pinpoint": "4.1.1.2.2 Understand Stakeholder Expectations; existing-system constraints paragraph",
+      "inspectionStatus": "BODY_EXCERPT_READ",
+      "scopeLimit": "기존 시스템과 외부 인터페이스를 제약으로 고려하는 부분만 뒷받침한다. 현행 시스템 분석 전체나 Q-net의 플랫폼·DBMS·비즈니스 융합 분석 전체의 정의가 아니다.",
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B16",
+      "title": "E. F. Codd (1970), A Relational Model of Data for Large Shared Data Banks",
+      "url": "https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf",
+      "pinpoint": "1.3 A Relational View of Data; printed pp.379–380 / PDF physical pp.3–4",
+      "inspectionStatus": "BODY_EXCERPT_READ",
+      "scopeLimit": "원 연구논문을 대학 호스팅 사본으로 읽었다. 관계의 튜플 집합 의미·행 순서·표현과 모델의 구분을 대조했다. 현대 SQL의 중복·NULL 의미나 무결성 제약 전체까지 검증하지 않았다.",
+      "publicationMetadata": {
+        "author": "E. F. Codd",
+        "venue": "Communications of the ACM",
+        "volume": 13,
+        "issue": 6,
+        "date": "1970-06",
+        "pages": "377–387",
+        "doi": "10.1145/362384.362685",
+        "hostRole": "UNIVERSITY_HOSTED_RESEARCH_PAPER_COPY",
+        "pdfPhysicalPages": 11
+      },
+      "checkedOn": "2026-10-20",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "basisId": "B17",
+      "title": "Peter Pin-Shan Chen (1976), The Entity-Relationship Model—Toward a Unified View of Data (first 5 pages)",
+      "url": "https://bit.csc.lsu.edu/~chen/pdf/erd-5-pages.pdf",
+      "pinpoint": "2.1 Multilevel Views of Data; 2.2–2.2.3; printed pp.10–12 / PDF physical pp.2–4",
+      "inspectionStatus": "PARTIAL_DOCUMENT_BODY_EXCERPT_READ",
+      "scopeLimit": "저자 공개 목록이 제공한 앞 5쪽(인쇄 pp.9–13)만 접근했다. 전체 논문은 pp.9–36이다. 개체·관계·속성과 표현 수준의 구분에 한해 참고하며 전체 설계 방법·정규화·품질 검증은 미검증이다.",
+      "publicationMetadata": {
+        "author": "Peter Pin-Shan Chen",
+        "venue": "ACM Transactions on Database Systems",
+        "volume": 1,
+        "issue": 1,
+        "date": "1976-03",
+        "fullPaperPages": "9–36",
+        "availableExcerptPages": "9–13",
+        "doi": "10.1145/320434.320440",
+        "discoveryUrl": "https://bit.csc.lsu.edu/~chen/papers.html",
+        "hostRole": "AUTHOR_PUBLICATION_LIST_EXCERPT",
+        "pdfPhysicalPages": 5
+      },
       "checkedOn": "2026-10-20",
       "rightsStatus": "UNKNOWN",
       "publicationDecision": "HOLD"
@@ -2114,6 +2174,562 @@
       "expertReviewer": null,
       "expertDecision": null,
       "rationale": "입력값 검증은 보안 설계에서 다룰 수 있으나 두 개념의 동등성은 아니다."
+    }
+  ],
+  "editorialReviewRounds": [
+    {
+      "reviewRoundId": "editorial-20261020-02",
+      "baselineCommit": "c125596aee55f0ac4ef295a4e592b9a56b9c7bf3",
+      "checkedOn": "2026-10-20",
+      "reviewMethod": "AI_EDITORIAL_ANALYSIS_NOT_HUMAN_EXPERT_APPROVAL",
+      "records": [
+        {
+          "candidateRef": "C01",
+          "editorialRecommendation": "근거 부족 유지",
+          "reason": "B15는 기존 시스템·인터페이스 제약을 다룬다. 현재 기능·환경 조사 전부와 비즈니스 융합 분석을 정의하지는 않는다.",
+          "recommendedNextStep": "실기 현황·목표 기술 범위를 나누는지 검토하고 구판 필기 6개 하위 범주별 근거를 보강한다.",
+          "additionalBasisIds": [
+            "B15"
+          ],
+          "mappingCandidateRefs": [
+            "M01",
+            "M27",
+            "M33"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C02",
+          "editorialRecommendation": "정의 유지·연결 범위 재검토",
+          "reason": "요구사항을 검토하는 활동의 정의와 필기 요구분석·UML·애자일 전체는 범위가 다를 수 있다.",
+          "recommendedNextStep": "실기 확인하기의 검토 활동과 필기의 기법 지식에 각각 별도 관계를 판정한다. 상위 제목 일치로 동일 범위를 채택하지 않는다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M02",
+            "M17",
+            "M28",
+            "M34"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C03",
+          "editorialRecommendation": "정의 유지·연결 범위 재검토",
+          "reason": "B05 §2.6은 모델이 요구 분석에 쓰인다는 근거다. 모델 검토의 타당성 조사·도구 숙련 전체를 확립하지 않는다.",
+          "recommendedNextStep": "실기 확인·영향·의견 제시와 필기 기법·도구를 분리 비교하고 부족한 기술 근거를 추가한다.",
+          "additionalBasisIds": [
+            "B05"
+          ],
+          "mappingCandidateRefs": [
+            "M03",
+            "M18",
+            "M29",
+            "M35"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C04",
+          "editorialRecommendation": "정의 유지·연결 범위 재검토",
+          "reason": "자료구조의 일반 정의와 구판의 스택·큐·리스트 명시 및 신판의 단일 표현을 구분할 수 있다.",
+          "recommendedNextStep": "C05~C07의 신판 매핑을 자동 생성하지 않는다. 상위 개념을 채택해도 하위 출제범위는 별도 판정한다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M04",
+            "M19"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C05",
+          "editorialRecommendation": "정의 유지 제안",
+          "reason": "LIFO 동작과 특정 구현을 구분한 범위가 초안 내부에서 일관된다.",
+          "recommendedNextStep": "추상 자료형의 연산·공백 상태 처리 깊이를 사람 검토자가 정한다. 신판 연결은 추가하지 않는다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M05"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C06",
+          "editorialRecommendation": "정의 유지 제안",
+          "reason": "FIFO 동작을 우선순위 큐·덱·메시지 브로커와 구분했다.",
+          "recommendedNextStep": "FIFO 일반 개념과 구현 변형을 분리할 필요를 검토한다. 신판 연결은 추가하지 않는다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M06"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C07",
+          "editorialRecommendation": "정의 유지·연결 범위 재검토",
+          "reason": "리스트는 연결 리스트에 한정되지 않지만 원문의 리스트 등은 열린 범위다.",
+          "recommendedNextStep": "등의 나머지 범위를 추정하지 않고 개별 구현 개념과 공식 항목 범위를 따로 검토한다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M07"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C08",
+          "editorialRecommendation": "범위 대안 검토",
+          "reason": "DBMS 프로시저 정의는 실기 SQL 문맥에 맞는 후보이나 구판 필기의 프로시저가 애플리케이션 데이터 접근 루틴까지 뜻하는지 미판정이다.",
+          "recommendedNextStep": "BR03의 두 경계를 대조한 뒤 M08과 M30/M36을 개별 판정한다. 프로시저 표기만으로 같은 뜻으로 묶지 않는다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M08",
+            "M30",
+            "M36"
+          ],
+          "boundaryProposalRefs": [
+            "BR03"
+          ],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C09",
+          "editorialRecommendation": "분할 검토",
+          "reason": "계획의 추정 비용 해석과 실행 성능의 실측은 서로 다른 증거·활동이다. B07 §14.1.2가 추정·실측의 구분을 뒷받침한다.",
+          "recommendedNextStep": "BR01 분할안을 검토하고 구판 쿼리 성능 측정의 M09를 어느 범위에 연결할지 새로 판정한다.",
+          "additionalBasisIds": [
+            "B07"
+          ],
+          "mappingCandidateRefs": [
+            "M09"
+          ],
+          "boundaryProposalRefs": [
+            "BR01"
+          ],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C10",
+          "editorialRecommendation": "정의 정밀화 제안",
+          "reason": "B16 §1.3에서 관계의 집합 의미와 행 순서 무관성을 대조했다. SQL 테이블과 수학적 관계를 그대로 동일시하면 안 된다.",
+          "recommendedNextStep": "아래 대체 정의와 기존 포함 범위(키·제약·연산)를 따로 검토한다. 추가 문헌이 모든 포함 범위를 검증한 것은 아니다.",
+          "additionalBasisIds": [
+            "B16"
+          ],
+          "mappingCandidateRefs": [
+            "M10",
+            "M20"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD",
+          "proposedReplacementDefinition": {
+            "revision": "draft-2-not-adopted",
+            "textKo": "데이터를 정의역에서 취한 값으로 이루어진 튜플의 집합인 관계들을 통해 표현하는 데이터 모델.",
+            "adopted": false
+          }
+        },
+        {
+          "candidateRef": "C11",
+          "editorialRecommendation": "분할 검토",
+          "reason": "C11은 개념 표현·논리 설계·정규화·품질 검토를 함께 담는다. B17은 개체·관계·속성과 표현 수준 일부만 뒷받침한다.",
+          "recommendedNextStep": "BR02의 개념적·논리적 모델링 구분을 검토한다. 정규화·품질 검증 범주는 별도 미결로 남기고 원문 세부항목 전체를 덮었다고 표시하지 않는다.",
+          "additionalBasisIds": [
+            "B17"
+          ],
+          "mappingCandidateRefs": [
+            "M11",
+            "M21"
+          ],
+          "boundaryProposalRefs": [
+            "BR02"
+          ],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C12",
+          "editorialRecommendation": "근거 부족 유지",
+          "reason": "GNU HTML/PDF·POSIX 본문 재시도에서도 본문을 읽지 못했다. GNU 저장소 본문 요청은 HTTP 503이었다. 검색 결과를 본문 검증으로 승격하지 않는다.",
+          "recommendedNextStep": "정상 확보된 공식 본문으로 정의·판·적용 셸 범위를 확인해야 한다. shell script/쉘 스크립트 별칭 승인은 별도다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M12",
+            "M22"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C13",
+          "editorialRecommendation": "정의 유지·연결 범위 재검토",
+          "reason": "OSI 정의 참고가 있어도 구판 네트워크 7 계층이 OSI라는 발행기관의 의도를 확정하지 못한다.",
+          "recommendedNextStep": "신판 OSI 표현과 구판 표현의 별칭·범위 동등성을 각각 판정하고 원문 표기를 보존한다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M13",
+            "M23"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C14",
+          "editorialRecommendation": "정의 유지·연결 범위 재검토",
+          "reason": "보안 설계 활동과 구현 환경 구축·일정 계획은 다른 산출물을 가진다. 실기 부모 항목 전체와 동일시하면 범위를 넓힌다.",
+          "recommendedNextStep": "실기 보안 요구·설계 수행기준으로 더 좁힐지 검토하고 환경·계획 항목은 별도 미결로 유지한다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M14",
+            "M24",
+            "M31",
+            "M37"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C15",
+          "editorialRecommendation": "정의 유지·연결 범위 재검토",
+          "reason": "입력값 검증은 출력 인코딩·인가와 구분된다. Q-net의 표현이라는 단어가 정확히 무엇을 포함하는지는 미검증이다.",
+          "recommendedNextStep": "원문의 검증 및 표현 전체를 C15에 대입하지 않는다. 표현을 곧바로 출력 인코딩으로 정의하거나 새 공식 연결을 만들지 않는다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M15",
+            "M25"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        },
+        {
+          "candidateRef": "C16",
+          "editorialRecommendation": "정의 유지·연결 범위 재검토",
+          "reason": "실기는 단일 값 반환 문맥이 명시되지만 필기 사용자 정의 함수는 그보다 넓을 수 있다.",
+          "recommendedNextStep": "M16/M26과 M32/M38을 개별 비교한다. 작성ㄴ할 교정 의도는 미검증으로 보존한다.",
+          "additionalBasisIds": [],
+          "mappingCandidateRefs": [
+            "M16",
+            "M26",
+            "M32",
+            "M38"
+          ],
+          "boundaryProposalRefs": [],
+          "reviewState": "PROPOSED",
+          "reviewMethod": "AI_EDITORIAL_ANALYSIS",
+          "humanExpertReviewer": null,
+          "humanExpertDecision": null,
+          "publicationDecision": "HOLD"
+        }
+      ],
+      "boundaryProposals": [
+        {
+          "proposalId": "BR01",
+          "kind": "SPLIT_PROPOSAL",
+          "candidateRef": "C09",
+          "decision": "UNDECIDED",
+          "mappingCandidateRefs": [
+            "M09"
+          ],
+          "relationCandidateRefs": [],
+          "rationale": "추정 계획을 해석하는 활동과 실행 결과를 측정하는 활동을 나누는 안이다. 서로 관련돼도 같은 수행 증거는 아니다.",
+          "options": [
+            {
+              "optionId": "BR01-A",
+              "labelKo": "쿼리 실행계획 분석",
+              "labelEn": "Query plan analysis",
+              "definitionKo": "쿼리의 계획 노드와 추정 비용·행 수를 해석하여 처리 방식과 비용 특성을 설명하는 활동.",
+              "includedScope": [
+                "노드와 추정치 해석",
+                "예상 처리 경로 설명"
+              ],
+              "excludedScope": [
+                "실측 시간을 추정 비용과 동일시",
+                "쿼리 변경·성능 향상 자체"
+              ],
+              "basisIds": [
+                "B07"
+              ],
+              "evidenceLimits": "PostgreSQL 18의 구현별 참고다. Q-net 성능 측정에 이 활동이 포함되는지는 미판정이다.",
+              "canonicalConceptId": null,
+              "state": "PROPOSED",
+              "humanExpertReviewer": null,
+              "humanExpertDecision": null,
+              "publicationDecision": "HOLD"
+            },
+            {
+              "optionId": "BR01-B",
+              "labelKo": "쿼리 실행 성능 측정",
+              "labelEn": "Query execution performance measurement",
+              "definitionKo": "정해진 데이터·환경·실행 조건에서 쿼리 실행의 시간과 처리량 등 관찰값을 수집하고 조건과 함께 기록하는 활동.",
+              "includedScope": [
+                "측정 조건과 관찰값 기록",
+                "추정치와 실측값 구분"
+              ],
+              "excludedScope": [
+                "계획의 추정 비용만을 실측으로 보고",
+                "측정 자체로 최적화 성공 단정"
+              ],
+              "basisIds": [
+                "B07"
+              ],
+              "evidenceLimits": "B07은 실행 시간·행 수의 제품별 사례를 뒷받침한다. 처리량 측정 방법·반복 통계·일반 벤치마크 설계는 추가 근거가 필요하다.",
+              "canonicalConceptId": null,
+              "state": "PROPOSED",
+              "humanExpertReviewer": null,
+              "humanExpertDecision": null,
+              "publicationDecision": "HOLD"
+            }
+          ],
+          "uncoveredSourceScopes": [
+            "M09의 성능 측정 전체 방법과 평가 깊이 미판정"
+          ],
+          "adopted": false
+        },
+        {
+          "proposalId": "BR02",
+          "kind": "SPLIT_PROPOSAL",
+          "candidateRef": "C11",
+          "decision": "UNDECIDED",
+          "mappingCandidateRefs": [
+            "M11",
+            "M21"
+          ],
+          "relationCandidateRefs": [
+            "R04"
+          ],
+          "rationale": "업무 의미 표현과 선택한 논리 모델로의 설계 활동을 구분하는 안이다. 두 단계가 항상 분리된 절차라는 주장은 아니다.",
+          "options": [
+            {
+              "optionId": "BR02-A",
+              "labelKo": "개념적 데이터 모델링",
+              "labelEn": "Conceptual data modeling",
+              "definitionKo": "업무에서 다룰 개체·관계·속성과 제약을 식별하여 저장 구현에 앞선 의미 구조로 표현하는 활동.",
+              "includedScope": [
+                "업무 개체·관계·속성 식별",
+                "업무 의미와 제약 정리"
+              ],
+              "excludedScope": [
+                "특정 DBMS DDL 구현",
+                "ER 모델이 모든 개념 모델이라는 가정"
+              ],
+              "basisIds": [
+                "B09",
+                "B17"
+              ],
+              "evidenceLimits": "B17 앞 5쪽은 개체·관계·속성과 표현 수준 일부를 뒷받침한다. 초안의 모든 제약 종류나 일반 방법론을 검증하지 않았다.",
+              "canonicalConceptId": null,
+              "state": "PROPOSED",
+              "humanExpertReviewer": null,
+              "humanExpertDecision": null,
+              "publicationDecision": "HOLD"
+            },
+            {
+              "optionId": "BR02-B",
+              "labelKo": "논리적 데이터 모델 설계",
+              "labelEn": "Logical data model design",
+              "definitionKo": "데이터 요구와 개념 표현을 선택한 논리 데이터 모델의 구조와 제약으로 조직하여 설계를 기술하는 활동.",
+              "includedScope": [
+                "논리 구조·제약 정의",
+                "요구와 설계의 대응 검토"
+              ],
+              "excludedScope": [
+                "관계형 모델만으로 보편 범위 한정",
+                "물리 저장·인덱스 구현 전체"
+              ],
+              "basisIds": [
+                "B09",
+                "B16",
+                "B17"
+              ],
+              "evidenceLimits": "세 문헌이 이 활동의 완전한 정의나 표준 절차를 직접 확립하지 않는다. 여러 표현 수준을 바탕으로 한 편집 합성이며 추가 기술 근거가 필요하다.",
+              "canonicalConceptId": null,
+              "state": "PROPOSED",
+              "humanExpertReviewer": null,
+              "humanExpertDecision": null,
+              "publicationDecision": "HOLD"
+            }
+          ],
+          "uncoveredSourceScopes": [
+            "원문 데이터모델 개념의 전체 범위",
+            "데이터베이스 정규화의 개별 기법",
+            "논리 데이터모델 품질검증의 전체 절차"
+          ],
+          "adopted": false
+        },
+        {
+          "proposalId": "BR03",
+          "kind": "SCOPE_ALTERNATIVES",
+          "candidateRef": "C08",
+          "decision": "UNDECIDED",
+          "mappingCandidateRefs": [
+            "M08",
+            "M30",
+            "M36"
+          ],
+          "relationCandidateRefs": [],
+          "rationale": "저장 프로시저로 한정하는 안과 애플리케이션 데이터 접근 루틴을 별도로 두는 안을 비교한다. 둘을 반드시 모두 채택하거나 배타적 유형으로 분류한다는 뜻은 아니다.",
+          "options": [
+            {
+              "optionId": "BR03-A",
+              "labelKo": "DBMS 저장 프로시저",
+              "labelEn": "DBMS stored procedure",
+              "definitionKo": "DBMS에 정의하고 호출하여 데이터베이스 작업의 절차를 수행하는 이름 있는 루틴.",
+              "includedScope": [
+                "DBMS 내부 정의·호출",
+                "매개변수와 본문"
+              ],
+              "excludedScope": [
+                "애플리케이션의 모든 데이터 접근 코드",
+                "모든 DBMS 호출·트랜잭션 규칙 일반화"
+              ],
+              "basisIds": [
+                "B06"
+              ],
+              "evidenceLimits": "C08과 겹치는 범위 대안이다. 새로운 중복 canonical 개념으로 만들지 않는다. 필기 프로시저 의미는 여전히 미판정이다.",
+              "canonicalConceptId": null,
+              "state": "PROPOSED",
+              "humanExpertReviewer": null,
+              "humanExpertDecision": null,
+              "publicationDecision": "HOLD"
+            },
+            {
+              "optionId": "BR03-B",
+              "labelKo": "애플리케이션 데이터 접근 루틴",
+              "labelEn": "Application data access routine",
+              "definitionKo": "애플리케이션에서 데이터 저장소와의 연결·읽기·쓰기 작업을 수행하도록 구성한 프로그램 루틴.",
+              "includedScope": [
+                "저장소 접근 작업 구성",
+                "읽기·쓰기 호출 경계"
+              ],
+              "excludedScope": [
+                "DBMS에 저장됐다는 가정",
+                "모든 비즈니스 로직",
+                "저장소 튜닝 전부"
+              ],
+              "basisIds": [],
+              "evidenceLimits": "Q-net 실기 P.2 문맥을 비교하기 위한 편집 정의다. 독립 기술 정의 근거는 아직 부족하고 공식 Concept 또는 출제범위로 채택하지 않았다.",
+              "canonicalConceptId": null,
+              "state": "PROPOSED",
+              "humanExpertReviewer": null,
+              "humanExpertDecision": null,
+              "publicationDecision": "HOLD"
+            }
+          ],
+          "uncoveredSourceScopes": [
+            "데이터 접근 루틴의 독립 기술 정의",
+            "필기 프로시저의 저장 위치·실행 주체"
+          ],
+          "adopted": false,
+          "contextOnlySourceLocators": [
+            {
+              "sourceId": "qnet-info-process-engineer-2026",
+              "examMode": "PRACTICAL",
+              "major": "2. 데이터 입출력 구현",
+              "detail": "3. 데이터 조작 프로시저 작성하기",
+              "pdfPhysicalPages": [
+                13,
+                14
+              ]
+            },
+            {
+              "sourceId": "qnet-info-process-engineer-2027-2029",
+              "examMode": "PRACTICAL",
+              "major": "2. 데이터 입출력 구현",
+              "detail": "3. 데이터 조작 프로시저 작성하기",
+              "pdfPhysicalPages": [
+                12,
+                13
+              ]
+            }
+          ]
+        }
+      ],
+      "failedRetrievalAttempts": [
+        {
+          "url": "https://www.gnu.org/s/bash/manual/bash.pdf",
+          "result": "FETCH_FAILED_NO_BODY"
+        },
+        {
+          "url": "https://ftp.gnu.org/old-gnu/Manuals/bash/html_chapter/bashref_3.html",
+          "result": "FETCH_FAILED_NO_BODY"
+        },
+        {
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html",
+          "result": "FETCH_FAILED_NO_BODY"
+        },
+        {
+          "url": "https://git.savannah.gnu.org/cgit/bash.git/plain/doc/bashref.texi?h=bash-5.3",
+          "result": "HTTP_503_NO_BODY"
+        }
+      ],
+      "canonicalWrites": 0,
+      "mappingPromotions": 0,
+      "humanExpertReviewer": null,
+      "humanExpertDecision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
     }
   ]
 }
