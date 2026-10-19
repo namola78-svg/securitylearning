@@ -15,7 +15,7 @@ const mode = process.env.BROWSER_MODE ?? "production";
 assert.ok(["production", "development"].includes(mode), "invalid BROWSER_MODE");
 const webDir = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
-const outputDir = new URL("../test-results/locale-browser/", import.meta.url);
+const outputDir = new URL(`../test-results/locale-browser/${mode}/`, import.meta.url);
 const evidence = { mode, javaScriptEnabled: false, requestedHead: process.env.SOURCE_HEAD ?? null, cases: [] };
 let server, browser, base, serverError;
 let serverLog = "";

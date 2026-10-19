@@ -57,19 +57,27 @@ jobs:
           HTTP_MODE: development
 
       - name: Install Chromium for native locale recovery
+        id: chromium
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: npx playwright install --with-deps chromium --only-shell
+        run: npx --no-install playwright install --with-deps chromium --only-shell
 
       - name: Production locale recovery with JavaScript disabled (loopback)
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: npm run test:locale-browser
         env:
           BROWSER_MODE: production
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Development locale recovery with JavaScript disabled (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:locale-browser
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
       - name: Retain locale browser evidence
         if: ${{ always() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: locale-browser-${{ github.event.pull_request.head.sha }}
           path: web/test-results/locale-browser/
