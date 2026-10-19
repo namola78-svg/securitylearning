@@ -1,0 +1,107 @@
+import "server-only";
+import { randomUUID } from "node:crypto";
+import type { DemoAnswer, DemoAttempt, DemoResult } from "@/lib/demo-assessment";
+import { getDemoDefinition, type DemoDefinition } from "./demo-assessment-fixture";
+
+export class DemoError extends Error {
+  constructor(readonly status: number, readonly code: string) { super(code); }
+}
+type StoredAttempt = {
+  owner: string; definition: DemoDefinition; publicAttempt: DemoAttempt;
+  expires: number; result?: DemoResult; signature?: string;
+};
+export const DEMO_TTL_MS = 30 * 60 * 1000;
+
+export function createDemoAttemptStore({
+  now = Date.now, id = randomUUID, definition = getDemoDefinition,
+  capacity = 128, perOwner = 16, ttlMs = DEMO_TTL_MS,
+}: {
+  now?: () => number; id?: () => string; definition?: (id: string) => DemoDefinition | undefined;
+  capacity?: number; perOwner?: number; ttlMs?: number;
+} = {}) {
+  const entries = new Map<string, StoredAttempt>();
+  function prune() {
+    const time = now();
+    for (const [key, value] of entries) if (value.expires <= time) entries.delete(key);
+  }
+  function find(attemptId: string, owner: string | undefined) {
+    prune();
+    const entry = entries.get(attemptId);
+    // Missing, expired and another browser's attempts have the same response.
+    if (!owner || !entry || entry.owner !== owner) throw new DemoError(404, "ATTEMPT_UNAVAILABLE");
+    return entry;
+  }
+  return {
+    create(assessmentId: string, owner: string): DemoAttempt {
+      let manifest: DemoDefinition | undefined;
+      try { manifest = definition(assessmentId); } catch { throw new DemoError(503, "DEMO_DATA_UNAVAILABLE"); }
+      if (!manifest) throw new DemoError(404, "ASSESSMENT_UNAVAILABLE");
+      prune();
+      if (entries.size >= capacity || [...entries.values()].filter(value => value.owner === owner).length >= perOwner) {
+        throw new DemoError(503, "DEMO_CAPACITY_REACHED");
+      }
+      const time = now();
+      const attempt: DemoAttempt = {
+        attemptId: id(), assessmentId, title: manifest.title, createdAt: new Date(time).toISOString(),
+        expiresAt: new Date(time + ttlMs).toISOString(), durationSeconds: manifest.durationSeconds,
+        status: "in-progress",
+        items: manifest.items.map(({ itemId, questionId, canonicalQuestionId, conceptId, prompt, options }) =>
+          ({ itemId, questionId, canonicalQuestionId, conceptId, prompt, options: [...options] })),
+      };
+      entries.set(attempt.attemptId, { owner, definition: structuredClone(manifest), publicAttempt: attempt, expires: time + ttlMs });
+      return structuredClone(attempt);
+    },
+    get(attemptId: string, owner: string | undefined): DemoAttempt | DemoResult {
+      const entry = find(attemptId, owner);
+      return structuredClone(entry.result ?? entry.publicAttempt);
+    },
+    submit(attemptId: string, owner: string | undefined, body: unknown): DemoResult {
+      const entry = find(attemptId, owner);
+      if (!isObject(body) || !exactKeys(body, ["assessmentId", "answers"]) || body.assessmentId !== entry.definition.assessmentId
+        || !Array.isArray(body.answers) || body.answers.length !== entry.definition.items.length) {
+        throw new DemoError(400, "INVALID_SUBMISSION");
+      }
+      const answers = new Map<string, DemoAnswer>();
+      for (const answer of body.answers) {
+        if (!isObject(answer) || !exactKeys(answer, ["itemId", "choice"]) || typeof answer.itemId !== "string" || answers.has(answer.itemId)) {
+          throw new DemoError(400, "INVALID_SUBMISSION");
+        }
+        const item = entry.definition.items.find(item => item.itemId === answer.itemId);
+        if (!item || (answer.choice !== null && (typeof answer.choice !== "number" || !Number.isInteger(answer.choice)
+          || answer.choice < 0 || answer.choice >= item.options.length))) throw new DemoError(400, "INVALID_SUBMISSION");
+        answers.set(answer.itemId, { itemId: answer.itemId, choice: answer.choice as number | null });
+      }
+      const ordered = entry.definition.items.map(item => answers.get(item.itemId)!);
+      const signature = JSON.stringify(ordered);
+      if (entry.result) {
+        if (entry.signature !== signature) throw new DemoError(409, "ALREADY_SUBMITTED");
+        return structuredClone(entry.result);
+      }
+      const items = entry.definition.items.map((item, index) => {
+        const selectedChoice = ordered[index].choice;
+        return { ...item, selectedChoice, outcome: selectedChoice === null ? "unanswered" as const
+          : selectedChoice === item.correctChoice ? "correct" as const : "incorrect" as const };
+      });
+      entry.result = {
+        attemptId, assessmentId: entry.definition.assessmentId, title: entry.definition.title,
+        submittedAt: new Date(now()).toISOString(), expiresAt: entry.publicAttempt.expiresAt, status: "submitted",
+        correct: items.filter(item => item.outcome === "correct").length, total: items.length, items,
+        dataLane: "SYNTHETIC", publicationStatus: "HOLD", rightsStatus: "UNKNOWN", reviewState: "PROPOSED", competenceClaim: false,
+      };
+      entry.signature = signature;
+      return structuredClone(entry.result);
+    },
+  };
+}
+
+export function isObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+export function exactKeys(value: Record<string, unknown>, keys: string[]) {
+  return Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+}
+
+// Explicitly process-local, bounded, expiring DEMO storage. Share across Next route chunks/HMR.
+// A restart, another worker or another instance cannot recover these attempts.
+const demoGlobal = globalThis as typeof globalThis & { __securityLearningDemoStoreV1?: ReturnType<typeof createDemoAttemptStore> };
+export const demoAttemptStore = demoGlobal.__securityLearningDemoStoreV1 ??= createDemoAttemptStore();

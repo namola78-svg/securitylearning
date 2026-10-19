@@ -1,13 +1,28 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ExamSession, FlashcardSession, QuizSession, ReviewAction } from "@/components/learning-actions";
 import { OntologyExplorer } from "@/components/ontology-explorer";
 import { loadCanonicalUiData } from "@/lib/canonical/adapter";
 import { conceptsForCourse, listCourses } from "@/lib/data";
+import { createDemoAttemptStore } from "@/lib/server/demo-attempt-store";
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
+const router = { push: vi.fn(), replace: vi.fn() };
+beforeEach(() => {
+  sessionStorage.clear();
+  const store = createDemoAttemptStore();
+  vi.stubGlobal("fetch", vi.fn(async (url: string, options: RequestInit) => {
+    const body = options.body ? JSON.parse(options.body as string) : undefined;
+    const path = url.split("/api/demo/assessments/attempts")[1];
+    const value = path === "" ? store.create(body.assessmentId, "test-browser")
+      : store.submit(path.split("/")[1], "test-browser", body);
+    return Response.json(value);
+  }));
+});
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  vi.unstubAllGlobals();
 });
 
 function canonicalQuestions() {
@@ -23,20 +38,33 @@ describe("learning interactions", () => {
     for (const course of courses) expect(conceptsForCourse(course.id).length).toBeGreaterThan(0);
   });
 
-  it("grades a synthetic quiz answer and stores a wrong concept for review", () => {
+  it("grades a synthetic quiz answer and stores a wrong concept for review", async () => {
     render(<QuizSession canonicalQuestions={canonicalQuestions()} />);
     fireEvent.click(screen.getByLabelText(/모든 사용자에게 동일한 관리자 권한/));
     fireEvent.click(screen.getByRole("button", { name: "답안 제출" }));
-    expect(screen.getByRole("status").textContent).toContain("다시 살펴볼까요");
+    expect((await screen.findByRole("status")).textContent).toContain("다시 살펴볼까요");
     expect(JSON.parse(localStorage.getItem("security-learning-state") ?? "{}").wrong).toContain("least-privilege");
     expect(screen.getByRole("link", { name: "관련 개념 보기" }).getAttribute("href")).toBe("/concepts/least-privilege");
   });
 
-  it("confirms a correct quiz response with its explanation", () => {
+  it("confirms a correct quiz response with its explanation", async () => {
     render(<QuizSession canonicalQuestions={canonicalQuestions()} />);
     fireEvent.click(screen.getByLabelText(/업무 수행에 필요한 최소 수준의 권한만 부여/));
     fireEvent.click(screen.getByRole("button", { name: "답안 제출" }));
-    expect(screen.getByRole("status").textContent).toContain("정답이에요");
+    expect((await screen.findByRole("status")).textContent).toContain("정답이에요");
+  });
+
+  it("preserves the choice after failed server grading and offers an empty fresh attempt without writing learning state", async () => {
+    const attempt = createDemoAttemptStore().create("quiz-q-1", "test-browser");
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json(attempt)).mockResolvedValueOnce(Response.json({ error: "DEMO_UNAVAILABLE" }, { status: 503 }));
+    render(<QuizSession canonicalQuestions={canonicalQuestions()} />);
+    const option = screen.getByLabelText(/모든 사용자에게 동일한 관리자 권한/) as HTMLInputElement;
+    fireEvent.click(option); fireEvent.click(screen.getByRole("button", { name: "답안 제출" }));
+    await screen.findByRole("alert");
+    expect(option.checked).toBe(true); expect(localStorage.getItem("security-learning-state")).toBeNull();
+    expect(screen.getByRole("link", { name: "제출 결과 다시 확인" }).getAttribute("href")).toBe(`/exams/results/${attempt.attemptId}`);
+    fireEvent.click(screen.getByRole("button", { name: "새 문항 시도" }));
+    expect(option.checked).toBe(false); expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("flips a card and records the learner's review decision", () => {
@@ -64,11 +92,12 @@ describe("learning interactions", () => {
     expect(screen.getByRole("button", { name: "오늘 복습 완료" })).toBeTruthy();
   });
 
-  it("shows the demo exam result after submission", () => {
+  it("opens the stored server result after submitting an unanswered demo exam", async () => {
     render(<ExamSession canonicalQuestions={canonicalQuestions()} />);
-    fireEvent.click(screen.getByRole("button", { name: /보안 기초 점검/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /보안 기초 점검/ }));
     fireEvent.click(screen.getByRole("button", { name: "데모 시작" }));
-    fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
-    expect(screen.getByRole("heading", { name: "연습을 마쳤어요" })).toBeTruthy();
+    fireEvent.click(await screen.findByRole("button", { name: "시험 제출" }));
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith(expect.stringMatching(/^\/exams\/results\//)));
+    expect(JSON.parse(localStorage.getItem("security-learning-state") ?? "{}").wrong).toHaveLength(5);
   });
 });

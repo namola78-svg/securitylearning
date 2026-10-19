@@ -1,0 +1,60 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import type { Question } from "@/lib/canonical/adapter";
+import { listQuizQuestions } from "@/lib/data";
+import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
+import { startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { saveDemoResult } from "@/lib/learning-state";
+
+const questions = listQuizQuestions();
+export function QuizSession({ canonicalQuestions }: { canonicalQuestions: readonly Question[] }) {
+  const [index, setIndex] = useState(0);
+  const [choice, setChoice] = useState<number | null>(null);
+  const [attempt, setAttempt] = useState<DemoAttempt | null>(null);
+  const [result, setResult] = useState<DemoResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const question = questions[index];
+  const canonical = canonicalQuestions.find(item => item.id === `question:demo.${question.id}`);
+  if (!canonical) return <p role="alert">검증된 합성 문항을 사용할 수 없습니다.</p>;
+  const reviewed = result?.items[0];
+
+  async function submit() {
+    if (busy || choice === null || result) return;
+    setBusy(true); setError("");
+    try {
+      const current = attempt ?? await startDemoAttempt(`quiz-${question.id}`);
+      setAttempt(current);
+      const graded = await submitDemoAttempt(current, [{ itemId: current.items[0].itemId, choice }]);
+      saveDemoResult(graded); setResult(graded);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "채점 요청을 처리하지 못했습니다."); }
+    finally { setBusy(false); }
+  }
+  function next() {
+    setIndex((index + 1) % questions.length); setChoice(null); setAttempt(null); setResult(null); setError("");
+  }
+  return <div className="quiz-panel" data-canonical-question={canonical.id} aria-busy={busy}>
+    <div className="session-meta"><span>문제 {index + 1} / {questions.length}</span><span className="demo-label">DEMO ONLY · 합성 문항</span></div>
+    <h2 className="question-title">{canonical.prompt}</h2>
+    <fieldset className="options" disabled={busy || !!result}><legend className="sr-only">답을 선택하세요</legend>
+      {canonical.choices.map((option, optionIndex) => <label key={option} className={`option ${choice === optionIndex ? "selected" : ""} ${reviewed?.correctChoice === optionIndex ? "correct" : ""} ${reviewed && choice === optionIndex && reviewed.outcome !== "correct" ? "incorrect" : ""}`}>
+        <input type="radio" name={question.id} checked={choice === optionIndex} onChange={() => setChoice(optionIndex)} />
+        <span className="option-index">{String.fromCharCode(65 + optionIndex)}</span><span>{option}</span>
+      </label>)}
+    </fieldset>
+    {error && <div><p role="alert">{error}</p><div className="row-actions">
+      <Button variant="secondary" disabled={busy} onClick={() => { setAttempt(null); setChoice(null); setError(""); }}>새 문항 시도</Button>
+      {attempt && <Link href={`/exams/results/${attempt.attemptId}`} className="text-link">제출 결과 다시 확인</Link>}
+    </div></div>}
+    {reviewed && <div className={`feedback ${reviewed.outcome === "correct" ? "feedback-correct" : "feedback-wrong"}`} role="status">
+      <strong>{reviewed.outcome === "correct" ? "정답이에요" : "다시 살펴볼까요?"}</strong><p>{reviewed.explanation}</p>
+    </div>}
+    <div className="row-actions">{!result ? <Button onClick={submit} disabled={choice === null || busy}>{busy ? "서버 채점 중…" : "답안 제출"}</Button> : <Button onClick={next}>다음 문제</Button>}
+      <Link className="text-link" href={`/concepts/${question.conceptId}`}>관련 개념 보기</Link>
+      {result && <Link className="text-link" href={`/exams/results/${result.attemptId}`}>제출 결과 보기</Link>}
+    </div>
+  </div>;
+}

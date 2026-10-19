@@ -94,12 +94,15 @@ try {
   await page.goto(`${base}/exams`);
   await page.getByRole("button", { name: /보안 기초 점검/ }).click();
   await page.getByRole("button", { name: "데모 시작" }).click();
+  await page.getByText("문제 1 / 5").waitFor();
   assert.equal(await page.getByText("문제 1 / 5").count(), 1, "selected exam should open with the chosen question count");
   await page.getByRole("button", { name: "2번 문제로 이동" }).click();
   assert.equal(await page.getByText("문제 2 / 5").count(), 1, "question navigation should change the active question");
   await page.goto(`${base}/exams`);
+  await page.getByRole("button", { name: "이 시도 나가기" }).click();
   await page.getByRole("button", { name: /접근 통제 미니 모의고사/ }).click();
   await page.getByRole("button", { name: "데모 시작" }).click();
+  await page.getByText("문제 1 / 8").waitFor();
   assert.equal(await page.getByText("문제 1 / 8").count(), 1, "the second exam choice should use its own question count");
   console.log("PASS exam choice and question navigation");
 

@@ -1,0 +1,42 @@
+# Synthetic demo assessment
+
+This implementation adds a process-local learning demo on top of PR #1 (`4efd80384d63678a6843bcb0197ba99f280cbda5`). It is not an operational assessment service or a canonical learning-evidence producer. The seven programme mappings, canonical DTO V1, existing rights gates and locale routing policy are unchanged.
+
+## Flow
+
+1. `/exams` selects an allowlisted five- or eight-item synthetic manifest. The eight-item demo repeats the existing five synthetic questions with distinct item IDs. No new official questions are introduced.
+2. `POST /api/demo/assessments/attempts` accepts only `{ assessmentId }`. The server returns a random attempt ID and public prompts/options without grading fields. Quiz manifests are `quiz-q-1` through `quiz-q-5`.
+3. The browser keeps draft choices in sessionStorage under the attempt ID. A refresh revalidates the attempt with the server before restoring that tab's choices. Storage failure leaves the current in-memory interaction usable.
+4. `POST /api/demo/assessments/attempts/[attemptId]/submit` accepts only `{ assessmentId, answers: [{ itemId, choice }] }`. Every expected item must occur exactly once; `null` means unanswered. The server computes the result and only then releases correct choices and explanations.
+5. `GET /api/demo/assessments/attempts/[attemptId]` returns public items before submission and the stored result after submission. `/exams/results/[attemptId]` refuses review until the server returns a submitted result. Unknown, expired, restarted and unowned attempts fail explicitly; local history never fabricates a result.
+
+The quiz uses the same server grading boundary and reveals inline feedback only after successful submission. Failed submissions preserve the selected answer and do not update learning state.
+
+## Boundaries
+
+- Existing synthetic answer keys and explanations moved from public `lib/data.ts` into `lib/server/demo-assessment-fixture.ts`, protected by `import "server-only"`. This separation does not establish authorship, publication rights or provenance.
+- Manifest creation reuses the existing canonical adapter and requires SYNTHETIC, demoLabel, UNKNOWN rights, PROPOSED review and HOLD publication. An invalid canonical bundle fails closed with 503. No operational mode or client-supplied evidence/publication status is accepted.
+- The HttpOnly, SameSite=Strict session cookie is a random browser-session capability, **not authenticated learner identity**. Production mode adds Secure. An attempt ID alone does not permit read or submit. No CORS permission is added.
+- JSON mutations require matching Origin, or a trusted same-origin Referer only when Origin is absent. Opaque `Origin: null` is rejected even with a Referer. The existing native `/locale` form policy is unchanged.
+- Request bodies have a 4096-byte streaming limit. Origin rejection precedes parsing. Wrong media type is 415; malformed/extra/missing/duplicate/unknown inputs are 400; unknown manifests or unavailable/unowned attempts are 404; changed resubmission is 409; unavailable data or exhausted demo capacity is 503. API responses are private/no-store and noindex.
+- Same answers, including reordered answer entries, return the same stored result and submission timestamp. Changed answers cannot overwrite a submitted result.
+- Storage expires exactly 30 minutes after creation, including results, with at most 128 attempts per process and 16 per browser capability. Expired entries are pruned on access. Capacity exhaustion refuses new attempts without evicting another live attempt. A restart, different worker or different server instance loses access; this feature is intended for a single-process local synthetic demo. No persistence, database, identity or distributed-store guarantee is made.
+- The 10/15-minute browser timer is a practice aid that submits the current draft through the same API at zero. It is not an authoritative examination deadline. The server's 30-minute expiry is enforced independently.
+- Server result metadata stays SYNTHETIC / UNKNOWN / PROPOSED / HOLD with competenceClaim=false. Local completion, wrong-concept, review and twenty-entry history are editable display convenience, never trusted evidence. All submitted question IDs are marked attempted; missed/unanswered concepts become wrong and leave reviewed; a concept clears wrong only if every occurrence in that submission is correct. Reading the same retained result does not reapply state. Retrying creates a new attempt with empty choices.
+- No new dependencies, database migrations, production resources, merge, deployment or content publication are included. Source-code review does not authorize publication of learning material.
+
+## Verification
+
+Focused local validation: 26 new service/route tests; eight updated learning interaction tests; TypeScript; ESLint; Webpack production build; nine production browser check groups with Chromium 153.0.8010.0. The browser checks cover initial HTML/loaded scripts/API disclosure, draft recovery, pre-submission result refusal, actual HTTP source/owner/forgery rejection, server result review, keyboard/concept navigation, 320/375/1440px layouts, zero Axe violations on the result screen, idempotency, retries and quiz-to-review/wrong-answer state. Expiry and capacity use an injected clock in service tests.
+
+Run from `web`:
+
+```sh
+npm test -- --run tests/demo-assessment.test.ts tests/demo-assessment-route.test.ts tests/learning.test.tsx
+npm run typecheck
+npm run lint
+npm run build -- --webpack
+npm run test:assessment-browser
+```
+
+The browser runner starts and stops its own loopback server. `BROWSER_MODE=development` selects development; default is production. `CHROME_PATH` may select an existing local Chromium. CI retains mode-separated result JSON, browser/server logs and tracked web source hashes in the assessment-browser artifact. Existing locale suites and UI checks remain in CI; this feature does not change their policies.

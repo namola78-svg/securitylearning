@@ -82,6 +82,23 @@ jobs:
           BROWSER_MODE: production
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Production synthetic assessment flow (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:assessment-browser
+        env:
+          BROWSER_MODE: production
+          BROWSER_SUITE: assessment
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain synthetic assessment evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-browser-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Retain learning UI browser evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

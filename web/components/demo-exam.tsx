@@ -1,0 +1,121 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import type { Question } from "@/lib/canonical/adapter";
+import { listExams } from "@/lib/data";
+import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
+import { activeDemoId, forgetDemo, readDemoAnswers, readDemoAttempt, rememberDemo, rememberDemoAnswers, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { saveDemoResult } from "@/lib/learning-state";
+
+const exams = listExams();
+export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readonly Question[] }) {
+  const router = useRouter();
+  const [selectedId, setSelectedId] = useState("");
+  const [attempt, setAttempt] = useState<DemoAttempt | null>(null);
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [busy, setBusy] = useState(false);
+  const [recovering, setRecovering] = useState(true);
+  const [error, setError] = useState("");
+  const [seconds, setSeconds] = useState(0);
+  const submitting = useRef(false);
+  const attemptedTimeout = useRef<string | null>(null);
+  const selected = exams.find(exam => exam.id === selectedId);
+
+  function showResult(result: DemoResult) {
+    saveDemoResult(result); forgetDemo(result.attemptId);
+    router.push(`/exams/results/${result.attemptId}`);
+  }
+  useEffect(() => {
+    const id = activeDemoId();
+    const controller = new AbortController();
+    async function recover() {
+      try {
+        if (id) {
+          const restored = await readDemoAttempt(id, controller.signal);
+          if (controller.signal.aborted) return;
+          if (restored.status === "submitted") {
+            saveDemoResult(restored); forgetDemo(id); router.replace(`/exams/results/${id}`); return;
+          }
+          setSelectedId(restored.assessmentId); setAttempt(restored); setAnswers(readDemoAnswers(restored));
+        }
+      } catch (cause) {
+        if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "데모를 복구하지 못했습니다.");
+      } finally { if (!controller.signal.aborted) setRecovering(false); }
+    }
+    void recover();
+    return () => controller.abort();
+  }, [router]);
+  useEffect(() => {
+    if (!attempt) return;
+    function tick() {
+      setSeconds(Math.max(0, Math.ceil((Date.parse(attempt!.createdAt) + attempt!.durationSeconds * 1000 - Date.now()) / 1000)));
+    }
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [attempt]);
+  useEffect(() => {
+    if (!attempt || seconds !== 0 || attemptedTimeout.current === attempt.attemptId || Date.now() < Date.parse(attempt.createdAt) + attempt.durationSeconds * 1000) return;
+    attemptedTimeout.current = attempt.attemptId;
+    // Submit through the same server boundary; a failed request retains the draft for a manual retry.
+    void submit();
+    // The current draft is intentionally captured at the timer boundary.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempt, seconds]);
+
+  async function start() {
+    if (!selected || busy) return;
+    setBusy(true); setError("");
+    try {
+      const created = await startDemoAttempt(selected.id);
+      if (created.items.some(item => !canonicalQuestions.some(question => question.id === item.canonicalQuestionId))) {
+        throw new Error("검증된 합성 문항 집합과 데모 구성이 일치하지 않습니다.");
+      }
+      const old = activeDemoId(); if (old) forgetDemo(old);
+      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setAttempt(created);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }
+    finally { setBusy(false); }
+  }
+  async function submit() {
+    if (!attempt || submitting.current) return;
+    submitting.current = true; setBusy(true); setError("");
+    try {
+      const result = await submitDemoAttempt(attempt, attempt.items.map(item => ({ itemId: item.itemId, choice: answers[item.itemId] ?? null })));
+      showResult(result);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "채점 요청을 처리하지 못했습니다."); }
+    finally { submitting.current = false; setBusy(false); }
+  }
+  function choose(choice: number) {
+    if (!attempt) return;
+    const next = { ...answers, [attempt.items[index].itemId]: choice };
+    setAnswers(next); rememberDemoAnswers(attempt.attemptId, next);
+  }
+  const alert = error ? <p role="alert">{error}</p> : null;
+  if (recovering) return <p>이 탭의 데모 기록을 확인하고 있습니다…</p>;
+  if (!selectedId) return <div className="exam-picker">{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2>연습 유형을 선택하세요</h2>
+    <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); }}>
+      <span className="exam-choice-icon icon-[lucide--clipboard-list]" aria-hidden="true"/><span><strong>{exam.title}</strong><small>{exam.label} · {exam.questions}문항 · {exam.duration}분 · DEMO ONLY</small></span>
+    </button>)}</div><p className="muted small">합성 문항을 반복 사용하는 연습입니다. 실제 시험 체계와 무관합니다.</p></div>;
+  if (!attempt) return <div className="exam-start" aria-busy={busy}>{alert}<h2>{selected?.title}</h2>
+    <p>서버가 합성 데모를 채점합니다. 시도와 결과는 30분 뒤 만료되며 서버 재시작 시 사라집니다.</p>
+    <div className="exam-facts"><span>문제 <strong>{selected?.questions}문항</strong></span><span>시간 <strong>{selected?.duration}분</strong></span><span>기록 <strong>이 브라우저의 데모</strong></span></div>
+    <div className="row-actions exam-start-actions"><Button variant="secondary" disabled={busy} onClick={() => setSelectedId("")}>다른 시험 선택</Button><Button onClick={start} disabled={busy}>{busy ? "준비 중…" : "데모 시작"}</Button></div>
+  </div>;
+  const item = attempt.items[index];
+  if (!item || !canonicalQuestions.some(question => question.id === item.canonicalQuestionId)) return <p role="alert">검증된 합성 문항을 사용할 수 없습니다.</p>;
+  return <div className="quiz-panel" data-canonical-question={item.canonicalQuestionId} aria-busy={busy}>{alert}
+    <div className="exam-toolbar"><span>문제 {index + 1} / {attempt.items.length}</span><span className="timer">남은 시간 {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span><Button variant="secondary" disabled={busy} onClick={submit}>시험 제출</Button></div>
+    <h2 className="question-title">{item.prompt}</h2>
+    <fieldset className="options" disabled={busy}><legend className="sr-only">답을 선택하세요</legend>{item.options.map((option, choice) => <label key={choice} className={`option ${answers[item.itemId] === choice ? "selected" : ""}`}>
+      <input type="radio" name={item.itemId} checked={answers[item.itemId] === choice} onChange={() => choose(choice)}/><span className="option-index">{String.fromCharCode(65 + choice)}</span><span>{option}</span>
+    </label>)}</fieldset>
+    <p className="muted small">미응답 문항도 제출할 수 있습니다. 새로고침하면 이 탭에 저장된 답안을 복구합니다.</p>
+    <div className="exam-bottom"><div className="question-jump" aria-label="문제 이동">{attempt.items.map((item, number) => <button key={item.itemId} disabled={busy} aria-current={index === number ? "step" : undefined} className={index === number ? "current" : answers[item.itemId] !== undefined ? "answered" : ""} onClick={() => setIndex(number)} aria-label={`${number + 1}번 문제로 이동`}>{number + 1}</button>)}</div>
+      <div className="row-actions"><Button variant="secondary" disabled={index === 0 || busy} onClick={() => setIndex(index - 1)}>이전</Button><Button disabled={busy} onClick={() => index === attempt.items.length - 1 ? void submit() : setIndex(index + 1)}>{index === attempt.items.length - 1 ? "결과 보기" : "다음"}</Button></div>
+    </div>
+    <div className="row-actions"><Button variant="secondary" disabled={busy} onClick={() => { forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0); setError(""); }}>이 시도 나가기</Button></div>
+  </div>;
+}

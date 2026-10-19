@@ -1,0 +1,85 @@
+import "server-only";
+import { randomUUID } from "node:crypto";
+import { NextRequest, NextResponse } from "next/server";
+import { isSameOriginReferer } from "@/lib/safe-return-path";
+import { demoAttemptStore, DemoError, exactKeys, isObject } from "./demo-attempt-store";
+
+export const DEMO_SESSION_COOKIE = "securitylearning-demo-session";
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const maxBodyBytes = 4096;
+const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow", "Vary": "Cookie" };
+function reply(value: unknown, status = 200) { return NextResponse.json(value, { status, headers }); }
+function failure(error: unknown) {
+  return error instanceof DemoError ? reply({ error: error.code }, error.status) : reply({ error: "DEMO_UNAVAILABLE" }, 503);
+}
+function owner(request: NextRequest) {
+  const value = request.cookies.get(DEMO_SESSION_COOKIE)?.value;
+  return value && uuid.test(value) ? value : undefined;
+}
+function sameOrigin(request: NextRequest) {
+  const expected = new URL(request.url).origin;
+  const header = request.headers.get("origin");
+  if (header !== null) {
+    // Opaque or malformed origins never fall back to Referer for this JSON API.
+    try {
+      const parsed = new URL(header);
+      return parsed.origin === expected && parsed.pathname === "/" && !parsed.username && !parsed.password && !parsed.search && !parsed.hash;
+    } catch { return false; }
+  }
+  return isSameOriginReferer(request.headers.get("referer"), expected);
+}
+async function readBody(request: NextRequest): Promise<unknown> {
+  if (!sameOrigin(request)) throw new DemoError(403, "ORIGIN_REJECTED");
+  if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
+    throw new DemoError(415, "JSON_REQUIRED");
+  }
+  const length = request.headers.get("content-length");
+  if (length && (!/^\d+$/.test(length) || Number(length) > maxBodyBytes)) throw new DemoError(413, "BODY_TOO_LARGE");
+  const reader = request.body?.getReader();
+  if (!reader) throw new DemoError(400, "INVALID_JSON");
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBodyBytes) { await reader.cancel(); throw new DemoError(413, "BODY_TOO_LARGE"); }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  } catch (error) {
+    if (error instanceof DemoError) throw error;
+    throw new DemoError(400, "INVALID_JSON");
+  } finally { reader.releaseLock(); }
+}
+export async function createAttempt(request: NextRequest) {
+  try {
+    const body = await readBody(request);
+    if (!isObject(body) || !exactKeys(body, ["assessmentId"]) || typeof body.assessmentId !== "string" || body.assessmentId.length > 80) {
+      throw new DemoError(400, "INVALID_ASSESSMENT");
+    }
+    const session = owner(request) ?? randomUUID();
+    const attempt = demoAttemptStore.create(body.assessmentId, session);
+    const response = reply(attempt, 201);
+    // A browser-session capability, not an authenticated learner identity.
+    response.cookies.set(DEMO_SESSION_COOKIE, session, { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/" });
+    return response;
+  } catch (error) { return failure(error); }
+}
+export async function getAttempt(request: NextRequest, attemptId: string) {
+  try {
+    if (!uuid.test(attemptId)) throw new DemoError(404, "ATTEMPT_UNAVAILABLE");
+    return reply(demoAttemptStore.get(attemptId, owner(request)));
+  } catch (error) { return failure(error); }
+}
+export async function submitAttempt(request: NextRequest, attemptId: string) {
+  try {
+    const body = await readBody(request);
+    if (!uuid.test(attemptId)) throw new DemoError(404, "ATTEMPT_UNAVAILABLE");
+    return reply(demoAttemptStore.submit(attemptId, owner(request), body));
+  } catch (error) { return failure(error); }
+}
