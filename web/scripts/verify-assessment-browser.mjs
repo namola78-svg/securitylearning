@@ -151,6 +151,44 @@ try {
   await page.screenshot({ path: new URL("review-priority-375.png", screenshots).pathname, fullPage: true });
   console.log("PASS server-graded late-catalogue wrong concept precedes unreviewed concepts within the five-item review queue after reload");
 
+  await page.goto(`${base}/wrong-answers`);
+  const wrongCard = page.locator(".wrong-card").filter({ has: page.getByRole("heading", { name: "관계형 데이터 모델" }) });
+  const retryLink = wrongCard.getByRole("link", { name: "다시 풀기" });
+  assert.equal(await retryLink.getAttribute("href"), "/quiz?question=q-5");
+  await retryLink.click();
+  await page.waitForURL(url => url.pathname === "/quiz" && url.searchParams.get("question") === "q-5");
+  await page.getByText("문제 5 / 5", { exact: true }).waitFor();
+  assert.equal(await page.locator('input[type="radio"]:checked').count(), 0);
+  assert.equal(await page.getByRole("status").count(), 0);
+  await page.getByRole("radio").nth(0).check();
+  const retriedResponse = page.waitForResponse(response => response.url().endsWith("/submit") && response.request().method() === "POST");
+  await page.getByRole("button", { name: "답안 제출" }).click();
+  const retried = await (await retriedResponse).json();
+  assert.equal(retried.assessmentId, "quiz-q-5");
+  assert.equal(retried.correct, 1); assert.notEqual(retried.attemptId, reviewAttempt.attemptId);
+  await page.getByRole("status").filter({ hasText: "정답이에요" }).waitFor();
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state")).wrong), []);
+  assert.deepEqual(await (await context.request.get(`${base}${root}/${reviewAttempt.attemptId}`)).json(), reviewResult);
+  await page.screenshot({ path: new URL("targeted-retry-375.png", screenshots).pathname, fullPage: true });
+  // A client-side navigation to the default quiz clears the targeted question's result and selection.
+  await page.locator('.mobile-nav a[href="/quiz"]').click();
+  await page.getByText("문제 1 / 5", { exact: true }).waitFor();
+  assert.equal(await page.getByRole("status").count(), 0);
+  assert.equal(await page.locator('input[type="radio"]:checked').count(), 0);
+  await page.goto(`${base}/wrong-answers`);
+  await page.getByText("저장된 오답이 없습니다", { exact: true }).waitFor();
+  console.log("PASS wrong-note targeted retry opens the matching question, server-grades a fresh attempt, clears the miss and preserves the earlier result");
+
+  for (const query of ["question=missing", "question=", "question=q-1&question=q-5", "question=%3Cscript%3E"]) {
+    const response = await page.goto(`${base}/quiz?${query}`);
+    assert.equal(response.status(), 200);
+    await page.getByRole("alert").filter({ hasText: "요청한 합성 문항을 선택할 수 없습니다" }).waitFor();
+    assert.equal(await page.getByRole("radio").count(), 0);
+    assert.equal(await page.getByRole("button", { name: "답안 제출" }).count(), 0);
+    assert.equal(await page.getByRole("link", { name: "처음 문항으로 이동" }).getAttribute("href"), "/quiz");
+  }
+  console.log("PASS unknown, empty, repeated and markup question selectors show a controlled recovery state without rendering a quiz");
+
   await page.goto(`${base}/exams/results/b93b2235-14b1-411e-bd72-ef4ec7106d09`); await page.getByRole("alert").filter({ hasText: "찾을 수 없습니다" }).waitFor();
   assert.equal(await page.getByRole("heading", { name: "연습을 마쳤어요" }).count(), 0);
   assert.deepEqual(pageErrors, []);

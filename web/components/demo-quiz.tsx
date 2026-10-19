@@ -10,8 +10,8 @@ import { startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-clien
 import { saveDemoResult } from "@/lib/learning-state";
 
 const questions = listQuizQuestions();
-export function QuizSession({ canonicalQuestions }: { canonicalQuestions: readonly Question[] }) {
-  const [index, setIndex] = useState(0);
+export function QuizSession({ canonicalQuestions, initialQuestionId = questions[0].id }: { canonicalQuestions: readonly Question[]; initialQuestionId?: string }) {
+  const [index, setIndex] = useState(() => Math.max(0, questions.findIndex(question => question.id === initialQuestionId)));
   const [choice, setChoice] = useState<number | null>(null);
   const [attempt, setAttempt] = useState<DemoAttempt | null>(null);
   const [result, setResult] = useState<DemoResult | null>(null);

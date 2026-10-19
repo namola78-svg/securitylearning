@@ -85,3 +85,9 @@ npm run test:assessment-tabs
 
 
 CI run #13 passed the new tab groups and all 133 unit tests, but the existing UI suite read the transient “학습 자료를 불러오고 있어요” heading immediately after concept navigation. Its exact selected-concept heading check now uses a bounded Playwright assertion that waits for that same expected text. The content expectation remains unchanged; a page that never renders the selected concept still fails. This is a test-readiness fix, not a change to application rendering, locale status codes or access control.
+
+## Targeted wrong-answer retry
+
+The wrong-answer action previously said “retry” while opening only a concept lesson. It now links to `/quiz?question=q-N` when that concept has a question in the validated canonical DTO set. A concept with no eligible synthetic question keeps its lesson link labeled “concept review”. The quiz page accepts one allowlisted public question ID; unknown, empty, repeated or markup selectors show an explicit recovery state with no question/submission control (HTTP 200 page shell). The selector supplies no content, answer key, ownership or grading authority. Locale selection and its narrow return-path rules remain unchanged; locale recovery does not preserve query parameters.
+
+Each targeted quiz uses the existing server-only grading boundary and a fresh attempt. A correct retry clears that concept's editable local wrong flag without altering the prior immutable exam result. The selected question keys the client session so navigation back to `/quiz` clears stale answers/results. Four component regressions and two live browser groups cover canonical link filtering, no-question fallback, actual grading/state updates, client navigation reset and invalid selectors. Existing locale and recovery suites remain active; no dependency, workflow permission, database or publication changes are included.
