@@ -113,3 +113,9 @@ npm run test:assessment-history
 ```
 
 CI retains history-specific screenshots, source hashes and browser/server logs for seven days. Grading, access cookies, POST source checks, canonical DTO V1, dependencies and release/publication boundaries are unchanged.
+
+## Hero text readability
+
+The dashboard hero description and duration caption used grey `#53677d` on blue `#274c7d`. Browser-computed contrast was 1.492:1 against the declared solid surface and 1.399:1 at the white-gradient endpoint. The new Development browser assertion reproduced the failure on the previous source after restoring a missing local Chromium executable from the already cached package. Browser-launch failure was an environment problem; the measured low contrast was a CSS defect.
+
+Change only those two foreground colors to `#e7eff8`. Production browser measurements improved to 7.491:1 on the solid surface and 7.025:1 at the gradient endpoint, consistently across all eight checks. The existing UI browser suite now measures both computed opaque sRGB text colors at 320, 375, 768 and 1440px using relative luminance and the 4.5:1 normal-text target in [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). It checks the declared card surface and maximum white-gradient endpoint, retains all eight numeric measurements in `hero-contrast.json`, and captures 320/1440px card screenshots for decorative-layer visual review. Existing responsive, keyboard and Axe assertions remain active. This follow-up changes CSS, its browser regression and this document, with no dependency or workflow changes.

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -17,7 +18,56 @@ const courseRoutes = ["isms-p", "cppg", "security-engineer", "security-industria
 const conceptRoutes = ["least-privilege", "role-access", "access-review", "separation-duties", "identity-authentication", "input-validation", "control-purpose", "secure-design", "relational-data-model"].map((id) => `/concepts/${id}`);
 const routes = ["/", ...courseRoutes, ...conceptRoutes, "/flashcards", "/quiz", "/exams", "/review", "/wrong-answers", "/ontology"];
 
+// WCAG relative luminance of browser-computed opaque sRGB colors.
+function rgb(color) {
+  assert.match(color, /^rgba?\(/, `unsupported computed color: ${color}`);
+  const channels = color.match(/[\d.]+/g).map(Number);
+  assert.ok(channels.length === 3 || (channels.length === 4 && channels[3] === 1), "contrast check requires opaque colors");
+  return channels.slice(0, 3).map(value => value / 255);
+}
+function luminance(channels) {
+  const linear = channels.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+}
+function contrast(foreground, background) {
+  const a = luminance(foreground), b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
 try {
+  const output = new URL(`../test-results/ui-browser/${process.env.BROWSER_MODE ?? "production"}/`, import.meta.url);
+  await mkdir(output, { recursive: true });
+  const heroChecks = [];
+  for (const width of [320, 375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.equal((await page.goto(`${base}/`)).status(), 200);
+    const colors = await page.evaluate(() => {
+      const card = document.querySelector(".hero-card");
+      return {
+        background: getComputedStyle(card).backgroundColor,
+        gradient: getComputedStyle(card, "::after").backgroundImage,
+        text: [".hero-copy>p", ".hero-actions>span"].map(selector => {
+          const element = document.querySelector(selector);
+          return { selector, color: getComputedStyle(element).color, fontSize: getComputedStyle(element).fontSize };
+        }),
+      };
+    });
+    const background = rgb(colors.background);
+    const whiteStops = [...colors.gradient.matchAll(/rgba\(255,\s*255,\s*255,\s*([\d.]+)\)/g)].map(match => Number(match[1]));
+    assert.ok(whiteStops.length && whiteStops.every(alpha => alpha >= 0 && alpha <= 1), "expected a bounded white hero-gradient overlay");
+    const overlayAlpha = Math.max(0, ...whiteStops);
+    const tinted = background.map(channel => channel + (1 - channel) * overlayAlpha);
+    for (const text of colors.text) {
+      heroChecks.push({ width, ...text, background: colors.background, gradient: colors.gradient, overlayAlpha,
+        solidRatio: contrast(rgb(text.color), background), gradientEndpointRatio: contrast(rgb(text.color), tinted) });
+    }
+    if (width === 320 || width === 1440) await page.locator(".hero-card").screenshot({ path: new URL(`hero-${width}.png`, output).pathname });
+  }
+  await writeFile(new URL("hero-contrast.json", output), JSON.stringify({ threshold: 4.5, scope: "computed opaque text against declared hero surface and white-gradient endpoint; decorative illustration assessed visually", checks: heroChecks }, null, 2));
+  for (const check of heroChecks) assert.ok(Math.min(check.solidRatio, check.gradientEndpointRatio) >= 4.5,
+    `${check.selector} contrast at ${check.width}px is ${check.solidRatio.toFixed(3)}:1 (gradient endpoint ${check.gradientEndpointRatio.toFixed(3)}:1), below 4.5:1`);
+  console.log("PASS hero description and duration contrast at 320/375/768/1440px");
+
   for (const viewport of [{ width: 320, height: 760 }, { width: 375, height: 812 }, { width: 1440, height: 1000 }]) {
     await page.setViewportSize(viewport);
     for (const route of routes) {
