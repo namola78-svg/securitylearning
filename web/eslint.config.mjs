@@ -21,7 +21,7 @@ export default defineConfig([
     rules: { "no-undef": "off" },
   },
   {
-    files: ["scripts/verify-browser.mjs", "scripts/verify-assessment-browser.mjs", "scripts/verify-assessment-recovery.mjs", "scripts/verify-assessment-tabs.mjs"],
+    files: ["scripts/verify-browser.mjs", "scripts/verify-assessment-browser.mjs", "scripts/verify-assessment-recovery.mjs", "scripts/verify-assessment-tabs.mjs", "scripts/verify-assessment-history.mjs"],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ]);

@@ -8,6 +8,10 @@ import type { DemoResult } from "@/lib/demo-assessment";
 import { saveDemoResult } from "@/lib/learning-state";
 
 export function DemoResultReview({ attemptId }: { attemptId: string }) {
+  return <AttemptResult key={attemptId} attemptId={attemptId}/>;
+}
+
+function AttemptResult({ attemptId }: { attemptId: string }) {
   const [result, setResult] = useState<DemoResult | null>(null);
   const [error, setError] = useState("");
   const [index, setIndex] = useState(0);
@@ -29,7 +33,7 @@ export function DemoResultReview({ attemptId }: { attemptId: string }) {
   return <div className="stack-lg">
     <div className="result-panel"><p className="eyebrow">SYNTHETIC · DEMO RESULT</p><h2>연습을 마쳤어요</h2><p>{result.title} · {result.total}문항 중 {result.correct}개 정답</p>
       <p>오답 {result.items.filter(item => item.outcome === "incorrect").length}개 · 미응답 {result.items.filter(item => item.outcome === "unanswered").length}개</p>
-      <p className="muted small">자격·실무 역량을 증명하지 않는 합성 연습입니다. 권리 UNKNOWN · 검토 PROPOSED · 공개 HOLD. 결과는 30분 뒤 만료되며 서버 재시작 시 사라집니다.</p>
+      <p className="muted small">자격·실무 역량을 증명하지 않는 합성 연습입니다. 권리 UNKNOWN · 검토 PROPOSED · 공개 HOLD. 결과는 시도 생성 후 30분에 만료되며 서버 재시작 시 사라집니다.</p>
       <Link href="/exams" className="button button-primary">새 데모 시작</Link>
     </div>
     <section className="quiz-panel" aria-labelledby="result-item-title" data-canonical-question={item.canonicalQuestionId}>

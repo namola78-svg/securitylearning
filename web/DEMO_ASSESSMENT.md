@@ -97,3 +97,19 @@ Each targeted quiz uses the existing server-only grading boundary and a fresh at
 The dashboard previously showed at least four concepts even with no wrong answers and displayed fixed 3.5-hour/week and active-course claims without a time/enrolment record. The summary now reports validated offered demo programmes, locally marked reviewed concepts and wrong-note concepts. Counts and wrong-note links use the same canonical concept allowlist; unknown/unmapped IDs and duplicates cannot inflate the displayed count. The wrong-note list links to the corresponding notes page and no longer claims each record came from a recent quiz. Static course-card progress remains explicitly labeled synthetic data.
 
 Review completion is a local display flag, separate from answering correctly; marking a wrong concept reviewed does not itself clear the wrong flag. No study-time, enrolment, mastery or operational evidence is inferred. Three component regressions cover an empty browser, duplicate/unknown/unmapped records and an actual live review action. The Production assessment suite checks dashboard counts and links after a real server result, after a correct targeted retry and after reload, with before/after 375px screenshots retained by CI. No server, grading, rights, storage-schema, dependency or deployment change is included.
+
+
+## Recent result lookup
+
+The exams page now exposes the existing bounded twenty-entry local lookup history for submitted exams and quizzes. It displays known fixture titles and local submission times, not editable score summaries. Only canonical-eligible quiz IDs, UUID-v4 attempt paths and canonical ISO timestamps become links; duplicate or malformed local records are omitted. The list makes no API request or private-result prefetch. Each explicit lookup still uses the existing cookie-owned server GET with current manifest/rights checks. No answer key or access key is stored in history. Unowned, expired, restarted or ineligible results have no local fallback. The expiry notice correctly describes 30 minutes from attempt creation, rather than from submission or page load.
+
+A confirmed component state defect was reproduced before the fix: changing the result ID left the earlier answers visible while loading or after a failed lookup, and moving from item eight to a single-item result could dereference an absent item and crash. The result component now keys its inner state by attempt ID, resetting answers, errors, retry state and item index together. Existing abort checks already ignored late old responses; that was a test gap rather than a new fix. Direct component ID-transition tests establish the defect; no unauthorized server read was demonstrated.
+
+Focused follow-up verification adds nine component cases covering both reproduced failures, late responses, server 404/503 with forged local data, empty history, safe paths/dates, deduplication, canonical filtering and no eager API reads. A separate two-group Production history browser suite checks actual owned exam/quiz reopening, keyboard operation, 320/375/1440px layouts and Axe, then copies local history with forged perfect scores into a browser with no access cookies and verifies repeated 404s without POST or cached answers. The existing server expiry/rights/ownership, locale and grading matrices remain in CI and are not repeated locally for this follow-up.
+
+```sh
+npm test -- --run tests/demo-result-navigation.test.tsx tests/demo-history.test.tsx
+npm run test:assessment-history
+```
+
+CI retains history-specific screenshots, source hashes and browser/server logs for seven days. Grading, access cookies, POST source checks, canonical DTO V1, dependencies and release/publication boundaries are unchanged.
