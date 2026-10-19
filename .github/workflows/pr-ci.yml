@@ -59,6 +59,19 @@ jobs:
         env:
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Production Next CLI request body lifecycle (loopback)
+        run: node scripts/verify-demo-body-lifecycle.mjs --cli
+        env:
+          HTTP_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development Next CLI request body lifecycle (loopback)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/verify-demo-body-lifecycle.mjs --cli
+        env:
+          HTTP_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
       - name: Retain request body lifecycle evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

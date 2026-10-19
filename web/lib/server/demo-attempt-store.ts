@@ -3,9 +3,14 @@ import { randomUUID } from "node:crypto";
 import type { DemoAnswer, DemoAttempt, DemoResult } from "@/lib/demo-assessment";
 import { getDemoDefinition, type DemoDefinition } from "./demo-assessment-fixture";
 
-export class DemoError extends Error {
+class DemoErrorBase extends Error {
   constructor(readonly status: number, readonly code: string) { super(code); }
 }
+// The retained store can outlive a route module during Development reloads.
+// Keep constructor identity process-local too; never classify errors by public fields.
+const demoErrorGlobal = globalThis as typeof globalThis & { __securityLearningDemoErrorV1?: typeof DemoErrorBase };
+export const DemoError = demoErrorGlobal.__securityLearningDemoErrorV1 ??= DemoErrorBase;
+export type DemoError = InstanceType<typeof DemoError>;
 type StoredAttempt = {
   owner: string; accessKey: string; definition: DemoDefinition; publicAttempt: DemoAttempt;
   expires: number; result?: DemoResult; signature?: string;

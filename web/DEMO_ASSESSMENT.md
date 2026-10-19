@@ -202,6 +202,8 @@ Focused regression commands (after the existing locked install):
 npx --no-install vitest run tests/demo-body-lifecycle.test.ts
 npm run build -- --webpack
 node scripts/verify-demo-body-lifecycle.mjs
+HTTP_MODE=production node scripts/verify-demo-body-lifecycle.mjs --cli
+HTTP_MODE=development node scripts/verify-demo-body-lifecycle.mjs --cli
 ```
 
 The 12 route cases cover partial-body stalls, total deadlines under trickling, independent abort signals, already-aborted bodies, EOF/abort ordering, exact 4096-byte success, source errors, and pending/rejected cancellation cleanup. They observe store calls only to prove interrupted reads do not create or submit; existing ownership and grading tests are reused unchanged.
@@ -226,3 +228,19 @@ RESUME_CASE=leave npm run test:assessment-resume
 ```
 
 `RESUME_CASE` now accepts only `all`, `position` or `leave`; CI still requires `all`. Only the new browser groups ran locally; completed locale/grading matrices were not repeated. No dependency, server API, access/rights gate, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release-boundary change is introduced by this UI follow-up.
+
+
+### Standard CLI entry points
+
+The same harness also starts the installed CLI directly, bound to `127.0.0.1` on a reserved ephemeral port: `next start` for Production and `next dev --webpack` for Development. Each CLI run checks five transport outcomes: stalled create, stalled submit, trickled create, incomplete EOF, and subsequent healthy creation. Slow requests must return `408 BODY_READ_TIMEOUT`, set no capability cookie and close their connection between 9 and 11 seconds after connection initiation; the warm route is compiled before timing. The incomplete upload must terminate with Node's HTTP 400. Both CLI suites run in CI after the Production build, without changing application code or HTTP server settings.
+
+Reports distinguish `entry=next-cli` / `observability=transport only` from the existing custom server's handler events. CLI connection closure alone does not prove every internal resource was released; the twelve route tests and custom-server return events provide that separate evidence. Custom-only TCP reset, fetch abort and the accelerated Node timeout control are not counted as CLI observations. The three reports (`after-wire.json`, `cli-production-wire.json`, `cli-development-wire.json`) are retained together. This adds entry-point coverage, not a production-load or hosted-platform test.
+
+
+### Development module error identity
+
+The CLI expansion reproduced an existing Development-only classification error: after warming the create route, a JSON submit to a valid but missing attempt UUID returned `503 DEMO_UNAVAILABLE` instead of the intended `404 ATTEMPT_UNAVAILABLE`. Invalid UUIDs still returned 404. Module-reevaluation coverage independently reproduced the same mismatch: the process-local store retained the earlier module's `DemoError` constructor, while the reloaded HTTP boundary used a different constructor for `instanceof`.
+
+The error constructor now shares process-local lifetime with the retained store. HTTP classification still requires a trusted constructor instance; matching `status`/`code` fields on an ordinary error remain insufficient. The two focused tests cover the reload mismatch and preserve the unknown-error 503 behavior; they add no new ownership or grading matrix. Both real mutation routes are warmed before timing; each runner records and checks their 400/404 error bodies, so a Development classification regression fails setup rather than being hidden by a malformed-ID warmup.
+
+Apply this constructor change with a fresh Development process. It does not migrate an already-running pre-fix store, persist attempts, add identity or change eligibility/rights authority. Existing process-local expiry/restart limitations and SYNTHETIC/HOLD policy continue to apply.
