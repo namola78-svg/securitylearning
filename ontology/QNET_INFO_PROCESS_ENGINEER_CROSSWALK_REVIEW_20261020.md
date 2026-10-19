@@ -177,3 +177,30 @@ D01~D06은 위와 같이 원문 근거가 더 구체화됐다. 다만 **전문�
 PDF 표의 주요항목 열을 추출해 두 판의 항목 수와 페이지 위치를 검사하고, 필기/실기를 분리해 대조했다. 줄바꿈·공백을 제외한 제목 일치는 후보 탐색에만 사용했다. 구판 33개 주요항목은 각각 한 행에, 신판 32개 주요항목은 중복 없이 각각 한 대응 위치에 포함된다. 구판 W2.1 한 개만 동일 계층 대응 후보가 없다. 이 숫자는 주요항목 구조의 대조 범위이며 모든 세세항목의 변경 수가 아니다.
 
 재이용 권한은 미확립, 공개 상태는 `HOLD`다. 기존 레지스트리·원문 해시·source 검증 기록은 변경하지 않는다. 다른 자격, 앱/DTO/DB, 실제 매핑, 학습 콘텐츠 및 배포 설정은 변경하지 않는다. 이 문서는 Draft PR 검토 자료이며 merge·공개·프로덕션 변경 승인이 아니다.
+
+
+## 기존 Concept 연결 준비 상태 점검
+
+조회 기준: `7aa095e46b149ab2599aec3fac5ed8ac7e39f528`. 해당 커밋의 Git tree 응답은 `truncated=false`였으며 85개 파일 경로를 확인했다. 아래는 그중 개념 데이터·연결 코드를 실제로 읽은 범위다. 저장소 파일 점검이며 운영 DB, 로컬 Windows 작업트리, 별도 브랜치 또는 외부 정식 개념 목록의 존재/부재를 확인한 결과가 아니다.
+
+| 확인한 파일 | blob SHA | 확인한 상태 |
+| --- | --- | --- |
+| `ontology/fixtures/synthetic-concepts.json` | `ed7928db66b317ddbec278e100bfaa46a9fb544f` | `fixtureStatus=SYNTHETIC`, placeholder 정의 3개. 공식 출제기준 매핑이 아니라는 경고가 있다. |
+| `ontology/fixtures/integration-contract-v1.json` | `cc387ea64a7800119cd619e4193c09b9265dd85b` | 계약 테스트 fixture. Concept 및 프로그램/버전·매핑은 `SYNTHETIC / PROPOSED`다. |
+| `web/lib/canonical/fixtures/slot02-integration-contract-v1.json` | `cc387ea64a7800119cd619e4193c09b9265dd85b` | 위 fixture와 동일 blob. 독립된 공식 검증 증거로 세지 않는다. |
+| `web/lib/data.ts` | `80c6233bfcde96325cf87740b69089f663ba5442` | 로컬 개념 예시 9개와 `syntheticLearningDataSource`를 확인했다. |
+| `web/lib/canonical/adapter.ts` | `5643397d07ba6c52bbfbb71244c7df775eaf728c` | UI 예시에서 `concept:demo.*` ID를 만들고 `SYNTHETIC / PROPOSED` 및 demo source를 부여한다. 정보처리기사도 `standard:demo.information_engineer.v1`로 생성한다. |
+| `DEMO_DATA_CONTRACT.md` | `801f8b7d9f479486a31fe362a89cf7069ce1ba88` | 해당 데이터는 합성 예시이며 기존 로컬 ID를 canonical key로 취급하지 말라고 명시한다. |
+
+확인한 UI 개념 9개는 최소 권한, 역할 기반 접근 통제, 접근 권한 검토, 직무 분리, 식별과 인증, 입력값 검증, 보안 통제의 목적, 보안 설계, 관계형 데이터 모델이다. 아래는 제목·정의상 비교를 시작할 수 있는 **검토 단서**의 예이며 승인된 대응 후보나 공식 매핑이 아니다.
+
+| 검토 단서: 기존 demo ID | 관련 원문을 찾을 위치 | 현재 공식 대상으로 사용하지 않는 이유 |
+| --- | --- | --- |
+| `concept:demo.relational_data_model` | W3.3 / V2.3, 양 판 p.5의 관계 데이터 모델 표기; W3.2 / V2.2의 기본 SQL 표도 별도 검토 가능 | 기존 데이터의 과정 연결은 정보처리산업기사 demo다. 이번에 검증한 정보처리기사와 자격·범위를 자동 합치지 않는다. |
+| `concept:demo.secure_design` | W5.3 p.9 / V4.2 pp.8–9의 SW개발 보안 설계 | 예시 정의는 일반 보안 설계 활동이고 공식 criterion의 모든 하위 범위와 같다고 검증되지 않았다. |
+| `concept:demo.input_validation` | W5.3 > SW개발 보안 설계 > 입력데이터 검증 및 표현, p.9 / V4.2의 같은 제목, p.8 | 기존 과정 연결은 SW보안약점진단원 demo다. 공유 개념 가능성과 프로그램별 공식 항목 연결은 별도 검토다. |
+
+이 ID들을 이번 33행의 `targetConceptId`에 대입하지 않는다. 특히 demo 버전의 종료일이 `null`이라고 해서 새 공식 기준이 영구 적용된다고 해석하거나, 이번 두 원문의 실제 유효기간으로 demo 데이터를 조용히 덮어쓰지 않는다.
+
+현재 조회 범위에서 공식 매핑 대상으로 검증된 Concept ID·정의·버전과 전문가 승인 기록을 확보하지 못했다. 따라서 **작성 가능한 공식 연결은 이번 점검에서 0건**이며, 이는 개념이 세상에 없거나 다른 시스템에도 없다는 주장이 아니다. 실제 연결을 이어가려면 별도로 검토된 개념 목록을 제공받아 조회하거나, 새로운 검토용 개념 정의·범위·ID 후보를 먼저 작성해 중복·출처·권리 검토를 거쳐야 한다. 어느 경로든 이번 source-document 검증이 그 승인을 대신하지 않는다.
+
