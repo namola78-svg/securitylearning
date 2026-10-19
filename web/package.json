@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:http": "node --test scripts/verify-http.mjs",
     "test:browser": "node scripts/verify-browser.mjs",
+    "test:browser:ci": "node scripts/run-browser-ci.mjs",
     "test:locale-browser": "node --test scripts/verify-locale-browser.mjs"
   },
   "dependencies": {

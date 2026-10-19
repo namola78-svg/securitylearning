@@ -75,6 +75,22 @@ jobs:
           BROWSER_MODE: development
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Production learning UI and Axe checks (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:browser:ci
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain learning UI browser evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ui-browser-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/ui-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Retain locale browser evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

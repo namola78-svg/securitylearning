@@ -7,8 +7,10 @@ const executablePath = process.env.CHROME_PATH ?? [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
 ].find(existsSync);
-const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
-const context = await browser.newContext();
+const browser = await chromium.launch({ headless: true, args: ["--no-zygote", "--disable-gpu"], ...(executablePath ? { executablePath } : {}) });
+console.log(`BROWSER_VERSION ${browser.version()}`);
+// The existing UI assertions use Korean labels and localized 404 copy.
+const context = await browser.newContext({ locale: "ko-KR" });
 const page = await context.newPage();
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const courseRoutes = ["isms-p", "cppg", "security-engineer", "security-industrial", "sw-weakness", "information-engineer", "information-industrial"].map((id) => `/courses/${id}`);
