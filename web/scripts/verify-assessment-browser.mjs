@@ -122,6 +122,35 @@ try {
   await page.goto(`${base}/review`); await page.getByText("오답 개념").first().waitFor();
   console.log("PASS quick quiz uses server grading and updates wrong-answer/review flows");
 
+  // The last concept is ninth in the catalogue. Real server grading must promote it ahead of unreviewed concepts.
+  const reviewStart = await request(root, { assessmentId: "demo-foundations" });
+  assert.equal(reviewStart.status(), 201);
+  const reviewAttempt = await reviewStart.json();
+  const reviewSubmission = await request(`${root}/${reviewAttempt.attemptId}/submit`, {
+    assessmentId: reviewAttempt.assessmentId,
+    answers: reviewAttempt.items.map((item, index) => ({ itemId: item.itemId, choice: [1, 1, 0, 0, 1][index] })),
+  });
+  assert.equal(reviewSubmission.status(), 200);
+  const reviewResult = await reviewSubmission.json();
+  assert.equal(reviewResult.correct, 4);
+  assert.equal(reviewResult.items[4].conceptId, "relational-data-model");
+  assert.equal(reviewResult.items[4].outcome, "incorrect");
+  await page.goto(`${base}/exams/results/${reviewAttempt.attemptId}`);
+  await page.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state")).wrong), ["relational-data-model"]);
+  await page.goto(`${base}/review`);
+  const firstReview = page.locator(".review-concept").first();
+  await firstReview.getByRole("heading", { name: "관계형 데이터 모델" }).waitFor();
+  assert.equal(await page.locator(".review-concept").count(), 5);
+  assert.match(await firstReview.innerText(), /오답 개념/);
+  assert.equal(await firstReview.getByRole("link", { name: /복습하기/ }).getAttribute("href"), "/concepts/relational-data-model");
+  assert.equal(await page.locator(".review-concept").nth(1).getByRole("heading").innerText(), "최소 권한 원칙");
+  await page.reload();
+  await page.locator(".review-concept").first().getByRole("heading", { name: "관계형 데이터 모델" }).waitFor();
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.screenshot({ path: new URL("review-priority-375.png", screenshots).pathname, fullPage: true });
+  console.log("PASS server-graded late-catalogue wrong concept precedes unreviewed concepts within the five-item review queue after reload");
+
   await page.goto(`${base}/exams/results/b93b2235-14b1-411e-bd72-ef4ec7106d09`); await page.getByRole("alert").filter({ hasText: "찾을 수 없습니다" }).waitFor();
   assert.equal(await page.getByRole("heading", { name: "연습을 마쳤어요" }).count(), 0);
   assert.deepEqual(pageErrors, []);

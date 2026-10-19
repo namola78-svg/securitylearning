@@ -58,3 +58,9 @@ npm run test:assessment-recovery
 ```
 
 CI retains source hashes, browser/server logs and recovery screenshots under the assessment-recovery artifact for seven days. The HTTP, ownership, current rights, immutable result, SYNTHETIC/HOLD and release boundaries above are unchanged.
+
+## Review queue follow-up
+
+A confirmed display defect limited the canonical concept list to five before applying the advertised wrong-before-unreviewed priority. An incorrect result on the ninth concept (relational data model) could therefore be absent from the queue. Partition eligible concepts into wrong and remaining unreviewed groups before taking five, preserving catalogue order within each group and excluding unmapped/reviewed-only concepts. This is a display-priority fix; grading, rights and server ownership boundaries are unchanged.
+
+Four component regressions cover a late-catalogue wrong concept, stable ordering and overlapping wrong/reviewed flags, canonical filtering and the empty state. The existing assessment browser suite now creates and grades a real owned attempt with only the ninth concept incorrect, loads its result to apply local learning state, and checks that concept appears first in a five-item review queue before and after reload. CI retains a 375px review screenshot with the existing assessment artifact.
