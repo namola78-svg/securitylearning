@@ -93,6 +93,8 @@ npm run test:search-browser
 
 The browser runner requires the existing Production build and a compatible Chromium, owns a loopback server, and retains search-specific logs, screenshots and source hashes. Checks cover keyboard discovery, definition matching, combined scope, URL/reload/navigation/reset, 320/375/768/1440px layouts, Axe, invalid/literal-markup inputs and a JavaScript-disabled search/detail flow. CI runs it with existing minimal permissions and seven-day artifact retention. No dependency, database, grading, ownership, publication or deployment change is introduced.
 
+Search integration follow-up: the same browser suite now runs in Production and Development. It checks back/forward restoration after a result/detail visit and a dirty-field reset. Four native cases cover 400/406 followed by ko/en selection: the existing locale policy returns to `/search` with 303, intentionally discards query/filter parameters, and then allows a fresh search without a locale loop. No return-path policy or application behavior was changed for these cases. Mode-separated `locale-recovery.json` records the four outcomes with the existing browser evidence.
+
 ## Manual learning-flow check
 
 1. Open `/exams`, select a synthetic practice exam and start it. Choose some answers and leave others unanswered.

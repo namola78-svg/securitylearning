@@ -112,6 +112,13 @@ jobs:
           BROWSER_MODE: production
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Development course and concept search (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:search-browser
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
       - name: Production synthetic assessment flow (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: npm run test:assessment-browser
