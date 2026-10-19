@@ -35,6 +35,15 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: ESLint
+        run: npm run lint
+
+      - name: Synthetic ontology and DTO V1 tests
+        working-directory: .
+        run: |
+          python3 --version
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+
       - name: TypeScript check
         run: npm run typecheck
 
