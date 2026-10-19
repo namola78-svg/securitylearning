@@ -29,6 +29,12 @@ export function createDemoAttemptStore({
     const entry = entries.get(attemptId);
     // Missing, expired and another browser's attempts have the same response.
     if (!owner || !entry || entry.owner !== owner) throw new DemoError(404, "ATTEMPT_UNAVAILABLE");
+    // Recheck current canonical/rights eligibility before every read or submission.
+    // A changed or withdrawn manifest must not reveal a cached result or grade stale items.
+    try {
+      const current = definition(entry.definition.assessmentId);
+      if (!current || JSON.stringify(current) !== JSON.stringify(entry.definition)) throw new Error("Manifest changed");
+    } catch { throw new DemoError(503, "DEMO_DATA_UNAVAILABLE"); }
     return entry;
   }
   return {

@@ -15,7 +15,7 @@ The quiz uses the same server grading boundary and reveals inline feedback only 
 ## Boundaries
 
 - Existing synthetic answer keys and explanations moved from public `lib/data.ts` into `lib/server/demo-assessment-fixture.ts`, protected by `import "server-only"`. This separation does not establish authorship, publication rights or provenance.
-- Manifest creation reuses the existing canonical adapter and requires SYNTHETIC, demoLabel, UNKNOWN rights, PROPOSED review and HOLD publication. An invalid canonical bundle fails closed with 503. No operational mode or client-supplied evidence/publication status is accepted.
+- Every create, read and submission reuses the existing canonical adapter and requires SYNTHETIC, demoLabel, UNKNOWN rights, PROPOSED review and HOLD publication. An invalid, changed or withdrawn manifest fails closed with 503, including a previously submitted result. No operational mode or client-supplied evidence/publication status is accepted.
 - The HttpOnly, SameSite=Strict session cookie is a random browser-session capability, **not authenticated learner identity**. Production mode adds Secure. An attempt ID alone does not permit read or submit. No CORS permission is added.
 - JSON mutations require matching Origin, or a trusted same-origin Referer only when Origin is absent. Opaque `Origin: null` is rejected even with a Referer. The existing native `/locale` form policy is unchanged.
 - Request bodies have a 4096-byte streaming limit. Origin rejection precedes parsing. Wrong media type is 415; malformed/extra/missing/duplicate/unknown inputs are 400; unknown manifests or unavailable/unowned attempts are 404; changed resubmission is 409; unavailable data or exhausted demo capacity is 503. API responses are private/no-store and noindex.
@@ -27,7 +27,7 @@ The quiz uses the same server grading boundary and reveals inline feedback only 
 
 ## Verification
 
-Focused local validation: 26 new service/route tests; eight updated learning interaction tests; TypeScript; ESLint; Webpack production build; nine production browser check groups with Chromium 153.0.8010.0. The browser checks cover initial HTML/loaded scripts/API disclosure, draft recovery, pre-submission result refusal, actual HTTP source/owner/forgery rejection, server result review, keyboard/concept navigation, 320/375/1440px layouts, zero Axe violations on the result screen, idempotency, retries and quiz-to-review/wrong-answer state. Expiry and capacity use an injected clock in service tests.
+Focused local validation: 27 new service/route tests; eight updated learning interaction tests; TypeScript; ESLint; Webpack production build; nine production browser check groups with Chromium 153.0.8010.0. The browser checks cover initial HTML/loaded scripts/API disclosure, draft recovery, pre-submission result refusal, actual HTTP source/owner/forgery rejection, server result review, keyboard/concept navigation, 320/375/1440px layouts, zero Axe violations on the result screen, idempotency, retries and quiz-to-review/wrong-answer state. Expiry and capacity use an injected clock in service tests. A changed/withdrawn manifest test verifies that existing attempts and results cannot bypass current eligibility checks.
 
 Run from `web`:
 

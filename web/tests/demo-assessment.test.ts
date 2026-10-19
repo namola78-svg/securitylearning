@@ -104,4 +104,22 @@ describe("synthetic server grading", () => {
     expect(retry.status).toBe("in-progress"); expect(retry).not.toHaveProperty("correct");
     expect(getDemoDefinition("demo-foundations")?.items).toHaveLength(5);
   });
+  it("rechecks current canonical/rights eligibility and manifest identity before reading or submitting an existing attempt", () => {
+    let withdrawn = false;
+    const store = createDemoAttemptStore({ definition: id => withdrawn ? undefined : getDemoDefinition(id) });
+    const attempt = store.create("demo-foundations", owner);
+    store.submit(attempt.attemptId, owner, submission(attempt));
+    withdrawn = true;
+    throwsCode(() => store.get(attempt.attemptId, owner), 503, "DEMO_DATA_UNAVAILABLE");
+    throwsCode(() => store.submit(attempt.attemptId, owner, submission(attempt)), 503, "DEMO_DATA_UNAVAILABLE");
+    let changed = false;
+    const changedStore = createDemoAttemptStore({ definition: id => {
+      const value = getDemoDefinition(id);
+      if (changed && value) value.items[0].options.reverse();
+      return value;
+    } });
+    const current = changedStore.create("demo-foundations", owner); changed = true;
+    throwsCode(() => changedStore.get(current.attemptId, owner), 503, "DEMO_DATA_UNAVAILABLE");
+    throwsCode(() => changedStore.submit(current.attemptId, owner, submission(current)), 503, "DEMO_DATA_UNAVAILABLE");
+  });
 });
