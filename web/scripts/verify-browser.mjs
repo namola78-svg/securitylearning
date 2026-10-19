@@ -13,9 +13,41 @@ const page = await context.newPage();
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const courseRoutes = ["isms-p", "cppg", "security-engineer", "security-industrial", "sw-weakness", "information-engineer", "information-industrial"].map((id) => `/courses/${id}`);
 const conceptRoutes = ["least-privilege", "role-access", "access-review", "separation-duties", "identity-authentication", "input-validation", "control-purpose", "secure-design", "relational-data-model"].map((id) => `/concepts/${id}`);
-const routes = ["/", ...courseRoutes, ...conceptRoutes, "/flashcards", "/quiz", "/exams", "/review", "/wrong-answers", "/ontology"];
+const routes = ["/", "/programmes", ...courseRoutes, ...conceptRoutes, "/flashcards", "/quiz", "/exams", "/review", "/wrong-answers", "/ontology"];
 
 try {
+  await page.setExtraHTTPHeaders({ "Accept-Language": "en-US,en;q=0.9,ko;q=0.8" });
+  await page.goto(`${base}/ontology`);
+  assert.equal(await page.locator("html").getAttribute("lang"), "en", "Lookup should negotiate en-US to supported locale en");
+  assert.equal(await page.locator('.graph-heading [lang="ko"]').count(), 1, "the Korean synthetic label should retain its actual language under English UI locale");
+  await context.addCookies([{ name: "securitylearning-locale", value: "ko-KR", url: base }]);
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("lang"), "ko", "explicit user locale should take priority over Accept-Language");
+  await context.clearCookies();
+  await page.setExtraHTTPHeaders({ "Accept-Language": "en" });
+  await page.goto(`${base}/ontology`);
+  await page.locator("#ui-locale").selectOption("ko");
+  await page.getByRole("button", { name: "Save" }).click();
+  assert.equal(await page.locator("html").getAttribute("lang"), "ko", "the explicit locale control should persist the selected preference");
+  await context.clearCookies();
+  await page.setExtraHTTPHeaders({ "Accept-Language": "en-US,en;q=0.9,ko;q=0.8" });
+  await context.addCookies([{ name: "securitylearning-locale", value: "fr", url: base }]);
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("lang"), "ko", "a valid unsupported explicit locale should use the default without consulting the header");
+  await context.clearCookies();
+  await context.addCookies([{ name: "securitylearning-locale", value: "en_US", url: base }]);
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("lang"), "en", "a malformed explicit value should fall through to Accept-Language");
+  await context.clearCookies();
+  await page.setExtraHTTPHeaders({ "Accept-Language": "en;q=0,ko;q=0.8" });
+  await page.goto(`${base}/ontology`);
+  assert.equal(await page.locator("html").getAttribute("lang"), "ko", "q=0 should exclude English when Korean is acceptable");
+  await page.setExtraHTTPHeaders({ "Accept-Language": "*" });
+  await page.goto(`${base}/ontology`);
+  assert.equal(await page.locator("html").getAttribute("lang"), "ko", "a terminal wildcard should use the product default");
+  await page.setExtraHTTPHeaders({ "Accept-Language": "ko" });
+  console.log("PASS locale preference precedence, Lookup, q=0 exclusion, wildcard, and label language metadata");
+
   for (const viewport of [{ width: 320, height: 760 }, { width: 375, height: 812 }, { width: 1440, height: 1000 }]) {
     await page.setViewportSize(viewport);
     for (const route of routes) {
@@ -42,6 +74,7 @@ try {
   await relatedNode.focus();
   const selectedConceptId = await relatedNode.getAttribute("data-concept-id");
   await page.keyboard.press("Enter");
+  await page.waitForFunction((expectedId) => document.querySelector(".graph-node-center")?.getAttribute("data-concept-id") === expectedId, selectedConceptId);
   assert.equal(await page.locator(".graph-node-center").getAttribute("data-concept-id"), selectedConceptId, "Enter should select the focused graph node");
   const graphTitle = await page.locator(".graph-heading h2").innerText();
   assert.equal(await page.locator(".selected-concept-title").innerText(), graphTitle, "graph and detail panel should show the same selected concept");
@@ -89,30 +122,133 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement?.id), "main-content", "skip link should focus the main landmark");
   console.log("PASS keyboard skip navigation");
 
+  await page.goto(`${base}/programmes`);
+  assert.equal(await page.locator(".catalogue-card").count(), 7, "catalogue should show all seven programme cards");
+  const programmeHrefs = (await page.locator(".catalogue-link").evaluateAll((links) => links.map((link) => link.getAttribute("href")))).sort();
+  assert.deepEqual(programmeHrefs, ["/courses/cppg", "/courses/information-engineer", "/courses/information-industrial", "/courses/isms-p", "/courses/security-engineer", "/courses/security-industrial", "/courses/sw-weakness"].sort(), "every programme card should link to its existing course route");
+  assert.equal(await page.getByRole("link", { name: "SW보안약점진단원 데모 과정 보기" }).getAttribute("href"), "/courses/sw-weakness");
+  await page.getByRole("searchbox", { name: "이름으로 검색" }).fill("정보보안");
+  assert.equal(await page.locator(".catalogue-card").count(), 2, "name search should filter the catalogue");
+  assert.equal(await page.locator(".catalogue-result-count").innerText(), "2개 트랙 표시");
+  await page.getByRole("combobox", { name: "트랙 유형" }).selectOption("program");
+  assert.equal(await page.locator(".catalogue-card").count(), 0, "type and search filters should combine");
+  assert.equal(await page.getByRole("heading", { name: "검색 결과가 없습니다" }).count(), 1);
+  await page.getByRole("searchbox", { name: "이름으로 검색" }).fill("");
+  assert.equal(await page.locator(".catalogue-card").count(), 1, "program filter should retain the program track");
+  assert.equal(await page.locator(".catalogue-card").getAttribute("data-programme-kind"), "program");
+  console.log("PASS seven-programme catalogue, combined search/filter, empty state, and course route");
+
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto(`${base}/flashcards`);
+  assert.equal(await page.getByRole("button", { name: "이전 카드" }).isDisabled(), true, "first flashcard should disable previous navigation");
+  const flashcard = page.getByRole("button", { name: "플래시카드 뒤집기" });
+  await flashcard.click();
+  assert.equal(await flashcard.getAttribute("aria-pressed"), "true", "flipped state should be exposed accessibly");
+  await page.getByRole("button", { name: "다음 카드" }).click();
+  assert.equal(await page.getByText("카드 2 / 5").count(), 1);
+  assert.equal(await page.getByRole("button", { name: "플래시카드 뒤집기" }).getAttribute("aria-pressed"), "false", "moving cards should reset the flip");
+  await page.getByRole("button", { name: "이전 카드" }).click();
+  for (let i = 0; i < 4; i += 1) await page.getByRole("button", { name: "다음 카드" }).click();
+  assert.equal(await page.getByText("카드 5 / 5").count(), 1);
+  assert.equal(await page.getByRole("button", { name: "다음 카드" }).isDisabled(), true, "last flashcard should disable next navigation");
+  const flashcardWidth = await page.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
+  assert.ok(flashcardWidth.document <= flashcardWidth.viewport, `flashcards overflow at 320px: ${JSON.stringify(flashcardWidth)}`);
+  console.log("PASS flashcard flip state, bidirectional navigation, boundaries, and 320px layout");
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(`${base}/quiz`);
+  await page.getByLabel(/모든 사용자에게 동일한 관리자 권한/).check();
+  await page.getByRole("button", { name: "2번 문제, 이번 세션 미제출" }).click();
+  await page.getByRole("button", { name: "1번 문제, 이번 세션 미제출" }).click();
+  assert.equal(await page.getByLabel(/모든 사용자에게 동일한 관리자 권한/).isChecked(), true, "question selection should persist across navigation");
+  await page.getByRole("button", { name: "답안 제출" }).click();
+  await page.getByRole("button", { name: "2번 문제, 이번 세션 미제출" }).click();
+  await page.getByRole("button", { name: "1번 문제, 이번 세션 제출 완료" }).click();
+  assert.match(await page.locator(".feedback").innerText(), /다시 살펴볼까요/);
+  const quizState = await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state") ?? "{}"));
+  assert.equal(quizState.completed.filter((id) => id === "q-1").length, 1, "question navigation should not duplicate completion records");
+  assert.equal(quizState.wrong.filter((id) => id === "least-privilege").length, 1, "question navigation should not duplicate wrong-concept records");
+  await page.reload();
+  assert.equal(await page.getByLabel(/모든 사용자에게 동일한 관리자 권한/).isChecked(), false, "refresh should clear current quiz selection");
+  assert.equal(await page.getByRole("button", { name: "1번 문제, 이번 세션 미제출" }).count(), 1, "refresh should clear current quiz submission state");
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state") ?? "{}")), quizState, "refresh should retain accumulated quiz learning history");
+  console.log("PASS quiz navigation preserves choices and feedback with single learning records");
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${base}/review`);
+  await page.locator(".side-nav a[href='/review'] .nav-count").waitFor({ state: "visible" });
+  assert.equal(await page.locator(".side-nav a[href='/review'] .nav-count").innerText(), "9", "sidebar should show the actual unreviewed canonical concept count");
+  assert.match(await page.locator(".review-summary").innerText(), /전체 9개 · 복습 필요 9개 · 복습 완료 0개/);
+  assert.equal(await page.locator(".review-concept[data-review-state='due']").count(), 9, "review queue should show all due items, beyond the former five-item limit");
+  assert.equal(await page.getByRole("button", { name: "복습 필요 개념 필터" }).getAttribute("aria-pressed"), "true");
+  await page.getByRole("button", { name: "전체 개념 필터" }).focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await page.getByRole("button", { name: "전체 개념 필터" }).getAttribute("aria-pressed"), "true", "filter controls should be keyboard operable and expose the selected state");
+  assert.equal(await page.locator(".review-concept").count(), 9, "all filter should show the entire canonical set");
+  await page.getByRole("button", { name: "복습 완료 개념 필터" }).click();
+  assert.equal(await page.getByText("아직 복습 완료한 개념이 없습니다").count(), 1);
+  await page.getByRole("button", { name: "복습 필요 개념 필터" }).click();
+  await page.getByRole("button", { name: "최소 권한 원칙 복습 완료로 표시" }).focus();
+  await page.keyboard.press("Enter");
+  assert.match(await page.locator(".sr-only[role='status']").innerText(), /최소 권한 원칙 개념을 복습 완료로 표시했습니다/);
+  assert.equal(await page.locator(".side-nav a[href='/review'] .nav-count").innerText(), "8", "sidebar count should update after the saved review transition");
+  const stateAfterReview = await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state") ?? "{}"));
+  assert.deepEqual(stateAfterReview.wrong, quizState.wrong, "marking review complete must retain stored wrong concepts");
+  await page.goto(`${base}/wrong-answers`);
+  await page.locator(".wrong-card").first().waitFor({ state: "visible" });
+  assert.equal(await page.locator(".wrong-card").count(), 1, "wrong answer should remain listed after review completion");
+  assert.equal(await page.locator(".wrong-card").getAttribute("data-review-state"), "completed", "wrong record and current review status should remain distinct");
+  await page.setViewportSize({ width: 320, height: 760 });
+  const reviewWidth = await page.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
+  assert.ok(reviewWidth.document <= reviewWidth.viewport, `wrong-answer view overflows at 320px: ${JSON.stringify(reviewWidth)}`);
+  console.log("PASS full review queue, filters, review state transition, sidebar count, and wrong-answer retention");
+
+  const learningStateBeforeExam = await page.evaluate(() => localStorage.getItem("security-learning-state"));
   await page.goto(`${base}/exams`);
-  await page.getByRole("button", { name: /보안 기초 점검/ }).click();
-  await page.getByRole("button", { name: "데모 시작" }).click();
+  assert.match(await page.locator(".exam-choice").nth(0).innerText(), /종합 데모 모의고사[\s\S]*검증된 합성 문항 5개[\s\S]*10분/);
+  assert.match(await page.locator(".exam-choice").nth(1).innerText(), /5문항 반복 연습[\s\S]*검증된 합성 문항 5개[\s\S]*15분/);
+  assert.match(await page.locator(".exam-picker").innerText(), /두 선택지는 동일한 검증된 합성 문항 5개를 사용합니다\. 제한 시간만 다르며/);
+  await page.getByRole("button", { name: /종합 데모 모의고사/ }).click();
+  await page.getByRole("button", { name: "데모 모의고사 시작" }).click();
   assert.equal(await page.getByText("문제 1 / 5").count(), 1, "selected exam should open with the chosen question count");
-  await page.getByRole("button", { name: "2번 문제로 이동" }).click();
+  const examQuestionIds = await page.locator(".question-jump button").evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-label")));
+  assert.equal(examQuestionIds.length, 5, "exam navigation should expose only the available canonical question count");
+  assert.equal(new Set(examQuestionIds).size, 5, "exam navigation should not duplicate question IDs");
+  await page.getByRole("button", { name: "2번 문제, 미응답" }).click();
   assert.equal(await page.getByText("문제 2 / 5").count(), 1, "question navigation should change the active question");
+  const timer = page.getByRole("timer");
+  assert.ok(await timer.getAttribute("aria-label"), "timer should expose its remaining time");
+  assert.equal(await timer.getAttribute("aria-live"), null, "timer should not announce every second");
+  await page.getByRole("button", { name: "이전 문제" }).click();
+  await page.getByRole("button", { name: "다음 문제" }).click();
+  assert.equal(await page.getByText("문제 2 / 5").count(), 1, "exam navigation should retain its boundary and active position");
+  await page.getByRole("button", { name: "데모 모의고사 제출" }).click();
+  assert.match(await page.locator(".result-panel").innerText(), /DEMO RESULT · SYNTHETIC ANSWER KEY/);
+  assert.match(await page.locator(".result-panel").innerText(), /공식 시험 점수나 합격 예측이 아니며 학습 기록에 저장되지 않았습니다/);
+  assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), learningStateBeforeExam, "mock exam must not update accumulated learning records");
   await page.goto(`${base}/exams`);
-  await page.getByRole("button", { name: /접근 통제 미니 모의고사/ }).click();
-  await page.getByRole("button", { name: "데모 시작" }).click();
-  assert.equal(await page.getByText("문제 1 / 8").count(), 1, "the second exam choice should use its own question count");
-  console.log("PASS exam choice and question navigation");
+  await page.getByRole("button", { name: /5문항 반복 연습/ }).click();
+  assert.equal(await page.getByRole("heading", { name: "5문항 반복 연습" }).count(), 1, "the second option should keep its neutral label on the start screen");
+  await page.getByRole("button", { name: "데모 모의고사 시작" }).click();
+  assert.equal(await page.getByText("문제 1 / 5").count(), 1, "every exam choice should use the available canonical question count");
+  await page.setViewportSize({ width: 320, height: 760 });
+  const examWidth = await page.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
+  assert.ok(examWidth.document <= examWidth.viewport, `exam overflows at 320px: ${JSON.stringify(examWidth)}`);
+  console.log("PASS exam question integrity, synthetic scoring disclosure, timer accessibility, and 320px layout");
 
   await page.goto(`${base}/quiz`);
   await page.getByLabel(/모든 사용자에게 동일한 관리자 권한/).check();
   await page.getByRole("button", { name: "답안 제출" }).click();
-  assert.match(await page.getByRole("status").innerText(), /다시 살펴볼까요/);
+  assert.match(await page.locator(".feedback").innerText(), /다시 살펴볼까요/);
   const savedWrong = await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state") ?? "{}").wrong ?? []);
   assert.ok(savedWrong.includes("least-privilege"), "the wrong quiz concept should be persisted before navigation");
   await page.goto(`${base}/wrong-answers`);
   await page.getByRole("heading", { name: "최소 권한 원칙" }).waitFor({ state: "visible" });
   assert.equal(await page.getByRole("heading", { name: "최소 권한 원칙" }).count(), 1, "a wrong quiz concept should be available in the notes");
   await page.goto(`${base}/review`);
-  await page.getByText("오답 개념").first().waitFor({ state: "visible" });
-  assert.match(await page.locator("body").innerText(), /오답 개념/);
+  await page.getByRole("button", { name: "전체 개념 필터" }).click();
+  assert.match(await page.locator(".review-concept").filter({ hasText: "최소 권한 원칙" }).innerText(), /저장된 오답[\s\S]*복습 완료/);
   console.log("PASS quiz state persists into review and wrong-answer routes");
 
   const missing = await page.goto(`${base}/courses/unknown-course`);
@@ -120,13 +256,24 @@ try {
   assert.equal(await page.getByRole("heading", { name: "학습 자료를 찾을 수 없어요" }).count(), 1);
   console.log("PASS unknown course not-found state");
 
-  for (const route of ["/", "/courses/isms-p", "/ontology", "/quiz", "/flashcards", "/exams"]) {
+  for (const route of ["/", "/programmes", "/courses/isms-p", "/ontology", "/quiz", "/flashcards", "/exams", "/review", "/wrong-answers"]) {
     await page.goto(`${base}${route}`);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     const violations = results.violations.map(({ id, impact, description, nodes }) => ({ id, impact, description, elements: nodes.map((node) => node.target) }));
     assert.equal(violations.length, 0, `${route} accessibility violations: ${JSON.stringify(violations, null, 2)}`);
     console.log(`PASS axe WCAG 2.1 AA ${route}`);
   }
+
+  await page.goto(`${base}/exams`);
+  await page.getByRole("button", { name: /종합 데모 모의고사/ }).click();
+  await page.getByRole("button", { name: "데모 모의고사 시작" }).click();
+  await page.getByRole("radio").first().focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.getByRole("radio", { name: /업무 수행에 필요한 최소 수준의 권한만 부여/ }).isChecked(), true, "native radio options should support keyboard selection");
+  await page.getByRole("button", { name: "데모 모의고사 제출" }).click();
+  const resultAxe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  assert.equal(resultAxe.violations.length, 0, `exam result accessibility violations: ${JSON.stringify(resultAxe.violations.map(({ id, impact, nodes }) => ({ id, impact, elements: nodes.map((node) => node.target) })), null, 2)}`);
+  console.log("PASS axe WCAG 2.1 AA exam result state");
 } finally {
   await browser.close();
 }

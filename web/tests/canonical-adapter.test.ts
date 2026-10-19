@@ -149,9 +149,18 @@ describe("Canonical DTO v1 adapter", () => {
     expect(concept?.canonicalId).toBe("concept:demo.least_privilege");
     expect(data.questions[0]).toMatchObject({ id: "question:demo.q-1", examItemId: null });
     expect(data.questions[0].conceptIds).toContain(concept?.canonicalId);
-    const dtoLabel = toConceptView(parseDto("ConceptDetail", { ...fixture.conceptDetail, id: concept!.canonicalId, preferredLabel: "DTO-owned label" }));
-    expect(dtoLabel.title).toBe("DTO-owned label");
+    const dtoLabel = toConceptView(parseDto("ConceptDetail", { ...fixture.conceptDetail, id: concept!.canonicalId, preferredLabel: "DTO-owned label", language: "en-US" }), "ko");
+    expect(dtoLabel.label).toEqual({ kind: "translated", text: "DTO-owned label", language: "en-US" });
     expect(dtoLabel.definition).toBe(fixture.conceptDetail.definition);
+    const untranslated = toConceptView(parseDto("ConceptDetail", { ...fixture.conceptDetail, id: concept!.canonicalId, preferredLabel: "Unmatched language label", language: "fr" }), "ko");
+    expect(untranslated.label).toEqual({ kind: "untranslated", messageKey: "concept.labelUnavailable" });
+    const englishUi = loadCanonicalUiData("DEMO_SYNTHETIC", "en");
+    expect(englishUi.status).toBe("ready");
+    if (englishUi.status === "ready") {
+      expect(englishUi.concepts.find(({ routeId }) => routeId === "least-privilege")?.label)
+        .toEqual({ kind: "translated", text: "최소 권한 원칙", language: "ko" });
+    }
+    expect(data.concepts.find(({ routeId }) => routeId === "least-privilege")?.canonicalId).toBe(concept!.canonicalId);
     expect(loadCanonicalUiData("OPERATIONS")).toMatchObject({ status: "error", code: "TRUSTED_SERVER_BOUNDARY_UNAVAILABLE" });
   });
 
