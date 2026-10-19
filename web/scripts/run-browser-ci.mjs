@@ -11,11 +11,12 @@ import { setTimeout as delay } from "node:timers/promises";
 // Run the existing UI/Axe assertions against an owned, synthetic loopback app.
 const mode = process.env.BROWSER_MODE ?? "production";
 const suite = process.argv[2] ?? process.env.BROWSER_SUITE ?? "ui";
-assert.ok(["ui", "assessment"].includes(suite), "invalid BROWSER_SUITE");
+const scripts = { ui: "verify-browser.mjs", assessment: "verify-assessment-browser.mjs", "assessment-recovery": "verify-assessment-recovery.mjs" };
+assert.ok(Object.hasOwn(scripts, suite), "invalid BROWSER_SUITE");
 assert.ok(["production", "development"].includes(mode), "invalid BROWSER_MODE");
 const webDir = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
-const outputDir = new URL(`../test-results/${suite === "ui" ? "ui-browser" : "assessment-browser"}/${mode}/`, import.meta.url);
+const outputDir = new URL(`../test-results/${suite}-browser/${mode}/`, import.meta.url);
 const evidence = { mode, suite, requestedHead: process.env.SOURCE_HEAD ?? null, passed: false, phase: "source", checks: [] };
 let server, serverError;
 let serverLog = "";
@@ -57,7 +58,7 @@ try {
   }
 
   evidence.phase = "browser-ui";
-  const child = spawn(process.execPath, [fileURLToPath(new URL(suite === "ui" ? "./verify-browser.mjs" : "./verify-assessment-browser.mjs", import.meta.url))], {
+  const child = spawn(process.execPath, [fileURLToPath(new URL(`./${scripts[suite]}`, import.meta.url))], {
     cwd: webDir, env: { ...process.env, BASE_URL: base }, stdio: ["ignore", "pipe", "pipe"],
   });
   const captureBrowser = (data, stream) => {

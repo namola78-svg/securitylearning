@@ -27,7 +27,7 @@ The quiz uses the same server grading boundary and reveals inline feedback only 
 
 ## Verification
 
-Focused local validation: 27 new service/route tests; eight updated learning interaction tests; TypeScript; ESLint; Webpack production build; nine production browser check groups with Chromium 153.0.8010.0. The browser checks cover initial HTML/loaded scripts/API disclosure, draft recovery, pre-submission result refusal, actual HTTP source/owner/forgery rejection, server result review, keyboard/concept navigation, 320/375/1440px layouts, zero Axe violations on the result screen, idempotency, retries and quiz-to-review/wrong-answer state. Expiry and capacity use an injected clock in service tests. A changed/withdrawn manifest test verifies that existing attempts and results cannot bypass current eligibility checks.
+Initial feature validation: 27 new service/route tests; eight updated learning interaction tests; TypeScript; ESLint; Webpack production build; nine production browser check groups with Chromium 153.0.8010.0. The browser checks cover initial HTML/loaded scripts/API disclosure, draft recovery, pre-submission result refusal, actual HTTP source/owner/forgery rejection, server result review, keyboard/concept navigation, 320/375/1440px layouts, zero Axe violations on the result screen, idempotency, retries and quiz-to-review/wrong-answer state. Expiry and capacity use an injected clock in service tests. A changed/withdrawn manifest test verifies that existing attempts and results cannot bypass current eligibility checks.
 
 Run from `web`:
 
@@ -40,3 +40,21 @@ npm run test:assessment-browser
 ```
 
 The browser runner starts and stops its own loopback server. `BROWSER_MODE=development` selects development; default is production. `CHROME_PATH` may select an existing local Chromium. CI retains mode-separated result JSON, browser/server logs and tracked web source hashes in the assessment-browser artifact. Existing locale suites and UI checks remain in CI; this feature does not change their policies.
+
+
+## Recovery follow-up
+
+Confirmed behavior gaps and fixes (follow-up to `d68c68b10f2f408f29a3c1bd7c86d415303fcaff`):
+
+- A submission could commit on the server while its response was lost or unreadable. The original UI stayed in the error state until manual navigation/reload. Ambiguous transport/5xx failures now perform at most one owned GET for the same attempt and assessment; only a server-confirmed submitted result is used. The client never automatically repeats POST and never grades or fabricates a local result. Each request, including response body reading, has a 15-second timeout; a timed-out submission and recovery can take up to 30 seconds together. Explicit 4xx rejections are surfaced without a recovery lookup. Expired/unowned/ineligible reads still fail closed. Inline feedback restores the selected choice from that immutable server result, so a newer local draft cannot mislabel the stored answer.
+- The quiz rendered canonical page props but created its server attempt at submission time. A changed prompt, choice order or question identity could therefore grade a choice against different content. It now compares assessment/question/concept identity, prompt and ordered options before sending any answers. A mismatch preserves the choice, writes no learning history and asks for a refresh. This is a stale-presentation correctness defect; no authorization bypass was established.
+- Timer-zero submission and denied sessionStorage were test gaps. Their existing behavior passes without changing the timer or storage implementation: the latest in-memory choices and explicit unanswered items submit once, and blocked storage leaves the current interaction usable. Refresh recovery still requires available sessionStorage.
+
+Focused verification adds 22 transport/component tests and a separate five-group Production browser recovery suite. The live browser forwards an actual submission to the loopback server and aborts only its response, separately aborts a request before it reaches the server, simulates a stale quiz manifest, denies sessionStorage access, and advances the practice clock to zero. These tests preserve the original nine-group happy-path assessment suite and existing locale/UI suites in CI. Previously completed locale matrices were not rerun locally for this follow-up.
+
+```sh
+npm test -- --run tests/demo-recovery.test.tsx
+npm run test:assessment-recovery
+```
+
+CI retains source hashes, browser/server logs and recovery screenshots under the assessment-recovery artifact for seven days. The HTTP, ownership, current rights, immutable result, SYNTHETIC/HOLD and release boundaries above are unchanged.

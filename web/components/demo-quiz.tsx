@@ -27,9 +27,16 @@ export function QuizSession({ canonicalQuestions }: { canonicalQuestions: readon
     setBusy(true); setError("");
     try {
       const current = attempt ?? await startDemoAttempt(`quiz-${question.id}`);
+      const item = current.items[0];
+      if (!canonical || current.assessmentId !== `quiz-${question.id}` || current.items.length !== 1
+        || !item || item.questionId !== question.id || item.canonicalQuestionId !== canonical.id
+        || item.conceptId !== question.conceptId || item.prompt !== canonical.prompt
+        || item.options.length !== canonical.choices.length || item.options.some((option, i) => option !== canonical.choices[i])) {
+        throw new Error("화면의 문항과 현재 서버 구성이 다릅니다. 새로고침한 뒤 다시 풀어 주세요.");
+      }
       setAttempt(current);
       const graded = await submitDemoAttempt(current, [{ itemId: current.items[0].itemId, choice }]);
-      saveDemoResult(graded); setResult(graded);
+      saveDemoResult(graded); setChoice(graded.items[0].selectedChoice); setResult(graded);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "채점 요청을 처리하지 못했습니다."); }
     finally { setBusy(false); }
   }
