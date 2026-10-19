@@ -82,3 +82,6 @@ Focused verification adds five route/store tests and two Production browser grou
 npm test -- --run tests/demo-tab-ownership.test.ts
 npm run test:assessment-tabs
 ```
+
+
+CI run #13 passed the new tab groups and all 133 unit tests, but the existing UI suite read the transient “학습 자료를 불러오고 있어요” heading immediately after concept navigation. Its exact selected-concept heading check now uses a bounded Playwright assertion that waits for that same expected text. The content expectation remains unchanged; a page that never renders the selected concept still fails. This is a test-readiness fix, not a change to application rendering, locale status codes or access control.

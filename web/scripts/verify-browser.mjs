@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { chromium } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const executablePath = process.env.CHROME_PATH ?? [
@@ -52,7 +52,7 @@ try {
   assert.ok(conceptHref);
   await conceptLink.click();
   await page.waitForURL(`**${conceptHref}`);
-  assert.equal(await page.locator("h1").first().innerText(), graphTitle, "detail route should preserve the selected concept");
+  await expect(page.locator("h1").first(), "detail route should preserve the selected concept").toHaveText(graphTitle);
   console.log("PASS ontology Enter selection, title synchronization, and detail navigation");
 
   await page.goto(`${base}/ontology`);
