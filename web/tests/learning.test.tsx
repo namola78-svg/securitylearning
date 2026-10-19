@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { ExamSession, FlashcardSession, QuizSession, resolveDemoExamQuestions, ReviewAction } from "@/components/learning-actions";
 import { OntologyExplorer } from "@/components/ontology-explorer";
 import { ReviewPanel } from "@/components/review-panel";
@@ -11,6 +11,7 @@ import { conceptsForCourse, listConcepts, listCourses } from "@/lib/data";
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  window.history.replaceState(null, "", "/");
 });
 
 function canonicalQuestions() {
@@ -76,6 +77,23 @@ describe("learning interactions", () => {
     for (let index = 0; index < 4; index += 1) fireEvent.click(next);
     expect(screen.getByText("카드 5 / 5")).toBeTruthy();
     expect(next.hasAttribute("disabled")).toBe(true);
+  });
+
+  it("syncs the selected card with the URL, restores browser history, and does not write learning state", () => {
+    const existingState = JSON.stringify({ completed: ["q-1"], wrong: ["least-privilege"], reviewed: ["identity-authentication"] });
+    localStorage.setItem("security-learning-state", existingState);
+    render(<FlashcardSession />);
+    fireEvent.click(screen.getByRole("button", { name: "다음 카드" }));
+    expect(new URL(window.location.href).searchParams.get("card")).toBe("fc-2");
+    expect(screen.getByText("식별과 인증의 차이는 무엇인가요?")).toBeTruthy();
+    expect(localStorage.getItem("security-learning-state")).toBe(existingState);
+
+    act(() => {
+      window.history.pushState(null, "", "/flashcards?card=fc-1");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(screen.getByText("최소 권한 원칙이란 무엇인가요?")).toBeTruthy();
+    expect(localStorage.getItem("security-learning-state")).toBe(existingState);
   });
 
   it("records a flashcard decision once at the last card without wrapping", () => {
