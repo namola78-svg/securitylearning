@@ -151,6 +151,16 @@ try {
   await page.screenshot({ path: new URL("review-priority-375.png", screenshots).pathname, fullPage: true });
   console.log("PASS server-graded late-catalogue wrong concept precedes unreviewed concepts within the five-item review queue after reload");
 
+  await page.goto(`${base}/`);
+  const dashboardWrong = page.locator(".stat-card").filter({ has: page.getByText("오답 개념", { exact: true }) });
+  const dashboardReviewed = page.locator(".stat-card").filter({ has: page.getByText("복습 완료 개념", { exact: true }) });
+  await dashboardWrong.locator("strong").filter({ hasText: /^1\s*개$/ }).waitFor();
+  assert.match(await dashboardReviewed.locator("strong").innerText(), /^1\s*개$/);
+  assert.equal(await page.locator(".review-row").count(), 1);
+  assert.equal(await page.locator(".review-row").getAttribute("href"), "/concepts/relational-data-model");
+  assert.equal(await page.getByText("이번 주 학습", { exact: true }).count(), 0);
+  await page.screenshot({ path: new URL("dashboard-wrong-375.png", screenshots).pathname, fullPage: true });
+
   await page.goto(`${base}/wrong-answers`);
   const wrongCard = page.locator(".wrong-card").filter({ has: page.getByRole("heading", { name: "관계형 데이터 모델" }) });
   const retryLink = wrongCard.getByRole("link", { name: "다시 풀기" });
@@ -178,6 +188,21 @@ try {
   await page.goto(`${base}/wrong-answers`);
   await page.getByText("저장된 오답이 없습니다", { exact: true }).waitFor();
   console.log("PASS wrong-note targeted retry opens the matching question, server-grades a fresh attempt, clears the miss and preserves the earlier result");
+
+  await page.goto(`${base}/`);
+  const clearedWrong = page.locator(".stat-card").filter({ has: page.getByText("오답 개념", { exact: true }) });
+  await clearedWrong.locator("strong").filter({ hasText: /^0\s*개$/ }).waitFor();
+  assert.equal(await page.locator(".review-row").count(), 0);
+  await page.getByText("아직 오답 개념이 없어요", { exact: true }).waitFor();
+  await page.reload();
+  await page.locator(".stat-card").filter({ has: page.getByText("오답 개념", { exact: true }) }).locator("strong").filter({ hasText: /^0\s*개$/ }).waitFor();
+  const retainedReviewed = page.locator(".stat-card").filter({ has: page.getByText("복습 완료 개념", { exact: true }) }).locator("strong");
+  await retainedReviewed.filter({ hasText: /^1\s*개$/ }).waitFor();
+  assert.match(await retainedReviewed.innerText(), /^1\s*개$/);
+  assert.match(await page.locator(".stat-card").filter({ has: page.getByText("제공 과정", { exact: true }) }).locator("strong").innerText(), /^7\s*개 과정$/);
+  await page.screenshot({ path: new URL("dashboard-cleared-375.png", screenshots).pathname, fullPage: true });
+  console.log("PASS dashboard canonical local counts follow server results and correct retry, retain review flags and stay consistent after reload");
+
 
   for (const query of ["question=missing", "question=", "question=q-1&question=q-5", "question=%3Cscript%3E"]) {
     const response = await page.goto(`${base}/quiz?${query}`);
