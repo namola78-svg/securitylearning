@@ -7,7 +7,7 @@ export class DemoError extends Error {
   constructor(readonly status: number, readonly code: string) { super(code); }
 }
 type StoredAttempt = {
-  owner: string; definition: DemoDefinition; publicAttempt: DemoAttempt;
+  owner: string; accessKey: string; definition: DemoDefinition; publicAttempt: DemoAttempt;
   expires: number; result?: DemoResult; signature?: string;
 };
 export const DEMO_TTL_MS = 30 * 60 * 1000;
@@ -24,11 +24,11 @@ export function createDemoAttemptStore({
     const time = now();
     for (const [key, value] of entries) if (value.expires <= time) entries.delete(key);
   }
-  function find(attemptId: string, owner: string | undefined) {
+  function find(attemptId: string, accessKey: string | undefined) {
     prune();
     const entry = entries.get(attemptId);
     // Missing, expired and another browser's attempts have the same response.
-    if (!owner || !entry || entry.owner !== owner) throw new DemoError(404, "ATTEMPT_UNAVAILABLE");
+    if (!accessKey || !entry || entry.accessKey !== accessKey) throw new DemoError(404, "ATTEMPT_UNAVAILABLE");
     // Recheck current canonical/rights eligibility before every read or submission.
     // A changed or withdrawn manifest must not reveal a cached result or grade stale items.
     try {
@@ -38,7 +38,8 @@ export function createDemoAttemptStore({
     return entry;
   }
   return {
-    create(assessmentId: string, owner: string): DemoAttempt {
+    // Trusted server callers choose keys; HTTP always mints an independent random key.
+    create(assessmentId: string, owner: string, accessKey = owner): DemoAttempt {
       let manifest: DemoDefinition | undefined;
       try { manifest = definition(assessmentId); } catch { throw new DemoError(503, "DEMO_DATA_UNAVAILABLE"); }
       if (!manifest) throw new DemoError(404, "ASSESSMENT_UNAVAILABLE");
@@ -54,15 +55,15 @@ export function createDemoAttemptStore({
         items: manifest.items.map(({ itemId, questionId, canonicalQuestionId, conceptId, prompt, options }) =>
           ({ itemId, questionId, canonicalQuestionId, conceptId, prompt, options: [...options] })),
       };
-      entries.set(attempt.attemptId, { owner, definition: structuredClone(manifest), publicAttempt: attempt, expires: time + ttlMs });
+      entries.set(attempt.attemptId, { owner, accessKey, definition: structuredClone(manifest), publicAttempt: attempt, expires: time + ttlMs });
       return structuredClone(attempt);
     },
-    get(attemptId: string, owner: string | undefined): DemoAttempt | DemoResult {
-      const entry = find(attemptId, owner);
+    get(attemptId: string, accessKey: string | undefined): DemoAttempt | DemoResult {
+      const entry = find(attemptId, accessKey);
       return structuredClone(entry.result ?? entry.publicAttempt);
     },
-    submit(attemptId: string, owner: string | undefined, body: unknown): DemoResult {
-      const entry = find(attemptId, owner);
+    submit(attemptId: string, accessKey: string | undefined, body: unknown): DemoResult {
+      const entry = find(attemptId, accessKey);
       if (!isObject(body) || !exactKeys(body, ["assessmentId", "answers"]) || body.assessmentId !== entry.definition.assessmentId
         || !Array.isArray(body.answers) || body.answers.length !== entry.definition.items.length) {
         throw new DemoError(400, "INVALID_SUBMISSION");
@@ -109,5 +110,5 @@ export function exactKeys(value: Record<string, unknown>, keys: string[]) {
 
 // Explicitly process-local, bounded, expiring DEMO storage. Share across Next route chunks/HMR.
 // A restart, another worker or another instance cannot recover these attempts.
-const demoGlobal = globalThis as typeof globalThis & { __securityLearningDemoStoreV1?: ReturnType<typeof createDemoAttemptStore> };
-export const demoAttemptStore = demoGlobal.__securityLearningDemoStoreV1 ??= createDemoAttemptStore();
+const demoGlobal = globalThis as typeof globalThis & { __securityLearningDemoStoreV2?: ReturnType<typeof createDemoAttemptStore> };
+export const demoAttemptStore = demoGlobal.__securityLearningDemoStoreV2 ??= createDemoAttemptStore();

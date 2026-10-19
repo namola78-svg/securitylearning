@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import type { Question } from "@/lib/canonical/adapter";
 import { listExams } from "@/lib/data";
@@ -93,7 +94,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     const next = { ...answers, [attempt.items[index].itemId]: choice };
     setAnswers(next); rememberDemoAnswers(attempt.attemptId, next);
   }
-  const alert = error ? <p role="alert">{error}</p> : null;
+  const alert = error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
   if (recovering) return <p>이 탭의 데모 기록을 확인하고 있습니다…</p>;
   if (!selectedId) return <div className="exam-picker">{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2>연습 유형을 선택하세요</h2>
     <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); }}>

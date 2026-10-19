@@ -2,9 +2,10 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { isSameOriginReferer } from "@/lib/safe-return-path";
-import { demoAttemptStore, DemoError, exactKeys, isObject } from "./demo-attempt-store";
+import { demoAttemptStore, DemoError, DEMO_TTL_MS, exactKeys, isObject } from "./demo-attempt-store";
 
 export const DEMO_SESSION_COOKIE = "securitylearning-demo-session";
+const attemptCookieName = (id: string) => `securitylearning-demo-attempt-${id}`;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const maxBodyBytes = 4096;
 const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow", "Vary": "Cookie" };
@@ -12,8 +13,8 @@ function reply(value: unknown, status = 200) { return NextResponse.json(value, {
 function failure(error: unknown) {
   return error instanceof DemoError ? reply({ error: error.code }, error.status) : reply({ error: "DEMO_UNAVAILABLE" }, 503);
 }
-function owner(request: NextRequest) {
-  const value = request.cookies.get(DEMO_SESSION_COOKIE)?.value;
+function credential(request: NextRequest, cookieName: string) {
+  const value = request.cookies.get(cookieName)?.value;
   return value && uuid.test(value) ? value : undefined;
 }
 function sameOrigin(request: NextRequest) {
@@ -62,24 +63,30 @@ export async function createAttempt(request: NextRequest) {
     if (!isObject(body) || !exactKeys(body, ["assessmentId"]) || typeof body.assessmentId !== "string" || body.assessmentId.length > 80) {
       throw new DemoError(400, "INVALID_ASSESSMENT");
     }
-    const session = owner(request) ?? randomUUID();
-    const attempt = demoAttemptStore.create(body.assessmentId, session);
+    const session = credential(request, DEMO_SESSION_COOKIE) ?? randomUUID();
+    const accessKey = randomUUID();
+    const attempt = demoAttemptStore.create(body.assessmentId, session, accessKey);
     const response = reply(attempt, 201);
-    // A browser-session capability, not an authenticated learner identity.
+    // The shared cookie groups capacity only. Concurrent initial responses can replace it.
     response.cookies.set(DEMO_SESSION_COOKIE, session, { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/" });
+    // A distinct capability per attempt keeps that replacement from invalidating a sibling tab.
+    response.cookies.set(attemptCookieName(attempt.attemptId), accessKey, {
+      httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production",
+      path: `/api/demo/assessments/attempts/${attempt.attemptId}`, maxAge: DEMO_TTL_MS / 1000,
+    });
     return response;
   } catch (error) { return failure(error); }
 }
 export async function getAttempt(request: NextRequest, attemptId: string) {
   try {
     if (!uuid.test(attemptId)) throw new DemoError(404, "ATTEMPT_UNAVAILABLE");
-    return reply(demoAttemptStore.get(attemptId, owner(request)));
+    return reply(demoAttemptStore.get(attemptId, credential(request, attemptCookieName(attemptId))));
   } catch (error) { return failure(error); }
 }
 export async function submitAttempt(request: NextRequest, attemptId: string) {
   try {
     const body = await readBody(request);
     if (!uuid.test(attemptId)) throw new DemoError(404, "ATTEMPT_UNAVAILABLE");
-    return reply(demoAttemptStore.submit(attemptId, owner(request), body));
+    return reply(demoAttemptStore.submit(attemptId, credential(request, attemptCookieName(attemptId)), body));
   } catch (error) { return failure(error); }
 }

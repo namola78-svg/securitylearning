@@ -16,7 +16,7 @@ The quiz uses the same server grading boundary and reveals inline feedback only 
 
 - Existing synthetic answer keys and explanations moved from public `lib/data.ts` into `lib/server/demo-assessment-fixture.ts`, protected by `import "server-only"`. This separation does not establish authorship, publication rights or provenance.
 - Every create, read and submission reuses the existing canonical adapter and requires SYNTHETIC, demoLabel, UNKNOWN rights, PROPOSED review and HOLD publication. An invalid, changed or withdrawn manifest fails closed with 503, including a previously submitted result. No operational mode or client-supplied evidence/publication status is accepted.
-- The HttpOnly, SameSite=Strict session cookie is a random browser-session capability, **not authenticated learner identity**. Production mode adds Secure. An attempt ID alone does not permit read or submit. No CORS permission is added.
+- A shared HttpOnly/SameSite=Strict cookie groups creation capacity only. Each HTTP attempt receives an independent random access key in its own HttpOnly/SameSite=Strict cookie, scoped to that attempt’s API path and limited to 30 minutes. Production mode adds Secure. Read/submit accepts only the corresponding attempt key, with server ownership and current eligibility validation; the shared group cookie is not a fallback. This is **not authenticated learner identity**. An attempt ID alone does not permit read or submit. No CORS permission is added.
 - JSON mutations require matching Origin, or a trusted same-origin Referer only when Origin is absent. Opaque `Origin: null` is rejected even with a Referer. The existing native `/locale` form policy is unchanged.
 - Request bodies have a 4096-byte streaming limit. Origin rejection precedes parsing. Wrong media type is 415; malformed/extra/missing/duplicate/unknown inputs are 400; unknown manifests or unavailable/unowned attempts are 404; changed resubmission is 409; unavailable data or exhausted demo capacity is 503. API responses are private/no-store and noindex.
 - Same answers, including reordered answer entries, return the same stored result and submission timestamp. Changed answers cannot overwrite a submitted result.
@@ -59,8 +59,26 @@ npm run test:assessment-recovery
 
 CI retains source hashes, browser/server logs and recovery screenshots under the assessment-recovery artifact for seven days. The HTTP, ownership, current rights, immutable result, SYNTHETIC/HOLD and release boundaries above are unchanged.
 
+
 ## Review queue follow-up
 
 A confirmed display defect limited the canonical concept list to five before applying the advertised wrong-before-unreviewed priority. An incorrect result on the ninth concept (relational data model) could therefore be absent from the queue. Partition eligible concepts into wrong and remaining unreviewed groups before taking five, preserving catalogue order within each group and excluding unmapped/reviewed-only concepts. This is a display-priority fix; grading, rights and server ownership boundaries are unchanged.
 
 Four component regressions cover a late-catalogue wrong concept, stable ordering and overlapping wrong/reviewed flags, canonical filtering and the empty state. The existing assessment browser suite now creates and grades a real owned attempt with only the ninth concept incorrect, loads its result to apply local learning state, and checks that concept appears first in a five-item review queue before and after reload. CI retains a 375px review screenshot with the existing assessment artifact.
+
+## Multiple-tab follow-up
+
+A confirmed availability defect existed when two tabs with no cookie created their initial attempts concurrently: each received a different shared cookie, and the later response replaced the earlier value, making one attempt unreadable (404). This was reproduced in both route tests and an actual Production browser with two cookieless requests released together. No unauthorized read or grading bypass was established.
+
+HTTP creation now separates the capacity group from a unique attempt access key. Each attempt cookie has a distinct name, an API-only path, HttpOnly, SameSite=Strict, Production Secure, and Max-Age=1800. A sibling response cannot replace its key. The store compares the independent server-owned key for every read/submit before current manifest/rights revalidation. A global group cookie, a missing/malformed attempt cookie, or another attempt’s key cannot authorize that attempt. Neither key is placed in response JSON or local/sessionStorage. Cookie paths limit browser delivery; the secret key and server checks remain the authorization boundary.
+
+Capacity remains 128 attempts per process and 16 per capacity group. Concurrent initial requests can form separate groups in one browser; the grouping cookie is not an authenticated identity or a hard per-browser quota, and the global bound still applies. Each access cookie expires with the existing 30-minute server TTL. The internal store namespace changed so older in-memory attempts are unavailable after this protocol change; canonical DTO V1 is unchanged.
+
+Copied-tab changed resubmission already returned 409 without overwriting the result: that was a browser test gap. The error screen now links directly to the server result so the second tab can inspect the submitted choices without a refresh or another POST. The server GET still refuses pre-submission/unowned/expired/ineligible results; local history deduplication remains unchanged.
+
+Focused verification adds five route/store tests and two Production browser groups. The browser checks simultaneous cookieless creation, scoped-cookie flags/expiry, independent drafts across reloads, separate outcomes, rejection from another browser, an actual same-origin popup with copied sessionStorage, immutable 409 handling, navigation to the stored selection and one local history entry. CI retains tab-specific source hashes, logs and a conflict screenshot for seven days. Existing completed locale/UI matrices were not rerun locally for this follow-up.
+
+```sh
+npm test -- --run tests/demo-tab-ownership.test.ts
+npm run test:assessment-tabs
+```
