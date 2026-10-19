@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:http": "node --test scripts/verify-http.mjs",
-    "test:browser": "node scripts/verify-browser.mjs"
+    "test:browser": "node scripts/verify-browser.mjs",
+    "test:locale-browser": "node --test scripts/verify-locale-browser.mjs"
   },
   "dependencies": {
     "next": "16.4.0",
