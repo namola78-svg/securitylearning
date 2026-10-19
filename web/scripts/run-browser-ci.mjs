@@ -11,7 +11,7 @@ import { setTimeout as delay } from "node:timers/promises";
 // Run the existing UI/Axe assertions against an owned, synthetic loopback app.
 const mode = process.env.BROWSER_MODE ?? "production";
 const suite = process.argv[2] ?? process.env.BROWSER_SUITE ?? "ui";
-const scripts = { ui: "verify-browser.mjs", assessment: "verify-assessment-browser.mjs", "assessment-recovery": "verify-assessment-recovery.mjs", "assessment-tabs": "verify-assessment-tabs.mjs", "assessment-history": "verify-assessment-history.mjs", "assessment-review": "verify-assessment-review.mjs", "assessment-answer-check": "verify-assessment-answer-check.mjs", "assessment-resume": "verify-assessment-resume.mjs" };
+const scripts = { "learning-search": "verify-learning-search.mjs", ui: "verify-browser.mjs", assessment: "verify-assessment-browser.mjs", "assessment-recovery": "verify-assessment-recovery.mjs", "assessment-tabs": "verify-assessment-tabs.mjs", "assessment-history": "verify-assessment-history.mjs", "assessment-review": "verify-assessment-review.mjs", "assessment-answer-check": "verify-assessment-answer-check.mjs", "assessment-resume": "verify-assessment-resume.mjs" };
 assert.ok(Object.hasOwn(scripts, suite), "invalid BROWSER_SUITE");
 assert.ok(["production", "development"].includes(mode), "invalid BROWSER_MODE");
 const webDir = fileURLToPath(new URL("../", import.meta.url));

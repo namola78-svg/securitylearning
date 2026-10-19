@@ -78,6 +78,21 @@ CI also repeats HTTP and JavaScript-disabled locale recovery in Development mode
 
 Browser JSON reports, logs and screenshots are written beneath `web/test-results/`. CI retains browser artifacts for seven days with source identifiers/hashes. Local source manifests may be narrower outside a Git checkout; use the CI report for submitted-source evidence. A browser installation/launch failure alone does not establish an application defect; inspect the failing phase and assertion.
 
+## Course and concept search
+
+Use the header's **과정·개념 검색** link (shortened to **검색** on narrow screens) or open `/search`. The native GET form combines `q` with an optional `course` selector, preserves both in the URL, and works without JavaScript. Submit an empty query to browse all eligible materials; reset clears the query and selected course.
+
+The shared loading fallback is scoped to the interactive quiz/exam routes. Search and course/concept reading wait for complete server HTML instead of inheriting a streamed fallback that needs JavaScript to reveal the result. Locale negotiation and validation gates remain unchanged.
+
+The index includes only existing validated programme names/descriptions and concept titles/definitions, with their canonical IDs and programme names. Whitespace-delimited terms must all match; compatibility-width characters and Latin case are normalized. Catalogue ordering is retained. It does not index questions, explanations, grading keys or browser learning records. Unknown/repeated selectors and queries longer than 100 characters show a recoverable error without silently broadening results; a valid query with no matches offers a return to all materials. These are HTTP 200 search-page states, not new locale status policies. Canonical adapter failure displays no search results or raw-data fallback.
+
+```sh
+npm test -- --run tests/learning-search.test.ts
+npm run test:search-browser
+```
+
+The browser runner requires the existing Production build and a compatible Chromium, owns a loopback server, and retains search-specific logs, screenshots and source hashes. Checks cover keyboard discovery, definition matching, combined scope, URL/reload/navigation/reset, 320/375/768/1440px layouts, Axe, invalid/literal-markup inputs and a JavaScript-disabled search/detail flow. CI runs it with existing minimal permissions and seven-day artifact retention. No dependency, database, grading, ownership, publication or deployment change is introduced.
+
 ## Manual learning-flow check
 
 1. Open `/exams`, select a synthetic practice exam and start it. Choose some answers and leave others unanswered.

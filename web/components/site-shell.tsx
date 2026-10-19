@@ -22,7 +22,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <div className="sidebar-bottom"><div className="avatar">학</div><div><strong>학습자</strong><span>로컬 데모 계정</span></div><span className="icon-[lucide--more-horizontal] sidebar-more" aria-hidden="true" /></div>
     </aside>
     <div className="main-column">
-      <header className="topbar"><div className="mobile-brand"><span className="brand-mark icon-[lucide--shield-check]" aria-hidden="true" /> SECURITY LEARNING</div><div className="topbar-note"><span className="status-dot" /> 학습 기록은 이 기기에 저장됩니다</div><button className="profile-button" aria-label="프로필 메뉴"><span className="avatar avatar-small">학</span><span>내 학습</span><span className="icon-[lucide--chevron-down]" aria-hidden="true" /></button></header>
+      <header className="topbar"><div className="mobile-brand"><span className="brand-mark icon-[lucide--shield-check]" aria-hidden="true" /> SECURITY LEARNING</div><Link href="/search" className="global-search-link" aria-label="과정·개념 검색"><span className="search-link-prefix">과정·개념&nbsp;</span>검색</Link><div className="topbar-note"><span className="status-dot" /> 학습 기록은 이 기기에 저장됩니다</div><button className="profile-button" aria-label="프로필 메뉴"><span className="avatar avatar-small">학</span><span>내 학습</span><span className="icon-[lucide--chevron-down]" aria-hidden="true" /></button></header>
       <main id="main-content" tabIndex={-1} className="main-content">{children}</main>
       <nav className="mobile-nav" aria-label="모바일 주요 메뉴">{nav.map(([href, label, icon]) => <ActiveNavLink key={href} href={href} label={label} icon={icon} className="mobile-nav-link" />)}</nav>
     </div>
