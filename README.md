@@ -15,3 +15,9 @@ Branches:
 - feature/learning-mvp-shell -> independent, synthetic-data learning UI
 
 No production or external deployment is authorized by this bootstrap.
+
+## Local implementation and verification
+
+Start with [web/README.md](web/README.md) for locked installation, local Development/Production commands, PR checks and a manual learning-flow walkthrough. [web/DEMO_ASSESSMENT.md](web/DEMO_ASSESSMENT.md) describes server grading, recovery, ownership and demo-storage limits.
+
+The current web prototype uses its own Next server for synthetic grading. It has no operational account or database integration; browser records are editable convenience state. Source-code review and passing CI do not approve learning-content publication or production release.
