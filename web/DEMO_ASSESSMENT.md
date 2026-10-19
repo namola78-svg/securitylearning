@@ -6,7 +6,7 @@ This implementation adds a process-local learning demo on top of PR #1 (`4efd803
 
 1. `/exams` selects an allowlisted five- or eight-item synthetic manifest. The eight-item demo repeats the existing five synthetic questions with distinct item IDs. No new official questions are introduced.
 2. `POST /api/demo/assessments/attempts` accepts only `{ assessmentId }`. The server returns a random attempt ID and public prompts/options without grading fields. Quiz manifests are `quiz-q-1` through `quiz-q-5`.
-3. The browser keeps draft choices in sessionStorage under the attempt ID. A refresh revalidates the attempt with the server before restoring that tab's choices. Storage failure leaves the current in-memory interaction usable.
+3. The browser keeps draft choices and the last viewed public item ID in sessionStorage under the attempt ID. A refresh revalidates the attempt with the server before restoring that tab's choices and matching the saved item ID against the fresh manifest. Storage failure leaves the current in-memory interaction usable.
 4. `POST /api/demo/assessments/attempts/[attemptId]/submit` accepts only `{ assessmentId, answers: [{ itemId, choice }] }`. Every expected item must occur exactly once; `null` means unanswered. The server computes the result and only then releases correct choices and explanations.
 5. `GET /api/demo/assessments/attempts/[attemptId]` returns public items before submission and the stored result after submission. `/exams/results/[attemptId]` refuses review until the server returns a submitted result. Unknown, expired, restarted and unowned attempts fail explicitly; local history never fabricates a result.
 
@@ -167,3 +167,20 @@ npm run test:assessment-resume
 ```
 
 Ownership cookies, POST source/body checks, current canonical/rights validation, DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD, dependencies and the no-release boundary remain unchanged.
+
+
+## Last viewed exam item
+
+A restored draft previously always opened item one, even after the learner navigated elsewhere. Item navigation now saves a public item ID per attempt. Only a fresh, successful owned in-progress server read may restore its position; an absent, unknown or unreadable value falls back to item one. Repeated canonical questions keep their distinct occurrence IDs. Stored position supplies no content, score, timer, access credential or rights decision. Navigation never creates/submits an attempt or writes learning history.
+
+All jump, previous/next and answer-check controls use the same guarded navigation. Position writes are best effort: a denied write leaves current navigation and draft choices usable, while a later reload may restore the older saved position. Leaving or completing an attempt clears its position alongside its draft; another attempt's records remain separate. A fresh attempt starts at item one. The original practice deadline and server expiry do not change.
+
+Eleven added component cases cover repeated occurrences/choice zero, all navigation controls/remount, fresh-manifest identity resolution, pending authorization, invalid values, denied reads/writes and per-attempt cleanup/fresh creation. Four component cases failed on the previous always-first implementation; passing invalid-value/storage cases are regression coverage, not security defects. Existing 404/503 and submitted-result recovery cases also carry position data to check rejection and cleanup. The existing restoration browser suite adds one Production group for owned reload, original timer, keyboard/check navigation, tampered positions, denied position writes, exact server-submitted answers and cleanup. Layouts at 320/375/1440px and Axe are checked with a retained 375px screenshot. Existing browser reload assertions now expect the saved item and still check earlier answers.
+
+```sh
+npm test -- --run tests/demo-resume.test.tsx
+# POSIX: run only the new browser group locally; default/CI runs all three.
+RESUME_CASE=position npm run test:assessment-resume
+```
+
+The selector accepts only `all` or `position`; CI rejects filtered selection. Completed local locale/grading matrices were not repeated. Server ownership, canonical/rights checks, DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD and release boundaries are unchanged.

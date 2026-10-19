@@ -50,7 +50,9 @@ try {
       await page.setViewportSize({ width: 375, height: 900 });
       await panel.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
       await panel.screenshot({ path: new URL("answer-check-375.png", screenshots).pathname });
-      await page.reload(); await page.getByText("문제 1 / 8", { exact: true }).waitFor();
+      await page.reload(); await page.getByText("문제 6 / 8", { exact: true }).waitFor();
+      for (const radio of await page.getByRole("radio").all()) await expect(radio).not.toBeChecked();
+      await page.getByRole("button", { name: "1번 문제로 이동", exact: true }).click();
       await expect(page.getByRole("radio").nth(0)).toBeChecked();
       await expect(page.getByText("응답 1 / 8 · 미응답 7", { exact: true })).toBeVisible();
       await page.getByRole("button", { name: "6번 문제로 이동", exact: true }).click();

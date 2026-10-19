@@ -49,7 +49,8 @@ try {
   await page.getByRole("button", { name: "2번 문제로 이동" }).click(); await page.getByRole("radio").nth(0).check();
   await page.getByRole("button", { name: "4번 문제로 이동" }).click(); await page.getByRole("radio").nth(0).check();
   await page.getByRole("button", { name: "5번 문제로 이동" }).click(); await page.getByRole("radio").nth(0).check();
-  await page.reload(); await page.getByText("문제 1 / 5").waitFor(); assert.ok(await page.getByRole("radio").nth(1).isChecked());
+  await page.reload(); await page.getByText("문제 5 / 5").waitFor(); assert.ok(await page.getByRole("radio").nth(0).isChecked());
+  await page.getByRole("button", { name: "1번 문제로 이동" }).click(); assert.ok(await page.getByRole("radio").nth(1).isChecked());
   await page.getByRole("button", { name: "2번 문제로 이동" }).click(); assert.ok(await page.getByRole("radio").nth(0).isChecked());
   await page.getByRole("button", { name: "3번 문제로 이동" }).click(); assert.equal(await page.locator('input[type="radio"]:checked').count(), 0);
   const resumed = await context.request.get(`${base}${root}/${attempt.attemptId}`); publicOnly(await resumed.text());

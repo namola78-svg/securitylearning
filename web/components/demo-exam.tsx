@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import type { Question } from "@/lib/canonical/adapter";
 import { listExams } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
-import { activeDemoId, forgetDemo, readDemoAnswers, readDemoAttempt, rememberDemo, rememberDemoAnswers, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { activeDemoId, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { saveDemoResult } from "@/lib/learning-state";
 
 const exams = listExams();
@@ -46,6 +46,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
             saveDemoResult(restored); forgetDemo(id); router.replace(`/exams/results/${id}`); return;
           }
           setSelectedId(restored.assessmentId); setAttempt(restored); setAnswers(readDemoAnswers(restored));
+          setIndex(readDemoPosition(restored));
         }
       } catch (cause) {
         if (!controller.signal.aborted) setRecoveryError(cause instanceof Error ? cause.message : "데모를 복구하지 못했습니다.");
@@ -105,6 +106,10 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     delete next[attempt.items[index].itemId];
     setAnswers(next); setDraftSaved(rememberDemoAnswers(attempt.attemptId, next));
   }
+  function goToItem(number: number) {
+    if (!attempt || busy || submitting.current || !Number.isInteger(number) || !attempt.items[number]) return;
+    setIndex(number); rememberDemoPosition(attempt.attemptId, attempt.items[number].itemId);
+  }
   function retryRecovery() {
     setRecovering(true); setRecoveryError(""); setError(""); setRecoveryVersion(value => value + 1);
   }
@@ -134,7 +139,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     {checking && <section className="exam-answer-check" id={checkId} aria-labelledby={`${checkId}-title`}>
       <h2 id={`${checkId}-title`}>제출 전 답안 점검</h2><p className="muted small">응답 여부를 확인하고 문항으로 이동하세요. 답안은 제출 전까지 바꿀 수 있으며 미응답 문항도 제출할 수 있습니다.</p>
       {unanswered === 0 && <p className="muted small">미응답 문항이 없습니다.</p>}
-      <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}`} onClick={() => setIndex(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}</Button>)}</div>
+      <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}`} onClick={() => goToItem(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}</Button>)}</div>
     </section>}
     <h2 className="question-title">{item.prompt}</h2>
     <fieldset className="options" disabled={busy}><legend className="sr-only">답을 선택하세요</legend>{item.options.map((option, choice) => <label key={choice} className={`option ${answers[item.itemId] === choice ? "selected" : ""}`}>
@@ -143,8 +148,8 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     <div className="row-actions"><Button variant="secondary" disabled={busy || answers[item.itemId] === undefined} onClick={clearChoice}>선택 지우기</Button></div>
     {!draftSaved && <p className="muted small" role="status">이 탭의 답안은 유지됩니다. 브라우저 저장을 확인할 수 없어 새로고침하면 마지막 변경을 잃을 수 있습니다.</p>}
     <p className="muted small">미응답 문항도 제출할 수 있습니다. {draftSaved ? "새로고침하면 이 탭에 저장된 답안을 복구합니다." : "현재 탭에서 계속 풀거나 답안을 제출할 수 있습니다."}</p>
-    <div className="exam-bottom"><div className="question-jump" aria-label="문제 이동">{attempt.items.map((item, number) => <button key={item.itemId} disabled={busy} aria-current={index === number ? "step" : undefined} className={index === number ? "current" : answers[item.itemId] !== undefined ? "answered" : ""} onClick={() => setIndex(number)} aria-label={`${number + 1}번 문제로 이동`}>{number + 1}</button>)}</div>
-      <div className="row-actions"><Button variant="secondary" disabled={index === 0 || busy} onClick={() => setIndex(index - 1)}>이전</Button><Button disabled={busy} onClick={() => index === attempt.items.length - 1 ? void submit() : setIndex(index + 1)}>{index === attempt.items.length - 1 ? "결과 보기" : "다음"}</Button></div>
+    <div className="exam-bottom"><div className="question-jump" aria-label="문제 이동">{attempt.items.map((item, number) => <button key={item.itemId} disabled={busy} aria-current={index === number ? "step" : undefined} className={index === number ? "current" : answers[item.itemId] !== undefined ? "answered" : ""} onClick={() => goToItem(number)} aria-label={`${number + 1}번 문제로 이동`}>{number + 1}</button>)}</div>
+      <div className="row-actions"><Button variant="secondary" disabled={index === 0 || busy} onClick={() => goToItem(index - 1)}>이전</Button><Button disabled={busy} onClick={() => index === attempt.items.length - 1 ? void submit() : goToItem(index + 1)}>{index === attempt.items.length - 1 ? "결과 보기" : "다음"}</Button></div>
     </div>
     <div className="row-actions"><Button variant="secondary" disabled={busy} onClick={() => { forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setError(""); }}>이 시도 나가기</Button></div>
   </div>;

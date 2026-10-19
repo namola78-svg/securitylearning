@@ -49,6 +49,7 @@ export async function submitDemoAttempt(attempt: DemoAttempt, answers: DemoAnswe
 
 const activeKey = "securitylearning-demo-active-v1";
 const draftKey = (id: string) => `securitylearning-demo-answers-v1:${id}`;
+const positionKey = (id: string) => `securitylearning-demo-position-v1:${id}`;
 export function activeDemoId(): string | null {
   try { return sessionStorage.getItem(activeKey); } catch { return null; }
 }
@@ -59,6 +60,7 @@ export function forgetDemo(attemptId: string) {
   try {
     if (sessionStorage.getItem(activeKey) === attemptId) sessionStorage.removeItem(activeKey);
     sessionStorage.removeItem(draftKey(attemptId));
+    sessionStorage.removeItem(positionKey(attemptId));
   } catch { /* Best effort display convenience only. */ }
 }
 export function readDemoAnswers(attempt: DemoAttempt): Record<string, number> {
@@ -74,4 +76,15 @@ export function readDemoAnswers(attempt: DemoAttempt): Record<string, number> {
 export function rememberDemoAnswers(attemptId: string, answers: Record<string, number>) {
   try { sessionStorage.setItem(draftKey(attemptId), JSON.stringify(answers)); return true; }
   catch { return false; /* In-memory answers remain usable; callers can explain refresh limitations. */ }
+}
+export function readDemoPosition(attempt: DemoAttempt): number {
+  try {
+    // Use only an item from the freshly authorized server manifest, never local content or an index.
+    const itemId = sessionStorage.getItem(positionKey(attempt.attemptId));
+    return Math.max(0, attempt.items.findIndex(item => item.itemId === itemId));
+  } catch { return 0; }
+}
+export function rememberDemoPosition(attemptId: string, itemId: string) {
+  try { sessionStorage.setItem(positionKey(attemptId), itemId); }
+  catch { /* Navigation remains usable; restoring the position is best effort. */ }
 }
