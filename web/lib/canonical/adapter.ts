@@ -1,7 +1,9 @@
 import Ajv2020 from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import schema from "./integration-contract-v1.schema.json";
+import { canonicalCourseAliases } from "./course-route-aliases";
 import { concepts, courses, quizQuestions } from "@/lib/data";
+import { DEFAULT_UI_LOCALE, selectConceptLabel, type UiLocale } from "@/lib/locale";
 
 export const DTO_VERSION = "1" as const;
 export type DataMode = "DEMO_SYNTHETIC" | "OPERATIONS";
@@ -83,7 +85,13 @@ export type CanonicalDto = CredentialSummary | CredentialDetail | ExamStandardVe
 
 export type CredentialView = { routeId: string; canonicalId: string; name: string; kind: CredentialSummary["kind"] };
 export type CredentialDetailView = CredentialView & { description: string; examStandardVersionIds: string[] };
-export type ConceptView = { routeId: string; canonicalId: string; title: string; definition: string; courseId: string };
+export type ProgrammeCatalogView = CredentialDetailView & {
+  authorityId: null; reviewState: "PROPOSED"; dataLane: "SYNTHETIC";
+};
+export type ConceptLabelView =
+  | { kind: "translated"; text: string; language: string }
+  | { kind: "untranslated"; messageKey: "concept.labelUnavailable" };
+export type ConceptView = { routeId: string; canonicalId: string; title: string; label: ConceptLabelView; definition: string; courseId: string };
 export type RelationView = { relation: ConceptRelation; concept: ConceptView; label: "DEMO relationship hint" };
 export type CanonicalUiData = {
   status: "ready"; mode: "DEMO_SYNTHETIC"; credentials: CredentialView[];
@@ -148,16 +156,7 @@ export function routeConceptId(canonicalId: string): string | undefined {
   return conceptRouteForCanonical.get(canonicalId);
 }
 
-const courseAliases = [
-  ["isms-p", "cred:isms_p_auditor", "credential"],
-  ["cppg", "cred:cppg", "credential"],
-  ["security-engineer", "cred:info_sec_engineer", "credential"],
-  ["security-industrial", "cred:info_sec_industrial_engineer", "credential"],
-  ["sw-weakness", "prog:sw_weakness_diagnostician", "program"],
-  ["information-engineer", "cred:info_process_engineer", "credential"],
-  ["information-industrial", "cred:info_process_industrial_engineer", "credential"],
-] as const;
-const credentialViews: CredentialView[] = courseAliases.flatMap(([routeId, canonicalId, kind]) => {
+const credentialViews: CredentialView[] = canonicalCourseAliases.flatMap(([routeId, canonicalId, kind]) => {
   const course = courses.find((item) => item.id === routeId);
   return course ? [{ routeId, canonicalId, name: course.name, kind }] : [];
 });
@@ -192,9 +191,11 @@ const credentialDetailDtos: CredentialDetail[] = credentialViews.map((credential
     examStandardVersionIds: [standard.id],
   };
 });
+// The local concept fixture labels are authored in Korean; this is fixture metadata, not a default for arbitrary DTO text.
+const demoConceptLabelLanguage = "ko";
 const conceptDtos: ConceptDetail[] = concepts.map((concept) => ({
   dtoType: "ConceptDetail", schemaVersion: DTO_VERSION, id: routeForConcept.get(concept.id)!,
-  preferredLabel: concept.title, language: "ko", definition: concept.definition,
+  preferredLabel: concept.title, language: demoConceptLabelLanguage, definition: concept.definition,
   reviewState: "PROPOSED", dataLane: "SYNTHETIC", sourceRefs: [demoSource(`fixture:concept:${concept.id}`)],
 }));
 
@@ -289,13 +290,13 @@ export function validateProgressScope(progress: Pick<UserCredentialProgress, "le
   }
 }
 
-export function relationForDemoUi(relation: ConceptRelation, mode: DataMode = "DEMO_SYNTHETIC"): RelationView | undefined {
+export function relationForDemoUi(relation: ConceptRelation, mode: DataMode = "DEMO_SYNTHETIC", locale: UiLocale = DEFAULT_UI_LOCALE): RelationView | undefined {
   if (mode !== "DEMO_SYNTHETIC" || relation.dataLane !== "SYNTHETIC" || relation.reviewState === "PUBLISHABLE") return undefined;
   const routeId = conceptRouteForCanonical.get(relation.relatedConceptId);
   const concept = concepts.find((item) => item.id === routeId);
   const conceptDto = conceptDtos.find((item) => item.id === relation.relatedConceptId);
   if (!concept || !conceptDto) return undefined;
-  return { relation, concept: toConceptView(conceptDto), label: "DEMO relationship hint" };
+  return { relation, concept: toConceptView(conceptDto, locale), label: "DEMO relationship hint" };
 }
 
 export function contentAccessDecision(record: LearningContent | Question, mode: DataMode) {
@@ -329,11 +330,21 @@ export function buildProgress(courseId: string, completedConceptRouteIds: readon
   };
 }
 
-export function toConceptView(concept: ConceptDetail): ConceptView {
+export function toConceptView(concept: ConceptDetail, locale: UiLocale = DEFAULT_UI_LOCALE): ConceptView {
   const routeId = conceptRouteForCanonical.get(concept.id);
   const routeConcept = concepts.find((item) => item.id === routeId);
   if (!routeId || !routeConcept) throw new CanonicalAdapterError("UNKNOWN_CONCEPT_REFERENCE", "Concept DTO does not resolve to a local demo route.");
-  return { routeId, canonicalId: concept.id, title: concept.preferredLabel, definition: concept.definition, courseId: routeConcept.courseId };
+  const selectedLabel = selectConceptLabel([{ text: concept.preferredLabel, language: concept.language }], locale).selectedLabel;
+  return {
+    routeId,
+    canonicalId: concept.id,
+    title: concept.preferredLabel,
+    label: selectedLabel
+      ? { kind: "translated", text: selectedLabel.text, language: selectedLabel.language }
+      : { kind: "untranslated", messageKey: "concept.labelUnavailable" },
+    definition: concept.definition,
+    courseId: routeConcept.courseId,
+  };
 }
 
 function assertBundle(): void {
@@ -367,19 +378,42 @@ function assertBundle(): void {
   }
 }
 
-export function loadCanonicalUiData(mode: DataMode = "DEMO_SYNTHETIC"): CanonicalUiData | AdapterFailure {
+export function loadCanonicalUiData(mode: DataMode = "DEMO_SYNTHETIC", locale: UiLocale = DEFAULT_UI_LOCALE): CanonicalUiData | AdapterFailure {
   if (mode === "OPERATIONS") return { status: "error", code: "TRUSTED_SERVER_BOUNDARY_UNAVAILABLE", message: "Operational learning data is unavailable until a trusted server authorization boundary exists." };
   try {
     assertBundle();
     return {
       status: "ready", mode, credentials: credentialViews,
-      concepts: conceptDtos.map(toConceptView),
+      concepts: conceptDtos.map((concept) => toConceptView(concept, locale)),
       relations: syntheticCanonicalData.relations,
-      relationHints: syntheticCanonicalData.relations.map((relation) => relationForDemoUi(relation, mode)).filter((item) => item !== undefined),
+      relationHints: syntheticCanonicalData.relations.map((relation) => relationForDemoUi(relation, mode, locale)).filter((item) => item !== undefined),
       questions: questionDtos,
     };
   } catch (error) {
     const failure = error instanceof CanonicalAdapterError ? error : new CanonicalAdapterError("CANONICAL_DATA_INVALID", "Canonical demo data could not be validated.");
     return { status: "error", code: failure.code, message: failure.message };
   }
+}
+
+export function loadCanonicalProgrammeCatalog(mode: DataMode = "DEMO_SYNTHETIC"):
+  | { status: "ready"; mode: "DEMO_SYNTHETIC"; programmes: ProgrammeCatalogView[] }
+  | AdapterFailure {
+  const uiData = loadCanonicalUiData(mode);
+  if (uiData.status !== "ready") return uiData;
+  return {
+    status: "ready",
+    mode: uiData.mode,
+    programmes: uiData.credentials.map((credential) => {
+      const summary = credentialDtos.find((item) => item.id === credential.canonicalId)!;
+      const detail = credentialDetailDtos.find((item) => item.id === credential.canonicalId)!;
+      return {
+        ...credential,
+        description: detail.description,
+        examStandardVersionIds: detail.examStandardVersionIds,
+        authorityId: summary.authorityId,
+        reviewState: summary.reviewState,
+        dataLane: summary.dataLane,
+      };
+    }),
+  };
 }
