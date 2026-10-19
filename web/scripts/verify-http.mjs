@@ -72,7 +72,7 @@ describe(`HTTP ${mode} (Webpack, loopback)`, { concurrency: false }, () => {
   }, { timeout: 125_000 });
 
   after(async () => {
-    if (!server || server.exitCode !== null || serverError) return;
+    if (!server || server.exitCode !== null || server.signalCode !== null || serverError) return;
     const exited = once(server, "exit");
     server.kill("SIGTERM");
     const forceKill = setTimeout(() => server.kill("SIGKILL"), 10_000);
@@ -80,7 +80,8 @@ describe(`HTTP ${mode} (Webpack, loopback)`, { concurrency: false }, () => {
   });
 
   const courseIds = ["isms-p", "cppg", "security-engineer", "security-industrial", "sw-weakness", "information-engineer", "information-industrial"];
-  for (const path of ["/", ...courseIds.map(id => `/courses/${id}`)]) {
+  const conceptIds = ["least-privilege", "role-access", "access-review", "separation-duties", "identity-authentication", "input-validation", "control-purpose", "secure-design", "relational-data-model"];
+  for (const path of ["/", ...courseIds.map(id => `/courses/${id}`), ...conceptIds.map(id => `/concepts/${id}`)]) {
     it(`GET ${path}: 200 with rendered heading`, async () => {
       const { response, html } = await request(path, { headers: { "accept-language": "ko" } });
       assert.equal(response.status, 200);
@@ -100,7 +101,7 @@ describe(`HTTP ${mode} (Webpack, loopback)`, { concurrency: false }, () => {
     });
   }
 
-  for (const path of ["/courses/unknown-course", "/courses/unknown.course", "/concepts/unknown-concept", "/unknown-route"]) {
+  for (const path of ["/courses/unknown-course", "/courses/unknown.course", "/concepts/unknown-concept", "/concepts/unknown.concept", "/unknown-route"]) {
     for (const locale of ["ko", "en"]) {
       it(`GET ${path} (${locale}): localized 404`, async () => {
         const { response, html } = await request(path, { headers: { "accept-language": locale } });
