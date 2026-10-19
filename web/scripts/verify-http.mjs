@@ -90,6 +90,16 @@ describe(`HTTP ${mode} (Webpack, loopback)`, { concurrency: false }, () => {
     });
   }
 
+  for (const locale of ["ko", "en"]) {
+    it(`GET /concepts/least-privilege (${locale}): known concept retains the page access boundary`, async () => {
+      const { response, html } = await request("/concepts/least-privilege", { headers: { "accept-language": locale } });
+      assert.equal(response.status, 200);
+      assert.match(html, /SYNTHETIC/);
+      assert.match(html, /DEMO/);
+      assert.doesNotMatch(html, /NEXT_HTTP_ERROR_FALLBACK/);
+    });
+  }
+
   for (const path of ["/courses/unknown-course", "/courses/unknown.course", "/concepts/unknown-concept", "/unknown-route"]) {
     for (const locale of ["ko", "en"]) {
       it(`GET ${path} (${locale}): localized 404`, async () => {

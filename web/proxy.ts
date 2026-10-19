@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { courseRouteIdsMatch } from "@/lib/canonical/course-route-aliases";
-import { listCourses } from "@/lib/data";
+import { getConcept, listCourses } from "@/lib/data";
 import { negotiateUiLocale, LocalePolicyUnresolvedError, type UiLocale } from "@/lib/locale";
 import { UI_LOCALE_COOKIE_NAME } from "@/lib/locale-request";
 import { safeRelativeReturnPath } from "@/lib/safe-return-path";
@@ -84,6 +84,20 @@ export function proxy(request: NextRequest) {
     throw error;
   }
 
+  // Resolve absent concept IDs before Loading can start a streamed HTTP 200.
+  // Known concepts still pass through the page's canonical/rights validation.
+  const conceptMatch = request.nextUrl.pathname.match(/^\/concepts\/([^/]+)\/?$/);
+  if (conceptMatch) {
+    let conceptId: string;
+    try {
+      conceptId = decodeURIComponent(conceptMatch[1]);
+    } catch {
+      return courseNotFound(locale);
+    }
+    if (!getConcept(conceptId)) return courseNotFound(locale);
+    return NextResponse.next();
+  }
+
   const courseMatch = request.nextUrl.pathname.match(/^\/courses\/([^/]+)\/?$/);
   if (!courseMatch) return NextResponse.next();
 
@@ -105,6 +119,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/courses/:courseId",
-    "/((?!api(?:/|$)|_next(?:/|$)|locale(?:/|$)|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$|.*\\.[^/]+$).*)",
+    // Exempt known non-page paths explicitly; dotted page/404 paths need locale recovery too.
+    "/((?!api(?:/|$)|_next(?:/|$)|locale(?:/|$)|favicon\\.ico$|icon\\.svg$|robots\\.txt$|sitemap\\.xml$).*)",
   ],
 };

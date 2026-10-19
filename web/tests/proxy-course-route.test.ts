@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 
 const { listCoursesMock } = vi.hoisted(() => ({ listCoursesMock: vi.fn() }));
 vi.mock("@/lib/data", () => ({ listCourses: listCoursesMock }));
@@ -30,7 +31,7 @@ describe("course route Proxy coverage", () => {
 
   it("matches dotted course IDs before the generic asset exclusion", () => {
     expect(config.matcher).toContain("/courses/:courseId");
-    expect(config.matcher).toContain("/((?!api(?:/|$)|_next(?:/|$)|locale(?:/|$)|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$|.*\\.[^/]+$).*)");
+    expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: "/courses/unknown.course" })).toBe(true);
   });
 
   it.each([

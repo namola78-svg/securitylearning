@@ -19,10 +19,20 @@ export async function POST(request: NextRequest) {
     return new NextResponse(null, { status: 403, headers: { "Cache-Control": "no-store" } });
   }
 
-  const form = await request.formData();
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    // Origin validation must remain before body parsing. Never echo parser details or input.
+    return NextResponse.json({ error: "Invalid locale preference form." }, {
+      status: 400, headers: { "Cache-Control": "no-store" },
+    });
+  }
   const locale = form.get("locale");
   if (typeof locale !== "string" || !SUPPORTED_UI_LOCALES.includes(locale as (typeof SUPPORTED_UI_LOCALES)[number])) {
-    return NextResponse.json({ error: "Unsupported locale preference." }, { status: 400 });
+    return NextResponse.json({ error: "Unsupported locale preference." }, {
+      status: 400, headers: { "Cache-Control": "no-store" },
+    });
   }
 
   const submittedReturnPath = form.get("returnTo");
