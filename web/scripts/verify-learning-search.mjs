@@ -40,6 +40,7 @@ try {
       await page.setViewportSize({ width, height: 900 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `search must fit ${width}px`);
       assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations, []);
+      await page.mouse.move(width - 3, 3);
       if (width === 320 || width === 1440) await page.screenshot({ path: new URL(`catalogue-${width}.png`, output).pathname, fullPage: true });
     }
     assert.deepEqual(errors, []); assert.deepEqual(mutations, []);
