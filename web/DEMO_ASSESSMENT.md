@@ -304,3 +304,20 @@ node scripts/verify-demo-capacity.mjs
 ```
 
 CI runs both the focused file in the existing Vitest suite and the wire harness after the Production build. The latter writes `capacity-wire.json` alongside the existing body-lifecycle artifact, with HEAD/checkout identities, relevant source hashes, runtime defaults and count summaries; no capability cookies, access keys, answer keys or full results are retained. All seven focused cases and three wire groups passed on the existing implementation. They add regression coverage; this follow-up did not reproduce a capacity/expiry race requiring a runtime patch. SYNTHETIC/UNKNOWN/PROPOSED/HOLD, the 4096-byte/Origin/ownership boundaries and Draft/no-release policy remain unchanged.
+
+
+## Next unanswered exam item
+
+The optional answer-check panel now offers **다음 미응답 문제로 이동**. Starting after the current item, it selects the next item without a choice and wraps through original manifest order. If the current item is the only unanswered item, it stays there. Numeric choice zero is answered; repeated canonical questions retain distinct item IDs. The action is disabled when all items are answered or submission is pending, and its handler also respects the existing submission lock.
+
+Movement uses the existing item-navigation helper and best-effort position storage. It changes no answers, timer, server state, learning history, grade or explanation. Existing manual and timer submission remain available, including unanswered choices. Clearing an answer re-enables the action. The panel's original numbered navigation controls stay intact. This adds navigation convenience; no security defect was identified.
+
+Three new component cases failed before implementation and now pass: zero-valued choices/repeated occurrences with unchanged draft; wrap/current-only/all-answered/clear behavior; pending-submit exclusion with exact original answers. All ten directly affected answer-check cases passed. One new Production browser group performs the real eight-item flow, verifies a saved sixth-item position after owned reload, completion/clear/wrap/current-only behavior and disabled pending navigation, then checks the unchanged submission choices. Keyboard, 320/375/1440px layouts and Axe are checked with a retained 375px panel screenshot. Existing panel counts still assert eight numbered item buttons separately from the new action.
+
+```sh
+npm test -- --run tests/demo-answer-check.test.tsx
+# POSIX: only the new group locally; default/CI runs all three answer-check groups.
+ANSWER_CHECK_CASE=unanswered npm run test:assessment-answer-check
+```
+
+The selector accepts only `all` or `unanswered`; CI requires `all`. Completed local locale/grading matrices were not repeated. No dependencies, server API, ownership/rights checks, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundaries change.

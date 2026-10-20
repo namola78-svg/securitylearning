@@ -18,6 +18,53 @@ beforeEach(() => {
     return Response.json(path.endsWith("/submit") ? store.submit(id, owner, JSON.parse(options.body as string)) : store.get(id, owner));
   }));
 });
+
+describe("next unanswered item navigation", () => {
+  it("skips choice zero and keeps repeated occurrences distinct without submitting or changing the draft", async () => {
+    await start(true); fireEvent.click(screen.getAllByRole("radio")[0]);
+    for (let number = 2; number <= 5; number++) {
+      fireEvent.click(screen.getByRole("button", { name: `${number}번 문제로 이동` })); fireEvent.click(screen.getAllByRole("radio")[0]);
+    }
+    fireEvent.click(screen.getByRole("button", { name: "1번 문제로 이동" }));
+    const panel = check(), id = sessionStorage.getItem("securitylearning-demo-active-v1")!;
+    const saved = sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`);
+    fireEvent.click(within(panel).getByRole("button", { name: "다음 미응답 문제로 이동" }));
+    expect(screen.getByText("문제 6 / 8")).toBeTruthy();
+    expect(screen.getAllByRole("radio").every(radio => !(radio as HTMLInputElement).checked)).toBe(true);
+    expect(sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`)).toBe("item-6");
+    expect(sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`)).toBe(saved);
+    expect(fetch).toHaveBeenCalledOnce(); expect(localStorage.getItem("security-learning-state")).toBeNull();
+    expect(router.push).not.toHaveBeenCalled();
+  });
+  it("wraps to an earlier unanswered item, stays on the only unanswered item and disables after it is answered", async () => {
+    await start();
+    for (let number = 1; number <= 5; number++) {
+      fireEvent.click(screen.getByRole("button", { name: `${number}번 문제로 이동` }));
+      if (number !== 2) fireEvent.click(screen.getAllByRole("radio")[0]);
+    }
+    const panel = check(), next = within(panel).getByRole("button", { name: "다음 미응답 문제로 이동" });
+    fireEvent.click(next); expect(screen.getByText("문제 2 / 5")).toBeTruthy();
+    fireEvent.click(next); expect(screen.getByText("문제 2 / 5")).toBeTruthy();
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    expect(next).toHaveProperty("disabled", true); expect(screen.getByText("미응답 문항이 없습니다.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "선택 지우기" }));
+    expect(next).toHaveProperty("disabled", false);
+    expect(fetch).toHaveBeenCalledOnce(); expect(localStorage.getItem("security-learning-state")).toBeNull();
+  });
+  it("blocks unanswered navigation during submission without changing the submitted draft or saved position", async () => {
+    await start(); fireEvent.click(screen.getAllByRole("radio")[0]);
+    const panel = check(), id = sessionStorage.getItem("securitylearning-demo-active-v1")!;
+    let resolve!: (response: Response) => void;
+    vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    const next = within(panel).getByRole("button", { name: "다음 미응답 문제로 이동" });
+    expect(next).toHaveProperty("disabled", true); fireEvent.click(next);
+    expect(screen.getByText("문제 1 / 5")).toBeTruthy(); expect(sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`)).toBeNull();
+    const body = submittedBody(); expect(body.answers.map((entry: { choice: number | null }) => entry.choice)).toEqual([0, null, null, null, null]);
+    await act(async () => { resolve(Response.json(store.submit(id, owner, body))); });
+    expect(router.push).toHaveBeenCalledOnce(); expect(fetch).toHaveBeenCalledTimes(2);
+  });
+});
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 function questions() {
   const value = loadCanonicalUiData();
@@ -42,7 +89,7 @@ describe("exam answer check and clearing", () => {
     const panel = check();
     expect(screen.getByText("응답 1 / 5 · 미응답 4")).toBeTruthy();
     expect(within(panel).getByRole("button", { name: "1번 문제 보기 · 응답" })).toBeTruthy();
-    expect(within(panel).getAllByRole("button")).toHaveLength(5);
+    expect(within(panel).getAllByRole("button", { name: /번 문제 보기/ })).toHaveLength(5);
     expect(panel.textContent).not.toMatch(/정답|오답|해설/);
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(localStorage.getItem("security-learning-state")).toBeNull();

@@ -5,6 +5,9 @@ import AxeBuilder from "@axe-core/playwright";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
 const api = "/api/demo/assessments/attempts";
+const selection = process.env.ANSWER_CHECK_CASE ?? "all";
+assert.ok(["all", "unanswered"].includes(selection), "invalid ANSWER_CHECK_CASE");
+if (process.env.CI) assert.equal(selection, "all", "CI runs all answer-check groups");
 const browser = await chromium.launch({ headless: true, args: ["--no-zygote", "--disable-gpu"], ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
 console.log(`BROWSER_VERSION ${browser.version()}`);
 const screenshots = new URL(`../test-results/assessment-answer-check-browser/${process.env.BROWSER_MODE ?? "production"}/`, import.meta.url);
@@ -19,7 +22,7 @@ async function start(page, eight = false) {
   return response.json();
 }
 try {
-  {
+  if (selection === "all") {
     const context = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
     try {
       const page = await context.newPage(), errors = [], submissions = [];
@@ -29,7 +32,7 @@ try {
       await page.getByRole("radio").nth(0).check();
       await page.getByRole("button", { name: "답안 점검", exact: true }).focus(); await page.keyboard.press("Enter");
       const panel = page.getByRole("region", { name: "제출 전 답안 점검" });
-      await expect(panel.getByRole("button")).toHaveCount(8);
+      await expect(panel.getByRole("button", { name: /번 문제 보기/ })).toHaveCount(8);
       await expect(page.getByText("응답 1 / 8 · 미응답 7", { exact: true })).toBeVisible();
       await panel.getByRole("button", { name: "6번 문제 보기 · 미응답", exact: true }).focus(); await page.keyboard.press("Enter");
       await page.getByRole("radio").nth(1).check();
@@ -72,7 +75,7 @@ try {
       console.log("PASS optional answer checking preserves repeated-item identity, keyboard navigation, clear/reload draft state and the exact manually submitted null choice, with responsive/Axe checks");
     } finally { await context.close(); }
   }
-  {
+  if (selection === "all") {
     const context = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
     try {
       const page = await context.newPage(), submissions = [], errors = [];
@@ -106,6 +109,63 @@ try {
       assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state")).demoHistory.length), 1);
       assert.deepEqual(errors, []);
       console.log("PASS clearing after denied storage writes explains refresh risk and timer zero submits the in-memory null answers once without restoring stale saved choices");
+    } finally { await context.close(); }
+  }
+  {
+    const context = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
+    try {
+      const page = await context.newPage(), errors = [], requests = [];
+      page.on("pageerror", error => errors.push(error.message));
+      page.on("request", request => { if (request.url().includes(api)) requests.push({ method: request.method(), path: request.url(), body: request.postDataJSON() }); });
+      const attempt = await start(page, true);
+      for (let number = 1; number <= 5; number++) {
+        await page.getByRole("button", { name: `${number}번 문제로 이동`, exact: true }).click(); await page.getByRole("radio").nth(0).check();
+      }
+      await page.getByRole("button", { name: "1번 문제로 이동", exact: true }).click();
+      await page.getByRole("button", { name: "답안 점검", exact: true }).click();
+      const panel = page.getByRole("region", { name: "제출 전 답안 점검" });
+      const next = panel.getByRole("button", { name: "다음 미응답 문제로 이동", exact: true });
+      const saved = await page.evaluate(id => sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`), attempt.attemptId);
+      await next.focus(); await page.keyboard.press("Enter");
+      await expect(page.getByText("문제 6 / 8", { exact: true })).toBeVisible();
+      await expect(panel.getByRole("button", { name: "6번 문제 보기 · 미응답", exact: true })).toHaveAttribute("aria-current", "step");
+      await expect(page.locator('input[type="radio"]:checked')).toHaveCount(0);
+      assert.equal(await page.evaluate(id => sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`), attempt.attemptId), saved);
+      assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), null);
+      assert.deepEqual((await new AxeBuilder({ page }).include(".quiz-panel").analyze()).violations, []);
+      for (const width of [320, 375, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
+      await page.setViewportSize({ width: 375, height: 900 });
+      await panel.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
+      await panel.screenshot({ path: new URL("next-unanswered-375.png", screenshots).pathname });
+      await page.reload(); await page.getByText("문제 6 / 8", { exact: true }).waitFor();
+      await page.getByRole("button", { name: "답안 점검", exact: true }).click();
+      for (let number = 6; number <= 8; number++) {
+        await page.getByRole("radio").nth(0).check();
+        if (number < 8) { await next.click(); await page.getByText(`문제 ${number + 1} / 8`, { exact: true }).waitFor(); }
+      }
+      await expect(next).toBeDisabled(); await expect(panel.getByText("미응답 문항이 없습니다.", { exact: true })).toBeVisible();
+      await page.getByRole("button", { name: "2번 문제로 이동", exact: true }).click(); await page.getByRole("button", { name: "선택 지우기", exact: true }).click();
+      await expect(next).toBeEnabled(); await page.getByRole("button", { name: "8번 문제로 이동", exact: true }).click();
+      await next.click(); await page.getByText("문제 2 / 8", { exact: true }).waitFor();
+      await next.click(); await page.getByText("문제 2 / 8", { exact: true }).waitFor();
+      assert.equal(requests.filter(request => request.method === "POST").length, 1, "navigation only, with no submission");
+      assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), null);
+      let release; const gate = new Promise(resolve => { release = resolve; });
+      await page.route(`${base}${api}/${attempt.attemptId}/submit`, async route => { await gate; await route.continue(); });
+      const submitted = page.waitForResponse(response => response.url().endsWith(`/${attempt.attemptId}/submit`));
+      try {
+        await page.getByRole("button", { name: "시험 제출", exact: true }).click(); await expect(next).toBeDisabled();
+        await expect(page.getByText("문제 2 / 8", { exact: true })).toBeVisible();
+        assert.equal(await page.evaluate(id => sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`), attempt.attemptId), "item-2");
+      } finally { release(); }
+      const response = await submitted; assert.equal(response.status(), 200); const result = await response.json();
+      await page.waitForURL(`**/exams/results/${attempt.attemptId}`);
+      assert.deepEqual(result.items.map(item => item.selectedChoice), [0, null, 0, 0, 0, 0, 0, 0]);
+      assert.equal(requests.filter(request => request.path.endsWith("/submit")).length, 1); assert.deepEqual(errors, []);
+      console.log("PASS next-unanswered navigation skips choice zero, preserves repeated occurrences/drafts and reload position, wraps safely, disables when complete/pending, and leaves the exact submitted answers unchanged with keyboard/responsive/Axe checks");
     } finally { await context.close(); }
   }
 } finally { await browser.close(); }
