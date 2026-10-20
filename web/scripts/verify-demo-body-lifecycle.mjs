@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { classifyEofTransportLog, classifyHealthyResponseLog, EOF_LOG_CONTRACT, HEALTHY_LOG_CONTRACT } from "./demo-eof-log-contract.mjs";
+import { createHash, randomUUID } from "node:crypto";
 import { fork, spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { connect } from "node:net";
@@ -6,10 +8,11 @@ import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { stripVTControlCharacters } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const self = fileURLToPath(import.meta.url);
 const webDir = fileURLToPath(new URL("../", import.meta.url));
+const contractSource = fileURLToPath(new URL("./demo-eof-log-contract.mjs", import.meta.url));
 const baseline = process.argv.includes("--baseline");
 const cli = process.argv.includes("--cli");
 const mode = process.env.HTTP_MODE ?? "production";
@@ -43,7 +46,11 @@ if (process.argv.includes("--server")) {
     const probe = createServer(); probe.listen(0, "127.0.0.1"); await once(probe, "listening"); port = probe.address().port;
     await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()));
   }
-  const childEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1" };
+  const traceEnabled = cli && mode === "development";
+  const traceHook = fileURLToPath(new URL("./trace-demo-http.mjs", import.meta.url));
+  const tracePath = fileURLToPath(new URL(`../test-results/lifecycle-review/eof-trace-${randomUUID()}.ndjson`, import.meta.url));
+  if (traceEnabled) await mkdir(new URL("../test-results/lifecycle-review/", import.meta.url), { recursive: true });
+  const childEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1", ...(traceEnabled ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --import ${JSON.stringify(traceHook)}`, SECURITYLEARNING_EOF_TRACE: tracePath } : {}) };
   const cliArgs = mode === "production" ? ["start"] : ["dev", "--webpack"];
   const child = cli
     ? spawn(process.execPath, [fileURLToPath(import.meta.resolve("next/dist/bin/next")), ...cliArgs, "--hostname", "127.0.0.1", "--port", String(port)], { cwd: webDir, env: childEnv, stdio: ["ignore", "pipe", "pipe"] })
@@ -54,7 +61,11 @@ if (process.argv.includes("--server")) {
   const events = [];
   child.on("message", message => events.push({ ...message, observedAt: Date.now() }));
   const sockets = new Set();
-  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, sourceHead: process.env.SOURCE_HEAD ?? null, checkoutHead: spawnSync("git", ["rev-parse", "HEAD"], { cwd: webDir, encoding: "utf8" }).stdout?.trim(), cases: [], startedAt: new Date().toISOString() };
+  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, sourceHead: process.env.SOURCE_HEAD ?? null, checkoutHead: spawnSync("git", ["rev-parse", "HEAD"], { cwd: webDir, encoding: "utf8" }).stdout?.trim(), eofContractSourceSha256: createHash("sha256").update(await readFile(contractSource)).digest("hex"), probeSourceSha256: createHash("sha256").update(await readFile(self)).digest("hex"), runId: process.env.GITHUB_RUN_ID ?? null, runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null, nodeHttpTrace: { enabled: traceEnabled, hookSourceSha256: createHash("sha256").update(await readFile(traceHook)).digest("hex"), events: [] }, cases: [], startedAt: new Date().toISOString() };
+  async function captureNodeTrace() {
+    report.nodeHttpTrace.events = (await readFile(tracePath, "utf8")).trim().split("\n").filter(Boolean).map(line => JSON.parse(line));
+    report.nodeHttpTrace.captureStatus = "CAPTURED";
+  }
   async function waitFor(predicate, milliseconds = 5000) {
     const end = Date.now() + milliseconds;
     while (!predicate()) { if (startupError) throw startupError; assert.equal(child.exitCode, null, log); assert.ok(Date.now() < end, `event deadline exceeded: ${JSON.stringify(events)}\n${log}`); await delay(20); }
@@ -76,13 +87,13 @@ if (process.argv.includes("--server")) {
       const body = await warm.json(); assert.equal(warm.status, status); assert.deepEqual(body, { error });
       (report.warmups ??= []).push({ path, status: warm.status, body });
     }
-    function open(id, path = root, chunked = false) {
+    function open(id, path = root, chunked = false, requestId = id) {
       const socket = connect(ready.port, "127.0.0.1"); sockets.add(socket);
       const start = Date.now(); let wire = ""; let closed = false; let connected = false; let closedAfterMs = null;
       socket.setEncoding("utf8"); socket.on("data", value => { wire += value; }); socket.on("error", () => {});
       socket.on("close", () => { closed = true; closedAfterMs = Date.now() - start; sockets.delete(socket); });
-      socket.on("connect", () => { connected = true; socket.write(`POST ${path} HTTP/1.1\r\nHost: localhost:${ready.port}\r\nOrigin: ${base}\r\nContent-Type: application/json\r\nX-Lifecycle-Id: ${id}\r\n${chunked ? "Transfer-Encoding: chunked" : "Content-Length: 4096"}\r\nConnection: close\r\n\r\n${chunked ? "1\r\n{\r\n" : "{"}`); });
-      return { socket, started: () => cli ? connected : events.some(event => event.id === id && event.event === "started"), result: () => ({ id, closedAfterMs, startedAt: start, elapsedMs: Date.now() - start, returnedAfterMs: events.find(event => event.id === id && event.event === "returned")?.observedAt - start || null, closed, wire, events: events.filter(event => event.id === id) }) };
+      socket.on("connect", () => { connected = true; socket.write(`POST ${path} HTTP/1.1\r\nHost: localhost:${ready.port}\r\nOrigin: ${base}\r\nContent-Type: application/json\r\nX-Lifecycle-Id: ${requestId}\r\n${chunked ? "Transfer-Encoding: chunked" : "Content-Length: 4096"}\r\nConnection: close\r\n\r\n${chunked ? "1\r\n{\r\n" : "{"}`); });
+      return { socket, started: () => cli ? connected : events.some(event => event.id === requestId && event.event === "started"), result: () => ({ id, closedAfterMs, startedAt: start, elapsedMs: Date.now() - start, returnedAfterMs: events.find(event => event.id === requestId && event.event === "returned")?.observedAt - start || null, closed, wire, events: events.filter(event => event.id === requestId) }) };
     }
     async function slow(id, path, trickle = false) {
       const test = open(id, path, trickle); await waitFor(test.started);
@@ -112,12 +123,20 @@ if (process.argv.includes("--server")) {
       await waitFor(() => events.some(event => event.id === "client-disconnect" && event.event === "returned"));
       report.cases.push(disconnected.result());
     }
-    const incomplete = open("premature-eof");
+    // Trace the EOF independently: a transport rejection may differ from the Next request log.
+    const incompleteId = randomUUID();
+    const incompleteUrl = new URL(root, base);
+    incompleteUrl.searchParams.set("lifecycle_probe", incompleteId);
+    const incomplete = open("premature-eof", incompleteUrl.pathname + incompleteUrl.search, false, incompleteId);
     await waitFor(incomplete.started);
     incomplete.socket.end();
-    await waitFor(() => cli ? incomplete.result().closed : events.some(event => event.id === "premature-eof" && event.event === "returned"));
-    if (cli) assert.match(incomplete.result().wire, /HTTP\/1\.1 400/);
-    report.cases.push(incomplete.result());
+    await waitFor(() => cli ? incomplete.result().closed : events.some(event => event.id === incompleteId && event.event === "returned"));
+    const incompleteResult = { ...incomplete.result(), requestId: incompleteId, requestUrl: incompleteUrl.toString() };
+    incompleteResult.status = Number(incompleteResult.wire.match(/^HTTP\/1\.[01] (\d{3})(?:\s|$)/)?.[1]) || null;
+    report.cases.push(incompleteResult);
+    report.prematureEofLogCorrelation = { required: cli && mode === "development", requestId: incompleteId, clientStatus: incompleteResult.status, status: cli && mode === "development" ? "PENDING" : "NOT_OBSERVED", logMatches: [] };
+    report.prematureEofVerification = { contract: EOF_LOG_CONTRACT, verification: cli && mode === "development" ? "PENDING" : "NOT_OBSERVED" };
+    if (cli) assert.match(incompleteResult.wire, /HTTP\/1\.1 400/);
     // Fetch cancellation is distinct from merely timing out a Promise in the UI.
     if (!cli) {
       const controller = new AbortController();
@@ -128,9 +147,58 @@ if (process.argv.includes("--server")) {
       await waitFor(() => events.some(event => event.id === "fetch-abort" && event.event === "returned"));
       report.cases.push({ id: "fetch-abort", events: events.filter(event => event.id === "fetch-abort") });
     }
-    const healthy = await fetch(base + root, { method: "POST", headers: { origin: base, "content-type": "application/json" }, body: '{"assessmentId":"quiz-q-1"}', signal: AbortSignal.timeout(5000) });
+    // A query marker is observable in both the client URL and the standard Next dev log.
+    // It contains no session, account, answer or result data.
+    const requestId = randomUUID();
+    const healthyUrl = new URL(root, base);
+    healthyUrl.searchParams.set("lifecycle_probe", requestId);
+    const healthyResult = { id: "healthy-after", requestId, requestUrl: healthyUrl.toString(), startedAt: Date.now(), status: null, responseUrl: null, receivedAt: null, bodyComplete: false };
+    report.cases.push(healthyResult);
+    const correlation = report.clientLogCorrelation = { required: cli && mode === "development", requestId, clientStatus: null, status: cli && mode === "development" ? "PENDING" : "NOT_OBSERVED", logMatches: [] };
+    report.healthyResponseVerification = { contract: HEALTHY_LOG_CONTRACT, verification: correlation.required ? "PENDING" : "NOT_OBSERVED" };
+    const healthy = await fetch(healthyUrl, { method: "POST", headers: { origin: base, "content-type": "application/json", "x-lifecycle-id": requestId }, body: '{"assessmentId":"quiz-q-1"}', redirect: "error", signal: AbortSignal.timeout(5000) });
+    Object.assign(healthyResult, { status: healthy.status, responseUrl: healthy.url, receivedAt: Date.now() });
+    correlation.clientStatus = healthy.status;
     await healthy.text();
-    assert.equal(healthy.status, 201); report.cases.push({ id: "healthy-after", status: healthy.status });
+    healthyResult.bodyComplete = true;
+    assert.equal(healthy.status, 201);
+    assert.equal(new URL(healthy.url).searchParams.get("lifecycle_probe"), requestId);
+    async function correlateLog(requestUrl, correlation, { requireParity = true } = {}) {
+      if (correlation.required) {
+        const requestPath = requestUrl.pathname + requestUrl.search;
+        const escapedPath = requestPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const logPattern = new RegExp(`^\\s*POST ${escapedPath} (\\d{3})(?:\\s|$)`);
+        const findLogMatches = () => stripVTControlCharacters(log).split("\n").flatMap(line => {
+          const match = logPattern.exec(line);
+          return match ? [{ line, status: Number(match[1]) }] : [];
+        });
+        try {
+          await waitFor(() => findLogMatches().length > 0);
+        } catch (error) {
+          correlation.status = "MISSING_LOG";
+          correlation.logMatches = findLogMatches();
+          throw error;
+        }
+        correlation.logMatches = findLogMatches();
+        if (correlation.logMatches.length !== 1) {
+          correlation.status = "AMBIGUOUS_LOG";
+          assert.equal(correlation.logMatches.length, 1, JSON.stringify(correlation));
+        }
+        const loggedStatus = correlation.logMatches[0].status;
+        correlation.status = loggedStatus === correlation.clientStatus ? "MATCH" : "MISMATCH";
+        // Completed healthy responses require parity. EOF is verified against its transport contract.
+        if (requireParity) assert.equal(loggedStatus, correlation.clientStatus, `Correlated client/log status disagreement: ${JSON.stringify(correlation)}`);
+      }
+    }
+    await correlateLog(healthyUrl, correlation);
+    await correlateLog(incompleteUrl, report.prematureEofLogCorrelation, { requireParity: false });
+    if (report.prematureEofLogCorrelation.required) {
+      await captureNodeTrace();
+      report.healthyResponseVerification = classifyHealthyResponseLog({ correlation, testCase: healthyResult, trace: report.nodeHttpTrace, expectedHookSha256: report.nodeHttpTrace.hookSourceSha256, runtimeNode: report.runtime.node });
+      assert.equal(report.healthyResponseVerification.verification, "PASS", JSON.stringify(report.healthyResponseVerification));
+      report.prematureEofVerification = classifyEofTransportLog({ correlation: report.prematureEofLogCorrelation, testCase: incompleteResult, trace: report.nodeHttpTrace, expectedHookSha256: report.nodeHttpTrace.hookSourceSha256, runtimeNode: report.runtime.node });
+      assert.equal(report.prematureEofVerification.verification, "PASS", JSON.stringify(report.prematureEofVerification));
+    }
     // Demonstrate Node's independent HTTP request timeout with shortened test-only values; do not wait five minutes or change the app's server configuration.
     if (!cli) {
       const nodeServer = createServer({ requestTimeout: 200, headersTimeout: 200, connectionsCheckingInterval: 20 }, req => { req.on("error", () => {}); req.resume(); });
@@ -145,6 +213,15 @@ if (process.argv.includes("--server")) {
   } catch (error) { report.status = "FAIL"; report.error = error.stack; process.exitCode = 1; }
   finally {
     report.events = events; report.serverLog = log;
+    if (traceEnabled && report.nodeHttpTrace.captureStatus !== "CAPTURED") {
+      try {
+        await captureNodeTrace();
+      } catch (error) {
+        report.nodeHttpTrace.captureStatus = "FAIL";
+        report.nodeHttpTrace.error = error.stack;
+        report.status = "FAIL"; process.exitCode = 1;
+      }
+    }
     await mkdir(new URL("../test-results/lifecycle-review/", import.meta.url), { recursive: true });
     await writeFile(new URL(`../test-results/lifecycle-review/${cli ? `cli-${mode}` : baseline ? "before" : "after"}-wire.json`, import.meta.url), JSON.stringify(report, null, 2) + "\n");
     for (const socket of sockets) socket.destroy();
@@ -155,3 +232,4 @@ if (process.argv.includes("--server")) {
     console.log(JSON.stringify({ status: report.status, entry: report.entry, mode, baseline, cases: report.cases.map(item => ({ id: item.id, closed: item.closed, closedAfterMs: item.closedAfterMs, elapsedMs: item.elapsedMs, returnedAfterMs: item.returnedAfterMs, status: item.status, wire: item.wire?.slice(0, 100) })), error: report.error }, null, 2));
   }
 }
+
