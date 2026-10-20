@@ -4,6 +4,8 @@
 
 사용자가 별도 검토된 개념 목록이 없다고 확인하여, D01~D05의 범위·용어 쟁점과 기존 데모 중복 가능성부터 검토할 **16개 재사용 개념 후보**를 작성했다. 출제기준 전체를 덮는 개념 목록이 아니다. 정의는 독립적으로 작성한 편집 해석이며 Q-net의 공식 정의나 전문가 결론이 아니다.
 
+후속 수정·분리안은 [개정 초안 2차](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md)와 [개정 JSON](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json)을 참조한다. 이 문서의 기존 정의와 아래 검토 이력은 보존하며, 새 판도 PROPOSED / 공개 HOLD다.
+
 ## 상태와 식별자
 
 개념 후보 16개, 출제기준 위치 연결 후보 38개(필기 26개·실기 12개), 개념 간 관계 후보 5개다. 개념 정의는 `PROPOSED`, 모든 출제기준 연결은 `PROPOSED / UNRESOLVED`다. 실제 승인된 공식 매핑은 0건이다. 모든 `canonicalConceptId`, `officialExamItemId`, `expertReviewer`, `expertDecision`은 `null`이다. 기술 참고문헌을 읽었다는 사실로 매핑을 `SOURCE_VERIFIED` 또는 `EXPERT_APPROVED`로 올리지 않는다.

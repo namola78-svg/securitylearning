@@ -13,6 +13,7 @@ From the repository root, with Python 3.11 or later (standard library only):
 python scripts/qnet_review_validation.py
 python scripts/qnet_supplement_validation.py
 python scripts/qnet_worksheet_validation.py
+python scripts/qnet_revision_validation.py
 python -m unittest discover -s tests -v
 ```
 
@@ -202,3 +203,47 @@ cross-row or missing evidence, removed assignments, option inconsistencies,
 preparation changes and attempted projection bypasses. A passing check verifies
 internal consistency and preserved boundaries; it does not endorse the semantic
 judgments, authenticate the named reviewer or grant rights.
+
+## Separate revision-2 draft
+
+`python scripts/qnet_revision_validation.py` checks the separate
+`REVIEW_ONLY_REVISED_CONCEPT_DRAFTS` format added at source snapshot
+`9930897b7061f6836cff9ca97c8070bd15f0d265`. It accepts an optional revision JSON
+path and explicit `--bundle`, `--worksheet`, `--supplement` paths for isolated
+checks. Claimed paths inside data are never followed. The three actual baseline
+files must match their recorded Git blob IDs, and existing baseline/delegation
+checks must pass before revised records can be accepted.
+
+The original core still has exactly 16 C candidates and unchanged C/M/R IDs and
+states. Revision-2 has its own exact set of 17 local candidates: it replaces C09
+with C09-A/B only in this separate draft. The original validator is not relaxed
+to treat revised IDs as canonical or to overwrite the original C09 definition.
+
+- M01–M38 and R01–R05 remain unique and preserve the exact source, locator,
+  periods, hashes and relation direction. Only M09's local comparison target
+  becomes C09-B. C09-A cannot acquire an official-source mapping in this draft.
+- Revised concept identity/provenance is checked against the original concept,
+  worksheet assessment and preparation. Split definitions/scopes must match the
+  narrowed BR01-split-draft-2 options. Unchanged carried definitions cannot drift;
+  revisions declared for further review can retain editable draft prose.
+- Ten mappings attached to changed definitions must retain
+  RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE. Scope comparison completion and mapping
+  creation remain false. Prior OVERLAPPING_SCOPE/UNRESOLVED recommendations are
+  compared to the old worksheet and remain explicitly about the baseline definition.
+- Both official-source objects and B01–B17 objects are preserved. B18 normalization
+  is derived from the validated supplement, including its original technical,
+  rights and failed-retrieval records. B10 is not promoted to a verified body.
+- R04 remains deferred pending C11 scope revision. Five change records, ten
+  unresolved items, three boundary dispositions and copied preparation records
+  retain their identities/references and unadopted state. The 20 source-rights rows
+  remain identical to the worksheet; derived editorial content has separate
+  UNKNOWN/HOLD fields and no permission evidence or reviewer decision.
+- New revision assessments still identify Codex AI and the self-declared named
+  reviewer separately. Personal/canonical approval flags remain false, expert IDs
+  null, current C/M/R states proposed/unresolved, and all write/approval counters
+  zero. Unknown fields or tampered copied objects fail closed.
+
+The recorded 27-check validation snapshot is itself checked for consistency;
+the checker independently enforces these invariants and does not accept that
+snapshot as authority. No source body is downloaded, semantic judgment endorsed,
+human approval created, or data written back. Exit codes remain 0/1/2.
