@@ -48,5 +48,18 @@ jobs:
         run: python scripts/qnet_c11_validation.py
       - name: Check independently preserved C11 records and selected paper scopes (read only)
         run: python scripts/qnet_c11_recorded_evidence_validation.py
+      - name: Read pinned PR 3 C11 context at 02a408a (data only)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: 02a408a5bb8824eaa390dd3b85a720c544efbe5c
+          path: .review-inputs/pr3-c11
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ontology/QNET_INFO_PROCESS_ENGINEER_C11_EVIDENCE_20261020.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json
+      - name: Check pinned PR 3 C11 bindings against preserved history (C11 scope only)
+        run: python scripts/qnet_c11_current_context_validation.py .review-inputs/pr3-c11
       - name: Run review, synthetic ontology and DTO V1 regressions
         run: python -m unittest discover -s tests -v
