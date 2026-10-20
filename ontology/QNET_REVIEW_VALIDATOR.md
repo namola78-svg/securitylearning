@@ -206,7 +206,7 @@ judgments, authenticate the named reviewer or grant rights.
 
 ## Separate revision-2 draft
 
-`python scripts/qnet_revision_validation.py` checks the separate
+`python scripts/qnet_revision_validation.py` checks the preserved separate
 `REVIEW_ONLY_REVISED_CONCEPT_DRAFTS` format added at source snapshot
 `9930897b7061f6836cff9ca97c8070bd15f0d265`. It accepts an optional revision JSON
 path and explicit `--bundle`, `--worksheet`, `--supplement` paths for isolated
@@ -247,3 +247,67 @@ The recorded 27-check validation snapshot is itself checked for consistency;
 the checker independently enforces these invariants and does not accept that
 snapshot as authority. No source body is downloaded, semantic judgment endorsed,
 human approval created, or data written back. Exit codes remain 0/1/2.
+
+## Recorded limited and official-viewer comparison rounds
+
+The original revision-2 bytes are retained at
+`ontology/fixtures/qnet-revision2-baseline.json` (Git blob
+`931d44d2679d738a52ab5201fcbef599a0246068`). This is now the default input
+for `qnet_revision_validation.py`; its strict contract has not been relaxed to
+silently discard later annotations.
+
+`python scripts/qnet_recomparison_validation.py` checks the current revision JSON
+at its original path. The JSON and accompanying Markdown are copied unchanged
+from PR #3 commit `ada734b07d22013e46e1fa976743b4397309b333`. This gate checks
+recorded evidence and internal consistency; it does not reopen Q-net, reproduce
+the author's viewer observations, verify semantic correctness, authenticate a
+human reviewer, or establish PDF byte identity.
+
+- Closed schemas cover both rounds, records, source identities, download results,
+  wording comparisons, summaries and current pointers before any projection.
+  Exact array bounds use the shared schema engine's `maxItems` check; second
+  rounds and extra records cannot be ignored after checking the first one.
+- The exact ten targets are M03/M08/M09/M10/M18/M20/M29/M30/M35/M36. Their definition
+  snapshots, source locators, periods, historical hashes and technical reference
+  roles must agree with the preserved, independently validated revision baseline.
+- The older limited round remains a frozen historical record, including failed
+  access and zero fresh source-body reads. Its fingerprint is pinned in the
+  checker rather than regenerated at validation time. The current round points
+  back to that round and preserves the prior unfinished revision assessments.
+- Source report 991/1453 identity, period, URL and total pages must match the
+  baseline. Inspected pages are exactly old 1/3/5/12/20 and new 1/5/11/19. Every
+  record's viewer page must belong to both its source's inspected pages and the
+  mapping's original locator. This is nine source/page pairs, not 47 pages.
+- Live viewer reading cannot imply a new PDF capture, file hash or byte equality.
+  Failed downloads, null new hashes and the absence of a new byte/hash binding are
+  required. Old PDF hashes remain historical values only.
+- Four partial-scope recommendations and six unresolved recommendations remain
+  editorial assessments. M10/M20's change from the older worksheet and the absence
+  of further changes in the latest round are checked independently. Current
+  completion is true for exactly ten annotations and false for the other 28;
+  pointers, dispositions and rationales must agree with the same comparison row.
+- Two wording comparisons remain restricted to named sections, pages and specific
+  performance ordinals. The separate typo observation cannot create a mapping.
+- All AI author/method fields, false personal/canonical approval flags, zero
+  counters, actual PROPOSED/UNRESOLVED mappings, unchanged rights and UNKNOWN/HOLD
+  remain enforced. The existing core, supplement, delegated worksheet and original
+  revision validators are reused. The projected original revision must also match
+  the pinned baseline, so stripping validated annotations cannot conceal edits to
+  prior definitions, rights or evidence.
+
+The recorded 18/24-check histories are preserved as histories, not treated as proof
+that this checker ran those checks or independently read the sources. Both current
+and historical source JSONs are tested without mutation. CLI exit codes are 0 for
+valid, 1 for contract rejection, and 2 for unreadable/malformed input. No runtime,
+DTO V1 schema, DB, publication or deployment changes are included.
+
+Run all five data checks and the regressions:
+
+```sh
+python scripts/qnet_review_validation.py
+python scripts/qnet_supplement_validation.py
+python scripts/qnet_worksheet_validation.py
+python scripts/qnet_revision_validation.py
+python scripts/qnet_recomparison_validation.py
+python -m unittest discover -s tests -v
+```

@@ -100,6 +100,8 @@ def _schema_errors(value: Any, spec: dict[str, Any], root: dict[str, Any], path:
     if isinstance(value, list):
         if len(value) < spec.get("minItems", 0):
             errors.append(f"{path}:minItems")
+        if "maxItems" in spec and len(value) > spec["maxItems"]:
+            errors.append(f"{path}:maxItems")
         if spec.get("uniqueItems") and len({json.dumps(item, sort_keys=True) for item in value}) != len(value):
             errors.append(f"{path}:uniqueItems")
         if "items" in spec:

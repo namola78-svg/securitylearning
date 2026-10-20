@@ -25,7 +25,8 @@ except ImportError:
     from qnet_worksheet_validation import DEFAULT_WORKSHEET, worksheet_schema
     from qnet_delegated_validation import validate_delegated
 
-DEFAULT_REVISION = ROOT / 'ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json'
+# Preserve the original revision-2 contract independently of later inspection rounds.
+DEFAULT_REVISION = ROOT / 'ontology/fixtures/qnet-revision2-baseline.json'
 
 
 def revision_schema(contracts: dict) -> dict:

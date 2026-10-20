@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - 'test/qnet-review-invariants-20261020'
+      - 'test/qnet-recomparison-boundaries-20261020'
     paths:
       - 'ontology/**'
       - 'scripts/**'
@@ -39,7 +40,9 @@ jobs:
         run: python scripts/qnet_supplement_validation.py
       - name: Check AI-delegated worksheet and pending human boundaries (read only)
         run: python scripts/qnet_worksheet_validation.py
-      - name: Check revision 2 without changing original candidate bundle (read only)
+      - name: Check preserved revision 2 baseline (read only)
         run: python scripts/qnet_revision_validation.py
+      - name: Check latest comparison rounds and independent approval boundaries (read only)
+        run: python scripts/qnet_recomparison_validation.py
       - name: Run review, synthetic ontology and DTO V1 regressions
         run: python -m unittest discover -s tests -v
