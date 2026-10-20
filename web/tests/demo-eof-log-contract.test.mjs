@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 import assert from "node:assert/strict";
-import { classifyEofTransportLog } from "../scripts/demo-eof-log-contract.mjs";
+import { classifyEofTransportLog, classifyHealthyResponseLog } from "../scripts/demo-eof-log-contract.mjs";
 
 const id = "40094b20-2ada-423b-817b-446d60d418c3";
 const other = "3e28a242-6915-46d2-886e-5ddc4ebf75d6";
@@ -77,4 +77,73 @@ describe("EOF transport and response log contract", () => {
     const input = fixture(); mutate(input);
     assert.equal(classifyEofTransportLog(input).verification, "FAIL");
   });
+  for (const status of [200, 201, 401, 403, 408, 413, 500, 503]) it(`rejects actual EOF HTTP ${status} even with internally consistent status evidence`, () => {
+    const input = fixture();
+    input.testCase.status = input.correlation.clientStatus = status;
+    input.testCase.wire = `HTTP/1.1 ${status} Unexpected\r\n\r\n`;
+    input.correlation.status = "MATCH";
+    input.correlation.logMatches[0] = { line: ` POST /api/demo/assessments/attempts?lifecycle_probe=${id} ${status} in 18ms`, status };
+    assert.equal(classifyEofTransportLog(input).verification, "FAIL");
+  });
 });
+
+function healthyFixture() {
+  const input = fixture();
+  input.testCase = { id: "healthy-after", requestId: id, requestUrl: input.testCase.requestUrl, responseUrl: input.testCase.requestUrl, status: 201, bodyComplete: true };
+  input.correlation = { required: true, requestId: id, clientStatus: 201, status: "MATCH", logMatches: [{ line: ` POST /api/demo/assessments/attempts?lifecycle_probe=${id} 201 in 79ms`, status: 201 }] };
+  const completed = { ...event(input, "request"), statusCode: 201, headersSent: true, writableFinished: true };
+  input.trace.events = [event(input, "hook-ready"), event(input, "request"), { ...completed, event: "response-finish" }, { ...completed, event: "response-close" }];
+  return input;
+}
+const healthyRejectCases = [
+  ["EOF case in healthy verifier", f => { f.testCase.id = "premature-eof"; }],
+  ["incomplete client body", f => { f.testCase.bodyComplete = false; }],
+  ["different case marker", f => { f.testCase.requestId = other; }],
+  ["duplicate query marker", f => { f.testCase.requestUrl += `&lifecycle_probe=${id}`; f.testCase.responseUrl = f.testCase.requestUrl; }],
+  ["redirected response", f => { f.testCase.responseUrl = f.testCase.responseUrl.replace(id, other); }],
+  ["client status change", f => { f.testCase.status = 200; }],
+  ["reported status change", f => { f.correlation.clientStatus = 200; }],
+  ["raw mismatch", f => { f.correlation.status = "MISMATCH"; }],
+  ["EOF log exception reused", f => { f.correlation.logMatches[0] = { line: ` POST /api/demo/assessments/attempts?lifecycle_probe=${id} 200 in 18ms`, status: 200 }; }],
+  ["missing healthy log", f => { f.correlation.logMatches = []; }],
+  ["duplicate healthy log", f => { f.correlation.logMatches.push(f.correlation.logMatches[0]); }],
+  ["different healthy log marker", f => { f.correlation.logMatches[0].line = f.correlation.logMatches[0].line.replace(id, other); }],
+  ["log check bypass", f => { f.correlation.required = false; }],
+  ["disabled observer", f => { f.trace.enabled = false; }],
+  ["failed capture", f => { f.trace.captureStatus = "FAIL"; }],
+  ["wrong source", f => { f.trace.hookSourceSha256 = "b".repeat(64); }],
+  ["wrong observer PID", f => { event(f, "hook-ready").pid += 1; }],
+  ["wrong runtime", f => { event(f, "hook-ready").node = "v24.19.0"; }],
+  ["missing finish", f => { f.trace.events = f.trace.events.filter(row => row.event !== "response-finish"); }],
+  ["duplicate finish", f => { f.trace.events.push({ ...event(f, "response-finish") }); }],
+  ["missing close", f => { f.trace.events = f.trace.events.filter(row => row.event !== "response-close"); }],
+  ["parser failure on healthy socket", f => { f.trace.events.push({ ...event(f, "request"), event: "client-error", code: "HPE_INVALID_EOF_STATE" }); }],
+  ["wrong socket", f => { event(f, "response-finish").remotePort += 1; }],
+  ["close before finish", f => { [f.trace.events[2], f.trace.events[3]] = [f.trace.events[3], f.trace.events[2]]; }],
+  ["unfinished server response", f => { event(f, "response-close").writableFinished = false; }],
+  ["unsent server headers", f => { event(f, "response-finish").headersSent = false; }],
+  ["default response status retained", f => { event(f, "response-finish").statusCode = 200; }],
+];
+
+describe("completed healthy response contract", () => {
+  it("requires completed client body, server finish and close at 201, and exact log parity", () => {
+    const input = healthyFixture(), result = classifyHealthyResponseLog(input);
+    assert.equal(result.verification, "PASS");
+    assert.equal(result.classification, "COMPLETED_APPLICATION_RESPONSE");
+    assert.equal(result.rawComparison, "MATCH");
+  });
+  for (const [name, mutate] of healthyRejectCases) it(`fails closed: ${name}`, () => {
+    const input = healthyFixture(); mutate(input);
+    const result = classifyHealthyResponseLog(input);
+    assert.equal(result.verification, "FAIL");
+    assert.equal(result.classification, "UNVERIFIED_HEALTHY_RESPONSE");
+  });
+  for (const status of [200, 400, 401, 403, 408, 413, 500, 503]) it(`rejects healthy HTTP ${status} even if client, log and completed server response agree`, () => {
+    const input = healthyFixture();
+    input.testCase.status = input.correlation.clientStatus = status;
+    input.correlation.logMatches[0] = { line: ` POST /api/demo/assessments/attempts?lifecycle_probe=${id} ${status} in 79ms`, status };
+    event(input, "response-finish").statusCode = event(input, "response-close").statusCode = status;
+    assert.equal(classifyHealthyResponseLog(input).verification, "FAIL");
+  });
+});
+

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { classifyEofTransportLog, EOF_LOG_CONTRACT } from "./demo-eof-log-contract.mjs";
+import { classifyEofTransportLog, classifyHealthyResponseLog, EOF_LOG_CONTRACT, HEALTHY_LOG_CONTRACT } from "./demo-eof-log-contract.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { fork, spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
@@ -152,13 +152,15 @@ if (process.argv.includes("--server")) {
     const requestId = randomUUID();
     const healthyUrl = new URL(root, base);
     healthyUrl.searchParams.set("lifecycle_probe", requestId);
-    const healthyResult = { id: "healthy-after", requestId, requestUrl: healthyUrl.toString(), startedAt: Date.now(), status: null, responseUrl: null, receivedAt: null };
+    const healthyResult = { id: "healthy-after", requestId, requestUrl: healthyUrl.toString(), startedAt: Date.now(), status: null, responseUrl: null, receivedAt: null, bodyComplete: false };
     report.cases.push(healthyResult);
     const correlation = report.clientLogCorrelation = { required: cli && mode === "development", requestId, clientStatus: null, status: cli && mode === "development" ? "PENDING" : "NOT_OBSERVED", logMatches: [] };
+    report.healthyResponseVerification = { contract: HEALTHY_LOG_CONTRACT, verification: correlation.required ? "PENDING" : "NOT_OBSERVED" };
     const healthy = await fetch(healthyUrl, { method: "POST", headers: { origin: base, "content-type": "application/json", "x-lifecycle-id": requestId }, body: '{"assessmentId":"quiz-q-1"}', redirect: "error", signal: AbortSignal.timeout(5000) });
     Object.assign(healthyResult, { status: healthy.status, responseUrl: healthy.url, receivedAt: Date.now() });
     correlation.clientStatus = healthy.status;
     await healthy.text();
+    healthyResult.bodyComplete = true;
     assert.equal(healthy.status, 201);
     assert.equal(new URL(healthy.url).searchParams.get("lifecycle_probe"), requestId);
     async function correlateLog(requestUrl, correlation, { requireParity = true } = {}) {
@@ -192,6 +194,8 @@ if (process.argv.includes("--server")) {
     await correlateLog(incompleteUrl, report.prematureEofLogCorrelation, { requireParity: false });
     if (report.prematureEofLogCorrelation.required) {
       await captureNodeTrace();
+      report.healthyResponseVerification = classifyHealthyResponseLog({ correlation, testCase: healthyResult, trace: report.nodeHttpTrace, expectedHookSha256: report.nodeHttpTrace.hookSourceSha256, runtimeNode: report.runtime.node });
+      assert.equal(report.healthyResponseVerification.verification, "PASS", JSON.stringify(report.healthyResponseVerification));
       report.prematureEofVerification = classifyEofTransportLog({ correlation: report.prematureEofLogCorrelation, testCase: incompleteResult, trace: report.nodeHttpTrace, expectedHookSha256: report.nodeHttpTrace.hookSourceSha256, runtimeNode: report.runtime.node });
       assert.equal(report.prematureEofVerification.verification, "PASS", JSON.stringify(report.prematureEofVerification));
     }
@@ -228,3 +232,4 @@ if (process.argv.includes("--server")) {
     console.log(JSON.stringify({ status: report.status, entry: report.entry, mode, baseline, cases: report.cases.map(item => ({ id: item.id, closed: item.closed, closedAfterMs: item.closedAfterMs, elapsedMs: item.elapsedMs, returnedAfterMs: item.returnedAfterMs, status: item.status, wire: item.wire?.slice(0, 100) })), error: report.error }, null, 2));
   }
 }
+
