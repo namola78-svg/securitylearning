@@ -44,5 +44,7 @@ jobs:
         run: python scripts/qnet_revision_validation.py
       - name: Check exact original revision bytes and recorded snapshot boundaries (read only)
         run: python scripts/qnet_recorded_snapshot_validation.py
+      - name: Check recorded C11 supplement and partial paper-reading boundaries (read only)
+        run: python scripts/qnet_c11_recorded_evidence_validation.py
       - name: Run review, synthetic ontology and DTO V1 regressions
         run: python -m unittest discover -s tests -v

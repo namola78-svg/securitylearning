@@ -17,6 +17,59 @@ python scripts/qnet_revision_validation.py
 python -m unittest discover -s tests -v
 ```
 
+## C11 recorded technical evidence and selected paper reading
+
+`python scripts/qnet_c11_recorded_evidence_validation.py` checks the separate C11
+supplement copied unchanged from PR #3 commit
+`f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d`. It reuses strict JSON parsing, closed
+schema helpers, the original core validator and the recorded revision snapshot
+validator. The original core and revised JSON bytes must match their pinned Git
+blobs. It does not add references to B01–B18 or rights to the baseline 20-row
+worksheet.
+
+The initial C11 supplement at commit
+`8a55730295f5958eeb6bee51dd6a7c7cd79ce7ff`, blob
+`cbe6e7cf883a1629969562048af0bde9953a95bb`, was fetched separately. Its typed JSON
+fingerprint seals every historical field before the new paper-reading annotation
+is used. This preserves the four local references, four independent rights rows,
+claim links, archived-vendor conflict, Oracle terminology non-equivalence, old
+abstract-only reading and unadopted decisions. Additional fields inside these
+historical objects also change the fingerprint and fail. The fingerprint is not
+regenerated from the input at runtime; a deliberate historical correction needs
+a separately reviewed contract update.
+
+The C11 definition, BR02 options and R04 relation snapshots must match the actual
+validated revision/core objects. M11/M21 preserve their exact source identities,
+raw locators, periods, historical hashes and proposed/unresolved states. C11
+supplement-local IDs cannot silently become canonical IDs or baseline B references.
+
+The follow-up schema and semantic checks distinguish:
+
+- The old IBM abstract reference from an author-linked PDF copy. The failed ACM
+  retrieval remains a failure; the author-linked copy is not a publisher checksum,
+  signature or byte-equivalence claim. Recorded size 1,288,349 bytes, SHA-256 and
+  17-page count are checked against this recorded contract, not recomputed from a
+  PDF in this validation task.
+- Selected section 2/3 reading from whole-paper verification, independent proof
+  validation or algorithm execution. Printed 265/267/268 correspond to physical
+  pages 4/6/7. Visually checked pages are exactly 1/4/6; boolean aliases for page 1
+  are rejected. NF01/NF02 remain definition observations and NF03 a theorem
+  statement observation, not an independently validated proof or exam-scope claim.
+- The preserved conflicting-vendor-claim rejection from an upstream correction.
+  No new definition, boundary/relation adoption, official mapping or write is made.
+- A copyright notice observation from a verified permission. The abstract's old
+  rights record remains intact; file-use rights have a separate same-work pointer,
+  UNKNOWN/HOLD, null permission/reviewer fields and no allowed reuse actions.
+
+The checker validates supplied records, their references and preservation. It does
+not independently establish that the recorded download, visual reading or theorem
+interpretation occurred or is correct. It does not retrieve the retained PDF,
+download sources, authenticate the named reviewer or authorize rights/publication.
+Source PDFs/images are not added to Git. CLI errors use 0 (valid), 1 (contract
+rejection) and 2 (malformed/unreadable input). The 26 new tests include positive
+nonmutation plus historical tampering, authority/rights forgery, identifier and
+scope substitutions, extra records, byte changes and CLI failures.
+
 An optional positional JSON path supports isolated candidate checks. Input is read
 only; the contract path is always resolved from the validator's repository, never
 from the supplied input. Exit codes: **0** invariant checks passed; **1** invariant
