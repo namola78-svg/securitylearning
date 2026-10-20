@@ -98,4 +98,4 @@ GNU의 `/s/`와 `/software/` Shell-Scripts·index 주소 직접 요청은 HTTP 5
 
 ## 후속 검토용 정의 판 연결
 
-위 POSIX 본문 확인 회차에서 기록한 `PROPOSED_NOT_ADOPTED` 제안과 당시 정의 유지 기록은 보존한다. 후속 편집에서는 [별도 개정 검토 문서](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md)와 [개정 JSON](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json)의 `revision-3`에 C12 `draft-2`를 구체화했다. 이는 검토용 문장 반영이며 canonical 채택이 아니다. 새 정의에 대해 M12/M22는 재대조 필요로 표시하고 실제 `PROPOSED / UNRESOLVED`와 권리 `UNKNOWN / HOLD`를 유지한다. 이 보강 JSON의 원문·실패·권리 이력은 수정하지 않는다.
+위 POSIX 본문 확인 회차에서 기록한 `PROPOSED_NOT_ADOPTED` 제안과 당시 정의 유지 기록은 보존한다. 후속 편집에서는 [별도 개정 검토 문서](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md)와 [개정 JSON](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json)의 `revision-3`에 C12 `draft-2`를 구체화했다. 이는 검토용 문장 반영이며 canonical 채택이 아니다. 정의 편집 당시 M12/M22는 재대조 필요로 표시했다. 후속 `official-viewer-c12-draft2-20261020-01`에서 구판 8쪽·신판 7쪽의 공식 본문 비교를 완료했으며 평가 깊이·구현 범위·판 사이 의미 관계는 미해결이다. 실제 `PROPOSED / UNRESOLVED`와 권리 `UNKNOWN / HOLD`를 유지한다. 이 보강 JSON의 원문·실패·권리 이력은 수정하지 않는다.
