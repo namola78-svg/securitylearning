@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { DemoResultReview } from "@/components/demo-result";
 import { createDemoAttemptStore } from "@/lib/server/demo-attempt-store";
 import type { DemoResult } from "@/lib/demo-assessment";
+import { readReviewPosition, rememberReviewPosition } from "@/lib/demo-review-position";
 
 const canonicalQuestionIds = Array.from({ length: 5 }, (_, i) => `question:demo.q-${i + 1}`);
 function grade(assessmentId = "demo-access", choices: (number | null)[] = [1, 0, null, null, null, 0, null, null]) {
@@ -18,7 +19,7 @@ async function review(result: DemoResult, eligible = canonicalQuestionIds) {
   await screen.findByRole("heading", { name: "연습을 마쳤어요" });
   return view;
 }
-beforeEach(() => { localStorage.clear(); vi.stubGlobal("fetch", vi.fn()); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); vi.stubGlobal("fetch", vi.fn()); });
 afterEach(() => { cleanup(); localStorage.clear(); vi.unstubAllGlobals(); });
 
 describe("submitted result review filters", () => {
@@ -87,5 +88,81 @@ describe("submitted result review filters", () => {
     await screen.findByRole("alert");
     expect(screen.queryByRole("group", { name: "검토할 문항 유형" })).toBeNull();
     expect(screen.queryByRole("link", { name: "새 시도로 다시 풀기" })).toBeNull();
+  });
+});
+
+describe("continuing owned result review", () => {
+  it("bounds tab review preferences to twenty results and stores no grading fields", () => {
+    const result = grade();
+    for (let i = 0; i < 21; i++) rememberReviewPosition({ ...result, attemptId: `result-${i}` }, "incorrect", "item-6");
+    const saved = JSON.parse(sessionStorage.getItem("securitylearning-demo-review-v1")!);
+    expect(saved).toHaveLength(20);
+    expect(saved.every((item: object) => Object.keys(item).sort().join(",") === "attemptId,filter,itemId")).toBe(true);
+    expect(readReviewPosition({ ...result, attemptId: "result-0" })).toEqual({ filter: "all", index: 0 });
+    expect(readReviewPosition({ ...result, attemptId: "result-20" })).toEqual({ filter: "incorrect", index: 1 });
+    expect(fetch).not.toHaveBeenCalled(); expect(localStorage.getItem("security-learning-state")).toBeNull();
+  });
+  it("restores a repeated occurrence and its incorrect filter after a fresh owned lookup", async () => {
+    const result = grade(); const view = await review(result);
+    fireEvent.click(screen.getByRole("button", { name: "오답 2문항" }));
+    fireEvent.click(screen.getByRole("button", { name: "다음 문항" }));
+    const learning = localStorage.getItem("security-learning-state");
+    view.unmount(); await review(result);
+    expect(screen.getByText("문제 6 / 8 · 오답")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "오답 2문항" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText(/모든 사용자에게 동일한 관리자 권한을 부여한다 · 선택한 답/)).toBeTruthy();
+    expect(fetch).toHaveBeenCalledTimes(2); expect(localStorage.getItem("security-learning-state")).toBe(learning);
+  });
+  it("keeps separate cursors for separate owned results and restores an empty filter safely", async () => {
+    const first = grade(), second = grade("quiz-q-1", [1]);
+    let view = await review(first);
+    fireEvent.click(screen.getByRole("button", { name: "8번 문항 검토 · 미응답" }));
+    view.unmount(); view = await review(second);
+    fireEvent.click(screen.getByRole("button", { name: "오답 0문항" }));
+    view.unmount(); view = await review(first);
+    expect(screen.getByText("문제 8 / 8 · 미응답")).toBeTruthy();
+    view.unmount(); await review(second);
+    expect(screen.getByText("오답 문항이 없습니다.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "전체 문항 보기" }));
+    expect(screen.getByText("문제 1 / 1 · 정답")).toBeTruthy();
+  });
+  it.each([
+    { filter: "correct", itemId: "item-6" },
+    { filter: "incorrect", itemId: "item-1" },
+    { filter: "all", itemId: "https://attacker.example" },
+  ])("ignores invalid or filter-mismatched local review data %j", async position => {
+    const result = grade();
+    sessionStorage.setItem("securitylearning-demo-review-v1", JSON.stringify([{ attemptId: result.attemptId, ...position, correct: 8, explanation: "forged" }]));
+    await review(result);
+    expect(screen.getByText("문제 1 / 8 · 정답")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "전체 8문항" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.queryByText("forged")).toBeNull();
+    expect(screen.getByText(/8문항 중 1개 정답/)).toBeTruthy();
+  });
+  it.each([404, 503])("does not apply a saved review cursor or result when the server returns %i", async status => {
+    const result = grade();
+    sessionStorage.setItem("securitylearning-demo-review-v1", JSON.stringify([{ attemptId: result.attemptId, filter: "incorrect", itemId: "item-6" }]));
+    let resolve!: (response: Response) => void;
+    vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    render(<DemoResultReview attemptId={result.attemptId} canonicalQuestionIds={canonicalQuestionIds}/>);
+    expect(screen.queryByRole("navigation", { name: "제출 문항 검토" })).toBeNull();
+    await act(async () => { resolve(Response.json({}, { status })); });
+    await screen.findByRole("alert");
+    expect(screen.queryByRole("group", { name: "검토할 문항 유형" })).toBeNull();
+    expect(screen.queryByText(result.items[5].explanation)).toBeNull();
+    expect(localStorage.getItem("security-learning-state")).toBeNull();
+  });
+  it("keeps review controls usable when sessionStorage is unavailable", async () => {
+    const get = Storage.prototype.getItem, set = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(function(this: Storage, key) {
+      if (this === sessionStorage) throw new Error("denied"); return get.call(this, key);
+    });
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function(this: Storage, key, value) {
+      if (this === sessionStorage) throw new Error("denied"); return set.call(this, key, value);
+    });
+    await review(grade());
+    fireEvent.click(screen.getByRole("button", { name: "오답 2문항" }));
+    fireEvent.click(screen.getByRole("button", { name: "다음 문항" }));
+    expect(screen.getByText("문제 6 / 8 · 오답")).toBeTruthy(); expect(fetch).toHaveBeenCalledOnce();
   });
 });
