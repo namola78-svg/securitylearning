@@ -23,6 +23,22 @@ The four KCA attachment digests are for the exact downloaded files. The Informat
 - Information Processing Industrial Engineer: the requested 2025-2027 standard covers 2026 and 2027 under its stated inclusive dates. No future version beyond 2027 was asserted or inferred in this recovery pass.
 - A date interval proves catalogue applicability metadata only. A curriculum mapping requires a pinpoint in a verified original and must stay attached to that credential version.
 
+## Information Processing Engineer: current review handoff
+
+Follow-up summary recorded 2026-10-20 (Asia/Seoul), based on review-data commit [`b13e8239ea933684a4283c6b9e6605b37b139fb7`](https://github.com/namola78-svg/securitylearning/tree/b13e8239ea933684a4283c6b9e6605b37b139fb7). This section points to existing findings; it does not record a new source acquisition, semantic decision, rights grant or publication approval.
+
+| Independent axis | Current result | Evidence / limit |
+| --- | --- | --- |
+| Official source documents | Both Information Processing Engineer source IDs remain `SOURCE_DOCUMENT_VERIFIED` | [Original document comparison](QNET_INFO_PROCESS_ENGINEER_REVIEW_20261020.md); the captured-file identities and effective periods in the registry above remain unchanged. |
+| Latest official-viewer inspection | 10 candidate-mapping locations on 9 viewer pages were read directly | 2026 report pages 1/3/5/12/20; 2027–2029 report pages 1/5/11/19. This is not a new inspection of all 47 pages. New PDF downloads failed; no new bytes, digest or equality to the historical PDF exports were established. |
+| Concept and scope review | 17 concept candidates, 38 mapping candidates, 5 relation candidates, 18 technical references | [Current revised review](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md) and [review JSON](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json). Four partial-overlap recommendations and six unresolved recommendations concern only the latest 10 inspected mappings. |
+| Actual mapping approval | All 38 mappings remain `PROPOSED / UNRESOLVED`; canonical creation/promotion is zero | Editorial recommendations are separate from actual mapping values, human expert approval and canonical IDs. The other 28 mappings were outside the latest viewer reinspection. |
+| Rights and reuse | 20 source-specific rights records and derived editorial content remain `UNKNOWN / HOLD` | Source availability, citation, document inspection and delegated AI judgment do not grant reuse rights. Learning-content publication and production changes remain outside this work. |
+
+The named reviewer is 이기영; the actual assessment author is Codex AI, recorded as `AI_DELEGATED_BY_NAMED_REVIEWER`. This is not an assertion of personal human expert attestation.
+
+The revised review opens with the current status and 15 groups of remaining evidence: source-file and publisher metadata, correction intent, unresolved scope and partial-overlap boundaries, C01/C11 and BR03-B evidence gaps, B10/POSIX body verification, canonical/expert review and independent reuse rights. Historical source verification, failed retrieval attempts and earlier editorial recommendations remain available in their respective records. No other credential's source state is changed here.
+
 ## Evidence and rights policy
 
 The KCA catalogue pages show the two named attachments and posting dates. Q-net's catalogue/detail pages show the periods, dates, and (for the industrial engineer item) HWP attachment name. Q-net's Information Processing Engineer qualification page links the two periods to separate Crownix reports (`jmCd=1320`, `mcrtrNo=991/1453`). In the 2026-10-20 follow-up, both reports were saved through the official viewer, text-extracted across all 47 pages and reviewed with targeted visual checks. See the linked review for page locators, comparison scope and unresolved editorial interpretation. Catalogue observations alone remain distinct from document inspection. No official criteria were imported as ontology concepts or copied into learning content in this task. Official status and public access do not establish commercial storage, transformation, display, or redistribution rights. Every source and derived lesson/question/explanation remains on HOLD until its own rights basis is reviewed.
