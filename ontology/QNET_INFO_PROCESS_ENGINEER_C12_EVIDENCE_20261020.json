@@ -185,5 +185,315 @@
     "originalRelationCount": 5,
     "originalTechnicalReferenceCount": 17
   },
-  "publicationDecision": "HOLD"
+  "publicationDecision": "HOLD",
+  "bodyFollowups": [
+    {
+      "id": "C12-POSIX-BODY-20261020-01",
+      "checkedOn": "2026-10-20",
+      "timeZone": "Asia/Seoul",
+      "baseline": {
+        "commit": "f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d",
+        "supplementBlobSha": "4a5cf9224c8d1d2b2b268473d04efefab700f8fd",
+        "supplementPath": "ontology/QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.json"
+      },
+      "attribution": {
+        "namedReviewer": "이기영",
+        "assessmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "personalHumanAttestation": false
+      },
+      "references": [
+        {
+          "localReferenceId": "C12-POSIX-01",
+          "title": "Base Definitions — 3. Definitions",
+          "requestedUrl": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html",
+          "resolvedUrl": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html",
+          "httpStatus": 200,
+          "bytes": 182262,
+          "sha256": "0037b423cc292c3cd7c55d347a2273407d156be2a161e56771b08c1c0d421d5a",
+          "retrievedAt": "2026-10-20T12:06:20.076747+00:00",
+          "sourceRole": "OFFICIAL_STANDARD_HOST",
+          "editionObserved": "The Open Group Base Specifications Issue 8 / IEEE Std 1003.1-2024",
+          "sectionsRead": [
+            "3.334 Shell, the",
+            "3.335 Shell Script"
+          ],
+          "observationKo": "셸 스크립트는 셸 명령을 담은 파일이며, 셸이 그 안의 명령을 실행한다. 실행 가능한 파일을 명령으로 호출하는 방식과 sh의 파일 피연산자로 전달하는 방식을 구분한다.",
+          "inspectionStatus": "SELECTED_BODY_SECTIONS_READ",
+          "acquisitionMode": "DIRECT_HTTPS_HTML_RETRIEVAL",
+          "contentType": "text/html; charset=UTF-8",
+          "decodeReplacementCount": 0,
+          "entireDocumentRead": false,
+          "publisherSignatureVerified": false,
+          "stablePublisherChecksumVerified": false,
+          "bytesRetainedInGit": false,
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD"
+        },
+        {
+          "localReferenceId": "C12-POSIX-02",
+          "title": "Shell and Utilities — 2. Shell Command Language",
+          "requestedUrl": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html",
+          "resolvedUrl": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html",
+          "httpStatus": 200,
+          "bytes": 357953,
+          "sha256": "0889867a53fe12508a71e8739ec23ecdddc95e6f67697c98e26acc8ff0ec1acd",
+          "retrievedAt": "2026-10-20T12:06:20.018708+00:00",
+          "sourceRole": "OFFICIAL_STANDARD_HOST",
+          "editionObserved": "The Open Group Base Specifications Issue 8 / IEEE Std 1003.1-2024",
+          "sectionsRead": [
+            "2.1 Shell Introduction"
+          ],
+          "observationKo": "셸을 명령 언어 해석기로 설명한다. 파일 등의 입력을 읽어 토큰화·구문분석·확장·리다이렉션 후 명령을 실행하는 개요를 확인했다. 참조 절 전체를 읽거나 동작을 시험하지 않았다.",
+          "inspectionStatus": "SELECTED_BODY_SECTIONS_READ",
+          "acquisitionMode": "DIRECT_HTTPS_HTML_RETRIEVAL",
+          "contentType": "text/html; charset=UTF-8",
+          "decodeReplacementCount": 0,
+          "entireDocumentRead": false,
+          "publisherSignatureVerified": false,
+          "stablePublisherChecksumVerified": false,
+          "bytesRetainedInGit": false,
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD"
+        },
+        {
+          "localReferenceId": "C12-POSIX-03",
+          "title": "Shell and Utilities — sh",
+          "requestedUrl": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html",
+          "resolvedUrl": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html",
+          "httpStatus": 200,
+          "bytes": 75412,
+          "sha256": "b6f11dc31fccb2145dd51ccd92704779dfce1faa00b3a5bec27f0007b711a054",
+          "retrievedAt": "2026-10-20T12:06:19.996772+00:00",
+          "sourceRole": "OFFICIAL_STANDARD_HOST",
+          "editionObserved": "The Open Group Base Specifications Issue 8 / IEEE Std 1003.1-2024",
+          "sectionsRead": [
+            "DESCRIPTION",
+            "OPERANDS: command_file",
+            "INPUT FILES"
+          ],
+          "observationKo": "문자열·표준 입력·지정 파일에서 명령을 읽어 실행한다. command_file을 읽을 때 실행 가능 비트가 항상 필요한 것은 아니다. INPUT FILES는 파일 유형 자체를 한정하지 않고 셸 문법으로 해석할 앞부분은 문자로 구성되고 NUL 문자를 포함하지 않도록 규정한다.",
+          "inspectionStatus": "SELECTED_BODY_SECTIONS_READ",
+          "acquisitionMode": "DIRECT_HTTPS_HTML_RETRIEVAL",
+          "contentType": "text/html; charset=UTF-8",
+          "decodeReplacementCount": 0,
+          "entireDocumentRead": false,
+          "publisherSignatureVerified": false,
+          "stablePublisherChecksumVerified": false,
+          "bytesRetainedInGit": false,
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD"
+        }
+      ],
+      "retrievalMethodComparison": {
+        "webTextRequests": "POSIX의 위 세 URL은 웹 본문 도구에서 HTTP 403을 반환했지만 같은 공식 주소의 직접 HTTPS 요청은 HTTP 200으로 실제 HTML 바이트를 반환했다.",
+        "previousFailureRecordsPreserved": true,
+        "fileIdentityLimit": "SHA-256은 이번 응답 본문 바이트의 식별값이다. 발행기관의 안정된 체크섬·서명이나 장기 불변성 검증값이 아니다. 전체 HTML 바이트를 받았으나 읽은 범위는 명시한 절에 한정된다."
+      },
+      "definitionAssessment": {
+        "candidateRef": "C12",
+        "definitionTextPreserved": "셸이 해석하는 명령을 텍스트 파일에 기록하여 실행할 수 있게 한 프로그램.",
+        "coreFinding": "FILE_COMMAND_EXECUTION_CORE_SUPPORTED_BY_POSIX_2024_SELECTED_BODY",
+        "scopeFinding": "TEXT_FILE_AS_UNIVERSAL_FILE_TYPE_RESTRICTION_NOT_SUPPORTED",
+        "scopeReasonKo": "핵심 파일·명령·셸 실행 관계는 뒷받침된다. 다만 POSIX sh INPUT FILES는 입력 파일 전체를 텍스트 파일로 한정하지 않으므로 기존 문장을 모든 적합 입력의 필요조건으로 읽으면 과도하게 좁다.",
+        "editorialProposalOnly": "셸 명령을 담고 있으며 셸이 그 명령을 읽어 실행하는 파일.",
+        "proposalStatus": "PROPOSED_NOT_ADOPTED",
+        "definitionReviewState": "PROPOSED",
+        "adoptedDefinitionChange": false,
+        "unresolved": [
+          "편집 정의의 텍스트 파일·프로그램 표현 유지 여부",
+          "POSIX 정의와 Bash 구현별 확장의 포함·제외 경계",
+          "Q-net 두 판의 평가 깊이·동등성·별칭 채택"
+        ],
+        "expertReviewer": null,
+        "expertDecision": null
+      },
+      "mappingEffect": {
+        "mappingCandidateRefs": [
+          "M12",
+          "M22"
+        ],
+        "mappingStage": "PROPOSED",
+        "matchKind": "UNRESOLVED",
+        "canonicalConceptId": null,
+        "officialExamItemId": null,
+        "officialMappingsCreated": 0,
+        "mappingPromotions": 0,
+        "qnetBodiesRereadInThisFollowup": false,
+        "sourceLocatorsChanged": false
+      },
+      "gnuB10Followup": {
+        "currentStatus": "SEARCH_SNIPPET_ONLY_BODY_UNVERIFIED",
+        "bodyRead": false,
+        "manualVersionVerified": false,
+        "earlierStatusPreserved": true,
+        "attempts": [
+          {
+            "url": "https://www.gnu.org/s/bash/manual/html_node/Shell-Scripts.html",
+            "webResult": "FETCH_TIMEOUT_NO_BODY",
+            "directHttpsResult": "HTTP_503_NO_BODY"
+          },
+          {
+            "url": "https://www.gnu.org/s/bash/manual/html_node/index.html",
+            "webResult": "FETCH_TIMEOUT_NO_BODY",
+            "directHttpsResult": "HTTP_503_NO_BODY"
+          },
+          {
+            "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html",
+            "webResult": "FETCH_TIMEOUT_NO_BODY",
+            "directHttpsResult": "HTTP_503_NO_BODY"
+          },
+          {
+            "url": "https://www.gnu.org/software/bash/manual/html_node/index.html",
+            "directHttpsResult": "HTTP_503_NO_BODY"
+          }
+        ],
+        "limit": "검색 요약의 판·내용은 본문 확인으로 승격하지 않는다. POSIX 본문 확보는 GNU B10 본문 확보를 뜻하지 않는다."
+      },
+      "rightsReviews": [
+        {
+          "localReferenceId": "C12-POSIX-01",
+          "noticeObservation": "머리말에 Copyright © 2001–2024 The IEEE and The Open Group이 표시됨",
+          "verifiedRightsHolder": null,
+          "permissionEvidence": null,
+          "licenseAssessment": "NOT_PERFORMED",
+          "intendedUse": "정의와 경계의 내부 검토",
+          "allowedReuseActions": null,
+          "territory": null,
+          "expiresOn": null,
+          "rightsReviewer": null,
+          "decision": null,
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD"
+        },
+        {
+          "localReferenceId": "C12-POSIX-02",
+          "noticeObservation": "머리말에 Copyright © 2001–2024 The IEEE and The Open Group이 표시됨",
+          "verifiedRightsHolder": null,
+          "permissionEvidence": null,
+          "licenseAssessment": "NOT_PERFORMED",
+          "intendedUse": "정의와 경계의 내부 검토",
+          "allowedReuseActions": null,
+          "territory": null,
+          "expiresOn": null,
+          "rightsReviewer": null,
+          "decision": null,
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD"
+        },
+        {
+          "localReferenceId": "C12-POSIX-03",
+          "noticeObservation": "머리말에 Copyright © 2001–2024 The IEEE and The Open Group이 표시됨",
+          "verifiedRightsHolder": null,
+          "permissionEvidence": null,
+          "licenseAssessment": "NOT_PERFORMED",
+          "intendedUse": "정의와 경계의 내부 검토",
+          "allowedReuseActions": null,
+          "territory": null,
+          "expiresOn": null,
+          "rightsReviewer": null,
+          "decision": null,
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD"
+        }
+      ],
+      "derivedEditorialUse": {
+        "rightsStatus": "UNKNOWN",
+        "permissionEvidence": null,
+        "allowedReuseActions": null,
+        "publicationDecision": "HOLD"
+      },
+      "changeBoundary": {
+        "canonicalWrites": 0,
+        "officialMappingsCreated": 0,
+        "mappingPromotions": 0,
+        "newOfficialQnetSources": 0,
+        "baselineReferenceCatalogChanged": false,
+        "baselineRightsWorksheetChanged": false,
+        "definitionAdopted": false
+      },
+      "publicationDecision": "HOLD",
+      "validation": {
+        "kind": "STRUCTURE_AND_PRESERVATION_ASSERTIONS_NOT_SEMANTIC_APPROVAL",
+        "checks": [
+          {
+            "name": "original top-level values preserved",
+            "passed": true
+          },
+          {
+            "name": "three distinct official references",
+            "passed": true
+          },
+          {
+            "name": "three official HTTPS URLs",
+            "passed": true
+          },
+          {
+            "name": "HTTP200 byte counts and hashes",
+            "passed": true
+          },
+          {
+            "name": "2024 edition observed",
+            "passed": true
+          },
+          {
+            "name": "selected sections limited",
+            "passed": true
+          },
+          {
+            "name": "GNU remains unverified",
+            "passed": true
+          },
+          {
+            "name": "previous failure history preserved",
+            "passed": true
+          },
+          {
+            "name": "definition unchanged",
+            "passed": true
+          },
+          {
+            "name": "proposal separately unadopted",
+            "passed": true
+          },
+          {
+            "name": "mapping snapshots preserved",
+            "passed": true
+          },
+          {
+            "name": "mapping approval still empty",
+            "passed": true
+          },
+          {
+            "name": "source rights independently HOLD",
+            "passed": true
+          },
+          {
+            "name": "AI attribution separated",
+            "passed": true
+          },
+          {
+            "name": "no canonical or promotion writes",
+            "passed": true
+          },
+          {
+            "name": "full source bodies absent",
+            "passed": true
+          }
+        ],
+        "passed": 16,
+        "failed": 0
+      }
+    }
+  ],
+  "currentReadingSummary": {
+    "followupId": "C12-POSIX-BODY-20261020-01",
+    "posix2024": "SELECTED_BODY_SECTIONS_READ_THREE_HTML_RESPONSES",
+    "gnuB10": "BODY_UNVERIFIED",
+    "definitionScope": "CORE_SUPPORTED_TEXT_FILE_SCOPE_NEEDS_REVIEW",
+    "mappingStage": "PROPOSED",
+    "matchKind": "UNRESOLVED",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD"
+  }
 }
