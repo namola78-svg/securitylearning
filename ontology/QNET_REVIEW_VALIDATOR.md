@@ -44,7 +44,8 @@ DB connection, DTO conversion, writeback, approval or publication occurs.
 - Official documents alone remain `SOURCE_DOCUMENT_VERIFIED`. Concept definitions,
   mappings and relations remain `PROPOSED`; mapping match kind stays `UNRESOLVED`.
   Technical inspection statuses (including B10's unverified body and B17's partial
-  excerpt), URL and available publication extent cannot silently change.
+  excerpt), URL, inspected pinpoints/date and available publication extent cannot
+  silently change or disappear.
 - Canonical IDs, official item IDs and all human expert decisions/reviewers stay
   null. `canonicalWrites`, `officialMappingsCreated` and editorial
   `mappingPromotions` remain integer zero. `rightsStatus=UNKNOWN` and
@@ -53,7 +54,11 @@ DB connection, DTO conversion, writeback, approval or publication occurs.
   The three boundary proposals and six options retain their identities; their
   references and context-source page ranges are checked. Decisions stay
   undecided and alternatives/replacement definitions unadopted. Failed retrieval
-  observations remain failures. AI analysis cannot become human approval.
+  observations remain failures. Bundle/round baseline commits and observation dates
+  are pinned. Context locators retain their exact source edition and evidence;
+  boundary kind, mapping/relation links, option ID-to-label associations and the
+  presence of C10's unadopted replacement record are preserved. AI analysis cannot
+  become human approval.
 - Required keys/types are checked before semantic validation. Unknown fields at
   every object level are rejected, including injected approval, official mapping,
   operational-lane, rights or DTO fields. Booleans cannot substitute for integers.

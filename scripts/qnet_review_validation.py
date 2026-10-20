@@ -179,6 +179,8 @@ def validate_review(data: Any) -> list[str]:
     if errors:  # Semantic checks only operate on well-typed, complete records.
         return sorted(set(errors))
     contract = load_json(CONTRACT_PATH)
+    if {key: data[key] for key in contract['bundleProvenance']} != contract['bundleProvenance']:
+        errors.append('BUNDLE_PROVENANCE_CHANGED')
 
     def report(path: str, values: list[str]) -> None:
         errors.extend(f'{path}:{value}' for value in values)
@@ -219,7 +221,10 @@ def validate_review(data: Any) -> list[str]:
 
     for bid, basis in bases.items():
         expected = contract['technicalReferences'].get(bid)
-        observed = {k: basis.get(k) for k in ('url', 'inspectionStatus', 'publicationMetadata')}
+        observed = {k: basis.get(k) for k in (
+            'url', 'inspectionStatus', 'publicationMetadata', 'pinpoint',
+            'additionalInspectedPinpoints', 'checkedOn',
+        )}
         if observed != expected:
             errors.append(f'{bid}:TECHNICAL_REFERENCE_PROVENANCE_CHANGED')
 
@@ -267,8 +272,12 @@ def validate_review(data: Any) -> list[str]:
     rounds = index(data['editorialReviewRounds'], 'reviewRoundId', list(contract['editorialRounds']), 'editorial-', 'REVIEW_ROUND')
     for round_id, review in rounds.items():
         expected = contract['editorialRounds'].get(round_id, {})
+        if any(review[key] != expected.get(key) for key in ('baselineCommit', 'checkedOn')):
+            errors.append(f'{round_id}:EDITORIAL_PROVENANCE_CHANGED')
         records = index(review['records'], 'candidateRef', contract['conceptIds'], 'C', 'EDITORIAL_CONCEPT')
         boundaries = index(review['boundaryProposals'], 'proposalId', list(expected.get('boundaryBindings', {})), 'BR', 'BOUNDARY')
+        if {cid for cid, record in records.items() if 'proposedReplacementDefinition' in record} != set(expected.get('replacementDefinitionCandidates', [])):
+            errors.append(f'{round_id}:REPLACEMENT_DEFINITION_RECORDS_CHANGED')
         for cid, record in records.items():
             refs(cid, [cid], concepts, 'CONCEPT')
             refs(cid, record['additionalBasisIds'], bases, 'BASIS')
@@ -291,8 +300,16 @@ def validate_review(data: Any) -> list[str]:
             pinned = expected.get('boundaryBindings', {}).get(bid, {})
             if boundary['candidateRef'] != pinned.get('candidateRef'):
                 errors.append(f'{bid}:BOUNDARY_IDENTITY_CHANGED')
+            if boundary['kind'] != pinned.get('kind'):
+                errors.append(f'{bid}:BOUNDARY_KIND_CHANGED')
+            if any(set(boundary[key]) != set(pinned.get(key, [])) for key in ('mappingCandidateRefs', 'relationCandidateRefs')):
+                errors.append(f'{bid}:BOUNDARY_EVIDENCE_LINKS_CHANGED')
+            if boundary.get('contextOnlySourceLocators') != pinned.get('contextOnlySourceLocators'):
+                errors.append(f'{bid}:CONTEXT_SOURCE_EVIDENCE_CHANGED')
             options = index(boundary['options'], 'optionId', pinned.get('optionIds', []), bid + '-', 'OPTION')
             for oid, option in options.items():
+                if [option['labelKo'], option['labelEn']] != pinned.get('optionLabels', {}).get(oid):
+                    errors.append(f'{oid}:OPTION_IDENTITY_CHANGED')
                 refs(oid, option['basisIds'], bases, 'BASIS')
             for locator in boundary.get('contextOnlySourceLocators', []):
                 locator_errors(bid, locator['sourceId'], locator)

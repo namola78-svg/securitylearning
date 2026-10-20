@@ -367,6 +367,95 @@ class QnetReviewTests(unittest.TestCase):
         self.data['editorialReviewRounds'][0]['failedRetrievalAttempts'][0]['result'] = 'BODY_READ'
         self.deny(':enum')
 
+    def test_inspected_pinpoints_and_inspection_date_are_provenance(self):
+        for index, field, value in (
+            (0, 'pinpoint', 'Unverified replacement section'),
+            (0, 'checkedOn', '2026-10-21'),
+            (6, 'additionalInspectedPinpoints', ['Unverified section']),
+            (6, 'additionalInspectedPinpoints', None),
+        ):
+            with self.subTest(field=field, value=value):
+                self.data = copy.deepcopy(self.original)
+                row = self.data['technicalDefinitionReferences'][index]
+                if value is None:
+                    del row[field]
+                else:
+                    row[field] = value
+                self.deny('TECHNICAL_REFERENCE_PROVENANCE_CHANGED')
+
+    def test_context_locator_cannot_silently_switch_to_a_valid_other_edition(self):
+        row = self.data['editorialReviewRounds'][0]['boundaryProposals'][2]
+        row['contextOnlySourceLocators'][0]['sourceId'] = 'qnet-info-process-engineer-2027-2029'
+        self.deny('CONTEXT_SOURCE_EVIDENCE_CHANGED')
+
+    def test_context_evidence_cannot_disappear_or_change_within_page_range(self):
+        for change in ('remove', 'page', 'detail'):
+            with self.subTest(change=change):
+                self.data = copy.deepcopy(self.original)
+                row = self.data['editorialReviewRounds'][0]['boundaryProposals'][2]
+                if change == 'remove':
+                    del row['contextOnlySourceLocators']
+                elif change == 'page':
+                    row['contextOnlySourceLocators'][0]['pdfPhysicalPages'] = [1]
+                else:
+                    row['contextOnlySourceLocators'][0]['detail'] = '다른 항목'
+                self.deny('CONTEXT_SOURCE_EVIDENCE_CHANGED')
+
+    def test_unadopted_replacement_record_cannot_disappear_or_move(self):
+        for change in ('remove', 'move', 'copy'):
+            with self.subTest(change=change):
+                self.data = copy.deepcopy(self.original)
+                records = self.data['editorialReviewRounds'][0]['records']
+                if change == 'remove':
+                    del records[9]['proposedReplacementDefinition']
+                elif change == 'move':
+                    records[0]['proposedReplacementDefinition'] = records[9].pop('proposedReplacementDefinition')
+                else:
+                    records[0]['proposedReplacementDefinition'] = copy.deepcopy(records[9]['proposedReplacementDefinition'])
+                self.deny('REPLACEMENT_DEFINITION_RECORDS_CHANGED')
+
+    def test_bundle_and_editorial_baseline_provenance_is_pinned(self):
+        for path, replacement, code in (
+            (('snapshotCommit',), '0' * 40, 'BUNDLE_PROVENANCE_CHANGED'),
+            (('createdOn',), '2026-10-21', 'BUNDLE_PROVENANCE_CHANGED'),
+            (('editorialReviewRounds', 0, 'baselineCommit'), '0' * 40, 'EDITORIAL_PROVENANCE_CHANGED'),
+            (('editorialReviewRounds', 0, 'checkedOn'), '2026-10-21', 'EDITORIAL_PROVENANCE_CHANGED'),
+        ):
+            with self.subTest(path=path):
+                self.data = copy.deepcopy(self.original)
+                set_at(self.data, path, replacement)
+                self.deny(code)
+
+    def test_valid_option_ids_cannot_be_swapped_or_relabelled(self):
+        for change in ('swap', 'label'):
+            with self.subTest(change=change):
+                self.data = copy.deepcopy(self.original)
+                options = self.data['editorialReviewRounds'][0]['boundaryProposals'][0]['options']
+                if change == 'swap':
+                    options[0]['optionId'], options[1]['optionId'] = options[1]['optionId'], options[0]['optionId']
+                else:
+                    options[0]['labelKo'] = '다른 대안'
+                self.deny('OPTION_IDENTITY_CHANGED')
+
+    def test_boundary_kind_and_evidence_links_cannot_silently_disappear(self):
+        for key, replacement, code in (
+            ('kind', 'SCOPE_ALTERNATIVES', 'BOUNDARY_KIND_CHANGED'),
+            ('mappingCandidateRefs', [], 'BOUNDARY_EVIDENCE_LINKS_CHANGED'),
+            ('relationCandidateRefs', [], 'BOUNDARY_EVIDENCE_LINKS_CHANGED'),
+        ):
+            with self.subTest(key=key):
+                self.data = copy.deepcopy(self.original)
+                row = self.data['editorialReviewRounds'][0]['boundaryProposals'][1]
+                row[key] = replacement
+                self.deny(code)
+
+    def test_alternative_definition_and_editorial_prose_remain_editable(self):
+        review = self.data['editorialReviewRounds'][0]
+        review['records'][9]['proposedReplacementDefinition']['textKo'] = '수정된 미채택 대체 정의.'
+        review['boundaryProposals'][0]['options'][0]['definitionKo'] = '추가 검토를 위한 하위안 정의.'
+        review['records'][0]['reason'] = '수정된 편집 검토 이유.'
+        self.assertEqual(validate_review(self.data), [])
+
     def test_cli_valid_invalid_and_malformed_exit_codes(self):
         script = str(ROOT / 'scripts/qnet_review_validation.py')
         with tempfile.TemporaryDirectory() as directory:
