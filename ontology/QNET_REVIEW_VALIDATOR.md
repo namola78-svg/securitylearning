@@ -14,61 +14,9 @@ python scripts/qnet_review_validation.py
 python scripts/qnet_supplement_validation.py
 python scripts/qnet_worksheet_validation.py
 python scripts/qnet_revision_validation.py
+python scripts/qnet_c11_validation.py
 python -m unittest discover -s tests -v
 ```
-
-## C11 recorded technical evidence and selected paper reading
-
-`python scripts/qnet_c11_recorded_evidence_validation.py` checks the separate C11
-supplement copied unchanged from PR #3 commit
-`f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d`. It reuses strict JSON parsing, closed
-schema helpers, the original core validator and the recorded revision snapshot
-validator. The original core and revised JSON bytes must match their pinned Git
-blobs. It does not add references to B01–B18 or rights to the baseline 20-row
-worksheet.
-
-The initial C11 supplement at commit
-`8a55730295f5958eeb6bee51dd6a7c7cd79ce7ff`, blob
-`cbe6e7cf883a1629969562048af0bde9953a95bb`, was fetched separately. Its typed JSON
-fingerprint seals every historical field before the new paper-reading annotation
-is used. This preserves the four local references, four independent rights rows,
-claim links, archived-vendor conflict, Oracle terminology non-equivalence, old
-abstract-only reading and unadopted decisions. Additional fields inside these
-historical objects also change the fingerprint and fail. The fingerprint is not
-regenerated from the input at runtime; a deliberate historical correction needs
-a separately reviewed contract update.
-
-The C11 definition, BR02 options and R04 relation snapshots must match the actual
-validated revision/core objects. M11/M21 preserve their exact source identities,
-raw locators, periods, historical hashes and proposed/unresolved states. C11
-supplement-local IDs cannot silently become canonical IDs or baseline B references.
-
-The follow-up schema and semantic checks distinguish:
-
-- The old IBM abstract reference from an author-linked PDF copy. The failed ACM
-  retrieval remains a failure; the author-linked copy is not a publisher checksum,
-  signature or byte-equivalence claim. Recorded size 1,288,349 bytes, SHA-256 and
-  17-page count are checked against this recorded contract, not recomputed from a
-  PDF in this validation task.
-- Selected section 2/3 reading from whole-paper verification, independent proof
-  validation or algorithm execution. Printed 265/267/268 correspond to physical
-  pages 4/6/7. Visually checked pages are exactly 1/4/6; boolean aliases for page 1
-  are rejected. NF01/NF02 remain definition observations and NF03 a theorem
-  statement observation, not an independently validated proof or exam-scope claim.
-- The preserved conflicting-vendor-claim rejection from an upstream correction.
-  No new definition, boundary/relation adoption, official mapping or write is made.
-- A copyright notice observation from a verified permission. The abstract's old
-  rights record remains intact; file-use rights have a separate same-work pointer,
-  UNKNOWN/HOLD, null permission/reviewer fields and no allowed reuse actions.
-
-The checker validates supplied records, their references and preservation. It does
-not independently establish that the recorded download, visual reading or theorem
-interpretation occurred or is correct. It does not retrieve the retained PDF,
-download sources, authenticate the named reviewer or authorize rights/publication.
-Source PDFs/images are not added to Git. CLI errors use 0 (valid), 1 (contract
-rejection) and 2 (malformed/unreadable input). The 26 new tests include positive
-nonmutation plus historical tampering, authority/rights forgery, identifier and
-scope substitutions, extra records, byte changes and CLI failures.
 
 An optional positional JSON path supports isolated candidate checks. Input is read
 only; the contract path is always resolved from the validator's repository, never
@@ -344,46 +292,103 @@ reviewer, endorse semantic judgments or establish copyright permission. All sour
 rights and derived editorial rights stay UNKNOWN/HOLD. No network or data writes
 are added to the checker.
 
-## Exact original snapshot and array bounds
+## C11 evidence and selected paper inspection
 
-The follow-up `python scripts/qnet_recorded_snapshot_validation.py` adds an
-independent preservation check. The current revision JSON/Markdown are the exact
-two files from source commit `ada734b07d22013e46e1fa976743b4397309b333`.
-The existing revision CLI and reinspection checker remain unchanged from
-`d5246eabdd45d78f6a1ce112251ce2023f2b704e`.
+`qnet_c11_validation.py` checks `REVIEW_ONLY_C11_EVIDENCE_SUPPLEMENT` at source
+snapshot `f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d`. It takes an optional input path,
+`--bundle` for the original JSON and `--revision` for the revised JSON. Paths inside
+the input are metadata and are never followed. Exit codes remain 0/1/2.
 
-The original revision-2 JSON is retained as
-`ontology/fixtures/qnet-revision2-baseline.json`, with the original Git blob
-`931d44d2679d738a52ab5201fcbef599a0246068`. The follow-up checker verifies these
-actual bytes and runs the original revision validator against them. It validates
-every current extension with closed schemas before projecting back to that
-baseline. The projected original content must also match the frozen snapshot;
-even an otherwise editable draft definition cannot silently change within this
-recorded comparison snapshot. The separate existing validator retains its own
-documented editing contract.
+- Actual original and revised JSON bytes must match their pinned Git blobs; the
+  revised bundle must also pass the existing complete reinspection validator.
+  C11, BR02, R04 and M11/M21 snapshots are compared to those validated baselines,
+  including definitions, raw locators, source editions, periods and historical hashes.
+- The initial supplement was compared to its actual historical version at
+  `8a55730295f5958eeb6bee51dd6a7c7cd79ce7ff`; its complete type-sensitive fingerprint
+  preserves all four C11-REF sources, four claims, four rights records, original
+  abstract-only inspection, vendor terminology and conflict decisions. A later
+  paper read cannot rewrite that historical evidence. Changing the initial
+  supplement requires explicit contract review rather than automatic regeneration.
+- The four supplement-local references do not enter B01–B18, the existing 20-row
+  rights worksheet, or canonical DTOs. Technical references, conflicting claims,
+  paper follow-up and file-rights subjects must resolve within the correct namespace.
+  Product examples do not establish official exam depth or automatic label equivalence.
+- The author-linked paper acquisition record remains distinct from the unsuccessful
+  publisher retrieval. Recorded identity is 1,288,349 bytes / 17 PDF pages and the
+  pinned captured-file SHA-256. This is not a publisher checksum, signature or proof
+  of byte equality with another copy. The checker does not fetch or hash the PDF.
+- Physical pages 1–17 correspond to printed pages 262–278. Selected text pinpoints
+  and visual-check pages remain fixed. NF01–NF03 retain their identities, location
+  and observation kind; Theorem 2 remains a statement observed, without independent
+  proof, executed algorithms, whole-paper verification or official exam assertion.
+  Finding summaries can be edited and reordered while their bindings stay fixed.
+- The original abstract rights, new file-use review and derived editorial rights
+  remain separate UNKNOWN/HOLD records. Copyright-notice observation is not an
+  applicable permission grant. All allowed-action fields stay null; approvals,
+  adoption, canonical writes, official mappings and promotions remain zero/false.
+  PDF/image additions to Git remain false. AI authorship is not personal attestation.
 
-The shared schema engine now enforces `maxItems`. Extra rounds or extra wording
-comparisons cannot be silently ignored after the first supported round. Exact
-record identities, same-row pointers, source/definition/period/hash snapshots,
-technical-reference roles and source/page pairs are also checked. Current
-annotations must agree with their comparison row, and the other 28 mappings
-cannot acquire a fresh body-read completion flag. The previous limited round and
-its access failures remain pinned historical records. All approval/rights/HOLD
-boundaries stay independent of a completed source-body comparison.
+Unknown fields and malformed nested data fail before historical objects are used.
+Metadata arrays are compared with type-sensitive fingerprints as well as their
+closed object shapes; booleans cannot replace integer counts or page numbers.
+Recorded validation claims do not replace these checks. Shared schema, byte-ID,
+identifier/reference and prior-bundle validators are reused. No network access,
+source-file publication, runtime import, semantic approval or data write is added.
 
-The new 27 tests cover exact bytes and nonmutation, missing/duplicate/extra rounds,
-reference substitution, current and historical approval forgery, false PDF
-capture/hash binding, uninspected pages, summary tampering and projection bypass.
-The original snapshot check requires a separate contract review when those
-recorded bytes intentionally change; it never regenerates its own baseline from
-the candidate under test. Neither checker reopens Q-net or independently verifies
-the truth of source observations or the semantic judgments.
+## Additional snapshot preservation gates
+
+The follow-up checkers preserve the current PR #5 implementations, including
+`qnet_c11_validation.py`, from commit
+`2d785d6cd198711025f6aa92f5f3b00800430d19`.
+
+`python scripts/qnet_recorded_snapshot_validation.py` independently verifies the
+original revision-2 bytes retained at
+`ontology/fixtures/qnet-revision2-baseline.json`, Git blob
+`931d44d2679d738a52ab5201fcbef599a0246068`. Every current extension is checked with
+closed schemas before projection. The projected original content must match the
+frozen snapshot as well as pass the original revision validator. This prevents
+annotation handling from hiding changes to definitions, rights or evidence.
+The historical snapshot check is deliberately stricter than the existing draft
+editing contract. The separate existing revision validator retains that contract.
+
+The shared schema engine now enforces `maxItems`. Extra supported-shape rounds,
+records or wording comparisons cannot be ignored after the first supported
+entries. Exact record identities, same-row pointers, definition/source/period/hash
+snapshots, reference roles and source/page pairs are also checked. Fresh body-read
+completion remains limited to ten rows; approval and rights boundaries stay
+independent. The 27 snapshot tests include exact bytes/nonmutation, extra rounds,
+forged approvals, wrong references, PDF/hash claims and projection bypasses.
+
+`python scripts/qnet_c11_recorded_evidence_validation.py` adds 26 independent
+regressions for the same recorded C11 supplement, using the shared Git-blob helper,
+original core validator and frozen revision gate. The initial C11 history was
+separately fetched at `8a55730295f5958eeb6bee51dd6a7c7cd79ce7ff`, blob
+`cbe6e7cf883a1629969562048af0bde9953a95bb`; its typed JSON fingerprint is fixed in
+the checker and never regenerated from the candidate. The current source JSON is
+the unchanged PR #3 `f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d` snapshot.
+
+This additional gate seals all initial reference/right/claim/conflict history,
+binds C11/BR02/R04/M11/M21 snapshots to actual validated baseline files, and checks
+new partial-reading records before use. Recorded author-linked PDF identity is
+not a publisher signature or independently recomputed PDF checksum in this task.
+Selected definitions and a theorem statement cannot become whole-paper review,
+independent proof, official exam-scope evidence or rights authorization. Printed
+and physical pages, observed/rendered scope, finding roles, AI authorship and
+separate file-use rights remain bounded. A boolean cannot replace integer page 1.
+
+The gates verify supplied records and preservation, not the truth of the observed
+download or reading, theoretical correctness, human identity or permission. They
+do not retrieve the retained PDF, download sources, add PDF/images to Git, or write
+runtime/canonical data. Deliberate historical corrections require separate
+contract review. All UNKNOWN/HOLD and zero approval/promotion boundaries remain.
 
 ```sh
 python scripts/qnet_review_validation.py
 python scripts/qnet_supplement_validation.py
 python scripts/qnet_worksheet_validation.py
 python scripts/qnet_revision_validation.py
+python scripts/qnet_c11_validation.py
 python scripts/qnet_recorded_snapshot_validation.py
+python scripts/qnet_c11_recorded_evidence_validation.py
 python -m unittest discover -s tests -v
 ```

@@ -6,6 +6,8 @@
 
 짝인 [검토용 JSON](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json)이 정의·포함/제외 범위·원문 locator·기간·이력·판정 근거를 담는다. 정식 DTO·fixture·DB import 또는 런타임 입력 형식이 아니다.
 
+C11의 후속 기술 문헌 검토는 [별도 근거 보강](QNET_INFO_PROCESS_ENGINEER_C11_EVIDENCE_20261020.md)과 [보강 JSON](QNET_INFO_PROCESS_ENGINEER_C11_EVIDENCE_20261020.json)을 참조한다. 모델 구성·변환·규칙 검사 사례를 보강했고 용어 비동등성·정규형 구분 충돌을 기록했다. C11/BR02/R04의 보류, 기준 JSON의 17/38/5/18 수량과 권리 입력표 20개는 보존한다. 새 출처 4개와 그 권리 UNKNOWN / HOLD는 별도 보강 기록이다.
+
 ## 현재 상태와 후속 검토에 남은 증거
 
 현재 자료 기준: [`b13e8239ea933684a4283c6b9e6605b37b139fb7`](https://github.com/namola78-svg/securitylearning/tree/b13e8239ea933684a4283c6b9e6605b37b139fb7). 검토 JSON blob: `995bd341227f8085f5abafc5e647b427ad34dc98`. 아래는 그 자료의 후속 검토용 요약이며 새로운 원문 조회·의미 판정·승인을 추가한 기록이 아니다.

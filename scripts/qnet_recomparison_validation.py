@@ -5,10 +5,10 @@ import copy
 from typing import Any
 
 try:
-    from .qnet_review_validation import CONTRACT_PATH, TEXT, array, const, obj, load_json, schema_errors, _digest
+    from .qnet_review_validation import CONTRACT_PATH, TEXT, array, const, obj, load_json, schema_errors, _digest, pinned_schema as _pinned_shape
     from .qnet_revision_validation import revision_schema, validate_revision
 except ImportError:
-    from qnet_review_validation import CONTRACT_PATH, TEXT, array, const, obj, load_json, schema_errors, _digest
+    from qnet_review_validation import CONTRACT_PATH, TEXT, array, const, obj, load_json, schema_errors, _digest, pinned_schema as _pinned_shape
     from qnet_revision_validation import revision_schema, validate_revision
 
 
@@ -30,16 +30,6 @@ def initial_view(data: dict, contract: dict | None = None) -> dict:
         if original is not None:
             row['revisionAssessment'] = copy.deepcopy(original)
     return result
-
-
-def _pinned_shape(value: Any) -> dict:
-    # Lists are compared type-sensitively against pinned metadata below. Record
-    # arrays are handled separately by explicit closed schemas and ID indexing.
-    if isinstance(value, dict):
-        return obj({k: _pinned_shape(v) for k, v in value.items()})
-    if isinstance(value, list):
-        return {'type': 'array'}
-    return const(value)
 
 
 def recomparison_schema(contracts: dict) -> dict:

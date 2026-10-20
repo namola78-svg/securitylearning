@@ -5,16 +5,15 @@ Does not download a PDF, reproduce observations, prove a theorem, or grant right
 from __future__ import annotations
 
 import argparse
-import hashlib
 import sys
 from pathlib import Path
 from typing import Any
 
 try:
-    from .qnet_review_validation import ROOT, DEFAULT_INPUT, TEXT, NULL, RIGHTS, array, const, obj, load_json, schema_errors, _digest, validate_review
+    from .qnet_review_validation import ROOT, DEFAULT_INPUT, TEXT, NULL, RIGHTS, array, const, obj, load_json, schema_errors, _digest, validate_review, git_blob_sha
     from .qnet_recorded_snapshot_validation import DEFAULT_RECOMPARISON, IDENTITY, exact_array, validate_recomparison
 except ImportError:
-    from qnet_review_validation import ROOT, DEFAULT_INPUT, TEXT, NULL, RIGHTS, array, const, obj, load_json, schema_errors, _digest, validate_review
+    from qnet_review_validation import ROOT, DEFAULT_INPUT, TEXT, NULL, RIGHTS, array, const, obj, load_json, schema_errors, _digest, validate_review, git_blob_sha
     from qnet_recorded_snapshot_validation import DEFAULT_RECOMPARISON, IDENTITY, exact_array, validate_recomparison
 
 DEFAULT_C11 = ROOT / 'ontology/QNET_INFO_PROCESS_ENGINEER_C11_EVIDENCE_20261020.json'
@@ -104,10 +103,6 @@ def c11_schema() -> dict:
     return obj(fields)
 
 
-def _blob(raw: bytes) -> str:
-    return hashlib.sha1(b'blob ' + str(len(raw)).encode('ascii') + b'\0' + raw).hexdigest()
-
-
 def validate_c11(data: Any, core_path: Path = DEFAULT_INPUT,
                  revision_path: Path = DEFAULT_RECOMPARISON) -> list[str]:
     errors = schema_errors(data, c11_schema())
@@ -117,7 +112,7 @@ def validate_c11(data: Any, core_path: Path = DEFAULT_INPUT,
     if _digest(initial) != INITIAL_DIGEST:
         return ['C11_INITIAL_SUPPLEMENT_HISTORY_CHANGED']
     for name, path, expected in (('core', core_path, CORE_BLOB), ('revision', revision_path, REVISION_BLOB)):
-        if _blob(path.read_bytes()) != expected:
+        if git_blob_sha(path.read_bytes()) != expected:
             errors.append(name + ':C11_BASELINE_BYTES_CHANGED')
     if errors:
         return errors
