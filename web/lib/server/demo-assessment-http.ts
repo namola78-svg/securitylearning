@@ -13,7 +13,12 @@ const bodyReadTimeoutMs = 10_000;
 const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow", "Vary": "Cookie" };
 function reply(value: unknown, status = 200) { return NextResponse.json(value, { status, headers }); }
 function failure(error: unknown) {
-  return error instanceof DemoError ? reply({ error: error.code }, error.status) : reply({ error: "DEMO_UNAVAILABLE" }, 503);
+  const response = error instanceof DemoError ? reply({ error: error.code }, error.status) : reply({ error: "DEMO_UNAVAILABLE" }, 503);
+  // Public creation feedback without requiring clients to consume an error body.
+  if (error instanceof DemoError && error.status === 503 && error.code === "DEMO_CAPACITY_REACHED") {
+    response.headers.set("X-Demo-Error", "DEMO_CAPACITY_REACHED");
+  }
+  return response;
 }
 function credential(request: NextRequest, cookieName: string) {
   const value = request.cookies.get(cookieName)?.value;

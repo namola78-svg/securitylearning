@@ -248,7 +248,7 @@ Apply this constructor change with a fresh Development process. It does not migr
 
 ### Native client response-body lifecycle verification
 
-`node scripts/run-browser-ci.mjs assessment-client-lifecycle` runs four focused Chromium cases without advancing a fake clock: a committed POST whose successful JSON response stalls, caller cancellation after GET response headers, a stalled POST response followed by a stalled recovery GET, and an explicit 404 whose error body remains incomplete. These exercise the actual client's 15-second request/body deadline and single-GET recovery rule, reusing the existing server's synthetic fixtures rather than recreating grading or ownership matrices.
+`node scripts/run-browser-ci.mjs assessment-client-lifecycle` runs five focused Chromium cases without advancing a fake clock: a committed POST whose successful JSON response stalls, caller cancellation after GET response headers, a stalled POST response followed by a stalled recovery GET, an explicit 404 whose error body remains incomplete, and a real creation-capacity 503 with incomplete body. These exercise the actual client's 15-second request/body deadline and single-GET recovery rule, reusing the existing server's synthetic fixtures rather than recreating grading or ownership matrices.
 
 A test-only loopback bridge forwards real API calls/cookies to the owned Next server, rewriting Origin only for that bridge's own source. It buffers a bounded upstream response, sends its real status/headers and a JSON prefix, then withholds EOF. The upstream submission completes before that downstream fault; aborting the browser read does not roll it back. The existing client TypeScript source is type-erased with the locked TypeScript compiler and imported as an ES module in Chromium. Native fetch, response streams, timers and AbortSignal run unchanged; this isolates the transport helper, while existing UI suites cover the bundled screens.
 
@@ -323,3 +323,43 @@ ANSWER_CHECK_CASE=unanswered npm run test:assessment-answer-check
 The selector accepts only `all` or `unanswered`; CI requires `all`. Completed local locale/grading matrices were not repeated. No dependencies, server API, ownership/rights checks, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundaries change.
 
 The first combined CI run (#42) exposed one remaining legacy five-item assertion that counted every answer-check button, including the newly added action. The assertion now selects only the numbered item-navigation buttons, preserving the five-item check. This was a test-selector compatibility failure, not a product or authorization defect; the complete three-group answer-check suite was rerun after the correction.
+
+## In-progress exam review marks
+
+The current item offers a **나중에 검토** toggle with a visible check, active styling and `aria-pressed`. The optional answer-check panel shows a mark count and marks on original numbered item controls; marked controls expose the state in both their accessible name and description. **다음 검토 표시로 이동** searches after the current occurrence and wraps. A sole current mark stays selected; no marks disables navigation. Answered and unanswered items can both be marked, and repeated canonical questions remain independent occurrences.
+
+Marks are separate same-tab convenience data under `securitylearning-demo-marks-v1:<attemptId>`. Read them only after the existing successful owned server lookup. Accept at most 2048 characters and a string array no longer than the freshly authorized manifest; normalize duplicates and discard IDs absent from that manifest. Malformed, wrong-typed, excessive or unreadable lists restore no marks. Mark IDs are public item IDs only; marks do not restore question content, authorize attempts, submit, grade, change answers or write learning history. A copied marks record cannot bypass the server's 404 refusal.
+
+Mark writes are best effort. A denied write keeps usable in-memory marks and explicitly warns that the last change may be lost on refresh; an older saved list can return after reload. Successful submission and explicit discard clear only that attempt's marks through the existing convenience cleanup. New attempts start without marks. Toggling and marked-item navigation are disabled during pending submission and respect the synchronous submission lock. No server runtime, ownership/cookie, canonical/rights, DTO V1, dependencies, audio, database or SYNTHETIC/HOLD policy changes.
+
+Focused validation adds seven component cases: four new interaction scenarios were observed failing before implementation (missing action); three malformed/type/count cases add coverage rather than establish a security defect. The directly affected answer-check and restoration files pass **38/38 cases**. Existing locale/grading matrices are not repeated locally. The new real-Production-browser group covers repeated occurrences, keyboard wrap/reload, copied-mark refusal, denied writes, pending controls, exact submitted answers, 320/375/1440px layouts and Axe; its 375px mark-panel screenshot is retained.
+
+```sh
+npm test -- --run tests/demo-answer-check.test.tsx tests/demo-resume.test.tsx
+ANSWER_CHECK_CASE=marks npm run test:assessment-answer-check
+```
+
+The default runner retains all four answer-check groups. Local `unanswered` and `marks` selectors are rejected in CI, as are unknown selectors. Completed local matrices are reused; full current-source CI remains required. No merge, deployment or publication is authorized by these checks.
+
+
+## Capacity refusal feedback
+
+A known creation-capacity rejection now explains that new demos cannot currently be created and offers the existing stored-attempt/recent-history flows. The notice focuses on arrival, retains quiz choice zero and existing exam drafts/positions/marks/history, and explains creation-time expiry without claiming that submitting or leaving immediately frees a slot. Retrying remains an explicit learner action; there is no automatic creation retry, quota reset, record deletion or attempt enumeration.
+
+The same 503 JSON error body is retained. Only a trusted `DEMO_CAPACITY_REACHED` failure adds the public `X-Demo-Error: DEMO_CAPACITY_REACHED` header. The client uses it only for the creation POST, without reading an error body, and still aborts its private controller in `finally`. A missing/unknown header or other status keeps the existing generic feedback. Reads and submission 503s keep their prior error/recovery behavior, including the one-owned-GET/no-second-POST rule. No counts, keys, internal exception messages or authenticated-user claim are exposed by this header.
+
+The quiz links to `/exams` for stored-attempt lookup and `/exams#demo-history-title` for the existing validated local lookup list. The exam notice uses that page's history anchor; if initial restoration previously failed, it replaces the earlier recovery notice with one retry action for the same active ID. That action performs the existing owned GET and restores only server-confirmed content. The history heading explicitly receives focus on fragment arrival/hash changes, with listener cleanup on unmount; the local history action uses a native same-page anchor. Installed Next hash navigation scrolls without changing focus. Existing practice deadlines and automatic-submission behavior still apply when an in-progress exam is restored. Local history remains editable navigation metadata, with no result or ownership fallback.
+
+Nine added client/component cases cover header-only rejection with an incomplete body, guarded classification, unchanged read/submission recovery, choice/draft preservation, one saved-attempt action, fixed navigation links, explicit successful creation retry and distinct generic 503 feedback. Four failed before this feature; the other five preserve existing boundaries. Two additional history-fragment cases failed before explicit focus handling and now cover route arrival, same-page navigation and listener cleanup. Existing capacity route/wire checks now also require the response header, and the native client lifecycle suite adds a fifth group that fills a real sixteen-entry group and rejects an incomplete 503 response promptly.
+
+The focused browser suite seeds the actual synthetic API to its existing per-group limit. Its two groups cover quiz refusal followed by an owned recent-result lookup, and exam refusal followed by retry of a retained owned draft. They assert no additional creation/submission from the new actions during these unexpired practice sessions, unchanged saved records, keyboard/focus behavior, 320/375/1440px layouts and Axe; two 375px notice screenshots are retained. The loopback source and native-client manifests identify the exact checked source. This improves feedback rather than changing admission, identity, grading or rights authority.
+
+```sh
+npx --no-install vitest run tests/demo-capacity-feedback.test.tsx tests/demo-capacity-lifecycle.test.ts tests/demo-history.test.tsx
+npm run build -- --webpack
+node scripts/verify-demo-capacity.mjs
+node scripts/run-browser-ci.mjs assessment-capacity-feedback
+node scripts/run-browser-ci.mjs assessment-client-lifecycle
+```
+
+No dependency, database, deployment, storage schema, quota, TTL, DTO V1, 4096-byte/Origin/ownership, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release-boundary change is introduced. Concurrent exam review-mark and next-unanswered changes are retained.

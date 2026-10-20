@@ -118,6 +118,22 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+      - name: Production demo capacity feedback (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs assessment-capacity-feedback
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain demo capacity feedback evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-capacity-feedback-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-capacity-feedback-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Production locale recovery with JavaScript disabled (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: npm run test:locale-browser

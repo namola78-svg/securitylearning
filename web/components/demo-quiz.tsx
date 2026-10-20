@@ -3,11 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { DemoCapacityNotice } from "@/components/demo-capacity-notice";
 import type { Question } from "@/lib/canonical/adapter";
 import { withSearchReturn } from "@/lib/search-navigation";
 import { listQuizQuestions } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
-import { startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { DemoCapacityError, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { saveDemoResult } from "@/lib/learning-state";
 
 const questions = listQuizQuestions();
@@ -18,6 +19,7 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
   const [result, setResult] = useState<DemoResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [capacityReached, setCapacityReached] = useState(false);
   const question = questions[index];
   const canonical = canonicalQuestions.find(item => item.id === `question:demo.${question.id}`);
   if (!canonical) return <p role="alert">검증된 합성 문항을 사용할 수 없습니다.</p>;
@@ -25,7 +27,7 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
 
   async function submit() {
     if (busy || choice === null || result) return;
-    setBusy(true); setError("");
+    setBusy(true); setError(""); setCapacityReached(false);
     try {
       const current = attempt ?? await startDemoAttempt(`quiz-${question.id}`);
       const item = current.items[0];
@@ -38,11 +40,11 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
       setAttempt(current);
       const graded = await submitDemoAttempt(current, [{ itemId: current.items[0].itemId, choice }]);
       saveDemoResult(graded); setChoice(graded.items[0].selectedChoice); setResult(graded);
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "채점 요청을 처리하지 못했습니다."); }
+    } catch (cause) { setCapacityReached(cause instanceof DemoCapacityError); setError(cause instanceof Error ? cause.message : "채점 요청을 처리하지 못했습니다."); }
     finally { setBusy(false); }
   }
   function next() {
-    setIndex((index + 1) % questions.length); setChoice(null); setAttempt(null); setResult(null); setError("");
+    setIndex((index + 1) % questions.length); setChoice(null); setAttempt(null); setResult(null); setError(""); setCapacityReached(false);
   }
   return <div className="quiz-panel" data-canonical-question={canonical.id} aria-busy={busy}>
     <div className="session-meta"><span>문제 {index + 1} / {questions.length}</span><span className="demo-label">DEMO ONLY · 합성 문항</span></div>
@@ -53,7 +55,7 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
         <span className="option-index">{String.fromCharCode(65 + optionIndex)}</span><span>{option}</span>
       </label>)}
     </fieldset>
-    {error && <div><p role="alert">{error}</p><div className="row-actions">
+    {capacityReached ? <DemoCapacityNotice/> : error && <div><p role="alert">{error}</p><div className="row-actions">
       <Button variant="secondary" disabled={busy} onClick={() => { setAttempt(null); setChoice(null); setError(""); }}>새 문항 시도</Button>
       {attempt && <Link href={`/exams/results/${attempt.attemptId}`} className="text-link">제출 결과 다시 확인</Link>}
     </div></div>}

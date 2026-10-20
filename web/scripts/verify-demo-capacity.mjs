@@ -45,7 +45,7 @@ function prepare(path, body, cookie, gated = false) {
       response.on("data", chunk => { size += chunk.length; if (size > 32 * 1024) response.destroy(new Error("oversized fixture response")); else chunks.push(chunk); });
       response.once("error", reject);
       response.once("end", () => {
-        try { resolve({ status: response.statusCode, body: JSON.parse(Buffer.concat(chunks).toString()), cookies: response.headers["set-cookie"] ?? [] }); }
+        try { resolve({ status: response.statusCode, body: JSON.parse(Buffer.concat(chunks).toString()), cookies: response.headers["set-cookie"] ?? [], errorCode: response.headers["x-demo-error"] }); }
         catch (error) { reject(error); }
       });
     });
@@ -64,6 +64,7 @@ function rejected(response, status, code) {
   assert.equal(response.status, status);
   assert.ok(isDeepStrictEqual(response.body, { error: code }), "rejected response must retain its controlled error body");
   assert.equal(response.cookies.length, 0, "rejected response must not set a capability cookie");
+  assert.equal(response.errorCode, code === "DEMO_CAPACITY_REACHED" ? code : undefined);
 }
 function capability(response) {
   return response.cookies.find(value => value.startsWith(`securitylearning-demo-attempt-${response.body.attemptId}=`)).split(";")[0];

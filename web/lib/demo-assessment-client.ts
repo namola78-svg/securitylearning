@@ -4,6 +4,9 @@ const root = "/api/demo/assessments/attempts";
 class DemoHttpError extends Error {
   constructor(readonly status: number, message: string) { super(message); }
 }
+export class DemoCapacityError extends DemoHttpError {
+  constructor() { super(503, "새 데모를 만들 수 있는 한도에 도달했습니다. 기존 시도나 최근 제출 기록을 확인해 주세요."); }
+}
 export async function demoRequest<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   const controller = new AbortController();
   const abort = () => controller.abort();
@@ -16,6 +19,9 @@ export async function demoRequest<T>(path: string, body?: unknown, signal?: Abor
       ...(body === undefined ? {} : { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
     });
     if (!response.ok) {
+      if (path === "" && body !== undefined && response.status === 503 && response.headers.get("X-Demo-Error") === "DEMO_CAPACITY_REACHED") {
+        throw new DemoCapacityError();
+      }
       if (response.status === 404) throw new DemoHttpError(404, "이 데모 시도를 찾을 수 없습니다. 만료되었거나 서버가 재시작됐을 수 있습니다. 새 데모를 시작해 주세요.");
       if (response.status === 409) throw new DemoHttpError(409, "이미 제출된 시도입니다. 저장된 결과를 다시 조회해 주세요.");
       if (response.status === 503) throw new DemoHttpError(503, "데모 저장소를 사용할 수 없습니다. 잠시 후 새 데모를 시작해 주세요.");
@@ -52,6 +58,7 @@ export async function submitDemoAttempt(attempt: DemoAttempt, answers: DemoAnswe
 const activeKey = "securitylearning-demo-active-v1";
 const draftKey = (id: string) => `securitylearning-demo-answers-v1:${id}`;
 const positionKey = (id: string) => `securitylearning-demo-position-v1:${id}`;
+const marksKey = (id: string) => `securitylearning-demo-marks-v1:${id}`;
 export function activeDemoId(): string | null {
   try { return sessionStorage.getItem(activeKey); } catch { return null; }
 }
@@ -63,6 +70,7 @@ export function forgetDemo(attemptId: string) {
     if (sessionStorage.getItem(activeKey) === attemptId) sessionStorage.removeItem(activeKey);
     sessionStorage.removeItem(draftKey(attemptId));
     sessionStorage.removeItem(positionKey(attemptId));
+    sessionStorage.removeItem(marksKey(attemptId));
   } catch { /* Best effort display convenience only. */ }
 }
 export function readDemoAnswers(attempt: DemoAttempt): Record<string, number> {
@@ -89,4 +97,18 @@ export function readDemoPosition(attempt: DemoAttempt): number {
 export function rememberDemoPosition(attemptId: string, itemId: string) {
   try { sessionStorage.setItem(positionKey(attemptId), itemId); }
   catch { /* Navigation remains usable; restoring the position is best effort. */ }
+}
+export function readDemoMarks(attempt: DemoAttempt): string[] {
+  try {
+    const saved = sessionStorage.getItem(marksKey(attempt.attemptId)) ?? "[]";
+    if (saved.length > 2048) return [];
+    const raw: unknown = JSON.parse(saved);
+    if (!Array.isArray(raw) || raw.length > attempt.items.length || raw.some(id => typeof id !== "string")) return [];
+    // Local marks supply no content or authority; normalize against the fresh owned manifest.
+    return attempt.items.filter(item => raw.includes(item.itemId)).map(item => item.itemId);
+  } catch { return []; }
+}
+export function rememberDemoMarks(attemptId: string, itemIds: string[]): boolean {
+  try { sessionStorage.setItem(marksKey(attemptId), JSON.stringify(itemIds)); return true; }
+  catch { return false; }
 }

@@ -4,10 +4,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { DemoCapacityNotice } from "@/components/demo-capacity-notice";
 import type { Question } from "@/lib/canonical/adapter";
 import { listExams } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
-import { activeDemoId, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { activeDemoId, DemoCapacityError, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoMarks, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoMarks, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { saveDemoResult } from "@/lib/learning-state";
 
 const exams = listExams();
@@ -20,12 +21,15 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const [busy, setBusy] = useState(false);
   const [recovering, setRecovering] = useState(true);
   const [error, setError] = useState("");
+  const [capacityReached, setCapacityReached] = useState(false);
   const [recoveryError, setRecoveryError] = useState("");
   const [recoveryVersion, setRecoveryVersion] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [checking, setChecking] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [draftSaved, setDraftSaved] = useState(true);
+  const [marks, setMarks] = useState<string[]>([]);
+  const [marksSaved, setMarksSaved] = useState(true);
   const checkId = useId();
   const submitting = useRef(false);
   const attemptedTimeout = useRef<string | null>(null);
@@ -58,6 +62,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
           }
           setSelectedId(restored.assessmentId); setAttempt(restored); setAnswers(readDemoAnswers(restored));
           setIndex(readDemoPosition(restored));
+          setMarks(readDemoMarks(restored)); setMarksSaved(true);
         }
       } catch (cause) {
         if (!controller.signal.aborted) setRecoveryError(cause instanceof Error ? cause.message : "데모를 복구하지 못했습니다.");
@@ -86,15 +91,15 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
 
   async function start() {
     if (!selected || busy) return;
-    setBusy(true); setError("");
+    setBusy(true); setError(""); setCapacityReached(false);
     try {
       const created = await startDemoAttempt(selected.id);
       if (created.items.some(item => !canonicalQuestions.some(question => question.id === item.canonicalQuestionId))) {
         throw new Error("검증된 합성 문항 집합과 데모 구성이 일치하지 않습니다.");
       }
       const old = activeDemoId(); if (old) forgetDemo(old);
-      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setRecoveryError(""); setAttempt(created);
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }
+      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setRecoveryError(""); setAttempt(created);
+    } catch (cause) { setCapacityReached(cause instanceof DemoCapacityError); setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }
     finally { setBusy(false); }
   }
   async function submit() {
@@ -128,23 +133,37 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
       if (answers[attempt.items[number].itemId] === undefined) { goToItem(number); return; }
     }
   }
+  function toggleMark() {
+    if (!attempt || busy || submitting.current) return;
+    const itemId = attempt.items[index].itemId;
+    const next = marks.includes(itemId) ? marks.filter(id => id !== itemId) : [...marks, itemId];
+    setMarks(next); setMarksSaved(rememberDemoMarks(attempt.attemptId, next));
+  }
+  function goToNextMarked() {
+    if (!attempt || busy || submitting.current) return;
+    for (let offset = 1; offset <= attempt.items.length; offset++) {
+      const number = (index + offset) % attempt.items.length;
+      if (marks.includes(attempt.items[number].itemId)) { goToItem(number); return; }
+    }
+  }
   function retryRecovery() {
-    setRecovering(true); setRecoveryError(""); setError(""); setRecoveryVersion(value => value + 1);
+    setRecovering(true); setRecoveryError(""); setError(""); setCapacityReached(false); setRecoveryVersion(value => value + 1);
   }
   function discardAttempt() {
     if (!attempt || !leaving || busy || submitting.current) return;
     forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0);
-    setChecking(false); setDraftSaved(true); setError(""); setLeaving(false);
+    setChecking(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setError(""); setLeaving(false);
   }
-  const recoveryNotice = recoveryError ? <section className="demo-recovery-notice" aria-labelledby={`${checkId}-recovery-title`}>
+  const recoveryNotice = recoveryError && !capacityReached ? <section className="demo-recovery-notice" aria-labelledby={`${checkId}-recovery-title`}>
     <h2 id={`${checkId}-recovery-title`}>저장된 시도 복구</h2><p role="alert">{recoveryError}</p>
     <Button variant="secondary" onClick={retryRecovery}>저장된 시도 다시 확인</Button>
     <p className="muted small">기존 답안을 이어가려면 다시 확인하세요. 새 데모는 빈 답안으로 시작합니다.</p>
   </section> : null;
-  const alert = error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
+  const alert = capacityReached ? <DemoCapacityNotice onResume={recoveryError ? retryRecovery : undefined} historyHref="#demo-history-title" showSavedLink={false}/>
+    : error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
   if (recovering) return <p>이 탭의 데모 기록을 확인하고 있습니다…</p>;
   if (!selectedId) return <div className="exam-picker">{recoveryNotice}{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2 ref={chooserTitle} tabIndex={-1}>연습 유형을 선택하세요</h2>
-    <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); }}>
+    <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); setCapacityReached(false); }}>
       <span className="exam-choice-icon icon-[lucide--clipboard-list]" aria-hidden="true"/><span><strong>{exam.title}</strong><small>{exam.label} · {exam.questions}문항 · {exam.duration}분 · DEMO ONLY</small></span>
     </button>)}</div><p className="muted small">합성 문항을 반복 사용하는 연습입니다. 실제 시험 체계와 무관합니다.</p></div>;
   if (!attempt) return <div className="exam-start" aria-busy={busy}>{recoveryNotice}{alert}<h2>{selected?.title}</h2>
@@ -162,14 +181,17 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     {checking && <section className="exam-answer-check" id={checkId} aria-labelledby={`${checkId}-title`}>
       <h2 id={`${checkId}-title`}>제출 전 답안 점검</h2><p className="muted small">응답 여부를 확인하고 문항으로 이동하세요. 답안은 제출 전까지 바꿀 수 있으며 미응답 문항도 제출할 수 있습니다.</p>
       {unanswered === 0 && <p className="muted small">미응답 문항이 없습니다.</p>}
-      <div className="row-actions"><Button variant="secondary" disabled={busy || unanswered === 0} onClick={goToNextUnanswered}>다음 미응답 문제로 이동</Button></div>
-      <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}`} onClick={() => goToItem(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}</Button>)}</div>
+      <p className="muted small" aria-live="polite" aria-atomic="true">검토 표시 {marks.length}개</p>
+      <p className="sr-only" id={`${checkId}-marked`}>나중에 검토할 문항입니다.</p>
+      <div className="row-actions"><Button variant="secondary" disabled={busy || unanswered === 0} onClick={goToNextUnanswered}>다음 미응답 문제로 이동</Button><Button variant="secondary" disabled={busy || marks.length === 0} onClick={goToNextMarked}>다음 검토 표시로 이동</Button></div>
+      <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-describedby={marks.includes(entry.itemId) ? `${checkId}-marked` : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}${marks.includes(entry.itemId) ? " · 검토 표시" : ""}`} onClick={() => goToItem(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}{marks.includes(entry.itemId) ? " · 검토" : ""}</Button>)}</div>
     </section>}
     <h2 className="question-title">{item.prompt}</h2>
     <fieldset className="options" disabled={busy}><legend className="sr-only">답을 선택하세요</legend>{item.options.map((option, choice) => <label key={choice} className={`option ${answers[item.itemId] === choice ? "selected" : ""}`}>
       <input type="radio" name={item.itemId} checked={answers[item.itemId] === choice} onChange={() => choose(choice)}/><span className="option-index">{String.fromCharCode(65 + choice)}</span><span>{option}</span>
     </label>)}</fieldset>
-    <div className="row-actions"><Button variant="secondary" disabled={busy || answers[item.itemId] === undefined} onClick={clearChoice}>선택 지우기</Button></div>
+    <div className="row-actions"><Button variant="secondary" disabled={busy || answers[item.itemId] === undefined} onClick={clearChoice}>선택 지우기</Button><Button variant={marks.includes(item.itemId) ? "primary" : "secondary"} disabled={busy} aria-pressed={marks.includes(item.itemId)} onClick={toggleMark}>{marks.includes(item.itemId) && <span aria-hidden="true">✓ </span>}나중에 검토</Button></div>
+    {!marksSaved && <p className="muted small" role="status">검토 표시는 이 탭에서 유지됩니다. 새로고침하면 마지막 표시 변경을 잃을 수 있습니다.</p>}
     {!draftSaved && <p className="muted small" role="status">이 탭의 답안은 유지됩니다. 브라우저 저장을 확인할 수 없어 새로고침하면 마지막 변경을 잃을 수 있습니다.</p>}
     <p className="muted small">미응답 문항도 제출할 수 있습니다. {draftSaved ? "새로고침하면 이 탭에 저장된 답안을 복구합니다." : "현재 탭에서 계속 풀거나 답안을 제출할 수 있습니다."}</p>
     <div className="exam-bottom"><div className="question-jump" aria-label="문제 이동">{attempt.items.map((item, number) => <button key={item.itemId} disabled={busy} aria-current={index === number ? "step" : undefined} className={index === number ? "current" : answers[item.itemId] !== undefined ? "answered" : ""} onClick={() => goToItem(number)} aria-label={`${number + 1}번 문제로 이동`}>{number + 1}</button>)}</div>

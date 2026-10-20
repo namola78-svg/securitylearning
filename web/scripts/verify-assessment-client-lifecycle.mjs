@@ -156,6 +156,22 @@ try {
       assert.equal(session.proxy.metrics.faults[0].status, 404); assert.equal(session.proxy.metrics.faults[0].writableFinished, false);
       assert.equal(count(session, "GET"), 1); assert.equal(count(session, "POST"), 0);
     }),
+    run("creation capacity feedback rejects from headers and releases an incomplete 503 body promptly", async (session, result) => {
+      // This context already owns one entry. Fill its actual sixteen-entry group.
+      await session.page.evaluate(async () => { for (let index = 0; index < 15; index++) await globalThis.demoClient.startDemoAttempt("quiz-q-1"); });
+      session.proxy.arm([{ method: "POST", path: root }]);
+      const start = Date.now();
+      const outcome = await session.page.evaluate(async () => {
+        try { await globalThis.demoClient.startDemoAttempt("quiz-q-1"); return { ok: true }; }
+        catch (error) { return { ok: false, message: error.message }; }
+      });
+      assert.equal(outcome.ok, false); assert.match(outcome.message, /한도에 도달/);
+      result.clientSettledMs = Date.now() - start; timed(result.clientSettledMs, 0, 3000);
+      await waitFor(() => typeof session.proxy.metrics.faults[0]?.closedAfterMs === "number", 3000);
+      timed(session.proxy.metrics.faults[0].closedAfterMs, 0, 3000);
+      assert.equal(session.proxy.metrics.faults[0].status, 503); assert.equal(session.proxy.metrics.faults[0].writableFinished, false);
+      assert.equal(count(session, "POST"), 1); assert.equal(count(session, "GET"), 0);
+    }),
   ]);
 } finally {
   await browser.close(); await mkdir(output, { recursive: true });
