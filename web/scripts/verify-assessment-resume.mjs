@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 const base = process.env.BASE_URL ?? "http://localhost:3000";
 const api = "/api/demo/assessments/attempts";
 const selection = process.env.RESUME_CASE ?? "all";
-assert.ok(["all", "position", "leave"].includes(selection), "invalid RESUME_CASE");
+assert.ok(["all", "position", "leave", "submission"].includes(selection), "invalid RESUME_CASE");
 if (process.env.CI) assert.equal(selection, "all", "CI runs all restoration groups");
 const browser = await chromium.launch({ headless: true, args: ["--no-zygote", "--disable-gpu"], ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
 console.log(`BROWSER_VERSION ${browser.version()}`);
@@ -92,7 +92,7 @@ try {
       console.log("PASS copied active ID/draft still receives 404 on repeated lookup, with no local reconstruction, grading, history write or effect on the owner's in-progress attempt");
     } finally { await owner.close(); await stranger.close(); }
   }
-  if (selection !== "leave") {
+  if (selection === "all" || selection === "position") {
     const context = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
     try {
       const page = await context.newPage(), requests = [], errors = [];
@@ -143,7 +143,7 @@ try {
       assert.equal(await page.evaluate(key => sessionStorage.getItem(key), key), "item-6");
       await page.reload(); await page.getByText("문제 6 / 8", { exact: true }).waitFor(); await expect(page.getByRole("radio").nth(0)).toBeChecked();
       const submitted = page.waitForResponse(response => response.url().endsWith(`/${attempt.attemptId}/submit`));
-      await page.getByRole("button", { name: "시험 제출", exact: true }).click();
+      await page.getByRole("button", { name: "시험 제출", exact: true }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
       const response = await submitted; assert.equal(response.status(), 200); const result = await response.json();
       await page.waitForURL(`**/exams/results/${attempt.attemptId}`);
       assert.deepEqual(result.items.map(item => item.selectedChoice), [1, null, null, null, null, 0, null, null]);
@@ -153,7 +153,7 @@ try {
       console.log("PASS owned reload restores distinct repeated item/zero choice and original deadline; check navigation persists, tampered positions fall back, denied writes keep navigation usable, and submission clears position without changing answers");
     } finally { await context.close(); }
   }
-  if (selection !== "position") {
+  if (selection === "all" || selection === "leave") {
     const context = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
     try {
       const page = await context.newPage(), requests = [], errors = [];
@@ -200,7 +200,7 @@ try {
       console.log("PASS exit confirmation preserves the owned draft/position/deadline on continue; explicit discard clears only this tab's records, keeps the server attempt intact and starts a fresh empty exam, with keyboard/focus/responsive/Axe checks");
     } finally { await context.close(); }
   }
-  if (selection !== "position") {
+  if (selection === "all" || selection === "leave") {
     const context = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
     try {
       const page = await context.newPage(), submissions = [], errors = [];
@@ -228,6 +228,103 @@ try {
       assert.deepEqual((await result.json()).items.map(item => item.selectedChoice), [0, null, null, null, null]);
       assert.deepEqual(errors, []);
       console.log("PASS an open exit confirmation does not pause the original practice timer; pending automatic submission blocks discard/continue and grades the unchanged draft exactly once");
+    } finally { await context.close(); }
+  }
+  if (selection === "all" || selection === "submission") {
+    const context = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
+    try {
+      const page = await context.newPage(), posts = [], errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      page.on("request", request => { if (request.method() === "POST" && request.url().includes(api)) posts.push(request.postDataJSON()); });
+      await page.clock.install(); await page.goto(`${base}/exams`);
+      await page.getByRole("button", { name: /접근 통제 미니/ }).click();
+      const created = page.waitForResponse(response => response.url() === `${base}${api}` && response.request().method() === "POST");
+      await page.getByRole("button", { name: "데모 시작", exact: true }).click();
+      const creation = await created; assert.equal(creation.status(), 201); const attempt = await creation.json();
+      await page.getByRole("radio").nth(1).check(); await page.getByRole("button", { name: "나중에 검토", exact: true }).click();
+      await page.getByRole("button", { name: "6번 문제로 이동", exact: true }).click(); await page.getByRole("radio").nth(0).check();
+      await page.getByRole("button", { name: "나중에 검토", exact: true }).click();
+      await page.getByRole("button", { name: "8번 문제로 이동", exact: true }).click();
+      const saved = await page.evaluate(id => ({ draft: sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`), marks: sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`), position: sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`) }), attempt.attemptId);
+      const last = page.getByRole("button", { name: "결과 보기", exact: true });
+      await last.focus(); await page.keyboard.press("Enter");
+      const notice = page.getByRole("region", { name: "현재 답안을 제출할까요?" });
+      await expect(notice).toBeFocused();
+      await expect(notice.getByText("응답 2개 · 미응답 6개 · 검토 표시 2개", { exact: true })).toBeVisible();
+      assert.equal(posts.length, 1); assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), null);
+      assert.deepEqual((await new AxeBuilder({ page }).include(".quiz-panel").analyze()).violations, []);
+      for (const width of [320, 375, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `submission confirmation must fit ${width}px`);
+      }
+      await page.setViewportSize({ width: 375, height: 900 });
+      await notice.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
+      await notice.screenshot({ path: new URL("submit-confirmation-375.png", screenshots).pathname });
+      await notice.focus(); await page.keyboard.press("Tab");
+      await expect(notice.getByRole("button", { name: "답안 다시 확인", exact: true })).toBeFocused(); await page.keyboard.press("Enter");
+      await expect(last).toBeFocused(); await expect(notice).toHaveCount(0);
+      assert.deepEqual(await page.evaluate(id => ({ draft: sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`), marks: sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`), position: sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`) }), attempt.attemptId), saved);
+      await page.clock.fastForward(60_000); await page.reload(); await page.getByText("문제 8 / 8", { exact: true }).waitFor();
+      await expect(notice).toHaveCount(0); assert.equal(posts.length, 1);
+      const timer = (await page.locator(".timer").innerText()).match(/(\d+):(\d{2})/);
+      const remaining = Number(timer[1]) * 60 + Number(timer[2]); assert.ok(remaining <= 841 && remaining > 810);
+      await page.getByRole("button", { name: "시험 제출", exact: true }).click(); await expect(notice).toBeFocused();
+      let rejectOnce = true;
+      await page.route(`${base}${api}/${attempt.attemptId}/submit`, route => rejectOnce ? route.fulfill({ status: 404, json: { error: "ATTEMPT_UNAVAILABLE" } }) : route.continue());
+      await notice.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
+      await expect(page.getByRole("alert").filter({ hasText: "이 데모 시도를 찾을 수 없습니다" })).toBeVisible();
+      await expect(notice.getByRole("button", { name: "답안 다시 확인", exact: true })).toBeEnabled();
+      assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), null);
+      const intact = await context.request.get(`${base}${api}/${attempt.attemptId}`); assert.equal(intact.status(), 200); assert.equal((await intact.json()).status, "in-progress");
+      assert.deepEqual(await page.evaluate(id => ({ draft: sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`), marks: sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`), position: sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`) }), attempt.attemptId), saved);
+      rejectOnce = false;
+      const submitted = page.waitForResponse(response => response.url().endsWith(`/${attempt.attemptId}/submit`));
+      await notice.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
+      const response = await submitted; assert.equal(response.status(), 200); const result = await response.json();
+      await page.waitForURL(`**/exams/results/${attempt.attemptId}`);
+      assert.deepEqual(result.items.map(item => item.selectedChoice), [1, null, null, null, null, 0, null, null]);
+      assert.equal(posts.length, 3, "one creation, one rejected manual request and one explicit manual retry");
+      assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state")).demoHistory.length), 1);
+      assert.equal(await page.evaluate(id => sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`), attempt.attemptId), null);
+      assert.deepEqual(errors, []);
+      console.log("PASS both manual exam entry points require a focused response/mark summary; keyboard cancel/reload preserves draft and original deadline, explicit rejection preserves edits and a manual retry submits exact answers with responsive/Axe checks");
+    } finally { await context.close(); }
+  }
+  if (selection === "all" || selection === "submission") {
+    const context = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
+    try {
+      const page = await context.newPage(), submissions = [], errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      page.on("request", request => { if (request.url().endsWith("/submit")) submissions.push(request.postDataJSON()); });
+      await page.clock.install(); await page.goto(`${base}/exams`);
+      await page.getByRole("button", { name: /보안 기초 점검/ }).click();
+      const created = page.waitForResponse(response => response.url() === `${base}${api}` && response.request().method() === "POST");
+      await page.getByRole("button", { name: "데모 시작", exact: true }).click();
+      const creation = await created; assert.equal(creation.status(), 201); const attempt = await creation.json();
+      await page.getByRole("radio").nth(0).check(); await page.clock.fastForward(599_000);
+      await page.getByRole("button", { name: "시험 제출", exact: true }).click();
+      const notice = page.getByRole("region", { name: "현재 답안을 제출할까요?" }); await expect(notice).toBeFocused();
+      assert.equal(submissions.length, 0);
+      let release; const gate = new Promise(resolve => { release = resolve; });
+      await page.route(`${base}${api}/${attempt.attemptId}/submit`, async route => { await gate; await route.continue(); });
+      try {
+        await page.clock.fastForward(3000);
+        await expect(notice.getByRole("button", { name: "답안 다시 확인", exact: true })).toBeDisabled();
+        await expect(notice.getByRole("button", { name: "제출하고 결과 보기", exact: true })).toBeDisabled();
+        await expect(page.getByRole("button", { name: "이 시도 나가기", exact: true })).toBeDisabled();
+        await notice.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
+        await page.evaluate(() => document.fonts.ready);
+        // Flush mocked animation frames after the timer disables the controls.
+        await page.clock.runFor(100);
+        await notice.screenshot({ path: new URL("submit-confirmation-timer-375.png", screenshots).pathname, animations: "disabled" });
+        await page.screenshot({ path: new URL("submit-confirmation-timer-page-375.png", screenshots).pathname, animations: "disabled" });
+      } finally { release(); }
+      await page.waitForURL(`**/exams/results/${attempt.attemptId}`); await page.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
+      const result = await context.request.get(`${base}${api}/${attempt.attemptId}`); assert.equal(result.status(), 200);
+      assert.deepEqual((await result.json()).items.map(item => item.selectedChoice), [0, null, null, null, null]);
+      assert.equal(submissions.length, 1); assert.deepEqual(submissions[0].answers.map(answer => answer.choice), [0, null, null, null, null]);
+      assert.deepEqual(errors, []);
+      console.log("PASS submission confirmation does not pause the original practice timer; automatic submission needs no extra click, blocks confirmation/cancel/exit while pending and grades unchanged choices once");
     } finally { await context.close(); }
   }
 } finally { await browser.close(); }

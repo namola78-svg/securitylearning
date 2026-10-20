@@ -59,9 +59,9 @@ try {
     await Promise.all([first.reload(), second.reload()]);
     await Promise.all([first.getByText("문제 1 / 5").waitFor(), second.getByText("문제 1 / 5").waitFor()]);
     assert.ok(await first.getByRole("radio").nth(1).isChecked()); assert.ok(await second.getByRole("radio").nth(0).isChecked());
-    await first.getByRole("button", { name: "시험 제출" }).click(); await first.waitForURL(`**/exams/results/${firstId}`);
+    await first.getByRole("button", { name: "시험 제출" }).click(); await first.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click(); await first.waitForURL(`**/exams/results/${firstId}`);
     await first.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
-    await second.getByRole("button", { name: "시험 제출" }).click(); await second.waitForURL(`**/exams/results/${secondId}`);
+    await second.getByRole("button", { name: "시험 제출" }).click(); await second.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click(); await second.waitForURL(`**/exams/results/${secondId}`);
     await second.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
     const storedA = await (await context.request.get(`${base}${api}/${firstId}`)).json();
     const storedB = await (await context.request.get(`${base}${api}/${secondId}`)).json();
@@ -90,11 +90,11 @@ try {
     assert.equal(await copied.evaluate(() => sessionStorage.getItem("securitylearning-demo-active-v1")), id);
     assert.ok(await copied.getByRole("radio").nth(1).isChecked());
     await copied.getByRole("radio").nth(0).check(); assert.ok(await page.getByRole("radio").nth(1).isChecked());
-    await page.getByRole("button", { name: "시험 제출" }).click(); await page.waitForURL(`**/exams/results/${id}`);
+    await page.getByRole("button", { name: "시험 제출" }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click(); await page.waitForURL(`**/exams/results/${id}`);
     await page.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
     const before = await (await context.request.get(`${base}${api}/${id}`)).json();
     const collision = copied.waitForResponse(response => response.url().endsWith(`/${id}/submit`));
-    await copied.getByRole("button", { name: "시험 제출" }).click(); assert.equal((await collision).status(), 409);
+    await copied.getByRole("button", { name: "시험 제출" }).click(); await copied.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click(); assert.equal((await collision).status(), 409);
     await copied.getByRole("alert").filter({ hasText: "이미 제출된" }).waitFor();
     assert.ok(await copied.getByRole("radio").nth(0).isChecked());
     await copied.screenshot({ path: new URL("copied-tab-conflict.png", screenshots).pathname, fullPage: true });

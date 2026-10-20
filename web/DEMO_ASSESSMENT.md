@@ -363,3 +363,22 @@ node scripts/run-browser-ci.mjs assessment-client-lifecycle
 ```
 
 No dependency, database, deployment, storage schema, quota, TTL, DTO V1, 4096-byte/Origin/ownership, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release-boundary change is introduced. Concurrent exam review-mark and next-unanswered changes are retained.
+
+## Manual exam submission confirmation
+
+Both manual exam entry points (**시험 제출** and the last item's **결과 보기**) now open a focused inline **현재 답안을 제출할까요?** section. The section shows current answered, unanswered and review-mark counts; it does not grade or claim correctness. **답안 다시 확인** closes it and returns keyboard focus to the invoking control without changing answers, marks, the saved item, the original deadline or server state. Editing remains available before a submission starts, so counts reflect the current draft. The ephemeral confirmation is not restored after reload. Exit and submission confirmation close one another.
+
+Only **제출하고 결과 보기** starts a manual submission. Unanswered choices remain allowed and serialized as null; the existing synchronous submission lock prevents duplicate mutations, and pending submission disables confirmation, cancel, editing, navigation and exit. Explicit rejection restores usable controls with the unchanged draft and no local result/history fallback. The existing ambiguous-result lookup and immutable server grading policy are unchanged.
+
+Opening confirmation never pauses or restarts the original practice countdown. Timer zero uses the existing direct automatic submission boundary without another click, including while confirmation is open. A pending automatic request blocks both confirmation actions. The timer remains a practice convenience, not an authoritative exam deadline.
+
+Five new component scenarios failed before implementation and pass afterward: both invoking controls and focus/no-write cancellation, pending duplicate exclusion with explicit rejection, timer expiry while confirmation is open, and exclusive exit/submission intent with refreshed counts. The five directly affected component files pass **82/82 tests**. Existing manual-submit harness actions now explicitly confirm while retaining their grading, failure/recovery and ownership assertions; ownership/grading/recovery checks remain. Exit-pending coverage now checks the disabled exit entry because the two confirmation sections are exclusive.
+
+Two new owned Production browser groups pass locally on Chromium 153.0.8010.0. They cover an eight-item repeated-occurrence draft with choice zero and marks, keyboard cancellation/reload with the original countdown, a controlled 404 rejection followed by an explicit real-server retry, exact unchanged answers and one history entry. The second leaves confirmation open at timer zero, holds the actual POST, verifies disabled confirmation/cancel/exit and releases exactly one unchanged submission. Keyboard/focus, 320/375/1440px layouts and Axe pass; the normal and timer-pending 375px confirmation screenshots were visually checked.
+
+```sh
+npm test -- --run tests/demo-resume.test.tsx tests/demo-answer-check.test.tsx tests/demo-recovery.test.tsx tests/learning.test.tsx tests/demo-capacity-feedback.test.tsx
+RESUME_CASE=submission npm run test:assessment-resume
+```
+
+Default CI retains all seven restoration/confirmation groups; local selectors are rejected in CI and unknown selectors fail. Only the two new browser groups ran locally; completed locale/grading matrices were not repeated. Changed-file ESLint, TypeScript and Webpack Production build pass. No server API, ownership/cookie, current rights/canonical DTO V1, capacity, dependencies, database, audio or SYNTHETIC/HOLD policy changes; no merge, deployment or publication. The parallel capacity-refusal feedback and history-focus follow-up are preserved.

@@ -178,6 +178,59 @@ try {
     assert.equal(await first.evaluate(() => localStorage.getItem("security-learning-state")), null);
     console.log("PASS URL search contexts stay isolated across tabs and reset, survive quiz reload, reject forged/repeated filters and leave direct entries without a claimed search origin or mutation");
   } finally { await isolated.close(); }
+  const combined = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
+  try {
+    const page = await combined.newPage(), posts = [], errors = [];
+    const api = "/api/demo/assessments/attempts";
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("request", request => {
+      if (request.method() === "POST" && request.url().includes(api)) posts.push({ path: new URL(request.url()).pathname, body: request.postDataJSON() });
+    });
+    const returnTo = `/search?${new URLSearchParams({ q: "비밀번호", course: "security-engineer" })}`;
+    await page.goto(base + returnTo);
+    await page.getByRole("link", { name: "식별과 인증", exact: true }).click();
+    await page.getByRole("link", { name: "합성 퀴즈 풀기", exact: true }).click();
+    await expect(page.locator(".quiz-panel")).toHaveAttribute("data-canonical-question", "question:demo.q-2");
+    await page.getByRole("navigation", { name: "모바일 주요 메뉴" }).getByRole("link", { name: "모의고사", exact: true }).click();
+    await page.getByRole("button", { name: /보안 기초 점검/ }).click();
+    const creating = page.waitForResponse(response => response.url() === base + api && response.request().method() === "POST");
+    await page.getByRole("button", { name: "데모 시작", exact: true }).click();
+    const creation = await creating; assert.equal(creation.status(), 201); const attempt = await creation.json();
+    await page.getByRole("radio").nth(0).check();
+    await page.getByRole("button", { name: "나중에 검토", exact: true }).click();
+    await page.getByRole("button", { name: "3번 문제로 이동", exact: true }).click();
+    const saved = await page.evaluate(id => ({ draft: sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`), marks: sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`), position: sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`) }), attempt.attemptId);
+    const trigger = page.getByRole("button", { name: "시험 제출", exact: true });
+    await trigger.click();
+    const notice = page.getByRole("region", { name: "현재 답안을 제출할까요?" });
+    await expect(notice.getByText("응답 1개 · 미응답 4개 · 검토 표시 1개", { exact: true })).toBeVisible();
+    await notice.getByRole("button", { name: "답안 다시 확인", exact: true }).click();
+    await expect(trigger).toBeFocused(); assert.equal(posts.length, 1);
+    await page.goBack();
+    await expect(page.locator(".quiz-panel")).toHaveAttribute("data-canonical-question", "question:demo.q-2");
+    await expect(page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", returnTo);
+    await page.getByRole("radio").nth(1).check();
+    await page.getByRole("button", { name: "답안 제출", exact: true }).click();
+    await expect(page.locator(".feedback")).toBeVisible();
+    assert.equal(posts.length, 3, "exam creation plus quiz creation/submission; cancelling exam did not submit");
+    await page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true }).click();
+    await expect(page.getByRole("searchbox", { name: "검색어" })).toHaveValue("비밀번호");
+    await expect(page.getByLabel("과정", { exact: true })).toHaveValue("security-engineer");
+    await page.getByRole("navigation", { name: "모바일 주요 메뉴" }).getByRole("link", { name: "모의고사", exact: true }).click();
+    await page.getByText("문제 3 / 5", { exact: true }).waitFor();
+    assert.deepEqual(await page.evaluate(id => ({ draft: sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`), marks: sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`), position: sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`) }), attempt.attemptId), saved);
+    await trigger.click();
+    const submitting = page.waitForResponse(response => response.url().endsWith(`/${attempt.attemptId}/submit`));
+    await notice.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
+    const submitted = await submitting; assert.equal(submitted.status(), 200);
+    assert.deepEqual((await submitted.json()).items.map(item => item.selectedChoice), [0, null, null, null, null]);
+    await page.waitForURL(`**/exams/results/${attempt.attemptId}`);
+    await page.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
+    assert.equal(posts.filter(post => post.path === `${api}/${attempt.attemptId}/submit`).length, 1);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state")).demoHistory.length), 2);
+    assert.deepEqual(errors, []);
+    console.log("PASS same-tab search to quiz to exam confirmation cancellation preserves search return, draft/marks/position and focus; quiz grading leaves the owned exam intact and explicit exam confirmation submits once");
+  } finally { await combined.close(); }
   const native = await browser.newContext({ javaScriptEnabled: false, locale: "ko-KR", viewport: { width: 375, height: 900 } });
   try {
     const page = await native.newPage();

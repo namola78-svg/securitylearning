@@ -37,7 +37,7 @@ try {
       await route.abort("failed");
     });
     await page.getByRole("radio").nth(1).check();
-    await page.getByRole("button", { name: "시험 제출" }).click();
+    await page.getByRole("button", { name: "시험 제출" }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
     await page.waitForURL(`**/exams/results/${attempt.attemptId}`);
     await page.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
     assert.equal(posts, 1); assert.equal(committed.correct, 1);
@@ -54,7 +54,7 @@ try {
     const intercept = async route => { posts++; await route.abort("failed"); };
     await page.route(`**${root}/*/submit`, intercept);
     await page.getByRole("radio").nth(1).check();
-    await page.getByRole("button", { name: "시험 제출" }).click();
+    await page.getByRole("button", { name: "시험 제출" }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
     await page.getByRole("alert").filter({ hasText: "서버 응답을 확인하지 못했습니다" }).waitFor();
     assert.equal(posts, 1); assert.ok(await page.getByRole("radio").nth(1).isChecked());
     assert.deepEqual(await history(page), []);
@@ -62,7 +62,7 @@ try {
     assert.equal(unsubmitted.status, "in-progress"); assert.doesNotMatch(JSON.stringify(unsubmitted), /correctChoice|explanation/);
     await page.screenshot({ path: new URL("uncommitted-error.png", screenshotDir).pathname, fullPage: true });
     await page.unroute(`**${root}/*/submit`, intercept);
-    await page.getByRole("button", { name: "시험 제출" }).click();
+    await page.getByRole("button", { name: "시험 제출" }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
     await page.waitForURL(`**/exams/results/${attempt.attemptId}`);
     await page.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
     assert.equal((await history(page)).length, 1); assert.deepEqual(errors, []); await context.close();
@@ -94,7 +94,7 @@ try {
     await page.getByRole("button", { name: "2번 문제로 이동" }).click();
     await page.getByRole("button", { name: "1번 문제로 이동" }).click();
     assert.ok(await page.getByRole("radio").nth(1).isChecked());
-    await page.getByRole("button", { name: "시험 제출" }).click();
+    await page.getByRole("button", { name: "시험 제출" }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
     await page.waitForURL(`**/exams/results/${attempt.attemptId}`); await page.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
     assert.equal((await history(page))[0].correct, 1); assert.deepEqual(errors, []); await context.close();
     console.log("PASS denied sessionStorage reads/writes retain in-memory choices through navigation and server submission");

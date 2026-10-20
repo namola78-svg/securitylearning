@@ -78,7 +78,7 @@ try {
   console.log("PASS live HTTP rejects foreign/opaque/missing source, another browser and forged grading fields");
 
   const submittedResponse = page.waitForResponse(response => response.url().endsWith(`/${attempt.attemptId}/submit`));
-  await page.getByRole("button", { name: "시험 제출" }).click();
+  await page.getByRole("button", { name: "시험 제출" }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
   const submitted = await submittedResponse; assert.equal(submitted.status(), 200);
   const result = await submitted.json(); assert.equal(result.correct, 3); assert.equal(result.total, 5);
   assert.deepEqual(result.items.map(item => item.outcome), ["correct", "incorrect", "unanswered", "correct", "correct"]);

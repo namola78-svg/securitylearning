@@ -91,6 +91,78 @@ describe("retrying owned exam restoration", () => {
   });
 });
 
+describe("confirming manual exam submission", () => {
+  it.each(["시험 제출", "결과 보기"])("summarizes the current draft without submitting, then returns focus to %s", async triggerName => {
+    sessionStorage.setItem(positionKey(), "item-5");
+    sessionStorage.setItem(`securitylearning-demo-marks-v1:${attempt.attemptId}`, '["item-1","item-5"]');
+    render(<ExamSession canonicalQuestions={questions()}/>); await screen.findByText("문제 5 / 5");
+    const saved = draft(), trigger = screen.getByRole("button", { name: triggerName });
+    fireEvent.click(trigger);
+    const notice = screen.getByRole("region", { name: "현재 답안을 제출할까요?" });
+    expect(document.activeElement).toBe(notice);
+    expect(within(notice).getByText("응답 1개 · 미응답 4개 · 검토 표시 2개")).toBeTruthy();
+    expect(notice.textContent).toContain("미응답 문항도 제출할 수 있습니다");
+    expect(fetch).toHaveBeenCalledOnce(); expect(localStorage.getItem("security-learning-state")).toBeNull();
+    fireEvent.click(within(notice).getByRole("button", { name: "답안 다시 확인" }));
+    expect(screen.queryByRole("region", { name: "현재 답안을 제출할까요?" })).toBeNull();
+    expect(document.activeElement).toBe(trigger); expect(draft()).toBe(saved);
+    expect(sessionStorage.getItem(positionKey())).toBe("item-5");
+  });
+  it("submits only after confirmation, blocks duplicate/cancel while pending and retains the draft on explicit rejection", async () => {
+    render(<ExamSession canonicalQuestions={questions()}/>); await screen.findByText("문제 1 / 5");
+    fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    const notice = screen.getByRole("region", { name: "현재 답안을 제출할까요?" });
+    let resolve!: (response: Response) => void;
+    vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    const confirm = within(notice).getByRole("button", { name: "제출하고 결과 보기" });
+    fireEvent.click(confirm); fireEvent.click(confirm);
+    expect(confirm).toHaveProperty("disabled", true);
+    expect(within(notice).getByRole("button", { name: "답안 다시 확인" })).toHaveProperty("disabled", true);
+    expect(fetch).toHaveBeenCalledTimes(2); expect(draft()).not.toBeNull();
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[1][1]!.body as string);
+    expect(body.answers.map((item: { choice: number | null }) => item.choice)).toEqual([1, null, null, null, null]);
+    await act(async () => { resolve(Response.json({ error: "ATTEMPT_UNAVAILABLE" }, { status: 404 })); });
+    expect(confirm).toHaveProperty("disabled", false); expect(draft()).not.toBeNull();
+    expect(store.get(attempt.attemptId, owner).status).toBe("in-progress");
+    expect(router.push).not.toHaveBeenCalled(); expect(localStorage.getItem("security-learning-state")).toBeNull();
+    fireEvent.click(within(notice).getByRole("button", { name: "답안 다시 확인" }));
+    expect(screen.getAllByRole("radio")[1]).toHaveProperty("checked", true);
+  });
+  it("keeps the original timer running through confirmation and submits once without a manual confirmation click", async () => {
+    vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
+    vi.setSystemTime(Date.parse(attempt.createdAt) + 599_000);
+    render(<ExamSession canonicalQuestions={questions()}/>); await screen.findByText("문제 1 / 5");
+    fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    const notice = screen.getByRole("region", { name: "현재 답안을 제출할까요?" });
+    expect(notice.textContent).toContain("시간이 끝나면 현재 답안이 자동 제출됩니다");
+    let resolve!: (response: Response) => void;
+    vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    expect(within(notice).getByRole("button", { name: "제출하고 결과 보기" })).toHaveProperty("disabled", true);
+    expect(within(notice).getByRole("button", { name: "답안 다시 확인" })).toHaveProperty("disabled", true);
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[1][1]!.body as string);
+    await act(async () => { resolve(Response.json(store.submit(attempt.attemptId, owner, body))); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
+    expect(fetch).toHaveBeenCalledTimes(2); expect(router.push).toHaveBeenCalledOnce();
+    expect(body.answers.map((item: { choice: number | null }) => item.choice)).toEqual([1, null, null, null, null]);
+  });
+  it("keeps exit and submit confirmations separate and refreshes counts after continuing to edit", async () => {
+    render(<ExamSession canonicalQuestions={questions()}/>); await screen.findByText("문제 1 / 5");
+    fireEvent.click(screen.getByRole("button", { name: "이 시도 나가기" }));
+    fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    expect(screen.queryByRole("region", { name: "답안을 지우고 나갈까요?" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "답안 다시 확인" }));
+    fireEvent.click(screen.getByRole("button", { name: "선택 지우기" }));
+    fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    const notice = screen.getByRole("region", { name: "현재 답안을 제출할까요?" });
+    expect(within(notice).getByText("응답 0개 · 미응답 5개 · 검토 표시 0개")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "이 시도 나가기" }));
+    expect(screen.queryByRole("region", { name: "현재 답안을 제출할까요?" })).toBeNull();
+    expect(screen.getByRole("region", { name: "답안을 지우고 나갈까요?" })).toBeTruthy();
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+});
+
 describe("confirming exam exit", () => {
   async function open() {
     sessionStorage.setItem(positionKey(), "item-3");
@@ -123,14 +195,15 @@ describe("confirming exam exit", () => {
     expect(fetch).toHaveBeenCalledOnce(); expect(localStorage.getItem("security-learning-state")).toBeNull();
   });
   it("blocks discard while submission is pending and preserves the server's exact submitted answers", async () => {
-    const { notice } = await open();
+    await open();
     let resolve!: (response: Response) => void;
     vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
     fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
-    const discard = within(notice).getByRole("button", { name: "답안 지우고 나가기" });
-    expect(discard).toHaveProperty("disabled", true);
-    expect(within(notice).getByRole("button", { name: "계속 풀기" })).toHaveProperty("disabled", true);
-    fireEvent.click(discard); expect(draft()).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "제출하고 결과 보기" }));
+    expect(screen.queryByRole("region", { name: "답안을 지우고 나갈까요?" })).toBeNull();
+    const leave = screen.getByRole("button", { name: "이 시도 나가기" });
+    expect(leave).toHaveProperty("disabled", true);
+    fireEvent.click(leave); expect(draft()).not.toBeNull();
     const body = JSON.parse(vi.mocked(fetch).mock.calls[1][1]!.body as string);
     expect(body.answers.map((item: { choice: number | null }) => item.choice)).toEqual([1, null, 0, null, null]);
     await act(async () => { resolve(Response.json(store.submit(attempt.attemptId, owner, body))); });

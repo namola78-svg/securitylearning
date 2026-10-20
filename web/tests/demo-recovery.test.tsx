@@ -130,6 +130,7 @@ describe("screen recovery boundaries", () => {
     fireEvent.click(await screen.findByRole("button", { name: /보안 기초 점검/ }));
     fireEvent.click(screen.getByRole("button", { name: "데모 시작" }));
     fireEvent.click(await screen.findByRole("button", { name: "시험 제출" }));
+    fireEvent.click(screen.getByRole("button", { name: "제출하고 결과 보기" }));
     await waitFor(() => expect(router.push).toHaveBeenCalledOnce());
     expect(submitCalls()).toHaveLength(1);
     expect(JSON.parse(localStorage.getItem("security-learning-state")!).demoHistory).toHaveLength(1);
@@ -180,6 +181,7 @@ describe("screen recovery boundaries", () => {
     fireEvent.click(screen.getByRole("button", { name: "1번 문제로 이동" }));
     expect((screen.getByRole("radio", { name: /업무 수행에 필요한 최소/ }) as HTMLInputElement).checked).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    fireEvent.click(screen.getByRole("button", { name: "제출하고 결과 보기" }));
     await waitFor(() => expect(router.push).toHaveBeenCalledOnce());
     expect(JSON.parse(localStorage.getItem("security-learning-state")!).demoHistory[0].correct).toBe(1);
   });
