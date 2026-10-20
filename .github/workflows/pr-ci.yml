@@ -59,6 +59,19 @@ jobs:
         env:
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Production Next CLI request body lifecycle (loopback)
+        run: node scripts/verify-demo-body-lifecycle.mjs --cli
+        env:
+          HTTP_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development Next CLI request body lifecycle (loopback)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/verify-demo-body-lifecycle.mjs --cli
+        env:
+          HTTP_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
       - name: Retain request body lifecycle evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -83,6 +96,22 @@ jobs:
         id: chromium
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npx --no-install playwright install --with-deps chromium --only-shell
+
+      - name: Production native client response lifecycle (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs assessment-client-lifecycle
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain native client response lifecycle evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-client-lifecycle-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-client-lifecycle-browser/
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Production locale recovery with JavaScript disabled (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}

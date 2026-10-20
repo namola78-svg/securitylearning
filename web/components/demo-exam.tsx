@@ -24,11 +24,22 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const [recoveryVersion, setRecoveryVersion] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [checking, setChecking] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [draftSaved, setDraftSaved] = useState(true);
   const checkId = useId();
   const submitting = useRef(false);
   const attemptedTimeout = useRef<string | null>(null);
+  const leaveNotice = useRef<HTMLElement | null>(null);
+  const leaveTrigger = useRef<HTMLButtonElement | null>(null);
+  const chooserTitle = useRef<HTMLHeadingElement | null>(null);
   const selected = exams.find(exam => exam.id === selectedId);
+
+  useEffect(() => {
+    if (leaving) leaveNotice.current?.focus();
+    else if (!attempt && leaveTrigger.current) {
+      chooserTitle.current?.focus(); leaveTrigger.current = null;
+    }
+  }, [leaving, attempt]);
 
   function showResult(result: DemoResult) {
     saveDemoResult(result); forgetDemo(result.attemptId);
@@ -113,6 +124,11 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   function retryRecovery() {
     setRecovering(true); setRecoveryError(""); setError(""); setRecoveryVersion(value => value + 1);
   }
+  function discardAttempt() {
+    if (!attempt || !leaving || busy || submitting.current) return;
+    forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0);
+    setChecking(false); setDraftSaved(true); setError(""); setLeaving(false);
+  }
   const recoveryNotice = recoveryError ? <section className="demo-recovery-notice" aria-labelledby={`${checkId}-recovery-title`}>
     <h2 id={`${checkId}-recovery-title`}>저장된 시도 복구</h2><p role="alert">{recoveryError}</p>
     <Button variant="secondary" onClick={retryRecovery}>저장된 시도 다시 확인</Button>
@@ -120,7 +136,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   </section> : null;
   const alert = error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
   if (recovering) return <p>이 탭의 데모 기록을 확인하고 있습니다…</p>;
-  if (!selectedId) return <div className="exam-picker">{recoveryNotice}{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2>연습 유형을 선택하세요</h2>
+  if (!selectedId) return <div className="exam-picker">{recoveryNotice}{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2 ref={chooserTitle} tabIndex={-1}>연습 유형을 선택하세요</h2>
     <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); }}>
       <span className="exam-choice-icon icon-[lucide--clipboard-list]" aria-hidden="true"/><span><strong>{exam.title}</strong><small>{exam.label} · {exam.questions}문항 · {exam.duration}분 · DEMO ONLY</small></span>
     </button>)}</div><p className="muted small">합성 문항을 반복 사용하는 연습입니다. 실제 시험 체계와 무관합니다.</p></div>;
@@ -151,6 +167,17 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     <div className="exam-bottom"><div className="question-jump" aria-label="문제 이동">{attempt.items.map((item, number) => <button key={item.itemId} disabled={busy} aria-current={index === number ? "step" : undefined} className={index === number ? "current" : answers[item.itemId] !== undefined ? "answered" : ""} onClick={() => goToItem(number)} aria-label={`${number + 1}번 문제로 이동`}>{number + 1}</button>)}</div>
       <div className="row-actions"><Button variant="secondary" disabled={index === 0 || busy} onClick={() => goToItem(index - 1)}>이전</Button><Button disabled={busy} onClick={() => index === attempt.items.length - 1 ? void submit() : goToItem(index + 1)}>{index === attempt.items.length - 1 ? "결과 보기" : "다음"}</Button></div>
     </div>
-    <div className="row-actions"><Button variant="secondary" disabled={busy} onClick={() => { forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setError(""); }}>이 시도 나가기</Button></div>
+    <div className="row-actions"><Button variant="secondary" disabled={busy} aria-expanded={leaving} aria-controls={leaving ? `${checkId}-leave` : undefined} onClick={event => {
+      if (busy || submitting.current) return;
+      leaveTrigger.current = event.currentTarget; setLeaving(true);
+    }}>이 시도 나가기</Button></div>
+    {leaving && <section className="demo-recovery-notice" id={`${checkId}-leave`} ref={leaveNotice} tabIndex={-1} aria-labelledby={`${checkId}-leave-title`} aria-describedby={`${checkId}-leave-description`}>
+      <h2 id={`${checkId}-leave-title`}>답안을 지우고 나갈까요?</h2>
+      <p id={`${checkId}-leave-description`}>나가면 이 탭의 답안과 문제 위치가 지워져 이어 풀 수 없습니다. 시간이 끝나면 현재 답안이 자동 제출됩니다.</p>
+      <div className="row-actions"><Button variant="secondary" disabled={busy} onClick={() => {
+        if (busy || submitting.current) return;
+        setLeaving(false); leaveTrigger.current?.focus();
+      }}>계속 풀기</Button><Button variant="danger" disabled={busy} onClick={discardAttempt}>답안 지우고 나가기</Button></div>
+    </section>}
   </div>;
 }

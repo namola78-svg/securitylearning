@@ -179,11 +179,11 @@ Eleven added component cases cover repeated occurrences/choice zero, all navigat
 
 ```sh
 npm test -- --run tests/demo-resume.test.tsx
-# POSIX: run only the new browser group locally; default/CI runs all three.
+# POSIX: run only the new browser group locally; default/CI runs all restoration groups.
 RESUME_CASE=position npm run test:assessment-resume
 ```
 
-The selector accepts only `all` or `position`; CI rejects filtered selection. Completed local locale/grading matrices were not repeated. Server ownership, canonical/rights checks, DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD and release boundaries are unchanged.
+The selector accepts `all`, `position` or `leave`; CI rejects filtered selection. Completed local locale/grading matrices were not repeated. Server ownership, canonical/rights checks, DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD and release boundaries are unchanged.
 
 
 ## Server request body lifecycle
@@ -202,6 +202,8 @@ Focused regression commands (after the existing locked install):
 npx --no-install vitest run tests/demo-body-lifecycle.test.ts
 npm run build -- --webpack
 node scripts/verify-demo-body-lifecycle.mjs
+HTTP_MODE=production node scripts/verify-demo-body-lifecycle.mjs --cli
+HTTP_MODE=development node scripts/verify-demo-body-lifecycle.mjs --cli
 ```
 
 The 12 route cases cover partial-body stalls, total deadlines under trickling, independent abort signals, already-aborted bodies, EOF/abort ordering, exact 4096-byte success, source errors, and pending/rejected cancellation cleanup. They observe store calls only to prove interrupted reads do not create or submit; existing ownership and grading tests are reused unchanged.
@@ -209,3 +211,45 @@ The 12 route cases cover partial-body stalls, total deadlines under trickling, i
 The loopback harness runs a test-only custom Next Production server to observe handler return alongside TCP events, without adding product diagnostics. It checks three stalled/trickled create/submit requests, TCP reset, premature EOF, real fetch abort, subsequent healthy creation, and an accelerated Node-only receiving-timeout control. Node's five-minute default is inspected, not waited out. `--baseline` observes the original handler for 11.5 seconds and expects the first three requests to remain pending; it is for reproducing the pre-patch source only. CI runs the patched harness and retains its JSON evidence for seven days. No public server, deployment or database is involved.
 
 References: [Node HTTP server timeouts](https://nodejs.org/docs/latest-v24.x/api/http.html#serverrequesttimeout), [Next maxDuration](https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/maxDuration). The installed Next adapter and start-server sources were checked alongside these documents.
+
+
+## Confirming exam exit
+
+The explicit exam-exit action previously cleared this tab's active ID, draft and last item immediately. It now opens an inline confirmation before the existing best-effort cleanup. Continuing preserves the current question, choices and original practice deadline. Discarding clears only the current attempt's convenience records and returns focus to the exam chooser; it neither submits nor deletes the server attempt. Other attempts' records stay separate, and the existing server TTL still applies. This reduces accidental draft loss; no authorization bypass was identified. It does not add a browser-wide unload/navigation guard or server persistence.
+
+The confirmation is a labeled, described non-modal region with focus on opening, keyboard access to both actions, focus return on continuing and explicit destructive wording. The practice timer keeps running, with visible automatic-submission guidance. Both actions are disabled during a pending manual or timer submission, and the discard handler also checks the existing submission lock. The timer submits the current draft once through the unchanged owned server API even when the region is open.
+
+Four focused component cases failed before implementation and now pass: continue/no writes with focus and saved zero choice; per-attempt discard without server mutation; pending-submission exclusion; original-deadline automatic submission while confirming exit. The existing position-cleanup case now explicitly confirms discard. The restoration browser suite adds two groups for actual cancel/reload/discard/fresh start and timer/submission overlap. Keyboard/focus behavior, Axe and 320/375/1440px layouts are checked, with a 375px confirmation screenshot. Existing UI/assessment flows now explicitly confirm their intended exit.
+
+```sh
+npm test -- --run tests/demo-resume.test.tsx
+# POSIX: only the two new exit groups locally; default/CI runs all five restoration groups.
+RESUME_CASE=leave npm run test:assessment-resume
+```
+
+`RESUME_CASE` now accepts only `all`, `position` or `leave`; CI still requires `all`. Only the new browser groups ran locally; completed locale/grading matrices were not repeated. No dependency, server API, access/rights gate, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release-boundary change is introduced by this UI follow-up.
+
+
+### Standard CLI entry points
+
+The same harness also starts the installed CLI directly, bound to `127.0.0.1` on a reserved ephemeral port: `next start` for Production and `next dev --webpack` for Development. Each CLI run checks five transport outcomes: stalled create, stalled submit, trickled create, incomplete EOF, and subsequent healthy creation. Slow requests must return `408 BODY_READ_TIMEOUT`, set no capability cookie and close their connection between 9 and 11 seconds after connection initiation; the warm route is compiled before timing. The incomplete upload must terminate with Node's HTTP 400. Both CLI suites run in CI after the Production build, without changing application code or HTTP server settings.
+
+Reports distinguish `entry=next-cli` / `observability=transport only` from the existing custom server's handler events. CLI connection closure alone does not prove every internal resource was released; the twelve route tests and custom-server return events provide that separate evidence. Custom-only TCP reset, fetch abort and the accelerated Node timeout control are not counted as CLI observations. The three reports (`after-wire.json`, `cli-production-wire.json`, `cli-development-wire.json`) are retained together. This adds entry-point coverage, not a production-load or hosted-platform test.
+
+
+### Development module error identity
+
+The CLI expansion reproduced an existing Development-only classification error: after warming the create route, a JSON submit to a valid but missing attempt UUID returned `503 DEMO_UNAVAILABLE` instead of the intended `404 ATTEMPT_UNAVAILABLE`. Invalid UUIDs still returned 404. Module-reevaluation coverage independently reproduced the same mismatch: the process-local store retained the earlier module's `DemoError` constructor, while the reloaded HTTP boundary used a different constructor for `instanceof`.
+
+The error constructor now shares process-local lifetime with the retained store. HTTP classification still requires a trusted constructor instance; matching `status`/`code` fields on an ordinary error remain insufficient. The two focused tests cover the reload mismatch and preserve the unknown-error 503 behavior; they add no new ownership or grading matrix. Both real mutation routes are warmed before timing; each runner records and checks their 400/404 error bodies, so a Development classification regression fails setup rather than being hidden by a malformed-ID warmup.
+
+Apply this constructor change with a fresh Development process. It does not migrate an already-running pre-fix store, persist attempts, add identity or change eligibility/rights authority. Existing process-local expiry/restart limitations and SYNTHETIC/HOLD policy continue to apply.
+
+
+### Native client response-body lifecycle verification
+
+`node scripts/run-browser-ci.mjs assessment-client-lifecycle` runs four focused Chromium cases without advancing a fake clock: a committed POST whose successful JSON response stalls, caller cancellation after GET response headers, a stalled POST response followed by a stalled recovery GET, and an explicit 404 whose error body remains incomplete. These exercise the actual client's 15-second request/body deadline and single-GET recovery rule, reusing the existing server's synthetic fixtures rather than recreating grading or ownership matrices.
+
+A test-only loopback bridge forwards real API calls/cookies to the owned Next server, rewriting Origin only for that bridge's own source. It buffers a bounded upstream response, sends its real status/headers and a JSON prefix, then withholds EOF. The upstream submission completes before that downstream fault; aborting the browser read does not roll it back. The existing client TypeScript source is type-erased with the locked TypeScript compiler and imported as an ES module in Chromium. Native fetch, response streams, timers and AbortSignal run unchanged; this isolates the transport helper, while existing UI suites cover the bundled screens.
+
+`client-lifecycle.json` records source/executed-JavaScript hashes, compiler version, real elapsed times, API call counts and proxy close events. Observations are snapshotted before harness cleanup so a context closed by the test cannot masquerade as client cleanup. No cookies, access keys, answer keys or full results are written to this report. The fixture and bridge are confined to the test script; no product route, dependency, database or publication policy is added. This suite must pass before a response-cleanup claim is made; its initial run establishes the current behavior.

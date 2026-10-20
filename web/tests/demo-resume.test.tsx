@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { ExamSession } from "@/components/demo-exam";
 import { loadCanonicalUiData } from "@/lib/canonical/adapter";
 import { createDemoAttemptStore } from "@/lib/server/demo-attempt-store";
@@ -25,7 +25,7 @@ beforeEach(() => {
   sessionStorage.setItem(`securitylearning-demo-answers-v1:${attempt.attemptId}`, JSON.stringify({ "item-1": 1 }));
   vi.stubGlobal("fetch", vi.fn(async () => Response.json(store.get(attempt.attemptId, owner))));
 });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 function submitted() {
   return store.submit(attempt.attemptId, owner, { assessmentId: attempt.assessmentId, answers: attempt.items.map((item, i) => ({ itemId: item.itemId, choice: i === 0 ? 1 : null })) });
 }
@@ -88,6 +88,66 @@ describe("retrying owned exam restoration", () => {
     expect(screen.queryByRole("button", { name: "시험 제출" })).toBeNull();
     expect(localStorage.getItem("security-learning-state")).toBeNull();
     expect(draft()).toBe(JSON.stringify({ "item-1": 1 })); expect(fetch).toHaveBeenCalledOnce();
+  });
+});
+
+describe("confirming exam exit", () => {
+  async function open() {
+    sessionStorage.setItem(positionKey(), "item-3");
+    sessionStorage.setItem(`securitylearning-demo-answers-v1:${attempt.attemptId}`, JSON.stringify({ "item-1": 1, "item-3": 0 }));
+    render(<ExamSession canonicalQuestions={questions()}/>); await screen.findByText("문제 3 / 5");
+    const leave = screen.getByRole("button", { name: "이 시도 나가기" });
+    fireEvent.click(leave);
+    return { leave, notice: screen.getByRole("region", { name: "답안을 지우고 나갈까요?" }) };
+  }
+  it("requires an explicit discard and lets learners continue with the same answers, position and focus", async () => {
+    const { leave, notice } = await open();
+    expect(document.activeElement).toBe(notice);
+    expect(screen.getAllByRole("radio")[0]).toHaveProperty("checked", true);
+    expect(draft()).toBe(JSON.stringify({ "item-1": 1, "item-3": 0 }));
+    expect(sessionStorage.getItem(positionKey())).toBe("item-3");
+    fireEvent.click(within(notice).getByRole("button", { name: "계속 풀기" }));
+    expect(screen.queryByRole("region", { name: "답안을 지우고 나갈까요?" })).toBeNull();
+    expect(document.activeElement).toBe(leave); expect(screen.getByText("문제 3 / 5")).toBeTruthy();
+    expect(fetch).toHaveBeenCalledOnce(); expect(localStorage.getItem("security-learning-state")).toBeNull();
+  });
+  it("discards only this tab's attempt records after confirmation without submitting or deleting the server attempt", async () => {
+    sessionStorage.setItem("securitylearning-demo-position-v1:other", "item-2");
+    const { notice } = await open();
+    fireEvent.click(within(notice).getByRole("button", { name: "답안 지우고 나가기" }));
+    expect(screen.getByRole("heading", { name: "연습 유형을 선택하세요" })).toBeTruthy();
+    expect(draft()).toBeNull(); expect(sessionStorage.getItem(positionKey())).toBeNull();
+    expect(sessionStorage.getItem("securitylearning-demo-active-v1")).toBeNull();
+    expect(sessionStorage.getItem("securitylearning-demo-position-v1:other")).toBe("item-2");
+    expect(store.get(attempt.attemptId, owner).status).toBe("in-progress");
+    expect(fetch).toHaveBeenCalledOnce(); expect(localStorage.getItem("security-learning-state")).toBeNull();
+  });
+  it("blocks discard while submission is pending and preserves the server's exact submitted answers", async () => {
+    const { notice } = await open();
+    let resolve!: (response: Response) => void;
+    vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    const discard = within(notice).getByRole("button", { name: "답안 지우고 나가기" });
+    expect(discard).toHaveProperty("disabled", true);
+    expect(within(notice).getByRole("button", { name: "계속 풀기" })).toHaveProperty("disabled", true);
+    fireEvent.click(discard); expect(draft()).not.toBeNull();
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[1][1]!.body as string);
+    expect(body.answers.map((item: { choice: number | null }) => item.choice)).toEqual([1, null, 0, null, null]);
+    await act(async () => { resolve(Response.json(store.submit(attempt.attemptId, owner, body))); });
+    expect(router.push).toHaveBeenCalledOnce(); expect(fetch).toHaveBeenCalledTimes(2);
+  });
+  it("keeps the original practice deadline and auto-submits once even while exit confirmation is open", async () => {
+    vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
+    vi.setSystemTime(Date.parse(attempt.createdAt) + 599_000);
+    const { notice } = await open();
+    expect(notice.textContent).toContain("시간이 끝나면 현재 답안이 자동 제출됩니다");
+    vi.mocked(fetch).mockImplementationOnce(async (_url, options) => Response.json(store.submit(attempt.attemptId, owner, JSON.parse(options!.body as string))));
+    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    expect(router.push).toHaveBeenCalledOnce(); expect(fetch).toHaveBeenCalledTimes(2);
+    const result = store.get(attempt.attemptId, owner);
+    expect(result.status).toBe("submitted");
+    if (result.status !== "submitted") throw new Error("Expected server result");
+    expect(result.items.map(item => item.selectedChoice)).toEqual([1, null, 0, null, null]);
   });
 });
 
@@ -173,6 +233,7 @@ describe("restoring the last viewed public item", () => {
     sessionStorage.setItem("securitylearning-demo-position-v1:other", "item-2");
     render(<ExamSession canonicalQuestions={questions()}/>); await screen.findByText("문제 4 / 5");
     fireEvent.click(screen.getByRole("button", { name: "이 시도 나가기" }));
+    fireEvent.click(screen.getByRole("button", { name: "답안 지우고 나가기" }));
     expect(sessionStorage.getItem(positionKey())).toBeNull();
     expect(sessionStorage.getItem("securitylearning-demo-position-v1:other")).toBe("item-2");
     expect(draft()).toBeNull();
