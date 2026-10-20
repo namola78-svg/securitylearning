@@ -122,6 +122,11 @@ def _schema_errors(value: Any, spec: dict[str, Any], root: dict[str, Any], path:
     return errors
 
 
+def schema_errors(value: Any, spec: dict[str, Any]) -> list[str]:
+    """Validate a local schema without loading or changing the canonical DTO schema."""
+    return _schema_errors(value, spec, spec, "$")
+
+
 def validate_dto(record: dict[str, Any], definition: str) -> list[str]:
     schema = load_schema()
     spec = schema.get("$defs", {}).get(definition)
@@ -394,3 +399,4 @@ def filter_public_response(
         else:
             response.append(record)
     return response, sorted(set(denied))
+

@@ -6,13 +6,21 @@ from datetime import date
 from typing import Any
 
 
-def validate_concepts(concepts: list[dict[str, Any]]) -> list[str]:
-    ids = [concept.get("id") for concept in concepts]
+def identifier_errors(ids: list[Any], prefix: str, kind: str) -> list[str]:
+    """Shared ID checks; callers choose their own namespace, never convert IDs."""
+    if any(not isinstance(value, str) or not value.startswith(prefix) for value in ids):
+        return [f"INVALID_{kind}_ID"]
     if len(ids) != len(set(ids)):
-        return ["DUPLICATE_CONCEPT_ID"]
-    if any(not isinstance(value, str) or not value.startswith("concept:") for value in ids):
-        return ["INVALID_CONCEPT_ID"]
+        return [f"DUPLICATE_{kind}_ID"]
     return []
+
+
+def reference_errors(references: list[str], known_ids: set[str], kind: str) -> list[str]:
+    return [f"DANGLING_{kind}_REFERENCE"] if any(value not in known_ids for value in references) else []
+
+
+def validate_concepts(concepts: list[dict[str, Any]]) -> list[str]:
+    return identifier_errors([concept.get("id") for concept in concepts], "concept:", "CONCEPT")
 
 
 def validate_dataset(data: dict[str, Any]) -> list[str]:
@@ -27,8 +35,7 @@ def validate_dataset(data: dict[str, Any]) -> list[str]:
     for relation in data.get("relations", []):
         if relation.get("authority") != "SYNTHETIC":
             errors.append("SYNTHETIC_AUTHORITY_MIXED")
-        if relation.get("subject") not in concept_ids or relation.get("object") not in concept_ids:
-            errors.append("DANGLING_CONCEPT_REFERENCE")
+        errors.extend(reference_errors([relation.get("subject"), relation.get("object")], concept_ids, "CONCEPT"))
         if relation.get("state") == "PUBLISHABLE" and not relation.get("source"):
             errors.append("PUBLISHABLE_SOURCE_REQUIRED")
         if relation.get("type") == "prerequisiteOf" and relation.get("state") in {
@@ -200,3 +207,4 @@ def find_credential_version_overlaps(versions: list[dict[str, Any]]) -> list[tup
                 if left_end is None or right["validFrom"] < left_end:
                     overlaps.append((left["id"], right["id"]))
     return overlaps
+
