@@ -372,6 +372,55 @@ B18은 Ubuntu 24.04 LTS(noble)의 bash 5.2.21-2ubuntu4 배포 manpage에서 DESC
 
 공식 원문 확인이나 AI 위임 판단으로 `EXPERT_APPROVED`, `PUBLISHABLE`, 재이용 허락을 부여하지 않는다. 학습 콘텐츠 공개·프로덕션·DB·배포·런타임 변경과 병합은 수행하지 않는다.
 
+## 개정 정의 관련 연결 10개의 제한 대조
+
+대조일: 2026-10-20 (Asia/Seoul). 기준 개정 JSON blob: `931d44d2679d738a52ab5201fcbef599a0246068`. 지정 검토자 이기영, 실제 판단 작성자 Codex AI, 방법 `AI_DELEGATED_BY_NAMED_REVIEWER`. 기록 ID: `scope-recomparison-20261020-01`.
+
+**기존 원문 위치·관찰 기록을 이용한 제한 편집 대조다.** 보존된 증거 ZIP의 메타데이터는 찾았지만 PDF 바이트를 열지 못했고, 공식 보고서 두 경로도 이번 조회에서 본문을 확보하지 못했다. 출처 원문을 새로 읽거나 재해시했다고 기록하지 않는다. 이 접근 실패로 앞선 원문 확인 기록을 삭제하거나 두 문서의 기존 검증 상태를 변경하지 않는다.
+
+정의·범위가 바뀐 후보에 연결된 10개를 현재 개정 정의와 비교했다. **실기 4개는 부분 겹침 권고, 필기 6개는 미해결**이다. M10/M20은 이전 편집 권고의 부분 겹침을 새 형식적 정의에 승계하지 않고 미해결로 판단했다. 기존 위임 판단은 과거 기록으로 보존한다. 나머지 28개는 이번 재대조의 대상이 아니다.
+
+| 연결 | 개정 대상 | 판·모드·물리 쪽 | 이전 판 권고 | 이번 제한 편집 권고 | 남은 확인 |
+| --- | --- | --- | --- | --- | --- |
+| M03 | C03 / draft-2 | 2026 / WRITTEN / 1 | UNRESOLVED | UNRESOLVED | 필기의 기법·도구 지식과 모델 검토 활동 사이의 공식 평가 범위를 확인하지 못했다. |
+| M08 | C08 / draft-2 | 2026 / WRITTEN / 3 | UNRESOLVED | UNRESOLVED | 원문 프로시저가 저장 프로시저만을 뜻하는지 미판정이다. |
+| M09 | C09-B / draft-2 | 2026 / WRITTEN / 3 | UNRESOLVED | UNRESOLVED | 공식 측정 대상·방법·평가 깊이와 이 좁은 개념의 포함 관계가 미확인이다. |
+| M10 | C10 / draft-2 | 2026 / WRITTEN / 5 | OVERLAPPING_SCOPE | UNRESOLVED | 형식적 관계 정의와 공식 평가 범위 사이의 구체 대응이 필요하다. |
+| M18 | C03 / draft-2 | 2027-2029 / WRITTEN / 1 | UNRESOLVED | UNRESOLVED | 필기의 기법·도구 지식과 모델 검토 활동 사이의 공식 평가 범위를 확인하지 못했다. |
+| M20 | C10 / draft-2 | 2027-2029 / WRITTEN / 5 | OVERLAPPING_SCOPE | UNRESOLVED | 형식적 관계 정의와 공식 평가 범위 사이의 구체 대응이 필요하다. |
+| M29 | C03 / draft-2 | 2026 / PRACTICAL / 12 | OVERLAPPING_SCOPE | OVERLAPPING_SCOPE | 전체 수행기준과 정의 각 절의 대응·평가 깊이 및 최종 canonical 대상이 미확정이다. |
+| M30 | C08 / draft-2 | 2026 / PRACTICAL / 20 | OVERLAPPING_SCOPE | OVERLAPPING_SCOPE | DBMS 한정의 전체 적용 가능성과 원문 수행기준별 평가 범위를 재확인해야 한다. |
+| M35 | C03 / draft-2 | 2027-2029 / PRACTICAL / 11 | OVERLAPPING_SCOPE | OVERLAPPING_SCOPE | 전체 수행기준과 정의 각 절의 대응·평가 깊이 및 최종 canonical 대상이 미확정이다. |
+| M36 | C08 / draft-2 | 2027-2029 / PRACTICAL / 19 | OVERLAPPING_SCOPE | OVERLAPPING_SCOPE | DBMS 한정의 전체 적용 가능성과 원문 수행기준별 평가 범위를 재확인해야 한다. |
+
+이 표의 권고는 실제 `matchKind`가 아니다. 실제 연결 38개는 모두 `PROPOSED / UNRESOLVED`다. 원문을 다시 읽어야 하는 조건과 `revisedScopeComparisonCompleted=false`는 유지한다. JSON의 `trackedEvidenceComparisonCompleted=true`는 저장소의 관찰 기록과 수정 정의 사이의 제한 대조 완료만 뜻한다. `sourceBodyRecomparisonCompleted=false`와 혼동하지 않는다.
+
+### 영역별 판단 이유
+
+- C03 필기 M03/M18: 기준 관찰의 기법·분석자동화·요구사항 관리 도구 범위가 좁힌 모델 검토 활동과 어떻게 겹치는지 불분명하다. 수정 문장만으로 도구·기법의 전체 범위 차이를 해소하지 못하므로 보류한다.
+- C03 실기 M29/M35: 기준 관찰에 기록된 적절성·영향·보완 의견 활동은 수정 정의와 부분 대응한다. 수행기준 전체와 일관성 등 정의 각 절의 대응은 원문 재확인 후 판단해야 한다.
+- C08 필기 M08: 프로시저라는 제목에서 DBMS 저장 위치와 실행 주체를 확인하지 못한다. 저장 프로시저로 초안을 좁혔다는 이유로 원문 의미를 확정하지 않는다.
+- C08 실기 M30/M36: 기준 관찰의 SQL 프로시저 작성·호출은 초안과 부분 대응한다. 특정 DBMS·제품 문법이나 실기 P.2의 데이터 접근 루틴 전체로 범위를 확장하지 않는다.
+- C09-B의 M09: 시간·계획 노드별 실제 행 수로 초안 범위를 좁혔지만 공식 제목에는 측정량·도구·실행 조건이 명시되지 않는다. C09-A 실행계획 분석이나 신판 튜닝으로 연결을 추가하지 않는다.
+- C10의 M10/M20: 관계 데이터 모델이라는 제목만으로 정의역·튜플 집합이라는 형식적 범위가 공식 평가에 포함되는지 판정할 수 없다. B16 기술 정의와 공식 출제범위를 구분해 이번 권고를 미해결로 둔다.
+
+### 기술 참고문헌 재확인
+
+이번 단계에서 새로 확인한 것은 아래 기술 문헌의 관련 본문이다. 기존 B05/B06/B07/B16의 메타데이터를 수정하지 않고 별도 재확인 기록으로 추가했다. 공식 원문 재확인이나 신규 권리 허락으로 해석하지 않는다.
+
+| 참고 | 실제 읽은 위치 | 범위 한계 |
+| --- | --- | --- |
+| [B05](https://swehb.nasa.gov/pages/viewpage.action?pageId=207291050) | 2.2 Peer Reviews or Formal Inspections; 2.6 Models and Diagrams | 요구사항의 정확성·일관성을 검토하는 방법과 모델·다이어그램의 분석 활용을 설명한다. Q-net 분석모델 확인의 공식 범위나 C03의 전체 적절성 기준을 확립하지 않는다. |
+| [B06](https://www.postgresql.org/docs/18/sql-createprocedure.html) | Description; Parameters: sql_body; Notes: CALL | 스키마에 이름 있는 프로시저를 정의하고 본문과 매개변수를 지정하며 CALL로 실행하는 구현 사례다. 일반 프로시저 용어의 실행 주체나 Q-net의 제품 선택은 정하지 않는다. |
+| [B07](https://www.postgresql.org/docs/18/using-explain.html) | 14.1.1 EXPLAIN Basics; 14.1.2 EXPLAIN ANALYZE | 계획 추정 비용은 임의 단위이고 ANALYZE의 실제 시간·행 수와 구분된다. 반복 노드의 시간·행 수는 실행당 평균이므로 loops와 함께 해석한다. 제품별 사례이며 일반 벤치마크 방법 전체가 아니다. |
+| [B16](https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf) | 1.3 A Relational View of Data; printed p.379 / physical PDF p.3 | 정의역에서 값을 취한 n-튜플 집합으로 관계를 설명하고 표 표현의 행 순서·중복을 구별한다. C10의 핵심 정의 참고이며 Q-net 항목의 수학적 평가 깊이를 확립하지 않는다. |
+
+JSON의 각 기록에는 개정 정의 스냅샷, 기존 source locator·기간·해시, 관찰 출처, 겹침·원문 측 잔여 범위·개념 측 잔여 범위·미해결 사항, 권고 이유와 다음에 필요한 증거를 분리했다. source-only/concept-only 설명은 미해결 가능성을 포함하는 편집 분석이며 배타적 집합이나 출제범위 전체를 확정한 결과가 아니다.
+
+원문 수행기준 재확인, 형식적 정의와 공식 평가 깊이의 대응, 최종 canonical 대상과 전문가 심사, 출처·파생 편집 내용의 권리 검토가 남는다. 이기영의 개인 직접 심사를 대신 기록하지 않는다. 권리 `UNKNOWN`, 공개 `HOLD`, 정식 승인·공식 매핑 생성·상태 승격 0건을 유지한다.
+
+이번 제한 대조의 구조·보존 검사 18개를 통과했다. 이전 개정 구조 검사 27개의 기록도 보존하며 이번 검사와 합산하지 않는다.
+
 ## 검증
 
 프로그램으로 구조와 기준 자료 보존 **27개 검사**를 수행했다. 후보·참고자료 ID의 유일성, 정의 근거 참조, 38개 연결 대상, 5개 관계 양 끝, 날짜·해시·원문 locator 보존, 분리 대상과 M09의 단일 변경, 계층 방향·순환 부재, 관련 관계의 중복 쌍 부재, 지정 검토자와 AI 작성자 구분, 권리 필드 보존, 미승인·HOLD를 포함한다.
