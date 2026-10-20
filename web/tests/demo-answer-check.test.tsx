@@ -81,6 +81,90 @@ async function start(eight = false) {
 function check() { fireEvent.click(screen.getByRole("button", { name: "답안 점검" })); return screen.getByRole("region", { name: "제출 전 답안 점검" }); }
 function submittedBody() { const call = vi.mocked(fetch).mock.calls.find(([url]) => String(url).endsWith("/submit")); return JSON.parse(call![1]!.body as string); }
 
+describe("exam review marks", () => {
+  it("marks distinct repeated occurrences and wraps between them without changing answers or submitting", async () => {
+    await start(true); fireEvent.click(screen.getAllByRole("radio")[0]);
+    const id = sessionStorage.getItem("securitylearning-demo-active-v1")!;
+    const draft = sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`);
+    fireEvent.click(screen.getByRole("button", { name: "나중에 검토" }));
+    fireEvent.click(screen.getByRole("button", { name: "6번 문제로 이동" }));
+    expect(screen.getByRole("button", { name: "나중에 검토" }).getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: "나중에 검토" }));
+    const panel = check(), next = within(panel).getByRole("button", { name: "다음 검토 표시로 이동" });
+    expect(within(panel).getByText("검토 표시 2개")).toBeTruthy();
+    expect(within(panel).getByRole("button", { name: "1번 문제 보기 · 응답 · 검토 표시" }).textContent).toContain("검토");
+    expect(within(panel).getByRole("button", { name: "6번 문제 보기 · 미응답 · 검토 표시" }).textContent).toContain("검토");
+    fireEvent.click(next); expect(screen.getByText("문제 1 / 8")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "나중에 검토" }));
+    fireEvent.click(next); expect(screen.getByText("문제 6 / 8")).toBeTruthy();
+    fireEvent.click(next); expect(screen.getByText("문제 6 / 8")).toBeTruthy();
+    expect(JSON.parse(sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`)!)).toEqual(["item-6"]);
+    expect(sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`)).toBe(draft);
+    expect(fetch).toHaveBeenCalledOnce(); expect(localStorage.getItem("security-learning-state")).toBeNull();
+  });
+  it("restores only current manifest marks after a fresh owned lookup settles", async () => {
+    const view = await start(true), id = sessionStorage.getItem("securitylearning-demo-active-v1")!;
+    sessionStorage.setItem(`securitylearning-demo-marks-v1:${id}`, JSON.stringify(["item-6", "unknown-item", "item-6"]));
+    view.unmount();
+    let resolve!: (response: Response) => void;
+    vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    render(<ExamSession canonicalQuestions={questions()}/>);
+    expect(screen.queryByRole("button", { name: "나중에 검토" })).toBeNull();
+    await act(async () => { resolve(Response.json(store.get(id, owner))); });
+    const panel = check(); expect(within(panel).getByText("검토 표시 1개")).toBeTruthy();
+    fireEvent.click(within(panel).getByRole("button", { name: "다음 검토 표시로 이동" }));
+    expect(screen.getByText("문제 6 / 8")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "나중에 검토" }).getAttribute("aria-pressed")).toBe("true");
+    expect(fetch).toHaveBeenCalledTimes(2); expect(localStorage.getItem("security-learning-state")).toBeNull();
+  });
+  it("keeps denied mark writes usable in memory, blocks pending edits and submits unchanged choices", async () => {
+    await start(); fireEvent.click(screen.getAllByRole("radio")[0]);
+    const id = sessionStorage.getItem("securitylearning-demo-active-v1")!;
+    const original = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function(this: Storage, key, value) {
+      if (this === sessionStorage && key.startsWith("securitylearning-demo-marks-v1:")) throw new DOMException("denied", "SecurityError");
+      original.call(this, key, value);
+    });
+    fireEvent.click(screen.getByRole("button", { name: "나중에 검토" }));
+    expect(screen.getByRole("status").textContent).toContain("새로고침하면 마지막 표시 변경을 잃을 수 있습니다");
+    const panel = check(); expect(within(panel).getByText("검토 표시 1개")).toBeTruthy();
+    let resolve!: (response: Response) => void;
+    vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    const toggle = screen.getByRole("button", { name: "나중에 검토" });
+    expect(toggle).toHaveProperty("disabled", true); fireEvent.click(toggle);
+    expect(within(panel).getByRole("button", { name: "다음 검토 표시로 이동" })).toHaveProperty("disabled", true);
+    expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    const body = submittedBody(); expect(body.answers.map((entry: { choice: number | null }) => entry.choice)).toEqual([0, null, null, null, null]);
+    expect(Object.keys(body).sort()).toEqual(["answers", "assessmentId"]);
+    await act(async () => { resolve(Response.json(store.submit(id, owner, body))); });
+    expect(router.push).toHaveBeenCalledOnce(); expect(sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`)).toBeNull();
+  });
+  it("discards only this attempt's marks and starts the next attempt without old flags", async () => {
+    await start(); const id = sessionStorage.getItem("securitylearning-demo-active-v1")!;
+    sessionStorage.setItem("securitylearning-demo-marks-v1:other-attempt", '["item-2"]');
+    fireEvent.click(screen.getByRole("button", { name: "나중에 검토" }));
+    fireEvent.click(screen.getByRole("button", { name: "이 시도 나가기" }));
+    fireEvent.click(screen.getByRole("button", { name: "답안 지우고 나가기" }));
+    expect(sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`)).toBeNull();
+    expect(sessionStorage.getItem("securitylearning-demo-marks-v1:other-attempt")).toBe('["item-2"]');
+    expect(store.get(id, owner).status).toBe("in-progress");
+    fireEvent.click(screen.getByRole("button", { name: /보안 기초 점검/ })); fireEvent.click(screen.getByRole("button", { name: "데모 시작" }));
+    await screen.findByText("문제 1 / 5"); const panel = check();
+    expect(within(panel).getByText("검토 표시 0개")).toBeTruthy();
+    expect(within(panel).getByRole("button", { name: "다음 검토 표시로 이동" })).toHaveProperty("disabled", true);
+    expect(fetch).toHaveBeenCalledTimes(2); expect(router.push).not.toHaveBeenCalled();
+  });
+  it.each(["{", '["item-1",false]', JSON.stringify(Array(6).fill("item-1"))])("ignores a malformed or over-count saved mark list (%s)", async raw => {
+    const view = await start(), id = sessionStorage.getItem("securitylearning-demo-active-v1")!;
+    sessionStorage.setItem(`securitylearning-demo-marks-v1:${id}`, raw); view.unmount();
+    render(<ExamSession canonicalQuestions={questions()}/>); await screen.findByText("문제 1 / 5");
+    const panel = check(); expect(within(panel).getByText("검토 표시 0개")).toBeTruthy();
+    expect(within(panel).getByRole("button", { name: "다음 검토 표시로 이동" })).toHaveProperty("disabled", true);
+    expect(fetch).toHaveBeenCalledTimes(2); expect(localStorage.getItem("security-learning-state")).toBeNull();
+  });
+});
+
 describe("exam answer check and clearing", () => {
   it("counts choice zero as answered and exposes only response status without grading or learning-state writes", async () => {
     await start();

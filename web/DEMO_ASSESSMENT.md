@@ -323,3 +323,20 @@ ANSWER_CHECK_CASE=unanswered npm run test:assessment-answer-check
 The selector accepts only `all` or `unanswered`; CI requires `all`. Completed local locale/grading matrices were not repeated. No dependencies, server API, ownership/rights checks, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundaries change.
 
 The first combined CI run (#42) exposed one remaining legacy five-item assertion that counted every answer-check button, including the newly added action. The assertion now selects only the numbered item-navigation buttons, preserving the five-item check. This was a test-selector compatibility failure, not a product or authorization defect; the complete three-group answer-check suite was rerun after the correction.
+
+## In-progress exam review marks
+
+The current item offers a **나중에 검토** toggle with a visible check, active styling and `aria-pressed`. The optional answer-check panel shows a mark count and marks on original numbered item controls; marked controls expose the state in both their accessible name and description. **다음 검토 표시로 이동** searches after the current occurrence and wraps. A sole current mark stays selected; no marks disables navigation. Answered and unanswered items can both be marked, and repeated canonical questions remain independent occurrences.
+
+Marks are separate same-tab convenience data under `securitylearning-demo-marks-v1:<attemptId>`. Read them only after the existing successful owned server lookup. Accept at most 2048 characters and a string array no longer than the freshly authorized manifest; normalize duplicates and discard IDs absent from that manifest. Malformed, wrong-typed, excessive or unreadable lists restore no marks. Mark IDs are public item IDs only; marks do not restore question content, authorize attempts, submit, grade, change answers or write learning history. A copied marks record cannot bypass the server's 404 refusal.
+
+Mark writes are best effort. A denied write keeps usable in-memory marks and explicitly warns that the last change may be lost on refresh; an older saved list can return after reload. Successful submission and explicit discard clear only that attempt's marks through the existing convenience cleanup. New attempts start without marks. Toggling and marked-item navigation are disabled during pending submission and respect the synchronous submission lock. No server runtime, ownership/cookie, canonical/rights, DTO V1, dependencies, audio, database or SYNTHETIC/HOLD policy changes.
+
+Focused validation adds seven component cases: four new interaction scenarios were observed failing before implementation (missing action); three malformed/type/count cases add coverage rather than establish a security defect. The directly affected answer-check and restoration files pass **38/38 cases**. Existing locale/grading matrices are not repeated locally. The new real-Production-browser group covers repeated occurrences, keyboard wrap/reload, copied-mark refusal, denied writes, pending controls, exact submitted answers, 320/375/1440px layouts and Axe; its 375px mark-panel screenshot is retained.
+
+```sh
+npm test -- --run tests/demo-answer-check.test.tsx tests/demo-resume.test.tsx
+ANSWER_CHECK_CASE=marks npm run test:assessment-answer-check
+```
+
+The default runner retains all four answer-check groups. Local `unanswered` and `marks` selectors are rejected in CI, as are unknown selectors. Completed local matrices are reused; full current-source CI remains required. No merge, deployment or publication is authorized by these checks.

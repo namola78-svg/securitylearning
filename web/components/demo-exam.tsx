@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import type { Question } from "@/lib/canonical/adapter";
 import { listExams } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
-import { activeDemoId, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { activeDemoId, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoMarks, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoMarks, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { saveDemoResult } from "@/lib/learning-state";
 
 const exams = listExams();
@@ -26,6 +26,8 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const [checking, setChecking] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [draftSaved, setDraftSaved] = useState(true);
+  const [marks, setMarks] = useState<string[]>([]);
+  const [marksSaved, setMarksSaved] = useState(true);
   const checkId = useId();
   const submitting = useRef(false);
   const attemptedTimeout = useRef<string | null>(null);
@@ -58,6 +60,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
           }
           setSelectedId(restored.assessmentId); setAttempt(restored); setAnswers(readDemoAnswers(restored));
           setIndex(readDemoPosition(restored));
+          setMarks(readDemoMarks(restored)); setMarksSaved(true);
         }
       } catch (cause) {
         if (!controller.signal.aborted) setRecoveryError(cause instanceof Error ? cause.message : "데모를 복구하지 못했습니다.");
@@ -93,7 +96,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
         throw new Error("검증된 합성 문항 집합과 데모 구성이 일치하지 않습니다.");
       }
       const old = activeDemoId(); if (old) forgetDemo(old);
-      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setRecoveryError(""); setAttempt(created);
+      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setRecoveryError(""); setAttempt(created);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }
     finally { setBusy(false); }
   }
@@ -128,13 +131,26 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
       if (answers[attempt.items[number].itemId] === undefined) { goToItem(number); return; }
     }
   }
+  function toggleMark() {
+    if (!attempt || busy || submitting.current) return;
+    const itemId = attempt.items[index].itemId;
+    const next = marks.includes(itemId) ? marks.filter(id => id !== itemId) : [...marks, itemId];
+    setMarks(next); setMarksSaved(rememberDemoMarks(attempt.attemptId, next));
+  }
+  function goToNextMarked() {
+    if (!attempt || busy || submitting.current) return;
+    for (let offset = 1; offset <= attempt.items.length; offset++) {
+      const number = (index + offset) % attempt.items.length;
+      if (marks.includes(attempt.items[number].itemId)) { goToItem(number); return; }
+    }
+  }
   function retryRecovery() {
     setRecovering(true); setRecoveryError(""); setError(""); setRecoveryVersion(value => value + 1);
   }
   function discardAttempt() {
     if (!attempt || !leaving || busy || submitting.current) return;
     forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0);
-    setChecking(false); setDraftSaved(true); setError(""); setLeaving(false);
+    setChecking(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setError(""); setLeaving(false);
   }
   const recoveryNotice = recoveryError ? <section className="demo-recovery-notice" aria-labelledby={`${checkId}-recovery-title`}>
     <h2 id={`${checkId}-recovery-title`}>저장된 시도 복구</h2><p role="alert">{recoveryError}</p>
@@ -162,14 +178,17 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     {checking && <section className="exam-answer-check" id={checkId} aria-labelledby={`${checkId}-title`}>
       <h2 id={`${checkId}-title`}>제출 전 답안 점검</h2><p className="muted small">응답 여부를 확인하고 문항으로 이동하세요. 답안은 제출 전까지 바꿀 수 있으며 미응답 문항도 제출할 수 있습니다.</p>
       {unanswered === 0 && <p className="muted small">미응답 문항이 없습니다.</p>}
-      <div className="row-actions"><Button variant="secondary" disabled={busy || unanswered === 0} onClick={goToNextUnanswered}>다음 미응답 문제로 이동</Button></div>
-      <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}`} onClick={() => goToItem(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}</Button>)}</div>
+      <p className="muted small" aria-live="polite" aria-atomic="true">검토 표시 {marks.length}개</p>
+      <p className="sr-only" id={`${checkId}-marked`}>나중에 검토할 문항입니다.</p>
+      <div className="row-actions"><Button variant="secondary" disabled={busy || unanswered === 0} onClick={goToNextUnanswered}>다음 미응답 문제로 이동</Button><Button variant="secondary" disabled={busy || marks.length === 0} onClick={goToNextMarked}>다음 검토 표시로 이동</Button></div>
+      <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-describedby={marks.includes(entry.itemId) ? `${checkId}-marked` : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}${marks.includes(entry.itemId) ? " · 검토 표시" : ""}`} onClick={() => goToItem(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}{marks.includes(entry.itemId) ? " · 검토" : ""}</Button>)}</div>
     </section>}
     <h2 className="question-title">{item.prompt}</h2>
     <fieldset className="options" disabled={busy}><legend className="sr-only">답을 선택하세요</legend>{item.options.map((option, choice) => <label key={choice} className={`option ${answers[item.itemId] === choice ? "selected" : ""}`}>
       <input type="radio" name={item.itemId} checked={answers[item.itemId] === choice} onChange={() => choose(choice)}/><span className="option-index">{String.fromCharCode(65 + choice)}</span><span>{option}</span>
     </label>)}</fieldset>
-    <div className="row-actions"><Button variant="secondary" disabled={busy || answers[item.itemId] === undefined} onClick={clearChoice}>선택 지우기</Button></div>
+    <div className="row-actions"><Button variant="secondary" disabled={busy || answers[item.itemId] === undefined} onClick={clearChoice}>선택 지우기</Button><Button variant={marks.includes(item.itemId) ? "primary" : "secondary"} disabled={busy} aria-pressed={marks.includes(item.itemId)} onClick={toggleMark}>{marks.includes(item.itemId) && <span aria-hidden="true">✓ </span>}나중에 검토</Button></div>
+    {!marksSaved && <p className="muted small" role="status">검토 표시는 이 탭에서 유지됩니다. 새로고침하면 마지막 표시 변경을 잃을 수 있습니다.</p>}
     {!draftSaved && <p className="muted small" role="status">이 탭의 답안은 유지됩니다. 브라우저 저장을 확인할 수 없어 새로고침하면 마지막 변경을 잃을 수 있습니다.</p>}
     <p className="muted small">미응답 문항도 제출할 수 있습니다. {draftSaved ? "새로고침하면 이 탭에 저장된 답안을 복구합니다." : "현재 탭에서 계속 풀거나 답안을 제출할 수 있습니다."}</p>
     <div className="exam-bottom"><div className="question-jump" aria-label="문제 이동">{attempt.items.map((item, number) => <button key={item.itemId} disabled={busy} aria-current={index === number ? "step" : undefined} className={index === number ? "current" : answers[item.itemId] !== undefined ? "answered" : ""} onClick={() => goToItem(number)} aria-label={`${number + 1}번 문제로 이동`}>{number + 1}</button>)}</div>

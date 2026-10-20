@@ -52,6 +52,7 @@ export async function submitDemoAttempt(attempt: DemoAttempt, answers: DemoAnswe
 const activeKey = "securitylearning-demo-active-v1";
 const draftKey = (id: string) => `securitylearning-demo-answers-v1:${id}`;
 const positionKey = (id: string) => `securitylearning-demo-position-v1:${id}`;
+const marksKey = (id: string) => `securitylearning-demo-marks-v1:${id}`;
 export function activeDemoId(): string | null {
   try { return sessionStorage.getItem(activeKey); } catch { return null; }
 }
@@ -63,6 +64,7 @@ export function forgetDemo(attemptId: string) {
     if (sessionStorage.getItem(activeKey) === attemptId) sessionStorage.removeItem(activeKey);
     sessionStorage.removeItem(draftKey(attemptId));
     sessionStorage.removeItem(positionKey(attemptId));
+    sessionStorage.removeItem(marksKey(attemptId));
   } catch { /* Best effort display convenience only. */ }
 }
 export function readDemoAnswers(attempt: DemoAttempt): Record<string, number> {
@@ -89,4 +91,18 @@ export function readDemoPosition(attempt: DemoAttempt): number {
 export function rememberDemoPosition(attemptId: string, itemId: string) {
   try { sessionStorage.setItem(positionKey(attemptId), itemId); }
   catch { /* Navigation remains usable; restoring the position is best effort. */ }
+}
+export function readDemoMarks(attempt: DemoAttempt): string[] {
+  try {
+    const saved = sessionStorage.getItem(marksKey(attempt.attemptId)) ?? "[]";
+    if (saved.length > 2048) return [];
+    const raw: unknown = JSON.parse(saved);
+    if (!Array.isArray(raw) || raw.length > attempt.items.length || raw.some(id => typeof id !== "string")) return [];
+    // Local marks supply no content or authority; normalize against the fresh owned manifest.
+    return attempt.items.filter(item => raw.includes(item.itemId)).map(item => item.itemId);
+  } catch { return []; }
+}
+export function rememberDemoMarks(attemptId: string, itemIds: string[]): boolean {
+  try { sessionStorage.setItem(marksKey(attemptId), JSON.stringify(itemIds)); return true; }
+  catch { return false; }
 }
