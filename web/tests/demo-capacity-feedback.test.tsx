@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ExamSession } from "@/components/demo-exam";
 import { QuizSession } from "@/components/demo-quiz";
+import { withSearchReturn } from "@/lib/search-navigation";
 import { startDemoAttempt, readDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { createDemoAttemptStore } from "@/lib/server/demo-attempt-store";
 import { loadCanonicalUiData } from "@/lib/canonical/adapter";
@@ -64,8 +65,8 @@ describe("capacity recovery actions", () => {
     const notice = await screen.findByRole("region", { name: "새 데모를 잠시 시작할 수 없습니다" });
     expect(document.activeElement).toBe(notice);
     expect(screen.getAllByRole("radio")[0]).toHaveProperty("checked", true);
-    expect(screen.getByRole("link", { name: "저장된 시도 확인" }).getAttribute("href")).toBe("/exams");
-    expect(screen.getByRole("link", { name: "최근 제출 기록 보기" }).getAttribute("href")).toBe("/exams#demo-history-title");
+    expect(screen.getByRole("link", { name: "저장된 시도 확인" }).getAttribute("href")).toBe(withSearchReturn("/exams", searchHref));
+    expect(screen.getByRole("link", { name: "최근 제출 기록 보기" }).getAttribute("href")).toBe(withSearchReturn("/exams", searchHref) + "#demo-history-title");
     expect(new URL(screen.getByRole("link", { name: "관련 개념 보기" }).getAttribute("href")!, "https://example.test").searchParams.get("search")).toBe(searchHref);
     expect(screen.queryByRole("button", { name: "새 문항 시도" })).toBeNull();
     expect(fetch).toHaveBeenCalledOnce(); expect(vi.mocked(fetch).mock.calls[0][0]).toBe(root);

@@ -11,7 +11,27 @@ const maxBodyBytes = 4096;
 // Total body-read deadline, independent of the client's 15-second request timeout.
 const bodyReadTimeoutMs = 10_000;
 const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow", "Vary": "Cookie" };
-function reply(value: unknown, status = 200) { return NextResponse.json(value, { status, headers }); }
+function reply(value: unknown, status = 200) {
+  const response = NextResponse.json(value, { status, headers });
+  const reader = response.body!.getReader();
+  // Next 16.4's writer can await `finish` after a backpressured, already-closed
+  // JSON source loses its connection. Defer EOF until the next downstream read
+  // so abort can cancel the open source instead of entering that close race.
+  const body = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const { done, value } = await reader.read();
+        if (done) { reader.releaseLock(); controller.close(); }
+        else controller.enqueue(value);
+      } catch (error) { reader.releaseLock(); controller.error(error); }
+    },
+    async cancel(reason) {
+      try { await reader.cancel(reason); }
+      finally { reader.releaseLock(); }
+    },
+  }, { highWaterMark: 0 });
+  return new NextResponse(body, { status, headers: response.headers });
+}
 function failure(error: unknown) {
   const response = error instanceof DemoError ? reply({ error: error.code }, error.status) : reply({ error: "DEMO_UNAVAILABLE" }, 503);
   // Public creation feedback without requiring clients to consume an error body.

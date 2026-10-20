@@ -86,6 +86,27 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+      - name: Production response transmission lifecycle (loopback)
+        run: node scripts/verify-demo-response-lifecycle.mjs
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development response transmission lifecycle (loopback)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/verify-demo-response-lifecycle.mjs
+        env:
+          HTTP_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain response transmission lifecycle evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: response-lifecycle-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/response-lifecycle/
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Production HTTP regression (loopback)
         run: npm run test:http
         env:
@@ -165,6 +186,20 @@ jobs:
       - name: Development course and concept search (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: npm run test:search-browser
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production search-origin quiz recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/verify-search-quiz-recovery.mjs
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development search-origin quiz recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/verify-search-quiz-recovery.mjs
         env:
           BROWSER_MODE: development
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -306,5 +341,14 @@ jobs:
         with:
           name: learning-search-${{ github.event.pull_request.head.sha }}
           path: web/test-results/learning-search-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain search-origin quiz recovery evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: search-quiz-recovery-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/search-quiz-recovery-browser/
           retention-days: 7
           if-no-files-found: warn

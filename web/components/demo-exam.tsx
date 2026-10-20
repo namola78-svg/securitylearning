@@ -9,10 +9,11 @@ import type { Question } from "@/lib/canonical/adapter";
 import { listExams } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
 import { activeDemoId, DemoCapacityError, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoMarks, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoMarks, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { withSearchReturn } from "@/lib/search-navigation";
 import { saveDemoResult } from "@/lib/learning-state";
 
 const exams = listExams();
-export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readonly Question[] }) {
+export function ExamSession({ canonicalQuestions, searchHref }: { canonicalQuestions: readonly Question[]; searchHref?: string }) {
   const router = useRouter();
   const [selectedId, setSelectedId] = useState("");
   const [attempt, setAttempt] = useState<DemoAttempt | null>(null);
@@ -38,6 +39,8 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const leaveTrigger = useRef<HTMLButtonElement | null>(null);
   const submitNotice = useRef<HTMLElement | null>(null);
   const submitTrigger = useRef<HTMLButtonElement | null>(null);
+  const questionTitle = useRef<HTMLHeadingElement | null>(null);
+  const focusReview = useRef(false);
   const chooserTitle = useRef<HTMLHeadingElement | null>(null);
   const selected = exams.find(exam => exam.id === selectedId);
 
@@ -48,10 +51,17 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     }
   }, [leaving, attempt]);
   useEffect(() => { if (confirming) submitNotice.current?.focus(); }, [confirming]);
+  useEffect(() => {
+    if (!confirming && focusReview.current) {
+      focusReview.current = false;
+      questionTitle.current?.focus({ preventScroll: true });
+      questionTitle.current?.scrollIntoView?.({ block: "center", behavior: "instant" });
+    }
+  }, [confirming, checking, index]);
 
   function showResult(result: DemoResult) {
     saveDemoResult(result); forgetDemo(result.attemptId);
-    router.push(`/exams/results/${result.attemptId}`);
+    router.push(withSearchReturn(`/exams/results/${result.attemptId}`, searchHref));
   }
   useEffect(() => {
     const id = activeDemoId();
@@ -62,7 +72,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
           const restored = await readDemoAttempt(id, controller.signal);
           if (controller.signal.aborted) return;
           if (restored.status === "submitted") {
-            saveDemoResult(restored); forgetDemo(id); router.replace(`/exams/results/${id}`); return;
+            saveDemoResult(restored); forgetDemo(id); router.replace(withSearchReturn(`/exams/results/${id}`, searchHref)); return;
           }
           setSelectedId(restored.assessmentId); setAttempt(restored); setAnswers(readDemoAnswers(restored));
           setIndex(readDemoPosition(restored));
@@ -74,7 +84,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     }
     void recover();
     return () => controller.abort();
-  }, [router, recoveryVersion]);
+  }, [router, recoveryVersion, searchHref]);
   useEffect(() => {
     if (!attempt) return;
     function tick() {
@@ -155,6 +165,13 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
       if (marks.includes(attempt.items[number].itemId)) { goToItem(number); return; }
     }
   }
+  function returnToReview(target: "unanswered" | "marked") {
+    if (!attempt || !confirming || busy || submitting.current) return;
+    if (!attempt.items.some(item => target === "unanswered" ? answers[item.itemId] === undefined : marks.includes(item.itemId))) return;
+    focusReview.current = true;
+    if (target === "unanswered") goToNextUnanswered(); else goToNextMarked();
+    setChecking(true); setConfirming(false);
+  }
   function retryRecovery() {
     setRecovering(true); setRecoveryError(""); setError(""); setCapacityReached(false); setRecoveryVersion(value => value + 1);
   }
@@ -168,8 +185,8 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     <Button variant="secondary" onClick={retryRecovery}>저장된 시도 다시 확인</Button>
     <p className="muted small">기존 답안을 이어가려면 다시 확인하세요. 새 데모는 빈 답안으로 시작합니다.</p>
   </section> : null;
-  const alert = capacityReached ? <DemoCapacityNotice onResume={recoveryError ? retryRecovery : undefined} historyHref="#demo-history-title" showSavedLink={false}/>
-    : error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
+  const alert = capacityReached ? <DemoCapacityNotice onResume={recoveryError ? retryRecovery : undefined} historyHref="#demo-history-title" showSavedLink={false} searchHref={searchHref}/>
+    : error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={withSearchReturn(`/exams/results/${attempt.attemptId}`, searchHref)}>서버의 제출 결과 확인</Link></p>}</div> : null;
   if (recovering) return <p>이 탭의 데모 기록을 확인하고 있습니다…</p>;
   if (!selectedId) return <div className="exam-picker">{recoveryNotice}{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2 ref={chooserTitle} tabIndex={-1}>연습 유형을 선택하세요</h2>
     <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); setCapacityReached(false); }}>
@@ -195,6 +212,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
         if (busy || submitting.current) return;
         setConfirming(false); submitTrigger.current?.focus();
       }}>답안 다시 확인</Button><Button disabled={busy} onClick={submit}>제출하고 결과 보기</Button></div>
+      <div className="row-actions"><Button variant="secondary" disabled={busy || unanswered === 0} onClick={() => returnToReview("unanswered")}>미응답 문항 확인</Button><Button variant="secondary" disabled={busy || marks.length === 0} onClick={() => returnToReview("marked")}>검토 표시 문항 확인</Button></div>
     </section>}
     {checking && <section className="exam-answer-check" id={checkId} aria-labelledby={`${checkId}-title`}>
       <h2 id={`${checkId}-title`}>제출 전 답안 점검</h2><p className="muted small">응답 여부를 확인하고 문항으로 이동하세요. 답안은 제출 전까지 바꿀 수 있으며 미응답 문항도 제출할 수 있습니다.</p>
@@ -204,7 +222,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
       <div className="row-actions"><Button variant="secondary" disabled={busy || unanswered === 0} onClick={goToNextUnanswered}>다음 미응답 문제로 이동</Button><Button variant="secondary" disabled={busy || marks.length === 0} onClick={goToNextMarked}>다음 검토 표시로 이동</Button></div>
       <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-describedby={marks.includes(entry.itemId) ? `${checkId}-marked` : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}${marks.includes(entry.itemId) ? " · 검토 표시" : ""}`} onClick={() => goToItem(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}{marks.includes(entry.itemId) ? " · 검토" : ""}</Button>)}</div>
     </section>}
-    <h2 className="question-title">{item.prompt}</h2>
+    <h2 className="question-title" ref={questionTitle} tabIndex={-1}>{item.prompt}</h2>
     <fieldset className="options" disabled={busy}><legend className="sr-only">답을 선택하세요</legend>{item.options.map((option, choice) => <label key={choice} className={`option ${answers[item.itemId] === choice ? "selected" : ""}`}>
       <input type="radio" name={item.itemId} checked={answers[item.itemId] === choice} onChange={() => choose(choice)}/><span className="option-index">{String.fromCharCode(65 + choice)}</span><span>{option}</span>
     </label>)}</fieldset>

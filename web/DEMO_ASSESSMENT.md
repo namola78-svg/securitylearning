@@ -382,3 +382,56 @@ RESUME_CASE=submission npm run test:assessment-resume
 ```
 
 Default CI retains all seven restoration/confirmation groups; local selectors are rejected in CI and unknown selectors fail. Only the two new browser groups ran locally; completed locale/grading matrices were not repeated. Changed-file ESLint, TypeScript and Webpack Production build pass. No server API, ownership/cookie, current rights/canonical DTO V1, capacity, dependencies, database, audio or SYNTHETIC/HOLD policy changes; no merge, deployment or publication. The parallel capacity-refusal feedback and history-focus follow-up are preserved.
+
+## Return from submission confirmation to unfinished review
+
+The submission summary now offers **미응답 문항 확인** and **검토 표시 문항 확인** after the existing cancel/submit actions. Each closes confirmation, opens the optional answer-check panel and moves to the next matching occurrence after the current one, wrapping in original exam order. A sole current target stays selected. No matching item disables the action. Choice zero remains answered; repeated canonical questions keep independent occurrence IDs.
+
+After the committed item change, focus moves to the question heading and the heading scrolls to the center, clear of sticky navigation. The pending-focus intent is consumed once, including when the index and open check panel do not change, so later answer/timer renders do not steal focus. Existing ordinary cancel behavior still returns focus to its invoking submit button.
+
+These return actions change only the public saved cursor and local view state; they preserve the exact answers/marks and make no API request, submission, grading or learning-history write. Position storage remains best effort. Both actions use the existing synchronous pending-submission lock and are disabled during manual or automatic submission. The original countdown continues; server grading, immutable results, ownership/cookies, current canonical/rights gates and SYNTHETIC/HOLD remain unchanged.
+
+Four new interaction regressions were observed failing on the previous source because these actions did not exist. The directly affected restoration and answer-check files pass **47/47 cases**, covering zero choice/repeated occurrences, mark wraparound, empty targets, the sole current target with unchanged index/panel, focus and pending exclusion with exact submitted answers. This adds learner navigation rather than establishing an authorization defect.
+
+One new Production browser group passed locally on Chromium 153.0.8010.0: an actual eight-item owned attempt returns from the summary to unanswered/repeated marked occurrences with keyboard focus, verifies the heading clears sticky navigation, keeps exact drafts/marks and creates no history until submission. Empty/sole-current targets and a held real submission retain the same answer vector. Keyboard, 320/375/1440px and Axe pass; the 375px summary-actions and returned-question screenshots were visually checked. Existing timer-pending coverage also checks the two new actions remain disabled.
+
+```sh
+npm test -- --run tests/demo-resume.test.tsx tests/demo-answer-check.test.tsx
+RESUME_CASE=review npm run test:assessment-resume
+```
+
+Default CI retains all eight restoration/confirmation/review groups and rejects filtered or unknown selection. Only the new browser group ran locally; completed locale/grading matrices were not repeated. Changed-file ESLint, TypeScript and Webpack Production build pass. No dependency, database, audio, server API or release-boundary changes; no merge, deployment or publication.
+
+## Response transmission lifecycle follow-up
+
+The assessment APIs return finite JSON, not an application-managed long-lived stream. The installed Next 16.4.0 `send-response` / `pipe-readable` implementation normally propagates an unfinished ServerResponse close to an AbortController, cancels an open source, removes its drain listener and releases the pipe's reader lock. A successful Node `finish` means the response was handed to the operating system, not that the client received or parsed it ([Node 24.19 HTTP reference](https://nodejs.org/download/release/v24.19.0/docs/api/http.html#event-finish_2)).
+
+A narrower closed-source/backpressure race was reproduced locally on Node 24.19.0 / Next 16.4.0. With the original JSON response, a test-only writer sends a real 64-byte prefix and reports backpressure without completing the body. Cancelling the fetch closes the socket, but the actual Next handler did not return within five seconds. An independent control using the unmodified Next pipe and one already-closed 8 MiB chunk reproduces a non-returning pipe and retained reader lock under **natural TCP backpressure**, without the artificial gate. An otherwise equivalent open source cancels and unlocks. This isolates a response-pipe boundary; it does not demonstrate a denial-of-service exploit, natural stalling of the small demo payload, or hosted/load behavior.
+
+The application workaround is confined to `reply()`: preserve NextResponse.json serialization, status and headers, but expose its bytes through a zero-prefetch ReadableStream. It forwards EOF only when the downstream requests another read, after the previous write can complete. Abort can therefore cancel an open source instead of racing the framework writer's finish wait. Completion and cancellation release the inner reader. This does not modify Next/Node, install dependencies, add product routes, undo committed submissions, or impose a response-write deadline.
+
+`scripts/verify-demo-response-lifecycle.mjs` runs eight focused groups against an owned test-only custom Next server in each mode:
+
+| Boundary | Required observation before harness teardown |
+| --- | --- |
+| Normal owned JSON GET | Complete JSON, finish, handler return, no drain listener |
+| Owned GET / fetch abort during a gated prefix | Incomplete read rejects; unfinished close and handler return |
+| Submitted POST / TCP reset during a gated prefix | Handler returns; committed result remains readable by owned GET, no second POST |
+| Normal finite control stream | No cancellation, complete byte count, unlocked reader |
+| Pending source read / TCP reset | Exactly one cancellation, unlocked reader, pipe return |
+| Response reader.cancel() | Cancellation reaches server transport and source, pipe returns |
+| Paused peer / natural backpressure / reset | Source pulls stop, then cancellation unlocks the pipe |
+| Paused peer / resume | Pulling resumes and the bounded 16 MiB control completes normally |
+
+Both modes passed **8/8** locally after the workaround. Production interrupted paths returned in 1–5ms; Development in 2–11ms. The actual demo prefix cases failed before the workaround and passed afterward. Open control sources cancelled once; all settled cases had zero response drain listeners, and control readers unlocked. Natural-backpressure fixtures stopped around 62–63 source pulls, remained stable for an additional 250ms, then resumed or cancelled as requested. These are loopback observations, not universal buffer sizes or latency guarantees. The fixture has a 256 × 64 KiB ceiling; the harness owns and closes all its sockets/processes. It retains source/framework hashes, runtime versions, transport finish/close and handler/pipe events, without response bodies or capability cookies. Local checkout history is a source snapshot; source hashes identify the tested files, while CI records the submitted HEAD and real merge checkout.
+
+```sh
+npm run build -- --webpack
+node scripts/verify-demo-response-lifecycle.mjs
+HTTP_MODE=development node scripts/verify-demo-response-lifecycle.mjs
+# Optional independent framework reproducer; EXPECTED TO FAIL on the observed
+# Next 16.4.0 / Node 24.19.0 combination. Never part of the passing CI matrix.
+node scripts/verify-demo-response-lifecycle.mjs --framework-control
+```
+
+The optional control deliberately bypasses the app workaround and writes `framework-control-production.json`; the observed snapshot after the five-second deadline has closed=true, finished=false, returned=false and locked=true. The passing app reports are `production.json` and `development.json` under `web/test-results/response-lifecycle/`. CI runs both eight-group app suites and retains their evidence for seven days. Existing grading/ownership tests are reused, with no duplicate grading or permission matrix. The 4096-byte input limit, ten-second input-read deadline, Origin, attempt ownership, immutable results, quota/expiry and SYNTHETIC/HOLD policies remain unchanged. A connected slow receiver can still apply backpressure; this follow-up does not claim a total response lifetime, heap/GC bound, reverse-proxy behavior or a framework-wide fix. Draft/no-merge/no-public-deployment boundaries remain.
