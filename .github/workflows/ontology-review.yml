@@ -35,5 +35,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Check actual Q-net review data (read only)
         run: python scripts/qnet_review_validation.py
+      - name: Check C12 B18 supplement against preserved bundle (read only)
+        run: python scripts/qnet_supplement_validation.py
       - name: Run review, synthetic ontology and DTO V1 regressions
         run: python -m unittest discover -s tests -v

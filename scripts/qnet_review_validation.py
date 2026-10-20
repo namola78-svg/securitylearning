@@ -163,9 +163,13 @@ def _invalid_constant(value: str) -> None:
     raise ValueError('NON_FINITE_JSON_NUMBER: ' + value)
 
 
-def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=_unique_object,
+def parse_json(text: str) -> Any:
+    return json.loads(text, object_pairs_hook=_unique_object,
                       parse_constant=_invalid_constant)
+
+
+def load_json(path: Path) -> Any:
+    return parse_json(path.read_text(encoding='utf-8'))
 
 
 def _digest(value: Any) -> str:

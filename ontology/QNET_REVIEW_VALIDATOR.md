@@ -11,6 +11,7 @@ From the repository root, with Python 3.11 or later (standard library only):
 
 ```sh
 python scripts/qnet_review_validation.py
+python scripts/qnet_supplement_validation.py
 python -m unittest discover -s tests -v
 ```
 
@@ -93,3 +94,36 @@ raw-number errors, promoted states, fabricated approvals, write counters, rights
 changes, adopted alternatives, malformed shapes/JSON and CLI exit codes. Positive
 cases permit editorial definition changes and record reordering. Tests assert the
 validator leaves input objects and files unchanged.
+
+## C12 / B18 evidence supplement
+
+The companion checker validates the separate
+`QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.json` added in PR #3 at
+`018766228564f7b2eb1d989a8c8f08ad8e37f1ff`. The original bundle and its 17
+technical references are unchanged; B18 remains a supplement-local reference.
+
+Run `python scripts/qnet_supplement_validation.py` from any directory. It accepts
+an optional supplement path and `--bundle <path>` for isolated candidate checks;
+it never follows the path claimed inside the supplement. Exit codes are the same
+0/1/2 convention as the core checker. CI runs both checkers and all regressions.
+
+- The supplied bundle is read once. Its actual bytes must have the pinned Git
+  blob ID (`sha1` over the Git blob header and bytes), and must also pass the core
+  validator. `originalBundleUnchanged=true` is checked, not trusted as evidence.
+- Baseline repository, commit, path, blob, C12 ID, draft revision and preserved
+  definition must agree. M12/M22 must retain their exact edition and raw locator;
+  no other mapping can substitute for them. SC01–SC03 are unique and remain bound
+  to the recorded DESCRIPTION / ARGUMENTS / COMMAND EXECUTION sections.
+- B18's Ubuntu source role, URLs, displayed package version and inspected sections
+  are separate from GNU B10 and Q-net. The unverified GNU/POSIX retry history stays
+  preserved. No independent file hash is invented for a retrieved web excerpt.
+- The finding stays an explanatory value, not a lifecycle state. No definition
+  adoption, expert approval, rights permission, official mapping, new Q-net source
+  or canonical write is allowed. Source copyright observations do not establish
+  a verified rights holder or license assessment. UNKNOWN/HOLD remains in force.
+
+The supplemental validator reuses the core raw-locator schema, closed-object
+builders, strict JSON parser and identifier/reference helpers. It does not fetch
+Ubuntu/GNU/POSIX bodies or independently repeat the source author's observations.
+Editorial explanations remain editable; fixed source identities and boundaries
+require a separately reviewed contract change.

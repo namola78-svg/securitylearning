@@ -632,5 +632,63 @@
   "bundleProvenance": {
     "createdOn": "2026-10-20",
     "snapshotCommit": "c050514e2547adbf71bc4c613c31152e03eec3bb"
+  },
+  "definitionSupplement": {
+    "sourceCommit": "018766228564f7b2eb1d989a8c8f08ad8e37f1ff",
+    "baseline": {
+      "repository": "namola78-svg/securitylearning",
+      "commit": "5d647589c5089d4bff01baac141f67fec9ee45a1",
+      "bundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.json",
+      "bundleBlobSha": "7dec2d2a4ea4c0e03d505befe46249994815b4e0",
+      "candidateRef": "C12",
+      "definitionRevision": "draft-1"
+    },
+    "checkedOn": "2026-10-20",
+    "technicalReferenceIdentity": {
+      "supplementLocalReferenceId": "B18",
+      "title": "Ubuntu Noble bash(1): GNU Bourne-Again SHell",
+      "requestedUrl": "https://manpages.ubuntu.com/manpages/noble/en/man1/bash.1.html",
+      "resolvedUrl": "https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html",
+      "sourceRole": "UPSTREAM_MANPAGE_DISTRIBUTED_BY_UBUNTU",
+      "packageName": "bash",
+      "packageVersionDisplayed": "5.2.21-2ubuntu4",
+      "distributionSeries": "Ubuntu 24.04 LTS (noble)",
+      "inspectionStatus": "BODY_EXCERPT_READ",
+      "sectionsRead": [
+        "DESCRIPTION",
+        "ARGUMENTS",
+        "COMMAND EXECUTION"
+      ],
+      "acquisitionMode": "WEB_TEXT_RETRIEVAL",
+      "fileSha256": null
+    },
+    "clausePinpoints": {
+      "SC01": "DESCRIPTION",
+      "SC02": "ARGUMENTS",
+      "SC03": "COMMAND EXECUTION"
+    },
+    "retrievalHistory": {
+      "earlierB10Status": "SEARCH_SNIPPET_ONLY_BODY_UNVERIFIED",
+      "earlierB10StatusPreserved": true,
+      "currentRetries": [
+        {
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html",
+          "result": "FETCH_TIMEOUT_NO_BODY"
+        },
+        {
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html",
+          "result": "HTTP_403_NO_BODY"
+        },
+        {
+          "url": "https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html",
+          "result": "FETCH_FAILED_NO_BODY"
+        }
+      ]
+    },
+    "copyrightNoticeObservation": {
+      "section": "COPYRIGHT",
+      "namedOrganization": "Free Software Foundation, Inc.",
+      "displayedYearRange": "1989–2022"
+    }
   }
 }
