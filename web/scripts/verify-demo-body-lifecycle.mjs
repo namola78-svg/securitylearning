@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash, randomUUID } from "node:crypto";
 import { fork, spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { connect } from "node:net";
@@ -6,7 +7,7 @@ import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { stripVTControlCharacters } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const self = fileURLToPath(import.meta.url);
 const webDir = fileURLToPath(new URL("../", import.meta.url));
@@ -54,7 +55,7 @@ if (process.argv.includes("--server")) {
   const events = [];
   child.on("message", message => events.push({ ...message, observedAt: Date.now() }));
   const sockets = new Set();
-  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, sourceHead: process.env.SOURCE_HEAD ?? null, checkoutHead: spawnSync("git", ["rev-parse", "HEAD"], { cwd: webDir, encoding: "utf8" }).stdout?.trim(), cases: [], startedAt: new Date().toISOString() };
+  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, sourceHead: process.env.SOURCE_HEAD ?? null, checkoutHead: spawnSync("git", ["rev-parse", "HEAD"], { cwd: webDir, encoding: "utf8" }).stdout?.trim(), probeSourceSha256: createHash("sha256").update(await readFile(self)).digest("hex"), runId: process.env.GITHUB_RUN_ID ?? null, runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null, cases: [], startedAt: new Date().toISOString() };
   async function waitFor(predicate, milliseconds = 5000) {
     const end = Date.now() + milliseconds;
     while (!predicate()) { if (startupError) throw startupError; assert.equal(child.exitCode, null, log); assert.ok(Date.now() < end, `event deadline exceeded: ${JSON.stringify(events)}\n${log}`); await delay(20); }
@@ -128,9 +129,45 @@ if (process.argv.includes("--server")) {
       await waitFor(() => events.some(event => event.id === "fetch-abort" && event.event === "returned"));
       report.cases.push({ id: "fetch-abort", events: events.filter(event => event.id === "fetch-abort") });
     }
-    const healthy = await fetch(base + root, { method: "POST", headers: { origin: base, "content-type": "application/json" }, body: '{"assessmentId":"quiz-q-1"}', signal: AbortSignal.timeout(5000) });
+    // A query marker is observable in both the client URL and the standard Next dev log.
+    // It contains no session, account, answer or result data.
+    const requestId = randomUUID();
+    const healthyUrl = new URL(root, base);
+    healthyUrl.searchParams.set("lifecycle_probe", requestId);
+    const healthyResult = { id: "healthy-after", requestId, requestUrl: healthyUrl.toString(), startedAt: Date.now(), status: null, responseUrl: null, receivedAt: null };
+    report.cases.push(healthyResult);
+    const correlation = report.clientLogCorrelation = { required: cli && mode === "development", requestId, clientStatus: null, status: cli && mode === "development" ? "PENDING" : "NOT_OBSERVED", logMatches: [] };
+    const healthy = await fetch(healthyUrl, { method: "POST", headers: { origin: base, "content-type": "application/json", "x-lifecycle-id": requestId }, body: '{"assessmentId":"quiz-q-1"}', redirect: "error", signal: AbortSignal.timeout(5000) });
+    Object.assign(healthyResult, { status: healthy.status, responseUrl: healthy.url, receivedAt: Date.now() });
+    correlation.clientStatus = healthy.status;
     await healthy.text();
-    assert.equal(healthy.status, 201); report.cases.push({ id: "healthy-after", status: healthy.status });
+    assert.equal(healthy.status, 201);
+    assert.equal(new URL(healthy.url).searchParams.get("lifecycle_probe"), requestId);
+    if (correlation.required) {
+      const requestPath = healthyUrl.pathname + healthyUrl.search;
+      const escapedPath = requestPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const logPattern = new RegExp(`^\\s*POST ${escapedPath} (\\d{3})(?:\\s|$)`);
+      const findLogMatches = () => stripVTControlCharacters(log).split("\n").flatMap(line => {
+        const match = logPattern.exec(line);
+        return match ? [{ line, status: Number(match[1]) }] : [];
+      });
+      try {
+        await waitFor(() => findLogMatches().length > 0);
+      } catch (error) {
+        correlation.status = "MISSING_LOG";
+        correlation.logMatches = findLogMatches();
+        throw error;
+      }
+      correlation.logMatches = findLogMatches();
+      if (correlation.logMatches.length !== 1) {
+        correlation.status = "AMBIGUOUS_LOG";
+        assert.equal(correlation.logMatches.length, 1, JSON.stringify(correlation));
+      }
+      const loggedStatus = correlation.logMatches[0].status;
+      correlation.status = loggedStatus === healthy.status ? "MATCH" : "MISMATCH";
+      // A diagnostic disagreement must remain a failing measurement with both values retained.
+      assert.equal(loggedStatus, healthy.status, `Correlated client/log status disagreement: ${JSON.stringify(correlation)}`);
+    }
     // Demonstrate Node's independent HTTP request timeout with shortened test-only values; do not wait five minutes or change the app's server configuration.
     if (!cli) {
       const nodeServer = createServer({ requestTimeout: 200, headersTimeout: 200, connectionsCheckingInterval: 20 }, req => { req.on("error", () => {}); req.resume(); });
