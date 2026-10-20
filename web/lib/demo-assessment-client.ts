@@ -28,6 +28,8 @@ export async function demoRequest<T>(path: string, body?: unknown, signal?: Abor
   } finally {
     clearTimeout(timeout);
     signal?.removeEventListener("abort", abort);
+    // Release unread error bodies too; clearing the timer alone leaves fetch active.
+    controller.abort();
   }
 }
 export const startDemoAttempt = (assessmentId: string) => demoRequest<DemoAttempt>("", { assessmentId });
