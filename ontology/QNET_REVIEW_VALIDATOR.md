@@ -131,7 +131,7 @@ require a separately reviewed contract change.
 
 ## Unfilled human-review worksheet
 
-`python scripts/qnet_worksheet_validation.py` validates the worksheet introduced
+`python scripts/qnet_worksheet_validation.py <unfilled.json> --mode empty` validates the unfilled worksheet introduced
 at PR #3 source snapshot `652decdb5d7f37dbd7fffba15565fd50af20279d`. It accepts an
 optional worksheet path, `--bundle <path>` and `--supplement <path>`; paths asserted
 inside the worksheet are metadata and are never followed. The core and supplement
@@ -159,6 +159,46 @@ template gate by setting a completion counter.
   completion/approval/write/adoption counts zero, publication HOLD and release/
   merge/production request flags false. Vocabulary options are not lifecycle states.
 
-The worksheet reuses strict JSON parsing, schemas, locator grammar and identifier
+The pending template gate reuses strict JSON parsing, schemas, locator grammar and identifier
 checks. Editorial instructions and priority explanations remain editable; baseline
 copies and pending decision boundaries are fixed. Exit codes remain 0/1/2.
+
+## AI-delegated recommendations
+
+The default worksheet CLI now checks the AI-delegated records in PR #3 snapshot
+`17d7a52efa6f9be28141d24c6d9fd102466868e2`. The existing pending-template API remains
+strict. `--mode empty` rejects records containing delegated annotations; default
+delegated mode rejects an unfilled template or missing assignment. No mode silently
+drops annotations to manufacture a passing result.
+
+The user-designated name is 이기영. This is a self-declared reviewer assignment;
+the recorded author is Codex AI and method is AI_DELEGATED_BY_NAMED_REVIEWER.
+Every one of 62 meaning and 20 rights recommendations requires this identity,
+recording date, reason and correctly scoped evidence. Those records do not assert
+personal human inspection, canonical approval or reuse permission.
+
+The complete annotation schema is validated **before** a copy is projected onto
+the unchanged pending-template validator. Only the declared editorial extensions
+are removed in that copy. Unknown root/row/annotation fields fail; direct human
+fields, final IDs, write counters, core mapping states and permission fields remain
+subject to the original strict checks. The input is never modified.
+
+Evidence references distinguish technical B IDs (including supplement-local B18),
+the current mapping's source/locator, the current relation, exact preparation refs,
+and each rights subject's URL. Recommended match kind must agree with the proposed
+recommendation/deferral; relation direction/type must match the core contract.
+Boundary option refs must belong to that boundary and cannot be both recommended
+and deferred. Recommendation completion counts stay 62/20 while personal human
+attestations, canonical approvals, promotions and reuse authorizations stay zero.
+
+The recorded BR01-split-draft-2 preparation and its three row bindings are pinned
+by type-sensitive fingerprints, preserving narrowed scope, evidence and unadopted
+status. Editing that preparation requires a separate contract review; it is not
+regenerated from the candidate being validated. Rationale prose can evolve while
+identity, source links and approval boundaries remain intact.
+
+Tests cover forged author/attestation/approval flags across all 82 annotations,
+cross-row or missing evidence, removed assignments, option inconsistencies,
+preparation changes and attempted projection bypasses. A passing check verifies
+internal consistency and preserved boundaries; it does not endorse the semantic
+judgments, authenticate the named reviewer or grant rights.

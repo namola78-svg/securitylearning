@@ -234,16 +234,28 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('path', nargs='?', type=Path, default=DEFAULT_WORKSHEET)
     parser.add_argument('--bundle', type=Path, default=DEFAULT_INPUT)
     parser.add_argument('--supplement', type=Path, default=DEFAULT_SUPPLEMENT)
+    parser.add_argument('--mode', choices=('empty', 'delegated'), default='delegated',
+                        help='Validate pending template or AI-delegated recommendations (default).')
     args = parser.parse_args(argv)
     try:
-        errors = validate_worksheet(load_json(args.path), args.bundle, args.supplement)
+        if args.mode == 'delegated':
+            try:
+                from .qnet_delegated_validation import validate_delegated
+            except ImportError:
+                from qnet_delegated_validation import validate_delegated
+            errors = validate_delegated(load_json(args.path), args.bundle, args.supplement)
+        else:
+            errors = validate_worksheet(load_json(args.path), args.bundle, args.supplement)
     except (OSError, ValueError, RecursionError) as exc:
         print(f'QNET_WORKSHEET_INVALID_INPUT: {exc}', file=sys.stderr)
         return 2
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1
-    print('QNET_EMPTY_WORKSHEET_VALID: meaning=62 rights=20 humanDecisions=0; publication=HOLD; officialMappingsCreated=0')
+    if args.mode == 'delegated':
+        print('QNET_DELEGATED_WORKSHEET_VALID: meaning=62 rights=20; personalHumanAttestations=0; canonicalApprovals=0; publication=HOLD')
+    else:
+        print('QNET_EMPTY_WORKSHEET_VALID: meaning=62 rights=20 humanDecisions=0; publication=HOLD; officialMappingsCreated=0')
     return 0
 
 

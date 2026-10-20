@@ -12,13 +12,14 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from qnet_review_validation import DEFAULT_INPUT, load_json
 from qnet_supplement_validation import DEFAULT_SUPPLEMENT
 from qnet_worksheet_validation import DEFAULT_WORKSHEET, validate_worksheet
+from qnet_delegated_validation import pending_view
 
 FIELDS = ('conceptReviewItems', 'mappingReviewItems', 'relationReviewItems', 'boundaryReviewItems', 'rightsReviewItems')
 
 
 class QnetWorksheetTests(unittest.TestCase):
     def setUp(self):
-        self.original = load_json(DEFAULT_WORKSHEET)
+        self.original = pending_view(load_json(DEFAULT_WORKSHEET))
         self.data = copy.deepcopy(self.original)
 
     def deny(self, fragment=None, **paths):
@@ -228,14 +229,14 @@ class QnetWorksheetTests(unittest.TestCase):
             path = Path(directory) / 'worksheet.json'
             for value, expected in ((self.original, 0), ({**self.original, 'canonicalWrites': 1}, 1)):
                 path.write_text(json.dumps(value), encoding='utf-8')
-                result = subprocess.run([sys.executable, script, str(path)], cwd=directory, capture_output=True, text=True)
+                result = subprocess.run([sys.executable, script, str(path), '--mode', 'empty'], cwd=directory, capture_output=True, text=True)
                 self.assertEqual(result.returncode, expected, result.stderr)
             for raw in ('{broken', '{"x":NaN}', '{"x":0,"x":1}'):
                 path.write_text(raw, encoding='utf-8')
-                result = subprocess.run([sys.executable, script, str(path)], capture_output=True, text=True)
+                result = subprocess.run([sys.executable, script, str(path), '--mode', 'empty'], capture_output=True, text=True)
                 self.assertEqual(result.returncode, 2)
             path.write_text(json.dumps(self.original), encoding='utf-8')
-            result = subprocess.run([sys.executable, script, str(path), '--bundle', str(path) + '.missing'], capture_output=True, text=True)
+            result = subprocess.run([sys.executable, script, str(path), '--mode', 'empty', '--bundle', str(path) + '.missing'], capture_output=True, text=True)
             self.assertEqual(result.returncode, 2)
             self.assertNotIn('Traceback', result.stderr)
 
