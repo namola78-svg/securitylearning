@@ -382,6 +382,63 @@ do not retrieve the retained PDF, download sources, add PDF/images to Git, or wr
 runtime/canonical data. Deliberate historical corrections require separate
 contract review. All UNKNOWN/HOLD and zero approval/promotion boundaries remain.
 
+## Pinned C12 current-context transition — 2026-10-21
+
+`python scripts/qnet_c12_current_context_validation.py /path/to/source-root`
+checks recorded POSIX supplementation, C12 draft-2 and M12/M22's later Q-net
+body comparison. CI reads five JSON files from PR #3 commit
+`c56250b7d45c949d9a0194cbc68cb834a7f13c5f`, running only this PR's checker code.
+The existing C11 context step uses the same checkout; its four input blobs are
+unchanged from the previous pin. No source branch is followed dynamically.
+
+The new gate reuses the historical C12 supplement validator and the existing C11
+current-context guards. The original core, worksheet, C11 and all historical
+validators/fixtures remain intact. The current C12 supplement must have blob
+`b8c25f379a0b6613ab6421d3752db201ac7b206c`; current revised drafts must have blob
+`39991e71476f53247f6335194806c80c72c50789`. Both are actual JSON byte checks,
+not hashes claimed inside those JSONs.
+
+`ontology/qnet-c12-current-context-v1.json` pins typed fingerprints of the
+supplement and changed C12 records/history, including prose and unknown fields.
+These versioned record pins are not regenerated from the input at validation
+time. Intentional record corrections require a separately reviewed pin update.
+The selected source fixture is reconstructed with preserved revision-2 data for
+offline regressions; its full JSON values were compared to the actual pinned
+source inputs. The fixture is a record sample, not source standards or Q-net text.
+
+Beyond record integrity, the checker binds the following actual relationships:
+
+- The supplement's earlier Bash/B18 record remains unchanged and passes its
+  original validator. POSIX's three local references/rights stay separate from
+  B01–B18 and the 20 baseline rights rows. GNU B10's failed-body/version history
+  is retained; selected POSIX sections cannot verify GNU or the whole standard.
+- The C12 draft-2 definition matches the separate earlier proposal. Its evidence
+  pointer, three local reference identity snapshots, URL/byte/hash/edition/section
+  data match the supplement. Those recorded response hashes are not recomputed
+  standards-body bytes in this task and are not publisher signatures.
+- The definition revision round preserves C12 draft-1, the two old mapping rows
+  and B10 history. Old draft-1 OVERLAPPING_SCOPE recommendations are not carried
+  forward as the new definition's approval. The newer M12/M22 rows retain raw
+  leaf labels, source identities, locators, periods and historical PDF hashes.
+- The current two records reference the same C12 draft-2 and supplement, with
+  same-row annotation pointers. Body-comparison completion is true while current
+  recommendations remain UNRESOLVED and actual mapping creation/approval false.
+- Viewer targets are old page 8/new page 7. Identity-page rereads do not inflate
+  target counts. The checker independently derives 12 distinct mapping IDs,
+  11 source/page pairs, four partial-scope and eight unresolved recommendations
+  across both recorded body rounds; latest counts are two mappings/two pages.
+- AI identity/attribution, empty expert/canonical IDs, zero approval/promotion
+  counters, unknown rights and HOLD remain independent of body-reading status.
+  New PDF capture/hash binding, cross-edition semantic equality, reuse permission
+  and whole-standard verification claims are rejected, including prose changes.
+
+This remains a pinned C12 record/context check. Output explicitly retains
+`wholeRevisionValidated=false` and `sourcesReacquired=false`. The earlier 273 tests
+are unchanged; 18 C12 regressions are added. Their combined count is not a count
+of fresh source observations. The separate CI step checks actual pinned inputs.
+No standards/Q-net body is reopened, no original source JSON is changed, and no
+runtime, publication, approval or rights grant is created.
+
 ```sh
 python scripts/qnet_review_validation.py
 python scripts/qnet_supplement_validation.py
