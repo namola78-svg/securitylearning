@@ -248,7 +248,7 @@ Apply this constructor change with a fresh Development process. It does not migr
 
 ### Native client response-body lifecycle verification
 
-`node scripts/run-browser-ci.mjs assessment-client-lifecycle` runs four focused Chromium cases without advancing a fake clock: a committed POST whose successful JSON response stalls, caller cancellation after GET response headers, a stalled POST response followed by a stalled recovery GET, and an explicit 404 whose error body remains incomplete. These exercise the actual client's 15-second request/body deadline and single-GET recovery rule, reusing the existing server's synthetic fixtures rather than recreating grading or ownership matrices.
+`node scripts/run-browser-ci.mjs assessment-client-lifecycle` runs five focused Chromium cases without advancing a fake clock: a committed POST whose successful JSON response stalls, caller cancellation after GET response headers, a stalled POST response followed by a stalled recovery GET, an explicit 404 whose error body remains incomplete, and a real creation-capacity 503 with incomplete body. These exercise the actual client's 15-second request/body deadline and single-GET recovery rule, reusing the existing server's synthetic fixtures rather than recreating grading or ownership matrices.
 
 A test-only loopback bridge forwards real API calls/cookies to the owned Next server, rewriting Origin only for that bridge's own source. It buffers a bounded upstream response, sends its real status/headers and a JSON prefix, then withholds EOF. The upstream submission completes before that downstream fault; aborting the browser read does not roll it back. The existing client TypeScript source is type-erased with the locked TypeScript compiler and imported as an ES module in Chromium. Native fetch, response streams, timers and AbortSignal run unchanged; this isolates the transport helper, while existing UI suites cover the bundled screens.
 
@@ -340,3 +340,26 @@ ANSWER_CHECK_CASE=marks npm run test:assessment-answer-check
 ```
 
 The default runner retains all four answer-check groups. Local `unanswered` and `marks` selectors are rejected in CI, as are unknown selectors. Completed local matrices are reused; full current-source CI remains required. No merge, deployment or publication is authorized by these checks.
+
+
+## Capacity refusal feedback
+
+A known creation-capacity rejection now explains that new demos cannot currently be created and offers the existing stored-attempt/recent-history flows. The notice focuses on arrival, retains quiz choice zero and existing exam drafts/positions/marks/history, and explains creation-time expiry without claiming that submitting or leaving immediately frees a slot. Retrying remains an explicit learner action; there is no automatic creation retry, quota reset, record deletion or attempt enumeration.
+
+The same 503 JSON error body is retained. Only a trusted `DEMO_CAPACITY_REACHED` failure adds the public `X-Demo-Error: DEMO_CAPACITY_REACHED` header. The client uses it only for the creation POST, without reading an error body, and still aborts its private controller in `finally`. A missing/unknown header or other status keeps the existing generic feedback. Reads and submission 503s keep their prior error/recovery behavior, including the one-owned-GET/no-second-POST rule. No counts, keys, internal exception messages or authenticated-user claim are exposed by this header.
+
+The quiz links to `/exams` for stored-attempt lookup and `/exams#demo-history-title` for the existing validated local lookup list. The exam notice uses that page's history anchor; if initial restoration previously failed, it replaces the earlier recovery notice with one retry action for the same active ID. That action performs the existing owned GET and restores only server-confirmed content. The history heading is focusable for fragment navigation. Existing practice deadlines and automatic-submission behavior still apply when an in-progress exam is restored. Local history remains editable navigation metadata, with no result or ownership fallback.
+
+Nine added client/component cases cover header-only rejection with an incomplete body, guarded classification, unchanged read/submission recovery, choice/draft preservation, one saved-attempt action, fixed navigation links, explicit successful creation retry and distinct generic 503 feedback. Four failed before this feature; the other five preserve existing boundaries. Existing capacity route/wire checks now also require the response header, and the native client lifecycle suite adds a fifth group that fills a real sixteen-entry group and rejects an incomplete 503 response promptly.
+
+The focused browser suite seeds the actual synthetic API to its existing per-group limit. Its two groups cover quiz refusal followed by an owned recent-result lookup, and exam refusal followed by retry of a retained owned draft. They assert no additional creation/submission from the new actions during these unexpired practice sessions, unchanged saved records, keyboard/focus behavior, 320/375/1440px layouts and Axe; two 375px notice screenshots are retained. The loopback source and native-client manifests identify the exact checked source. This improves feedback rather than changing admission, identity, grading or rights authority.
+
+```sh
+npx --no-install vitest run tests/demo-capacity-feedback.test.tsx tests/demo-capacity-lifecycle.test.ts
+npm run build -- --webpack
+node scripts/verify-demo-capacity.mjs
+node scripts/run-browser-ci.mjs assessment-capacity-feedback
+node scripts/run-browser-ci.mjs assessment-client-lifecycle
+```
+
+No dependency, database, deployment, storage schema, quota, TTL, DTO V1, 4096-byte/Origin/ownership, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release-boundary change is introduced. Concurrent exam review-mark and next-unanswered changes are retained.

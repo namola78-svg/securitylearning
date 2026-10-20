@@ -52,6 +52,7 @@ function fill(count: number) {
 async function capacityFailure(response: Response) {
   expect(response.status).toBe(503);
   expect(await response.json()).toEqual({ error: "DEMO_CAPACITY_REACHED" });
+  expect(response.headers.get("X-Demo-Error")).toBe("DEMO_CAPACITY_REACHED");
   expect(response.headers.has("set-cookie")).toBe(false);
 }
 function key(response: Response, attempt: DemoAttempt) {

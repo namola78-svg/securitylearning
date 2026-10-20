@@ -21,7 +21,7 @@ export default defineConfig([
     rules: { "no-undef": "off" },
   },
   {
-    files: ["scripts/verify-browser.mjs", "scripts/verify-assessment-browser.mjs", "scripts/verify-assessment-recovery.mjs", "scripts/verify-assessment-tabs.mjs", "scripts/verify-assessment-history.mjs", "scripts/verify-assessment-review.mjs", "scripts/verify-assessment-answer-check.mjs", "scripts/verify-assessment-resume.mjs"],
+    files: ["scripts/verify-browser.mjs", "scripts/verify-assessment-browser.mjs", "scripts/verify-assessment-recovery.mjs", "scripts/verify-assessment-capacity-feedback.mjs", "scripts/verify-assessment-tabs.mjs", "scripts/verify-assessment-history.mjs", "scripts/verify-assessment-review.mjs", "scripts/verify-assessment-answer-check.mjs", "scripts/verify-assessment-resume.mjs"],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ]);

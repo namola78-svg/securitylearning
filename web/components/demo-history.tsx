@@ -24,7 +24,7 @@ export function DemoHistoryList({ canonicalQuestionIds }: { canonicalQuestionIds
   });
 
   return <section className="section-block" aria-labelledby="demo-history-title">
-    <div className="section-heading"><div><p className="eyebrow">SYNTHETIC · DEMO</p><h2 id="demo-history-title">최근 제출 기록</h2></div><span className="muted small">최대 20건</span></div>
+    <div className="section-heading"><div><p className="eyebrow">SYNTHETIC · DEMO</p><h2 id="demo-history-title" tabIndex={-1}>최근 제출 기록</h2></div><span className="muted small">최대 20건</span></div>
     <p className="muted small">이 브라우저에 저장된 조회 목록입니다. 점수와 해설은 서버에서 다시 확인합니다. 서버 결과는 시도 생성 후 30분에 만료되며 서버 재시작 시 사라집니다.</p>
     {records.length ? <ol className="demo-history-list">{records.map(record => <li className="card demo-history-item" key={record.attemptId}>
       <div><h3>{titles.get(record.assessmentId)}</h3><p className="muted small"><time dateTime={record.submittedAt}>{submittedDate.format(new Date(record.submittedAt))}</time> UTC · 로컬 기록</p></div>

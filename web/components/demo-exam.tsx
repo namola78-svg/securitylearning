@@ -4,10 +4,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { DemoCapacityNotice } from "@/components/demo-capacity-notice";
 import type { Question } from "@/lib/canonical/adapter";
 import { listExams } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
-import { activeDemoId, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoMarks, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoMarks, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { activeDemoId, DemoCapacityError, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoMarks, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoMarks, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { saveDemoResult } from "@/lib/learning-state";
 
 const exams = listExams();
@@ -20,6 +21,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const [busy, setBusy] = useState(false);
   const [recovering, setRecovering] = useState(true);
   const [error, setError] = useState("");
+  const [capacityReached, setCapacityReached] = useState(false);
   const [recoveryError, setRecoveryError] = useState("");
   const [recoveryVersion, setRecoveryVersion] = useState(0);
   const [seconds, setSeconds] = useState(0);
@@ -89,7 +91,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
 
   async function start() {
     if (!selected || busy) return;
-    setBusy(true); setError("");
+    setBusy(true); setError(""); setCapacityReached(false);
     try {
       const created = await startDemoAttempt(selected.id);
       if (created.items.some(item => !canonicalQuestions.some(question => question.id === item.canonicalQuestionId))) {
@@ -97,7 +99,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
       }
       const old = activeDemoId(); if (old) forgetDemo(old);
       rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setRecoveryError(""); setAttempt(created);
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }
+    } catch (cause) { setCapacityReached(cause instanceof DemoCapacityError); setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }
     finally { setBusy(false); }
   }
   async function submit() {
@@ -145,22 +147,23 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     }
   }
   function retryRecovery() {
-    setRecovering(true); setRecoveryError(""); setError(""); setRecoveryVersion(value => value + 1);
+    setRecovering(true); setRecoveryError(""); setError(""); setCapacityReached(false); setRecoveryVersion(value => value + 1);
   }
   function discardAttempt() {
     if (!attempt || !leaving || busy || submitting.current) return;
     forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0);
     setChecking(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setError(""); setLeaving(false);
   }
-  const recoveryNotice = recoveryError ? <section className="demo-recovery-notice" aria-labelledby={`${checkId}-recovery-title`}>
+  const recoveryNotice = recoveryError && !capacityReached ? <section className="demo-recovery-notice" aria-labelledby={`${checkId}-recovery-title`}>
     <h2 id={`${checkId}-recovery-title`}>저장된 시도 복구</h2><p role="alert">{recoveryError}</p>
     <Button variant="secondary" onClick={retryRecovery}>저장된 시도 다시 확인</Button>
     <p className="muted small">기존 답안을 이어가려면 다시 확인하세요. 새 데모는 빈 답안으로 시작합니다.</p>
   </section> : null;
-  const alert = error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
+  const alert = capacityReached ? <DemoCapacityNotice onResume={recoveryError ? retryRecovery : undefined} historyHref="#demo-history-title" showSavedLink={false}/>
+    : error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
   if (recovering) return <p>이 탭의 데모 기록을 확인하고 있습니다…</p>;
   if (!selectedId) return <div className="exam-picker">{recoveryNotice}{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2 ref={chooserTitle} tabIndex={-1}>연습 유형을 선택하세요</h2>
-    <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); }}>
+    <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); setCapacityReached(false); }}>
       <span className="exam-choice-icon icon-[lucide--clipboard-list]" aria-hidden="true"/><span><strong>{exam.title}</strong><small>{exam.label} · {exam.questions}문항 · {exam.duration}분 · DEMO ONLY</small></span>
     </button>)}</div><p className="muted small">합성 문항을 반복 사용하는 연습입니다. 실제 시험 체계와 무관합니다.</p></div>;
   if (!attempt) return <div className="exam-start" aria-busy={busy}>{recoveryNotice}{alert}<h2>{selected?.title}</h2>
