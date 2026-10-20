@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ReviewAction } from "@/components/learning-actions";
+import { getConceptQuizLink } from "@/lib/concept-quiz";
 import { getConcept, getCourse, listConcepts } from "@/lib/data";
 import { loadCanonicalUiData, relationForDemoUi } from "@/lib/canonical/adapter";
 
@@ -16,6 +17,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ concep
   if (!concept) notFound();
   const canonicalConcept = canonical.concepts.find((item) => item.routeId === conceptId);
   if (!canonicalConcept) return <main className="page-wrap" role="alert"><h1>Concept unavailable</h1><p>The requested concept is not in the validated DEMO DTO set.</p></main>;
+  const quiz = getConceptQuizLink(canonical, conceptId);
   const course = getCourse(concept.courseId);
   const relationHints = canonical.relations
     .filter((relation) => relation.anchorConceptId === canonicalConcept.canonicalId)
@@ -30,6 +32,10 @@ export default async function ConceptPage({ params }: { params: Promise<{ concep
       <div className="concept-heading"><Badge>{concept.unit}</Badge><Badge className="badge-demo">SYNTHETIC · DEMO</Badge><h1>{canonicalConcept.title}</h1><p className="lead">{concept.summary}</p><div className="concept-meta"><span className="icon-[lucide--book-open]" aria-hidden="true"/> {course?.name} <span>·</span> {canonicalConcept.canonicalId}</div></div>
       <Card className="theory-card"><p className="eyebrow">CORE IDEA · DEMO CONTENT</p><h2>Key theory</h2><p>{canonicalConcept.definition}</p></Card>
       <Card className="example-card"><div className="example-icon icon-[lucide--lightbulb]" aria-hidden="true"/><div><p className="eyebrow">EXAMPLE</p><h2>Illustrative example</h2><p>{concept.example}</p></div></Card>
+      <Card className="theory-card"><section aria-labelledby="concept-quiz-title">
+        <p className="eyebrow">QUICK CHECK · SYNTHETIC DEMO</p><h2 id="concept-quiz-title">이 개념 퀴즈</h2>
+        {quiz ? <><p>읽은 내용을 합성 문항으로 확인해 보세요.</p><Link className="button button-primary" href={quiz.href} prefetch={false} data-canonical-question={quiz.canonicalQuestionId}>합성 퀴즈 풀기</Link></> : <p>이 개념에 연결된 합성 퀴즈가 아직 없습니다.</p>}
+      </section></Card>
       <div className="learning-footer"><span className="muted small">Learning status is stored locally on this device.</span><ReviewAction conceptId={concept.id}/></div>
     </article><aside className="concept-side">
       <Card><p className="eyebrow">RELATED CONCEPTS · SYNTHETIC</p><h2>DEMO relationship hints</h2>{relatedHints.length ? <div className="related-list">{relatedHints.map(({ relation, concept: related }) => <Link key={relation.id} href={`/concepts/${related.routeId}`} className="related-item"><span className="related-node"/><span><strong>{related.title}</strong><small>DEMO · {relation.relationType} · {relation.direction}</small></span><span className="icon-[lucide--arrow-up-right]" aria-hidden="true"/></Link>)}</div> : <p className="muted small">No DEMO relationship hints.</p>}</Card>

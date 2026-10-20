@@ -75,6 +75,46 @@ try {
     assert.deepEqual(errors, []); assert.deepEqual(mutations, []);
     console.log("PASS width/case normalization, recoverable no-match/invalid/repeated/oversize filters and literal escaped markup without broadening results");
   } finally { await context.close(); }
+  const practice = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
+  try {
+    const page = await practice.newPage(), errors = [], posts = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("request", request => { if (request.method() === "POST" && new URL(request.url()).pathname.startsWith("/api/demo/")) posts.push({ path: new URL(request.url()).pathname, body: request.postDataJSON() }); });
+    await page.goto(`${base}/search?q=${encodeURIComponent("비밀번호")}&course=security-engineer`);
+    await page.getByRole("link", { name: "식별과 인증", exact: true }).click();
+    const quiz = page.getByRole("region", { name: "이 개념 퀴즈", exact: true });
+    const start = quiz.getByRole("link", { name: "합성 퀴즈 풀기", exact: true });
+    await expect(start).toHaveAttribute("href", "/quiz?question=q-2");
+    await expect(start).toHaveAttribute("data-canonical-question", "question:demo.q-2");
+    for (const width of [320, 375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations, []);
+      if (width === 375) await page.screenshot({ path: new URL("concept-quiz-375.png", output).pathname, fullPage: true });
+    }
+    assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), null);
+    await start.focus(); await page.keyboard.press("Enter");
+    await expect(page.locator(".quiz-panel")).toHaveAttribute("data-canonical-question", "question:demo.q-2");
+    await expect(page.getByRole("heading", { name: "사용자 ID를 입력하는 단계에 해당하는 것은 무엇인가요?", exact: true })).toBeVisible();
+    assert.equal(new URL(page.url()).searchParams.get("question"), "q-2");
+    await page.reload();
+    await expect(page.locator(".quiz-panel")).toHaveAttribute("data-canonical-question", "question:demo.q-2");
+    assert.equal(await page.getByRole("radio").evaluateAll(inputs => inputs.every(input => !input.checked)), true);
+    assert.deepEqual(posts, []);
+    await page.getByRole("radio", { name: /식별/ }).check();
+    await page.getByRole("button", { name: "답안 제출", exact: true }).click();
+    await expect(page.locator(".quiz-panel").getByRole("status")).toContainText("정답이에요");
+    assert.equal(posts.length, 2); assert.equal(posts[0].body.assessmentId, "quiz-q-2");
+    assert.ok(posts[1].path.endsWith("/submit"));
+    await page.getByRole("link", { name: "관련 개념 보기", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("식별과 인증");
+    await page.goto(`${base}/search?q=${encodeURIComponent("역할 기반 접근 통제")}&course=security-engineer`);
+    await page.getByRole("link", { name: "역할 기반 접근 통제", exact: true }).click();
+    await expect(quiz.getByText("이 개념에 연결된 합성 퀴즈가 아직 없습니다.", { exact: true })).toBeVisible();
+    await expect(quiz.getByRole("link")).toHaveCount(0);
+    assert.equal(posts.length, 2); assert.deepEqual(errors, []);
+    console.log("PASS searched concept opens only its validated quiz with keyboard/responsive/Axe support, no automatic attempt, stable selection on reload, real server grading and concept return; absent questions have no fallback link");
+  } finally { await practice.close(); }
   const native = await browser.newContext({ javaScriptEnabled: false, locale: "ko-KR", viewport: { width: 375, height: 900 } });
   try {
     const page = await native.newPage();
@@ -89,6 +129,7 @@ try {
     await page.screenshot({ path: new URL("native-search-375.png", output).pathname, fullPage: true });
     await page.getByRole("link", { name: "입력값 검증", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("입력값 검증");
+    await expect(page.getByRole("region", { name: "이 개념 퀴즈", exact: true }).getByRole("link", { name: "합성 퀴즈 풀기", exact: true })).toHaveAttribute("href", "/quiz?question=q-3");
     await page.locator(".breadcrumbs").getByRole("link", { name: "SW보안약점진단원", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("SW보안약점진단원");
     console.log("PASS JavaScript-disabled native GET search, selected course and canonical concept/course navigation");

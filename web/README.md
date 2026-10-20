@@ -95,6 +95,17 @@ The browser runner requires the existing Production build and a compatible Chrom
 
 Search integration follow-up: the same browser suite now runs in Production and Development. It checks back/forward restoration after a result/detail visit and a dirty-field reset. Four native cases cover 400/406 followed by ko/en selection: the existing locale policy returns to `/search` with 303, intentionally discards query/filter parameters, and then allows a fresh search without a locale loop. No return-path policy or application behavior was changed for these cases. Mode-separated `locale-recovery.json` records the four outcomes with the existing browser evidence.
 
+## Search to concept quiz
+
+Search for a concept, open its lesson, and choose **합성 퀴즈 풀기** under **이 개념 퀴즈**. The link selects that concept's existing synthetic question at `/quiz?question=…`; simply viewing or following the link does not create an attempt or submit an answer. Answer and submit through the existing server grading flow. The quiz's related-concept link returns to the same lesson.
+
+Only matching public fixture/canonical question identities, concept IDs, programme IDs, prompts and choice order qualify. Five concepts currently have a question; the other four show an explicit unavailable notice without a default/related-question fallback. No new question, grading key, storage, dependency, database or publication approval is added. The search index still excludes question and answer text. CI's existing search runner exercises this flow in both modes, including keyboard, responsive/Axe, an absent question, and a native lesson link.
+
+```sh
+npm test -- --run tests/concept-quiz.test.ts
+npm run test:search-browser
+```
+
 ## Manual learning-flow check
 
 1. Open `/exams`, select a synthetic practice exam and start it. Choose some answers and leave others unanswered.
