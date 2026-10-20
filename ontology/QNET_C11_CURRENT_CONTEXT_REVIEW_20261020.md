@@ -1,94 +1,110 @@
 # C11 current-context verification — 2026-10-20
 
-Result: **C11_CURRENT_CONTEXT_VALID**, limited to supplied C11 records and their
-preserved bindings. Whole-revision semantic validation, PDF reacquisition and
-rehashing, independent proof verification and rights approval are not claimed.
+Result: **QNET_C11_CURRENT_CONTEXT_VALID**, limited to supplied C11 records and
+preserved bindings. Whole-revision validation, PDF reacquisition/rehashing,
+independent proof verification, publisher authentication and rights approval are
+not claimed.
 
-## Verified inputs
+## Actual inputs and preserved history
 
-The live PR metadata was rechecked during this work. PR #3 had advanced from the
-requested `f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d` to
-`02a408a5bb8824eaa390dd3b85a720c544efbe5c`. Its six later commits changed C12
-evidence and the revised draft. The C11 JSON remained byte-identical. PR #7 was
-already at `81d9901ad5357b68b4ba9421c54c5aef079edede`, with two C11 validators,
-46 C11 regressions and explicit CI steps. Those implementations are reused.
+The request names PR3 `f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d` and PR7
+`a13d5ae81120b54853b358c00eaea51baca61f5d`. The initial live check found PR7
+`81d9901ad5357b68b4ba9421c54c5aef079edede`, already containing both C11
+validators and 46 C11 tests. During work PR7 advanced to
+`0e3d85db8c5943a0ab02a4ec011927d9efca40ae`, adding the current-context checker
+and 11 tests. This change builds on that existing implementation, without adding
+a duplicate validator or replacing historical inputs.
 
-These actual files were fetched at the full PR #3 commit, saved without newline
-normalization, and matched against the GitHub-provided Git blob identities:
+PR3 also advanced during the check. The first newer snapshot was `02a408a…`;
+the final independently fetched inputs and CI pin are from
+**`af2d4a8f9d694c2c66e7b2b7d543955c6349b73b`**. C11, core and worksheet are
+unchanged; C12 changes update the shared revised bundle. These four files were
+fetched at the exact commit with original bytes and matched to Git blob identities:
 
 | Input | Git blob SHA-1 | Bytes |
 | --- | --- | ---: |
 | C11 evidence JSON | `29fc2b0b867f5bf16f2a835497bb75c82de2d9b0` | 37,425 |
 | Original concept drafts JSON | `7dec2d2a4ea4c0e03d505befe46249994815b4e0` | 104,147 |
-| Current revised drafts JSON | `1bfdaf08cc2d24c337eb1cb86bcd488919790851` | 420,414 |
+| Current revised drafts JSON | `39991e71476f53247f6335194806c80c72c50789` | 449,466 |
+| Delegated worksheet JSON | `3b11ac1c6e9b99b4a8349caf85059ae950ac3968` | 237,130 |
 
-These are JSON blob identities. The PDF SHA-256 in the C11 record is compared
-with the preserved contract; the PDF itself was not reacquired or rehashed.
+These are JSON blob identities. The paper SHA-256 is a supplied historical value
+checked against the preserved contract, not a newly computed PDF hash. Passing
+the current revision to the historical C11 checker returns
+`revision:C11_BASELINE_BYTES_CHANGED` (exit 1), correctly preserving the original
+revision-2 boundary. Its hash and validation rules are not relaxed.
 
-## What changed
+## Verification and additional regressions
 
-`scripts/qnet_c11_current_context_validation.py` calls both existing C11
-validators against their original independently preserved baseline files. It
-then compares the newer source checkout's actual original-bundle bytes and
-selected full revised records to that validated history: C11, R04 and M11/M21,
-including definitions, AI judgments, approval fields, locators, periods and
-historical hashes. BR02 remains bound through the exact original bundle.
-Official-source records, the 18 global references, the 20 baseline rights rows,
-assignment, governance counters and publication boundaries must also be preserved.
-Missing/malformed selected arrays and duplicate IDs fail closed.
+`qnet_c11_current_context_validation.py` reuses both existing C11 validators with
+their independent historical baseline. Those checks bind the four local sources
+and four rights rows, original supplement fingerprint, C11/BR02/R04/M11/M21
+snapshots, source/claim/rights links, existing 18 technical references and 20
+baseline rights records. The namespaces remain separate.
 
-The four C11-local references and four independent rights records remain separate
-from the global references and rights rows. The existing validators retain initial
-history fingerprints, source/claim/rights links, author-linked PDF identity,
-17-page metadata, physical/printed locations, selected reading, the NF01/NF02
-definition observations and NF03 theorem-statement observation, AI attribution,
-zero approvals and UNKNOWN/HOLD. Existing failures cover false whole-paper,
-independent-proof, publisher-identity, human-attestation and copyright-permission
-promotions. Eleven additional tests cover the current-context integration,
-including a whole-paper promotion through an alternate source directory.
+They preserve author-linked PDF identity and its 17 pages, physical/printed
+locations, selected sections and visual pages, NF01/NF02 definition observations
+and NF03 theorem-statement observation. Existing regressions reject whole-paper,
+independent-proof, publisher-identity, human-attestation and permission promotions.
+Neither observed reading nor theorem correctness is independently witnessed.
 
-C12-only definition and comparison changes are outside this new comparison.
-The result explicitly prints `wholeRevisionValidated=false` and
-`pdfRehashed=false`. The historical revision hash is not replaced with the latest
-revision hash. Pointing an old frozen-baseline validator directly at revision-3
-would reject the changed baseline; that remains the intended preservation rule.
+The current-context checker compares actual current core and worksheet bytes,
+C11 evidence bytes, and full current C11/R04/M11/M21/BR02 records to validated
+history. It preserves baseline provenance, authorship, AI attribution, locators,
+periods, hashes, source/reference/rights namespaces, global approval counters and
+HOLD. Collection IDs must remain unique and complete.
 
-CI now reads only the three data files at the fixed PR #3 commit above with a
-second pinned checkout, and executes the new C11 context check. It does not run
-code from PR #3. Future source changes require an explicit pin update and review;
-this check must not be described as following a moving latest branch.
+Four additional regression methods close remaining gaps in the existing checker:
 
-## Actual local verification
+- The current BR02 disposition and baseline provenance cannot gain authority,
+  even when the historical BR02 snapshot stays unchanged.
+- Collections cannot silently lose unrelated IDs or introduce replacements.
+- A finding summary cannot claim whole-paper/proof verification or reuse
+  permission while approval booleans remain false. The whole C11 JSON blob is
+  sealed, covering free text as well as typed fields.
+- The actual current worksheet must be read. A forged human-attestation count
+  fails; a missing worksheet yields CLI input-error exit 2.
 
-Python **3.12.14**, no dependency installation:
+All existing 11 current-context tests remain, for 15 in that module. The default
+check reads repository historical data. The separate CI step checks actual PR3
+inputs from the exact commit above through a pinned sparse checkout of four JSON
+files. PR3 code is not executed. This does not follow a moving latest branch;
+later source changes require a fresh read and explicit pin update.
 
-| Cohort / execution | Result |
+C12 definition/comparison/history changes are outside the comparison. Output
+retains `wholeRevisionValidated=false` and `pdfRehashed=false`, and prints all
+four actual input blob identities. No current source content is stripped or
+rewritten to obtain a pass.
+
+## Actual verification, separated by code and inputs
+
+Local runtime: Python **3.12.14**, no dependency installation.
+
+| Execution / cohort | Result |
 | --- | --- |
-| Existing PR #7 baseline before this change | 258/258 PASS |
-| Original tests from requested `a13d5ae…` | 212/212 PASS; all nine original test modules byte-identical |
-| Previously added C11 tests | 46/46 PASS |
-| New current-context tests | 11/11 PASS |
-| Existing actual-data CLI checks | 7/7 PASS |
-| Actual PR #3 `02a408a…` C11 context | PASS; three blob identities shown above |
-| Workflow YAML parse | PASS |
+| Requested PR7 `a13d5ae…` baseline, actual separate run | 212/212 PASS |
+| Starting PR7 `81d9901…` baseline, actual separate run | 258/258 PASS |
+| Existing original tests | 212 methods; nine modules byte-identical to requested baseline |
+| Existing C11 historical tests | 46 methods retained |
+| Existing current-context tests | 11 methods retained |
+| Newly added current-context tests | 4 methods PASS |
+| Final current-context module | 15/15 PASS |
+| Final combined local suite | 273/273 PASS |
+| Seven existing actual-data CLIs | 7/7 PASS |
+| Actual PR3 `af2d4a8…` C11 context, four input paths | PASS; four blobs above |
 
-The three final test cohorts total **269** tests. They were executed separately
-to distinguish the original 212 from the existing 46 C11 tests and the new 11.
-No combined 269-test local run is claimed.
-
-The prior PR #7 CI #19 succeeded at `81d9901…` on Python 3.11/3.13. Those prior
-results do not validate this change. Its new remote CI must be assessed at the
-new commit independently.
+273 is a regression-suite total, not 273 checks of the latest source bundle.
+The original 212 and historical/synthetic tests are distinguished from the
+separate actual current-context execution. Previous remote CI results do not
+validate this change; assess the new commit's Python 3.11/3.13 CI independently.
 
 ```sh
-# From the validator checkout; source checkout contains the three actual inputs.
 python scripts/qnet_c11_current_context_validation.py /path/to/pr3-source-checkout
 python -m unittest discover -s tests -v
 ```
 
-The retained PDF identity and observed reading are supplied historical records,
-not newly independently witnessed observations. No source PDF/images, source
-JSON, identifiers, existing validator/test modules, runtime DTOs, application
-code, database or deployment settings were changed. No merge, public deployment,
-operational write, canonical mapping, expert approval or permission grant occurs.
-Public policy remains **HOLD**.
+All original source JSON, IDs, historical validators, original 212 test modules,
+app code, DTOs, schema, DB and deployment settings are preserved. No PDF/image is
+added. Canonical mapping, expert/personal approval, reuse authorization remain
+zero; rights remain UNKNOWN and publication HOLD. No PR merge, public deployment
+or operational write occurs.

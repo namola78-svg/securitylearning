@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from qnet_review_validation import DEFAULT_INPUT, load_json
 from qnet_c11_recorded_evidence_validation import DEFAULT_C11
 from qnet_recorded_snapshot_validation import DEFAULT_RECOMPARISON
+from qnet_worksheet_validation import DEFAULT_WORKSHEET
 from qnet_c11_current_context_validation import context_errors, validate_current_context
 
 
@@ -30,7 +31,7 @@ class C11CurrentContextTests(unittest.TestCase):
         return next(row for row in self.current[key] if row[id_key] == identifier)
 
     def test_actual_checkout_reuses_both_c11_validators_without_mutation(self):
-        paths = (DEFAULT_C11, DEFAULT_INPUT, DEFAULT_RECOMPARISON)
+        paths = (DEFAULT_C11, DEFAULT_INPUT, DEFAULT_RECOMPARISON, DEFAULT_WORKSHEET)
         before = [p.read_bytes() for p in paths]
         self.assertEqual(validate_current_context(ROOT), [])
         self.assertEqual([p.read_bytes() for p in paths], before)
@@ -38,7 +39,7 @@ class C11CurrentContextTests(unittest.TestCase):
     def test_source_paths_reject_core_byte_changes_and_partial_paper_promotion(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for source in (DEFAULT_C11, DEFAULT_INPUT, DEFAULT_RECOMPARISON):
+            for source in (DEFAULT_C11, DEFAULT_INPUT, DEFAULT_RECOMPARISON, DEFAULT_WORKSHEET):
                 target = root / source.relative_to(ROOT)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(source.read_bytes())
@@ -124,6 +125,55 @@ class C11CurrentContextTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('wholeRevisionValidated=false', result.stdout)
         self.assertIn('pdfRehashed=false', result.stdout)
+
+    def test_current_br02_and_baseline_provenance_cannot_gain_authority(self):
+        self.row('boundaryProposalDisposition', 'boundaryProposalRef', 'BR02')['canonicalAdoption'] = True
+        self.deny()
+        for field in ('baseline', 'createdOn', 'timeZone'):
+            with self.subTest(field=field):
+                self.current = copy.deepcopy(self.historical)
+                self.current[field] = 'changed provenance'
+                self.deny()
+
+    def test_complete_collection_ids_cannot_drop_or_invent_non_target_rows(self):
+        for field in ('conceptCandidates', 'mappingCandidates', 'conceptRelationCandidates',
+                      'boundaryProposalDisposition'):
+            with self.subTest(field=field):
+                self.current = copy.deepcopy(self.historical)
+                self.current[field].pop(0)
+                errors = context_errors(self.current, self.historical)
+                self.assertIn(field + ':C11_CURRENT_ID_SET_CHANGED', errors)
+
+    def test_false_whole_paper_or_permission_summary_cannot_hide_behind_false_booleans(self):
+        for text in ('Whole paper and proofs independently verified.', 'Copyright reuse permission granted.'):
+            with self.subTest(claim=text), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for source in (DEFAULT_C11, DEFAULT_INPUT, DEFAULT_RECOMPARISON, DEFAULT_WORKSHEET):
+                    target = root / source.relative_to(ROOT)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(source.read_bytes())
+                data = load_json(DEFAULT_C11)
+                data['paperBodyFollowups'][0]['formalFindings'][2]['summaryKo'] = text
+                (root / DEFAULT_C11.relative_to(ROOT)).write_text(json.dumps(data), encoding='utf-8')
+                self.assertIn('C11_CURRENT_EVIDENCE_BYTES_CHANGED', validate_current_context(root))
+
+    def test_current_worksheet_is_actually_read_and_cannot_claim_human_approval(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for source in (DEFAULT_C11, DEFAULT_INPUT, DEFAULT_RECOMPARISON, DEFAULT_WORKSHEET):
+                target = root / source.relative_to(ROOT)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source.read_bytes())
+            worksheet_path = root / DEFAULT_WORKSHEET.relative_to(ROOT)
+            data = load_json(worksheet_path)
+            data['delegatedAssessmentSummary']['completedPersonalHumanAttestations'] = 1
+            worksheet_path.write_text(json.dumps(data), encoding='utf-8')
+            self.assertIn('C11_CURRENT_WORKSHEET_BYTES_CHANGED', validate_current_context(root))
+            worksheet_path.unlink()
+            result = subprocess.run([sys.executable, str(ROOT / 'scripts/qnet_c11_current_context_validation.py'),
+                                     str(root)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn('Traceback', result.stderr)
 
 
 if __name__ == '__main__':
