@@ -57,6 +57,7 @@ describe("next unanswered item navigation", () => {
     let resolve!: (response: Response) => void;
     vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
     fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    fireEvent.click(screen.getByRole("button", { name: "제출하고 결과 보기" }));
     const next = within(panel).getByRole("button", { name: "다음 미응답 문제로 이동" });
     expect(next).toHaveProperty("disabled", true); fireEvent.click(next);
     expect(screen.getByText("문제 1 / 5")).toBeTruthy(); expect(sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`)).toBeNull();
@@ -131,6 +132,7 @@ describe("exam review marks", () => {
     let resolve!: (response: Response) => void;
     vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
     fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    fireEvent.click(screen.getByRole("button", { name: "제출하고 결과 보기" }));
     const toggle = screen.getByRole("button", { name: "나중에 검토" });
     expect(toggle).toHaveProperty("disabled", true); fireEvent.click(toggle);
     expect(within(panel).getByRole("button", { name: "다음 검토 표시로 이동" })).toHaveProperty("disabled", true);
@@ -212,6 +214,7 @@ describe("exam answer check and clearing", () => {
     fireEvent.click(screen.getByRole("button", { name: "2번 문제로 이동" }));
     fireEvent.click(screen.getAllByRole("radio")[1]);
     fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    fireEvent.click(screen.getByRole("button", { name: "제출하고 결과 보기" }));
     await waitFor(() => expect(router.push).toHaveBeenCalledOnce());
     expect(submittedBody().answers.map((item: { choice: number | null }) => item.choice)).toEqual([null, 1, null, null, null]);
     expect(JSON.parse(localStorage.getItem("security-learning-state")!).demoHistory[0].correct).toBe(1);
@@ -229,6 +232,7 @@ describe("exam answer check and clearing", () => {
     expect(screen.getByRole("status").textContent).toContain("새로고침하면 마지막 변경을 잃을 수 있습니다");
     expect(screen.queryByText(/새로고침하면 이 탭에 저장된 답안을 복구합니다/)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    fireEvent.click(screen.getByRole("button", { name: "제출하고 결과 보기" }));
     await waitFor(() => expect(router.push).toHaveBeenCalledOnce());
     expect(submittedBody().answers.every((item: { choice: number | null }) => item.choice === null)).toBe(true);
   });
@@ -237,6 +241,7 @@ describe("exam answer check and clearing", () => {
     let resolve!: (response: Response) => void;
     vi.mocked(fetch).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
     fireEvent.click(screen.getByRole("button", { name: "시험 제출" }));
+    fireEvent.click(screen.getByRole("button", { name: "제출하고 결과 보기" }));
     expect(screen.getByRole("button", { name: "점검 닫기" })).toHaveProperty("disabled", true);
     expect(screen.getByRole("button", { name: "선택 지우기" })).toHaveProperty("disabled", true);
     expect(within(panel).getAllByRole("button").every(button => (button as HTMLButtonElement).disabled)).toBe(true);

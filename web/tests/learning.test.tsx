@@ -97,6 +97,7 @@ describe("learning interactions", () => {
     fireEvent.click(await screen.findByRole("button", { name: /보안 기초 점검/ }));
     fireEvent.click(screen.getByRole("button", { name: "데모 시작" }));
     fireEvent.click(await screen.findByRole("button", { name: "시험 제출" }));
+    fireEvent.click(screen.getByRole("button", { name: "제출하고 결과 보기" }));
     await waitFor(() => expect(router.push).toHaveBeenCalledWith(expect.stringMatching(/^\/exams\/results\//)));
     expect(JSON.parse(localStorage.getItem("security-learning-state") ?? "{}").wrong).toHaveLength(5);
   });

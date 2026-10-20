@@ -27,6 +27,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const [seconds, setSeconds] = useState(0);
   const [checking, setChecking] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [draftSaved, setDraftSaved] = useState(true);
   const [marks, setMarks] = useState<string[]>([]);
   const [marksSaved, setMarksSaved] = useState(true);
@@ -35,6 +36,8 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const attemptedTimeout = useRef<string | null>(null);
   const leaveNotice = useRef<HTMLElement | null>(null);
   const leaveTrigger = useRef<HTMLButtonElement | null>(null);
+  const submitNotice = useRef<HTMLElement | null>(null);
+  const submitTrigger = useRef<HTMLButtonElement | null>(null);
   const chooserTitle = useRef<HTMLHeadingElement | null>(null);
   const selected = exams.find(exam => exam.id === selectedId);
 
@@ -44,6 +47,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
       chooserTitle.current?.focus(); leaveTrigger.current = null;
     }
   }, [leaving, attempt]);
+  useEffect(() => { if (confirming) submitNotice.current?.focus(); }, [confirming]);
 
   function showResult(result: DemoResult) {
     saveDemoResult(result); forgetDemo(result.attemptId);
@@ -98,9 +102,14 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
         throw new Error("검증된 합성 문항 집합과 데모 구성이 일치하지 않습니다.");
       }
       const old = activeDemoId(); if (old) forgetDemo(old);
-      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setRecoveryError(""); setAttempt(created);
+      rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setConfirming(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setRecoveryError(""); setAttempt(created);
     } catch (cause) { setCapacityReached(cause instanceof DemoCapacityError); setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }
     finally { setBusy(false); }
+  }
+  function requestSubmission(trigger: HTMLButtonElement) {
+    if (!attempt || busy || submitting.current) return;
+    submitTrigger.current = trigger; setLeaving(false); setConfirming(true);
+    submitNotice.current?.focus();
   }
   async function submit() {
     if (!attempt || submitting.current) return;
@@ -152,7 +161,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   function discardAttempt() {
     if (!attempt || !leaving || busy || submitting.current) return;
     forgetDemo(attempt.attemptId); setAttempt(null); setSelectedId(""); setAnswers({}); setIndex(0);
-    setChecking(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setError(""); setLeaving(false);
+    setChecking(false); setConfirming(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setError(""); setLeaving(false);
   }
   const recoveryNotice = recoveryError && !capacityReached ? <section className="demo-recovery-notice" aria-labelledby={`${checkId}-recovery-title`}>
     <h2 id={`${checkId}-recovery-title`}>저장된 시도 복구</h2><p role="alert">{recoveryError}</p>
@@ -176,8 +185,17 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const answered = attempt.items.filter(entry => answers[entry.itemId] !== undefined).length;
   const unanswered = attempt.items.length - answered;
   return <div className="quiz-panel" data-canonical-question={item.canonicalQuestionId} aria-busy={busy}>{alert}
-    <div className="exam-toolbar"><span>문제 {index + 1} / {attempt.items.length}</span><span className="timer">남은 시간 {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span><div className="exam-toolbar-actions"><Button variant="secondary" disabled={busy} aria-expanded={checking} aria-controls={checking ? checkId : undefined} onClick={() => setChecking(value => !value)}>{checking ? "점검 닫기" : "답안 점검"}</Button><Button variant="secondary" disabled={busy} onClick={submit}>시험 제출</Button></div></div>
+    <div className="exam-toolbar"><span>문제 {index + 1} / {attempt.items.length}</span><span className="timer">남은 시간 {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span><div className="exam-toolbar-actions"><Button variant="secondary" disabled={busy} aria-expanded={checking} aria-controls={checking ? checkId : undefined} onClick={() => setChecking(value => !value)}>{checking ? "점검 닫기" : "답안 점검"}</Button><Button variant="secondary" disabled={busy} aria-expanded={confirming} aria-controls={confirming ? `${checkId}-submit` : undefined} onClick={event => requestSubmission(event.currentTarget)}>시험 제출</Button></div></div>
     <p className="exam-progress muted small" aria-live="polite" aria-atomic="true">응답 {answered} / {attempt.items.length} · 미응답 {unanswered}</p>
+    {confirming && <section className="demo-recovery-notice" id={`${checkId}-submit`} ref={submitNotice} tabIndex={-1} aria-labelledby={`${checkId}-submit-title`} aria-describedby={`${checkId}-submit-counts ${checkId}-submit-description`}>
+      <h2 id={`${checkId}-submit-title`}>현재 답안을 제출할까요?</h2>
+      <p id={`${checkId}-submit-counts`} aria-live="polite" aria-atomic="true">응답 {answered}개 · 미응답 {unanswered}개 · 검토 표시 {marks.length}개</p>
+      <p id={`${checkId}-submit-description`}>제출하면 답안을 바꿀 수 없습니다. 미응답 문항도 제출할 수 있습니다. 확인 중에도 시간이 끝나면 현재 답안이 자동 제출됩니다.</p>
+      <div className="row-actions"><Button variant="secondary" disabled={busy} onClick={() => {
+        if (busy || submitting.current) return;
+        setConfirming(false); submitTrigger.current?.focus();
+      }}>답안 다시 확인</Button><Button disabled={busy} onClick={submit}>제출하고 결과 보기</Button></div>
+    </section>}
     {checking && <section className="exam-answer-check" id={checkId} aria-labelledby={`${checkId}-title`}>
       <h2 id={`${checkId}-title`}>제출 전 답안 점검</h2><p className="muted small">응답 여부를 확인하고 문항으로 이동하세요. 답안은 제출 전까지 바꿀 수 있으며 미응답 문항도 제출할 수 있습니다.</p>
       {unanswered === 0 && <p className="muted small">미응답 문항이 없습니다.</p>}
@@ -195,11 +213,11 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     {!draftSaved && <p className="muted small" role="status">이 탭의 답안은 유지됩니다. 브라우저 저장을 확인할 수 없어 새로고침하면 마지막 변경을 잃을 수 있습니다.</p>}
     <p className="muted small">미응답 문항도 제출할 수 있습니다. {draftSaved ? "새로고침하면 이 탭에 저장된 답안을 복구합니다." : "현재 탭에서 계속 풀거나 답안을 제출할 수 있습니다."}</p>
     <div className="exam-bottom"><div className="question-jump" aria-label="문제 이동">{attempt.items.map((item, number) => <button key={item.itemId} disabled={busy} aria-current={index === number ? "step" : undefined} className={index === number ? "current" : answers[item.itemId] !== undefined ? "answered" : ""} onClick={() => goToItem(number)} aria-label={`${number + 1}번 문제로 이동`}>{number + 1}</button>)}</div>
-      <div className="row-actions"><Button variant="secondary" disabled={index === 0 || busy} onClick={() => goToItem(index - 1)}>이전</Button><Button disabled={busy} onClick={() => index === attempt.items.length - 1 ? void submit() : goToItem(index + 1)}>{index === attempt.items.length - 1 ? "결과 보기" : "다음"}</Button></div>
+      <div className="row-actions"><Button variant="secondary" disabled={index === 0 || busy} onClick={() => goToItem(index - 1)}>이전</Button><Button disabled={busy} aria-expanded={index === attempt.items.length - 1 ? confirming : undefined} aria-controls={index === attempt.items.length - 1 && confirming ? `${checkId}-submit` : undefined} onClick={event => index === attempt.items.length - 1 ? requestSubmission(event.currentTarget) : goToItem(index + 1)}>{index === attempt.items.length - 1 ? "결과 보기" : "다음"}</Button></div>
     </div>
     <div className="row-actions"><Button variant="secondary" disabled={busy} aria-expanded={leaving} aria-controls={leaving ? `${checkId}-leave` : undefined} onClick={event => {
       if (busy || submitting.current) return;
-      leaveTrigger.current = event.currentTarget; setLeaving(true);
+      leaveTrigger.current = event.currentTarget; setConfirming(false); setLeaving(true);
     }}>이 시도 나가기</Button></div>
     {leaving && <section className="demo-recovery-notice" id={`${checkId}-leave`} ref={leaveNotice} tabIndex={-1} aria-labelledby={`${checkId}-leave-title`} aria-describedby={`${checkId}-leave-description`}>
       <h2 id={`${checkId}-leave-title`}>답안을 지우고 나갈까요?</h2>

@@ -62,7 +62,7 @@ try {
       for (const radio of await page.getByRole("radio").all()) await expect(radio).not.toBeChecked();
       await page.getByRole("button", { name: "2번 문제로 이동", exact: true }).click(); await page.getByRole("radio").nth(1).check();
       const posted = page.waitForResponse(response => response.url().endsWith(`/${attempt.attemptId}/submit`));
-      await page.getByRole("button", { name: "시험 제출", exact: true }).click();
+      await page.getByRole("button", { name: "시험 제출", exact: true }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
       const response = await posted; assert.equal(response.status(), 200); const result = await response.json();
       assert.deepEqual(submissions[0].answers.map(answer => answer.choice), [0, 1, null, null, null, null, null, null]);
       assert.equal(result.items[0].selectedChoice, 0); assert.equal(result.items[5].selectedChoice, null); assert.equal(result.items[5].outcome, "unanswered");
@@ -157,7 +157,7 @@ try {
       await page.route(`${base}${api}/${attempt.attemptId}/submit`, async route => { await gate; await route.continue(); });
       const submitted = page.waitForResponse(response => response.url().endsWith(`/${attempt.attemptId}/submit`));
       try {
-        await page.getByRole("button", { name: "시험 제출", exact: true }).click(); await expect(next).toBeDisabled();
+        await page.getByRole("button", { name: "시험 제출", exact: true }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click(); await expect(next).toBeDisabled();
         await expect(page.getByText("문제 2 / 8", { exact: true })).toBeVisible();
         assert.equal(await page.evaluate(id => sessionStorage.getItem(`securitylearning-demo-position-v1:${id}`), attempt.attemptId), "item-2");
       } finally { release(); }
@@ -229,7 +229,7 @@ try {
       await page.route(`${base}${api}/${attempt.attemptId}/submit`, async route => { await gate; await route.continue(); });
       const submitted = page.waitForResponse(response => response.url().endsWith(`/${attempt.attemptId}/submit`));
       try {
-        await page.getByRole("button", { name: "시험 제출", exact: true }).click();
+        await page.getByRole("button", { name: "시험 제출", exact: true }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
         await expect(toggle).toBeDisabled(); await expect(next).toBeDisabled();
         await expect(toggle).toHaveAttribute("aria-pressed", "true");
       } finally { release(); }
