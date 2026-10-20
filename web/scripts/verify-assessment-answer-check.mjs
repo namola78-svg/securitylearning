@@ -95,7 +95,7 @@ try {
       await expect(page.getByText("응답 0 / 5 · 미응답 5", { exact: true })).toBeVisible();
       assert.deepEqual(await page.evaluate(id => JSON.parse(sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`)), attempt.attemptId), { "item-1": 0 }, "the refresh warning is required because a failed write leaves the earlier stored draft");
       await page.getByRole("button", { name: "답안 점검", exact: true }).click();
-      await expect(page.getByRole("region", { name: "제출 전 답안 점검" }).getByRole("button")).toHaveCount(5);
+      await expect(page.getByRole("region", { name: "제출 전 답안 점검" }).getByRole("button", { name: /번 문제 보기/ })).toHaveCount(5);
       assert.deepEqual((await new AxeBuilder({ page }).include(".quiz-panel").analyze()).violations, []);
       await page.getByRole("status").filter({ hasText: "새로고침하면 마지막 변경을 잃을 수 있습니다" }).evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
       await page.screenshot({ path: new URL("cleared-storage-warning-375.png", screenshots).pathname });

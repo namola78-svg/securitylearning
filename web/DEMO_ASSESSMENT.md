@@ -321,3 +321,5 @@ ANSWER_CHECK_CASE=unanswered npm run test:assessment-answer-check
 ```
 
 The selector accepts only `all` or `unanswered`; CI requires `all`. Completed local locale/grading matrices were not repeated. No dependencies, server API, ownership/rights checks, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundaries change.
+
+The first combined CI run (#42) exposed one remaining legacy five-item assertion that counted every answer-check button, including the newly added action. The assertion now selects only the numbered item-navigation buttons, preserving the five-item check. This was a test-selector compatibility failure, not a product or authorization defect; the complete three-group answer-check suite was rerun after the correction.
