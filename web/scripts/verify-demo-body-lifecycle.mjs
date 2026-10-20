@@ -44,7 +44,11 @@ if (process.argv.includes("--server")) {
     const probe = createServer(); probe.listen(0, "127.0.0.1"); await once(probe, "listening"); port = probe.address().port;
     await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()));
   }
-  const childEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1" };
+  const traceEnabled = cli && mode === "development";
+  const traceHook = fileURLToPath(new URL("./trace-demo-http.cjs", import.meta.url));
+  const tracePath = fileURLToPath(new URL(`../test-results/lifecycle-review/eof-trace-${randomUUID()}.ndjson`, import.meta.url));
+  if (traceEnabled) await mkdir(new URL("../test-results/lifecycle-review/", import.meta.url), { recursive: true });
+  const childEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1", ...(traceEnabled ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --require ${JSON.stringify(traceHook)}`, SECURITYLEARNING_EOF_TRACE: tracePath } : {}) };
   const cliArgs = mode === "production" ? ["start"] : ["dev", "--webpack"];
   const child = cli
     ? spawn(process.execPath, [fileURLToPath(import.meta.resolve("next/dist/bin/next")), ...cliArgs, "--hostname", "127.0.0.1", "--port", String(port)], { cwd: webDir, env: childEnv, stdio: ["ignore", "pipe", "pipe"] })
@@ -55,7 +59,7 @@ if (process.argv.includes("--server")) {
   const events = [];
   child.on("message", message => events.push({ ...message, observedAt: Date.now() }));
   const sockets = new Set();
-  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, sourceHead: process.env.SOURCE_HEAD ?? null, checkoutHead: spawnSync("git", ["rev-parse", "HEAD"], { cwd: webDir, encoding: "utf8" }).stdout?.trim(), probeSourceSha256: createHash("sha256").update(await readFile(self)).digest("hex"), runId: process.env.GITHUB_RUN_ID ?? null, runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null, cases: [], startedAt: new Date().toISOString() };
+  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, sourceHead: process.env.SOURCE_HEAD ?? null, checkoutHead: spawnSync("git", ["rev-parse", "HEAD"], { cwd: webDir, encoding: "utf8" }).stdout?.trim(), probeSourceSha256: createHash("sha256").update(await readFile(self)).digest("hex"), runId: process.env.GITHUB_RUN_ID ?? null, runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null, nodeHttpTrace: { enabled: traceEnabled, hookSourceSha256: createHash("sha256").update(await readFile(traceHook)).digest("hex"), events: [] }, cases: [], startedAt: new Date().toISOString() };
   async function waitFor(predicate, milliseconds = 5000) {
     const end = Date.now() + milliseconds;
     while (!predicate()) { if (startupError) throw startupError; assert.equal(child.exitCode, null, log); assert.ok(Date.now() < end, `event deadline exceeded: ${JSON.stringify(events)}\n${log}`); await delay(20); }
@@ -193,6 +197,16 @@ if (process.argv.includes("--server")) {
   } catch (error) { report.status = "FAIL"; report.error = error.stack; process.exitCode = 1; }
   finally {
     report.events = events; report.serverLog = log;
+    if (traceEnabled) {
+      try {
+        report.nodeHttpTrace.events = (await readFile(tracePath, "utf8")).trim().split("\n").filter(Boolean).map(line => JSON.parse(line));
+        report.nodeHttpTrace.captureStatus = "CAPTURED";
+      } catch (error) {
+        report.nodeHttpTrace.captureStatus = "FAIL";
+        report.nodeHttpTrace.error = error.stack;
+        report.status = "FAIL"; process.exitCode = 1;
+      }
+    }
     await mkdir(new URL("../test-results/lifecycle-review/", import.meta.url), { recursive: true });
     await writeFile(new URL(`../test-results/lifecycle-review/${cli ? `cli-${mode}` : baseline ? "before" : "after"}-wire.json`, import.meta.url), JSON.stringify(report, null, 2) + "\n");
     for (const socket of sockets) socket.destroy();
