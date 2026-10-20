@@ -95,3 +95,7 @@ GNU의 `/s/`와 `/software/` Shell-Scripts·index 주소 직접 요청은 HTTP 5
 짝인 [보강 근거 JSON](QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.json)은 검토용 기록이다. 정식 DTO·DB 입력·학습 콘텐츠가 아니다. 기존 검토 JSON의 개념16개·연결38개·관계5개·기술 참고17개는 그대로다. 새 근거는 기준 commit/blob과 C12·M12·M22를 명시하여 참조한다.
 
 기존 JSON에서 가져온 두 locator의 완전 일치, 참조 ID와 페이지 범위, 3개 설명의 위치, 빈 정식 ID·전문가 판정, 권리와 공개 상태를 검사했다. 기존 공식 원문과 후보·관계의 상태를 승격하지 않는다. 앱·DB·배포·학습 콘텐츠 변경과 병합은 수행하지 않는다.
+
+## 후속 검토용 정의 판 연결
+
+위 POSIX 본문 확인 회차에서 기록한 `PROPOSED_NOT_ADOPTED` 제안과 당시 정의 유지 기록은 보존한다. 후속 편집에서는 [별도 개정 검토 문서](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md)와 [개정 JSON](QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json)의 `revision-3`에 C12 `draft-2`를 구체화했다. 이는 검토용 문장 반영이며 canonical 채택이 아니다. 새 정의에 대해 M12/M22는 재대조 필요로 표시하고 실제 `PROPOSED / UNRESOLVED`와 권리 `UNKNOWN / HOLD`를 유지한다. 이 보강 JSON의 원문·실패·권리 이력은 수정하지 않는다.
