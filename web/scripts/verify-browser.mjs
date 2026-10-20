@@ -27,7 +27,17 @@ try {
   await page.setExtraHTTPHeaders({ "Accept-Language": "en" });
   await page.goto(`${base}/ontology`);
   await page.locator("#ui-locale").selectOption("ko");
+  let localePreferenceResponse;
+  const captureLocalePreference = (response) => {
+    if (response.request().method() === "POST" && new URL(response.url()).pathname === "/locale") {
+      localePreferenceResponse = response;
+    }
+  };
+  page.on("response", captureLocalePreference);
   await page.getByRole("button", { name: "Save" }).click();
+  page.off("response", captureLocalePreference);
+  assert.equal(localePreferenceResponse?.status(), 303, "valid locale preference POST should redirect with 303");
+  assert.match(await localePreferenceResponse.headerValue("set-cookie") ?? "", /securitylearning-locale=ko/, "locale preference POST should set the selected locale cookie");
   assert.equal(await page.locator("html").getAttribute("lang"), "ko", "the explicit locale control should persist the selected preference");
   await context.clearCookies();
   await page.setExtraHTTPHeaders({ "Accept-Language": "en-US,en;q=0.9,ko;q=0.8" });
@@ -48,7 +58,7 @@ try {
   await page.setExtraHTTPHeaders({ "Accept-Language": "ko" });
   console.log("PASS locale preference precedence, Lookup, q=0 exclusion, wildcard, and label language metadata");
 
-  for (const viewport of [{ width: 320, height: 760 }, { width: 375, height: 812 }, { width: 1440, height: 1000 }]) {
+  for (const viewport of [{ width: 320, height: 760 }, { width: 375, height: 812 }, { width: 390, height: 844 }, { width: 1440, height: 1000 }]) {
     await page.setViewportSize(viewport);
     for (const route of routes) {
       const response = await page.goto(`${base}${route}`);
@@ -140,6 +150,40 @@ try {
 
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto(`${base}/flashcards`);
+  const flashcardStateBeforeBrowse = await page.evaluate(() => localStorage.getItem("security-learning-state"));
+  await page.getByLabel("자격과정").selectOption("isms-p");
+  await page.getByRole("button", { name: "필터 적용" }).click();
+  await page.waitForURL((url) => url.searchParams.get("course") === "isms-p", { waitUntil: "load" });
+  assert.equal(new URL(page.url()).searchParams.get("course"), "isms-p", "submitted programme should be present in the URL");
+  const availableUnits = await page.getByLabel("영역").locator("option").evaluateAll((options) => options.map((option) => option.value).filter(Boolean));
+  assert.deepEqual(availableUnits, ["접근 통제"], "unit options should be scoped to the selected programme after submission");
+  await page.getByRole("link", { name: "필터 초기화" }).click();
+  await page.waitForURL((url) => url.pathname === "/flashcards" && !url.searchParams.has("q"), { waitUntil: "load" });
+  assert.equal(await page.getByRole("searchbox", { name: "질문 및 개념 제목 검색" }).inputValue(), "", "reset should clear the search field");
+  await page.getByLabel("자격과정").selectOption("");
+  await page.getByLabel("영역").selectOption("");
+  await page.getByRole("searchbox", { name: "질문 및 개념 제목 검색" }).fill("이란 무엇인가요");
+  assert.equal(await page.getByRole("searchbox", { name: "질문 및 개념 제목 검색" }).inputValue(), "이란 무엇인가요", "search input should retain typed question text");
+  await page.getByRole("button", { name: "필터 적용" }).click();
+  await page.waitForURL((url) => url.searchParams.get("q") === "이란 무엇인가요", { waitUntil: "load" });
+  assert.equal(new URL(page.url()).searchParams.get("q"), "이란 무엇인가요", "GET submission should include the question search");
+  assert.equal(await page.locator("#flashcard-position").innerText(), "카드 1 / 1", "question front search should return the matching card");
+  await page.getByRole("searchbox", { name: "질문 및 개념 제목 검색" }).fill("보안 통제의 목적");
+  assert.equal(await page.getByRole("searchbox", { name: "질문 및 개념 제목 검색" }).inputValue(), "보안 통제의 목적");
+  await page.getByRole("button", { name: "필터 적용" }).click();
+  await page.waitForURL((url) => url.searchParams.get("q") === "보안 통제의 목적", { waitUntil: "load" });
+  assert.equal(new URL(page.url()).searchParams.get("q"), "보안 통제의 목적");
+  assert.equal(await page.locator("#flashcard-position").innerText(), "카드 1 / 1", "concept title search should return the matching card");
+  await page.getByLabel("자격과정").selectOption("security-industrial");
+  await page.getByRole("button", { name: "필터 적용" }).click();
+  await page.waitForURL((url) => url.searchParams.get("course") === "security-industrial" && url.searchParams.get("q") === "보안 통제의 목적", { waitUntil: "load" });
+  assert.equal(await page.locator("input[name=\"q\"]").inputValue(), "보안 통제의 목적", "course change should preserve the applied search");
+  assert.equal(await page.locator("#flashcard-position").innerText(), "카드 1 / 1");
+  await page.getByRole("link", { name: "필터 초기화" }).click();
+  await page.waitForURL((url) => url.pathname === "/flashcards" && !url.searchParams.has("q"), { waitUntil: "load" });
+  assert.equal(await page.getByRole("searchbox", { name: "질문 및 개념 제목 검색" }).inputValue(), "", "reset should return to an empty search");
+  assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), flashcardStateBeforeBrowse, "catalogue filters and selection must not write learning state");
+  await page.goto(`${base}/flashcards?card=fc-1`);
   assert.equal(await page.getByRole("button", { name: "이전 카드" }).isDisabled(), true, "first flashcard should disable previous navigation");
   const flashcard = page.getByRole("button", { name: "플래시카드 뒤집기" });
   await flashcard.click();
@@ -154,6 +198,88 @@ try {
   const flashcardWidth = await page.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
   assert.ok(flashcardWidth.document <= flashcardWidth.viewport, `flashcards overflow at 320px: ${JSON.stringify(flashcardWidth)}`);
   console.log("PASS flashcard flip state, bidirectional navigation, boundaries, and 320px layout");
+
+  const historyContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const seededLearningState = { completed: ["q-1"], wrong: ["least-privilege"], reviewed: ["access-review"] };
+  await historyContext.addInitScript((state) => localStorage.setItem("security-learning-state", JSON.stringify(state)), seededLearningState);
+  const historyPage = await historyContext.newPage();
+  const historyUrl = new URL(`${base}/flashcards`);
+  historyUrl.searchParams.set("q", "무엇");
+  historyUrl.searchParams.set("card", "fc-1");
+  await historyPage.goto(historyUrl.toString());
+  assert.equal(await historyPage.locator("#flashcard-position").innerText(), "카드 1 / 4", "history fixture should expose four matching cards");
+  const historyStateBefore = await historyPage.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state") ?? "{}"));
+  const assertHistoryCard = async (expectedId) => {
+    await historyPage.waitForFunction((id) => {
+      const urlId = new URL(location.href).searchParams.get("card");
+      const current = document.querySelector("nav[aria-label=\"검색된 플래시카드\"] a[aria-current=\"page\"]");
+      return urlId === id && current && new URL(current.href).searchParams.get("card") === id
+        && document.querySelector(".flashcard-copy")?.textContent?.trim() === current.querySelector("span")?.textContent?.trim();
+    }, expectedId);
+    const url = new URL(historyPage.url());
+    assert.equal(url.searchParams.get("card"), expectedId, "URL card id should match the visible card");
+    assert.equal(url.searchParams.get("q"), "무엇", "search filter should survive card history navigation");
+    assert.deepEqual(await historyPage.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state") ?? "{}")), historyStateBefore, "history navigation must not change completed/wrong/reviewed state");
+  };
+  await assertHistoryCard("fc-1");
+  await historyPage.getByRole("button", { name: "다음 카드" }).click();
+  await assertHistoryCard("fc-2");
+  await historyPage.getByRole("button", { name: "이전 카드" }).click();
+  await assertHistoryCard("fc-1");
+  await historyPage.getByRole("button", { name: "다음 카드" }).click();
+  await assertHistoryCard("fc-2");
+  await historyPage.goBack();
+  await assertHistoryCard("fc-1");
+  await historyPage.goForward();
+  await assertHistoryCard("fc-2");
+  for (const invalidUrl of [
+    `${base}/flashcards?card=unknown-card`,
+    `${base}/flashcards?card=fc-1&card=fc-2`,
+    `${base}/flashcards?course=isms-p&card=fc-2`,
+  ]) {
+    const invalidResponse = await historyPage.goto(invalidUrl);
+    assert.equal(invalidResponse?.status(), 200, "invalid selection should render a safe page");
+    assert.equal(await historyPage.locator("button.flashcard").count(), 0, "invalid, duplicate, and out-of-filter card ids must not select a card");
+    assert.equal(await historyPage.locator("nav[aria-label=\"검색된 플래시카드\"] a[aria-current=\"page\"]").count(), 0, "invalid card ids must not mark any card current");
+    assert.equal(await historyPage.getByRole("status").count(), 1, "invalid selection should expose a status message");
+    assert.deepEqual(await historyPage.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state") ?? "{}")), historyStateBefore, "invalid history routes must not change learning state");
+  }
+  await historyPage.goto(`${base}/flashcards`);
+  await historyPage.getByRole("searchbox", { name: "질문 및 개념 제목 검색" }).fill("이란 무엇인가요");
+  await historyPage.getByLabel("자격과정").selectOption("isms-p");
+  await historyPage.getByLabel("영역").selectOption("접근 통제");
+  await historyPage.getByRole("button", { name: "필터 적용" }).click();
+  await historyPage.waitForURL((url) => url.searchParams.get("course") === "isms-p" && url.searchParams.get("unit") === "접근 통제" && url.searchParams.get("q") === "이란 무엇인가요");
+  await historyPage.goBack();
+  await historyPage.waitForURL((url) => url.pathname === "/flashcards" && !url.searchParams.has("course"));
+  await historyPage.goForward();
+  await historyPage.waitForURL((url) => url.searchParams.get("course") === "isms-p" && url.searchParams.get("unit") === "접근 통제" && url.searchParams.get("q") === "이란 무엇인가요");
+  assert.equal(await historyPage.getByLabel("자격과정").inputValue(), "isms-p", "browser forward should restore course filter");
+  assert.equal(await historyPage.getByLabel("영역").inputValue(), "접근 통제", "browser forward should restore unit filter");
+  assert.equal(await historyPage.getByRole("searchbox", { name: "질문 및 개념 제목 검색" }).inputValue(), "이란 무엇인가요", "browser forward should restore search query");
+  assert.deepEqual(await historyPage.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state") ?? "{}")), historyStateBefore, "filter history must not change learning state");
+  await historyContext.close();
+  console.log("PASS flashcard URL, Previous/Next, Browser Back/Forward, filters, fail-closed IDs, and learning-state invariance");
+
+  const noJsContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const noJsPage = await noJsContext.newPage();
+  const noJsResponse = await noJsPage.goto(`${base}/flashcards?card=fc-1`);
+  assert.equal(noJsResponse?.status(), 200, "no-JS flashcards should server-render");
+  const answerDisclosure = noJsPage.locator("noscript details");
+  assert.equal(await answerDisclosure.count(), 1, "no-JS page should render a native answer disclosure");
+  await answerDisclosure.locator("summary").click();
+  assert.equal(await answerDisclosure.locator("p").isVisible(), true, "native details should reveal the answer without JavaScript");
+  await noJsPage.getByLabel("자격과정").selectOption("isms-p");
+  await noJsPage.getByRole("button", { name: "필터 적용" }).click();
+  await noJsPage.waitForURL(/course=isms-p/);
+  assert.equal(await noJsPage.locator("#flashcard-position").innerText(), "카드 1 / 1", "native filter form should work without JavaScript");
+  await noJsPage.getByRole("searchbox", { name: "질문 및 개념 제목 검색" }).fill("이란 무엇인가요");
+  await noJsPage.getByRole("button", { name: "필터 적용" }).click();
+  await noJsPage.waitForURL((url) => url.searchParams.get("q") === "이란 무엇인가요");
+  assert.equal(new URL(noJsPage.url()).searchParams.get("q"), "이란 무엇인가요", "no-JS GET form should submit the search query");
+  assert.equal(await noJsPage.locator("#flashcard-position").innerText(), "카드 1 / 1", "no-JS question search should render the matching card");
+  await noJsContext.close();
+  console.log("PASS no-JS SSR, native answer disclosure, and programme filter");
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.evaluate(() => localStorage.clear());

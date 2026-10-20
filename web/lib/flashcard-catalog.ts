@@ -76,16 +76,19 @@ export function resolveFlashcardBrowse(query: FlashcardQuery, catalog = getFlash
   const courseId = rawCourse.value || null;
   const unit = rawUnit.value || null;
   const search = (rawSearch.value ?? "").trim();
+  const normalizedSearch = search.normalize("NFKC").toLocaleLowerCase("ko-KR");
   const filterIssue = !rawCourse.valid || !rawUnit.valid || !rawSearch.valid
     || (courseId !== null && !canonicalCourseRouteIds().includes(courseId))
     || (unit !== null && !catalog.units.includes(unit))
-    || search.length > MAX_SEARCH_LENGTH;
+    || search.length > MAX_SEARCH_LENGTH
+    || normalizedSearch.length > MAX_SEARCH_LENGTH;
   const filters: FlashcardFilters = { courseId, unit, search };
-  const needle = search.toLowerCase();
+  const needle = normalizedSearch;
   const items = filterIssue ? [] : catalog.items.filter(({ card, concept }) =>
     (courseId === null || concept.courseId === courseId)
     && (unit === null || concept.unit === unit)
-    && (needle === "" || card.front.toLowerCase().includes(needle)),
+    && (needle === "" || card.front.normalize("NFKC").toLocaleLowerCase("ko-KR").includes(needle)
+      || concept.title.normalize("NFKC").toLocaleLowerCase("ko-KR").includes(needle)),
   );
 
   let selectedCardId: string | null = null;

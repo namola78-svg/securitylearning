@@ -33,6 +33,11 @@ describe("course route Proxy coverage", () => {
     expect(config.matcher).toContain("/((?!api(?:/|$)|_next(?:/|$)|locale(?:/|$)|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$|.*\\.[^/]+$).*)");
   });
 
+  it("applies locale negotiation errors to /flashcards too", () => {
+    expect(proxy(request("/flashcards", "en-US;q=1,en;q=0")).status).toBe(400);
+    expect(proxy(request("/flashcards", "*;q=0")).status).toBe(406);
+  });
+
   it.each([
     ["plain unknown", "/courses/unknown.course"],
     ["encoded dot", "/courses/unknown%2Ecourse"],

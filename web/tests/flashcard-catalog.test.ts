@@ -31,8 +31,24 @@ describe("flashcard catalogue", () => {
     const area = resolveFlashcardBrowse({ unit: "접근 통제" });
     expect(area.status === "ready" ? area.items.map(({ card }) => card.id) : []).toEqual(["fc-1"]);
 
-    const frontSearch = resolveFlashcardBrowse({ q: "식별과 인증" });
+    const frontSearch = resolveFlashcardBrowse({ q: "식별과 인증의 차이는" });
     expect(frontSearch.status === "ready" ? frontSearch.items.map(({ card }) => card.id) : []).toEqual(["fc-2"]);
+
+    const conceptTitleSearch = resolveFlashcardBrowse({ q: "보안 통제의 목적" });
+    expect(conceptTitleSearch.status === "ready" ? conceptTitleSearch.items.map(({ card }) => card.id) : []).toEqual(["fc-4"]);
+
+    const unmatchedSearch = resolveFlashcardBrowse({ q: "신원과 인증" });
+    expect(unmatchedSearch.status === "ready" ? unmatchedSearch.items : []).toHaveLength(0);
+    const catalog = getFlashcardCatalog();
+    if (catalog.status !== "ready") throw new Error("expected ready catalogue fixture");
+    const mixedWidthTitleCatalog = {
+      ...catalog,
+      items: catalog.items.map((item, index) => index === 0
+        ? { ...item, concept: { ...item.concept, title: "ＡCCESS CONTROL" } }
+        : item),
+    };
+    const normalizedTitleSearch = resolveFlashcardBrowse({ q: " access control " }, mixedWidthTitleCatalog);
+    expect(normalizedTitleSearch.status === "ready" ? normalizedTitleSearch.items.map(({ card }) => card.id) : []).toEqual(["fc-1"]);
 
     const backOnlySearch = resolveFlashcardBrowse({ q: "신원이 맞는지 검증" });
     expect(backOnlySearch.status === "ready" ? backOnlySearch.items : []).toHaveLength(0);
@@ -62,5 +78,18 @@ describe("flashcard catalogue", () => {
     const invalidFilter = resolveFlashcardBrowse({ course: "untrusted-route" });
     expect(invalidFilter.status === "ready" ? invalidFilter.filterIssue : false).toBe(true);
     expect(invalidFilter.status === "ready" ? invalidFilter.items : []).toHaveLength(0);
+
+    const mismatchedUnit = resolveFlashcardBrowse({ course: "isms-p", unit: "보안 기초" });
+    expect(mismatchedUnit.status === "ready" ? mismatchedUnit.items : []).toHaveLength(0);
+    expect(mismatchedUnit.status === "ready" ? mismatchedUnit.filters.search : "").toBe("");
+  });
+
+  it("keeps the 120-character boundary fail-closed after NFKC normalization", () => {
+    const maximumLength = resolveFlashcardBrowse({ q: "x".repeat(120) });
+    expect(maximumLength.status === "ready" ? maximumLength.filterIssue : true).toBe(false);
+    const tooLong = resolveFlashcardBrowse({ q: "x".repeat(121) });
+    expect(tooLong.status === "ready" ? tooLong.filterIssue : false).toBe(true);
+    const normalizedExpansion = resolveFlashcardBrowse({ q: "ﬃ".repeat(41) });
+    expect(normalizedExpansion.status === "ready" ? normalizedExpansion.filterIssue : false).toBe(true);
   });
 });

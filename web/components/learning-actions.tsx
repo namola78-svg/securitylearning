@@ -69,16 +69,17 @@ const flashcardCopy: Record<UiLocale, {
   empty: string;
   choose: string;
   unavailable: string;
+  noJsAnswer: string;
 }> = {
   ko: {
     position: (current, total) => `카드 ${current} / ${total}`, saved: "복습 결과만 이 기기에 저장", flipLabel: "플래시카드 뒤집기", answer: "ANSWER", question: "QUESTION",
     previous: "이전 카드", next: "다음 카드", showFront: "앞면 보기", showAnswer: "정답 확인", reviewAgain: "다시 복습", knowIt: "알고 있어요",
-    scope: "평가 결과는 개인 학습 상태이며 자격 취득이나 실무 역량을 증명하지 않습니다.", empty: "현재 필터와 일치하는 카드가 없습니다.", choose: "카드를 선택해 주세요.", unavailable: "선택한 카드를 사용할 수 없습니다.",
+    scope: "평가 결과는 개인 학습 상태이며 자격 취득이나 실무 역량을 증명하지 않습니다.", empty: "현재 필터와 일치하는 카드가 없습니다.", choose: "카드를 선택해 주세요.", unavailable: "선택한 카드를 사용할 수 없습니다.", noJsAnswer: "JavaScript 없이 정답 보기",
   },
   en: {
     position: (current, total) => `Card ${current} / ${total}`, saved: "Review state is saved on this device only", flipLabel: "Flip flashcard", answer: "ANSWER", question: "QUESTION",
     previous: "Previous card", next: "Next card", showFront: "Show question", showAnswer: "Show answer", reviewAgain: "Review again", knowIt: "I know this",
-    scope: "This is personal learning state and does not prove a qualification or professional competence.", empty: "No cards match these filters.", choose: "Choose a card to continue.", unavailable: "The selected card is unavailable.",
+    scope: "This is personal learning state and does not prove a qualification or professional competence.", empty: "No cards match these filters.", choose: "Choose a card to continue.", unavailable: "The selected card is unavailable.", noJsAnswer: "Reveal answer without JavaScript",
   },
 };
 
@@ -149,6 +150,7 @@ export function FlashcardSession({ cards = defaultFlashcards, selectedCardId, se
       <span className="flashcard-copy" id="flashcard-copy" lang="ko">{flipped ? card.back : card.front}</span>
       <span className="flash-hint">{flipped ? (uiLocale === "en" ? "Select again to show the question" : "다시 누르면 질문이 보여요") : (uiLocale === "en" ? "Select the card to reveal the answer" : "카드를 눌러 정답 확인")}</span>
     </button>
+    <noscript><details className="flashcard-nojs-answer"><summary>{copy.noJsAnswer}</summary><p lang="ko">{card.back}</p></details></noscript>
     <nav className="flashcard-navigation" aria-label={uiLocale === "en" ? "Flashcard navigation" : "플래시카드 이동"}>
       <Button type="button" variant="secondary" onClick={() => moveTo(index - 1)} disabled={index === 0}>{copy.previous}</Button>
       <Button type="button" variant="secondary" onClick={() => moveTo(index + 1)} disabled={index === cards.length - 1}>{copy.next}</Button>
