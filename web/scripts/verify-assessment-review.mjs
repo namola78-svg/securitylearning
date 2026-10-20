@@ -5,12 +5,16 @@ import AxeBuilder from "@axe-core/playwright";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
 const api = "/api/demo/assessments/attempts";
+const selection = process.env.REVIEW_CASE ?? "all";
+assert.ok(["all", "resume"].includes(selection), "invalid REVIEW_CASE");
+if (process.env.CI) assert.equal(selection, "all", "CI runs all result review groups");
 const browser = await chromium.launch({ headless: true, args: ["--no-zygote", "--disable-gpu"], ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
 console.log(`BROWSER_VERSION ${browser.version()}`);
 const context = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
 const screenshots = new URL(`../test-results/assessment-review-browser/${process.env.BROWSER_MODE ?? "production"}/`, import.meta.url);
 await mkdir(screenshots, { recursive: true });
 try {
+  if (selection === "all") {
   const created = await context.request.post(`${base}${api}`, { headers: { origin: base }, data: { assessmentId: "demo-access" } });
   assert.equal(created.status(), 201);
   const attempt = await created.json();
@@ -86,8 +90,8 @@ try {
   await page.getByRole("link", { name: "새 데모 시작", exact: true }).click();
   await page.getByRole("link", { name: "접근 통제 미니 모의고사 서버 결과 다시 확인", exact: true }).click();
   await page.waitForURL(`**/exams/results/${attempt.attemptId}`);
-  await expect(page.getByRole("button", { name: "전체 8문항", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("문제 1 / 8 · 정답", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "오답 2문항", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("문제 6 / 8 · 오답", { exact: true })).toBeVisible();
   const reopened = await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state")));
   assert.ok(!reopened.wrong.includes("least-privilege")); assert.equal(reopened.demoHistory.length, 2);
   for (const width of [320, 375, 1440]) {
@@ -96,5 +100,75 @@ try {
   }
   await page.screenshot({ path: new URL("review-all-1440.png", screenshots).pathname, fullPage: true });
   assert.deepEqual(errors, []);
-  console.log("PASS empty incorrect/unanswered filters recover to the full list; a different result resets review state, with keyboard, responsive and Axe checks");
+  console.log("PASS empty incorrect/unanswered filters recover to the full list; results retain independent review positions, with keyboard, responsive and Axe checks");
+  }
+  {
+    const created = await context.request.post(`${base}${api}`, { headers: { origin: base }, data: { assessmentId: "demo-access" } });
+    assert.equal(created.status(), 201); const attempt = await created.json();
+    const graded = await context.request.post(`${base}${api}/${attempt.attemptId}/submit`, { headers: { origin: base }, data: {
+      assessmentId: attempt.assessmentId, answers: attempt.items.map((item, i) => ({ itemId: item.itemId, choice: [1, 0, null, null, null, 0, null, null][i] })),
+    } });
+    assert.equal(graded.status(), 200); const original = await graded.json();
+    const page = await context.newPage(), requests = [], errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("request", request => { if (request.url().includes(api)) requests.push(request.method()); });
+    await page.addInitScript(() => {
+      const set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(key, value) {
+        if (window.denyReviewWrite && this === sessionStorage) throw new Error("denied review write");
+        return set.call(this, key, value);
+      };
+    });
+    const url = `${base}/exams/results/${attempt.attemptId}`;
+    await page.goto(url); await page.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
+    await page.getByRole("button", { name: "오답 2문항", exact: true }).click();
+    await page.getByRole("button", { name: "6번 문항 검토 · 오답", exact: true }).focus(); await page.keyboard.press("Enter");
+    const learning = await page.evaluate(() => localStorage.getItem("security-learning-state"));
+    await page.getByRole("link", { name: "관련 개념 보기", exact: true }).click(); await page.waitForURL("**/concepts/least-privilege");
+    await page.goBack(); await expect(page.getByText("문제 6 / 8 · 오답", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "오답 2문항", exact: true })).toHaveAttribute("aria-pressed", "true");
+    let release; const gate = new Promise(resolve => { release = resolve; });
+    const handler = async route => { await gate; await route.continue(); };
+    await page.route(`${base}${api}/${attempt.attemptId}`, handler);
+    try {
+      await page.reload(); await expect(page.getByText("서버의 제출 결과를 확인하고 있습니다…", { exact: true })).toBeVisible();
+      await expect(page.getByRole("group", { name: "검토할 문항 유형" })).toHaveCount(0);
+      await expect(page.getByText(original.items[5].explanation, { exact: true })).toHaveCount(0);
+    } finally { release(); }
+    await expect(page.getByText("문제 6 / 8 · 오답", { exact: true })).toBeVisible();
+    await page.unroute(`${base}${api}/${attempt.attemptId}`, handler);
+    await expect(page.getByText(/모든 사용자에게 동일한 관리자 권한을 부여한다 · 선택한 답/)).toBeVisible();
+    assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), learning);
+    assert.ok(requests.length >= 2); assert.ok(requests.every(method => method === "GET"), "review restoration never posts");
+    const copied = await page.evaluate(() => sessionStorage.getItem("securitylearning-demo-review-v1"));
+    const stranger = await browser.newContext({ locale: "ko-KR" });
+    try {
+      await stranger.addInitScript(value => sessionStorage.setItem("securitylearning-demo-review-v1", value), copied);
+      const outsider = await stranger.newPage(); const rejected = outsider.waitForResponse(response => response.url() === `${base}${api}/${attempt.attemptId}`);
+      await outsider.goto(url); assert.equal((await rejected).status(), 404);
+      await expect(outsider.locator(".result-panel").getByRole("alert")).toContainText("찾을 수 없습니다");
+      await expect(outsider.getByRole("group", { name: "검토할 문항 유형" })).toHaveCount(0);
+      await expect(outsider.getByText(original.items[5].explanation, { exact: true })).toHaveCount(0);
+      assert.equal(await outsider.evaluate(() => localStorage.getItem("security-learning-state")), null);
+    } finally { await stranger.close(); }
+    await page.evaluate(() => { window.denyReviewWrite = true; });
+    const beforeControls = requests.length;
+    await page.getByRole("button", { name: "미응답 5문항", exact: true }).click();
+    await page.getByRole("button", { name: "8번 문항 검토 · 미응답", exact: true }).click();
+    await expect(page.getByText("문제 8 / 8 · 미응답", { exact: true })).toBeVisible();
+    assert.equal(requests.length, beforeControls);
+    await page.reload(); await expect(page.getByText("문제 6 / 8 · 오답", { exact: true })).toBeVisible();
+    assert.deepEqual((await new AxeBuilder({ page }).include(".narrow-column").analyze()).violations, []);
+    for (const width of [320, 375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.locator(".quiz-panel").evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.screenshot({ path: new URL("resumed-review-375.png", screenshots).pathname });
+    const unchanged = await context.request.get(`${base}${api}/${attempt.attemptId}`);
+    assert.equal(unchanged.status(), 200); assert.deepEqual(await unchanged.json(), original); assert.deepEqual(errors, []);
+    console.log("PASS owned review resumes its incorrect filter and distinct repeated item after concept return/reload; pending/unowned reads expose no cached result, denied storage keeps controls usable, and server answers/history remain unchanged with keyboard/responsive/Axe checks");
+    await page.close();
+  }
 } finally { await context.close(); await browser.close(); }

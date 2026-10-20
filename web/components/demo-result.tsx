@@ -7,9 +7,9 @@ import { readDemoAttempt } from "@/lib/demo-assessment-client";
 import type { DemoResult } from "@/lib/demo-assessment";
 import { saveDemoResult } from "@/lib/learning-state";
 import { listQuizQuestions } from "@/lib/data";
+import { readReviewPosition, rememberReviewPosition, type ReviewFilter } from "@/lib/demo-review-position";
 
 type ReviewProps = { attemptId: string; canonicalQuestionIds?: readonly string[] };
-type ReviewFilter = "all" | "incorrect" | "unanswered";
 const filterLabels: Record<ReviewFilter, string> = { all: "전체", incorrect: "오답", unanswered: "미응답" };
 
 export function DemoResultReview({ attemptId, canonicalQuestionIds = [] }: ReviewProps) {
@@ -27,7 +27,8 @@ function AttemptResult({ attemptId, canonicalQuestionIds }: Required<ReviewProps
     readDemoAttempt(attemptId, controller.signal).then(value => {
       if (controller.signal.aborted) return;
       if (value.status !== "submitted") { setError("아직 제출하지 않은 시도입니다. 모의고사에서 답안을 제출해 주세요."); return; }
-      saveDemoResult(value); setResult(value); setError("");
+      const position = readReviewPosition(value);
+      saveDemoResult(value); setResult(value); setFilter(position.filter); setIndex(position.index); setError("");
     }).catch(cause => {
       if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "결과를 조회하지 못했습니다.");
     });
@@ -41,7 +42,15 @@ function AttemptResult({ attemptId, canonicalQuestionIds }: Required<ReviewProps
   const retryQuestion = item && listQuizQuestions().find(question => question.id === item.questionId
     && item.canonicalQuestionId === `question:demo.${question.id}` && question.conceptId === item.conceptId
     && canonicalQuestionIds.includes(item.canonicalQuestionId));
-  function selectFilter(value: ReviewFilter) { setFilter(value); setIndex(0); }
+  function selectFilter(value: ReviewFilter) {
+    const first = result!.items.find(item => value === "all" || item.outcome === value);
+    setFilter(value); setIndex(0); rememberReviewPosition(result!, value, first?.itemId ?? null);
+  }
+  function selectItem(position: number) {
+    const entry = visible[position]?.entry;
+    if (!entry || !Number.isInteger(position)) return;
+    setIndex(position); rememberReviewPosition(result!, filter, entry.itemId);
+  }
   const labels = { correct: "정답", incorrect: "오답", unanswered: "미응답" };
   return <div className="stack-lg">
     <div className="result-panel"><p className="eyebrow">SYNTHETIC · DEMO RESULT</p><h2>연습을 마쳤어요</h2><p>{result.title} · {result.total}문항 중 {result.correct}개 정답</p>
@@ -55,14 +64,14 @@ function AttemptResult({ attemptId, canonicalQuestionIds }: Required<ReviewProps
       <p className="muted small" role="status">{filterLabels[filter]} {visible.length}문항을 검토합니다. 문항 번호는 제출 당시 순서입니다.</p>
     </section>
     {item && current ? <section className="quiz-panel" aria-labelledby="result-item-title" data-canonical-question={item.canonicalQuestionId}>
-      <nav className="question-jump" aria-label="제출 문항 검토">{visible.map(({ entry, number }, position) => <button key={entry.itemId} className={index === position ? "current" : ""} onClick={() => setIndex(position)} aria-current={index === position ? "step" : undefined} aria-label={`${number + 1}번 문항 검토 · ${labels[entry.outcome]}`}>{number + 1}</button>)}</nav>
+      <nav className="question-jump" aria-label="제출 문항 검토">{visible.map(({ entry, number }, position) => <button key={entry.itemId} className={index === position ? "current" : ""} onClick={() => selectItem(position)} aria-current={index === position ? "step" : undefined} aria-label={`${number + 1}번 문항 검토 · ${labels[entry.outcome]}`}>{number + 1}</button>)}</nav>
       <p className="eyebrow">문제 {current.number + 1} / {result.total} · {labels[item.outcome]}</p><h2 id="result-item-title" className="question-title">{item.prompt}</h2>
       <ol className="result-options">{item.options.map((option, choice) => <li key={choice} className={`option ${choice === item.correctChoice ? "correct" : ""}`}>
         <span>{String.fromCharCode(65 + choice)}. {option}{choice === item.selectedChoice ? " · 선택한 답" : ""}{choice === item.correctChoice ? " · 정답" : ""}</span>
       </li>)}</ol>
       {item.selectedChoice === null && <p>선택한 답: 미응답</p>}
       <div className="feedback feedback-correct"><strong>합성 문항 해설</strong><p>{item.explanation}</p></div>
-      <div className="row-actions"><Button variant="secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>이전 문항</Button><Button disabled={index === visible.length - 1} onClick={() => setIndex(index + 1)}>다음 문항</Button><Link className="text-link" href={`/concepts/${item.conceptId}`}>관련 개념 보기</Link>
+      <div className="row-actions"><Button variant="secondary" disabled={index === 0} onClick={() => selectItem(index - 1)}>이전 문항</Button><Button disabled={index === visible.length - 1} onClick={() => selectItem(index + 1)}>다음 문항</Button><Link className="text-link" href={`/concepts/${item.conceptId}`}>관련 개념 보기</Link>
         {retryQuestion && <Link className="text-link" href={`/quiz?question=${retryQuestion.id}`}>새 시도로 다시 풀기</Link>}
       </div>
       {retryQuestion && <p className="muted small">다시 풀기는 새 시도를 만들며 이전 제출 결과는 바뀌지 않습니다.</p>}
