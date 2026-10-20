@@ -267,8 +267,23 @@ Nine added cases cover repeated-item/filter remount, separate result preferences
 
 ```sh
 npm test -- --run tests/demo-result-review.test.tsx tests/demo-result-navigation.test.tsx
-# POSIX: only the new browser group locally; default/CI runs all three review groups.
+# POSIX: only the new browser group locally; default/CI runs all review groups.
 REVIEW_CASE=resume npm run test:assessment-review
 ```
 
-The browser selector accepts only `all` or `resume`; CI requires `all`. Completed local locale/grading matrices were not repeated. No dependencies, server API, ownership/rights checks, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundaries change.
+The browser selector accepts `all`, `resume` or `retry`; CI requires `all`. Completed local locale/grading matrices were not repeated. No dependencies, server API, ownership/rights checks, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundaries change.
+
+
+## Result lookup retry feedback
+
+After a failed result lookup, the retry action previously left the old error and retry button visible while another GET was in flight. The result screen now clears that error when retry begins, marks its panel busy and exposes the existing loading message as a status. The retry action is absent until the request settles, so the pending screen cannot initiate duplicate retries. A successful owned submitted-result read restores its validated review preference; a rejected or non-submitted read exposes no stored result and returns to an actionable error. The existing per-attempt abort guard, timeout, GET-only retry and history deduplication remain unchanged. This fixes feedback/interaction behavior, not an authorization defect.
+
+Three focused component cases failed before the change and now pass: delayed owned success with restored review position and one history entry; repeated 404; repeated 503. They check pending status/busy state, no stale error/action or result while waiting, exact GET counts and unchanged preferences/history on rejection. Completed local matrices were not repeated. One new Production browser group delays a real owned retry after an aborted initial lookup, then delays an unowned retry that again receives 404. It checks keyboard operation, request counts, pending/no-fallback behavior, unchanged server result, 320/375/1440px layouts and Axe, with a retained 375px pending-panel screenshot.
+
+```sh
+npm test -- --run tests/demo-result-navigation.test.tsx -t 'result retry pending state'
+# POSIX: only the new retry group locally; default/CI runs all four review groups.
+REVIEW_CASE=retry npm run test:assessment-review
+```
+
+The selector accepts `all`, `resume` or `retry`; CI requires `all`. No dependency, server API, ownership/rights policy, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundary changes.

@@ -86,7 +86,7 @@ Browser JSON reports, logs and screenshots are written beneath `web/test-results
 4. **이 시도 나가기** opens a confirmation. **계속 풀기** preserves the same answers, item and countdown; **답안 지우고 나가기** clears this tab's draft without submitting or deleting the server attempt. The practice timer continues while the confirmation is open.
 5. Submit, inspect correct/incorrect/unanswered server results, then filter the review list. Repeated questions remain separate occurrences. Open a related concept and return, or reload: the same tab restores the last filter/item only after a successful owned result lookup. Review positions are best effort and bounded to twenty results; unavailable storage leaves the controls usable.
 6. Use an eligible **새 시도로 다시 풀기** link for an empty fresh quiz. Reopening the earlier result must preserve its submitted answers.
-7. Reopen a submitted result from the recent list on `/exams`. Copying local history to a browser without that attempt's access cookie must not grant access.
+7. Reopen a submitted result from the recent list on `/exams`. If lookup fails, **다시 조회** shows a pending state until that owned server read finishes; the previous error/retry action is hidden during the request. Copying local history to a browser without that attempt's access cookie must not grant access.
 
 ## Storage and release boundaries
 

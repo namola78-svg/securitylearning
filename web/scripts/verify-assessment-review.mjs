@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 const base = process.env.BASE_URL ?? "http://localhost:3000";
 const api = "/api/demo/assessments/attempts";
 const selection = process.env.REVIEW_CASE ?? "all";
-assert.ok(["all", "resume"].includes(selection), "invalid REVIEW_CASE");
+assert.ok(["all", "resume", "retry"].includes(selection), "invalid REVIEW_CASE");
 if (process.env.CI) assert.equal(selection, "all", "CI runs all result review groups");
 const browser = await chromium.launch({ headless: true, args: ["--no-zygote", "--disable-gpu"], ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
 console.log(`BROWSER_VERSION ${browser.version()}`);
@@ -102,7 +102,7 @@ try {
   assert.deepEqual(errors, []);
   console.log("PASS empty incorrect/unanswered filters recover to the full list; results retain independent review positions, with keyboard, responsive and Axe checks");
   }
-  {
+  if (selection !== "retry") {
     const created = await context.request.post(`${base}${api}`, { headers: { origin: base }, data: { assessmentId: "demo-access" } });
     assert.equal(created.status(), 201); const attempt = await created.json();
     const graded = await context.request.post(`${base}${api}/${attempt.attemptId}/submit`, { headers: { origin: base }, data: {
@@ -170,5 +170,68 @@ try {
     assert.equal(unchanged.status(), 200); assert.deepEqual(await unchanged.json(), original); assert.deepEqual(errors, []);
     console.log("PASS owned review resumes its incorrect filter and distinct repeated item after concept return/reload; pending/unowned reads expose no cached result, denied storage keeps controls usable, and server answers/history remain unchanged with keyboard/responsive/Axe checks");
     await page.close();
+  }
+  if (selection !== "resume") {
+    const retryContext = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
+    try {
+    const created = await retryContext.request.post(`${base}${api}`, { headers: { origin: base }, data: { assessmentId: "demo-access" } });
+    assert.equal(created.status(), 201); const attempt = await created.json();
+    const graded = await retryContext.request.post(`${base}${api}/${attempt.attemptId}/submit`, { headers: { origin: base }, data: {
+      assessmentId: attempt.assessmentId, answers: attempt.items.map(item => ({ itemId: item.itemId, choice: null })),
+    } });
+    assert.equal(graded.status(), 200); const original = await graded.json();
+    const preference = JSON.stringify([{ attemptId: attempt.attemptId, filter: "unanswered", itemId: "item-6" }]);
+    const fresh = await browser.newContext({ locale: "ko-KR", viewport: { width: 375, height: 900 } });
+    try {
+      for (const [owner, session] of [[true, retryContext], [false, fresh]]) {
+        const page = await session.newPage(), requests = [], errors = [];
+        page.on("pageerror", error => errors.push(error.message));
+        page.on("request", request => { if (request.url().includes(api)) requests.push(request.method()); });
+        await page.addInitScript(value => sessionStorage.setItem("securitylearning-demo-review-v1", value), preference);
+        let release; const gate = new Promise(resolve => { release = resolve; }); let first = true;
+        await page.route(`${base}${api}/${attempt.attemptId}`, async route => {
+          if (first) { first = false; if (owner) { await route.abort("failed"); return; } await route.continue(); return; }
+          await gate; await route.continue();
+        });
+        try {
+          await page.goto(`${base}/exams/results/${attempt.attemptId}`);
+          const panel = page.locator(".result-panel");
+          await expect(panel.getByRole("alert")).toContainText(owner ? "서버 응답을 확인하지 못했습니다" : "찾을 수 없습니다");
+          const retry = panel.getByRole("button", { name: "다시 조회", exact: true });
+          await retry.focus(); await page.keyboard.press("Enter");
+          await expect(panel).toHaveAttribute("aria-busy", "true");
+          await expect(panel.getByRole("status")).toHaveText("서버의 제출 결과를 확인하고 있습니다…");
+          await expect(panel.getByRole("alert")).toHaveCount(0); await expect(retry).toHaveCount(0);
+          await expect(page.getByRole("group", { name: "검토할 문항 유형" })).toHaveCount(0);
+          assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), null);
+          await expect.poll(() => requests.length).toBe(2); assert.deepEqual(requests, ["GET", "GET"]);
+          if (owner) {
+            assert.deepEqual((await new AxeBuilder({ page }).include(".result-panel").analyze()).violations, []);
+            for (const width of [320, 375, 1440]) {
+              await page.setViewportSize({ width, height: 900 });
+              assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            }
+            await page.setViewportSize({ width: 375, height: 900 });
+            await panel.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
+            await panel.screenshot({ path: new URL("pending-result-retry-375.png", screenshots).pathname });
+          }
+          release();
+          if (owner) {
+            await expect(page.getByText("문제 6 / 8 · 미응답", { exact: true })).toBeVisible();
+            assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state")).demoHistory.length), 1);
+          } else {
+            await expect(panel).toHaveAttribute("aria-busy", "false");
+            await expect(panel.getByRole("alert")).toContainText("찾을 수 없습니다"); await expect(retry).toBeVisible();
+            await expect(page.getByRole("group", { name: "검토할 문항 유형" })).toHaveCount(0);
+            assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), null);
+          }
+          assert.deepEqual(requests, ["GET", "GET"]); assert.deepEqual(errors, []);
+        } finally { release(); await page.close(); }
+      }
+      const unchanged = await retryContext.request.get(`${base}${api}/${attempt.attemptId}`);
+      assert.equal(unchanged.status(), 200); assert.deepEqual(await unchanged.json(), original);
+      console.log("PASS result retries show an accessible pending state without stale errors/duplicate actions or local fallback; one owned GET restores the saved review, an unowned retry stays 404/actionable, and server results remain unchanged with keyboard/responsive/Axe checks");
+    } finally { await fresh.close(); }
+    } finally { await retryContext.close(); }
   }
 } finally { await context.close(); await browser.close(); }

@@ -11,7 +11,7 @@ function submitted(assessmentId: string) {
     assessmentId, answers: attempt.items.map(item => ({ itemId: item.itemId, choice: null })),
   });
 }
-beforeEach(() => { localStorage.clear(); vi.stubGlobal("fetch", vi.fn()); });
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); vi.stubGlobal("fetch", vi.fn()); });
 afterEach(() => { cleanup(); localStorage.clear(); vi.unstubAllGlobals(); });
 
 describe("server result navigation", () => {
@@ -63,5 +63,48 @@ describe("server result navigation", () => {
     expect(screen.queryByText(result.items[0].explanation)).toBeNull();
     expect(localStorage.getItem("security-learning-state")).toBe(JSON.stringify(local));
     expect(fetch).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("result retry pending state", () => {
+  it("shows a pending state instead of the old error/retry action until the owned result is received", async () => {
+    const result = submitted("demo-access");
+    sessionStorage.setItem("securitylearning-demo-review-v1", JSON.stringify([{ attemptId: result.attemptId, filter: "unanswered", itemId: "item-6" }]));
+    let resolve!: (response: Response) => void;
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json({}, { status: 503 }))
+      .mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    render(<DemoResultReview attemptId={result.attemptId}/>);
+    fireEvent.click(await screen.findByRole("button", { name: "다시 조회" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByRole("button", { name: "다시 조회" })).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("서버의 제출 결과를 확인하고 있습니다…");
+    expect(screen.getByRole("status").parentElement?.getAttribute("aria-busy")).toBe("true");
+    expect(screen.queryByRole("navigation", { name: "제출 문항 검토" })).toBeNull();
+    expect(localStorage.getItem("security-learning-state")).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    await act(async () => { resolve(Response.json(result)); });
+    expect(await screen.findByText("문제 6 / 8 · 미응답")).toBeTruthy();
+    expect(JSON.parse(localStorage.getItem("security-learning-state")!).demoHistory).toHaveLength(1);
+    for (const [, options] of vi.mocked(fetch).mock.calls) expect(options?.method).toBe("GET");
+  });
+  it.each([404, 503])("returns to an actionable error after retry receives HTTP %i without local result fallback", async status => {
+    const result = submitted("demo-access");
+    const saved = JSON.stringify([{ attemptId: result.attemptId, filter: "unanswered", itemId: "item-6" }]);
+    sessionStorage.setItem("securitylearning-demo-review-v1", saved);
+    let resolve!: (response: Response) => void;
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json({}, { status: 503 }))
+      .mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    render(<DemoResultReview attemptId={result.attemptId}/>);
+    fireEvent.click(await screen.findByRole("button", { name: "다시 조회" }));
+    expect(screen.getByRole("status").textContent).toContain("서버의 제출 결과");
+    expect(screen.queryByRole("button", { name: "다시 조회" })).toBeNull();
+    await act(async () => { resolve(Response.json({}, { status })); });
+    expect(await screen.findByRole("button", { name: "다시 조회" })).toBeTruthy();
+    expect(screen.getByRole("alert").textContent).toContain(status === 404 ? "찾을 수 없습니다" : "사용할 수 없습니다");
+    expect(screen.getByRole("alert").parentElement?.getAttribute("aria-busy")).toBe("false");
+    expect(screen.queryByRole("navigation", { name: "제출 문항 검토" })).toBeNull();
+    expect(localStorage.getItem("security-learning-state")).toBeNull();
+    expect(sessionStorage.getItem("securitylearning-demo-review-v1")).toBe(saved);
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });
