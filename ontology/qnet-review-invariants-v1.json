@@ -1216,5 +1216,447 @@
       "C11",
       "C12"
     ]
+  },
+  "recomparison": {
+    "inspectedSourceCommit": "b13e8239ea933684a4283c6b9e6605b37b139fb7",
+    "limitedRoundId": "scope-recomparison-20261020-01",
+    "limitedRoundDigest": "13bf82749cb97ad88c98903dc851eae1cc6f1ce0218eafc339a6791395978f0d",
+    "liveRoundMetadata": {
+      "reviewRoundId": "official-viewer-recomparison-20261020-01",
+      "checkedOn": "2026-10-20",
+      "timeZone": "Asia/Seoul",
+      "baselineCommit": "20e5bddd787b70f14d7673076400ab1c32ba5d1a",
+      "baselineBundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+      "baselineBundleBlobSha": "fe5e1a75d38490450196e2b645269945d7d89538",
+      "previousLimitedComparisonRoundRef": "scope-recomparison-20261020-01",
+      "namedReviewer": "이기영",
+      "judgmentAuthor": "Codex AI",
+      "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+      "inspectionMode": "LIVE_OFFICIAL_QNET_REPORT_VIEWER_UI",
+      "comparisonStatus": "CURRENT_OFFICIAL_VIEWER_BODY_COMPARED_EDITORIAL_DECISION",
+      "freshOfficialSourceBodyRead": true,
+      "newOfficialSourceFileCaptured": false,
+      "newSourceFileSha256": null,
+      "isHumanPersonalAttestation": false,
+      "isCanonicalApproval": false,
+      "limits": [
+        "공식 뷰어의 지정 9쪽만 직접 읽었다. 두 문서 전체 47쪽을 이번에 재검사한 것은 아니다.",
+        "두 PDF 저장 동작은 실패했다. 새 파일 바이트·SHA-256·원본 PDF와의 바이트 동일성은 확인하지 못했다.",
+        "기존 PDF 해시는 기준 파일의 이력으로 보존한다. 이번 실시간 뷰어 내용을 그 해시에 새로 결속한 증거로 사용하지 않는다.",
+        "앞선 본문 접근 실패 기록은 해당 단계의 이력으로 남긴다. 이번에는 같은 공식 보고서 뷰어에서 본문을 직접 확인했다.",
+        "원문 문구 확인과 대상 개념의 편집 의미 판단·개인 전문가 승인·권리 허락은 독립이다."
+      ],
+      "viewerSourceRechecks": [
+        {
+          "sourceId": "qnet-info-process-engineer-2026",
+          "reportId": 991,
+          "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=991",
+          "qualificationObserved": "정보처리기사",
+          "effectiveStartInclusiveObserved": "2026-01-01",
+          "effectiveEndInclusiveObserved": "2026-12-31",
+          "viewerTotalPagesObserved": 24,
+          "inspectedViewerPages1Based": [
+            1,
+            3,
+            5,
+            12,
+            20
+          ],
+          "sourceLocatorPageRelationship": "VIEWER_PAGE_POSITIONS_MATCH_BASELINE_PDF_LOCATORS_IN_INSPECTED_SCOPE",
+          "identityEvidence": [
+            "공식 Q-net 보고서 URL의 jmCd=1320 및 mcrtrNo",
+            "첫 페이지의 자격명·적용기간",
+            "뷰어의 총 쪽수와 대상 항목 계층"
+          ],
+          "downloadAttempt": {
+            "control": "저장 > PDF 파일로 저장",
+            "result": "DOWNLOAD_FAILED",
+            "fileBytesAvailable": false,
+            "fileSha256": null
+          },
+          "baselinePdfSha256ForHistoryOnly": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+          "byteEqualityToBaselinePdf": "NOT_CHECKED"
+        },
+        {
+          "sourceId": "qnet-info-process-engineer-2027-2029",
+          "reportId": 1453,
+          "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=1453",
+          "qualificationObserved": "정보처리기사",
+          "effectiveStartInclusiveObserved": "2027-01-01",
+          "effectiveEndInclusiveObserved": "2029-12-31",
+          "viewerTotalPagesObserved": 23,
+          "inspectedViewerPages1Based": [
+            1,
+            5,
+            11,
+            19
+          ],
+          "sourceLocatorPageRelationship": "VIEWER_PAGE_POSITIONS_MATCH_BASELINE_PDF_LOCATORS_IN_INSPECTED_SCOPE",
+          "identityEvidence": [
+            "공식 Q-net 보고서 URL의 jmCd=1320 및 mcrtrNo",
+            "첫 페이지의 자격명·적용기간",
+            "뷰어의 총 쪽수와 대상 항목 계층"
+          ],
+          "downloadAttempt": {
+            "control": "저장 > PDF 파일로 저장",
+            "result": "DOWNLOAD_FAILED",
+            "fileBytesAvailable": false,
+            "fileSha256": null
+          },
+          "baselinePdfSha256ForHistoryOnly": "1fe8466be9b169a68cf87fdc27df66c931b8b84b041acab4a34b07bec1eccf4f",
+          "byteEqualityToBaselinePdf": "NOT_CHECKED"
+        }
+      ],
+      "wordingComparisons": [
+        {
+          "comparisonId": "WC01",
+          "old": {
+            "sourceId": "qnet-info-process-engineer-2026",
+            "viewerPage1Based": 12,
+            "section": "분석모델 확인하기",
+            "performanceOrdinals": [
+              1,
+              2,
+              3
+            ]
+          },
+          "revised": {
+            "sourceId": "qnet-info-process-engineer-2027-2029",
+            "viewerPage1Based": 11,
+            "section": "분석모델 확인하기",
+            "performanceOrdinals": [
+              1,
+              2,
+              3
+            ]
+          },
+          "method": "OFFICIAL_VIEWER_RENDERED_TEXT_REMOVE_WHITESPACE",
+          "textEqualInInspectedBlock": true,
+          "limit": "이 세 수행기준 블록만의 정규화한 문구 일치다. 시각적 동일성·전체 실기·개념 범위 동일성을 승인하지 않는다."
+        },
+        {
+          "comparisonId": "WC02",
+          "old": {
+            "sourceId": "qnet-info-process-engineer-2026",
+            "viewerPage1Based": 20,
+            "section": "SQL 응용 > 절차형 SQL 작성하기",
+            "performanceOrdinals": [
+              1
+            ]
+          },
+          "revised": {
+            "sourceId": "qnet-info-process-engineer-2027-2029",
+            "viewerPage1Based": 19,
+            "section": "SQL 응용 > 절차형 SQL 작성하기",
+            "performanceOrdinals": [
+              1
+            ]
+          },
+          "method": "OFFICIAL_VIEWER_RENDERED_TEXT_REMOVE_WHITESPACE",
+          "textEqualInInspectedBlock": true,
+          "limit": "첫 프로시저 수행기준에 한정한다. 같은 페이지의 사용자 정의함수 표기 차이는 별도로 남는다."
+        }
+      ],
+      "collateralObservations": [
+        {
+          "sourceId": "qnet-info-process-engineer-2027-2029",
+          "viewerPage1Based": 19,
+          "scope": "절차형 SQL 두 번째 사용자 정의함수 수행기준",
+          "observation": "기존 기록의 작성ㄴ할 표기가 이번 뷰어에서도 보인다.",
+          "correctionIntent": "UNVERIFIED",
+          "createsNewMapping": false
+        }
+      ],
+      "summary": {
+        "sourceBodyRecomparisonsCompleted": 10,
+        "inspectedViewerPageCount": 9,
+        "overlappingScopeEditorialRecommendations": 4,
+        "unresolvedRecommendations": 6,
+        "semanticRecommendationChangesFromPreviousLimitedRound": 0,
+        "newPdfFilesCaptured": 0,
+        "mappingPromotions": 0,
+        "canonicalApprovals": 0,
+        "personalHumanAttestations": 0,
+        "publicationDecision": "HOLD"
+      },
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "validation": {
+        "checkedOn": "2026-10-20",
+        "checksPassed": 24,
+        "checks": [
+          "baseline_data_exactly_preserved_except_new_round_and_current_annotations",
+          "ten_unique_comparisons",
+          "same_ten_targets_as_previous_limited_round",
+          "source_locator_period_hash_history_preserved",
+          "definition_snapshots_match",
+          "ten_current_annotation_refs_resolve",
+          "body_comparison_completed_separate_from_semantic_resolution",
+          "two_viewer_source_identities_match_baseline",
+          "nine_viewer_pages",
+          "every_record_page_directly_read",
+          "current_body_reads_do_not_claim_pdf_hash_binding",
+          "two_bounded_wording_comparisons",
+          "four_partial_scope_recommendations",
+          "six_unresolved_recommendations",
+          "recommendations_unchanged_from_previous_limited_round",
+          "C03_explicit_and_inferred_scope_separated",
+          "C08_storage_not_invented",
+          "C10_sibling_context_not_absorbed",
+          "scope_rationale_and_next_evidence_present",
+          "named_reviewer_vs_AI_author_preserved",
+          "all_38_actual_mappings_proposed_unresolved_no_allocated_ids",
+          "concepts_relations_refs_rights_sources_unchanged",
+          "prior_comparison_and_validation_records_preserved",
+          "unknown_hold_zero_promotions"
+        ],
+        "scopeLimit": "구조·이력·판정 수량 검사다. 의미 해결·전문가·권리 승인이 아니다."
+      }
+    },
+    "initialMappingAssessments": {
+      "M03": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "UNRESOLVED",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M08": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "UNRESOLVED",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M09": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "UNRESOLVED",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "구판의 성능 측정 항목을 실제 실행 측정 초안 C09-B와 우선 비교하도록 로컬 대상을 지정했다. 이 변경은 포함 범위나 동등성 확인이 아니며 C09-A에는 연결을 만들지 않는다."
+      },
+      "M10": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M18": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "UNRESOLVED",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M20": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M29": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M30": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M35": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M36": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      }
+    },
+    "recordBindings": {
+      "M03": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B05"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [],
+        "contextObservationCount": 0
+      },
+      "M08": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B06"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [],
+        "contextObservationCount": 1
+      },
+      "M09": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B07"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [],
+        "contextObservationCount": 1
+      },
+      "M10": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B16"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "정의역",
+          "튜플"
+        ],
+        "contextObservationCount": 2
+      },
+      "M18": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B05"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [],
+        "contextObservationCount": 0
+      },
+      "M20": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B16"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "정의역",
+          "튜플"
+        ],
+        "contextObservationCount": 2
+      },
+      "M29": {
+        "recommendedMatchKind": "OVERLAPPING_SCOPE",
+        "technicalBasisIds": [
+          "B05"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "일관성 검토",
+          "의견 기록"
+        ],
+        "contextObservationCount": 0
+      },
+      "M30": {
+        "recommendedMatchKind": "OVERLAPPING_SCOPE",
+        "technicalBasisIds": [
+          "B06"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "DBMS라는 실행 주체 표기",
+          "저장 위치"
+        ],
+        "contextObservationCount": 0
+      },
+      "M35": {
+        "recommendedMatchKind": "OVERLAPPING_SCOPE",
+        "technicalBasisIds": [
+          "B05"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "일관성 검토",
+          "의견 기록"
+        ],
+        "contextObservationCount": 0
+      },
+      "M36": {
+        "recommendedMatchKind": "OVERLAPPING_SCOPE",
+        "technicalBasisIds": [
+          "B06"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "DBMS라는 실행 주체 표기",
+          "저장 위치"
+        ],
+        "contextObservationCount": 0
+      }
+    },
+    "currentAssessmentMeaning": "공식 뷰어의 해당 본문과 개정 정의를 AI가 대조했음. 의미 해결·전문가·canonical·권리 승인이 아님.",
+    "currentInspectionSummary": {
+      "latestRoundRef": "official-viewer-recomparison-20261020-01",
+      "officialViewerBodyReadMappings": 10,
+      "officialViewerPagesInspected": 9,
+      "newPdfFilesCaptured": 0,
+      "pendingSemanticResolutionsInInspectedMappings": 6,
+      "partialScopeEditorialRecommendationsInInspectedMappings": 4,
+      "actualMappingStage": "PROPOSED",
+      "actualMatchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "note": "기존 비교·접근 실패·검사 기록은 각각의 기준 commit에 속하는 이력으로 보존한다."
+    }
   }
 }

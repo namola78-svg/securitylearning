@@ -25,8 +25,7 @@ except ImportError:
     from qnet_worksheet_validation import DEFAULT_WORKSHEET, worksheet_schema
     from qnet_delegated_validation import validate_delegated
 
-# Preserve the original revision-2 contract independently of later inspection rounds.
-DEFAULT_REVISION = ROOT / 'ontology/fixtures/qnet-revision2-baseline.json'
+DEFAULT_REVISION = ROOT / 'ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json'
 
 
 def revision_schema(contracts: dict) -> dict:
@@ -233,12 +232,23 @@ def main(argv: list[str]|None=None)->int:
     parser.add_argument('--bundle',type=Path,default=DEFAULT_INPUT)
     parser.add_argument('--worksheet',type=Path,default=DEFAULT_WORKSHEET)
     parser.add_argument('--supplement',type=Path,default=DEFAULT_SUPPLEMENT)
+    parser.add_argument('--mode',choices=('initial','current'),default='current',
+                        help='Current includes both reinspection rounds; initial rejects those extensions.')
     args=parser.parse_args(argv)
-    try:errors=validate_revision(load_json(args.path),args.bundle,args.worksheet,args.supplement)
+    try:
+        data=load_json(args.path)
+        if args.mode=='current':
+            try:
+                from .qnet_recomparison_validation import validate_recomparison
+            except ImportError:
+                from qnet_recomparison_validation import validate_recomparison
+            errors=validate_recomparison(data,core_path=args.bundle,worksheet_path=args.worksheet,supplement_path=args.supplement)
+        else:
+            errors=validate_revision(data,args.bundle,args.worksheet,args.supplement)
     except (OSError,ValueError,RecursionError)as exc:
         print(f'QNET_REVISION_INVALID_INPUT: {exc}',file=sys.stderr);return 2
     if errors:print('\n'.join(errors),file=sys.stderr);return 1
-    print('QNET_REVISION_VALID: concepts=17 mappings=38 relations=5 references=18 recomparisons=10; originalConcepts=16; publication=HOLD')
+    print('QNET_REVISION_VALID: concepts=17 mappings=38 relations=5 references=18; originalConcepts=16; publication=HOLD; mode='+args.mode)
     return 0
 
 

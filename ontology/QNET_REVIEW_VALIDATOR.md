@@ -206,7 +206,7 @@ judgments, authenticate the named reviewer or grant rights.
 
 ## Separate revision-2 draft
 
-`python scripts/qnet_revision_validation.py` checks the preserved separate
+`python scripts/qnet_revision_validation.py` checks the separate
 `REVIEW_ONLY_REVISED_CONCEPT_DRAFTS` format added at source snapshot
 `9930897b7061f6836cff9ca97c8070bd15f0d265`. It accepts an optional revision JSON
 path and explicit `--bundle`, `--worksheet`, `--supplement` paths for isolated
@@ -226,9 +226,9 @@ to treat revised IDs as canonical or to overwrite the original C09 definition.
   worksheet assessment and preparation. Split definitions/scopes must match the
   narrowed BR01-split-draft-2 options. Unchanged carried definitions cannot drift;
   revisions declared for further review can retain editable draft prose.
-- Ten mappings attached to changed definitions must retain
+- In the initial revision, ten mappings attached to changed definitions retain
   RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE. Scope comparison completion and mapping
-  creation remain false. Prior OVERLAPPING_SCOPE/UNRESOLVED recommendations are
+  creation remain false in that historical version. Prior OVERLAPPING_SCOPE/UNRESOLVED recommendations are
   compared to the old worksheet and remain explicitly about the baseline definition.
 - Both official-source objects and B01–B17 objects are preserved. B18 normalization
   is derived from the validated supplement, including its original technical,
@@ -248,66 +248,89 @@ the checker independently enforces these invariants and does not accept that
 snapshot as authority. No source body is downloaded, semantic judgment endorsed,
 human approval created, or data written back. Exit codes remain 0/1/2.
 
-## Recorded limited and official-viewer comparison rounds
+## Recorded reinspection rounds
 
-The original revision-2 bytes are retained at
-`ontology/fixtures/qnet-revision2-baseline.json` (Git blob
-`931d44d2679d738a52ab5201fcbef599a0246068`). This is now the default input
-for `qnet_revision_validation.py`; its strict contract has not been relaxed to
-silently discard later annotations.
+The revision CLI now defaults to `--mode current`, for the source snapshot
+`b13e8239ea933684a4283c6b9e6605b37b139fb7`. It requires both the limited comparison
+and subsequent official-viewer round, plus the current summary. Use `--mode initial`
+only for an initial revision JSON without those extensions. Neither mode silently
+accepts the other format. `validate_revision` remains the strict initial-format
+API; `validate_recomparison` validates the current format.
 
-`python scripts/qnet_recomparison_validation.py` checks the current revision JSON
-at its original path. The JSON and accompanying Markdown are copied unchanged
-from PR #3 commit `ada734b07d22013e46e1fa976743b4397309b333`. This gate checks
-recorded evidence and internal consistency; it does not reopen Q-net, reproduce
-the author's viewer observations, verify semantic correctness, authenticate a
-human reviewer, or establish PDF byte identity.
+- The complete limited round has a fixed, type-sensitive digest. Its failed
+  access attempts, technical rechecks, original recommendations, body-read false
+  flags and validation snapshot cannot be rewritten by the later successful read.
+- Exactly ten current records resolve to the same changed mappings and inspected
+  definition snapshots. Locator, edition, period, historical PDF hash, target,
+  technical-basis role and both round pointers are checked. A definition edit
+  cannot inherit the old inspection completion without a new reviewed contract.
+- Current recommendations remain four partial overlaps and six unresolved items.
+  M10/M20 retain their old recommendation in the earlier round and its change
+  history. Actual mappings still have PROPOSED / UNRESOLVED, no canonical IDs or
+  expert approval, and no newly created mappings.
+- Two viewer identities cover exactly nine recorded pages: old 1/3/5/12/20 and
+  revised 1/5/11/19. Each record's viewer page must belong to its source and exact
+  baseline locator. The two bounded wording comparisons cannot become a claim
+  about all 47 pages or identical concept scope.
+- A viewer-body comparison is distinct from file capture. Both PDF download
+  attempts remain failed, no new bytes or SHA-256 exist, byte equality stays
+  NOT_CHECKED, and historical file hashes cannot be bound to this live read.
+- All new metadata and record objects are checked before the known extensions
+  are projected onto a copy for reuse of the initial validator. Current mapping
+  annotations must match the corresponding live record and keep AI authorship,
+  no personal attestation, no canonical approval and zero write/approval counters.
+  Unknown fields cannot be hidden by projection.
+- Recorded scope gaps, inference limits and separate sibling context stay
+  explicit. Current commentary can be edited coherently; source definitions,
+  historical observations and structural boundaries cannot drift silently.
 
-- Closed schemas cover both rounds, records, source identities, download results,
-  wording comparisons, summaries and current pointers before any projection.
-  Exact array bounds use the shared schema engine's `maxItems` check; second
-  rounds and extra records cannot be ignored after checking the first one.
-- The exact ten targets are M03/M08/M09/M10/M18/M20/M29/M30/M35/M36. Their definition
-  snapshots, source locators, periods, historical hashes and technical reference
-  roles must agree with the preserved, independently validated revision baseline.
-- The older limited round remains a frozen historical record, including failed
-  access and zero fresh source-body reads. Its fingerprint is pinned in the
-  checker rather than regenerated at validation time. The current round points
-  back to that round and preserves the prior unfinished revision assessments.
-- Source report 991/1453 identity, period, URL and total pages must match the
-  baseline. Inspected pages are exactly old 1/3/5/12/20 and new 1/5/11/19. Every
-  record's viewer page must belong to both its source's inspected pages and the
-  mapping's original locator. This is nine source/page pairs, not 47 pages.
-- Live viewer reading cannot imply a new PDF capture, file hash or byte equality.
-  Failed downloads, null new hashes and the absence of a new byte/hash binding are
-  required. Old PDF hashes remain historical values only.
-- Four partial-scope recommendations and six unresolved recommendations remain
-  editorial assessments. M10/M20's change from the older worksheet and the absence
-  of further changes in the latest round are checked independently. Current
-  completion is true for exactly ten annotations and false for the other 28;
-  pointers, dispositions and rationales must agree with the same comparison row.
-- Two wording comparisons remain restricted to named sections, pages and specific
-  performance ordinals. The separate typo observation cannot create a mapping.
-- All AI author/method fields, false personal/canonical approval flags, zero
-  counters, actual PROPOSED/UNRESOLVED mappings, unchanged rights and UNKNOWN/HOLD
-  remain enforced. The existing core, supplement, delegated worksheet and original
-  revision validators are reused. The projected original revision must also match
-  the pinned baseline, so stripping validated annotations cannot conceal edits to
-  prior definitions, rights or evidence.
+The contract records reviewed metadata and historical fingerprints; the CLI never
+regenerates it from its input. These checks verify the supplied records' internal
+integrity. They do not independently reopen the viewer, authenticate the named
+reviewer, endorse semantic judgments or establish copyright permission. All source
+rights and derived editorial rights stay UNKNOWN/HOLD. No network or data writes
+are added to the checker.
 
-The recorded 18/24-check histories are preserved as histories, not treated as proof
-that this checker ran those checks or independently read the sources. Both current
-and historical source JSONs are tested without mutation. CLI exit codes are 0 for
-valid, 1 for contract rejection, and 2 for unreadable/malformed input. No runtime,
-DTO V1 schema, DB, publication or deployment changes are included.
+## Exact original snapshot and array bounds
 
-Run all five data checks and the regressions:
+The follow-up `python scripts/qnet_recorded_snapshot_validation.py` adds an
+independent preservation check. The current revision JSON/Markdown are the exact
+two files from source commit `ada734b07d22013e46e1fa976743b4397309b333`.
+The existing revision CLI and reinspection checker remain unchanged from
+`d5246eabdd45d78f6a1ce112251ce2023f2b704e`.
+
+The original revision-2 JSON is retained as
+`ontology/fixtures/qnet-revision2-baseline.json`, with the original Git blob
+`931d44d2679d738a52ab5201fcbef599a0246068`. The follow-up checker verifies these
+actual bytes and runs the original revision validator against them. It validates
+every current extension with closed schemas before projecting back to that
+baseline. The projected original content must also match the frozen snapshot;
+even an otherwise editable draft definition cannot silently change within this
+recorded comparison snapshot. The separate existing validator retains its own
+documented editing contract.
+
+The shared schema engine now enforces `maxItems`. Extra rounds or extra wording
+comparisons cannot be silently ignored after the first supported round. Exact
+record identities, same-row pointers, source/definition/period/hash snapshots,
+technical-reference roles and source/page pairs are also checked. Current
+annotations must agree with their comparison row, and the other 28 mappings
+cannot acquire a fresh body-read completion flag. The previous limited round and
+its access failures remain pinned historical records. All approval/rights/HOLD
+boundaries stay independent of a completed source-body comparison.
+
+The new 27 tests cover exact bytes and nonmutation, missing/duplicate/extra rounds,
+reference substitution, current and historical approval forgery, false PDF
+capture/hash binding, uninspected pages, summary tampering and projection bypass.
+The original snapshot check requires a separate contract review when those
+recorded bytes intentionally change; it never regenerates its own baseline from
+the candidate under test. Neither checker reopens Q-net or independently verifies
+the truth of source observations or the semantic judgments.
 
 ```sh
 python scripts/qnet_review_validation.py
 python scripts/qnet_supplement_validation.py
 python scripts/qnet_worksheet_validation.py
 python scripts/qnet_revision_validation.py
-python scripts/qnet_recomparison_validation.py
+python scripts/qnet_recorded_snapshot_validation.py
 python -m unittest discover -s tests -v
 ```

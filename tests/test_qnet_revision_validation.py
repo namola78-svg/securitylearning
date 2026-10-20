@@ -11,11 +11,12 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from qnet_review_validation import DEFAULT_INPUT, load_json
 from qnet_revision_validation import DEFAULT_REVISION, validate_revision
+from qnet_recomparison_validation import initial_view
 
 
 class QnetRevisionTests(unittest.TestCase):
     def setUp(self):
-        self.original=load_json(DEFAULT_REVISION)
+        self.original=initial_view(load_json(DEFAULT_REVISION))
         self.data=copy.deepcopy(self.original)
 
     def deny(self,fragment=None,**paths):
@@ -202,13 +203,13 @@ class QnetRevisionTests(unittest.TestCase):
             p=Path(d)/'revision.json'
             for value,code in ((self.original,0),({**self.original,'canonicalWrites':1},1)):
                 p.write_text(json.dumps(value),encoding='utf-8')
-                r=subprocess.run([sys.executable,script,str(p)],cwd=d,capture_output=True,text=True)
+                r=subprocess.run([sys.executable,script,str(p),'--mode','initial'],cwd=d,capture_output=True,text=True)
                 self.assertEqual(r.returncode,code,r.stderr)
             for raw in ('{broken','{"x":NaN}','{"x":0,"x":1}'):
                 p.write_text(raw,encoding='utf-8');r=subprocess.run([sys.executable,script,str(p)],capture_output=True,text=True)
                 self.assertEqual(r.returncode,2)
             p.write_text(json.dumps(self.original),encoding='utf-8')
-            r=subprocess.run([sys.executable,script,str(p),'--bundle',str(p)+'.missing'],capture_output=True,text=True)
+            r=subprocess.run([sys.executable,script,str(p),'--mode','initial','--bundle',str(p)+'.missing'],capture_output=True,text=True)
             self.assertEqual(r.returncode,2);self.assertNotIn('Traceback',r.stderr)
 
 
