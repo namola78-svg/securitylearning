@@ -48,10 +48,10 @@ jobs:
         run: python scripts/qnet_c11_validation.py
       - name: Check independently preserved C11 records and selected paper scopes (read only)
         run: python scripts/qnet_c11_recorded_evidence_validation.py
-      - name: Read pinned PR 3 C11 context at af2d4a8 (data only)
+      - name: Read pinned PR 3 C11 context at c56250b (data only)
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: af2d4a8f9d694c2c66e7b2b7d543955c6349b73b
+          ref: c56250b7d45c949d9a0194cbc68cb834a7f13c5f
           path: .review-inputs/pr3-c11
           persist-credentials: false
           sparse-checkout-cone-mode: false

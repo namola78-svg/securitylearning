@@ -108,3 +108,33 @@ app code, DTOs, schema, DB and deployment settings are preserved. No PDF/image i
 added. Canonical mapping, expert/personal approval, reuse authorization remain
 zero; rights remain UNKNOWN and publication HOLD. No PR merge, public deployment
 or operational write occurs.
+
+
+## Follow-up verification — 2026-10-21 (Asia/Seoul)
+
+The latest read of PR3 is `c56250b7d45c949d9a0194cbc68cb834a7f13c5f`.
+It is one commit after the preceding `af2d4a8…` input and changes only
+`ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md`, recording an
+independent C12 draft-2 boundary recheck. It does not change the four C11 input
+JSON files. Both branch metadata and the exact commit comparison were read.
+
+All four JSON files were freshly fetched at the full `c56250b…` commit, decoded
+without newline normalization, and compared byte-for-byte with the prior input.
+Their four Git blob identities and byte counts equal the table above. The
+existing current-context validator passes against that newly fetched directory,
+printing those same four identities and preserving wholeRevisionValidated=false,
+pdfRehashed=false, humanApprovals=0 and HOLD.
+
+The CI source pin is updated to the exact `c56250b…` commit. Both existing C11
+validators, current-context logic, the original 212 test modules and all 273 test
+methods remain unchanged. The 15 current-context regressions pass locally on
+Python 3.12.14; original 212 tests are not presented as newly rerun during this
+follow-up. Assess the new commit's Python 3.11/3.13 CI separately from the earlier
+push/PR CI #22/#23 at c560652. Their earlier success is preserved as history.
+
+This follow-up changes only the workflow source pin/name and this verification
+record. It does not independently check the new C12 Markdown assertion, grant
+semantic/expert/rights approval, or certify the whole latest revision. Source
+records, identifiers, tests, app, DTO, DB and deployment settings are preserved.
+PRs remain Open/Draft; publication and rights remain HOLD/UNKNOWN, with no merge,
+public deployment or production write.
