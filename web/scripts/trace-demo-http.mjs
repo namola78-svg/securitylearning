@@ -1,8 +1,8 @@
 // Test-only observer, enabled only for the loopback lifecycle child process.
 // Do not register clientError listeners: that would suppress Node's default reply.
-const { Server } = require('node:http');
-const { appendFileSync, readFileSync } = require('node:fs');
-const { createHash } = require('node:crypto');
+import { Server } from 'node:http';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const traceFile = process.env.SECURITYLEARNING_EOF_TRACE;
 if (traceFile) {
   const originalEmit = Server.prototype.emit;
@@ -13,7 +13,7 @@ if (traceFile) {
     try { appendFileSync(traceFile, JSON.stringify({ pid: process.pid, observedAt: Date.now(), ...value }) + '\n'); }
     catch (error) { process.stderr.write(`EOF_TRACE_WRITE_FAILED ${error.code ?? 'UNKNOWN'}\n`); }
   }
-  record({ event: 'hook-ready', node: process.version, hookSourceSha256: createHash('sha256').update(readFileSync(__filename)).digest('hex') });
+  record({ event: 'hook-ready', node: process.version, hookSourceSha256: createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex') });
   Server.prototype.emit = function (event, ...args) {
     if (event === 'request') {
       const [req, res] = args;

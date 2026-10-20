@@ -45,10 +45,10 @@ if (process.argv.includes("--server")) {
     await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()));
   }
   const traceEnabled = cli && mode === "development";
-  const traceHook = fileURLToPath(new URL("./trace-demo-http.cjs", import.meta.url));
+  const traceHook = fileURLToPath(new URL("./trace-demo-http.mjs", import.meta.url));
   const tracePath = fileURLToPath(new URL(`../test-results/lifecycle-review/eof-trace-${randomUUID()}.ndjson`, import.meta.url));
   if (traceEnabled) await mkdir(new URL("../test-results/lifecycle-review/", import.meta.url), { recursive: true });
-  const childEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1", ...(traceEnabled ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --require ${JSON.stringify(traceHook)}`, SECURITYLEARNING_EOF_TRACE: tracePath } : {}) };
+  const childEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1", ...(traceEnabled ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --import ${JSON.stringify(traceHook)}`, SECURITYLEARNING_EOF_TRACE: tracePath } : {}) };
   const cliArgs = mode === "production" ? ["start"] : ["dev", "--webpack"];
   const child = cli
     ? spawn(process.execPath, [fileURLToPath(import.meta.resolve("next/dist/bin/next")), ...cliArgs, "--hostname", "127.0.0.1", "--port", String(port)], { cwd: webDir, env: childEnv, stdio: ["ignore", "pipe", "pipe"] })
