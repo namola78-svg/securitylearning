@@ -38,6 +38,8 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
   const leaveTrigger = useRef<HTMLButtonElement | null>(null);
   const submitNotice = useRef<HTMLElement | null>(null);
   const submitTrigger = useRef<HTMLButtonElement | null>(null);
+  const questionTitle = useRef<HTMLHeadingElement | null>(null);
+  const focusReview = useRef(false);
   const chooserTitle = useRef<HTMLHeadingElement | null>(null);
   const selected = exams.find(exam => exam.id === selectedId);
 
@@ -48,6 +50,13 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     }
   }, [leaving, attempt]);
   useEffect(() => { if (confirming) submitNotice.current?.focus(); }, [confirming]);
+  useEffect(() => {
+    if (!confirming && focusReview.current) {
+      focusReview.current = false;
+      questionTitle.current?.focus({ preventScroll: true });
+      questionTitle.current?.scrollIntoView?.({ block: "center", behavior: "instant" });
+    }
+  }, [confirming, checking, index]);
 
   function showResult(result: DemoResult) {
     saveDemoResult(result); forgetDemo(result.attemptId);
@@ -155,6 +164,13 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
       if (marks.includes(attempt.items[number].itemId)) { goToItem(number); return; }
     }
   }
+  function returnToReview(target: "unanswered" | "marked") {
+    if (!attempt || !confirming || busy || submitting.current) return;
+    if (!attempt.items.some(item => target === "unanswered" ? answers[item.itemId] === undefined : marks.includes(item.itemId))) return;
+    focusReview.current = true;
+    if (target === "unanswered") goToNextUnanswered(); else goToNextMarked();
+    setChecking(true); setConfirming(false);
+  }
   function retryRecovery() {
     setRecovering(true); setRecoveryError(""); setError(""); setCapacityReached(false); setRecoveryVersion(value => value + 1);
   }
@@ -195,6 +211,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
         if (busy || submitting.current) return;
         setConfirming(false); submitTrigger.current?.focus();
       }}>답안 다시 확인</Button><Button disabled={busy} onClick={submit}>제출하고 결과 보기</Button></div>
+      <div className="row-actions"><Button variant="secondary" disabled={busy || unanswered === 0} onClick={() => returnToReview("unanswered")}>미응답 문항 확인</Button><Button variant="secondary" disabled={busy || marks.length === 0} onClick={() => returnToReview("marked")}>검토 표시 문항 확인</Button></div>
     </section>}
     {checking && <section className="exam-answer-check" id={checkId} aria-labelledby={`${checkId}-title`}>
       <h2 id={`${checkId}-title`}>제출 전 답안 점검</h2><p className="muted small">응답 여부를 확인하고 문항으로 이동하세요. 답안은 제출 전까지 바꿀 수 있으며 미응답 문항도 제출할 수 있습니다.</p>
@@ -204,7 +221,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
       <div className="row-actions"><Button variant="secondary" disabled={busy || unanswered === 0} onClick={goToNextUnanswered}>다음 미응답 문제로 이동</Button><Button variant="secondary" disabled={busy || marks.length === 0} onClick={goToNextMarked}>다음 검토 표시로 이동</Button></div>
       <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-describedby={marks.includes(entry.itemId) ? `${checkId}-marked` : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}${marks.includes(entry.itemId) ? " · 검토 표시" : ""}`} onClick={() => goToItem(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}{marks.includes(entry.itemId) ? " · 검토" : ""}</Button>)}</div>
     </section>}
-    <h2 className="question-title">{item.prompt}</h2>
+    <h2 className="question-title" ref={questionTitle} tabIndex={-1}>{item.prompt}</h2>
     <fieldset className="options" disabled={busy}><legend className="sr-only">답을 선택하세요</legend>{item.options.map((option, choice) => <label key={choice} className={`option ${answers[item.itemId] === choice ? "selected" : ""}`}>
       <input type="radio" name={item.itemId} checked={answers[item.itemId] === choice} onChange={() => choose(choice)}/><span className="option-index">{String.fromCharCode(65 + choice)}</span><span>{option}</span>
     </label>)}</fieldset>

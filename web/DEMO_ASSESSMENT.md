@@ -382,3 +382,22 @@ RESUME_CASE=submission npm run test:assessment-resume
 ```
 
 Default CI retains all seven restoration/confirmation groups; local selectors are rejected in CI and unknown selectors fail. Only the two new browser groups ran locally; completed locale/grading matrices were not repeated. Changed-file ESLint, TypeScript and Webpack Production build pass. No server API, ownership/cookie, current rights/canonical DTO V1, capacity, dependencies, database, audio or SYNTHETIC/HOLD policy changes; no merge, deployment or publication. The parallel capacity-refusal feedback and history-focus follow-up are preserved.
+
+## Return from submission confirmation to unfinished review
+
+The submission summary now offers **미응답 문항 확인** and **검토 표시 문항 확인** after the existing cancel/submit actions. Each closes confirmation, opens the optional answer-check panel and moves to the next matching occurrence after the current one, wrapping in original exam order. A sole current target stays selected. No matching item disables the action. Choice zero remains answered; repeated canonical questions keep independent occurrence IDs.
+
+After the committed item change, focus moves to the question heading and the heading scrolls to the center, clear of sticky navigation. The pending-focus intent is consumed once, including when the index and open check panel do not change, so later answer/timer renders do not steal focus. Existing ordinary cancel behavior still returns focus to its invoking submit button.
+
+These return actions change only the public saved cursor and local view state; they preserve the exact answers/marks and make no API request, submission, grading or learning-history write. Position storage remains best effort. Both actions use the existing synchronous pending-submission lock and are disabled during manual or automatic submission. The original countdown continues; server grading, immutable results, ownership/cookies, current canonical/rights gates and SYNTHETIC/HOLD remain unchanged.
+
+Four new interaction regressions were observed failing on the previous source because these actions did not exist. The directly affected restoration and answer-check files pass **47/47 cases**, covering zero choice/repeated occurrences, mark wraparound, empty targets, the sole current target with unchanged index/panel, focus and pending exclusion with exact submitted answers. This adds learner navigation rather than establishing an authorization defect.
+
+One new Production browser group passed locally on Chromium 153.0.8010.0: an actual eight-item owned attempt returns from the summary to unanswered/repeated marked occurrences with keyboard focus, verifies the heading clears sticky navigation, keeps exact drafts/marks and creates no history until submission. Empty/sole-current targets and a held real submission retain the same answer vector. Keyboard, 320/375/1440px and Axe pass; the 375px summary-actions and returned-question screenshots were visually checked. Existing timer-pending coverage also checks the two new actions remain disabled.
+
+```sh
+npm test -- --run tests/demo-resume.test.tsx tests/demo-answer-check.test.tsx
+RESUME_CASE=review npm run test:assessment-resume
+```
+
+Default CI retains all eight restoration/confirmation/review groups and rejects filtered or unknown selection. Only the new browser group ran locally; completed locale/grading matrices were not repeated. Changed-file ESLint, TypeScript and Webpack Production build pass. No dependency, database, audio, server API or release-boundary changes; no merge, deployment or publication.
