@@ -27,6 +27,8 @@ export async function demoRequest<T>(path: string, body?: unknown, signal?: Abor
     throw new Error("서버 응답을 확인하지 못했습니다. 답안은 유지됩니다. 연결을 확인한 뒤 다시 시도해 주세요.");
   } finally {
     clearTimeout(timeout);
+    // Stop any unread response body, including explicit HTTP rejections.
+    controller.abort();
     signal?.removeEventListener("abort", abort);
   }
 }
