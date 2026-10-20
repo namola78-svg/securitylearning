@@ -1,0 +1,755 @@
+{
+  "format": "REVIEW_ONLY_DEFINITION_EVIDENCE_SUPPLEMENT",
+  "formatRevision": 1,
+  "checkedOn": "2026-10-21",
+  "timeZone": "Asia/Seoul",
+  "reviewAssignment": {
+    "namedReviewer": "이기영",
+    "assessmentAuthor": "Codex AI",
+    "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+    "personalHumanAttestation": false
+  },
+  "baseline": {
+    "repository": "namola78-svg/securitylearning",
+    "commit": "c56250b7d45c949d9a0194cbc68cb834a7f13c5f",
+    "bundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+    "bundleBlobSha": "39991e71476f53247f6335194806c80c72c50789",
+    "bundleRevision": "revision-3",
+    "candidateRef": "C01"
+  },
+  "definitionSnapshot": {
+    "candidateId": "C01",
+    "canonicalConceptId": null,
+    "proposedLabelKo": "현행 시스템 분석",
+    "proposedLabelEn": "As-is system analysis",
+    "definitionKo": "변경 대상 시스템의 기능·구성·운영 환경과 제약을 조사하여 현재 상태와 변경 시 고려사항을 기술하는 활동.",
+    "includedScope": [
+      "기능과 구성 파악",
+      "운영 환경·성능 제약 조사",
+      "목표 시스템 검토에 필요한 현황 정리"
+    ],
+    "excludedScope": [
+      "목표 시스템 설계 전체",
+      "성능 튜닝 자체",
+      "보안 진단 전부"
+    ],
+    "aliasCandidates": [
+      "현행 시스템 분석하기"
+    ],
+    "definitionBasisIds": [],
+    "definitionBasisKind": "EDITORIAL_SYNTHESIS_NOT_OFFICIAL_DEFINITION",
+    "duplicateReviewCandidates": [],
+    "reviewQuestion": "현황 조사와 목표 시스템 기술을 하나의 개념으로 둘지, 별도 개념으로 나눌지? Q-net의 비즈니스 융합 분석 범위를 모두 포함하는가?",
+    "definitionRevision": "draft-1",
+    "definitionReviewState": "PROPOSED",
+    "expertReviewer": null,
+    "expertDecision": null,
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "revisionProvenance": {
+      "baselineCandidateRef": "C01",
+      "baselineDefinitionRevision": "draft-1",
+      "baselineWorksheetItemId": "CR-C01",
+      "changeKind": "CARRIED_FORWARD",
+      "priorDelegatedAssessment": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "assessmentDecision": "NEEDS_MORE_EVIDENCE",
+        "rationale": "B15는 기존 시스템·외부 인터페이스 제약 일부만 뒷받침한다. 플랫폼·성능·DBMS·비즈니스 융합 분석 전체의 경계는 확인이 더 필요하다.",
+        "evidenceReferences": [
+          {
+            "basisId": "B15"
+          }
+        ],
+        "status": "DELEGATED_ASSESSMENT_RECORDED",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "currentCanonicalState": "PROPOSED",
+        "canonicalIdAllocated": false
+      }
+    },
+    "revisionAssessment": {
+      "namedReviewer": "이기영",
+      "judgmentAuthor": "Codex AI",
+      "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+      "recordedOn": "2026-10-20",
+      "isHumanPersonalAttestation": false,
+      "isCanonicalApproval": false,
+      "editorialDisposition": "DEFERRED_FOR_MORE_EVIDENCE",
+      "rationale": "B15는 기존 시스템·외부 인터페이스 제약 일부만 뒷받침한다. 플랫폼·성능·DBMS·비즈니스 융합 분석 전체의 경계는 확인이 더 필요하다.",
+      "furtherReviewRequired": true
+    },
+    "definitionEvidenceLimits": "B15는 기존 시스템·외부 인터페이스 제약 일부만 뒷받침한다. 플랫폼·성능·DBMS·비즈니스 융합 분석 전체의 경계는 확인이 더 필요하다."
+  },
+  "references": [
+    {
+      "localReferenceId": "C01-REF-01",
+      "existingGlobalReferenceRef": "B15",
+      "referenceRelationship": "FRESH_SELECTED_BODY_RECHECK_NOT_NEW_GLOBAL_REFERENCE",
+      "title": "4.1 Stakeholder Expectations Definition - NASA",
+      "requestedUrl": "https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/",
+      "resolvedUrl": "https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/",
+      "sourceRole": "OFFICIAL_NASA_TECHNICAL_GUIDANCE",
+      "versionObserved": "NASA Systems Engineering Handbook web section 4.1; numbered print edition not established",
+      "pageLastUpdatedDisplayed": "2023-07-26",
+      "inspectionStatus": "SELECTED_BODY_SECTIONS_READ",
+      "sectionsReadKo": [
+        "4.1.1.2.2 이해관계자 기대 이해",
+        "4.1.1.2.3 필요·목표·목적 식별"
+      ],
+      "responseCapture": {
+        "httpStatus": 200,
+        "bytes": 297492,
+        "sha256": "52bbf83aefe669e20f15d6d8975e41fd48b106930e8cd9ad55863e01e3d79b0f",
+        "contentType": "text/html; charset=UTF-8",
+        "retrievedAt": "2026-10-20T21:00:46.639055+00:00",
+        "textReadFromTheseBytes": true
+      },
+      "earlierResponseCapture": {
+        "requestedUrl": "https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/",
+        "resolvedUrl": "https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/",
+        "httpStatus": 200,
+        "bytes": 297492,
+        "sha256": "52bbf83aefe669e20f15d6d8975e41fd48b106930e8cd9ad55863e01e3d79b0f",
+        "contentType": "text/html; charset=UTF-8",
+        "retrievedAt": "2026-10-20T20:59:56.459790+00:00"
+      },
+      "sameResponseHashAcrossTwoRequests": true,
+      "fullDocumentRead": false,
+      "referencedUnderlyingStandardsRead": false,
+      "normativeCurrentEditionVerified": false,
+      "publisherChecksumVerified": false,
+      "fullBodyRetainedInGit": false,
+      "limits": [
+        "기존 시스템·외부 인터페이스를 제약으로 고려하는 설명과 이해관계자 기대·목표의 문맥이다.",
+        "현행 시스템의 기술·업무 분석 절차 전체 또는 Q-net 범위와의 동등성을 확립하지 않는다."
+      ],
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "localReferenceId": "C01-REF-02",
+      "referenceRelationship": "SEPARATE_SUPPLEMENT_REFERENCE_NOT_IN_GLOBAL_CATALOG",
+      "title": "5.09 - SRS - Software Requirements Specification - SW Engineering Handbook Ver C - Global Site",
+      "requestedUrl": "https://swehb.nasa.gov/spaces/SWEHBVC/pages/50888770/5.09%2B-%2BSRS%2B-%2BSoftware%2BRequirements%2BSpecification",
+      "resolvedUrl": "https://swehb.nasa.gov/spaces/SWEHBVC/pages/50888770/5.09%2B-%2BSRS%2B-%2BSoftware%2BRequirements%2BSpecification",
+      "sourceRole": "OFFICIAL_NASA_TECHNICAL_GUIDANCE",
+      "versionObserved": "SW Engineering Handbook Ver C / section 5.09 / pageId 50888770",
+      "pageLastUpdatedDisplayed": "2023-08-01",
+      "inspectionStatus": "SELECTED_BODY_SECTIONS_READ",
+      "sectionsReadKo": [
+        "3. 지침: 시스템 개요",
+        "3. 지침: 내부 데이터 요구사항",
+        "3. 지침: 성능·시간 요구사항",
+        "3. 지침: 환경·컴퓨터 자원 요구사항"
+      ],
+      "responseCapture": {
+        "httpStatus": 200,
+        "bytes": 116361,
+        "sha256": "8cebf5c0b5eb1a3a1574026ccf138aa60eec997fc25d60bbb9216db184ec4d6b",
+        "contentType": "text/html;charset=UTF-8",
+        "retrievedAt": "2026-10-20T21:00:49.354077+00:00",
+        "textReadFromTheseBytes": true
+      },
+      "earlierResponseCapture": {
+        "requestedUrl": "https://swehb.nasa.gov/spaces/SWEHBVC/pages/50888770/5.09%2B-%2BSRS%2B-%2BSoftware%2BRequirements%2BSpecification",
+        "resolvedUrl": "https://swehb.nasa.gov/spaces/SWEHBVC/pages/50888770/5.09%2B-%2BSRS%2B-%2BSoftware%2BRequirements%2BSpecification",
+        "httpStatus": 200,
+        "bytes": 116361,
+        "sha256": "6b9b989a56ec59b715a3c7ed7b8b0b7a3a723aa17e3d00a7d43ffec1abacb152",
+        "contentType": "text/html;charset=UTF-8",
+        "retrievedAt": "2026-10-20T20:59:57.875066+00:00"
+      },
+      "sameResponseHashAcrossTwoRequests": false,
+      "fullDocumentRead": false,
+      "referencedUnderlyingStandardsRead": false,
+      "normativeCurrentEditionVerified": false,
+      "publisherChecksumVerified": false,
+      "fullBodyRetainedInGit": false,
+      "limits": [
+        "요구되는 제품의 SRS 작성 지침이며 현행 상태 조사 절차의 정의가 아니다.",
+        "DBMS·OS·통신 소프트웨어 식별과 데이터·성능·자원 요구사항을 다루지만 제품별 분석·선정·튜닝 방법 전체는 확인하지 않았다.",
+        "선택한 Ver C 페이지의 표시일을 기록하며 최신 규범 문서·Ver D와의 관계는 판정하지 않는다.",
+        "같은 크기의 두 HTML 응답 해시가 다르다. 원인·본문 차이를 대조하지 않았으며 문헌 개정으로 해석하지 않는다."
+      ],
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "claimComparisons": [
+    {
+      "claimId": "C01-SC01",
+      "referenceIds": [
+        "C01-REF-01"
+      ],
+      "pinpointKo": "4.1.1.2.2",
+      "observationKo": "기존에 사용해야 하는 시스템·외부 인터페이스, 운영 제약과 성능 목표 등을 기대 정의에 고려한다.",
+      "connectionKo": "변경 시 제약을 고려한다는 관점의 부분 근거",
+      "limitKo": "현행 상태 조사·분석의 완전한 절차가 아니다."
+    },
+    {
+      "claimId": "C01-SC02",
+      "referenceIds": [
+        "C01-REF-02"
+      ],
+      "pinpointKo": "3. 지침의 시스템 개요",
+      "observationKo": "기능·주요 구성요소·인터페이스와 가정·제약·의존성을 개요에 기술하도록 안내한다.",
+      "connectionKo": "기능·구성과 제약을 정리하는 문서화 관점의 참고",
+      "limitKo": "작성 대상은 요구 제품이며 현재 상태와 미래 요구를 동일시하지 않는다."
+    },
+    {
+      "claimId": "C01-SC03",
+      "referenceIds": [
+        "C01-REF-02"
+      ],
+      "pinpointKo": "3. 지침의 성능·시간 요구사항",
+      "observationKo": "동시 사용자·동시 작업, 처리량·응답시간 등 측정 가능한 성능 차원을 제시한다.",
+      "connectionKo": "성능 제약을 기술할 관점의 참고",
+      "limitKo": "현재 성능의 측정 결과나 플랫폼 분석 방법을 확보한 것은 아니다."
+    },
+    {
+      "claimId": "C01-SC04",
+      "referenceIds": [
+        "C01-REF-02"
+      ],
+      "pinpointKo": "3. 지침의 환경·컴퓨터 자원 요구사항",
+      "observationKo": "운영체제·DBMS·통신 소프트웨어의 명칭·버전·문서 식별과 하드웨어 자원·통신 구성을 다룬다.",
+      "connectionKo": "운영 환경의 식별·제약 관점의 참고",
+      "limitKo": "기능 분석·적합성 평가·제품 선정의 전체 절차는 확인하지 않았다."
+    },
+    {
+      "claimId": "C01-SC05",
+      "referenceIds": [
+        "C01-REF-02"
+      ],
+      "pinpointKo": "3. 지침의 내부 데이터 요구사항",
+      "observationKo": "데이터 종류·접근·형식과 데이터베이스의 관계·무결성·보존 요구 등을 다룬다.",
+      "connectionKo": "데이터 요구의 참고",
+      "limitKo": "데이터 요구와 DBMS 자체의 현행 분석을 동일시하지 않는다."
+    }
+  ],
+  "coverageMatrix": [
+    {
+      "scopeKey": "PLATFORM_FUNCTION",
+      "status": "PARTIAL_CONTEXT_ONLY",
+      "claimIds": [
+        "C01-SC02"
+      ],
+      "limitKo": "구성·기능 기술 관점이며 현행 플랫폼 분석 절차는 미확인",
+      "isOfficialScopeDecision": false
+    },
+    {
+      "scopeKey": "PLATFORM_PERFORMANCE",
+      "status": "PARTIAL_CONTEXT_ONLY",
+      "claimIds": [
+        "C01-SC03",
+        "C01-SC04"
+      ],
+      "limitKo": "요구 성능·자원과 현재 성능 특성의 조사·측정은 구분",
+      "isOfficialScopeDecision": false
+    },
+    {
+      "scopeKey": "OPERATING_SYSTEM",
+      "status": "PARTIAL_CONTEXT_ONLY",
+      "claimIds": [
+        "C01-SC04"
+      ],
+      "limitKo": "OS 명칭·버전 식별은 OS 분석 전체와 다름",
+      "isOfficialScopeDecision": false
+    },
+    {
+      "scopeKey": "NETWORK",
+      "status": "PARTIAL_CONTEXT_ONLY",
+      "claimIds": [
+        "C01-SC04"
+      ],
+      "limitKo": "통신 구성·요구를 현재 네트워크 분석 전체로 확대하지 않음",
+      "isOfficialScopeDecision": false
+    },
+    {
+      "scopeKey": "DBMS",
+      "status": "PARTIAL_CONTEXT_ONLY",
+      "claimIds": [
+        "C01-SC04",
+        "C01-SC05"
+      ],
+      "limitKo": "DBMS 식별·데이터 요구를 제품 기능·적합성 분석으로 확대하지 않음",
+      "isOfficialScopeDecision": false
+    },
+    {
+      "scopeKey": "BUSINESS_CONVERGENCE",
+      "status": "UNVERIFIED_IN_READ_SCOPE",
+      "claimIds": [],
+      "limitKo": "비즈니스 융합 분석의 정의·절차·평가 범위를 확립할 근거 미확보",
+      "isOfficialScopeDecision": false
+    }
+  ],
+  "definitionAssessment": {
+    "candidateRef": "C01",
+    "definitionRevision": "draft-1",
+    "finding": "PARTIAL_TECHNICAL_CONTEXT_SUPPORTED_FULL_AS_IS_ANALYSIS_UNVERIFIED",
+    "definitionReviewState": "PROPOSED",
+    "editorialDispositionPreserved": "DEFERRED_FOR_MORE_EVIDENCE",
+    "adoptedDefinitionChange": false,
+    "definitionScopeApproved": false,
+    "expertReviewer": null,
+    "expertDecision": null,
+    "boundaryQuestion": "현행 상태 조사와 목표 제품 요구 기술은 관련되지만 같은 활동으로 확정하지 않는다. 목표 기술 환경 정리의 포함·제외와 업무 분석의 독립 근거가 남아 있다."
+  },
+  "mappingSnapshots": [
+    {
+      "mappingCandidateId": "M01",
+      "candidateConceptRef": "C01",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어설계",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 현행 시스템 분석",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 1
+          },
+          {
+            "page": 1,
+            "row": 2
+          },
+          {
+            "page": 1,
+            "row": 3
+          },
+          {
+            "page": 1,
+            "row": 4
+          },
+          {
+            "page": 1,
+            "row": 5
+          },
+          {
+            "page": 1,
+            "row": 6
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "현행 시스템 분석의 필기 구판 근거. 신판 필기에는 이 세부항목의 직접 근거를 만들지 않는다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD",
+      "effectiveStartInclusive": "2026-01-01",
+      "effectiveEndInclusive": "2026-12-31",
+      "sourceSha256FromBaseline": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+      "revisionProvenance": {
+        "baselineMappingCandidateRef": "M01",
+        "baselineCandidateConceptRef": "C01",
+        "baselineWorksheetItemId": "MR-M01",
+        "priorDelegatedAssessment": {
+          "namedReviewer": "이기영",
+          "judgmentAuthor": "Codex AI",
+          "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+          "recordedOn": "2026-10-20",
+          "assessmentDecision": "NEEDS_MORE_EVIDENCE",
+          "rationale": "필기 구판의 분석 하위 범주 전체가 C01 정의로 다뤄지는지 부족한 근거가 남아 연결 판정을 보류한다.",
+          "evidenceReferences": [
+            {
+              "mappingCandidateRef": "M01",
+              "sourceId": "qnet-info-process-engineer-2026",
+              "pinpointOrigin": "BASELINE_LOCATOR"
+            }
+          ],
+          "status": "DELEGATED_ASSESSMENT_RECORDED",
+          "isHumanPersonalAttestation": false,
+          "isCanonicalApproval": false,
+          "recommendedMatchKind": "UNRESOLVED",
+          "epistemicKind": "EDITORIAL_INTERPRETATION",
+          "scopeComparison": {
+            "overlap": "현행 시스템의 상태·환경 파악",
+            "sourceOnly": "원문 각 분석 범주와 목표 기술의 상세 범위",
+            "conceptOnly": null,
+            "unresolved": "원문과 대상의 범위를 더 좁힌 대조 또는 대상 정의 수정이 필요하다."
+          },
+          "mappingStagePreserved": "PROPOSED",
+          "currentMatchKindPreserved": "UNRESOLVED",
+          "canonicalIdAllocated": false
+        },
+        "priorAssessmentAppliesTo": "BASELINE_CONCEPT_DEFINITION",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "revisionAssessment": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "BASELINE_COMPARISON_CARRIED_AS_EDITORIAL_NOTE",
+        "baselineRecommendedMatchKind": "UNRESOLVED",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "기존 비교를 과거 편집 메모로 승계한다. 이 단계에서 출제기준 원문 재확인이나 매핑 승격은 수행하지 않았다."
+      }
+    },
+    {
+      "mappingCandidateId": "M27",
+      "candidateConceptRef": "C01",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 현행 시스템 분석하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          11,
+          12
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "실기의 현행 시스템 분석 근거는 양 판에 남는다. 필기 구판 항목 부재와 구분한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD",
+      "effectiveStartInclusive": "2026-01-01",
+      "effectiveEndInclusive": "2026-12-31",
+      "sourceSha256FromBaseline": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+      "revisionProvenance": {
+        "baselineMappingCandidateRef": "M27",
+        "baselineCandidateConceptRef": "C01",
+        "baselineWorksheetItemId": "MR-M27",
+        "priorDelegatedAssessment": {
+          "namedReviewer": "이기영",
+          "judgmentAuthor": "Codex AI",
+          "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+          "recordedOn": "2026-10-20",
+          "assessmentDecision": "RECOMMEND_MAPPING",
+          "rationale": "실기의 현황·환경·목표 기술 문맥은 현행 분석 활동과 겹치는 후보로 판단한다. 범위 전체의 동일성은 확정하지 않는다.",
+          "evidenceReferences": [
+            {
+              "mappingCandidateRef": "M27",
+              "sourceId": "qnet-info-process-engineer-2026",
+              "pinpointOrigin": "BASELINE_LOCATOR"
+            }
+          ],
+          "status": "DELEGATED_ASSESSMENT_RECORDED",
+          "isHumanPersonalAttestation": false,
+          "isCanonicalApproval": false,
+          "recommendedMatchKind": "OVERLAPPING_SCOPE",
+          "epistemicKind": "EDITORIAL_INTERPRETATION",
+          "scopeComparison": {
+            "overlap": "현행 시스템의 상태·환경 파악",
+            "sourceOnly": "원문 각 분석 범주와 목표 기술의 상세 범위",
+            "conceptOnly": null,
+            "unresolved": "평가 깊이·구현 범위·최종 대상 ID/버전은 미확정이다. 관계 권고는 편집 추론이며 정식 매핑 승인이 아니다."
+          },
+          "mappingStagePreserved": "PROPOSED",
+          "currentMatchKindPreserved": "UNRESOLVED",
+          "canonicalIdAllocated": false
+        },
+        "priorAssessmentAppliesTo": "BASELINE_CONCEPT_DEFINITION",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "revisionAssessment": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "BASELINE_COMPARISON_CARRIED_AS_EDITORIAL_NOTE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "기존 비교를 과거 편집 메모로 승계한다. 이 단계에서 출제기준 원문 재확인이나 매핑 승격은 수행하지 않았다."
+      }
+    },
+    {
+      "mappingCandidateId": "M33",
+      "candidateConceptRef": "C01",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 현행 시스템 분석하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          10,
+          11
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "sourcePinpointObservation": "LOCATED_IN_CAPTURED_DOCUMENT",
+      "scopeComparisonNote": "실기의 현행 시스템 분석 근거는 양 판에 남는다. 필기 구판 항목 부재와 구분한다.",
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD",
+      "effectiveStartInclusive": "2027-01-01",
+      "effectiveEndInclusive": "2029-12-31",
+      "sourceSha256FromBaseline": "1fe8466be9b169a68cf87fdc27df66c931b8b84b041acab4a34b07bec1eccf4f",
+      "revisionProvenance": {
+        "baselineMappingCandidateRef": "M33",
+        "baselineCandidateConceptRef": "C01",
+        "baselineWorksheetItemId": "MR-M33",
+        "priorDelegatedAssessment": {
+          "namedReviewer": "이기영",
+          "judgmentAuthor": "Codex AI",
+          "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+          "recordedOn": "2026-10-20",
+          "assessmentDecision": "RECOMMEND_MAPPING",
+          "rationale": "실기의 현황·환경·목표 기술 문맥은 현행 분석 활동과 겹치는 후보로 판단한다. 범위 전체의 동일성은 확정하지 않는다.",
+          "evidenceReferences": [
+            {
+              "mappingCandidateRef": "M33",
+              "sourceId": "qnet-info-process-engineer-2027-2029",
+              "pinpointOrigin": "BASELINE_LOCATOR"
+            }
+          ],
+          "status": "DELEGATED_ASSESSMENT_RECORDED",
+          "isHumanPersonalAttestation": false,
+          "isCanonicalApproval": false,
+          "recommendedMatchKind": "OVERLAPPING_SCOPE",
+          "epistemicKind": "EDITORIAL_INTERPRETATION",
+          "scopeComparison": {
+            "overlap": "현행 시스템의 상태·환경 파악",
+            "sourceOnly": "원문 각 분석 범주와 목표 기술의 상세 범위",
+            "conceptOnly": null,
+            "unresolved": "평가 깊이·구현 범위·최종 대상 ID/버전은 미확정이다. 관계 권고는 편집 추론이며 정식 매핑 승인이 아니다."
+          },
+          "mappingStagePreserved": "PROPOSED",
+          "currentMatchKindPreserved": "UNRESOLVED",
+          "canonicalIdAllocated": false
+        },
+        "priorAssessmentAppliesTo": "BASELINE_CONCEPT_DEFINITION",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "revisionAssessment": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "BASELINE_COMPARISON_CARRIED_AS_EDITORIAL_NOTE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "기존 비교를 과거 편집 메모로 승계한다. 이 단계에서 출제기준 원문 재확인이나 매핑 승격은 수행하지 않았다."
+      }
+    }
+  ],
+  "mappingEffect": {
+    "candidateRefs": [
+      "M01",
+      "M27",
+      "M33"
+    ],
+    "qnetBodiesRereadInThisPass": false,
+    "newOfficialMappingCreated": false,
+    "mappingPromotions": 0,
+    "currentMappingStage": "PROPOSED",
+    "currentMatchKind": "UNRESOLVED",
+    "new2027WrittenMappingCreated": false,
+    "note": "M01·M27·M33의 기준 위치·기간·파일 해시와 과거 권고를 참조한다. 새 기술 문헌으로 공식 평가 범위를 판정하거나 새 연결을 만들지 않는다."
+  },
+  "acquisitionLimits": {
+    "htmlHashMeaning": "요청 시 받은 HTML 바이트 식별값이며 안정된 발행기관 체크섬·서명·장기 불변성 검증값이 아니다.",
+    "ncsModuleOriginal": "이번 공식 도메인 검색에서 C01 근거로 사용할 정확한 NCS 학습모듈 원문을 확보하지 못했다. 제3자 재게시를 공식 원문으로 채택하지 않았다.",
+    "otherUnselectedMaterial": "NASA Ver D의 Copy of 페이지는 탐색에서 열었으나 이 보강의 정의 근거로 선택하지 않았다. Ver C를 최신판으로 주장하지 않는다."
+  },
+  "rightsReviews": [
+    {
+      "localReferenceId": "C01-REF-01",
+      "rightsSubject": "4.1 Stakeholder Expectations Definition - NASA",
+      "sourceUrl": "https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/",
+      "intendedUse": "정의와 경계의 내부 검토",
+      "verifiedRightsHolder": null,
+      "permissionEvidence": null,
+      "licenseAssessment": "NOT_PERFORMED",
+      "allowedReuseActions": null,
+      "territory": null,
+      "expiresOn": null,
+      "rightsReviewer": null,
+      "decision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "note": "NASA 공식 호스트·공개 접근·본문 확인을 재이용 허락 확정으로 처리하지 않는다. 페이지가 인용하는 원전·제3자 요소의 권리는 따로 검토해야 한다."
+    },
+    {
+      "localReferenceId": "C01-REF-02",
+      "rightsSubject": "5.09 - SRS - Software Requirements Specification - SW Engineering Handbook Ver C - Global Site",
+      "sourceUrl": "https://swehb.nasa.gov/spaces/SWEHBVC/pages/50888770/5.09%2B-%2BSRS%2B-%2BSoftware%2BRequirements%2BSpecification",
+      "intendedUse": "정의와 경계의 내부 검토",
+      "verifiedRightsHolder": null,
+      "permissionEvidence": null,
+      "licenseAssessment": "NOT_PERFORMED",
+      "allowedReuseActions": null,
+      "territory": null,
+      "expiresOn": null,
+      "rightsReviewer": null,
+      "decision": null,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "note": "NASA 공식 호스트·공개 접근·본문 확인을 재이용 허락 확정으로 처리하지 않는다. 페이지가 인용하는 원전·제3자 요소의 권리는 따로 검토해야 한다."
+    }
+  ],
+  "derivedEditorialUse": {
+    "rightsStatus": "UNKNOWN",
+    "permissionEvidence": null,
+    "allowedReuseActions": null,
+    "publicationDecision": "HOLD"
+  },
+  "changeBoundary": {
+    "canonicalWrites": 0,
+    "officialMappingsCreated": 0,
+    "mappingPromotions": 0,
+    "definitionChanges": 0,
+    "baselineBundleChanged": false,
+    "baselineGlobalTechnicalReferenceCount": 18,
+    "baselineRightsRecordCount": 20,
+    "supplementInspectedReferenceCount": 2,
+    "supplementRightsRecordCount": 2,
+    "fullSourceBodiesInGit": false
+  },
+  "publicationDecision": "HOLD",
+  "validation": {
+    "kind": "STRUCTURE_PRESERVATION_AND_REFERENCE_CHECKS_NOT_SEMANTIC_APPROVAL",
+    "checksPassed": 26,
+    "checks": [
+      {
+        "name": "review only format",
+        "passed": true
+      },
+      {
+        "name": "named reviewer AI author separated",
+        "passed": true
+      },
+      {
+        "name": "baseline commit blob pinned",
+        "passed": true
+      },
+      {
+        "name": "C01 full snapshot exact",
+        "passed": true
+      },
+      {
+        "name": "three full mapping snapshots exact",
+        "passed": true
+      },
+      {
+        "name": "two scoped reference ids unique",
+        "passed": true
+      },
+      {
+        "name": "official body responses read",
+        "passed": true
+      },
+      {
+        "name": "response identities match actual capture",
+        "passed": true
+      },
+      {
+        "name": "source display versions dates separated",
+        "passed": true
+      },
+      {
+        "name": "full definition scope still unverified",
+        "passed": true
+      },
+      {
+        "name": "five claim refs resolve",
+        "passed": true
+      },
+      {
+        "name": "six coverage areas partial or unverified",
+        "passed": true
+      },
+      {
+        "name": "future product and current state distinguished",
+        "passed": true
+      },
+      {
+        "name": "global catalogs remain separate",
+        "passed": true
+      },
+      {
+        "name": "mapping states ids remain unapproved",
+        "passed": true
+      },
+      {
+        "name": "no new Qnet reading or new 2027 written mapping",
+        "passed": true
+      },
+      {
+        "name": "two source rights separately ungranted",
+        "passed": true
+      },
+      {
+        "name": "derived content independently HOLD",
+        "passed": true
+      },
+      {
+        "name": "no full source bodies in artifact",
+        "passed": true
+      },
+      {
+        "name": "same size distinct SRS HTML hashes acknowledged",
+        "passed": true
+      },
+      {
+        "name": "parallel C12 document changes preserved",
+        "passed": true
+      },
+      {
+        "name": "new paths do not collide",
+        "passed": true
+      },
+      {
+        "name": "relative links resolve with planned files",
+        "passed": true
+      },
+      {
+        "name": "no latest normative standard or publisher checksum claims",
+        "passed": true
+      },
+      {
+        "name": "zero canonical mapping definition writes",
+        "passed": true
+      },
+      {
+        "name": "Korea check date matches captures",
+        "passed": true
+      }
+    ],
+    "relativeLinksChecked": 17
+  }
+}
