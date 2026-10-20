@@ -37,5 +37,7 @@ jobs:
         run: python scripts/qnet_review_validation.py
       - name: Check C12 B18 supplement against preserved bundle (read only)
         run: python scripts/qnet_supplement_validation.py
+      - name: Check unfilled human review worksheet (read only)
+        run: python scripts/qnet_worksheet_validation.py
       - name: Run review, synthetic ontology and DTO V1 regressions
         run: python -m unittest discover -s tests -v

@@ -435,3 +435,7 @@ C01·C12의 기술 근거 부족, C03·BR02-B·BR03-B 등의 부분 근거, 구�
 ## C12 본문 근거 보강 기록
 
 [C12 셸 스크립트 보강 근거](QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.md)에 Ubuntu 공식 배포 Bash 매뉴얼의 본문 대조 결과를 추가했다. 기존 C12 정의와 검토 JSON은 보존하고 별도 근거로 참조한다. GNU B10·POSIX 본문 미검증, M12/M22의 `PROPOSED / UNRESOLVED`, 전문가 판정 미완료와 공개 `HOLD`는 유지한다.
+
+## 전문가 판정 입력표
+
+[전문가 판정 입력표](QNET_INFO_PROCESS_ENGINEER_REVIEW_WORKSHEET_20261020.md)에 C16개·M38개·R5개·BR3개의 의미 판정 필드와 별도 출처 권리20개 필드를 준비했다. 사람 검토자·판정은 모두 미입력이며 기존 검토 JSON의 상태·정의·연결은 보존한다. 양식 작성·구조 검사와 전문가 승인·권리 확인·공개 승인은 각각 구분한다.

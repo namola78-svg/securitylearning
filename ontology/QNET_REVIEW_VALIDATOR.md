@@ -12,6 +12,7 @@ From the repository root, with Python 3.11 or later (standard library only):
 ```sh
 python scripts/qnet_review_validation.py
 python scripts/qnet_supplement_validation.py
+python scripts/qnet_worksheet_validation.py
 python -m unittest discover -s tests -v
 ```
 
@@ -127,3 +128,37 @@ builders, strict JSON parser and identifier/reference helpers. It does not fetch
 Ubuntu/GNU/POSIX bodies or independently repeat the source author's observations.
 Editorial explanations remain editable; fixed source identities and boundaries
 require a separately reviewed contract change.
+
+## Unfilled human-review worksheet
+
+`python scripts/qnet_worksheet_validation.py` validates the worksheet introduced
+at PR #3 source snapshot `652decdb5d7f37dbd7fffba15565fd50af20279d`. It accepts an
+optional worksheet path, `--bundle <path>` and `--supplement <path>`; paths asserted
+inside the worksheet are metadata and are never followed. The core and supplement
+must pass their own checks and match the exact recorded Git blob identities.
+
+This mode checks an **unfilled preparation template**, not a completed human
+review. It does not authenticate reviewers, accept human decisions, create approval
+events or promote lifecycle states. A future workflow for completed reviews needs
+its own evidence/authorization contract; filling a decision does not bypass this
+template gate by setting a completion counter.
+
+- Exact sets cover 16 concept, 38 mapping, 5 relation and 3 boundary review rows
+  (62 meaning items), plus 20 separate rights subjects. Item IDs cannot duplicate,
+  disappear, transfer to another valid reference or acquire canonical meaning.
+- Definition revisions/text/scopes/aliases, editorial references, all 38 raw
+  locators, source periods/hashes, relation directions and boundary options/affected
+  references must match the original core records. C12 refers to B18 separately.
+- Rights subjects cover two Q-net sources, B01–B17 and supplement-local B18 exactly
+  once with their own origin, URL, pinpoint and version metadata. The checker
+  compares structured values with type-sensitive JSON fingerprints.
+- Six priority groups retain their memberships and partition all 16 C and 38 M
+  IDs once. C16/M38 duplication or omission is detected.
+- Human identity/time/decision/rationale, evidence arrays, final IDs, scope judgments
+  and requested permissions remain unfilled. Rights stay UNKNOWN, rows OPEN,
+  completion/approval/write/adoption counts zero, publication HOLD and release/
+  merge/production request flags false. Vocabulary options are not lifecycle states.
+
+The worksheet reuses strict JSON parsing, schemas, locator grammar and identifier
+checks. Editorial instructions and priority explanations remain editable; baseline
+copies and pending decision boundaries are fixed. Exit codes remain 0/1/2.
