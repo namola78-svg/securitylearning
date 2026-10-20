@@ -125,6 +125,7 @@ try {
     await expect(page.getByRole("status")).toHaveText("검색 결과 1개 · 과정 0개 · 개념 1개");
     await page.getByRole("link", { name: "식별과 인증", exact: true }).click();
     await page.getByRole("link", { name: "합성 퀴즈 풀기", exact: true }).click();
+    await expect(page.locator(".quiz-panel")).toHaveAttribute("data-canonical-question", "question:demo.q-2");
     await page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true }).click();
     await expect(page.getByRole("searchbox", { name: "검색어" })).toHaveValue("비밀번호");
     await expect(page.getByLabel("과정", { exact: true })).toHaveValue("security-engineer");
@@ -154,6 +155,8 @@ try {
     await first.getByRole("link", { name: "식별과 인증", exact: true }).click();
     await expect(first.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", "/search");
     await second.getByRole("link", { name: "합성 퀴즈 풀기", exact: true }).click();
+    await expect(second.locator(".quiz-panel")).toHaveAttribute("data-canonical-question", "question:demo.q-3");
+    assert.equal(new URL(second.url()).pathname, "/quiz");
     await second.reload();
     await expect(second.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", two);
     await expect(second.locator(".quiz-panel")).toHaveAttribute("data-canonical-question", "question:demo.q-3");
