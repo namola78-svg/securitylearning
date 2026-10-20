@@ -1658,5 +1658,214 @@
       "publicationDecision": "HOLD",
       "note": "기존 비교·접근 실패·검사 기록은 각각의 기준 commit에 속하는 이력으로 보존한다."
     }
+  },
+  "c11Supplement": {
+    "inspectedSourceCommit": "f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d",
+    "initialHistoryDigest": "aa4247ae6ea1c1b69e19c6817e5a8febc6875a48412935f56653e36523d3f7c1",
+    "baseline": {
+      "repository": "namola78-svg/securitylearning",
+      "commit": "ada734b07d22013e46e1fa976743b4397309b333",
+      "revisedBundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+      "revisedBundleBlobSha": "995bd341227f8085f5abafc5e647b427ad34dc98",
+      "originalBundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.json",
+      "originalBundleBlobSha": "7dec2d2a4ea4c0e03d505befe46249994815b4e0"
+    },
+    "followupMetadata": {
+      "inspectionId": "C11-FAGIN-BODY-20261020-01",
+      "checkedOn": "2026-10-20",
+      "timeZone": "Asia/Seoul",
+      "baselineCommit": "8a55730295f5958eeb6bee51dd6a7c7cd79ce7ff",
+      "baselineSupplementBlobSha": "cbe6e7cf883a1629969562048af0bde9953a95bb",
+      "existingReferenceId": "C11-REF04",
+      "priorInspectionStatus": "ABSTRACT_BODY_READ_FULL_PAPER_UNVERIFIED",
+      "namedReviewer": "이기영",
+      "judgmentAuthor": "Codex AI",
+      "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+      "isHumanPersonalAttestation": false,
+      "isCanonicalApproval": false,
+      "acquisition": {
+        "publisherUrlAttempted": "https://dl.acm.org/doi/pdf/10.1145/320557.320571",
+        "publisherFetchResult": "NO_BODY_RETURNED",
+        "authorPapersPage": "https://ronfagin.com/papers/",
+        "authorPageEntryTitle": "Multivalued dependencies and a new normal form for relational databases",
+        "linkedPdfUrl": "https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-tods77.pdf",
+        "sourceRole": "AUTHOR_LINKED_PAPER_COPY",
+        "fileBasename": "500-tods77.pdf",
+        "fileSizeBytes": 1288349,
+        "fileSha256": "95d888900d75c7b48428ad7836d5418e4c739e5c808a7d52245d1de969c95a70",
+        "pdfPageCount": 17,
+        "pdfHeaderVerified": true,
+        "titleAuthorAndImprintObserved": true,
+        "publication": {
+          "author": "Ronald Fagin",
+          "title": "Multivalued Dependencies and a New Normal Form for Relational Databases",
+          "journal": "ACM Transactions on Database Systems",
+          "volume": 2,
+          "issue": 3,
+          "month": "1977-09",
+          "printedPages": "262–278"
+        },
+        "identityLimit": "해시는 이번 저자 연결 경로에서 확보한 파일의 신원이다. 발행기관 체크섬·서명이나 ACM 경로 파일과의 바이트 동일성은 확인하지 않았다.",
+        "preservation": {
+          "fileName": "fagin-tods77.pdf",
+          "retainedForInternalReview": true
+        }
+      },
+      "readingScope": {
+        "inspectionStatus": "SELECTED_BODY_DEFINITIONS_READ_AND_VISUALLY_CHECKED",
+        "textExtractionMethods": [
+          "web PDF text retrieval",
+          "pypdf selected-page extraction"
+        ],
+        "bodySectionsRead": [
+          "2. Definition of Multivalued Dependencies: definition and notation assumptions",
+          "3. A New Normal Form: BCNF/4NF definitions and Theorem 2 statement"
+        ],
+        "pinpoints": [
+          {
+            "section": "2",
+            "printedPage": 265,
+            "pdfPhysicalPage1Based": 4,
+            "purpose": "MVD 정의·서로소 전제"
+          },
+          {
+            "section": "3",
+            "printedPage": 267,
+            "pdfPhysicalPage1Based": 6,
+            "purpose": "BCNF·4NF 정의와 Theorem 2 진술"
+          },
+          {
+            "section": "3",
+            "printedPage": 268,
+            "pdfPhysicalPage1Based": 7,
+            "purpose": "이어지는 문맥을 텍스트로 확인; 증명 독립 검증 아님"
+          }
+        ],
+        "renderedAndVisuallyCheckedPdfPages1Based": [
+          1,
+          4,
+          6
+        ],
+        "allPaperPagesRead": false,
+        "proofsIndependentlyValidated": false,
+        "algorithmsExecuted": false,
+        "caution": "화살표 등 OCR 손상 가능성은 렌더링으로 대조했다. 원문 표기는 수정하지 않았고 정의를 옮긴 편집 요약과 구분한다."
+      },
+      "notationLimit": "읽은 §2의 기본 정의는 X·Y·Z의 서로소 전제를 둔다. §8의 일반화·§6의 특수 사례를 검증한 것으로 확대하지 않는다.",
+      "conflictHandling": {
+        "existingConflictRef": "C11-CONFLICT01",
+        "decisionPreserved": "DO_NOT_USE_ARCHIVED_VENDOR_CLAIM_AS_FORMAL_DEFINITION",
+        "additionalSupport": "이전 초록 대조에 원 논문 §3의 정의·정리 진술 위치를 추가했다.",
+        "upstreamCorrectionVerified": false
+      },
+      "remainingUnverified": [
+        "논문 전체·모든 증명·분해 알고리즘의 독립 검증",
+        "1NF·2NF·3NF·5NF의 형식적 정의 전체와 종속성 보존 성질",
+        "일반 설계 절차·업무 의미·품질검증의 완전성",
+        "Q-net M11/M21의 평가 범위·깊이 및 최종 canonical 대상·전문가 심사",
+        "의도한 이용행위에 적용할 저작권·재이용 근거"
+      ],
+      "copyrightNoticeObservation": {
+        "organizationObserved": "Association for Computing Machinery",
+        "yearObserved": 1977,
+        "pdfPhysicalPage1Based": 1,
+        "noticeSummaryKo": "비영리 재출판과 고지·출처 표시 조건을 언급하는 당시 문구를 관찰했다.",
+        "isGrantApplicabilityVerified": false
+      },
+      "fileUseScopeReview": {
+        "sameWorkRightsSubjectRef": "C11-REF04",
+        "resourceUrl": "https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-tods77.pdf",
+        "intendedUse": "정의 일부와 서지·수식 표기의 내부 검토",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "verifiedRightsHolder": null,
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "expiresOn": null,
+        "reviewer": null,
+        "decision": null,
+        "permissionEvidence": null,
+        "note": "기존 초록 참조의 권리 기록을 파일 이용 허락으로 확대하지 않는다. 관찰한 고지의 적용 가능성은 미판정이다."
+      },
+      "changeBoundary": {
+        "newConcepts": 0,
+        "definitionsChanged": 0,
+        "canonicalWrites": 0,
+        "officialMappingsCreated": 0,
+        "mappingPromotions": 0,
+        "boundaryAdoptions": 0,
+        "relationAdoptions": 0,
+        "pdfAddedToGit": false,
+        "sourceImagesAddedToGit": false
+      },
+      "publicationDecision": "HOLD",
+      "validation": {
+        "checkedOn": "2026-10-20",
+        "checksPassed": 16,
+        "checks": [
+          "existing_supplement_data_exactly_preserved",
+          "same_existing_reference_resolves",
+          "baseline_reference_and_rights_counts_unchanged",
+          "downloaded_pdf_identity_recorded",
+          "author_linked_copy_not_publisher_authenticity",
+          "partial_body_read_not_whole_paper",
+          "page_numbers_match_publication_offset",
+          "rendered_pages_match_checked_outputs",
+          "three_distinct_formal_findings",
+          "conflict_rejection_preserved",
+          "unverified_scope_explicit",
+          "copyright_notice_not_approved_grant",
+          "AI_author_not_human_attestation",
+          "all_baseline_mapping_and_relation_snapshots_unchanged",
+          "no_adoption_or_canonical_publication",
+          "source_file_retained_without_publication"
+        ],
+        "scopeLimit": "문서 신원·검토 범위·스냅샷·상태 검사이며 이론의 독립 증명·공식 평가 범위·권리 승인이 아니다."
+      }
+    },
+    "findingBindings": {
+      "NF01": {
+        "findingId": "NF01",
+        "kind": "PRIMARY_BODY_DEFINITION_OBSERVED",
+        "section": "3",
+        "printedPage": 267,
+        "pdfPhysicalPage1Based": 6,
+        "isOfficialExamScopeAssertion": false
+      },
+      "NF02": {
+        "findingId": "NF02",
+        "kind": "PRIMARY_BODY_DEFINITION_OBSERVED",
+        "section": "3",
+        "printedPage": 267,
+        "pdfPhysicalPage1Based": 6,
+        "isOfficialExamScopeAssertion": false
+      },
+      "NF03": {
+        "findingId": "NF03",
+        "kind": "THEOREM_STATEMENT_OBSERVED_NOT_INDEPENDENT_PROOF",
+        "section": "3, Theorem 2",
+        "printedPage": 267,
+        "pdfPhysicalPage1Based": 6,
+        "isOfficialExamScopeAssertion": false
+      }
+    },
+    "currentPaperReadingSummary": {
+      "referenceId": "C11-REF04",
+      "latestInspectionId": "C11-FAGIN-BODY-20261020-01",
+      "selectedBodyRead": true,
+      "wholePaperVerified": false,
+      "pdfAcquired": true,
+      "originalReferenceEntryPreserved": true,
+      "formalScope": "BCNF/4NF 정의 및 Theorem 2 진술에 한정",
+      "copyrightReuseAuthorized": false,
+      "publicationDecision": "HOLD"
+    }
   }
 }

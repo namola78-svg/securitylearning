@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import sys
 from pathlib import Path
 from typing import Any
@@ -11,13 +10,13 @@ try:
     from .qnet_review_validation import (
         CONTRACT_PATH, DATE, DEFAULT_INPUT, EXPERT, HOLD, NULL, RIGHTS,
         ROOT, TEXT, URI, array, const, identifier_errors, load_json, parse_json,
-        obj, reference_errors, review_schema, schema_errors, validate_review,
+        obj, reference_errors, review_schema, schema_errors, validate_review, git_blob_sha,
     )
 except ImportError:
     from qnet_review_validation import (
         CONTRACT_PATH, DATE, DEFAULT_INPUT, EXPERT, HOLD, NULL, RIGHTS,
         ROOT, TEXT, URI, array, const, identifier_errors, load_json, parse_json,
-        obj, reference_errors, review_schema, schema_errors, validate_review,
+        obj, reference_errors, review_schema, schema_errors, validate_review, git_blob_sha,
     )
 
 DEFAULT_SUPPLEMENT = ROOT / 'ontology/QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.json'
@@ -89,7 +88,7 @@ def validate_supplement(data: Any, bundle_path: Path = DEFAULT_INPUT) -> list[st
     bundle_errors = validate_review(bundle)
     if bundle_errors:
         return ['SUPPLEMENT_BASE_BUNDLE_INVALID'] + bundle_errors
-    blob_sha = hashlib.sha1(b'blob ' + str(len(raw)).encode('ascii') + b'\0' + raw).hexdigest()
+    blob_sha = git_blob_sha(raw)
     contract = load_json(CONTRACT_PATH)['definitionSupplement']
     if data['baseline'] != contract['baseline']:
         errors.append('SUPPLEMENT_BASELINE_CHANGED')

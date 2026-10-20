@@ -14,6 +14,7 @@ python scripts/qnet_review_validation.py
 python scripts/qnet_supplement_validation.py
 python scripts/qnet_worksheet_validation.py
 python scripts/qnet_revision_validation.py
+python scripts/qnet_c11_validation.py
 python -m unittest discover -s tests -v
 ```
 
@@ -290,3 +291,46 @@ integrity. They do not independently reopen the viewer, authenticate the named
 reviewer, endorse semantic judgments or establish copyright permission. All source
 rights and derived editorial rights stay UNKNOWN/HOLD. No network or data writes
 are added to the checker.
+
+## C11 evidence and selected paper inspection
+
+`qnet_c11_validation.py` checks `REVIEW_ONLY_C11_EVIDENCE_SUPPLEMENT` at source
+snapshot `f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d`. It takes an optional input path,
+`--bundle` for the original JSON and `--revision` for the revised JSON. Paths inside
+the input are metadata and are never followed. Exit codes remain 0/1/2.
+
+- Actual original and revised JSON bytes must match their pinned Git blobs; the
+  revised bundle must also pass the existing complete reinspection validator.
+  C11, BR02, R04 and M11/M21 snapshots are compared to those validated baselines,
+  including definitions, raw locators, source editions, periods and historical hashes.
+- The initial supplement was compared to its actual historical version at
+  `8a55730295f5958eeb6bee51dd6a7c7cd79ce7ff`; its complete type-sensitive fingerprint
+  preserves all four C11-REF sources, four claims, four rights records, original
+  abstract-only inspection, vendor terminology and conflict decisions. A later
+  paper read cannot rewrite that historical evidence. Changing the initial
+  supplement requires explicit contract review rather than automatic regeneration.
+- The four supplement-local references do not enter B01–B18, the existing 20-row
+  rights worksheet, or canonical DTOs. Technical references, conflicting claims,
+  paper follow-up and file-rights subjects must resolve within the correct namespace.
+  Product examples do not establish official exam depth or automatic label equivalence.
+- The author-linked paper acquisition record remains distinct from the unsuccessful
+  publisher retrieval. Recorded identity is 1,288,349 bytes / 17 PDF pages and the
+  pinned captured-file SHA-256. This is not a publisher checksum, signature or proof
+  of byte equality with another copy. The checker does not fetch or hash the PDF.
+- Physical pages 1–17 correspond to printed pages 262–278. Selected text pinpoints
+  and visual-check pages remain fixed. NF01–NF03 retain their identities, location
+  and observation kind; Theorem 2 remains a statement observed, without independent
+  proof, executed algorithms, whole-paper verification or official exam assertion.
+  Finding summaries can be edited and reordered while their bindings stay fixed.
+- The original abstract rights, new file-use review and derived editorial rights
+  remain separate UNKNOWN/HOLD records. Copyright-notice observation is not an
+  applicable permission grant. All allowed-action fields stay null; approvals,
+  adoption, canonical writes, official mappings and promotions remain zero/false.
+  PDF/image additions to Git remain false. AI authorship is not personal attestation.
+
+Unknown fields and malformed nested data fail before historical objects are used.
+Metadata arrays are compared with type-sensitive fingerprints as well as their
+closed object shapes; booleans cannot replace integer counts or page numbers.
+Recorded validation claims do not replace these checks. Shared schema, byte-ID,
+identifier/reference and prior-bundle validators are reused. No network access,
+source-file publication, runtime import, semantic approval or data write is added.

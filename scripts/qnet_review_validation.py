@@ -44,6 +44,20 @@ def const(value: Any) -> dict:
     return {'type': kind, 'const': value}
 
 
+def git_blob_sha(raw: bytes) -> str:
+    """Identify actual baseline bytes, never a digest claimed inside the input."""
+    return hashlib.sha1(b'blob ' + str(len(raw)).encode('ascii') + b'\0' + raw).hexdigest()
+
+
+def pinned_schema(value: Any) -> dict:
+    """Closed metadata shape; callers also compare nested arrays using _digest."""
+    if isinstance(value, dict):
+        return obj({key: pinned_schema(item) for key, item in value.items()})
+    if isinstance(value, list):
+        return {'type': 'array'}
+    return const(value)
+
+
 def array(items: dict, minimum: int = 0, unique: bool = True) -> dict:
     return {'type': 'array', 'items': items, 'minItems': minimum, 'uniqueItems': unique}
 

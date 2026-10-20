@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import copy
-import hashlib
 import sys
 from pathlib import Path
 from typing import Any
@@ -11,7 +10,7 @@ from typing import Any
 try:
     from .qnet_review_validation import (
         ROOT, CONTRACT_PATH, DEFAULT_INPUT, TEXT, NULL, RIGHTS, array, const, obj,
-        load_json, parse_json, review_schema, schema_errors, identifier_errors, _digest,
+        load_json, parse_json, review_schema, schema_errors, identifier_errors, _digest, git_blob_sha,
     )
     from .qnet_supplement_validation import DEFAULT_SUPPLEMENT
     from .qnet_worksheet_validation import DEFAULT_WORKSHEET, worksheet_schema
@@ -19,7 +18,7 @@ try:
 except ImportError:
     from qnet_review_validation import (
         ROOT, CONTRACT_PATH, DEFAULT_INPUT, TEXT, NULL, RIGHTS, array, const, obj,
-        load_json, parse_json, review_schema, schema_errors, identifier_errors, _digest,
+        load_json, parse_json, review_schema, schema_errors, identifier_errors, _digest, git_blob_sha,
     )
     from qnet_supplement_validation import DEFAULT_SUPPLEMENT
     from qnet_worksheet_validation import DEFAULT_WORKSHEET, worksheet_schema
@@ -93,7 +92,7 @@ def validate_revision(data: Any, core_path: Path = DEFAULT_INPUT,
                                  ('worksheet',worksheet_path,'worksheetBlobSha'),
                                  ('supplement',supplement_path,'supplementBlobSha')):
         raw = path.read_bytes()
-        sha = hashlib.sha1(b'blob '+str(len(raw)).encode('ascii')+b'\0'+raw).hexdigest()
+        sha = git_blob_sha(raw)
         if sha != contract['baseline'][sha_key]:
             errors.append(label + ':REVISION_BASELINE_BYTES_CHANGED')
         snapshots[label] = parse_json(raw.decode('utf-8'))
