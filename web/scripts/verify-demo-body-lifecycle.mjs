@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { classifyEofTransportLog, EOF_LOG_CONTRACT } from "./demo-eof-log-contract.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { fork, spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
@@ -11,6 +12,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const self = fileURLToPath(import.meta.url);
 const webDir = fileURLToPath(new URL("../", import.meta.url));
+const contractSource = fileURLToPath(new URL("./demo-eof-log-contract.mjs", import.meta.url));
 const baseline = process.argv.includes("--baseline");
 const cli = process.argv.includes("--cli");
 const mode = process.env.HTTP_MODE ?? "production";
@@ -59,7 +61,11 @@ if (process.argv.includes("--server")) {
   const events = [];
   child.on("message", message => events.push({ ...message, observedAt: Date.now() }));
   const sockets = new Set();
-  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, sourceHead: process.env.SOURCE_HEAD ?? null, checkoutHead: spawnSync("git", ["rev-parse", "HEAD"], { cwd: webDir, encoding: "utf8" }).stdout?.trim(), probeSourceSha256: createHash("sha256").update(await readFile(self)).digest("hex"), runId: process.env.GITHUB_RUN_ID ?? null, runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null, nodeHttpTrace: { enabled: traceEnabled, hookSourceSha256: createHash("sha256").update(await readFile(traceHook)).digest("hex"), events: [] }, cases: [], startedAt: new Date().toISOString() };
+  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, sourceHead: process.env.SOURCE_HEAD ?? null, checkoutHead: spawnSync("git", ["rev-parse", "HEAD"], { cwd: webDir, encoding: "utf8" }).stdout?.trim(), eofContractSourceSha256: createHash("sha256").update(await readFile(contractSource)).digest("hex"), probeSourceSha256: createHash("sha256").update(await readFile(self)).digest("hex"), runId: process.env.GITHUB_RUN_ID ?? null, runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null, nodeHttpTrace: { enabled: traceEnabled, hookSourceSha256: createHash("sha256").update(await readFile(traceHook)).digest("hex"), events: [] }, cases: [], startedAt: new Date().toISOString() };
+  async function captureNodeTrace() {
+    report.nodeHttpTrace.events = (await readFile(tracePath, "utf8")).trim().split("\n").filter(Boolean).map(line => JSON.parse(line));
+    report.nodeHttpTrace.captureStatus = "CAPTURED";
+  }
   async function waitFor(predicate, milliseconds = 5000) {
     const end = Date.now() + milliseconds;
     while (!predicate()) { if (startupError) throw startupError; assert.equal(child.exitCode, null, log); assert.ok(Date.now() < end, `event deadline exceeded: ${JSON.stringify(events)}\n${log}`); await delay(20); }
@@ -125,11 +131,12 @@ if (process.argv.includes("--server")) {
     await waitFor(incomplete.started);
     incomplete.socket.end();
     await waitFor(() => cli ? incomplete.result().closed : events.some(event => event.id === incompleteId && event.event === "returned"));
-    if (cli) assert.match(incomplete.result().wire, /HTTP\/1\.1 400/);
     const incompleteResult = { ...incomplete.result(), requestId: incompleteId, requestUrl: incompleteUrl.toString() };
     incompleteResult.status = Number(incompleteResult.wire.match(/^HTTP\/1\.[01] (\d{3})(?:\s|$)/)?.[1]) || null;
     report.cases.push(incompleteResult);
     report.prematureEofLogCorrelation = { required: cli && mode === "development", requestId: incompleteId, clientStatus: incompleteResult.status, status: cli && mode === "development" ? "PENDING" : "NOT_OBSERVED", logMatches: [] };
+    report.prematureEofVerification = { contract: EOF_LOG_CONTRACT, verification: cli && mode === "development" ? "PENDING" : "NOT_OBSERVED" };
+    if (cli) assert.match(incompleteResult.wire, /HTTP\/1\.1 400/);
     // Fetch cancellation is distinct from merely timing out a Promise in the UI.
     if (!cli) {
       const controller = new AbortController();
@@ -154,7 +161,7 @@ if (process.argv.includes("--server")) {
     await healthy.text();
     assert.equal(healthy.status, 201);
     assert.equal(new URL(healthy.url).searchParams.get("lifecycle_probe"), requestId);
-    async function correlateLog(requestUrl, correlation) {
+    async function correlateLog(requestUrl, correlation, { requireParity = true } = {}) {
       if (correlation.required) {
         const requestPath = requestUrl.pathname + requestUrl.search;
         const escapedPath = requestPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -177,12 +184,17 @@ if (process.argv.includes("--server")) {
         }
         const loggedStatus = correlation.logMatches[0].status;
         correlation.status = loggedStatus === correlation.clientStatus ? "MATCH" : "MISMATCH";
-        // A diagnostic disagreement must remain a failing measurement with both values retained.
-        assert.equal(loggedStatus, correlation.clientStatus, `Correlated client/log status disagreement: ${JSON.stringify(correlation)}`);
+        // Completed healthy responses require parity. EOF is verified against its transport contract.
+        if (requireParity) assert.equal(loggedStatus, correlation.clientStatus, `Correlated client/log status disagreement: ${JSON.stringify(correlation)}`);
       }
     }
     await correlateLog(healthyUrl, correlation);
-    await correlateLog(incompleteUrl, report.prematureEofLogCorrelation);
+    await correlateLog(incompleteUrl, report.prematureEofLogCorrelation, { requireParity: false });
+    if (report.prematureEofLogCorrelation.required) {
+      await captureNodeTrace();
+      report.prematureEofVerification = classifyEofTransportLog({ correlation: report.prematureEofLogCorrelation, testCase: incompleteResult, trace: report.nodeHttpTrace, expectedHookSha256: report.nodeHttpTrace.hookSourceSha256, runtimeNode: report.runtime.node });
+      assert.equal(report.prematureEofVerification.verification, "PASS", JSON.stringify(report.prematureEofVerification));
+    }
     // Demonstrate Node's independent HTTP request timeout with shortened test-only values; do not wait five minutes or change the app's server configuration.
     if (!cli) {
       const nodeServer = createServer({ requestTimeout: 200, headersTimeout: 200, connectionsCheckingInterval: 20 }, req => { req.on("error", () => {}); req.resume(); });
@@ -197,10 +209,9 @@ if (process.argv.includes("--server")) {
   } catch (error) { report.status = "FAIL"; report.error = error.stack; process.exitCode = 1; }
   finally {
     report.events = events; report.serverLog = log;
-    if (traceEnabled) {
+    if (traceEnabled && report.nodeHttpTrace.captureStatus !== "CAPTURED") {
       try {
-        report.nodeHttpTrace.events = (await readFile(tracePath, "utf8")).trim().split("\n").filter(Boolean).map(line => JSON.parse(line));
-        report.nodeHttpTrace.captureStatus = "CAPTURED";
+        await captureNodeTrace();
       } catch (error) {
         report.nodeHttpTrace.captureStatus = "FAIL";
         report.nodeHttpTrace.error = error.stack;
