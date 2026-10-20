@@ -5,6 +5,7 @@ import { once } from "node:events";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { request } from "node:http";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
 
 // Bounded integration checks against a new, owned loopback Next process; not a load benchmark.
@@ -60,7 +61,9 @@ async function wave(path, bodies, cookie) {
   return items;
 }
 function rejected(response, status, code) {
-  assert.equal(response.status, status); assert.deepEqual(response.body, { error: code }); assert.deepEqual(response.cookies, []);
+  assert.equal(response.status, status);
+  assert.ok(isDeepStrictEqual(response.body, { error: code }), "rejected response must retain its controlled error body");
+  assert.equal(response.cookies.length, 0, "rejected response must not set a capability cookie");
 }
 function capability(response) {
   return response.cookies.find(value => value.startsWith(`securitylearning-demo-attempt-${response.body.attemptId}=`)).split(";")[0];
@@ -97,7 +100,8 @@ try {
   assert.ok(pending.every(item => !item.settled()), "incomplete bodies must not reserve the last slot");
   pending.forEach(item => item.release());
   for (const response of await Promise.all(pending.map(item => item.pending))) rejected(response, 503, "DEMO_CAPACITY_REACHED");
-  assert.deepEqual(await owned(accepted[0]), accepted[0].body); assert.deepEqual(await owned(last), last.body);
+  assert.ok(isDeepStrictEqual(await owned(accepted[0]), accepted[0].body), "first live attempt must remain unchanged");
+  assert.ok(isDeepStrictEqual(await owned(last), last.body), "last admitted attempt must remain unchanged");
   rejected(await prepare(root, payload, groupCookie(randomUUID())).pending, 503, "DEMO_CAPACITY_REACHED");
   report.checks.push({ name: "last global slot and pending body admission", status: "PASS", liveAttempts: 128, pendingBeforeFastCreate: 8, fastAccepted: 1, pendingCapacityRejected: 8, existingAttemptsPreserved: true });
 
@@ -112,7 +116,7 @@ try {
   assert.equal(successful.length, 6); assert.equal(results.filter(item => item.status === 409).length, 6);
   const stored = await owned(target);
   for (const result of results) {
-    if (result.status === 200) assert.deepEqual(result.body, stored);
+    if (result.status === 200) assert.ok(isDeepStrictEqual(result.body, stored), "concurrent response must match the immutable stored result");
     else rejected(result, 409, "ALREADY_SUBMITTED");
   }
   assert.equal(stored.expiresAt, target.body.expiresAt);
