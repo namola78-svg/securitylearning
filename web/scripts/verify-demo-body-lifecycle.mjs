@@ -77,13 +77,13 @@ if (process.argv.includes("--server")) {
       const body = await warm.json(); assert.equal(warm.status, status); assert.deepEqual(body, { error });
       (report.warmups ??= []).push({ path, status: warm.status, body });
     }
-    function open(id, path = root, chunked = false) {
+    function open(id, path = root, chunked = false, requestId = id) {
       const socket = connect(ready.port, "127.0.0.1"); sockets.add(socket);
       const start = Date.now(); let wire = ""; let closed = false; let connected = false; let closedAfterMs = null;
       socket.setEncoding("utf8"); socket.on("data", value => { wire += value; }); socket.on("error", () => {});
       socket.on("close", () => { closed = true; closedAfterMs = Date.now() - start; sockets.delete(socket); });
-      socket.on("connect", () => { connected = true; socket.write(`POST ${path} HTTP/1.1\r\nHost: localhost:${ready.port}\r\nOrigin: ${base}\r\nContent-Type: application/json\r\nX-Lifecycle-Id: ${id}\r\n${chunked ? "Transfer-Encoding: chunked" : "Content-Length: 4096"}\r\nConnection: close\r\n\r\n${chunked ? "1\r\n{\r\n" : "{"}`); });
-      return { socket, started: () => cli ? connected : events.some(event => event.id === id && event.event === "started"), result: () => ({ id, closedAfterMs, startedAt: start, elapsedMs: Date.now() - start, returnedAfterMs: events.find(event => event.id === id && event.event === "returned")?.observedAt - start || null, closed, wire, events: events.filter(event => event.id === id) }) };
+      socket.on("connect", () => { connected = true; socket.write(`POST ${path} HTTP/1.1\r\nHost: localhost:${ready.port}\r\nOrigin: ${base}\r\nContent-Type: application/json\r\nX-Lifecycle-Id: ${requestId}\r\n${chunked ? "Transfer-Encoding: chunked" : "Content-Length: 4096"}\r\nConnection: close\r\n\r\n${chunked ? "1\r\n{\r\n" : "{"}`); });
+      return { socket, started: () => cli ? connected : events.some(event => event.id === requestId && event.event === "started"), result: () => ({ id, closedAfterMs, startedAt: start, elapsedMs: Date.now() - start, returnedAfterMs: events.find(event => event.id === requestId && event.event === "returned")?.observedAt - start || null, closed, wire, events: events.filter(event => event.id === requestId) }) };
     }
     async function slow(id, path, trickle = false) {
       const test = open(id, path, trickle); await waitFor(test.started);
@@ -113,12 +113,19 @@ if (process.argv.includes("--server")) {
       await waitFor(() => events.some(event => event.id === "client-disconnect" && event.event === "returned"));
       report.cases.push(disconnected.result());
     }
-    const incomplete = open("premature-eof");
+    // Trace the EOF independently: a transport rejection may differ from the Next request log.
+    const incompleteId = randomUUID();
+    const incompleteUrl = new URL(root, base);
+    incompleteUrl.searchParams.set("lifecycle_probe", incompleteId);
+    const incomplete = open("premature-eof", incompleteUrl.pathname + incompleteUrl.search, false, incompleteId);
     await waitFor(incomplete.started);
     incomplete.socket.end();
-    await waitFor(() => cli ? incomplete.result().closed : events.some(event => event.id === "premature-eof" && event.event === "returned"));
+    await waitFor(() => cli ? incomplete.result().closed : events.some(event => event.id === incompleteId && event.event === "returned"));
     if (cli) assert.match(incomplete.result().wire, /HTTP\/1\.1 400/);
-    report.cases.push(incomplete.result());
+    const incompleteResult = { ...incomplete.result(), requestId: incompleteId, requestUrl: incompleteUrl.toString() };
+    incompleteResult.status = Number(incompleteResult.wire.match(/^HTTP\/1\.[01] (\d{3})(?:\s|$)/)?.[1]) || null;
+    report.cases.push(incompleteResult);
+    report.prematureEofLogCorrelation = { required: cli && mode === "development", requestId: incompleteId, clientStatus: incompleteResult.status, status: cli && mode === "development" ? "PENDING" : "NOT_OBSERVED", logMatches: [] };
     // Fetch cancellation is distinct from merely timing out a Promise in the UI.
     if (!cli) {
       const controller = new AbortController();
@@ -143,31 +150,35 @@ if (process.argv.includes("--server")) {
     await healthy.text();
     assert.equal(healthy.status, 201);
     assert.equal(new URL(healthy.url).searchParams.get("lifecycle_probe"), requestId);
-    if (correlation.required) {
-      const requestPath = healthyUrl.pathname + healthyUrl.search;
-      const escapedPath = requestPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const logPattern = new RegExp(`^\\s*POST ${escapedPath} (\\d{3})(?:\\s|$)`);
-      const findLogMatches = () => stripVTControlCharacters(log).split("\n").flatMap(line => {
-        const match = logPattern.exec(line);
-        return match ? [{ line, status: Number(match[1]) }] : [];
-      });
-      try {
-        await waitFor(() => findLogMatches().length > 0);
-      } catch (error) {
-        correlation.status = "MISSING_LOG";
+    async function correlateLog(requestUrl, correlation) {
+      if (correlation.required) {
+        const requestPath = requestUrl.pathname + requestUrl.search;
+        const escapedPath = requestPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const logPattern = new RegExp(`^\\s*POST ${escapedPath} (\\d{3})(?:\\s|$)`);
+        const findLogMatches = () => stripVTControlCharacters(log).split("\n").flatMap(line => {
+          const match = logPattern.exec(line);
+          return match ? [{ line, status: Number(match[1]) }] : [];
+        });
+        try {
+          await waitFor(() => findLogMatches().length > 0);
+        } catch (error) {
+          correlation.status = "MISSING_LOG";
+          correlation.logMatches = findLogMatches();
+          throw error;
+        }
         correlation.logMatches = findLogMatches();
-        throw error;
+        if (correlation.logMatches.length !== 1) {
+          correlation.status = "AMBIGUOUS_LOG";
+          assert.equal(correlation.logMatches.length, 1, JSON.stringify(correlation));
+        }
+        const loggedStatus = correlation.logMatches[0].status;
+        correlation.status = loggedStatus === correlation.clientStatus ? "MATCH" : "MISMATCH";
+        // A diagnostic disagreement must remain a failing measurement with both values retained.
+        assert.equal(loggedStatus, correlation.clientStatus, `Correlated client/log status disagreement: ${JSON.stringify(correlation)}`);
       }
-      correlation.logMatches = findLogMatches();
-      if (correlation.logMatches.length !== 1) {
-        correlation.status = "AMBIGUOUS_LOG";
-        assert.equal(correlation.logMatches.length, 1, JSON.stringify(correlation));
-      }
-      const loggedStatus = correlation.logMatches[0].status;
-      correlation.status = loggedStatus === healthy.status ? "MATCH" : "MISMATCH";
-      // A diagnostic disagreement must remain a failing measurement with both values retained.
-      assert.equal(loggedStatus, healthy.status, `Correlated client/log status disagreement: ${JSON.stringify(correlation)}`);
     }
+    await correlateLog(healthyUrl, correlation);
+    await correlateLog(incompleteUrl, report.prematureEofLogCorrelation);
     // Demonstrate Node's independent HTTP request timeout with shortened test-only values; do not wait five minutes or change the app's server configuration.
     if (!cli) {
       const nodeServer = createServer({ requestTimeout: 200, headersTimeout: 200, connectionsCheckingInterval: 20 }, req => { req.on("error", () => {}); req.resume(); });
