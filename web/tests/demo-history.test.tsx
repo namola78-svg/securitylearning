@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { DemoHistoryList } from "@/components/demo-history";
 
 const first = { attemptId: "10000000-0000-4000-8000-000000000001", assessmentId: "demo-access", submittedAt: "2026-10-19T13:00:00.000Z", correct: 8, total: 8 };
@@ -8,10 +8,27 @@ function show(records: unknown[], canonicalQuestionIds = ["question:demo.q-5"]) 
   localStorage.setItem("security-learning-state", JSON.stringify({ completed: [], wrong: [], reviewed: [], demoHistory: records }));
   return render(<DemoHistoryList canonicalQuestionIds={canonicalQuestionIds}/>);
 }
-beforeEach(() => { localStorage.clear(); vi.stubGlobal("fetch", vi.fn()); });
-afterEach(() => { cleanup(); localStorage.clear(); vi.unstubAllGlobals(); });
+beforeEach(() => { localStorage.clear(); window.history.replaceState({}, "", "/exams"); vi.stubGlobal("fetch", vi.fn()); });
+afterEach(() => { cleanup(); localStorage.clear(); window.history.replaceState({}, "", "/exams"); vi.unstubAllGlobals(); });
 
 describe("editable local result lookup list", () => {
+  it("focuses the history heading after arriving from the capacity notice's fragment link", () => {
+    window.history.replaceState({}, "", "/exams#demo-history-title");
+    show([first]);
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "최근 제출 기록" }));
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it("handles a same-page history fragment and removes the focus listener on unmount", () => {
+    const removed = vi.spyOn(window, "removeEventListener");
+    const view = show([]);
+    window.history.replaceState({}, "", "/exams#demo-history-title");
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "최근 제출 기록" }));
+    view.unmount();
+    expect(removed).toHaveBeenCalledWith("hashchange", expect.any(Function));
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    expect(fetch).not.toHaveBeenCalled();
+  });
   it("explains the empty state and server expiry boundary", () => {
     show([]);
     expect(screen.getByText("아직 제출한 데모 기록이 없습니다.")).toBeTruthy();

@@ -17,7 +17,8 @@ export function DemoCapacityNotice({ onResume, historyHref = "/exams#demo-histor
     <div className="row-actions">
       {onResume ? <Button variant="secondary" onClick={onResume}>저장된 시도 다시 확인</Button>
         : showSavedLink ? <Link className="text-link" href="/exams" prefetch={false}>저장된 시도 확인</Link> : null}
-      <Link className="text-link" href={historyHref} prefetch={false}>최근 제출 기록 보기</Link>
+      {historyHref === "#demo-history-title" ? <a className="text-link" href={historyHref}>최근 제출 기록 보기</a>
+        : <Link className="text-link" href={historyHref} prefetch={false}>최근 제출 기록 보기</Link>}
     </div>
     <p className="muted small">조회할 때 접근 가능 여부를 서버에서 다시 확인합니다. 새 데모는 원할 때 다시 시도할 수 있습니다.</p>
   </section>;
