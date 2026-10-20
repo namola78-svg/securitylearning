@@ -226,9 +226,9 @@ to treat revised IDs as canonical or to overwrite the original C09 definition.
   worksheet assessment and preparation. Split definitions/scopes must match the
   narrowed BR01-split-draft-2 options. Unchanged carried definitions cannot drift;
   revisions declared for further review can retain editable draft prose.
-- Ten mappings attached to changed definitions must retain
+- In the initial revision, ten mappings attached to changed definitions retain
   RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE. Scope comparison completion and mapping
-  creation remain false. Prior OVERLAPPING_SCOPE/UNRESOLVED recommendations are
+  creation remain false in that historical version. Prior OVERLAPPING_SCOPE/UNRESOLVED recommendations are
   compared to the old worksheet and remain explicitly about the baseline definition.
 - Both official-source objects and B01–B17 objects are preserved. B18 normalization
   is derived from the validated supplement, including its original technical,
@@ -247,3 +247,46 @@ The recorded 27-check validation snapshot is itself checked for consistency;
 the checker independently enforces these invariants and does not accept that
 snapshot as authority. No source body is downloaded, semantic judgment endorsed,
 human approval created, or data written back. Exit codes remain 0/1/2.
+
+## Recorded reinspection rounds
+
+The revision CLI now defaults to `--mode current`, for the source snapshot
+`b13e8239ea933684a4283c6b9e6605b37b139fb7`. It requires both the limited comparison
+and subsequent official-viewer round, plus the current summary. Use `--mode initial`
+only for an initial revision JSON without those extensions. Neither mode silently
+accepts the other format. `validate_revision` remains the strict initial-format
+API; `validate_recomparison` validates the current format.
+
+- The complete limited round has a fixed, type-sensitive digest. Its failed
+  access attempts, technical rechecks, original recommendations, body-read false
+  flags and validation snapshot cannot be rewritten by the later successful read.
+- Exactly ten current records resolve to the same changed mappings and inspected
+  definition snapshots. Locator, edition, period, historical PDF hash, target,
+  technical-basis role and both round pointers are checked. A definition edit
+  cannot inherit the old inspection completion without a new reviewed contract.
+- Current recommendations remain four partial overlaps and six unresolved items.
+  M10/M20 retain their old recommendation in the earlier round and its change
+  history. Actual mappings still have PROPOSED / UNRESOLVED, no canonical IDs or
+  expert approval, and no newly created mappings.
+- Two viewer identities cover exactly nine recorded pages: old 1/3/5/12/20 and
+  revised 1/5/11/19. Each record's viewer page must belong to its source and exact
+  baseline locator. The two bounded wording comparisons cannot become a claim
+  about all 47 pages or identical concept scope.
+- A viewer-body comparison is distinct from file capture. Both PDF download
+  attempts remain failed, no new bytes or SHA-256 exist, byte equality stays
+  NOT_CHECKED, and historical file hashes cannot be bound to this live read.
+- All new metadata and record objects are checked before the known extensions
+  are projected onto a copy for reuse of the initial validator. Current mapping
+  annotations must match the corresponding live record and keep AI authorship,
+  no personal attestation, no canonical approval and zero write/approval counters.
+  Unknown fields cannot be hidden by projection.
+- Recorded scope gaps, inference limits and separate sibling context stay
+  explicit. Current commentary can be edited coherently; source definitions,
+  historical observations and structural boundaries cannot drift silently.
+
+The contract records reviewed metadata and historical fingerprints; the CLI never
+regenerates it from its input. These checks verify the supplied records' internal
+integrity. They do not independently reopen the viewer, authenticate the named
+reviewer, endorse semantic judgments or establish copyright permission. All source
+rights and derived editorial rights stay UNKNOWN/HOLD. No network or data writes
+are added to the checker.

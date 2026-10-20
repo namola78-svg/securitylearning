@@ -39,7 +39,7 @@ jobs:
         run: python scripts/qnet_supplement_validation.py
       - name: Check AI-delegated worksheet and pending human boundaries (read only)
         run: python scripts/qnet_worksheet_validation.py
-      - name: Check revision 2 without changing original candidate bundle (read only)
+      - name: Check revision 2, reinspection history and current viewer boundaries (read only)
         run: python scripts/qnet_revision_validation.py
       - name: Run review, synthetic ontology and DTO V1 regressions
         run: python -m unittest discover -s tests -v
