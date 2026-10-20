@@ -106,15 +106,30 @@ npm test -- --run tests/concept-quiz.test.ts
 npm run test:search-browser
 ```
 
+## Returning to search results
+
+Opening a course or concept from search carries the displayed query and selected programme in a URL-only context. **검색 결과로 돌아가기** is available on the course, concept and quiz pages, including after grading. The context also follows course-to-concept, related/prerequisite concepts, concept-to-quiz and quiz-to-concept links, and survives reload or a copied URL. Returning restores the normal search form and results; reset starts a new empty search context. Tabs keep independent conditions without cookies or local/session storage.
+
+The server accepts only a bounded `/search` destination with one `q` and one available `course`, applies the existing raw/NFKC 100-character query limit, and rebuilds a fixed local path. Foreign or non-search destinations, fragments, control characters, nested/unrecognized parameters, repeated selectors and unknown courses do not create a return link or get forwarded. Direct course/concept/quiz entry keeps its existing behavior without claiming a search origin. The context is navigation convenience and cannot authorize content, attempts or grading.
+
+Native course/concept links preserve and restore filters with JavaScript disabled. Quizzes retain their existing interactive requirements. Existing locale error recovery still deliberately drops query parameters; this change does not alter `/locale` or that exceptional recovery policy.
+
+```sh
+npm test -- --run tests/search-navigation.test.ts
+npm run test:search-browser
+```
+
+The existing browser runner checks actual grading followed by concept and direct quiz return, reset/tab isolation, direct/forged entry, and native course/concept return in both Production and Development.
+
 ## Manual learning-flow check
 
 1. Open `/exams`, select a synthetic practice exam and start it. Choose some answers and leave others unanswered.
-2. Open **답안 점검**, navigate among original item numbers and use **선택 지우기**. This checks response status only; it does not grade or submit.
+2. Open **답안 점검**, navigate among original item numbers and use **선택 지우기**. **다음 미응답 문제로 이동** skips answered items, wraps to earlier unanswered items and is disabled when all are answered or submission is pending. This checks response status only; it does not grade or submit.
 3. Move to a later item and reload in the same tab to recover its saved draft and last viewed item when sessionStorage is available. Unknown saved item IDs fall back to item one; position storage is best effort. After a failed server lookup, use **저장된 시도 다시 확인** to retry the same owned attempt; its original practice countdown continues. If a write is denied, the latest in-memory change remains usable but may be lost on reload.
 4. **이 시도 나가기** opens a confirmation. **계속 풀기** preserves the same answers, item and countdown; **답안 지우고 나가기** clears this tab's draft without submitting or deleting the server attempt. The practice timer continues while the confirmation is open.
 5. Submit, inspect correct/incorrect/unanswered server results, then filter the review list. Repeated questions remain separate occurrences. Open a related concept and return, or reload: the same tab restores the last filter/item only after a successful owned result lookup. Review positions are best effort and bounded to twenty results; unavailable storage leaves the controls usable.
 6. Use an eligible **새 시도로 다시 풀기** link for an empty fresh quiz. Reopening the earlier result must preserve its submitted answers.
-7. Reopen a submitted result from the recent list on `/exams`. Copying local history to a browser without that attempt's access cookie must not grant access.
+7. Reopen a submitted result from the recent list on `/exams`. If lookup fails, **다시 조회** shows a pending state until that owned server read finishes; the previous error/retry action is hidden during the request. Copying local history to a browser without that attempt's access cookie must not grant access.
 
 ## Storage and release boundaries
 

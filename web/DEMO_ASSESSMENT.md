@@ -20,7 +20,7 @@ The quiz uses the same server grading boundary and reveals inline feedback only 
 - JSON mutations require matching Origin, or a trusted same-origin Referer only when Origin is absent. Opaque `Origin: null` is rejected even with a Referer. The existing native `/locale` form policy is unchanged.
 - Request bodies have a 4096-byte streaming limit. Origin rejection precedes parsing. Wrong media type is 415; malformed/extra/missing/duplicate/unknown inputs are 400; unknown manifests or unavailable/unowned attempts are 404; changed resubmission is 409; unavailable data or exhausted demo capacity is 503. API responses are private/no-store and noindex.
 - Same answers, including reordered answer entries, return the same stored result and submission timestamp. Changed answers cannot overwrite a submitted result.
-- Storage expires exactly 30 minutes after creation, including results, with at most 128 attempts per process and 16 per browser capability. Expired entries are pruned on access. Capacity exhaustion refuses new attempts without evicting another live attempt. A restart, different worker or different server instance loses access; this feature is intended for a single-process local synthetic demo. No persistence, database, identity or distributed-store guarantee is made.
+- Storage access expires exactly 30 minutes after creation, including results, with at most 128 attempts per process and 16 per creation group. Reads, submission and matching retries do not extend this TTL. Expired entries are lazily pruned on a valid creation or a read/submit lookup; an idle process may retain their bounded memory until the next such call. Capacity exhaustion refuses new attempts without evicting another live attempt. A restart, different worker or different server instance loses access; this feature is intended for a single-process local synthetic demo. No persistence, database, identity or distributed-store guarantee is made.
 - The 10/15-minute browser timer is a practice aid that submits the current draft through the same API at zero. It is not an authoritative examination deadline. The server's 30-minute expiry is enforced independently.
 - Server result metadata stays SYNTHETIC / UNKNOWN / PROPOSED / HOLD with competenceClaim=false. Local completion, wrong-concept, review and twenty-entry history are editable display convenience, never trusted evidence. All submitted question IDs are marked attempted; missed/unanswered concepts become wrong and leave reviewed; a concept clears wrong only if every occurrence in that submission is correct. Reading the same retained result does not reapply state. Retrying creates a new attempt with empty choices.
 - No new dependencies, database migrations, production resources, merge, deployment or content publication are included. Source-code review does not authorize publication of learning material.
@@ -267,8 +267,59 @@ Nine added cases cover repeated-item/filter remount, separate result preferences
 
 ```sh
 npm test -- --run tests/demo-result-review.test.tsx tests/demo-result-navigation.test.tsx
-# POSIX: only the new browser group locally; default/CI runs all three review groups.
+# POSIX: only the new browser group locally; default/CI runs all review groups.
 REVIEW_CASE=resume npm run test:assessment-review
 ```
 
-The browser selector accepts only `all` or `resume`; CI requires `all`. Completed local locale/grading matrices were not repeated. No dependencies, server API, ownership/rights checks, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundaries change.
+The browser selector accepts `all`, `resume` or `retry`; CI requires `all`. Completed local locale/grading matrices were not repeated. No dependencies, server API, ownership/rights checks, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundaries change.
+
+
+## Result lookup retry feedback
+
+After a failed result lookup, the retry action previously left the old error and retry button visible while another GET was in flight. The result screen now clears that error when retry begins, marks its panel busy and exposes the existing loading message as a status. The retry action is absent until the request settles, so the pending screen cannot initiate duplicate retries. A successful owned submitted-result read restores its validated review preference; a rejected or non-submitted read exposes no stored result and returns to an actionable error. The existing per-attempt abort guard, timeout, GET-only retry and history deduplication remain unchanged. This fixes feedback/interaction behavior, not an authorization defect.
+
+Three focused component cases failed before the change and now pass: delayed owned success with restored review position and one history entry; repeated 404; repeated 503. They check pending status/busy state, no stale error/action or result while waiting, exact GET counts and unchanged preferences/history on rejection. Completed local matrices were not repeated. One new Production browser group delays a real owned retry after an aborted initial lookup, then delays an unowned retry that again receives 404. It checks keyboard operation, request counts, pending/no-fallback behavior, unchanged server result, 320/375/1440px layouts and Axe, with a retained 375px pending-panel screenshot.
+
+```sh
+npm test -- --run tests/demo-result-navigation.test.tsx -t 'result retry pending state'
+# POSIX: only the new retry group locally; default/CI runs all four review groups.
+REVIEW_CASE=retry npm run test:assessment-review
+```
+
+The selector accepts `all`, `resume` or `retry`; CI requires `all`. No dependency, server API, ownership/rights policy, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundary changes.
+
+
+## Capacity, expiry and concurrent admission
+
+The bounded store's capacity check and insertion, and its first-result/signature write, are synchronous in one JavaScript isolate. HTTP body reads may overlap, but each completed body reaches that synchronous operation in order. No additional lock is needed for this current implementation; this is not a distributed/multi-worker guarantee. Pending bodies do not reserve attempt slots. The 128-entry store limit does not bound the number of in-flight HTTP requests or provide rate limiting. The client-editable grouping cookie supplies a 16-entry group quota, not an authenticated learner/browser identity or an abuse-prevention claim.
+
+Seven focused route/store cases retain the actual defaults (128 global, 16 per group, 30-minute creation TTL). Explicit stream gates overlap 24 creates in one group, twelve creates at one remaining global slot, a delayed body overtaken by another create, and twelve conflicting submissions while full. They verify exact admission counts, no eviction of live entries, identical first-committed results and 409 for the other submission body. A separate injected **store clock** covers queued creation at the exact expiry boundary, preservation of a younger entry, non-sliding TTL under reads/submission/retry, and a submit whose body completes after expiry. Request timers are not advanced, and no new grading or authorization matrix is implemented.
+
+The Production wire harness starts a fresh test-only custom Next server on an ephemeral loopback port and sends real Node HTTP requests with all but the final body byte. It waits for every request's server-entry event before releasing each wave: 24 creates admit sixteen and reject eight; after filling to 127 entries, eight partial creates reserve no slot, one complete create takes the last slot, and all eight late bodies receive 503 without capability cookies. At full capacity, twelve overlapping submissions return six identical first-result responses and six conflicts. Existing attempts remain readable. It uses native HTTP/timers, no browser, a bounded 158 mutation requests, and no external URL, test product route, database or dependency. This is a focused admission check, not a load benchmark or hosted-platform verification.
+
+```sh
+npx --no-install vitest run tests/demo-capacity-lifecycle.test.ts
+npm run build -- --webpack
+node scripts/verify-demo-capacity.mjs
+```
+
+CI runs both the focused file in the existing Vitest suite and the wire harness after the Production build. The latter writes `capacity-wire.json` alongside the existing body-lifecycle artifact, with HEAD/checkout identities, relevant source hashes, runtime defaults and count summaries; no capability cookies, access keys, answer keys or full results are retained. All seven focused cases and three wire groups passed on the existing implementation. They add regression coverage; this follow-up did not reproduce a capacity/expiry race requiring a runtime patch. SYNTHETIC/UNKNOWN/PROPOSED/HOLD, the 4096-byte/Origin/ownership boundaries and Draft/no-release policy remain unchanged.
+
+
+## Next unanswered exam item
+
+The optional answer-check panel now offers **다음 미응답 문제로 이동**. Starting after the current item, it selects the next item without a choice and wraps through original manifest order. If the current item is the only unanswered item, it stays there. Numeric choice zero is answered; repeated canonical questions retain distinct item IDs. The action is disabled when all items are answered or submission is pending, and its handler also respects the existing submission lock.
+
+Movement uses the existing item-navigation helper and best-effort position storage. It changes no answers, timer, server state, learning history, grade or explanation. Existing manual and timer submission remain available, including unanswered choices. Clearing an answer re-enables the action. The panel's original numbered navigation controls stay intact. This adds navigation convenience; no security defect was identified.
+
+Three new component cases failed before implementation and now pass: zero-valued choices/repeated occurrences with unchanged draft; wrap/current-only/all-answered/clear behavior; pending-submit exclusion with exact original answers. All ten directly affected answer-check cases passed. One new Production browser group performs the real eight-item flow, verifies a saved sixth-item position after owned reload, completion/clear/wrap/current-only behavior and disabled pending navigation, then checks the unchanged submission choices. Keyboard, 320/375/1440px layouts and Axe are checked with a retained 375px panel screenshot. Existing panel counts still assert eight numbered item buttons separately from the new action.
+
+```sh
+npm test -- --run tests/demo-answer-check.test.tsx
+# POSIX: only the new group locally; default/CI runs all three answer-check groups.
+ANSWER_CHECK_CASE=unanswered npm run test:assessment-answer-check
+```
+
+The selector accepts only `all` or `unanswered`; CI requires `all`. Completed local locale/grading matrices were not repeated. No dependencies, server API, ownership/rights checks, canonical DTO V1, SYNTHETIC/UNKNOWN/PROPOSED/HOLD or release boundaries change.
+
+The first combined CI run (#42) exposed one remaining legacy five-item assertion that counted every answer-check button, including the newly added action. The assertion now selects only the numbered item-navigation buttons, preserving the five-item check. This was a test-selector compatibility failure, not a product or authorization defect; the complete three-group answer-check suite was rerun after the correction.

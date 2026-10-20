@@ -34,7 +34,7 @@ function AttemptResult({ attemptId, canonicalQuestionIds }: Required<ReviewProps
     });
     return () => controller.abort();
   }, [attemptId, retry]);
-  if (!result) return <div className="result-panel">{error ? <><p role="alert">{error}</p><Button variant="secondary" onClick={() => setRetry(value => value + 1)}>다시 조회</Button></> : <p>서버의 제출 결과를 확인하고 있습니다…</p>}<p><Link href="/exams" className="text-link">모의고사로 이동</Link></p></div>;
+  if (!result) return <div className="result-panel" aria-busy={!error}>{error ? <><p role="alert">{error}</p><Button variant="secondary" onClick={() => { setError(""); setRetry(value => value + 1); }}>다시 조회</Button></> : <p role="status">서버의 제출 결과를 확인하고 있습니다…</p>}<p><Link href="/exams" className="text-link">모의고사로 이동</Link></p></div>;
   const counts = { all: result.items.length, incorrect: result.items.filter(item => item.outcome === "incorrect").length, unanswered: result.items.filter(item => item.outcome === "unanswered").length };
   const visible = result.items.map((entry, number) => ({ entry, number })).filter(({ entry }) => filter === "all" || entry.outcome === filter);
   const current = visible[index];

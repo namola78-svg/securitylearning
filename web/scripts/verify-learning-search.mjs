@@ -84,7 +84,11 @@ try {
     await page.getByRole("link", { name: "식별과 인증", exact: true }).click();
     const quiz = page.getByRole("region", { name: "이 개념 퀴즈", exact: true });
     const start = quiz.getByRole("link", { name: "합성 퀴즈 풀기", exact: true });
-    await expect(start).toHaveAttribute("href", "/quiz?question=q-2");
+    const returnTo = `/search?${new URLSearchParams({ q: "비밀번호", course: "security-engineer" })}`;
+    const quizHref = new URL(await start.getAttribute("href"), base);
+    assert.equal(quizHref.pathname, "/quiz"); assert.equal(quizHref.searchParams.get("question"), "q-2");
+    assert.equal(quizHref.searchParams.get("search"), returnTo);
+    await expect(page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", returnTo);
     await expect(start).toHaveAttribute("data-canonical-question", "question:demo.q-2");
     for (const width of [320, 375, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -104,17 +108,73 @@ try {
     await page.getByRole("radio", { name: /식별/ }).check();
     await page.getByRole("button", { name: "답안 제출", exact: true }).click();
     await expect(page.locator(".quiz-panel").getByRole("status")).toContainText("정답이에요");
+    await expect(page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", returnTo);
+    await page.setViewportSize({ width: 375, height: 900 });
+    assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations, []);
+    await page.screenshot({ path: new URL("quiz-search-return-375.png", output).pathname, fullPage: true });
     assert.equal(posts.length, 2); assert.equal(posts[0].body.assessmentId, "quiz-q-2");
     assert.ok(posts[1].path.endsWith("/submit"));
     await page.getByRole("link", { name: "관련 개념 보기", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("식별과 인증");
+    await page.reload();
+    const backToSearch = page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true });
+    await expect(backToSearch).toHaveAttribute("href", returnTo);
+    await backToSearch.focus(); await page.keyboard.press("Enter");
+    await expect(page.getByRole("searchbox", { name: "검색어" })).toHaveValue("비밀번호");
+    await expect(page.getByLabel("과정", { exact: true })).toHaveValue("security-engineer");
+    await expect(page.getByRole("status")).toHaveText("검색 결과 1개 · 과정 0개 · 개념 1개");
+    await page.getByRole("link", { name: "식별과 인증", exact: true }).click();
+    await page.getByRole("link", { name: "합성 퀴즈 풀기", exact: true }).click();
+    await page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true }).click();
+    await expect(page.getByRole("searchbox", { name: "검색어" })).toHaveValue("비밀번호");
+    await expect(page.getByLabel("과정", { exact: true })).toHaveValue("security-engineer");
     await page.goto(`${base}/search?q=${encodeURIComponent("역할 기반 접근 통제")}&course=security-engineer`);
     await page.getByRole("link", { name: "역할 기반 접근 통제", exact: true }).click();
     await expect(quiz.getByText("이 개념에 연결된 합성 퀴즈가 아직 없습니다.", { exact: true })).toBeVisible();
     await expect(quiz.getByRole("link")).toHaveCount(0);
     assert.equal(posts.length, 2); assert.deepEqual(errors, []);
-    console.log("PASS searched concept opens only its validated quiz with keyboard/responsive/Axe support, no automatic attempt, stable selection on reload, real server grading and concept return; absent questions have no fallback link");
+    console.log("PASS searched concept opens only its validated quiz with keyboard/responsive/Axe support, no automatic attempt, stable selection on reload, real server grading, concept return and explicit search return with restored filters; absent questions have no fallback link");
   } finally { await practice.close(); }
+  const isolated = await browser.newContext({ locale: "ko-KR" });
+  try {
+    const first = await isolated.newPage(), second = await isolated.newPage(), posts = [];
+    isolated.on("request", request => { if (request.method() === "POST") posts.push(request.url()); });
+    const one = `/search?${new URLSearchParams({ q: "비밀번호", course: "security-engineer" })}`;
+    const two = `/search?${new URLSearchParams({ q: "입력값 검증", course: "sw-weakness" })}`;
+    await first.goto(`${base}/concepts/identity-authentication?${new URLSearchParams({ search: one })}`);
+    await second.goto(`${base}/concepts/input-validation?${new URLSearchParams({ search: two })}`);
+    await expect(first.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", one);
+    await expect(second.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", two);
+    await first.getByRole("link", { name: "검색 결과로 돌아가기", exact: true }).click();
+    await expect(first.getByRole("searchbox", { name: "검색어" })).toHaveValue("비밀번호");
+    await first.getByRole("searchbox", { name: "검색어" }).fill("unsubmitted change");
+    await first.getByRole("link", { name: "검색 초기화", exact: true }).click();
+    await expect(first.getByRole("searchbox", { name: "검색어" })).toHaveValue("");
+    await expect(first.getByLabel("과정", { exact: true })).toHaveValue("");
+    await first.getByRole("link", { name: "식별과 인증", exact: true }).click();
+    await expect(first.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", "/search");
+    await second.getByRole("link", { name: "합성 퀴즈 풀기", exact: true }).click();
+    await second.reload();
+    await expect(second.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", two);
+    await expect(second.locator(".quiz-panel")).toHaveAttribute("data-canonical-question", "question:demo.q-3");
+    for (const [route, heading] of [
+      [`/concepts/input-validation?${new URLSearchParams({ search: "https://attacker.invalid/search" })}`, "입력값 검증"],
+      [`/quiz?question=q-3&${new URLSearchParams({ search: "/search?q=x&q=y" })}`, "쪽지시험"],
+      [`/courses/sw-weakness?${new URLSearchParams({ search: "/search?course=unknown" })}`, "SW보안약점진단원"],
+      ["/concepts/input-validation?search=%2Fsearch&search=%2Fsearch", "입력값 검증"],
+      ["/concepts/input-validation", "입력값 검증"],
+      ["/quiz?question=q-3", "쪽지시험"],
+    ]) {
+      assert.equal((await first.goto(base + route)).status(), 200);
+      assert.equal(new URL(first.url()).origin, base);
+      await expect(first.getByRole("heading", { level: 1 })).toHaveText(heading);
+      await expect(first.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveCount(0);
+    }
+    await expect(first.getByRole("link", { name: "관련 개념 보기", exact: true })).toHaveAttribute("href", "/concepts/input-validation");
+    assert.deepEqual(posts, []);
+    assert.equal(await first.evaluate(() => localStorage.getItem("security-learning-state")), null);
+    console.log("PASS URL search contexts stay isolated across tabs and reset, survive quiz reload, reject forged/repeated filters and leave direct entries without a claimed search origin or mutation");
+  } finally { await isolated.close(); }
   const native = await browser.newContext({ javaScriptEnabled: false, locale: "ko-KR", viewport: { width: 375, height: 900 } });
   try {
     const page = await native.newPage();
@@ -129,10 +189,20 @@ try {
     await page.screenshot({ path: new URL("native-search-375.png", output).pathname, fullPage: true });
     await page.getByRole("link", { name: "입력값 검증", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("입력값 검증");
-    await expect(page.getByRole("region", { name: "이 개념 퀴즈", exact: true }).getByRole("link", { name: "합성 퀴즈 풀기", exact: true })).toHaveAttribute("href", "/quiz?question=q-3");
+    const returnTo = `/search?${new URLSearchParams({ q: "입력값 검증", course: "sw-weakness" })}`;
+    const nativeQuiz = new URL(await page.getByRole("region", { name: "이 개념 퀴즈", exact: true }).getByRole("link", { name: "합성 퀴즈 풀기", exact: true }).getAttribute("href"), base);
+    assert.equal(nativeQuiz.searchParams.get("question"), "q-3");
+    assert.equal(nativeQuiz.searchParams.get("search"), returnTo);
+    await expect(page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", returnTo);
     await page.locator(".breadcrumbs").getByRole("link", { name: "SW보안약점진단원", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("SW보안약점진단원");
-    console.log("PASS JavaScript-disabled native GET search, selected course and canonical concept/course navigation");
+    await expect(page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", returnTo);
+    await page.getByRole("link", { name: /^Open concept/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("입력값 검증");
+    await page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true }).click();
+    await expect(page.getByRole("searchbox", { name: "검색어" })).toHaveValue("입력값 검증");
+    await expect(page.getByLabel("과정", { exact: true })).toHaveValue("sw-weakness");
+    console.log("PASS JavaScript-disabled native GET search and concept/course navigation retain the exact search filters on explicit return");
   } finally { await native.close(); }
   const recoveries = [];
   for (const [language, status] of [["*;q=0", 406], ["en-US;q=1,en;q=0", 400]]) {

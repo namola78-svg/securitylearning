@@ -121,6 +121,13 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     if (!attempt || busy || submitting.current || !Number.isInteger(number) || !attempt.items[number]) return;
     setIndex(number); rememberDemoPosition(attempt.attemptId, attempt.items[number].itemId);
   }
+  function goToNextUnanswered() {
+    if (!attempt || busy || submitting.current) return;
+    for (let offset = 1; offset <= attempt.items.length; offset++) {
+      const number = (index + offset) % attempt.items.length;
+      if (answers[attempt.items[number].itemId] === undefined) { goToItem(number); return; }
+    }
+  }
   function retryRecovery() {
     setRecovering(true); setRecoveryError(""); setError(""); setRecoveryVersion(value => value + 1);
   }
@@ -155,6 +162,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     {checking && <section className="exam-answer-check" id={checkId} aria-labelledby={`${checkId}-title`}>
       <h2 id={`${checkId}-title`}>제출 전 답안 점검</h2><p className="muted small">응답 여부를 확인하고 문항으로 이동하세요. 답안은 제출 전까지 바꿀 수 있으며 미응답 문항도 제출할 수 있습니다.</p>
       {unanswered === 0 && <p className="muted small">미응답 문항이 없습니다.</p>}
+      <div className="row-actions"><Button variant="secondary" disabled={busy || unanswered === 0} onClick={goToNextUnanswered}>다음 미응답 문제로 이동</Button></div>
       <div className="answer-check-grid">{attempt.items.map((entry, number) => <Button key={entry.itemId} variant="secondary" disabled={busy} aria-current={index === number ? "step" : undefined} aria-label={`${number + 1}번 문제 보기 · ${answers[entry.itemId] === undefined ? "미응답" : "응답"}`} onClick={() => goToItem(number)}>{number + 1}번 · {answers[entry.itemId] === undefined ? "미응답" : "응답"}</Button>)}</div>
     </section>}
     <h2 className="question-title">{item.prompt}</h2>
