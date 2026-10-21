@@ -9,6 +9,7 @@ const executablePath = process.env.CHROME_PATH ?? [
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
 ].find(existsSync);
 const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
+console.log(`BROWSER_VERSION ${browser.version()}`);
 const context = await browser.newContext();
 const page = await context.newPage();
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3000";

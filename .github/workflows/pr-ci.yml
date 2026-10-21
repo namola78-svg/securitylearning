@@ -344,6 +344,7 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+
       - name: Retain integrated search-origin recovery evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -352,3 +353,135 @@ jobs:
           path: web/test-results/search-quiz-recovery-browser/
           retention-days: 7
           if-no-files-found: warn
+
+  # Keep the existing Web checks and their 15-minute budget unchanged.
+  # Separate runners prevent .next and evidence collisions between both modes.
+  flashcards:
+    name: Flashcards (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [production, development]
+    defaults:
+      run:
+        working-directory: web
+        shell: bash
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      BROWSER_MODE: ${{ matrix.mode }}
+      SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out PR merge commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Record flashcard CI provenance before dependency installation
+        id: provenance
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+          const git = (...args) => execFileSync('git', ['-C', '..', ...args], { encoding: 'utf8' }).trim();
+          const paths = execFileSync('git', ['-C', '..', 'ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+          const sourceSha256 = Object.fromEntries(paths.map(path => [path, createHash('sha256').update(readFileSync('../' + path)).digest('hex')]));
+          const output = 'test-results/flashcards-browser/' + process.env.BROWSER_MODE;
+          mkdirSync(output, { recursive: true });
+          writeFileSync(output + '/ci-context.json', JSON.stringify({
+            mode: process.env.BROWSER_MODE,
+            command: 'npm run test:flashcards-browser',
+            requestedHead: process.env.SOURCE_HEAD,
+            checkedOutCommit: git('rev-parse', 'HEAD'),
+            checkedOutTree: git('rev-parse', 'HEAD^{tree}'),
+            checkedOutParents: git('cat-file', '-p', 'HEAD').split('\n').filter(line => line.startsWith('parent ')).map(line => line.slice(7)),
+            githubSha: process.env.GITHUB_SHA,
+            runId: process.env.GITHUB_RUN_ID,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            runUrl: process.env.GITHUB_SERVER_URL + '/' + process.env.GITHUB_REPOSITORY + '/actions/runs/' + process.env.GITHUB_RUN_ID,
+            nodeVersion: process.version,
+            expectedCheckpoints: 19,
+            sourceSha256,
+            historicalBaseline: {
+              runId: '39541882308', runNumber: 60,
+              head: '3a6fe75542157f4c41c56ebcf0bbac2fec3dd550',
+              conclusion: 'success',
+              flashcardsExecuted: false,
+              note: 'Historical result only; this run supplies separate flashcard evidence.'
+            }
+          }, null, 2));
+          NODE
+
+      - name: Install locked dependencies
+        id: dependencies
+        timeout-minutes: 3
+        run: npm ci 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/npm-ci.log"
+
+      - name: Install Chromium for flashcards
+        id: chromium
+        timeout-minutes: 3
+        run: npx --no-install playwright install --with-deps chromium --only-shell 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/chromium-install.log"
+
+      - name: Production build (Webpack)
+        id: build
+        if: ${{ matrix.mode == 'production' }}
+        timeout-minutes: 5
+        run: npm run build -- --webpack 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/build.log"
+
+      - name: Flashcard, learning UI and locale browser checks
+        id: browser
+        timeout-minutes: 8
+        run: npm run test:flashcards-browser 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/command.log"
+
+      - name: Record outcomes and validate successful evidence
+        if: ${{ always() }}
+        env:
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+          const output = 'test-results/flashcards-browser/' + process.env.BROWSER_MODE;
+          mkdirSync(output, { recursive: true });
+          const steps = JSON.parse(process.env.STEP_OUTCOMES_JSON);
+          const failedSteps = Object.entries(steps).filter(([, step]) => ['failure', 'cancelled'].includes(step.outcome)).map(([id, step]) => ({ id, outcome: step.outcome }));
+          let results = null;
+          try { results = JSON.parse(readFileSync(output + '/results.json', 'utf8')); } catch (error) {
+            writeFileSync(output + '/missing-results.txt', 'Runner results unavailable: ' + error.message + '\nSee step outcomes, command/install/build logs and GitHub job logs.\n');
+          }
+          let evidenceValidationError = null;
+          try {
+            if (steps.browser?.outcome === 'success') {
+              assert.equal(results?.passed, true, 'successful browser step must produce passing runner evidence');
+              assert.ok(results.browserVersion, 'browser version must be recorded');
+              assert.equal(results.checks.length, 19, 'all existing P1 checkpoints must run');
+            }
+          } catch (error) {
+            evidenceValidationError = error.stack ?? error.message;
+            console.error(evidenceValidationError);
+            process.exitCode = 1;
+          }
+          writeFileSync(output + '/ci-outcomes.json', JSON.stringify({
+            steps, failedSteps, evidenceValidationError,
+            failureCause: results?.error ?? evidenceValidationError ?? (failedSteps.length ? 'See failed step logs: ' + failedSteps.map(step => step.id).join(', ') : results ? null : 'Browser runner did not produce results'),
+            browserVersion: results?.browserVersion ?? null,
+            checks: results?.checks ?? []
+          }, null, 2));
+          NODE
+
+      - name: Retain flashcard browser evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: flashcards-browser-${{ matrix.mode }}-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: web/test-results/flashcards-browser/${{ matrix.mode }}/
+          retention-days: 30
+          if-no-files-found: error

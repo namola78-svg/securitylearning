@@ -2,6 +2,8 @@
 
 Baseline: Draft PR10 `3a6fe75542157f4c41c56ebcf0bbac2fec3dd550`, tree `8e51dddb84d38c4e45576b02be74986f7a8fb52f` (includes PR9). Recovery source: Draft PR8 `1109bc403b31d40f973248de233f59b31d032497`. Common ancestor: `7b0e4c373879bb94b2cd2ade4d730781dc4e5f9d`; the two heads diverged.
 
+During validation, PR10 advanced to `2227832ff41fd5a50070761ff53794a10508279e`. Its separate flashcard CI matrix, evidence documentation and browser-version output are incorporated unchanged into this independent branch. Product code is identical between those PR10 heads. The independent follow-up has both the recovery commit and the new PR10 head as parents; original PR refs remain under their existing owners.
+
 The seven product files carry the existing server-validated URL-only search context through quiz success/error links, capacity notices, exams, recent history and owned results. The fixed history fragment remains after the query. Result loading/error/retry and exam restoration keep an explicit search return. Related concepts and new practice retain the same filters. Direct or invalid origins retain their existing behavior.
 
 The PR8 diff also contains upstream confirmation/review and response-lifecycle changes that are already present on PR10. Those hunks are not replayed. PR10 flashcards, programmes, localized study UI, learning state, question focus/review actions, server API, capacity/ownership/DTO policy, package manifest and lockfile remain intact. Only three URL expectations in the existing capacity browser suite change to account for the added query; every original assertion is retained.
