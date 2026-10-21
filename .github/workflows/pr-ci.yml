@@ -379,7 +379,7 @@ jobs:
             requestedHead: process.env.SOURCE_HEAD,
             checkedOutCommit: git('rev-parse', 'HEAD'),
             checkedOutTree: git('rev-parse', 'HEAD^{tree}'),
-            checkedOutParents: git('show', '-s', '--format=%P', 'HEAD').split(' '),
+            checkedOutParents: git('cat-file', '-p', 'HEAD').split('\n').filter(line => line.startsWith('parent ')).map(line => line.slice(7)),
             githubSha: process.env.GITHUB_SHA,
             runId: process.env.GITHUB_RUN_ID,
             runAttempt: process.env.GITHUB_RUN_ATTEMPT,
@@ -434,17 +434,24 @@ jobs:
           try { results = JSON.parse(readFileSync(output + '/results.json', 'utf8')); } catch (error) {
             writeFileSync(output + '/missing-results.txt', 'Runner results unavailable: ' + error.message + '\nSee step outcomes, command/install/build logs and GitHub job logs.\n');
           }
+          let evidenceValidationError = null;
+          try {
+            if (steps.browser?.outcome === 'success') {
+              assert.equal(results?.passed, true, 'successful browser step must produce passing runner evidence');
+              assert.ok(results.browserVersion, 'browser version must be recorded');
+              assert.equal(results.checks.length, 19, 'all existing P1 checkpoints must run');
+            }
+          } catch (error) {
+            evidenceValidationError = error.stack ?? error.message;
+            console.error(evidenceValidationError);
+            process.exitCode = 1;
+          }
           writeFileSync(output + '/ci-outcomes.json', JSON.stringify({
-            steps, failedSteps,
-            failureCause: results?.error ?? (failedSteps.length ? 'See failed step logs: ' + failedSteps.map(step => step.id).join(', ') : results ? null : 'Browser runner did not produce results'),
+            steps, failedSteps, evidenceValidationError,
+            failureCause: results?.error ?? evidenceValidationError ?? (failedSteps.length ? 'See failed step logs: ' + failedSteps.map(step => step.id).join(', ') : results ? null : 'Browser runner did not produce results'),
             browserVersion: results?.browserVersion ?? null,
             checks: results?.checks ?? []
           }, null, 2));
-          if (steps.browser?.outcome === 'success') {
-            assert.equal(results?.passed, true, 'successful browser step must produce passing runner evidence');
-            assert.ok(results.browserVersion, 'browser version must be recorded');
-            assert.equal(results.checks.length, 19, 'all existing P1 checkpoints must run');
-          }
           NODE
 
       - name: Retain flashcard browser evidence
