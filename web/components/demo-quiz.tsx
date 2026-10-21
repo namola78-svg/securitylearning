@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { DemoCapacityNotice } from "@/components/demo-capacity-notice";
@@ -10,6 +10,7 @@ import { listQuizQuestions } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
 import { DemoCapacityError, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { saveDemoResult } from "@/lib/learning-state";
+import { newDemoCreation, type DemoCreation } from "@/lib/demo-creation";
 
 const questions = listQuizQuestions();
 export function QuizSession({ canonicalQuestions, initialQuestionId = questions[0].id, searchHref }: { canonicalQuestions: readonly Question[]; initialQuestionId?: string; searchHref?: string }) {
@@ -20,6 +21,7 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [capacityReached, setCapacityReached] = useState(false);
+  const creation = useRef<DemoCreation | null>(null);
   const question = questions[index];
   const canonical = canonicalQuestions.find(item => item.id === `question:demo.${question.id}`);
   if (!canonical) return <p role="alert">검증된 합성 문항을 사용할 수 없습니다.</p>;
@@ -29,7 +31,9 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
     if (busy || choice === null || result) return;
     setBusy(true); setError(""); setCapacityReached(false);
     try {
-      const current = attempt ?? await startDemoAttempt(`quiz-${question.id}`);
+      const assessmentId = `quiz-${question.id}`;
+      if (!attempt && creation.current?.assessmentId !== assessmentId) creation.current = newDemoCreation(assessmentId);
+      const current = attempt ?? await startDemoAttempt(assessmentId, creation.current!);
       const item = current.items[0];
       if (!canonical || current.assessmentId !== `quiz-${question.id}` || current.items.length !== 1
         || !item || item.questionId !== question.id || item.canonicalQuestionId !== canonical.id
@@ -37,13 +41,14 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
         || item.options.length !== canonical.choices.length || item.options.some((option, i) => option !== canonical.choices[i])) {
         throw new Error("화면의 문항과 현재 서버 구성이 다릅니다. 새로고침한 뒤 다시 풀어 주세요.");
       }
-      setAttempt(current);
+      creation.current = null; setAttempt(current);
       const graded = await submitDemoAttempt(current, [{ itemId: current.items[0].itemId, choice }]);
       saveDemoResult(graded); setChoice(graded.items[0].selectedChoice); setResult(graded);
     } catch (cause) { setCapacityReached(cause instanceof DemoCapacityError); setError(cause instanceof Error ? cause.message : "채점 요청을 처리하지 못했습니다."); }
     finally { setBusy(false); }
   }
   function next() {
+    creation.current = null;
     setIndex((index + 1) % questions.length); setChoice(null); setAttempt(null); setResult(null); setError(""); setCapacityReached(false);
   }
   return <div className="quiz-panel" data-canonical-question={canonical.id} aria-busy={busy}>
@@ -56,7 +61,7 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
       </label>)}
     </fieldset>
     {capacityReached ? <DemoCapacityNotice searchHref={searchHref}/> : error && <div><p role="alert">{error}</p><div className="row-actions">
-      <Button variant="secondary" disabled={busy} onClick={() => { setAttempt(null); setChoice(null); setError(""); }}>새 문항 시도</Button>
+      <Button variant="secondary" disabled={busy} onClick={() => { creation.current = null; setAttempt(null); setChoice(null); setError(""); }}>새 문항 시도</Button>
       {attempt && <Link href={withSearchReturn(`/exams/results/${attempt.attemptId}`, searchHref)} className="text-link">제출 결과 다시 확인</Link>}
     </div></div>}
     {reviewed && <div className={`feedback ${reviewed.outcome === "correct" ? "feedback-correct" : "feedback-wrong"}`} role="status">

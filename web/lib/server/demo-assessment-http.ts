@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { isSameOriginReferer } from "@/lib/safe-return-path";
+import { DEMO_CREATION_HEADER, isDemoCreationToken } from "@/lib/demo-creation";
 import { demoAttemptStore, DemoError, DEMO_TTL_MS, exactKeys, isObject } from "./demo-attempt-store";
 
 export const DEMO_SESSION_COOKIE = "securitylearning-demo-session";
@@ -38,6 +39,7 @@ function failure(error: unknown) {
   if (error instanceof DemoError && error.status === 503 && error.code === "DEMO_CAPACITY_REACHED") {
     response.headers.set("X-Demo-Error", "DEMO_CAPACITY_REACHED");
   }
+  if (error instanceof DemoError && error.code === "DEMO_CREATION_CONFLICT") response.headers.set("X-Demo-Error", error.code);
   return response;
 }
 function credential(request: NextRequest, cookieName: string) {
@@ -111,16 +113,23 @@ export async function createAttempt(request: NextRequest) {
     if (!isObject(body) || !exactKeys(body, ["assessmentId"]) || typeof body.assessmentId !== "string" || body.assessmentId.length > 80) {
       throw new DemoError(400, "INVALID_ASSESSMENT");
     }
-    const session = credential(request, DEMO_SESSION_COOKIE) ?? randomUUID();
-    const accessKey = randomUUID();
-    const attempt = demoAttemptStore.create(body.assessmentId, session, accessKey);
-    const response = reply(attempt, 201);
+    const token = request.headers.get(DEMO_CREATION_HEADER);
+    if (token !== null && !isDemoCreationToken(token)) throw new DemoError(400, "INVALID_CREATION_TOKEN");
+    const group = credential(request, DEMO_SESSION_COOKIE) ?? randomUUID();
+    const proposedAccess = randomUUID();
+    const creation = token === null
+      ? { attempt: demoAttemptStore.create(body.assessmentId, group, proposedAccess), owner: group, accessKey: proposedAccess, replayed: false }
+      : demoAttemptStore.createRecoverable(body.assessmentId, group, proposedAccess, token);
+    const { attempt, accessKey, owner: session } = creation;
+    const response = reply(attempt, creation.replayed ? 200 : 201);
+    if (creation.replayed) response.headers.set("X-Demo-Creation-Replayed", "1");
     // The shared cookie groups capacity only. Concurrent initial responses can replace it.
     response.cookies.set(DEMO_SESSION_COOKIE, session, { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/" });
     // A distinct capability per attempt keeps that replacement from invalidating a sibling tab.
     response.cookies.set(attemptCookieName(attempt.attemptId), accessKey, {
       httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production",
-      path: `/api/demo/assessments/attempts/${attempt.attemptId}`, maxAge: DEMO_TTL_MS / 1000,
+      path: `/api/demo/assessments/attempts/${attempt.attemptId}`,
+      maxAge: creation.replayed ? Math.max(0, Math.ceil((Date.parse(attempt.expiresAt) - Date.now()) / 1000)) : DEMO_TTL_MS / 1000,
     });
     return response;
   } catch (error) { return failure(error); }

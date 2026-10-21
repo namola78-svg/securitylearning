@@ -1,6 +1,7 @@
 import "server-only";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { DemoAnswer, DemoAttempt, DemoResult } from "@/lib/demo-assessment";
+import { isDemoCreationToken } from "@/lib/demo-creation";
 import { getDemoDefinition, type DemoDefinition } from "./demo-assessment-fixture";
 
 class DemoErrorBase extends Error {
@@ -13,7 +14,7 @@ export const DemoError = demoErrorGlobal.__securityLearningDemoErrorV1 ??= DemoE
 export type DemoError = InstanceType<typeof DemoError>;
 type StoredAttempt = {
   owner: string; accessKey: string; definition: DemoDefinition; publicAttempt: DemoAttempt;
-  expires: number; result?: DemoResult; signature?: string;
+  expires: number; result?: DemoResult; signature?: string; creationHash?: string;
 };
 export const DEMO_TTL_MS = 30 * 60 * 1000;
 
@@ -25,9 +26,14 @@ export function createDemoAttemptStore({
   capacity?: number; perOwner?: number; ttlMs?: number;
 } = {}) {
   const entries = new Map<string, StoredAttempt>();
+  // At most one index per live attempt; retain neither the raw token nor expired indexes.
+  const creations = new Map<string, string>();
   function prune() {
     const time = now();
-    for (const [key, value] of entries) if (value.expires <= time) entries.delete(key);
+    for (const [key, value] of entries) if (value.expires <= time) {
+      if (value.creationHash) creations.delete(value.creationHash);
+      entries.delete(key);
+    }
   }
   function find(attemptId: string, accessKey: string | undefined) {
     prune();
@@ -42,26 +48,44 @@ export function createDemoAttemptStore({
     } catch { throw new DemoError(503, "DEMO_DATA_UNAVAILABLE"); }
     return entry;
   }
+  // Trusted server callers choose keys; HTTP always mints an independent random key.
+  function create(assessmentId: string, owner: string, accessKey = owner): DemoAttempt {
+    let manifest: DemoDefinition | undefined;
+    try { manifest = definition(assessmentId); } catch { throw new DemoError(503, "DEMO_DATA_UNAVAILABLE"); }
+    if (!manifest) throw new DemoError(404, "ASSESSMENT_UNAVAILABLE");
+    prune();
+    if (entries.size >= capacity || [...entries.values()].filter(value => value.owner === owner).length >= perOwner) {
+      throw new DemoError(503, "DEMO_CAPACITY_REACHED");
+    }
+    const time = now();
+    const attempt: DemoAttempt = {
+      attemptId: id(), assessmentId, title: manifest.title, createdAt: new Date(time).toISOString(),
+      expiresAt: new Date(time + ttlMs).toISOString(), durationSeconds: manifest.durationSeconds,
+      status: "in-progress",
+      items: manifest.items.map(({ itemId, questionId, canonicalQuestionId, conceptId, prompt, options }) =>
+        ({ itemId, questionId, canonicalQuestionId, conceptId, prompt, options: [...options] })),
+    };
+    entries.set(attempt.attemptId, { owner, accessKey, definition: structuredClone(manifest), publicAttempt: attempt, expires: time + ttlMs });
+    return structuredClone(attempt);
+  }
   return {
-    // Trusted server callers choose keys; HTTP always mints an independent random key.
-    create(assessmentId: string, owner: string, accessKey = owner): DemoAttempt {
-      let manifest: DemoDefinition | undefined;
-      try { manifest = definition(assessmentId); } catch { throw new DemoError(503, "DEMO_DATA_UNAVAILABLE"); }
-      if (!manifest) throw new DemoError(404, "ASSESSMENT_UNAVAILABLE");
+    create,
+    createRecoverable(assessmentId: string, owner: string, accessKey: string, token: string) {
+      if (!isDemoCreationToken(token)) throw new DemoError(400, "INVALID_CREATION_TOKEN");
       prune();
-      if (entries.size >= capacity || [...entries.values()].filter(value => value.owner === owner).length >= perOwner) {
-        throw new DemoError(503, "DEMO_CAPACITY_REACHED");
+      const hash = createHash("sha256").update(token).digest("hex");
+      const existingId = creations.get(hash);
+      if (existingId) {
+        const saved = entries.get(existingId)!;
+        if (saved.publicAttempt.assessmentId !== assessmentId) throw new DemoError(409, "DEMO_CREATION_CONFLICT");
+        const entry = find(existingId, saved.accessKey); // Recheck current canonical/rights eligibility.
+        return { attempt: structuredClone(entry.publicAttempt), owner: entry.owner, accessKey: entry.accessKey, replayed: true };
       }
-      const time = now();
-      const attempt: DemoAttempt = {
-        attemptId: id(), assessmentId, title: manifest.title, createdAt: new Date(time).toISOString(),
-        expiresAt: new Date(time + ttlMs).toISOString(), durationSeconds: manifest.durationSeconds,
-        status: "in-progress",
-        items: manifest.items.map(({ itemId, questionId, canonicalQuestionId, conceptId, prompt, options }) =>
-          ({ itemId, questionId, canonicalQuestionId, conceptId, prompt, options: [...options] })),
-      };
-      entries.set(attempt.attemptId, { owner, accessKey, definition: structuredClone(manifest), publicAttempt: attempt, expires: time + ttlMs });
-      return structuredClone(attempt);
+      // This synchronous section has no await: duplicate requests share one entry.
+      const attempt = create(assessmentId, owner, accessKey);
+      entries.get(attempt.attemptId)!.creationHash = hash;
+      creations.set(hash, attempt.attemptId);
+      return { attempt, owner, accessKey, replayed: false };
     },
     get(attemptId: string, accessKey: string | undefined): DemoAttempt | DemoResult {
       const entry = find(attemptId, accessKey);
@@ -115,5 +139,5 @@ export function exactKeys(value: Record<string, unknown>, keys: string[]) {
 
 // Explicitly process-local, bounded, expiring DEMO storage. Share across Next route chunks/HMR.
 // A restart, another worker or another instance cannot recover these attempts.
-const demoGlobal = globalThis as typeof globalThis & { __securityLearningDemoStoreV2?: ReturnType<typeof createDemoAttemptStore> };
-export const demoAttemptStore = demoGlobal.__securityLearningDemoStoreV2 ??= createDemoAttemptStore();
+const demoGlobal = globalThis as typeof globalThis & { __securityLearningDemoStoreV3?: ReturnType<typeof createDemoAttemptStore> };
+export const demoAttemptStore = demoGlobal.__securityLearningDemoStoreV3 ??= createDemoAttemptStore();

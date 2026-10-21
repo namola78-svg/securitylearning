@@ -62,12 +62,18 @@ describe("search-origin quiz failure and recovery", () => {
     await screen.findByRole("status");
     expect(JSON.parse(localStorage.getItem("security-learning-state")!).demoHistory).toHaveLength(1);
   });
-  it("does not invent an ID or automatically retry when creation committed but its response was lost", async () => {
+  it("does not invent an ID or automatically retry, and explicit retry recovers the original creation", async () => {
     const store = createDemoAttemptStore();
-    const orphan = store.create("quiz-q-2", "owner");
-    const expiry = orphan.expiresAt;
-    vi.mocked(fetch).mockRejectedValueOnce(new TypeError("creation response lost after commit"))
-      .mockImplementationOnce(async () => Response.json(store.create("quiz-q-2", "owner")))
+    let original!: ReturnType<typeof store.create>;
+    let key = "";
+    vi.mocked(fetch).mockImplementationOnce(async (_url, options) => {
+      key = new Headers(options!.headers).get("X-Demo-Creation-Token")!;
+      original = store.createRecoverable("quiz-q-2", "owner", "owner", key).attempt;
+      throw new TypeError("creation response lost after commit");
+    }).mockImplementationOnce(async (_url, options) => {
+      expect(new Headers(options!.headers).get("X-Demo-Creation-Token")).toBe(key);
+      return Response.json(store.createRecoverable("quiz-q-2", "owner", "unused", key).attempt);
+    })
       .mockImplementationOnce(async (url, options) => Response.json(store.submit(String(url).split("/").at(-2)!, "owner", JSON.parse(options!.body as string))));
     quiz(); await screen.findByRole("alert");
     expect(fetch).toHaveBeenCalledTimes(1);
@@ -76,8 +82,9 @@ describe("search-origin quiz failure and recovery", () => {
     fireEvent.click(screen.getByRole("button", { name: "답안 제출" }));
     await screen.findByRole("status");
     expect(vi.mocked(fetch).mock.calls.map(([, options]) => options?.method)).toEqual(["POST", "POST", "POST"]);
-    expect(store.get(orphan.attemptId, "owner")).toEqual(orphan);
-    expect(store.get(orphan.attemptId, "owner").expiresAt).toBe(expiry);
+    const saved = store.get(original.attemptId, "owner");
+    expect(saved.status).toBe("submitted");
+    expect(saved.expiresAt).toBe(original.expiresAt);
     expect(JSON.parse(localStorage.getItem("security-learning-state")!).demoHistory).toHaveLength(1);
   });
   it("preserves search context on explicit conflict recovery without an automatic resubmit", async () => {

@@ -1,4 +1,5 @@
 import type { DemoAnswer, DemoAttempt, DemoResult } from "./demo-assessment";
+import { DEMO_CREATION_HEADER, isDemoCreationToken, type DemoCreation } from "./demo-creation";
 
 const root = "/api/demo/assessments/attempts";
 class DemoHttpError extends Error {
@@ -7,7 +8,7 @@ class DemoHttpError extends Error {
 export class DemoCapacityError extends DemoHttpError {
   constructor() { super(503, "새 데모를 만들 수 있는 한도에 도달했습니다. 기존 시도나 최근 제출 기록을 확인해 주세요."); }
 }
-export async function demoRequest<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+export async function demoRequest<T>(path: string, body?: unknown, signal?: AbortSignal, creationToken?: string): Promise<T> {
   const controller = new AbortController();
   const abort = () => controller.abort();
   if (signal?.aborted) abort();
@@ -16,13 +17,14 @@ export async function demoRequest<T>(path: string, body?: unknown, signal?: Abor
   try {
     const response = await fetch(`${root}${path}`, {
       method: body === undefined ? "GET" : "POST", credentials: "same-origin", cache: "no-store", signal: controller.signal,
-      ...(body === undefined ? {} : { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+      ...(body === undefined ? {} : { headers: { "Content-Type": "application/json", ...(creationToken ? { [DEMO_CREATION_HEADER]: creationToken } : {}) }, body: JSON.stringify(body) }),
     });
     if (!response.ok) {
       if (path === "" && body !== undefined && response.status === 503 && response.headers.get("X-Demo-Error") === "DEMO_CAPACITY_REACHED") {
         throw new DemoCapacityError();
       }
       if (response.status === 404) throw new DemoHttpError(404, "이 데모 시도를 찾을 수 없습니다. 만료되었거나 서버가 재시작됐을 수 있습니다. 새 데모를 시작해 주세요.");
+      if (path === "" && response.status === 409 && response.headers.get("X-Demo-Error") === "DEMO_CREATION_CONFLICT") throw new DemoHttpError(409, "같은 복구 요청에 다른 데모가 지정됐습니다. 새 데모를 선택해 주세요.");
       if (response.status === 409) throw new DemoHttpError(409, "이미 제출된 시도입니다. 저장된 결과를 다시 조회해 주세요.");
       if (response.status === 503) throw new DemoHttpError(503, "데모 저장소를 사용할 수 없습니다. 잠시 후 새 데모를 시작해 주세요.");
       throw new DemoHttpError(response.status, "데모 요청을 처리하지 못했습니다. 답안은 유지됩니다. 다시 시도해 주세요.");
@@ -30,7 +32,9 @@ export async function demoRequest<T>(path: string, body?: unknown, signal?: Abor
     return await response.json() as T;
   } catch (error) {
     if (error instanceof DemoHttpError || signal?.aborted) throw error;
-    throw new Error("서버 응답을 확인하지 못했습니다. 답안은 유지됩니다. 연결을 확인한 뒤 다시 시도해 주세요.");
+    throw new Error(creationToken
+      ? "생성 응답을 확인하지 못했습니다. 이 화면에서 다시 시도하면 같은 데모를 확인합니다. 새로고침하면 복구 정보가 사라집니다."
+      : "서버 응답을 확인하지 못했습니다. 답안은 유지됩니다. 연결을 확인한 뒤 다시 시도해 주세요.");
   } finally {
     clearTimeout(timeout);
     signal?.removeEventListener("abort", abort);
@@ -38,7 +42,10 @@ export async function demoRequest<T>(path: string, body?: unknown, signal?: Abor
     controller.abort();
   }
 }
-export const startDemoAttempt = (assessmentId: string) => demoRequest<DemoAttempt>("", { assessmentId });
+export function startDemoAttempt(assessmentId: string, creation?: DemoCreation) {
+  if (creation && (creation.assessmentId !== assessmentId || !isDemoCreationToken(creation.token))) throw new Error("생성 복구 요청이 선택한 데모와 일치하지 않습니다.");
+  return demoRequest<DemoAttempt>("", { assessmentId }, undefined, creation?.token);
+}
 export const readDemoAttempt = (attemptId: string, signal?: AbortSignal) => demoRequest<DemoAttempt | DemoResult>(`/${encodeURIComponent(attemptId)}`, undefined, signal);
 export async function submitDemoAttempt(attempt: DemoAttempt, answers: DemoAnswer[]): Promise<DemoResult> {
   try {

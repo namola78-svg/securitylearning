@@ -11,6 +11,7 @@ import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
 import { activeDemoId, DemoCapacityError, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoMarks, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoMarks, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { withSearchReturn } from "@/lib/search-navigation";
 import { saveDemoResult } from "@/lib/learning-state";
+import { newDemoCreation, type DemoCreation } from "@/lib/demo-creation";
 
 const exams = listExams();
 export function ExamSession({ canonicalQuestions, searchHref }: { canonicalQuestions: readonly Question[]; searchHref?: string }) {
@@ -34,6 +35,7 @@ export function ExamSession({ canonicalQuestions, searchHref }: { canonicalQuest
   const [marksSaved, setMarksSaved] = useState(true);
   const checkId = useId();
   const submitting = useRef(false);
+  const creation = useRef<DemoCreation | null>(null);
   const attemptedTimeout = useRef<string | null>(null);
   const leaveNotice = useRef<HTMLElement | null>(null);
   const leaveTrigger = useRef<HTMLButtonElement | null>(null);
@@ -107,10 +109,12 @@ export function ExamSession({ canonicalQuestions, searchHref }: { canonicalQuest
     if (!selected || busy) return;
     setBusy(true); setError(""); setCapacityReached(false);
     try {
-      const created = await startDemoAttempt(selected.id);
+      if (creation.current?.assessmentId !== selected.id) creation.current = newDemoCreation(selected.id);
+      const created = await startDemoAttempt(selected.id, creation.current);
       if (created.items.some(item => !canonicalQuestions.some(question => question.id === item.canonicalQuestionId))) {
         throw new Error("검증된 합성 문항 집합과 데모 구성이 일치하지 않습니다.");
       }
+      creation.current = null;
       const old = activeDemoId(); if (old) forgetDemo(old);
       rememberDemo(created.attemptId); setAnswers({}); setIndex(0); setChecking(false); setConfirming(false); setDraftSaved(true); setMarks([]); setMarksSaved(true); setRecoveryError(""); setAttempt(created);
     } catch (cause) { setCapacityReached(cause instanceof DemoCapacityError); setError(cause instanceof Error ? cause.message : "데모를 시작하지 못했습니다."); }

@@ -14,8 +14,10 @@ const root = "/api/demo/assessments/attempts";
 const source = await readFile(new URL("../lib/demo-assessment-client.ts", import.meta.url), "utf8");
 // Execute the actual client module in Chromium, erasing only TypeScript types.
 const javascript = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
+const creationSource = await readFile(new URL("../lib/demo-creation.ts", import.meta.url), "utf8");
+const creationJavaScript = ts.transpileModule(creationSource, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
 const output = new URL(`../test-results/assessment-client-lifecycle-browser/${process.env.BROWSER_MODE ?? "production"}/`, import.meta.url);
-const evidence = { clientSourceSha256: createHash("sha256").update(source).digest("hex"), executedJavaScriptSha256: createHash("sha256").update(javascript).digest("hex"), typescript: ts.version, fakeClock: false, cases: [] };
+const evidence = { clientSourceSha256: createHash("sha256").update(source).digest("hex"), executedJavaScriptSha256: createHash("sha256").update(javascript).digest("hex"), creationSourceSha256: createHash("sha256").update(creationSource).digest("hex"), executedCreationJavaScriptSha256: createHash("sha256").update(creationJavaScript).digest("hex"), typescript: ts.version, fakeClock: false, cases: [] };
 const browser = await chromium.launch({ headless: true, args: ["--no-zygote", "--disable-gpu"], ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
 console.log(`BROWSER_VERSION ${browser.version()}`);
 
@@ -36,6 +38,7 @@ async function faultProxy() {
   const server = createServer((req, res) => {
     if (req.url === "/client-fixture.html") { res.writeHead(200, { "content-type": "text/html", "cache-control": "no-store" }); res.end("<!doctype html><title>Client lifecycle fixture</title>"); return; }
     if (req.url === "/actual-demo-client.mjs") { res.writeHead(200, { "content-type": "text/javascript", "cache-control": "no-store" }); res.end(javascript); return; }
+    if (req.url === "/demo-creation") { res.writeHead(200, { "content-type": "text/javascript", "cache-control": "no-store" }); res.end(creationJavaScript); return; }
     if (!/^\/api\/demo\/assessments\/attempts(?:\/[0-9a-f-]{36}(?:\/submit)?)?$/.test(req.url) || !["GET", "POST"].includes(req.method)) { res.writeHead(404); res.end(); return; }
     if (req.method === "POST" && req.headers.origin !== origin) { res.writeHead(403); res.end(); return; }
     metrics.requests.push({ method: req.method, path: req.url });

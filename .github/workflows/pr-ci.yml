@@ -204,6 +204,20 @@ jobs:
           BROWSER_MODE: development
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Production creation-response recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs creation-recovery
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development creation-response recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs creation-recovery
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
       - name: Production synthetic assessment flow (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: npm run test:assessment-browser
@@ -351,6 +365,15 @@ jobs:
         with:
           name: search-quiz-recovery-${{ github.event.pull_request.head.sha }}
           path: web/test-results/search-quiz-recovery-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain creation-response recovery evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: creation-recovery-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/creation-recovery-browser/
           retention-days: 7
           if-no-files-found: warn
 
