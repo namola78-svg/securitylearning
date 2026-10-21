@@ -27,10 +27,40 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/archive-pr10-ci-evidence.py
       - name: Retain verified original ZIPs, logs and source snapshots
+        id: evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: pr10-ci60-ci62-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: ci-evidence-archive/
+          include-hidden-files: true
           retention-days: 90
           if-no-files-found: error
+      - name: Verify uploaded archive against its complete file manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE_ARTIFACT_ID: ${{ steps.evidence.outputs.artifact-id }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, importlib.util, io, json, os, zipfile
+          spec = importlib.util.spec_from_file_location('evidence_archiver', 'scripts/archive-pr10-ci-evidence.py')
+          archiver = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(archiver)
+          raw = archiver.fetch('/actions/artifacts/' + os.environ['ARCHIVE_ARTIFACT_ID'] + '/zip')
+          with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+              assert archive.testzip() is None, 'uploaded ZIP CRC failed'
+              names = set(archive.namelist())
+              covered = set()
+              for line in archive.read('SHA256SUMS').decode().splitlines():
+                  digest, name = line.split('  ', 1)
+                  assert name not in covered, 'duplicate manifest path'
+                  assert name in names, 'uploaded archive omitted manifest file: ' + name
+                  assert hashlib.sha256(archive.read(name)).hexdigest() == digest, 'uploaded file hash mismatch: ' + name
+                  covered.add(name)
+              assert covered == names - {'SHA256SUMS'}, 'uploaded file inventory differs from manifest'
+              assert 'ci-60/sources/.github/workflows/pr-ci.yml' in names
+              assert 'ci-62/sources/.github/workflows/pr-ci.yml' in names
+              index = json.loads(archive.read('INDEX.json'))
+              assert index['status'] == 'COMPLETE' and index['originalZipCount'] == 30
+          print('UPLOADED_ARCHIVE_VERIFIED: all manifest files, both workflow sources and 30 original ZIPs retained')
+          PY
