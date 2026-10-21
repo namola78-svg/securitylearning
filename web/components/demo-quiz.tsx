@@ -5,13 +5,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { DemoCapacityNotice } from "@/components/demo-capacity-notice";
 import type { Question } from "@/lib/canonical/adapter";
+import { withSearchReturn } from "@/lib/search-navigation";
 import { listQuizQuestions } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
 import { DemoCapacityError, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { saveDemoResult } from "@/lib/learning-state";
 
 const questions = listQuizQuestions();
-export function QuizSession({ canonicalQuestions, initialQuestionId = questions[0].id }: { canonicalQuestions: readonly Question[]; initialQuestionId?: string }) {
+export function QuizSession({ canonicalQuestions, initialQuestionId = questions[0].id, searchHref }: { canonicalQuestions: readonly Question[]; initialQuestionId?: string; searchHref?: string }) {
   const [index, setIndex] = useState(() => Math.max(0, questions.findIndex(question => question.id === initialQuestionId)));
   const [choice, setChoice] = useState<number | null>(null);
   const [attempt, setAttempt] = useState<DemoAttempt | null>(null);
@@ -62,7 +63,7 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
       <strong>{reviewed.outcome === "correct" ? "정답이에요" : "다시 살펴볼까요?"}</strong><p>{reviewed.explanation}</p>
     </div>}
     <div className="row-actions">{!result ? <Button onClick={submit} disabled={choice === null || busy}>{busy ? "서버 채점 중…" : "답안 제출"}</Button> : <Button onClick={next}>다음 문제</Button>}
-      <Link className="text-link" href={`/concepts/${question.conceptId}`}>관련 개념 보기</Link>
+      <Link className="text-link" href={withSearchReturn(`/concepts/${question.conceptId}`, searchHref)}>관련 개념 보기</Link>
       {result && <Link className="text-link" href={`/exams/results/${result.attemptId}`}>제출 결과 보기</Link>}
     </div>
   </div>;

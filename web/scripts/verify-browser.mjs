@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
@@ -61,7 +62,7 @@ try {
       heroChecks.push({ width, ...text, background: colors.background, gradient: colors.gradient, overlayAlpha,
         solidRatio: contrast(rgb(text.color), background), gradientEndpointRatio: contrast(rgb(text.color), tinted) });
     }
-    if (width === 320 || width === 1440) await page.locator(".hero-card").screenshot({ path: new URL(`hero-${width}.png`, output).pathname });
+    if (width === 320 || width === 1440) await page.locator(".hero-card").screenshot({ path: fileURLToPath(new URL(`hero-${width}.png`, output)) });
   }
   await writeFile(new URL("hero-contrast.json", output), JSON.stringify({ threshold: 4.5, scope: "computed opaque text against declared hero surface and white-gradient endpoint; decorative illustration assessed visually", checks: heroChecks }, null, 2));
   for (const check of heroChecks) assert.ok(Math.min(check.solidRatio, check.gradientEndpointRatio) >= 4.5,

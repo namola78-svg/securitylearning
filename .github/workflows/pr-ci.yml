@@ -176,6 +176,20 @@ jobs:
           BROWSER_MODE: production
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Production course and concept search (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:search-browser
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development course and concept search (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:search-browser
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
       - name: Production synthetic assessment flow (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: npm run test:assessment-browser
@@ -304,5 +318,14 @@ jobs:
         with:
           name: locale-browser-${{ github.event.pull_request.head.sha }}
           path: web/test-results/locale-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain course and concept search evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: learning-search-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/learning-search-browser/
           retention-days: 7
           if-no-files-found: warn

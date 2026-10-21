@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -45,7 +46,7 @@ async function verifyNotice(page, file) {
     await page.setViewportSize({ width, height: 900 });
     assert.ok(await page.evaluate(() => window.document.documentElement.scrollWidth <= window.innerWidth), `capacity notice fits ${width}px`);
   }
-  await page.setViewportSize({ width: 375, height: 900 }); await notice.screenshot({ path: new URL(file, screenshots).pathname });
+  await page.setViewportSize({ width: 375, height: 900 }); await notice.screenshot({ path: fileURLToPath(new URL(file, screenshots)) });
   return notice;
 }
 async function storage(page, exam) {
@@ -57,13 +58,17 @@ try {
   {
     const { context, page, exam, result, errors, requests } = await session();
     try {
-      await page.goto(`${base.origin}/quiz`); const saved = await storage(page, exam);
+      const searchHref = "/search?q=%EA%B6%8C%ED%95%9C&course=security-engineer";
+      await page.goto(`${base.origin}/quiz?question=q-1&search=${encodeURIComponent(searchHref)}`); const saved = await storage(page, exam);
       await page.getByRole("radio").nth(0).check();
       const refused = page.waitForResponse(response => response.url() === `${base.origin}${api}`);
       await page.getByRole("button", { name: "답안 제출", exact: true }).click();
       const response = await refused; assert.equal(response.status(), 503); assert.equal(response.headers()["x-demo-error"], "DEMO_CAPACITY_REACHED");
       const notice = await verifyNotice(page, "quiz-capacity-375.png");
       await expect(page.getByRole("radio").nth(0)).toBeChecked();
+      await expect(page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", searchHref);
+      const conceptHref = await page.getByRole("link", { name: "관련 개념 보기", exact: true }).getAttribute("href");
+      assert.equal(new URL(conceptHref, base).searchParams.get("search"), searchHref);
       await expect(page.getByRole("button", { name: "새 문항 시도", exact: true })).toHaveCount(0);
       await expect(notice.getByRole("link", { name: "저장된 시도 확인", exact: true })).toHaveAttribute("href", "/exams");
       assert.equal(requests.length, 1); assert.equal(requests[0].method, "POST");

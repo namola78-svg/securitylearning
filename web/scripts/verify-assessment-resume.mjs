@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { mkdir } from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -43,7 +44,7 @@ try {
       }
       await page.setViewportSize({ width: 375, height: 900 });
       await notice.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-      await notice.screenshot({ path: new URL("retry-lookup-375.png", screenshots).pathname });
+      await notice.screenshot({ path: fileURLToPath(new URL("retry-lookup-375.png", screenshots)) });
       offline = false;
       const resumed = page.waitForResponse(response => response.url() === `${base}${api}/${attempt.attemptId}`);
       await retry.focus(); await page.keyboard.press("Enter"); assert.equal((await resumed).status(), 200);
@@ -87,7 +88,7 @@ try {
       assert.deepEqual(requests, ["GET", "GET"]); assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), null);
       assert.equal(await page.evaluate(id => sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`), attempt.attemptId), saved);
       const intact = await owner.request.get(`${base}${api}/${attempt.attemptId}`); assert.equal(intact.status(), 200); assert.equal((await intact.json()).status, "in-progress");
-      await page.screenshot({ path: new URL("unowned-retry-375.png", screenshots).pathname });
+      await page.screenshot({ path: fileURLToPath(new URL("unowned-retry-375.png", screenshots)) });
       assert.deepEqual(errors, []);
       console.log("PASS copied active ID/draft still receives 404 on repeated lookup, with no local reconstruction, grading, history write or effect on the owner's in-progress attempt");
     } finally { await owner.close(); await stranger.close(); }
@@ -130,7 +131,7 @@ try {
       }
       await page.setViewportSize({ width: 375, height: 900 });
       await page.locator(".quiz-panel").evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-      await page.screenshot({ path: new URL("restored-position-375.png", screenshots).pathname });
+      await page.screenshot({ path: fileURLToPath(new URL("restored-position-375.png", screenshots)) });
       await page.getByRole("button", { name: "답안 점검", exact: true }).click();
       await page.getByRole("button", { name: "7번 문제 보기 · 미응답", exact: true }).click();
       await page.reload(); await page.getByText("문제 7 / 8", { exact: true }).waitFor();
@@ -181,7 +182,7 @@ try {
       }
       await page.setViewportSize({ width: 375, height: 900 });
       await notice.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-      await page.screenshot({ path: new URL("leave-confirmation-375.png", screenshots).pathname });
+      await page.screenshot({ path: fileURLToPath(new URL("leave-confirmation-375.png", screenshots)) });
       await notice.focus(); await page.keyboard.press("Tab");
       await expect(notice.getByRole("button", { name: "계속 풀기", exact: true })).toBeFocused(); await page.keyboard.press("Enter");
       await expect(leave).toBeFocused(); await expect(notice).toHaveCount(0);
@@ -259,7 +260,7 @@ try {
       }
       await page.setViewportSize({ width: 375, height: 900 });
       await notice.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-      await notice.screenshot({ path: new URL("submit-confirmation-375.png", screenshots).pathname });
+      await notice.screenshot({ path: fileURLToPath(new URL("submit-confirmation-375.png", screenshots)) });
       await notice.focus(); await page.keyboard.press("Tab");
       await expect(notice.getByRole("button", { name: "답안 다시 확인", exact: true })).toBeFocused(); await page.keyboard.press("Enter");
       await expect(last).toBeFocused(); await expect(notice).toHaveCount(0);
@@ -318,8 +319,8 @@ try {
         await page.evaluate(() => document.fonts.ready);
         // Flush mocked animation frames after the timer disables the controls.
         await page.clock.runFor(100);
-        await notice.screenshot({ path: new URL("submit-confirmation-timer-375.png", screenshots).pathname, animations: "disabled" });
-        await page.screenshot({ path: new URL("submit-confirmation-timer-page-375.png", screenshots).pathname, animations: "disabled" });
+        await notice.screenshot({ path: fileURLToPath(new URL("submit-confirmation-timer-375.png", screenshots)), animations: "disabled" });
+        await page.screenshot({ path: fileURLToPath(new URL("submit-confirmation-timer-page-375.png", screenshots)), animations: "disabled" });
       } finally { release(); }
       await page.waitForURL(`**/exams/results/${attempt.attemptId}`); await page.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
       const result = await context.request.get(`${base}${api}/${attempt.attemptId}`); assert.equal(result.status(), 200);
@@ -360,7 +361,7 @@ try {
       }
       await page.setViewportSize({ width: 375, height: 900 });
       await notice.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-      await notice.screenshot({ path: new URL("submit-review-actions-375.png", screenshots).pathname });
+      await notice.screenshot({ path: fileURLToPath(new URL("submit-review-actions-375.png", screenshots)) });
       await unfilled.focus(); await page.keyboard.press("Enter");
       const title = page.locator(".question-title");
       await page.getByText("문제 6 / 8", { exact: true }).waitFor(); await expect(title).toBeFocused(); await expect(notice).toHaveCount(0);
@@ -375,7 +376,7 @@ try {
       assert.deepEqual(await page.evaluate(id => ({ draft: sessionStorage.getItem(`securitylearning-demo-answers-v1:${id}`), marks: sessionStorage.getItem(`securitylearning-demo-marks-v1:${id}`) }), attempt.attemptId), saved);
       assert.equal(posts.length, 1); assert.equal(await page.evaluate(() => localStorage.getItem("security-learning-state")), null);
       assert.deepEqual((await new AxeBuilder({ page }).include(".quiz-panel").analyze()).violations, []);
-      await page.screenshot({ path: new URL("submit-review-return-375.png", screenshots).pathname });
+      await page.screenshot({ path: fileURLToPath(new URL("submit-review-return-375.png", screenshots)) });
       for (let number = 6; number <= 8; number++) {
         await page.getByRole("button", { name: `${number}번 문제로 이동`, exact: true }).click(); await page.getByRole("radio").nth(0).check();
       }

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { mkdir } from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -45,7 +46,7 @@ try {
   await page.setViewportSize({ width: 375, height: 900 });
   assert.deepEqual((await new AxeBuilder({ page }).include('section[aria-labelledby="demo-history-title"]').analyze()).violations, []);
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await history.screenshot({ path: new URL("recent-records-375.png", screenshots).pathname });
+  await history.screenshot({ path: fileURLToPath(new URL("recent-records-375.png", screenshots)) });
   await history.getByRole("link", { name: "접근 통제 미니 모의고사 서버 결과 다시 확인" }).focus();
   await page.keyboard.press("Enter");
   await page.waitForURL(`**/exams/results/${exam.attemptId}`);
@@ -80,7 +81,7 @@ try {
     const retry = outsider.waitForResponse(response => response.url().endsWith(`${api}/${quiz.attemptId}`));
     await outsider.getByRole("button", { name: "다시 조회" }).click(); assert.equal((await retry).status(), 404);
     assert.deepEqual(requests, ["GET", "GET"], "reopening/retrying never creates or resubmits an attempt");
-    await outsider.screenshot({ path: new URL("unowned-history-375.png", screenshots).pathname, fullPage: true });
+    await outsider.screenshot({ path: fileURLToPath(new URL("unowned-history-375.png", screenshots)), fullPage: true });
     console.log("PASS copied local history and forged scores cannot authorize a result; failed lookup/retry stays 404 without grading or cached-answer fallback");
   } finally { await stranger.close(); }
 } finally { await context?.close(); await browser.close(); }

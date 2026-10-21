@@ -78,6 +78,53 @@ CI also repeats HTTP and JavaScript-disabled locale recovery in Development mode
 
 Browser JSON reports, logs and screenshots are written beneath `web/test-results/`. CI retains browser artifacts for seven days with source identifiers/hashes. Local source manifests may be narrower outside a Git checkout; use the CI report for submitted-source evidence. A browser installation/launch failure alone does not establish an application defect; inspect the failing phase and assertion.
 
+## Course and concept search
+
+Use the header's **과정·개념 검색** link (shortened to **검색** on narrow screens) or open `/search`. The native GET form combines `q` with an optional `course` selector, preserves both in the URL, and works without JavaScript. Submit an empty query to browse all eligible materials; reset clears the query and selected course.
+
+The shared loading fallback is scoped to the interactive quiz/exam routes. Search and course/concept reading wait for complete server HTML instead of inheriting a streamed fallback that needs JavaScript to reveal the result. Locale negotiation and validation gates remain unchanged.
+
+The index includes only existing validated programme names/descriptions and concept titles/definitions, with their canonical IDs and programme names. Whitespace-delimited terms must all match; compatibility-width characters and Latin case are normalized. Catalogue ordering is retained. It does not index questions, explanations, grading keys or browser learning records. Unknown/repeated selectors and queries longer than 100 characters show a recoverable error without silently broadening results; a valid query with no matches offers a return to all materials. These are HTTP 200 search-page states, not new locale status policies. Canonical adapter failure displays no search results or raw-data fallback.
+
+```sh
+npm test -- --run tests/learning-search.test.ts
+npm run test:search-browser
+```
+
+The browser runner requires the existing Production build and a compatible Chromium, owns a loopback server, and retains search-specific logs, screenshots and source hashes. Checks cover keyboard discovery, definition matching, combined scope, URL/reload/navigation/reset, 320/375/768/1440px layouts, Axe, invalid/literal-markup inputs and a JavaScript-disabled search/detail flow. CI runs it with existing minimal permissions and seven-day artifact retention. No dependency, database, grading, ownership, publication or deployment change is introduced.
+
+Search integration follow-up: the same browser suite now runs in Production and Development. It checks back/forward restoration after a result/detail visit and a dirty-field reset. Four native cases cover 400/406 followed by ko/en selection: the existing locale policy returns to `/search` with 303, intentionally discards query/filter parameters, and then allows a fresh search without a locale loop. No return-path policy or application behavior was changed for these cases. Mode-separated `locale-recovery.json` records the four outcomes with the existing browser evidence.
+
+## Search to concept quiz
+
+Search for a concept, open its lesson, and choose **합성 퀴즈 풀기** under **이 개념 퀴즈**. The link selects that concept's existing synthetic question at `/quiz?question=…`; simply viewing or following the link does not create an attempt or submit an answer. Answer and submit through the existing server grading flow. The quiz's related-concept link returns to the same lesson.
+
+Only matching public fixture/canonical question identities, concept IDs, programme IDs, prompts and choice order qualify. Five concepts currently have a question; the other four show an explicit unavailable notice without a default/related-question fallback. No new question, grading key, storage, dependency, database or publication approval is added. The search index still excludes question and answer text. CI's existing search runner exercises this flow in both modes, including keyboard, responsive/Axe, an absent question, and a native lesson link.
+
+```sh
+npm test -- --run tests/concept-quiz.test.ts
+npm run test:search-browser
+```
+
+## Returning to search results
+
+Opening a course or concept from search carries the displayed query and selected programme in a URL-only context. **검색 결과로 돌아가기** is available on the course, concept and quiz pages, including after grading. The context also follows course-to-concept, related/prerequisite concepts, concept-to-quiz and quiz-to-concept links, and survives reload or a copied URL. Returning restores the normal search form and results; reset starts a new empty search context. Tabs keep independent conditions without cookies or local/session storage.
+
+The server accepts only a bounded `/search` destination with one `q` and one available `course`, applies the existing raw/NFKC 100-character query limit, and rebuilds a fixed local path. Foreign or non-search destinations, fragments, control characters, nested/unrecognized parameters, repeated selectors and unknown courses do not create a return link or get forwarded. Direct course/concept/quiz entry keeps its existing behavior without claiming a search origin. The context is navigation convenience and cannot authorize content, attempts or grading.
+
+Native course/concept links preserve and restore filters with JavaScript disabled. Quizzes retain their existing interactive requirements. Existing locale error recovery still deliberately drops query parameters; this change does not alter `/locale` or that exceptional recovery policy.
+
+```sh
+npm test -- --run tests/search-navigation.test.ts
+npm run test:search-browser
+```
+
+The existing browser runner checks actual grading followed by concept and direct quiz return, reset/tab isolation, direct/forged entry, and native course/concept return in both Production and Development.
+
+The search branch integrates manual exam confirmation from assessment commit `7c28fc65fc7723aae67f942291ae062879cea0b6` onto search commit `d305f4744a2aace488640a5c2ebbfb223126cfdc`. Its additional same-tab browser group moves from searched concept/quiz to an exam, cancels submission with focus restored, grades the original quiz and returns to the exact search filters, then restores and explicitly submits the unchanged owned exam. This checks coexistence of search navigation, quiz grading and exam draft/mark/position state without adding search context to exams.
+
+Historical Actions runs #51 (search) and #53 (assessment) cover their own source trees. Integration checks and CI must identify the new combined tree separately; those earlier successes do not validate this integration by themselves.
+
 ## Manual learning-flow check
 
 1. Open `/exams`, select a synthetic practice exam and start it. Choose some answers and leave others unanswered.

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { mkdir } from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -41,7 +42,7 @@ try {
   await expect(page.getByRole("button", { name: "다음 문항", exact: true })).toBeDisabled();
   await expect(page.getByRole("link", { name: "새 시도로 다시 풀기" })).toHaveAttribute("href", "/quiz?question=q-1");
   assert.deepEqual((await new AxeBuilder({ page }).include(".narrow-column").analyze()).violations, []);
-  await page.getByRole("region", { name: "문항별 복습" }).screenshot({ path: new URL("review-filters-375.png", screenshots).pathname });
+  await page.getByRole("region", { name: "문항별 복습" }).screenshot({ path: fileURLToPath(new URL("review-filters-375.png", screenshots)) });
   await page.getByRole("button", { name: "미응답 5문항", exact: true }).click();
   await expect(page.getByText("문제 3 / 8 · 미응답", { exact: true })).toBeVisible();
   await expect(page.getByText("선택한 답: 미응답", { exact: true })).toBeVisible();
@@ -80,7 +81,7 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `empty review filter must fit ${width}px`);
   }
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.screenshot({ path: new URL("empty-review-375.png", screenshots).pathname, fullPage: true });
+  await page.screenshot({ path: fileURLToPath(new URL("empty-review-375.png", screenshots)), fullPage: true });
   await page.getByRole("button", { name: "미응답 0문항", exact: true }).click();
   await expect(page.getByText("미응답 문항이 없습니다.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "전체 문항 보기", exact: true }).click();
@@ -98,7 +99,7 @@ try {
     await page.setViewportSize({ width, height: 900 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `result review must fit ${width}px`);
   }
-  await page.screenshot({ path: new URL("review-all-1440.png", screenshots).pathname, fullPage: true });
+  await page.screenshot({ path: fileURLToPath(new URL("review-all-1440.png", screenshots)), fullPage: true });
   assert.deepEqual(errors, []);
   console.log("PASS empty incorrect/unanswered filters recover to the full list; results retain independent review positions, with keyboard, responsive and Axe checks");
   }
@@ -165,7 +166,7 @@ try {
     }
     await page.setViewportSize({ width: 375, height: 900 });
     await page.locator(".quiz-panel").evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-    await page.screenshot({ path: new URL("resumed-review-375.png", screenshots).pathname });
+    await page.screenshot({ path: fileURLToPath(new URL("resumed-review-375.png", screenshots)) });
     const unchanged = await context.request.get(`${base}${api}/${attempt.attemptId}`);
     assert.equal(unchanged.status(), 200); assert.deepEqual(await unchanged.json(), original); assert.deepEqual(errors, []);
     console.log("PASS owned review resumes its incorrect filter and distinct repeated item after concept return/reload; pending/unowned reads expose no cached result, denied storage keeps controls usable, and server answers/history remain unchanged with keyboard/responsive/Axe checks");
@@ -213,7 +214,7 @@ try {
             }
             await page.setViewportSize({ width: 375, height: 900 });
             await panel.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-            await panel.screenshot({ path: new URL("pending-result-retry-375.png", screenshots).pathname });
+            await panel.screenshot({ path: fileURLToPath(new URL("pending-result-retry-375.png", screenshots)) });
           }
           release();
           if (owner) {

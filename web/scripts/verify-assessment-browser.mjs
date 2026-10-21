@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -95,7 +96,7 @@ try {
   await mkdir(screenshots, { recursive: true });
   for (const width of [320, 375, 1440]) {
     await page.setViewportSize({ width, height: 900 }); await checkLayout();
-    await page.screenshot({ path: new URL(`result-${width}.png`, screenshots).pathname, fullPage: true });
+    await page.screenshot({ path: fileURLToPath(new URL(`result-${width}.png`, screenshots)), fullPage: true });
   }
   const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   assert.deepEqual(axe.violations.map(item => ({ id: item.id, impact: item.impact, nodes: item.nodes.map(node => node.target) })), []);
@@ -150,7 +151,7 @@ try {
   await page.reload();
   await page.locator(".review-concept").first().getByRole("heading", { name: "관계형 데이터 모델" }).waitFor();
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.screenshot({ path: new URL("review-priority-375.png", screenshots).pathname, fullPage: true });
+  await page.screenshot({ path: fileURLToPath(new URL("review-priority-375.png", screenshots)), fullPage: true });
   console.log("PASS server-graded late-catalogue wrong concept precedes unreviewed concepts within the five-item review queue after reload");
 
   await page.goto(`${base}/`);
@@ -161,7 +162,7 @@ try {
   assert.equal(await page.locator(".review-row").count(), 1);
   assert.equal(await page.locator(".review-row").getAttribute("href"), "/concepts/relational-data-model");
   assert.equal(await page.getByText("이번 주 학습", { exact: true }).count(), 0);
-  await page.screenshot({ path: new URL("dashboard-wrong-375.png", screenshots).pathname, fullPage: true });
+  await page.screenshot({ path: fileURLToPath(new URL("dashboard-wrong-375.png", screenshots)), fullPage: true });
 
   await page.goto(`${base}/wrong-answers`);
   const wrongCard = page.locator(".wrong-card").filter({ has: page.getByRole("heading", { name: "관계형 데이터 모델" }) });
@@ -181,7 +182,7 @@ try {
   await page.getByRole("status").filter({ hasText: "정답이에요" }).waitFor();
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("security-learning-state")).wrong), []);
   assert.deepEqual(await (await context.request.get(`${base}${root}/${reviewAttempt.attemptId}`)).json(), reviewResult);
-  await page.screenshot({ path: new URL("targeted-retry-375.png", screenshots).pathname, fullPage: true });
+  await page.screenshot({ path: fileURLToPath(new URL("targeted-retry-375.png", screenshots)), fullPage: true });
   // A client-side navigation to the default quiz clears the targeted question's result and selection.
   await page.locator('.mobile-nav a[href="/quiz"]').click();
   await page.getByText("문제 1 / 5", { exact: true }).waitFor();
@@ -202,7 +203,7 @@ try {
   await retainedReviewed.filter({ hasText: /^1\s*개$/ }).waitFor();
   assert.match(await retainedReviewed.innerText(), /^1\s*개$/);
   assert.match(await page.locator(".stat-card").filter({ has: page.getByText("제공 과정", { exact: true }) }).locator("strong").innerText(), /^7\s*개 과정$/);
-  await page.screenshot({ path: new URL("dashboard-cleared-375.png", screenshots).pathname, fullPage: true });
+  await page.screenshot({ path: fileURLToPath(new URL("dashboard-cleared-375.png", screenshots)), fullPage: true });
   console.log("PASS dashboard canonical local counts follow server results and correct retry, retain review flags and stay consistent after reload");
 
 

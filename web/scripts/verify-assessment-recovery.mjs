@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
@@ -44,7 +45,7 @@ try {
     assert.equal((await history(page)).length, 1);
     const stored = await (await context.request.get(`${base}${root}/${attempt.attemptId}`)).json();
     assert.deepEqual(stored, committed);
-    await page.screenshot({ path: new URL("recovered-result.png", screenshotDir).pathname, fullPage: true });
+    await page.screenshot({ path: fileURLToPath(new URL("recovered-result.png", screenshotDir)), fullPage: true });
     assert.deepEqual(errors, []); await context.close();
     console.log("PASS committed exam response loss recovers the unchanged owned result with one POST and one local history entry");
   }
@@ -60,7 +61,7 @@ try {
     assert.deepEqual(await history(page), []);
     const unsubmitted = await (await context.request.get(`${base}${root}/${attempt.attemptId}`)).json();
     assert.equal(unsubmitted.status, "in-progress"); assert.doesNotMatch(JSON.stringify(unsubmitted), /correctChoice|explanation/);
-    await page.screenshot({ path: new URL("uncommitted-error.png", screenshotDir).pathname, fullPage: true });
+    await page.screenshot({ path: fileURLToPath(new URL("uncommitted-error.png", screenshotDir)), fullPage: true });
     await page.unroute(`**${root}/*/submit`, intercept);
     await page.getByRole("button", { name: "시험 제출" }).click(); await page.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click();
     await page.waitForURL(`**/exams/results/${attempt.attemptId}`);

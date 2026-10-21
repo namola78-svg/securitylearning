@@ -57,7 +57,8 @@ describe("creation capacity error classification", () => {
 describe("capacity recovery actions", () => {
   it("keeps the quiz choice and offers fixed existing-attempt/history links without a submit or storage write", async () => {
     sessionStorage.setItem("unrelated-draft", "keep");
-    render(<QuizSession canonicalQuestions={questions()}/>);
+    const searchHref = "/search?q=권한&course=security-engineer";
+    render(<QuizSession canonicalQuestions={questions()} searchHref={searchHref}/>);
     fireEvent.click(screen.getAllByRole("radio")[0]);
     fireEvent.click(screen.getByRole("button", { name: "답안 제출" }));
     const notice = await screen.findByRole("region", { name: "새 데모를 잠시 시작할 수 없습니다" });
@@ -65,6 +66,7 @@ describe("capacity recovery actions", () => {
     expect(screen.getAllByRole("radio")[0]).toHaveProperty("checked", true);
     expect(screen.getByRole("link", { name: "저장된 시도 확인" }).getAttribute("href")).toBe("/exams");
     expect(screen.getByRole("link", { name: "최근 제출 기록 보기" }).getAttribute("href")).toBe("/exams#demo-history-title");
+    expect(new URL(screen.getByRole("link", { name: "관련 개념 보기" }).getAttribute("href")!, "https://example.test").searchParams.get("search")).toBe(searchHref);
     expect(screen.queryByRole("button", { name: "새 문항 시도" })).toBeNull();
     expect(fetch).toHaveBeenCalledOnce(); expect(vi.mocked(fetch).mock.calls[0][0]).toBe(root);
     expect(localStorage.getItem("security-learning-state")).toBeNull();

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
@@ -97,7 +98,7 @@ try {
     await copied.getByRole("button", { name: "시험 제출" }).click(); await copied.getByRole("button", { name: "제출하고 결과 보기", exact: true }).click(); assert.equal((await collision).status(), 409);
     await copied.getByRole("alert").filter({ hasText: "이미 제출된" }).waitFor();
     assert.ok(await copied.getByRole("radio").nth(0).isChecked());
-    await copied.screenshot({ path: new URL("copied-tab-conflict.png", screenshots).pathname, fullPage: true });
+    await copied.screenshot({ path: fileURLToPath(new URL("copied-tab-conflict.png", screenshots)), fullPage: true });
     await copied.getByRole("link", { name: "서버의 제출 결과 확인" }).click();
     await copied.waitForURL(`**/exams/results/${id}`); await copied.getByRole("heading", { name: "연습을 마쳤어요" }).waitFor();
     assert.match(await copied.locator(".result-options").innerText(), /업무 수행에 필요한 최소 수준의 권한만 부여한다 · 선택한 답 · 정답/);

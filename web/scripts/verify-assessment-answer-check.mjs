@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { mkdir } from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -52,7 +53,7 @@ try {
       }
       await page.setViewportSize({ width: 375, height: 900 });
       await panel.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-      await panel.screenshot({ path: new URL("answer-check-375.png", screenshots).pathname });
+      await panel.screenshot({ path: fileURLToPath(new URL("answer-check-375.png", screenshots)) });
       await page.reload(); await page.getByText("문제 6 / 8", { exact: true }).waitFor();
       for (const radio of await page.getByRole("radio").all()) await expect(radio).not.toBeChecked();
       await page.getByRole("button", { name: "1번 문제로 이동", exact: true }).click();
@@ -98,7 +99,7 @@ try {
       await expect(page.getByRole("region", { name: "제출 전 답안 점검" }).getByRole("button", { name: /번 문제 보기/ })).toHaveCount(5);
       assert.deepEqual((await new AxeBuilder({ page }).include(".quiz-panel").analyze()).violations, []);
       await page.getByRole("status").filter({ hasText: "새로고침하면 마지막 변경을 잃을 수 있습니다" }).evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-      await page.screenshot({ path: new URL("cleared-storage-warning-375.png", screenshots).pathname });
+      await page.screenshot({ path: fileURLToPath(new URL("cleared-storage-warning-375.png", screenshots)) });
       const timed = page.waitForResponse(response => response.url().endsWith(`/${attempt.attemptId}/submit`));
       await page.clock.fastForward(601_000);
       const response = await timed; assert.equal(response.status(), 200); const result = await response.json();
@@ -139,7 +140,7 @@ try {
       }
       await page.setViewportSize({ width: 375, height: 900 });
       await panel.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-      await panel.screenshot({ path: new URL("next-unanswered-375.png", screenshots).pathname });
+      await panel.screenshot({ path: fileURLToPath(new URL("next-unanswered-375.png", screenshots)) });
       await page.reload(); await page.getByText("문제 6 / 8", { exact: true }).waitFor();
       await page.getByRole("button", { name: "답안 점검", exact: true }).click();
       for (let number = 6; number <= 8; number++) {
@@ -203,8 +204,8 @@ try {
       }
       await page.setViewportSize({ width: 375, height: 900 });
       await panel.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
-      await panel.screenshot({ path: new URL("review-marks-375.png", screenshots).pathname });
-      await toggle.screenshot({ path: new URL("review-mark-toggle-375.png", screenshots).pathname });
+      await panel.screenshot({ path: fileURLToPath(new URL("review-marks-375.png", screenshots)) });
+      await toggle.screenshot({ path: fileURLToPath(new URL("review-mark-toggle-375.png", screenshots)) });
       const copied = await outsider.newPage(); await copied.goto(`${base}/exams`);
       await copied.evaluate(({ id }) => {
         sessionStorage.setItem("securitylearning-demo-active-v1", id);
