@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { withSearchReturn } from "@/lib/search-navigation";
 import { listExams, listQuizQuestions } from "@/lib/data";
 import { useLearningState } from "@/lib/learning-state";
 
 const attemptIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const submittedDate = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 
-export function DemoHistoryList({ canonicalQuestionIds }: { canonicalQuestionIds: readonly string[] }) {
+export function DemoHistoryList({ canonicalQuestionIds, searchHref }: { canonicalQuestionIds: readonly string[]; searchHref?: string }) {
   const [state] = useLearningState();
   const heading = useRef<HTMLHeadingElement | null>(null);
   useEffect(() => {
@@ -39,7 +40,7 @@ export function DemoHistoryList({ canonicalQuestionIds }: { canonicalQuestionIds
     <p className="muted small">이 브라우저에 저장된 조회 목록입니다. 점수와 해설은 서버에서 다시 확인합니다. 서버 결과는 시도 생성 후 30분에 만료되며 서버 재시작 시 사라집니다.</p>
     {records.length ? <ol className="demo-history-list">{records.map(record => <li className="card demo-history-item" key={record.attemptId}>
       <div><h3>{titles.get(record.assessmentId)}</h3><p className="muted small"><time dateTime={record.submittedAt}>{submittedDate.format(new Date(record.submittedAt))}</time> UTC · 로컬 기록</p></div>
-      <Link className="text-link" href={`/exams/results/${record.attemptId}`} prefetch={false} aria-label={`${titles.get(record.assessmentId)} 서버 결과 다시 확인`}>서버 결과 다시 확인</Link>
+      <Link className="text-link" href={withSearchReturn(`/exams/results/${record.attemptId}`, searchHref)} prefetch={false} aria-label={`${titles.get(record.assessmentId)} 서버 결과 다시 확인`}>서버 결과 다시 확인</Link>
     </li>)}</ol> : <p className="muted">아직 제출한 데모 기록이 없습니다.</p>}
   </section>;
 }

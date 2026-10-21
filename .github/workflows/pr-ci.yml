@@ -190,6 +190,20 @@ jobs:
           BROWSER_MODE: development
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Production integrated search-origin recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/verify-search-quiz-recovery.mjs
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development integrated search-origin recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/verify-search-quiz-recovery.mjs
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
       - name: Production synthetic assessment flow (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: npm run test:assessment-browser
@@ -327,5 +341,14 @@ jobs:
         with:
           name: learning-search-${{ github.event.pull_request.head.sha }}
           path: web/test-results/learning-search-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain integrated search-origin recovery evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: search-quiz-recovery-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/search-quiz-recovery-browser/
           retention-days: 7
           if-no-files-found: warn

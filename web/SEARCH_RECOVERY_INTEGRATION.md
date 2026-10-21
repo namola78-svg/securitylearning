@@ -1,0 +1,44 @@
+# Search recovery on the PR10 UI stack
+
+Baseline: Draft PR10 `3a6fe75542157f4c41c56ebcf0bbac2fec3dd550`, tree `8e51dddb84d38c4e45576b02be74986f7a8fb52f` (includes PR9). Recovery source: Draft PR8 `1109bc403b31d40f973248de233f59b31d032497`. Common ancestor: `7b0e4c373879bb94b2cd2ade4d730781dc4e5f9d`; the two heads diverged.
+
+The seven product files carry the existing server-validated URL-only search context through quiz success/error links, capacity notices, exams, recent history and owned results. The fixed history fragment remains after the query. Result loading/error/retry and exam restoration keep an explicit search return. Related concepts and new practice retain the same filters. Direct or invalid origins retain their existing behavior.
+
+The PR8 diff also contains upstream confirmation/review and response-lifecycle changes that are already present on PR10. Those hunks are not replayed. PR10 flashcards, programmes, localized study UI, learning state, question focus/review actions, server API, capacity/ownership/DTO policy, package manifest and lockfile remain intact. Only three URL expectations in the existing capacity browser suite change to account for the added query; every original assertion is retained.
+
+## Regression checks
+
+The two focused test files include PR8 recovery cases plus new exam submission/error cases. On the unmodified PR10 product, the original 21 focused cases reproduce seven failures and fourteen passes. The integration should pass all cases.
+
+`scripts/verify-search-quiz-recovery.mjs` owns its loopback Next process and Chromium. Six groups cover:
+
+1. Real per-group exhaustion: 16 stored attempts, actual HTTP 503, unchanged existing attempt and search return.
+2. A competing immutable submission: actual HTTP 409 and explicit owned result recovery.
+3. Injected response loss after a real commit: one GET recovery, no repeated mutation; failed/pending result GET, reload and retry.
+4. Capacity notice to recent history, owned result and original search; keyboard focus and unchanged server result.
+5. PR10 confirmation-to-unanswered/marked review, exact manual answer vector, one submission, result reload and browser Back/Forward through the related concept and search.
+6. PR10 flashcard flip/next/Back/Forward/reload with URL selection and no assessment or learning-state mutation.
+
+```sh
+cd web
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build -- --webpack
+node scripts/verify-search-quiz-recovery.mjs
+BROWSER_MODE=development node scripts/verify-search-quiz-recovery.mjs
+npm run test:browser:ci
+npm run test:flashcards-browser
+npm run test:search-browser
+node scripts/run-browser-ci.mjs assessment
+node scripts/run-browser-ci.mjs assessment-recovery
+node scripts/run-browser-ci.mjs assessment-capacity-feedback
+node scripts/verify-demo-capacity.mjs
+```
+
+Use a compatible installed Playwright Chromium; `CHROME_PATH` can select a local executable. CI runs the six new groups in both modes and retains source-bound JSON/server logs. All prior workflow steps and read-only permissions are preserved. A passing original PR8 or PR10 run is not evidence for this combined tree; validation must identify this independent change's actual source.
+
+## Boundaries
+
+The context supplies navigation only. Result access still requires an owned server lookup. Synthetic content and publication remain UNKNOWN / PROPOSED / HOLD. No database, deployment, merge or main rewrite is part of this change. A creation that commits but loses its response remains unrecoverable without its ID; an explicit retry can allocate another slot until expiry. No creation idempotency protocol is added.
