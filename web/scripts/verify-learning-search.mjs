@@ -109,7 +109,7 @@ try {
     assert.deepEqual(posts, []);
     await page.getByRole("radio", { name: /식별/ }).check();
     await page.getByRole("button", { name: "답안 제출", exact: true }).click();
-    await expect(page.locator(".quiz-panel").getByRole("status")).toContainText("정답이에요");
+    await expect(page.locator(".quiz-panel").getByRole("status")).toContainText("정답이에요", { timeout: isDevelopment ? 15_000 : 5_000 });
     await expect(page.getByRole("link", { name: "검색 결과로 돌아가기", exact: true })).toHaveAttribute("href", returnTo);
     await page.setViewportSize({ width: 375, height: 900 });
     assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations, []);
