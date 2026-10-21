@@ -6,15 +6,18 @@ on:
       - 'ontology/**'
       - 'scripts/**'
       - 'tests/**'
+      - 'tests_new_records/**'
       - '.github/workflows/ontology-review.yml'
   push:
     branches:
       - 'test/qnet-review-invariants-20261020'
       - 'test/qnet-recomparison-boundaries-20261020'
+      - 'test/qnet-c01-c12-record-boundaries-20261022'
     paths:
       - 'ontology/**'
       - 'scripts/**'
       - 'tests/**'
+      - 'tests_new_records/**'
       - '.github/workflows/ontology-review.yml'
 
 permissions:
@@ -61,9 +64,49 @@ jobs:
             /ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json
             /ontology/QNET_INFO_PROCESS_ENGINEER_REVIEW_WORKSHEET_20261020.json
             /ontology/QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md
       - name: Check pinned PR 3 C11 bindings against preserved history (C11 scope only)
         run: python scripts/qnet_c11_current_context_validation.py .review-inputs/pr3-c11
       - name: Check pinned PR 3 C12 definition and body comparison boundaries (C12 scope only)
         run: python scripts/qnet_c12_current_context_validation.py .review-inputs/pr3-c11
       - name: Run review, synthetic ontology and DTO V1 regressions
         run: python -m unittest discover -s tests -v
+      - name: Read pinned PR 3 C01 and C12 new records at 55bcbeb (data only)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: 55bcbeb9c6c790c9059344828e9d11d50d6020a6
+          path: .review-inputs/pr3-new-records
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ontology/QNET_INFO_PROCESS_ENGINEER_C01_EVIDENCE_20261021.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_C01_EVIDENCE_20261021.md
+            /ontology/QNET_INFO_PROCESS_ENGINEER_C12_DRAFT2_BOUNDARY_REVIEW_20261021.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_C11_EVIDENCE_20261020.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md
+            /ontology/QNET_INFO_PROCESS_ENGINEER_REVIEW_WORKSHEET_20261020.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.json
+            /ontology/QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.md
+      - name: Check actual new records and Markdown (separate scoped result)
+        run: >-
+          python scripts/qnet_c01_c12_record_validation.py
+          .review-inputs/pr3-new-records .review-inputs/pr3-c11
+          --report .review-results/c01-c12-new-records.json
+      - name: Run C01 and C12 new-record failure regressions separately
+        run: python -m unittest discover -s tests_new_records -v
+      - name: Record the new input result and scope limits
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path('.review-results/c01-c12-new-records.json')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
+              if not path.exists():
+                  output.write('C01/C12 new-record result unavailable; this is not a PASS.\n')
+              else:
+                  output.write('C01/C12 new-record scoped result (independent of historical 26/36 checks):\n\n')
+                  output.write('```json\n' + json.dumps(json.loads(path.read_text()), indent=2) + '\n```\n')
+          PY
