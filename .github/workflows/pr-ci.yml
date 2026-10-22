@@ -47,8 +47,8 @@ jobs:
       - name: TypeScript check
         run: npm run typecheck
 
-      - name: Body lifecycle source and owned CLI readiness regression
-        run: node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs
+      - name: Body lifecycle evidence and owned CLI readiness regression
+        run: node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs scripts/verify-body-lifecycle-evidence-regression.mjs
 
       - name: Vitest
         run: npm test
@@ -78,6 +78,12 @@ jobs:
         run: node scripts/verify-demo-body-lifecycle.mjs --cli
         env:
           HTTP_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Verify body reports against committed source and CI identity
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/verify-body-lifecycle-evidence.mjs
+        env:
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
       - name: Retain request body and capacity evidence
