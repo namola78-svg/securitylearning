@@ -17,6 +17,38 @@ Expo Go/development build compatibility must be checked for the installed SDK.
 For local Android execution use Android Studio or a device; local iOS Simulator
 requires macOS/Xcode. This Linux implementation environment does not run either.
 
+## Android internal test APK
+
+`Mobile Android APK` CI generates Android sources from the locked Expo template,
+then builds a standalone APK for ARM64 and x86_64 with embedded Hermes bytecode.
+The temporary package identifier is `com.securitylearning.demo`. The release
+variant uses the template's **public debug signing key**, with minification off;
+it is only an internal demo and is not a store release or a production identity.
+No EAS account, production signing key, or store submission is involved.
+
+With the Android SDK (platform/build-tools 37, NDK 27.1.12297006, CMake 3.22.1),
+Java 17 and Node 24 installed, run from the repository root:
+
+```sh
+node scripts/build-mobile-android.mjs
+python scripts/inspect-mobile-apk.py
+# On an already running, disposable Android emulator only:
+python scripts/verify-mobile-android.py
+```
+
+The last command installs the demo and disables the emulator's network. It checks
+native search input/filter selection, flashcard navigation/reveal, and persisted
+query/course/card after `am force-stop` and a new process. It does not simulate
+low-memory eviction, reboot, or prove behavior on a physical ARM64 device or iOS.
+The APK inspector checks its signer, embedded Hermes bytecode, both ABIs, and
+absence of microphone permission. Generated `android/` and `ios/` directories are
+ignored; app configuration and the pinned lockfile are the editable source.
+
+CI retains the exact APK, its SHA-256, all tracked source digests, generated native
+input digests, run/attempt/checkout identity and native UI report. An APK upload
+alone is not a passing QA result: `apk.json` and `native-ui.json` must both say
+`PASS` in a successful workflow. No native screenshot is published by this check.
+
 ```sh
 npm test
 npm run verify:fixture
@@ -70,6 +102,9 @@ Official guidance:
 - https://docs.expo.dev/guides/monorepos/
 - https://docs.expo.dev/router/installation/
 - https://docs.expo.dev/versions/latest/sdk/async-storage/
+- https://docs.expo.dev/workflow/continuous-native-generation/
+- https://docs.expo.dev/guides/local-app-production/
+- https://developer.android.com/tools/adb
 
 The original Next 16.4.0 build emitted a known-vulnerability upgrade advisory.
 The web dependency version is unchanged by this mobile POC.

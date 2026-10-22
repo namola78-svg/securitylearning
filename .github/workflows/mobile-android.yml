@@ -1,0 +1,65 @@
+name: Mobile Android APK
+on:
+  pull_request:
+    paths:
+      - 'mobile/**'
+      - 'packages/**'
+      - 'package*.json'
+      - 'scripts/*mobile*'
+      - '.github/workflows/mobile-android.yml'
+permissions:
+  contents: read
+concurrency:
+  group: mobile-android-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CI: 'true'
+      EXPO_NO_TELEMETRY: '1'
+      SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-java@816722acf8fd27c9d1e9ae6ee6085da07e0d44c1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test && npm run verify:fixture && npm run typecheck
+      - name: Install SDK versions from the locked React Native catalog
+        run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - name: Build standalone internal-test APK
+        run: node scripts/build-mobile-android.mjs
+      - name: Verify signature, embedded Hermes, ABI and permissions
+        run: python scripts/inspect-mobile-apk.py
+      - name: Enable emulator KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Offline native UI and process restoration
+        uses: reactivecircus/android-emulator-runner@ed009f5318f15b1cf93a191b856c4f1748a2d4c1
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python scripts/verify-mobile-android.py
+      - name: Retain test APK and build/QA evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: mobile-android-${{ github.event.pull_request.head.sha }}
+          path: mobile/test-results/android/
+          if-no-files-found: error
+          retention-days: 30
