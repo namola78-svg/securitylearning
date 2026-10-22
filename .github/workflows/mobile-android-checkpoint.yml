@@ -1,0 +1,97 @@
+name: Android checkpoint QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mobile-android-checkpoint.yml'
+      - 'scripts/verify-mobile-android.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: android-checkpoint-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@816722acf8fd27c9d1e9ae6ee6085da07e0d44c1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@035682743ab223ec9c6169af09811dff8247e520
+        with:
+          cmdline-tools-version: '15859902'
+          log-accepted-android-sdk-licenses: false
+      - name: Download the built and inspected APK checkpoint
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: 39866872311
+          name: mobile-android-11909c80d7e078658a3c6d2c9e458501507b7874
+          path: mobile/test-results/android
+      - name: Bind original APK bytes and unchanged application sources to this QA run
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, subprocess
+          root=Path.cwd(); out=root/'mobile/test-results/android'
+          source=json.loads((out/'source.json').read_text())
+          apk=json.loads((out/'apk.json').read_text())
+          assert source['requestedHead']=='11909c80d7e078658a3c6d2c9e458501507b7874'
+          assert source['checkoutTree']=='0f9cadbc27ea0e9034affd5c004c648fa8faf1a4'
+          assert source['runId']=='39866872311' and source['runAttempt']=='1'
+          assert not source['trackedChanges'] and apk['status']=='PASS'
+          assert apk['sha256']=='064631570eed021e3d63c64a4d6644ba7d3b954e699ecf197f720054a7703b67'
+          binary=out/'SecurityLearning-Demo-Android-test.apk'
+          assert binary.stat().st_size==60979455
+          assert hashlib.sha256(binary.read_bytes()).hexdigest()==apk['sha256']
+          # Only CI configuration and the black-box verifier may differ. No
+          # existing or newly added application/package/source file can differ.
+          overrides={'.github/workflows/mobile-android.yml','.github/workflows/pr-ci.yml','scripts/verify-mobile-android.py'}
+          tracked={p.decode() for p in subprocess.check_output(['git','ls-files','-z']).split(bytes([0])) if p}
+          assert tracked==set(source['sourceSha256'])|{'.github/workflows/mobile-android-checkpoint.yml'}
+          for path,digest in source['sourceSha256'].items():
+            if path not in overrides: assert hashlib.sha256((root/path).read_bytes()).hexdigest()==digest,path
+          git=lambda *args: subprocess.check_output(['git',*args],text=True).strip()
+          assert not git('status','--porcelain=v1','--untracked-files=no')
+          binding={'apkSourceHead':source['requestedHead'],'apkSourceTree':source['checkoutTree'],
+            'apkSha256':apk['sha256'],'qaRequestedHead':os.environ['SOURCE_HEAD'],
+            'qaCheckoutHead':git('rev-parse','HEAD'),'qaCheckoutTree':git('rev-parse','HEAD^{tree}'),
+            'qaRunId':os.environ['GITHUB_RUN_ID'],'qaRunAttempt':os.environ['GITHUB_RUN_ATTEMPT'],
+            'permittedCiOnlyOverrides':sorted(overrides),
+            'qaSourceSha256':{p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in sorted(tracked)}}
+          (out/'qa-binding.json').write_text(json.dumps(binding,indent=2)+'\n')
+          print('APK checkpoint and all application sources verified')
+          PY
+      - name: Enable emulator KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test the exact checkpoint APK offline
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python scripts/verify-mobile-android.py
+      - name: Retain QA evidence for the original APK
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: android-checkpoint-${{ github.event.pull_request.head.sha }}
+          path: |
+            mobile/test-results/android/*.json
+            mobile/test-results/android/*.xml
+            mobile/test-results/android/*.txt
+          if-no-files-found: error
+          retention-days: 30

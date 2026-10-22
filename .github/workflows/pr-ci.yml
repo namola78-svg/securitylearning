@@ -385,7 +385,7 @@ jobs:
   flashcards:
     name: Flashcards (${{ matrix.mode }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -453,7 +453,7 @@ jobs:
 
       - name: Install Chromium for flashcards
         id: chromium
-        timeout-minutes: 3
+        timeout-minutes: 8
         run: npx --no-install playwright install --with-deps chromium --only-shell 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/chromium-install.log"
 
       - name: Production build (Webpack)
