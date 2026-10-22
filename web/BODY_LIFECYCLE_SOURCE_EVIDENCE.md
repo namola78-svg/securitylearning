@@ -32,7 +32,7 @@ external hosting or test coverage completeness. It does not backfill CI #63.
 Run the dependency-free failure/byte/identity regression:
 
 ```sh
-node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs
+node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs scripts/verify-body-lifecycle-evidence-regression.mjs
 ```
 
 The normal PR workflow also runs the existing three actual lifecycle probes
@@ -65,3 +65,40 @@ The 60/90-second server startup budgets, 30-second HTTP/warmup limits,
 body-deadline and browser assertions remain unchanged. Custom/Production
 startup behavior remains unchanged. This is a test startup synchronization
 fix, not a claim that the framework's early-request behavior has been fixed.
+
+## Automatic source verification gate
+
+After the three body probes, CI runs `verify-body-lifecycle-evidence.mjs`.
+It independently enumerates committed web files with `git ls-tree` and hashes
+the raw Git blob bytes, without importing the producer's source collector.
+Every current tracked web file must also match its committed blob. Dirty
+tracked/index state, missing Git/source, empty source sets and nonregular Git
+files fail verification. Untracked evidence/build output is outside this scope.
+
+For `after-wire.json`, `cli-production-wire.json` and
+`cli-development-wire.json`, the gate requires the complete source-path set
+with no missing/extra paths and exact SHA-256 values. It also checks the
+requested SOURCE_HEAD, actual checkout HEAD/tree, run ID/attempt, scope, clean
+tracked state, file-specific entry/mode, baseline=false and producer status=PASS.
+GitHub Actions must supply GITHUB_SHA and positive run ID/attempt; the checkout
+must match GITHUB_SHA. A PR head and its CI merge checkout remain distinct.
+The gate validates the requested head identifier from the workflow and the
+actual checkout tree; it does not fetch or assume a separate PR-head tree.
+
+The gate writes `test-results/lifecycle-review/source-verification.json` on
+PASS or validation failure, recording expected identities, source-set digest,
+per-report raw SHA-256, matched-claim counts and errors. It never rewrites the
+original three reports. Missing, malformed, failed or mismatched reports make
+the CLI exit nonzero. The existing always-upload step preserves the summary
+and raw reports with the same seven-day retention even when verification fails.
+The gate runs after a successful build even if a preceding probe failed; if
+the build did not succeed it is skipped and does not claim verification.
+
+For local probes, set SOURCE_HEAD to the local requested commit before running
+all three probes and the verifier. With no Actions environment, run ID/attempt
+are explicitly null. Python or network access is not required by this gate.
+
+This gate checks only these three reports and committed web source binding.
+It does not repeat the lifecycle assertions, validate capacity/response/browser
+reports, verify installed dependencies or archive ZIP digests, or attest that
+the manifest covers every runtime input. Historical CI artifacts are unchanged.
