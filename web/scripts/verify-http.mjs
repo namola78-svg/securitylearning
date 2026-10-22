@@ -6,6 +6,7 @@ import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import { after, before, describe, it } from "node:test";
+import { developmentCliEnvironment, observeNextCliReadiness } from "./next-cli-readiness.mjs";
 
 // Synthetic/demo routes only. Start and stop our own loopback server; never deploy.
 const mode = process.env.HTTP_MODE ?? "production";
@@ -47,23 +48,27 @@ describe(`HTTP ${mode} (Webpack, loopback)`, { concurrency: false }, () => {
     // NextURL canonicalizes loopback IPs to localhost for route-handler URLs.
     base = `http://localhost:${port}`;
     const args = mode === "development" ? ["dev", "--webpack"] : ["start"];
-    server = spawn(process.execPath, [require.resolve("next/dist/bin/next"), ...args, "--hostname", "127.0.0.1", "--port", String(port)], {
+    const nextBin = require.resolve("next/dist/bin/next");
+    const baseEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1" };
+    server = spawn(process.execPath, [nextBin, ...args, "--hostname", "127.0.0.1", "--port", String(port)], {
       cwd: webDir,
-      env: { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1" },
-      stdio: ["ignore", "pipe", "pipe"],
+      env: mode === "development" ? developmentCliEnvironment(nextBin, port, baseEnv) : baseEnv,
+      stdio: ["ignore", "pipe", "pipe", ...(mode === "development" ? ["ipc"] : [])],
     });
+    const readiness = observeNextCliReadiness(server, mode, port);
     server.on("error", error => { serverError = error; });
     const capture = data => { serverLog = (serverLog + data.toString()).slice(-20_000); };
     server.stdout.on("data", capture);
     server.stderr.on("data", capture);
     const deadline = Date.now() + 90_000;
     try {
-      while (!/Ready in/.test(serverLog)) {
+      while (!readiness.isReady(serverLog)) {
         if (serverError) throw serverError;
         assert.equal(server.exitCode, null, "owned server exited before readiness");
         assert.ok(Date.now() < deadline, "owned server startup timed out");
         await delay(100);
       }
+      if (readiness.snapshot()) console.log("NEXT_CLI_READY", JSON.stringify(readiness.snapshot()));
       const { response } = await request("/", { headers: { "accept-language": "ko" } });
       assert.equal(response.status, 200, "startup probe must return HTTP 200");
     } catch (error) {

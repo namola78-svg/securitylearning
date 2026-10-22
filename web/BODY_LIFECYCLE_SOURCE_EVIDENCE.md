@@ -32,7 +32,7 @@ external hosting or test coverage completeness. It does not backfill CI #63.
 Run the dependency-free failure/byte/identity regression:
 
 ```sh
-node --test scripts/verify-body-lifecycle-source.mjs
+node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs
 ```
 
 The normal PR workflow also runs the existing three actual lifecycle probes
@@ -42,3 +42,26 @@ new submitted source; the historical CI #63 success is not reused as their resul
 Only test scripts, this note and a regression step change. Product routes,
 4096-byte body limit, ten-second read deadline, Origin/ownership checks,
 canonical DTO V1, package files and publication HOLD are unchanged.
+
+## Development CLI readiness
+
+Next.js 16.4.0's installed `server/lib/start-server.js` prints `Ready in`
+before loading configuration and initializing request handlers. Its owned
+worker sends `nextServerReady` only after `await startServer(...)` completes.
+A request sent on the early banner can stall before route compilation. CI #67
+observed this in the Development body warmup, HTTP startup and search browser.
+
+Development probes now launch the same `next/dist/bin/next dev --webpack`
+command with a test-process preload. The preload observes only the exact
+`next/dist/server/lib/start-server.js` worker fork and forwards its completed
+initialization through the owned CLI IPC channel. It does not change worker
+arguments/messages, application code or installed dependency files.
+The observer validates the CLI PID, worker PID, reserved port and distDir;
+missing, malformed or duplicate readiness cannot fall back to the early log.
+Body/browser JSON records the readiness event; HTTP checks log it.
+
+The 60/90-second server startup budgets, 30-second HTTP/warmup limits,
+60-second Development first navigation and all existing status, Origin,
+body-deadline and browser assertions remain unchanged. Custom/Production
+startup behavior remains unchanged. This is a test startup synchronization
+fix, not a claim that the framework's early-request behavior has been fixed.

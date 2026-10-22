@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
+import { developmentCliEnvironment, observeNextCliReadiness } from "./next-cli-readiness.mjs";
 import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -41,21 +42,26 @@ try {
   await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()));
   const base = `http://localhost:${port}`;
   const args = mode === "development" ? ["dev", "--webpack"] : ["start"];
-  server = spawn(process.execPath, [require.resolve("next/dist/bin/next"), ...args, "--hostname", "127.0.0.1", "--port", String(port)], {
-    cwd: webDir, env: { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1" }, stdio: ["ignore", "pipe", "pipe"],
+  const nextBin = require.resolve("next/dist/bin/next");
+  const baseEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1" };
+  server = spawn(process.execPath, [nextBin, ...args, "--hostname", "127.0.0.1", "--port", String(port)], {
+    cwd: webDir, env: mode === "development" ? developmentCliEnvironment(nextBin, port, baseEnv) : baseEnv,
+    stdio: ["ignore", "pipe", "pipe", ...(mode === "development" ? ["ipc"] : [])],
   });
+  const readiness = observeNextCliReadiness(server, mode, port);
   server.on("error", error => { serverError = error; });
   const captureServer = data => { serverLog = (serverLog + data.toString()).slice(-50_000); };
   server.stdout.on("data", captureServer);
   server.stderr.on("data", captureServer);
   const deadline = Date.now() + 90_000;
-  while (!/Ready in/.test(serverLog)) {
+  while (!readiness.isReady(serverLog)) {
     if (serverError) throw serverError;
     assert.equal(server.exitCode, null, "owned server exited before readiness");
     assert.equal(server.signalCode, null, "owned server terminated before readiness");
     assert.ok(Date.now() < deadline, "owned server startup timed out");
     await delay(100);
   }
+  evidence.startupReadiness = readiness.snapshot();
 
   evidence.phase = "browser-ui";
   const child = spawn(process.execPath, [fileURLToPath(new URL(`./${scripts[suite]}`, import.meta.url))], {
