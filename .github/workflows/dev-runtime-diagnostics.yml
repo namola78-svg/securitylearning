@@ -1,0 +1,134 @@
+name: PR15 Development runtime diagnostics
+
+on:
+  pull_request:
+    branches: [test/body-lifecycle-source-evidence-20261022]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr15-dev-diagnostics-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  development:
+    if: github.head_ref == 'diagnostics/pr15-development-runtime-20261022'
+    name: Development (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['24.21.0', '24.22.0']
+    defaults:
+      run:
+        working-directory: web
+        shell: bash
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXPECTED_NODE: ${{ matrix.node }}
+      HTTP_MODE: development
+      BROWSER_MODE: development
+    steps:
+      - name: Check out PR merge commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up exact Node version
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+
+      - name: Record source and runtime before installation
+        id: provenance
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+          import os from 'node:os';
+          import { collectBodyLifecycleSource } from './scripts/body-lifecycle-source.mjs';
+          assert.equal(process.versions.node, process.env.EXPECTED_NODE);
+          const source = await collectBodyLifecycleSource(process.cwd());
+          const workflowSha256 = Object.fromEntries(['pr-ci.yml', 'dev-runtime-diagnostics.yml'].map(name =>
+            [name, createHash('sha256').update(readFileSync('../.github/workflows/' + name)).digest('hex')]));
+          mkdirSync('test-results/dev-runtime-diagnostics', { recursive: true });
+          writeFileSync('test-results/dev-runtime-diagnostics/provenance.json', JSON.stringify({
+            ...source, workflowSha256, node: process.version, versions: process.versions,
+            npm: execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim(),
+            platform: os.platform(), arch: os.arch(), cpuCount: os.cpus().length,
+            totalMemory: os.totalmem(), freeMemory: os.freemem(), loadAverage: os.loadavg(),
+            startedAt: new Date().toISOString(),
+            scope: 'PR15 readiness-fixed source on exact Node versions; assertions and per-request deadlines unchanged'
+          }, null, 2) + '\n');
+          NODE
+
+      - name: Install locked dependencies
+        id: install
+        run: npm ci 2>&1 | tee test-results/dev-runtime-diagnostics/install.log
+
+      - name: Production build before Development probes
+        id: build
+        run: npm run build -- --webpack 2>&1 | tee test-results/dev-runtime-diagnostics/build.log
+
+      - name: Original Development CLI body lifecycle
+        id: body
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/verify-demo-body-lifecycle.mjs --cli 2>&1 | tee test-results/dev-runtime-diagnostics/body-command.log
+
+      - name: Original Development HTTP regression
+        id: http
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run test:http 2>&1 | tee test-results/dev-runtime-diagnostics/http-command.log
+
+      - name: Install Chromium
+        id: chromium
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx --no-install playwright install --with-deps chromium --only-shell 2>&1 | tee test-results/dev-runtime-diagnostics/chromium-install.log
+
+      - name: Original Development search browser regression
+        id: search
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:search-browser 2>&1 | tee test-results/dev-runtime-diagnostics/search-command.log
+
+      - name: Retain outcomes even when a probe failed
+        if: ${{ always() }}
+        env:
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { mkdirSync, readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
+          const output = 'test-results/dev-runtime-diagnostics';
+          mkdirSync(output, { recursive: true });
+          const steps = JSON.parse(process.env.STEP_OUTCOMES_JSON);
+          const failedSteps = Object.entries(steps).filter(([, s]) => ['failure', 'cancelled'].includes(s.outcome)).map(([id, s]) => ({ id, outcome: s.outcome }));
+          let browser = null;
+          if (existsSync('test-results/learning-search-browser/development/results.json')) browser = JSON.parse(readFileSync('test-results/learning-search-browser/development/results.json', 'utf8'));
+          if (existsSync('.next/dev/trace')) copyFileSync('.next/dev/trace', output + '/next-dev-trace.jsonl');
+          writeFileSync(output + '/outcomes.json', JSON.stringify({
+            sourceHead: process.env.SOURCE_HEAD, runId: process.env.GITHUB_RUN_ID,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT, node: process.version,
+            expectedNode: process.env.EXPECTED_NODE, steps, failedSteps,
+            browserVersion: browser?.browserVersion ?? null,
+            browserChecks: browser?.checks ?? [], browserPassed: browser?.passed ?? null,
+            browserFailure: browser?.error ?? (browser ? null : 'No browser runner results; see step outcomes and installation logs'),
+            completedAt: new Date().toISOString()
+          }, null, 2) + '\n');
+          NODE
+
+      - name: Upload controlled diagnostic evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: pr15-dev-node-${{ matrix.node }}-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            web/test-results/dev-runtime-diagnostics/
+            web/test-results/lifecycle-review/cli-development-wire.json
+            web/test-results/learning-search-browser/development/
+          retention-days: 30
+          if-no-files-found: error
