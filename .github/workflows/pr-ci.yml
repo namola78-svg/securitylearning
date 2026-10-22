@@ -487,7 +487,7 @@ jobs:
 
       - name: Install Chromium for flashcards
         id: chromium
-        timeout-minutes: 3
+        timeout-minutes: 6
         run: npx --no-install playwright install --with-deps chromium --only-shell 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/chromium-install.log"
 
       - name: Production build (Webpack)
