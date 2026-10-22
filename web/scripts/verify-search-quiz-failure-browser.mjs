@@ -70,7 +70,9 @@ chromium.launch=async(...args)=>{const browser=await launch(...args),id=++serial
   const launched = markers.filter(x => x.event === 'launch').map(x => x.id).sort();
   const closed = markers.filter(x => x.event === 'close').map(x => x.id).sort();
   assert.equal(launched.length, 2); assert.deepEqual(closed, launched, 'both owned browsers closed');
-  const cli = markers.find(x => x.event === 'cli'); assert.ok(cli?.pid > 0); assert.equal(alive(cli.pid), false, 'owned CLI stopped before report verification');
+  const cli = markers.find(x => x.event === 'cli'); assert.ok(cli?.pid > 0);
+  assert.deepEqual(failed.ownedServer, { cliPid: cli.pid, port: cli.port }, 'report must belong to this invocation, not a stale artifact');
+  assert.equal(alive(cli.pid), false, 'owned CLI stopped before report verification');
   if (mode === 'development') assert.equal(failed.startupReadiness.channel, 'owned-cli-ipc');
   assert.deepEqual(await normalDigests(), before, 'normal success/failure artifacts remain untouched');
   report.observedFailure = failed.routeFailure; report.completedGroups = failed.checks.length;
