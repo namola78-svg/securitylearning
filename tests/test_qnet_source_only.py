@@ -208,7 +208,10 @@ class QnetSourceOnlyTests(unittest.TestCase):
             facts["rights"] = {"state": state, "evidenceId": "test:rights",
                                "reviewerId": "test:rights-reviewer"}
             self.assertEqual(publishability_errors("EXPERT_APPROVED", "PUBLISHABLE",
-                             facts, date(2026, 10, 22)), ["RIGHTS_NOT_CURRENT"])
+                             facts, date(2026, 10, 22)), [
+                                 "DIRECT_HUMAN_APPROVAL_REQUIRED", "RIGHTS_NOT_CURRENT",
+                                 "SOURCE_EVIDENCE_REQUIRED",
+                             ])
 
     def test_12_unreviewed_mapping_is_hidden_even_with_other_publication_gates_open(self):
         record = hypothetical_question()
