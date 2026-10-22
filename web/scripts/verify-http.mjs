@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import { after, before, describe, it } from "node:test";
 import { developmentCliEnvironment, observeNextCliReadiness } from "./next-cli-readiness.mjs";
+import { collectBodyLifecycleSource } from "./body-lifecycle-source.mjs";
+import { createStartupTrace, requestStartupPage, writeStartupTrace } from "./http-startup-probe.mjs";
 
 // Synthetic/demo routes only. Start and stop our own loopback server; never deploy.
 const mode = process.env.HTTP_MODE ?? "production";
@@ -17,6 +19,7 @@ let server;
 let base;
 let serverError;
 let serverLog = "";
+const startupTrace = createStartupTrace(mode);
 
 async function request(path, options = {}) {
   const response = await fetch(`${base}${path}`, {
@@ -39,6 +42,7 @@ function noRedirectOrCookie(response) {
 
 describe(`HTTP ${mode} (Webpack, loopback)`, { concurrency: false }, () => {
   before(async () => {
+    startupTrace.report.source = await collectBodyLifecycleSource(webDir);
     // Reserve an unused port, then fail if a different process wins the bind race.
     const probe = createServer();
     probe.listen(0, "127.0.0.1");
@@ -56,8 +60,16 @@ describe(`HTTP ${mode} (Webpack, loopback)`, { concurrency: false }, () => {
       stdio: ["ignore", "pipe", "pipe", ...(mode === "development" ? ["ipc"] : [])],
     });
     const readiness = observeNextCliReadiness(server, mode, port);
+    startupTrace.record("spawn", { cliPid: server.pid, port });
     server.on("error", error => { serverError = error; });
-    const capture = data => { serverLog = (serverLog + data.toString()).slice(-20_000); };
+    let bannerObserved = false;
+    const capture = data => {
+      serverLog = (serverLog + data.toString()).slice(-20_000);
+      if (!bannerObserved && /Ready in/.test(serverLog)) {
+        bannerObserved = true;
+        startupTrace.record("ready-banner-observed");
+      }
+    };
     server.stdout.on("data", capture);
     server.stderr.on("data", capture);
     const deadline = Date.now() + 90_000;
@@ -69,19 +81,29 @@ describe(`HTTP ${mode} (Webpack, loopback)`, { concurrency: false }, () => {
         await delay(100);
       }
       if (readiness.snapshot()) console.log("NEXT_CLI_READY", JSON.stringify(readiness.snapshot()));
-      const { response } = await request("/", { headers: { "accept-language": "ko" } });
+      startupTrace.record("ready", { channel: readiness.snapshot()?.channel ?? "ready-banner", workerPid: readiness.snapshot()?.workerPid });
+      const { response } = await requestStartupPage(`${base}/`, startupTrace);
       assert.equal(response.status, 200, "startup probe must return HTTP 200");
+      startupTrace.finish("PASS");
     } catch (error) {
+      startupTrace.finish("FAIL", error);
       throw new Error(`SERVER_STARTUP_FAILURE: ${error.message}\n${serverLog}`, { cause: error });
     }
   }, { timeout: 125_000 });
 
   after(async () => {
-    if (!server || server.exitCode !== null || server.signalCode !== null || serverError) return;
-    const exited = once(server, "exit");
-    server.kill("SIGTERM");
-    const forceKill = setTimeout(() => server.kill("SIGKILL"), 10_000);
-    try { await exited; } finally { clearTimeout(forceKill); }
+    // Persist even after a failed before hook. File I/O must not skip cleanup.
+    try {
+      if (startupTrace.report.outcome === "RUNNING") startupTrace.finish("FAIL");
+      await writeStartupTrace(new URL(`../test-results/http-startup/${mode}/results.json`, import.meta.url), startupTrace);
+    } finally {
+      if (server && server.exitCode === null && server.signalCode === null && !serverError) {
+        const exited = once(server, "exit");
+        server.kill("SIGTERM");
+        const forceKill = setTimeout(() => server.kill("SIGKILL"), 10_000);
+        try { await exited; } finally { clearTimeout(forceKill); }
+      }
+    }
   });
 
   const courseIds = ["isms-p", "cppg", "security-engineer", "security-industrial", "sw-weakness", "information-engineer", "information-industrial"];

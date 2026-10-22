@@ -47,8 +47,8 @@ jobs:
       - name: TypeScript check
         run: npm run typecheck
 
-      - name: Body and search lifecycle source and owned CLI readiness regression
-        run: node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs scripts/verify-search-quiz-startup.mjs
+      - name: Body, search and HTTP startup source and owned CLI readiness regression
+        run: node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs scripts/verify-http-startup-probe.mjs scripts/verify-search-quiz-startup.mjs
 
       - name: Vitest
         run: npm test
@@ -114,12 +114,23 @@ jobs:
         run: npm run test:http
         env:
           HTTP_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
       - name: Development HTTP regression (loopback)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npm run test:http
         env:
           HTTP_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain HTTP startup probe evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: http-startup-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: web/test-results/http-startup/
+          retention-days: 30
+          if-no-files-found: warn
 
       - name: Install Chromium for native locale recovery
         id: chromium
@@ -217,6 +228,20 @@ jobs:
       - name: Development creation-response recovery (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: node scripts/run-browser-ci.mjs creation-recovery
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production recovery guidance (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs recovery-guidance
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development recovery guidance (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs recovery-guidance
         env:
           BROWSER_MODE: development
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -377,6 +402,15 @@ jobs:
         with:
           name: creation-recovery-${{ github.event.pull_request.head.sha }}
           path: web/test-results/creation-recovery-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain recovery guidance evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recovery-guidance-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/recovery-guidance-browser/
           retention-days: 7
           if-no-files-found: warn
 

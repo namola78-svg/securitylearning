@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { readDemoAttempt } from "@/lib/demo-assessment-client";
+import { DemoAttemptUnavailableError, readDemoAttempt } from "@/lib/demo-assessment-client";
+import { DemoRecoveryHelp } from "@/components/demo-recovery-help";
 import type { DemoResult } from "@/lib/demo-assessment";
 import { saveDemoResult } from "@/lib/learning-state";
 import { withSearchReturn } from "@/lib/search-navigation";
@@ -20,6 +21,7 @@ export function DemoResultReview({ attemptId, canonicalQuestionIds = [], searchH
 function AttemptResult({ attemptId, canonicalQuestionIds, searchHref }: ReviewProps & { canonicalQuestionIds: readonly string[] }) {
   const [result, setResult] = useState<DemoResult | null>(null);
   const [error, setError] = useState("");
+  const [unavailable, setUnavailable] = useState(false);
   const [index, setIndex] = useState(0);
   const [retry, setRetry] = useState(0);
   const [filter, setFilter] = useState<ReviewFilter>("all");
@@ -27,15 +29,16 @@ function AttemptResult({ attemptId, canonicalQuestionIds, searchHref }: ReviewPr
     const controller = new AbortController();
     readDemoAttempt(attemptId, controller.signal).then(value => {
       if (controller.signal.aborted) return;
+      setUnavailable(false);
       if (value.status !== "submitted") { setError("아직 제출하지 않은 시도입니다. 모의고사에서 답안을 제출해 주세요."); return; }
       const position = readReviewPosition(value);
       saveDemoResult(value); setResult(value); setFilter(position.filter); setIndex(position.index); setError("");
     }).catch(cause => {
-      if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "결과를 조회하지 못했습니다.");
+      if (!controller.signal.aborted) { setUnavailable(cause instanceof DemoAttemptUnavailableError); setError(cause instanceof Error ? cause.message : "결과를 조회하지 못했습니다."); }
     });
     return () => controller.abort();
   }, [attemptId, retry]);
-  if (!result) return <div className="result-panel" aria-busy={!error}>{error ? <><p role="alert">{error}</p><Button variant="secondary" onClick={() => { setError(""); setRetry(value => value + 1); }}>다시 조회</Button></> : <p role="status">서버의 제출 결과를 확인하고 있습니다…</p>}<p><Link href={withSearchReturn("/exams", searchHref)} className="text-link">모의고사로 이동</Link></p></div>;
+  if (!result) return <div className="result-panel" aria-busy={!error}>{error ? <><p role="alert">{error}</p><Button variant="secondary" onClick={() => { setError(""); setRetry(value => value + 1); }}>다시 조회</Button>{unavailable && <DemoRecoveryHelp searchHref={searchHref}/>}</> : <p role="status">서버의 제출 결과를 확인하고 있습니다…</p>}<p><Link href={withSearchReturn("/exams", searchHref)} className="text-link">모의고사로 이동</Link></p></div>;
   const counts = { all: result.items.length, incorrect: result.items.filter(item => item.outcome === "incorrect").length, unanswered: result.items.filter(item => item.outcome === "unanswered").length };
   const visible = result.items.map((entry, number) => ({ entry, number })).filter(({ entry }) => filter === "all" || entry.outcome === filter);
   const current = visible[index];

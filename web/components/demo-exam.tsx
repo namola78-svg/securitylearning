@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { DemoCapacityNotice } from "@/components/demo-capacity-notice";
+import { DemoRecoveryHelp } from "@/components/demo-recovery-help";
 import type { Question } from "@/lib/canonical/adapter";
 import { listExams } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
-import { activeDemoId, DemoCapacityError, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoMarks, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoMarks, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { activeDemoId, DemoAttemptUnavailableError, DemoCapacityError, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoMarks, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoMarks, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
 import { withSearchReturn } from "@/lib/search-navigation";
 import { saveDemoResult } from "@/lib/learning-state";
 import { newDemoCreation, type DemoCreation } from "@/lib/demo-creation";
@@ -25,6 +26,7 @@ export function ExamSession({ canonicalQuestions, searchHref }: { canonicalQuest
   const [error, setError] = useState("");
   const [capacityReached, setCapacityReached] = useState(false);
   const [recoveryError, setRecoveryError] = useState("");
+  const [recoveryUnavailable, setRecoveryUnavailable] = useState(false);
   const [recoveryVersion, setRecoveryVersion] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [checking, setChecking] = useState(false);
@@ -81,7 +83,7 @@ export function ExamSession({ canonicalQuestions, searchHref }: { canonicalQuest
           setMarks(readDemoMarks(restored)); setMarksSaved(true);
         }
       } catch (cause) {
-        if (!controller.signal.aborted) setRecoveryError(cause instanceof Error ? cause.message : "데모를 복구하지 못했습니다.");
+        if (!controller.signal.aborted) { setRecoveryUnavailable(cause instanceof DemoAttemptUnavailableError); setRecoveryError(cause instanceof Error ? cause.message : "데모를 복구하지 못했습니다."); }
       } finally { if (!controller.signal.aborted) setRecovering(false); }
     }
     void recover();
@@ -187,7 +189,8 @@ export function ExamSession({ canonicalQuestions, searchHref }: { canonicalQuest
   const recoveryNotice = recoveryError && !capacityReached ? <section className="demo-recovery-notice" aria-labelledby={`${checkId}-recovery-title`}>
     <h2 id={`${checkId}-recovery-title`}>저장된 시도 복구</h2><p role="alert">{recoveryError}</p>
     <Button variant="secondary" onClick={retryRecovery}>저장된 시도 다시 확인</Button>
-    <p className="muted small">기존 답안을 이어가려면 다시 확인하세요. 새 데모는 빈 답안으로 시작합니다.</p>
+    {recoveryUnavailable ? <DemoRecoveryHelp searchHref={searchHref} historyOnPage/>
+      : <p className="muted small">기존 답안을 이어가려면 다시 확인하세요. 새 데모는 빈 답안으로 시작합니다.</p>}
   </section> : null;
   const alert = capacityReached ? <DemoCapacityNotice onResume={recoveryError ? retryRecovery : undefined} historyHref="#demo-history-title" showSavedLink={false} searchHref={searchHref}/>
     : error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={withSearchReturn(`/exams/results/${attempt.attemptId}`, searchHref)}>서버의 제출 결과 확인</Link></p>}</div> : null;
