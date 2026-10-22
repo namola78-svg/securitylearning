@@ -9,10 +9,11 @@ import type { Question } from "@/lib/canonical/adapter";
 import { listExams } from "@/lib/data";
 import type { DemoAttempt, DemoResult } from "@/lib/demo-assessment";
 import { activeDemoId, DemoCapacityError, forgetDemo, readDemoAnswers, readDemoAttempt, readDemoMarks, readDemoPosition, rememberDemo, rememberDemoAnswers, rememberDemoMarks, rememberDemoPosition, startDemoAttempt, submitDemoAttempt } from "@/lib/demo-assessment-client";
+import { withSearchReturn } from "@/lib/search-navigation";
 import { saveDemoResult } from "@/lib/learning-state";
 
 const exams = listExams();
-export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readonly Question[] }) {
+export function ExamSession({ canonicalQuestions, searchHref }: { canonicalQuestions: readonly Question[]; searchHref?: string }) {
   const router = useRouter();
   const [selectedId, setSelectedId] = useState("");
   const [attempt, setAttempt] = useState<DemoAttempt | null>(null);
@@ -60,7 +61,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
 
   function showResult(result: DemoResult) {
     saveDemoResult(result); forgetDemo(result.attemptId);
-    router.push(`/exams/results/${result.attemptId}`);
+    router.push(withSearchReturn(`/exams/results/${result.attemptId}`, searchHref));
   }
   useEffect(() => {
     const id = activeDemoId();
@@ -71,7 +72,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
           const restored = await readDemoAttempt(id, controller.signal);
           if (controller.signal.aborted) return;
           if (restored.status === "submitted") {
-            saveDemoResult(restored); forgetDemo(id); router.replace(`/exams/results/${id}`); return;
+            saveDemoResult(restored); forgetDemo(id); router.replace(withSearchReturn(`/exams/results/${id}`, searchHref)); return;
           }
           setSelectedId(restored.assessmentId); setAttempt(restored); setAnswers(readDemoAnswers(restored));
           setIndex(readDemoPosition(restored));
@@ -83,7 +84,7 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     }
     void recover();
     return () => controller.abort();
-  }, [router, recoveryVersion]);
+  }, [router, recoveryVersion, searchHref]);
   useEffect(() => {
     if (!attempt) return;
     function tick() {
@@ -184,8 +185,8 @@ export function ExamSession({ canonicalQuestions }: { canonicalQuestions: readon
     <Button variant="secondary" onClick={retryRecovery}>저장된 시도 다시 확인</Button>
     <p className="muted small">기존 답안을 이어가려면 다시 확인하세요. 새 데모는 빈 답안으로 시작합니다.</p>
   </section> : null;
-  const alert = capacityReached ? <DemoCapacityNotice onResume={recoveryError ? retryRecovery : undefined} historyHref="#demo-history-title" showSavedLink={false}/>
-    : error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={`/exams/results/${attempt.attemptId}`}>서버의 제출 결과 확인</Link></p>}</div> : null;
+  const alert = capacityReached ? <DemoCapacityNotice onResume={recoveryError ? retryRecovery : undefined} historyHref="#demo-history-title" showSavedLink={false} searchHref={searchHref}/>
+    : error ? <div><p role="alert">{error}</p>{attempt && <p><Link className="text-link" href={withSearchReturn(`/exams/results/${attempt.attemptId}`, searchHref)}>서버의 제출 결과 확인</Link></p>}</div> : null;
   if (recovering) return <p>이 탭의 데모 기록을 확인하고 있습니다…</p>;
   if (!selectedId) return <div className="exam-picker">{recoveryNotice}{alert}<p className="eyebrow">CHOOSE A DEMO</p><h2 ref={chooserTitle} tabIndex={-1}>연습 유형을 선택하세요</h2>
     <div className="exam-choice-list">{exams.map(exam => <button key={exam.id} className="exam-choice" onClick={() => { setSelectedId(exam.id); setError(""); setCapacityReached(false); }}>

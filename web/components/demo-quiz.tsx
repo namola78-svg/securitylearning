@@ -55,16 +55,16 @@ export function QuizSession({ canonicalQuestions, initialQuestionId = questions[
         <span className="option-index">{String.fromCharCode(65 + optionIndex)}</span><span>{option}</span>
       </label>)}
     </fieldset>
-    {capacityReached ? <DemoCapacityNotice/> : error && <div><p role="alert">{error}</p><div className="row-actions">
+    {capacityReached ? <DemoCapacityNotice searchHref={searchHref}/> : error && <div><p role="alert">{error}</p><div className="row-actions">
       <Button variant="secondary" disabled={busy} onClick={() => { setAttempt(null); setChoice(null); setError(""); }}>새 문항 시도</Button>
-      {attempt && <Link href={`/exams/results/${attempt.attemptId}`} className="text-link">제출 결과 다시 확인</Link>}
+      {attempt && <Link href={withSearchReturn(`/exams/results/${attempt.attemptId}`, searchHref)} className="text-link">제출 결과 다시 확인</Link>}
     </div></div>}
     {reviewed && <div className={`feedback ${reviewed.outcome === "correct" ? "feedback-correct" : "feedback-wrong"}`} role="status">
       <strong>{reviewed.outcome === "correct" ? "정답이에요" : "다시 살펴볼까요?"}</strong><p>{reviewed.explanation}</p>
     </div>}
     <div className="row-actions">{!result ? <Button onClick={submit} disabled={choice === null || busy}>{busy ? "서버 채점 중…" : "답안 제출"}</Button> : <Button onClick={next}>다음 문제</Button>}
       <Link className="text-link" href={withSearchReturn(`/concepts/${question.conceptId}`, searchHref)}>관련 개념 보기</Link>
-      {result && <Link className="text-link" href={`/exams/results/${result.attemptId}`}>제출 결과 보기</Link>}
+      {result && <Link className="text-link" href={withSearchReturn(`/exams/results/${result.attemptId}`, searchHref)}>제출 결과 보기</Link>}
     </div>
   </div>;
 }
