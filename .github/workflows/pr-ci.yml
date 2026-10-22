@@ -48,7 +48,7 @@ jobs:
         run: npm run typecheck
 
       - name: Body lifecycle source and owned CLI readiness regression
-        run: node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs
+        run: node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs scripts/verify-http-startup-probe.mjs
 
       - name: Vitest
         run: npm test
@@ -114,12 +114,23 @@ jobs:
         run: npm run test:http
         env:
           HTTP_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
       - name: Development HTTP regression (loopback)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npm run test:http
         env:
           HTTP_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain HTTP startup probe evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: http-startup-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: web/test-results/http-startup/
+          retention-days: 30
+          if-no-files-found: warn
 
       - name: Install Chromium for native locale recovery
         id: chromium
