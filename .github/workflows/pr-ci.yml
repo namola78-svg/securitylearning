@@ -132,8 +132,37 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
+  browser:
+    name: Browser regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Check out PR merge commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Production build (Webpack)
+        id: build
+        run: npm run build -- --webpack
+
       - name: Install Chromium for native locale recovery
         id: chromium
+        timeout-minutes: 12
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npx --no-install playwright install --with-deps chromium --only-shell
 
@@ -487,7 +516,7 @@ jobs:
 
       - name: Install Chromium for flashcards
         id: chromium
-        timeout-minutes: 6
+        timeout-minutes: 12
         run: npx --no-install playwright install --with-deps chromium --only-shell 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/chromium-install.log"
 
       - name: Production build (Webpack)
