@@ -44,3 +44,17 @@ Use a compatible installed Playwright Chromium; `CHROME_PATH` can select a local
 ## Boundaries
 
 The context supplies navigation only. Result access still requires an owned server lookup. Synthetic content and publication remain UNKNOWN / PROPOSED / HOLD. No database, deployment, merge or main rewrite is part of this change. A creation that commits but loses its response remains unrecoverable without its ID; an explicit retry can allocate another slot until expiry. No creation idempotency protocol is added.
+## Standalone runner startup evidence
+
+The standalone search/quiz recovery verifier waits for the owned Next
+Development worker's initialized IPC signal through the shared readiness helper.
+Production retains its existing Ready-banner contract. The original 90-second
+startup budget, navigation/request limits, six recovery groups and output paths
+remain unchanged. Before startup, the report records every tracked web source
+hash, requested/checkout/tree/run/attempt identity and tracked changes; startup
+or browser failure retains that evidence. `checkedOutCommit` remains available.
+
+`node --test scripts/verify-search-quiz-startup.mjs` exercises the real standalone
+entry point with a delayed synthetic worker and an explicit stop at the browser
+boundary, plus early-banner/CLI-exit failure. These are startup/report tests,
+not passing browser recovery groups. Real two-mode recovery remains in PR CI.

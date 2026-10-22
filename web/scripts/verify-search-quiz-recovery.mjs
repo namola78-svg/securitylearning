@@ -1,12 +1,13 @@
 // Standalone loopback audit. Uses installed dependencies; never installs, publishes or changes a DB.
 import assert from 'node:assert/strict';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:net';
 import { once } from 'node:events';
-import { mkdir, writeFile, readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { collectBodyLifecycleSource } from './body-lifecycle-source.mjs';
+import { developmentCliEnvironment, observeNextCliReadiness } from './next-cli-readiness.mjs';
 const web = process.env.WEB_DIR ?? fileURLToPath(new URL('../', import.meta.url));
 if (process.env.CI) assert.equal(process.env.WEB_DIR, undefined, 'CI checks its own checkout');
 const require = createRequire(`${web}/package.json`);
@@ -15,19 +16,10 @@ const mode = process.env.BROWSER_MODE ?? 'production';
 assert.ok(['production', 'development'].includes(mode));
 const output = new URL(`../test-results/search-quiz-recovery-browser/${mode}/`, import.meta.url);
 await mkdir(output, { recursive: true });
-const checkout = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: web, encoding: 'utf8' });
-const checkedOutCommit = checkout.status === 0 ? checkout.stdout.trim() : null;
-if (process.env.CI) assert.ok(checkedOutCommit && /^[a-f0-9]{40}$/.test(process.env.SOURCE_HEAD ?? ''), 'CI source identity required');
-const sourceSha256 = {};
-for (const path of ['app/exams/page.tsx','app/exams/results/[attemptId]/page.tsx','components/demo-quiz.tsx','components/demo-exam.tsx','components/demo-result.tsx','components/demo-history.tsx','components/demo-capacity-notice.tsx','lib/demo-assessment-client.ts','lib/server/demo-assessment-http.ts','lib/server/demo-attempt-store.ts','lib/search-navigation.ts', 'scripts/verify-search-quiz-recovery.mjs']) sourceSha256[path] = createHash('sha256').update(await readFile(`${web}/${path}`)).digest('hex');
-const report = { sourceSha256, checkedOutCommit, sourceHead: process.env.SOURCE_HEAD ?? null, baselinePr10: '3a6fe75542157f4c41c56ebcf0bbac2fec3dd550', recoveryPr8: '1109bc403b31d40f973248de233f59b31d032497', mode, scope: 'isolated synthetic loopback; fault interception labelled per check', passed: false, checks: [] };
-const probe = createServer(); probe.listen(0, '127.0.0.1'); await once(probe, 'listening'); const port = probe.address().port;
-await new Promise(resolve => probe.close(resolve));
-const base = `http://localhost:${port}`, root = '/api/demo/assessments/attempts';
+const report = { checkedOutCommit: null, sourceHead: process.env.SOURCE_HEAD ?? null, baselinePr10: '3a6fe75542157f4c41c56ebcf0bbac2fec3dd550', recoveryPr8: '1109bc403b31d40f973248de233f59b31d032497', mode, scope: 'isolated synthetic loopback; fault interception labelled per check', passed: false, phase: 'source', checks: [] };
+const root = '/api/demo/assessments/attempts';
 const search = `/search?${new URLSearchParams({ q: '비밀번호', course: 'security-engineer' })}`;
-const child = spawn(process.execPath, [require.resolve('next/dist/bin/next'), ...(mode === 'development' ? ['dev','--webpack'] : ['start']), '--hostname','127.0.0.1','--port',String(port)], { cwd: web, env: { ...process.env, NODE_ENV:mode, NEXT_TELEMETRY_DISABLED:'1' }, stdio:['ignore','pipe','pipe'] });
-let log = '', browser;
-child.stdout.on('data', x=>{ log+=x; }); child.stderr.on('data', x=>{ log+=x; });
+let log = '', browser, child, base, serverError;
 async function freshBrowser() {
   if(browser) await browser.close();
   const args = ['--no-zygote','--disable-gpu'];
@@ -54,8 +46,26 @@ async function post(context,path,body) {
   return context.request.post(base+root+path,{data:body,headers:{origin:base}});
 }
 try {
+  Object.assign(report, await collectBodyLifecycleSource(web));
+  report.checkedOutCommit = report.checkoutHead; // Preserve the existing report field.
+  if (process.env.CI) assert.ok(/^[a-f0-9]{40}$/.test(process.env.SOURCE_HEAD ?? ''), 'CI source identity required');
+  report.phase = 'server-startup';
+  const probe = createServer(); probe.listen(0, '127.0.0.1'); await once(probe, 'listening'); const port = probe.address().port;
+  await new Promise(resolve => probe.close(resolve));
+  base = `http://localhost:${port}`;
+  const nextBin = require.resolve('next/dist/bin/next');
+  const baseEnv = { ...process.env, NODE_ENV:mode, NEXT_TELEMETRY_DISABLED:'1' };
+  child = spawn(process.execPath, [nextBin, ...(mode === 'development' ? ['dev','--webpack'] : ['start']), '--hostname','127.0.0.1','--port',String(port)], {
+    cwd: web, env: mode === 'development' ? developmentCliEnvironment(nextBin, port, baseEnv) : baseEnv,
+    stdio:['ignore','pipe','pipe', ...(mode === 'development' ? ['ipc'] : [])],
+  });
+  const readiness = observeNextCliReadiness(child, mode, port);
+  child.on('error', error=>{ serverError=error; });
+  child.stdout.on('data', x=>{ log+=x; }); child.stderr.on('data', x=>{ log+=x; });
   const deadline=Date.now()+90000;
-  while(!log.includes('Ready in')) { assert.equal(child.exitCode,null,log); assert.ok(Date.now()<deadline,'startup deadline'); await new Promise(r=>setTimeout(r,100)); }
+  while(!readiness.isReady(log)) { if(serverError) throw serverError; assert.equal(child.exitCode,null,log); assert.equal(child.signalCode,null,log); assert.ok(Date.now()<deadline,'startup deadline'); await new Promise(r=>setTimeout(r,100)); }
+  report.startupReadiness = readiness.snapshot();
+  report.phase = 'browser-checks';
   await freshBrowser();
   report.browserVersion=browser.version();
   const errors=[];
@@ -203,11 +213,11 @@ try {
     assert.equal(posts,0);assert.equal(await page.evaluate(()=>localStorage.getItem('security-learning-state')),null);
     report.checks.push({name:'PR10 flashcard flip, next, Back/Forward and reload retain card/search without assessment or learning-state mutations',passed:true,posts:0});
   }
-  assert.deepEqual(errors,[]);report.pageErrors=errors;report.passed=true;
+  assert.deepEqual(errors,[]);report.pageErrors=errors;report.passed=true;report.phase='complete';
 } catch(error){report.error=error.stack;process.exitCode=1;console.error(error.stack);}
 finally {
   if(browser) await browser.close();
-  if(child.exitCode===null){const stopped=once(child,'exit');child.kill('SIGTERM');const kill=setTimeout(()=>child.kill('SIGKILL'),10000);try{await stopped;}finally{clearTimeout(kill);}}
+  if(child && child.exitCode===null && child.signalCode===null && !serverError){const stopped=once(child,'exit');child.kill('SIGTERM');const kill=setTimeout(()=>child.kill('SIGKILL'),10000);try{await stopped;}finally{clearTimeout(kill);}}
   await writeFile(new URL('results.json',output),JSON.stringify(report,null,2));
   await writeFile(new URL('server.log',output),log);
   console.log(JSON.stringify(report,null,2));

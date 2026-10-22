@@ -47,8 +47,8 @@ jobs:
       - name: TypeScript check
         run: npm run typecheck
 
-      - name: Body lifecycle source and owned CLI readiness regression
-        run: node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs
+      - name: Body and search lifecycle source and owned CLI readiness regression
+        run: node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs scripts/verify-search-quiz-startup.mjs
 
       - name: Vitest
         run: npm test
