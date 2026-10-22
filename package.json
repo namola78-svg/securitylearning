@@ -1,0 +1,22 @@
+{
+  "name": "securitylearning-mobile-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "mobile",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --experimental-transform-types --test packages/learning-core/tests/*.test.mjs mobile/tests/*.test.mjs",
+    "typecheck": "npm run typecheck --workspace @securitylearning/mobile",
+    "mobile": "npm run start --workspace @securitylearning/mobile",
+    "verify:fixture": "node scripts/sync-mobile-fixture.mjs --check"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "1.2.144",
+    "@playwright/test": "1.64.0"
+  }
+}

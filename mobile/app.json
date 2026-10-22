@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "SecurityLearning Demo",
+    "slug": "securitylearning-demo",
+    "version": "0.1.0",
+    "scheme": "securitylearning-demo",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router"
+    ],
+    "android": {
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "lang": "ko"
+    }
+  }
+}
