@@ -221,6 +221,20 @@ jobs:
           BROWSER_MODE: development
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
+      - name: Production recovery guidance (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs recovery-guidance
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development recovery guidance (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs recovery-guidance
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
       - name: Production synthetic assessment flow (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: npm run test:assessment-browser
@@ -377,6 +391,15 @@ jobs:
         with:
           name: creation-recovery-${{ github.event.pull_request.head.sha }}
           path: web/test-results/creation-recovery-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain recovery guidance evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recovery-guidance-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/recovery-guidance-browser/
           retention-days: 7
           if-no-files-found: warn
 
