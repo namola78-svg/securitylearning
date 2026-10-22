@@ -1,0 +1,1871 @@
+{
+  "contractRevision": 1,
+  "baselineCommit": "5d647589c5089d4bff01baac141f67fec9ee45a1",
+  "purpose": "Review-only identity/provenance lock. Changing this file requires explicit review; never regenerate it from the input under validation.",
+  "conceptIds": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16"
+  ],
+  "officialSources": {
+    "qnet-info-process-engineer-2026": {
+      "sourceId": "qnet-info-process-engineer-2026",
+      "version": "2026",
+      "reportId": 991,
+      "pages": 24,
+      "file": "qnet-info-process-engineer-2026.pdf",
+      "sha256": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+      "effectiveStartInclusive": "2026-01-01",
+      "effectiveEndInclusive": "2026-12-31",
+      "canonicalEndExclusiveProposal": "2027-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=991",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "qnet-info-process-engineer-2027-2029": {
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "version": "2027-2029",
+      "reportId": 1453,
+      "pages": 23,
+      "file": "qnet-info-process-engineer-2027-2029.pdf",
+      "sha256": "1fe8466be9b169a68cf87fdc27df66c931b8b84b041acab4a34b07bec1eccf4f",
+      "effectiveStartInclusive": "2027-01-01",
+      "effectiveEndInclusive": "2029-12-31",
+      "canonicalEndExclusiveProposal": "2030-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=1453",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  },
+  "technicalReferences": {
+    "B01": {
+      "url": "https://xlinux.nist.gov/dads/HTML/dataStructure.html",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "Definition; examples",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B02": {
+      "url": "https://xlinux.nist.gov/dads/HTML/stack.html",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "Definition; push/pop",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B03": {
+      "url": "https://xlinux.nist.gov/dads/HTML/queue.html",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "Definition; enqueue/dequeue",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B04": {
+      "url": "https://xlinux.nist.gov/dads/HTML/list.html",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "Definition; implementations",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B05": {
+      "url": "https://swehb.nasa.gov/pages/viewpage.action?pageId=207291050",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "2.2 Peer Reviews; 2.3 Requirements Quality; 2.4 Traceability; 2.6 Models and Diagrams",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B06": {
+      "url": "https://www.postgresql.org/docs/18/sql-createprocedure.html",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "Description; Parameters; Notes (CALL)",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B07": {
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "14.1; 14.1.1 EXPLAIN Basics",
+      "additionalInspectedPinpoints": [
+        "14.1.2 EXPLAIN ANALYZE: actual rows/time vs arbitrary-unit cost estimates"
+      ],
+      "checkedOn": "2026-10-20"
+    },
+    "B08": {
+      "url": "https://www.postgresql.org/docs/18/tutorial-concepts.html",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "2.2 Concepts",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B09": {
+      "url": "https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/entity-data-model",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "Entity Data Model; conceptual model; updated 2021-09-15",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B10": {
+      "url": "https://www.gnu.org/s/bash/manual/html_node/Shell-Scripts.html",
+      "inspectionStatus": "SEARCH_SNIPPET_ONLY_BODY_UNVERIFIED",
+      "publicationMetadata": null,
+      "pinpoint": "3.8 Shell Scripts (search snippet only)",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B11": {
+      "url": "https://www.itu.int/rec/T-REC-X.200-199407-I/en",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "Recommendation approved 1994-07-01; §1.4 and §6",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B12": {
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "PW.1; PW.1.1; PW.1.2 (PDF printed p.11 / physical p.20)",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B13": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "Introduction; Input Validation Strategies",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B14": {
+      "url": "https://www.postgresql.org/docs/18/sql-createfunction.html",
+      "inspectionStatus": "BODY_READ",
+      "publicationMetadata": null,
+      "pinpoint": "RETURNS rettype; SETOF; RETURNS TABLE",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B15": {
+      "url": "https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/",
+      "inspectionStatus": "BODY_EXCERPT_READ",
+      "publicationMetadata": null,
+      "pinpoint": "4.1.1.2.2 Understand Stakeholder Expectations; existing-system constraints paragraph",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B16": {
+      "url": "https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf",
+      "inspectionStatus": "BODY_EXCERPT_READ",
+      "publicationMetadata": {
+        "author": "E. F. Codd",
+        "venue": "Communications of the ACM",
+        "volume": 13,
+        "issue": 6,
+        "date": "1970-06",
+        "pages": "377–387",
+        "doi": "10.1145/362384.362685",
+        "hostRole": "UNIVERSITY_HOSTED_RESEARCH_PAPER_COPY",
+        "pdfPhysicalPages": 11
+      },
+      "pinpoint": "1.3 A Relational View of Data; printed pp.379–380 / PDF physical pp.3–4",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    },
+    "B17": {
+      "url": "https://bit.csc.lsu.edu/~chen/pdf/erd-5-pages.pdf",
+      "inspectionStatus": "PARTIAL_DOCUMENT_BODY_EXCERPT_READ",
+      "publicationMetadata": {
+        "author": "Peter Pin-Shan Chen",
+        "venue": "ACM Transactions on Database Systems",
+        "volume": 1,
+        "issue": 1,
+        "date": "1976-03",
+        "fullPaperPages": "9–36",
+        "availableExcerptPages": "9–13",
+        "doi": "10.1145/320434.320440",
+        "discoveryUrl": "https://bit.csc.lsu.edu/~chen/papers.html",
+        "hostRole": "AUTHOR_PUBLICATION_LIST_EXCERPT",
+        "pdfPhysicalPages": 5
+      },
+      "pinpoint": "2.1 Multilevel Views of Data; 2.2–2.2.3; printed pp.10–12 / PDF physical pp.2–4",
+      "additionalInspectedPinpoints": null,
+      "checkedOn": "2026-10-20"
+    }
+  },
+  "existingConceptIds": [
+    "concept:demo.input_validation",
+    "concept:demo.relational_data_model",
+    "concept:demo.secure_design",
+    "concept:synthetic.input.validation"
+  ],
+  "mappingBindings": {
+    "M01": [
+      "C01",
+      "qnet-info-process-engineer-2026",
+      "96cab2ab5caa5eff4229b7a4c1fee8f3e648206d3f7e0cda42714a46f2927bbd"
+    ],
+    "M02": [
+      "C02",
+      "qnet-info-process-engineer-2026",
+      "a0d2d2140c5df8b26d38b05eecf886c9a29fe8e5904141c73582315c4480affc"
+    ],
+    "M03": [
+      "C03",
+      "qnet-info-process-engineer-2026",
+      "c17f2c1d908b97ef9f2733d01b875171aea37747fb67d9d24990958109229574"
+    ],
+    "M04": [
+      "C04",
+      "qnet-info-process-engineer-2026",
+      "96f1cf81ba96a3004ceb486fb33c1dfd1cd8da4b3cad477edf7f750a682cdff0"
+    ],
+    "M05": [
+      "C05",
+      "qnet-info-process-engineer-2026",
+      "b148731f5c311df8fd8af13304488eb96f15b168d95c5ff19d7b65ab2a91948b"
+    ],
+    "M06": [
+      "C06",
+      "qnet-info-process-engineer-2026",
+      "401affca090d102c932a0beb2fcf1e1596e6a40cc42b3908d9f9a79e917e1fe8"
+    ],
+    "M07": [
+      "C07",
+      "qnet-info-process-engineer-2026",
+      "98332df9dbdf59c15b4964f16492676f366d8908b6e93623b25d045619e77b09"
+    ],
+    "M08": [
+      "C08",
+      "qnet-info-process-engineer-2026",
+      "8559f9436506894b9afee6caa90c061693396a2ce3496be9269674c8062a12a3"
+    ],
+    "M09": [
+      "C09",
+      "qnet-info-process-engineer-2026",
+      "93f2836a5a8e643e05830a71826a8228a30a55568d39c6767fc6376255cd93f8"
+    ],
+    "M10": [
+      "C10",
+      "qnet-info-process-engineer-2026",
+      "240dfa073a3e0debdac4e13d220fc0ad21549f9c42ae76a0c3be2a45088cca01"
+    ],
+    "M11": [
+      "C11",
+      "qnet-info-process-engineer-2026",
+      "c7d4e8f539ed77875907cd2bd1424fe98519e0abf2a72d2ea83da035eaa7ed4b"
+    ],
+    "M12": [
+      "C12",
+      "qnet-info-process-engineer-2026",
+      "e6f259fcbb836695e213de532f53f60fdebc907aac928f970469e760834fd7de"
+    ],
+    "M13": [
+      "C13",
+      "qnet-info-process-engineer-2026",
+      "b9d9cfb385fc5a9cbf70e8d63358b26def0ef8b35d046e31dbcddc30ca495283"
+    ],
+    "M14": [
+      "C14",
+      "qnet-info-process-engineer-2026",
+      "82d24a8531aeb2b9cd28fedefacb706aaf6e5f59bff61b3789a70dada2305664"
+    ],
+    "M15": [
+      "C15",
+      "qnet-info-process-engineer-2026",
+      "6dec885be32810bced856cce85c54b82310710d2de69441ed623c5cde7ae5054"
+    ],
+    "M16": [
+      "C16",
+      "qnet-info-process-engineer-2026",
+      "d95a96b209be1f3fa93a46338256a4e2171f6ba93c611d50c7fd109cadba1ab9"
+    ],
+    "M17": [
+      "C02",
+      "qnet-info-process-engineer-2027-2029",
+      "2808992cd3e8d7f56af24c60096288200c9535bd711a84b5e6d65259b033b100"
+    ],
+    "M18": [
+      "C03",
+      "qnet-info-process-engineer-2027-2029",
+      "3d45bd2334705bd849bdfe479bfededc9572d649b11c544701579b05a7bc83cb"
+    ],
+    "M19": [
+      "C04",
+      "qnet-info-process-engineer-2027-2029",
+      "e8518acfac1d61c67dedb018ef1551ee5b67fd939960d340e2c2d1ec390f625d"
+    ],
+    "M20": [
+      "C10",
+      "qnet-info-process-engineer-2027-2029",
+      "39c4f226e7e97dbc5422a5ff0e83cd896fa6dd0109c7b67ae45c54574f8ce1d9"
+    ],
+    "M21": [
+      "C11",
+      "qnet-info-process-engineer-2027-2029",
+      "66caee6735af5c147766a13f8704df4a205cad10bdbb29bb710e8bf132e85ccd"
+    ],
+    "M22": [
+      "C12",
+      "qnet-info-process-engineer-2027-2029",
+      "8da0e176256623fde17dfaf1d2005882e86f212957649ee7ead7ea555d833466"
+    ],
+    "M23": [
+      "C13",
+      "qnet-info-process-engineer-2027-2029",
+      "5048a028f68763aebc510ff32b1814e9369ee35088861334b3f35079c6005bda"
+    ],
+    "M24": [
+      "C14",
+      "qnet-info-process-engineer-2027-2029",
+      "4d16684e2f7437a1deab2f50f41a30a26ba274045d24ae1dc07f2c2ca6e8555c"
+    ],
+    "M25": [
+      "C15",
+      "qnet-info-process-engineer-2027-2029",
+      "032af178e4f11ae8c4627565d2e1c3973cb7d4ec222313378a216103ae8b2bb6"
+    ],
+    "M26": [
+      "C16",
+      "qnet-info-process-engineer-2027-2029",
+      "23576359ec136ed49ce3d89aabf3355ce9aee75cc4ee28483188480fcf823b12"
+    ],
+    "M27": [
+      "C01",
+      "qnet-info-process-engineer-2026",
+      "82f6f6ed947ccfaadaab3577375926147c0a12189bf2a74aa002ab249e868d2e"
+    ],
+    "M28": [
+      "C02",
+      "qnet-info-process-engineer-2026",
+      "3cdc464aae98e1192fd549bfbc218b63b57752287ecec7619f3589361cf6fbe0"
+    ],
+    "M29": [
+      "C03",
+      "qnet-info-process-engineer-2026",
+      "007e2ab53907b42d1de10d87deb6068ae03908aebb34a55c8c2a8ac9cf31369c"
+    ],
+    "M30": [
+      "C08",
+      "qnet-info-process-engineer-2026",
+      "59e2554acd7c7914493d7c3445cd2088bf9e60095485b5e932be0cd7c8c81c56"
+    ],
+    "M31": [
+      "C14",
+      "qnet-info-process-engineer-2026",
+      "f666dceee0666bb8890580d4a53dfefb85035b4707af4d62966191f9be05e023"
+    ],
+    "M32": [
+      "C16",
+      "qnet-info-process-engineer-2026",
+      "a21ba44b9194fbe2e2004ce95f6da87c12a088723aa264e2c52ad6cfe1f47197"
+    ],
+    "M33": [
+      "C01",
+      "qnet-info-process-engineer-2027-2029",
+      "ac194b6059f4ed384d14b77ab8a999e1eaa074a905fdbd2a1d6e9da9fe0cd323"
+    ],
+    "M34": [
+      "C02",
+      "qnet-info-process-engineer-2027-2029",
+      "c567317a4313019f24a616a3780b3afe530948f0eeb346d0f20369c617f66cbc"
+    ],
+    "M35": [
+      "C03",
+      "qnet-info-process-engineer-2027-2029",
+      "5821b9f7961b77d3a2cd10d1d97afac58f665103ca9613a7632d21f5fa6b4ac2"
+    ],
+    "M36": [
+      "C08",
+      "qnet-info-process-engineer-2027-2029",
+      "6b78f3a95b85f81f06ec7bee7f14093e58263a25d16c487c4020ecb4a2e6d384"
+    ],
+    "M37": [
+      "C14",
+      "qnet-info-process-engineer-2027-2029",
+      "23ba3136cf70ee2bced696780d84e871fcfa5fccb36aa630f252daf3cccaad32"
+    ],
+    "M38": [
+      "C16",
+      "qnet-info-process-engineer-2027-2029",
+      "9960a8605b08e539d79f81f22ce3d4ecca4057813cc0c665b2bb01feae617c53"
+    ]
+  },
+  "relations": {
+    "R01": [
+      "C05",
+      "C04",
+      "broader"
+    ],
+    "R02": [
+      "C06",
+      "C04",
+      "broader"
+    ],
+    "R03": [
+      "C07",
+      "C04",
+      "broader"
+    ],
+    "R04": [
+      "C10",
+      "C11",
+      "related"
+    ],
+    "R05": [
+      "C14",
+      "C15",
+      "related"
+    ]
+  },
+  "editorialRounds": {
+    "editorial-20261020-02": {
+      "boundaryBindings": {
+        "BR01": {
+          "candidateRef": "C09",
+          "optionIds": [
+            "BR01-A",
+            "BR01-B"
+          ],
+          "kind": "SPLIT_PROPOSAL",
+          "mappingCandidateRefs": [
+            "M09"
+          ],
+          "relationCandidateRefs": [],
+          "contextOnlySourceLocators": null,
+          "optionLabels": {
+            "BR01-A": [
+              "쿼리 실행계획 분석",
+              "Query plan analysis"
+            ],
+            "BR01-B": [
+              "쿼리 실행 성능 측정",
+              "Query execution performance measurement"
+            ]
+          }
+        },
+        "BR02": {
+          "candidateRef": "C11",
+          "optionIds": [
+            "BR02-A",
+            "BR02-B"
+          ],
+          "kind": "SPLIT_PROPOSAL",
+          "mappingCandidateRefs": [
+            "M11",
+            "M21"
+          ],
+          "relationCandidateRefs": [
+            "R04"
+          ],
+          "contextOnlySourceLocators": null,
+          "optionLabels": {
+            "BR02-A": [
+              "개념적 데이터 모델링",
+              "Conceptual data modeling"
+            ],
+            "BR02-B": [
+              "논리적 데이터 모델 설계",
+              "Logical data model design"
+            ]
+          }
+        },
+        "BR03": {
+          "candidateRef": "C08",
+          "optionIds": [
+            "BR03-A",
+            "BR03-B"
+          ],
+          "kind": "SCOPE_ALTERNATIVES",
+          "mappingCandidateRefs": [
+            "M08",
+            "M30",
+            "M36"
+          ],
+          "relationCandidateRefs": [],
+          "contextOnlySourceLocators": [
+            {
+              "sourceId": "qnet-info-process-engineer-2026",
+              "examMode": "PRACTICAL",
+              "major": "2. 데이터 입출력 구현",
+              "detail": "3. 데이터 조작 프로시저 작성하기",
+              "pdfPhysicalPages": [
+                13,
+                14
+              ]
+            },
+            {
+              "sourceId": "qnet-info-process-engineer-2027-2029",
+              "examMode": "PRACTICAL",
+              "major": "2. 데이터 입출력 구현",
+              "detail": "3. 데이터 조작 프로시저 작성하기",
+              "pdfPhysicalPages": [
+                12,
+                13
+              ]
+            }
+          ],
+          "optionLabels": {
+            "BR03-A": [
+              "DBMS 저장 프로시저",
+              "DBMS stored procedure"
+            ],
+            "BR03-B": [
+              "애플리케이션 데이터 접근 루틴",
+              "Application data access routine"
+            ]
+          }
+        }
+      },
+      "failedRetrievalAttempts": [
+        {
+          "url": "https://www.gnu.org/s/bash/manual/bash.pdf",
+          "result": "FETCH_FAILED_NO_BODY"
+        },
+        {
+          "url": "https://ftp.gnu.org/old-gnu/Manuals/bash/html_chapter/bashref_3.html",
+          "result": "FETCH_FAILED_NO_BODY"
+        },
+        {
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html",
+          "result": "FETCH_FAILED_NO_BODY"
+        },
+        {
+          "url": "https://git.savannah.gnu.org/cgit/bash.git/plain/doc/bashref.texi?h=bash-5.3",
+          "result": "HTTP_503_NO_BODY"
+        }
+      ],
+      "baselineCommit": "c125596aee55f0ac4ef295a4e592b9a56b9c7bf3",
+      "checkedOn": "2026-10-20",
+      "replacementDefinitionCandidates": [
+        "C10"
+      ]
+    }
+  },
+  "conceptLabels": {
+    "C01": [
+      "현행 시스템 분석",
+      "As-is system analysis"
+    ],
+    "C02": [
+      "소프트웨어 요구사항 검토",
+      "Software requirements review"
+    ],
+    "C03": [
+      "분석모델 검토",
+      "Analysis model review"
+    ],
+    "C04": [
+      "자료구조",
+      "Data structure"
+    ],
+    "C05": [
+      "스택",
+      "Stack"
+    ],
+    "C06": [
+      "큐",
+      "Queue"
+    ],
+    "C07": [
+      "리스트",
+      "List"
+    ],
+    "C08": [
+      "데이터베이스 프로시저",
+      "Database procedure"
+    ],
+    "C09": [
+      "쿼리 성능 분석·측정",
+      "Query performance analysis and measurement"
+    ],
+    "C10": [
+      "관계형 데이터 모델",
+      "Relational data model"
+    ],
+    "C11": [
+      "데이터 모델링",
+      "Data modeling"
+    ],
+    "C12": [
+      "셸 스크립트",
+      "Shell script"
+    ],
+    "C13": [
+      "OSI 기본참조모델",
+      "OSI basic reference model"
+    ],
+    "C14": [
+      "소프트웨어 보안 설계",
+      "Software security design"
+    ],
+    "C15": [
+      "입력값 검증",
+      "Input validation"
+    ],
+    "C16": [
+      "스칼라 사용자 정의 DB 함수",
+      "Scalar user-defined database function"
+    ]
+  },
+  "bundleProvenance": {
+    "createdOn": "2026-10-20",
+    "snapshotCommit": "c050514e2547adbf71bc4c613c31152e03eec3bb"
+  },
+  "definitionSupplement": {
+    "sourceCommit": "018766228564f7b2eb1d989a8c8f08ad8e37f1ff",
+    "baseline": {
+      "repository": "namola78-svg/securitylearning",
+      "commit": "5d647589c5089d4bff01baac141f67fec9ee45a1",
+      "bundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.json",
+      "bundleBlobSha": "7dec2d2a4ea4c0e03d505befe46249994815b4e0",
+      "candidateRef": "C12",
+      "definitionRevision": "draft-1"
+    },
+    "checkedOn": "2026-10-20",
+    "technicalReferenceIdentity": {
+      "supplementLocalReferenceId": "B18",
+      "title": "Ubuntu Noble bash(1): GNU Bourne-Again SHell",
+      "requestedUrl": "https://manpages.ubuntu.com/manpages/noble/en/man1/bash.1.html",
+      "resolvedUrl": "https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html",
+      "sourceRole": "UPSTREAM_MANPAGE_DISTRIBUTED_BY_UBUNTU",
+      "packageName": "bash",
+      "packageVersionDisplayed": "5.2.21-2ubuntu4",
+      "distributionSeries": "Ubuntu 24.04 LTS (noble)",
+      "inspectionStatus": "BODY_EXCERPT_READ",
+      "sectionsRead": [
+        "DESCRIPTION",
+        "ARGUMENTS",
+        "COMMAND EXECUTION"
+      ],
+      "acquisitionMode": "WEB_TEXT_RETRIEVAL",
+      "fileSha256": null
+    },
+    "clausePinpoints": {
+      "SC01": "DESCRIPTION",
+      "SC02": "ARGUMENTS",
+      "SC03": "COMMAND EXECUTION"
+    },
+    "retrievalHistory": {
+      "earlierB10Status": "SEARCH_SNIPPET_ONLY_BODY_UNVERIFIED",
+      "earlierB10StatusPreserved": true,
+      "currentRetries": [
+        {
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html",
+          "result": "FETCH_TIMEOUT_NO_BODY"
+        },
+        {
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html",
+          "result": "HTTP_403_NO_BODY"
+        },
+        {
+          "url": "https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html",
+          "result": "FETCH_FAILED_NO_BODY"
+        }
+      ]
+    },
+    "copyrightNoticeObservation": {
+      "section": "COPYRIGHT",
+      "namedOrganization": "Free Software Foundation, Inc.",
+      "displayedYearRange": "1989–2022"
+    }
+  },
+  "emptyWorksheet": {
+    "sourceCommit": "652decdb5d7f37dbd7fffba15565fd50af20279d",
+    "baseline": {
+      "repository": "namola78-svg/securitylearning",
+      "commit": "018766228564f7b2eb1d989a8c8f08ad8e37f1ff",
+      "coreBundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.json",
+      "coreBundleBlobSha": "7dec2d2a4ea4c0e03d505befe46249994815b4e0",
+      "supplementPath": "ontology/QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.json",
+      "supplementBlobSha": "4a5cf9224c8d1d2b2b268473d04efefab700f8fd"
+    },
+    "createdOn": "2026-10-20",
+    "decisionVocabulary": {
+      "concept": [
+        "ACCEPT_DEFINITION",
+        "REQUEST_REVISION",
+        "REQUEST_SPLIT",
+        "REJECT_CANDIDATE",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "mapping": [
+        "RECOMMEND_MAPPING",
+        "REQUEST_REVISION",
+        "REJECT_CANDIDATE",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "matchKind": [
+        "IDENTICAL_SCOPE",
+        "OVERLAPPING_SCOPE",
+        "PREREQUISITE",
+        "RELATED",
+        "CONTRADICTORY",
+        "UNRESOLVED"
+      ],
+      "relation": [
+        "RECOMMEND_RELATION",
+        "REQUEST_REVISION",
+        "REJECT_CANDIDATE",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "boundary": [
+        "RECOMMEND_OPTION",
+        "REQUEST_REVISION",
+        "REJECT_PROPOSAL",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "rights": [
+        "UNKNOWN",
+        "PENDING",
+        "AUTHORIZED",
+        "RESTRICTED",
+        "DENIED",
+        "EXPIRED"
+      ]
+    },
+    "priorityGroups": {
+      "P01": {
+        "candidateRefs": [
+          "C08",
+          "C09",
+          "C11"
+        ],
+        "mappingCandidateRefs": [
+          "M08",
+          "M09",
+          "M11",
+          "M21",
+          "M30",
+          "M36"
+        ]
+      },
+      "P02": {
+        "candidateRefs": [
+          "C01",
+          "C02",
+          "C03"
+        ],
+        "mappingCandidateRefs": [
+          "M01",
+          "M02",
+          "M03",
+          "M17",
+          "M18",
+          "M27",
+          "M28",
+          "M29",
+          "M33",
+          "M34",
+          "M35"
+        ]
+      },
+      "P03": {
+        "candidateRefs": [
+          "C04",
+          "C05",
+          "C06",
+          "C07"
+        ],
+        "mappingCandidateRefs": [
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M19"
+        ]
+      },
+      "P04": {
+        "candidateRefs": [
+          "C10"
+        ],
+        "mappingCandidateRefs": [
+          "M10",
+          "M20"
+        ]
+      },
+      "P05": {
+        "candidateRefs": [
+          "C12",
+          "C13"
+        ],
+        "mappingCandidateRefs": [
+          "M12",
+          "M13",
+          "M22",
+          "M23"
+        ]
+      },
+      "P06": {
+        "candidateRefs": [
+          "C14",
+          "C15",
+          "C16"
+        ],
+        "mappingCandidateRefs": [
+          "M14",
+          "M15",
+          "M16",
+          "M24",
+          "M25",
+          "M26",
+          "M31",
+          "M32",
+          "M37",
+          "M38"
+        ]
+      }
+    },
+    "rightsSubjectBindings": {
+      "WR01": "qnet-info-process-engineer-2026",
+      "WR02": "qnet-info-process-engineer-2027-2029",
+      "WR03": "B01",
+      "WR04": "B02",
+      "WR05": "B03",
+      "WR06": "B04",
+      "WR07": "B05",
+      "WR08": "B06",
+      "WR09": "B07",
+      "WR10": "B08",
+      "WR11": "B09",
+      "WR12": "B10",
+      "WR13": "B11",
+      "WR14": "B12",
+      "WR15": "B13",
+      "WR16": "B14",
+      "WR17": "B15",
+      "WR18": "B16",
+      "WR19": "B17",
+      "WR20": "B18"
+    },
+    "officialRightsPinpoint": "출제기준 전체; 구체 이용 범위는 intendedUse에 별도 명시"
+  },
+  "delegatedWorksheet": {
+    "sourceCommit": "17d7a52efa6f9be28141d24c6d9fd102466868e2",
+    "namedReviewer": "이기영",
+    "recordedOn": "2026-10-20",
+    "delegationInstruction": "검토자명은 이기영, 나머지는 니가 판단해",
+    "editorialPreparationFingerprints": {
+      "BR01-split-draft-2": "d6920fe1eb45481749a1fa03b74bbc857e01326bf5f3e50424733f246cefaee4"
+    },
+    "preparationBindings": {
+      "CR-C09": "BR01-split-draft-2",
+      "MR-M09": "BR01-split-draft-2",
+      "BRW-BR01": "BR01-split-draft-2"
+    }
+  },
+  "revision2": {
+    "sourceCommit": "9930897b7061f6836cff9ca97c8070bd15f0d265",
+    "baseline": {
+      "repository": "namola78-svg/securitylearning",
+      "commit": "17d7a52efa6f9be28141d24c6d9fd102466868e2",
+      "coreBundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.json",
+      "coreBundleBlobSha": "7dec2d2a4ea4c0e03d505befe46249994815b4e0",
+      "worksheetPath": "ontology/QNET_INFO_PROCESS_ENGINEER_REVIEW_WORKSHEET_20261020.json",
+      "worksheetBlobSha": "3b11ac1c6e9b99b4a8349caf85059ae950ac3968",
+      "supplementPath": "ontology/QNET_INFO_PROCESS_ENGINEER_C12_EVIDENCE_20261020.json",
+      "supplementBlobSha": "4a5cf9224c8d1d2b2b268473d04efefab700f8fd"
+    },
+    "createdOn": "2026-10-20",
+    "conceptIds": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09-A",
+      "C09-B",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16"
+    ],
+    "conceptLabels": {
+      "C01": [
+        "현행 시스템 분석",
+        "As-is system analysis"
+      ],
+      "C02": [
+        "소프트웨어 요구사항 검토",
+        "Software requirements review"
+      ],
+      "C03": [
+        "분석모델 검토",
+        "Analysis model review"
+      ],
+      "C04": [
+        "자료구조",
+        "Data structure"
+      ],
+      "C05": [
+        "스택",
+        "Stack"
+      ],
+      "C06": [
+        "큐",
+        "Queue"
+      ],
+      "C07": [
+        "리스트",
+        "List"
+      ],
+      "C08": [
+        "DBMS 저장 프로시저",
+        "DBMS stored procedure"
+      ],
+      "C09-A": [
+        "쿼리 실행계획 분석",
+        "Query plan analysis"
+      ],
+      "C09-B": [
+        "쿼리 실행 성능 측정",
+        "Query execution performance measurement"
+      ],
+      "C10": [
+        "관계형 데이터 모델",
+        "Relational data model"
+      ],
+      "C11": [
+        "데이터 모델링",
+        "Data modeling"
+      ],
+      "C12": [
+        "셸 스크립트",
+        "Shell script"
+      ],
+      "C13": [
+        "OSI 기본참조모델",
+        "OSI basic reference model"
+      ],
+      "C14": [
+        "소프트웨어 보안 설계",
+        "Software security design"
+      ],
+      "C15": [
+        "입력값 검증",
+        "Input validation"
+      ],
+      "C16": [
+        "스칼라 사용자 정의 DB 함수",
+        "Scalar user-defined database function"
+      ]
+    },
+    "conceptProvenance": {
+      "C01": {
+        "baselineCandidateRef": "C01",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C01",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C02": {
+        "baselineCandidateRef": "C02",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C02",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C03": {
+        "baselineCandidateRef": "C03",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C03",
+        "changeKind": "REVISED_IN_REVIEW_DRAFT_ONLY"
+      },
+      "C04": {
+        "baselineCandidateRef": "C04",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C04",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C05": {
+        "baselineCandidateRef": "C05",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C05",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C06": {
+        "baselineCandidateRef": "C06",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C06",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C07": {
+        "baselineCandidateRef": "C07",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C07",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C08": {
+        "baselineCandidateRef": "C08",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C08",
+        "changeKind": "REVISED_IN_REVIEW_DRAFT_ONLY",
+        "boundaryOptionRef": "BR03-A"
+      },
+      "C09-A": {
+        "baselineCandidateRef": "C09",
+        "baselineWorksheetItemId": "CR-C09",
+        "preparationId": "BR01-split-draft-2",
+        "optionRef": "BR01-A",
+        "optionDefinitionRevision": "split-draft-2",
+        "changeKind": "SPLIT_IN_REVIEW_DRAFT_ONLY"
+      },
+      "C09-B": {
+        "baselineCandidateRef": "C09",
+        "baselineWorksheetItemId": "CR-C09",
+        "preparationId": "BR01-split-draft-2",
+        "optionRef": "BR01-B",
+        "optionDefinitionRevision": "split-draft-2",
+        "changeKind": "SPLIT_IN_REVIEW_DRAFT_ONLY"
+      },
+      "C10": {
+        "baselineCandidateRef": "C10",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C10",
+        "changeKind": "REVISED_IN_REVIEW_DRAFT_ONLY"
+      },
+      "C11": {
+        "baselineCandidateRef": "C11",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C11",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C12": {
+        "baselineCandidateRef": "C12",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C12",
+        "changeKind": "SUPPLEMENT_REFERENCE_ADDED_DEFINITION_UNCHANGED"
+      },
+      "C13": {
+        "baselineCandidateRef": "C13",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C13",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C14": {
+        "baselineCandidateRef": "C14",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C14",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C15": {
+        "baselineCandidateRef": "C15",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C15",
+        "changeKind": "CARRIED_FORWARD"
+      },
+      "C16": {
+        "baselineCandidateRef": "C16",
+        "baselineDefinitionRevision": "draft-1",
+        "baselineWorksheetItemId": "CR-C16",
+        "changeKind": "CARRIED_FORWARD"
+      }
+    },
+    "conceptDispositions": {
+      "C01": "DEFERRED_FOR_MORE_EVIDENCE",
+      "C02": "DEFINITION_CARRIED_FORWARD",
+      "C03": "REVISION_PREPARED_PENDING_REVIEW",
+      "C04": "DEFINITION_CARRIED_FORWARD",
+      "C05": "DEFINITION_CARRIED_FORWARD",
+      "C06": "DEFINITION_CARRIED_FORWARD",
+      "C07": "DEFINITION_CARRIED_FORWARD",
+      "C08": "REVISION_PREPARED_PENDING_REVIEW",
+      "C09-A": "SPLIT_DRAFT_PREPARED",
+      "C09-B": "SPLIT_DRAFT_PREPARED",
+      "C10": "REVISION_PREPARED_PENDING_REVIEW",
+      "C11": "DEFERRED_PENDING_SCOPE_REVISION_AND_EVIDENCE",
+      "C12": "DEFINITION_CARRIED_FORWARD",
+      "C13": "DEFINITION_CARRIED_FORWARD",
+      "C14": "DEFINITION_CARRIED_FORWARD",
+      "C15": "DEFINITION_CARRIED_FORWARD",
+      "C16": "DEFINITION_CARRIED_FORWARD"
+    },
+    "changeBindings": {
+      "V2-01": {
+        "baselineCandidateRefs": [
+          "C03"
+        ],
+        "revisedCandidateRefs": [
+          "C03"
+        ],
+        "mappingCandidateRefs": [
+          "M03",
+          "M18",
+          "M29",
+          "M35"
+        ]
+      },
+      "V2-02": {
+        "baselineCandidateRefs": [
+          "C08"
+        ],
+        "revisedCandidateRefs": [
+          "C08"
+        ],
+        "mappingCandidateRefs": [
+          "M08",
+          "M30",
+          "M36"
+        ]
+      },
+      "V2-03": {
+        "baselineCandidateRefs": [
+          "C09"
+        ],
+        "revisedCandidateRefs": [
+          "C09-A",
+          "C09-B"
+        ],
+        "mappingCandidateRefs": [
+          "M09"
+        ]
+      },
+      "V2-04": {
+        "baselineCandidateRefs": [
+          "C10"
+        ],
+        "revisedCandidateRefs": [
+          "C10"
+        ],
+        "mappingCandidateRefs": [
+          "M10",
+          "M20"
+        ]
+      },
+      "V2-05": {
+        "baselineCandidateRefs": [
+          "C12"
+        ],
+        "revisedCandidateRefs": [
+          "C12"
+        ],
+        "mappingCandidateRefs": [
+          "M12",
+          "M22"
+        ]
+      }
+    },
+    "unresolvedStatuses": {
+      "C01": "NEEDS_MORE_EVIDENCE",
+      "C03": "DRAFT_REVISION_REQUIRES_REVIEW",
+      "C08": "DRAFT_REVISION_REQUIRES_REVIEW",
+      "C09-A": "NO_OFFICIAL_MAPPING_PROPOSED",
+      "M09": "UNRESOLVED",
+      "C10": "DRAFT_REVISION_REQUIRES_REVIEW",
+      "C11": "SCOPE_REVISION_AND_EVIDENCE_REQUIRED",
+      "R04": "DEFERRED",
+      "B10": "SEARCH_SNIPPET_ONLY_BODY_UNVERIFIED",
+      "BR03-B": "NOT_MATERIALIZED"
+    },
+    "validationChecks": [
+      "unique_17_local_concepts",
+      "unique_38_mapping_ids",
+      "unique_5_relation_ids",
+      "unique_18_technical_references",
+      "all_definition_basis_refs_resolve",
+      "no_dangling_mapping_targets",
+      "no_dangling_relation_endpoints",
+      "official_metadata_preserved",
+      "original_17_reference_objects_preserved",
+      "B18_origin_and_rights_preserved",
+      "B10_body_unverified_preserved",
+      "all_38_source_locators_preserved",
+      "mapping_dates_and_hashes_match_source",
+      "all_mappings_proposed_unresolved",
+      "all_concepts_proposed_unapproved",
+      "split_target_M09_only_and_C09A_unmapped",
+      "exact_10_recomparisons_marked",
+      "baseline_recommendations_26_overlap_12_unresolved",
+      "personal_vs_delegated_authorship_preserved",
+      "rights_20_exactly_preserved",
+      "all_rights_unknown_no_permission_grants",
+      "all_current_candidates_references_HOLD",
+      "no_expert_relations_or_implicit_identity",
+      "hierarchy_prerequisite_graph_acyclic",
+      "specific_to_general_broader_direction",
+      "related_unique_unordered_pairs",
+      "zero_promotions_and_publication_hold"
+    ],
+    "evidenceLimitCandidates": [
+      "C01",
+      "C11",
+      "C12"
+    ]
+  },
+  "recomparison": {
+    "inspectedSourceCommit": "b13e8239ea933684a4283c6b9e6605b37b139fb7",
+    "limitedRoundId": "scope-recomparison-20261020-01",
+    "limitedRoundDigest": "13bf82749cb97ad88c98903dc851eae1cc6f1ce0218eafc339a6791395978f0d",
+    "liveRoundMetadata": {
+      "reviewRoundId": "official-viewer-recomparison-20261020-01",
+      "checkedOn": "2026-10-20",
+      "timeZone": "Asia/Seoul",
+      "baselineCommit": "20e5bddd787b70f14d7673076400ab1c32ba5d1a",
+      "baselineBundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+      "baselineBundleBlobSha": "fe5e1a75d38490450196e2b645269945d7d89538",
+      "previousLimitedComparisonRoundRef": "scope-recomparison-20261020-01",
+      "namedReviewer": "이기영",
+      "judgmentAuthor": "Codex AI",
+      "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+      "inspectionMode": "LIVE_OFFICIAL_QNET_REPORT_VIEWER_UI",
+      "comparisonStatus": "CURRENT_OFFICIAL_VIEWER_BODY_COMPARED_EDITORIAL_DECISION",
+      "freshOfficialSourceBodyRead": true,
+      "newOfficialSourceFileCaptured": false,
+      "newSourceFileSha256": null,
+      "isHumanPersonalAttestation": false,
+      "isCanonicalApproval": false,
+      "limits": [
+        "공식 뷰어의 지정 9쪽만 직접 읽었다. 두 문서 전체 47쪽을 이번에 재검사한 것은 아니다.",
+        "두 PDF 저장 동작은 실패했다. 새 파일 바이트·SHA-256·원본 PDF와의 바이트 동일성은 확인하지 못했다.",
+        "기존 PDF 해시는 기준 파일의 이력으로 보존한다. 이번 실시간 뷰어 내용을 그 해시에 새로 결속한 증거로 사용하지 않는다.",
+        "앞선 본문 접근 실패 기록은 해당 단계의 이력으로 남긴다. 이번에는 같은 공식 보고서 뷰어에서 본문을 직접 확인했다.",
+        "원문 문구 확인과 대상 개념의 편집 의미 판단·개인 전문가 승인·권리 허락은 독립이다."
+      ],
+      "viewerSourceRechecks": [
+        {
+          "sourceId": "qnet-info-process-engineer-2026",
+          "reportId": 991,
+          "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=991",
+          "qualificationObserved": "정보처리기사",
+          "effectiveStartInclusiveObserved": "2026-01-01",
+          "effectiveEndInclusiveObserved": "2026-12-31",
+          "viewerTotalPagesObserved": 24,
+          "inspectedViewerPages1Based": [
+            1,
+            3,
+            5,
+            12,
+            20
+          ],
+          "sourceLocatorPageRelationship": "VIEWER_PAGE_POSITIONS_MATCH_BASELINE_PDF_LOCATORS_IN_INSPECTED_SCOPE",
+          "identityEvidence": [
+            "공식 Q-net 보고서 URL의 jmCd=1320 및 mcrtrNo",
+            "첫 페이지의 자격명·적용기간",
+            "뷰어의 총 쪽수와 대상 항목 계층"
+          ],
+          "downloadAttempt": {
+            "control": "저장 > PDF 파일로 저장",
+            "result": "DOWNLOAD_FAILED",
+            "fileBytesAvailable": false,
+            "fileSha256": null
+          },
+          "baselinePdfSha256ForHistoryOnly": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+          "byteEqualityToBaselinePdf": "NOT_CHECKED"
+        },
+        {
+          "sourceId": "qnet-info-process-engineer-2027-2029",
+          "reportId": 1453,
+          "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=1453",
+          "qualificationObserved": "정보처리기사",
+          "effectiveStartInclusiveObserved": "2027-01-01",
+          "effectiveEndInclusiveObserved": "2029-12-31",
+          "viewerTotalPagesObserved": 23,
+          "inspectedViewerPages1Based": [
+            1,
+            5,
+            11,
+            19
+          ],
+          "sourceLocatorPageRelationship": "VIEWER_PAGE_POSITIONS_MATCH_BASELINE_PDF_LOCATORS_IN_INSPECTED_SCOPE",
+          "identityEvidence": [
+            "공식 Q-net 보고서 URL의 jmCd=1320 및 mcrtrNo",
+            "첫 페이지의 자격명·적용기간",
+            "뷰어의 총 쪽수와 대상 항목 계층"
+          ],
+          "downloadAttempt": {
+            "control": "저장 > PDF 파일로 저장",
+            "result": "DOWNLOAD_FAILED",
+            "fileBytesAvailable": false,
+            "fileSha256": null
+          },
+          "baselinePdfSha256ForHistoryOnly": "1fe8466be9b169a68cf87fdc27df66c931b8b84b041acab4a34b07bec1eccf4f",
+          "byteEqualityToBaselinePdf": "NOT_CHECKED"
+        }
+      ],
+      "wordingComparisons": [
+        {
+          "comparisonId": "WC01",
+          "old": {
+            "sourceId": "qnet-info-process-engineer-2026",
+            "viewerPage1Based": 12,
+            "section": "분석모델 확인하기",
+            "performanceOrdinals": [
+              1,
+              2,
+              3
+            ]
+          },
+          "revised": {
+            "sourceId": "qnet-info-process-engineer-2027-2029",
+            "viewerPage1Based": 11,
+            "section": "분석모델 확인하기",
+            "performanceOrdinals": [
+              1,
+              2,
+              3
+            ]
+          },
+          "method": "OFFICIAL_VIEWER_RENDERED_TEXT_REMOVE_WHITESPACE",
+          "textEqualInInspectedBlock": true,
+          "limit": "이 세 수행기준 블록만의 정규화한 문구 일치다. 시각적 동일성·전체 실기·개념 범위 동일성을 승인하지 않는다."
+        },
+        {
+          "comparisonId": "WC02",
+          "old": {
+            "sourceId": "qnet-info-process-engineer-2026",
+            "viewerPage1Based": 20,
+            "section": "SQL 응용 > 절차형 SQL 작성하기",
+            "performanceOrdinals": [
+              1
+            ]
+          },
+          "revised": {
+            "sourceId": "qnet-info-process-engineer-2027-2029",
+            "viewerPage1Based": 19,
+            "section": "SQL 응용 > 절차형 SQL 작성하기",
+            "performanceOrdinals": [
+              1
+            ]
+          },
+          "method": "OFFICIAL_VIEWER_RENDERED_TEXT_REMOVE_WHITESPACE",
+          "textEqualInInspectedBlock": true,
+          "limit": "첫 프로시저 수행기준에 한정한다. 같은 페이지의 사용자 정의함수 표기 차이는 별도로 남는다."
+        }
+      ],
+      "collateralObservations": [
+        {
+          "sourceId": "qnet-info-process-engineer-2027-2029",
+          "viewerPage1Based": 19,
+          "scope": "절차형 SQL 두 번째 사용자 정의함수 수행기준",
+          "observation": "기존 기록의 작성ㄴ할 표기가 이번 뷰어에서도 보인다.",
+          "correctionIntent": "UNVERIFIED",
+          "createsNewMapping": false
+        }
+      ],
+      "summary": {
+        "sourceBodyRecomparisonsCompleted": 10,
+        "inspectedViewerPageCount": 9,
+        "overlappingScopeEditorialRecommendations": 4,
+        "unresolvedRecommendations": 6,
+        "semanticRecommendationChangesFromPreviousLimitedRound": 0,
+        "newPdfFilesCaptured": 0,
+        "mappingPromotions": 0,
+        "canonicalApprovals": 0,
+        "personalHumanAttestations": 0,
+        "publicationDecision": "HOLD"
+      },
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "validation": {
+        "checkedOn": "2026-10-20",
+        "checksPassed": 24,
+        "checks": [
+          "baseline_data_exactly_preserved_except_new_round_and_current_annotations",
+          "ten_unique_comparisons",
+          "same_ten_targets_as_previous_limited_round",
+          "source_locator_period_hash_history_preserved",
+          "definition_snapshots_match",
+          "ten_current_annotation_refs_resolve",
+          "body_comparison_completed_separate_from_semantic_resolution",
+          "two_viewer_source_identities_match_baseline",
+          "nine_viewer_pages",
+          "every_record_page_directly_read",
+          "current_body_reads_do_not_claim_pdf_hash_binding",
+          "two_bounded_wording_comparisons",
+          "four_partial_scope_recommendations",
+          "six_unresolved_recommendations",
+          "recommendations_unchanged_from_previous_limited_round",
+          "C03_explicit_and_inferred_scope_separated",
+          "C08_storage_not_invented",
+          "C10_sibling_context_not_absorbed",
+          "scope_rationale_and_next_evidence_present",
+          "named_reviewer_vs_AI_author_preserved",
+          "all_38_actual_mappings_proposed_unresolved_no_allocated_ids",
+          "concepts_relations_refs_rights_sources_unchanged",
+          "prior_comparison_and_validation_records_preserved",
+          "unknown_hold_zero_promotions"
+        ],
+        "scopeLimit": "구조·이력·판정 수량 검사다. 의미 해결·전문가·권리 승인이 아니다."
+      }
+    },
+    "initialMappingAssessments": {
+      "M03": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "UNRESOLVED",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M08": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "UNRESOLVED",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M09": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "UNRESOLVED",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "구판의 성능 측정 항목을 실제 실행 측정 초안 C09-B와 우선 비교하도록 로컬 대상을 지정했다. 이 변경은 포함 범위나 동등성 확인이 아니며 C09-A에는 연결을 만들지 않는다."
+      },
+      "M10": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M18": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "UNRESOLVED",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M20": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M29": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M30": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M35": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      },
+      "M36": {
+        "namedReviewer": "이기영",
+        "judgmentAuthor": "Codex AI",
+        "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+        "recordedOn": "2026-10-20",
+        "isHumanPersonalAttestation": false,
+        "isCanonicalApproval": false,
+        "editorialDisposition": "RECOMPARISON_REQUIRED_AFTER_DRAFT_CHANGE",
+        "baselineRecommendedMatchKind": "OVERLAPPING_SCOPE",
+        "revisedScopeComparisonCompleted": false,
+        "canonicalMappingCreated": false,
+        "rationale": "대상 정의 또는 명칭·범위를 수정했으므로 이전 판단을 새 정의의 승인으로 승계하지 않는다. 원문 위치를 보존하고 범위 대조를 다시 해야 한다."
+      }
+    },
+    "recordBindings": {
+      "M03": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B05"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [],
+        "contextObservationCount": 0
+      },
+      "M08": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B06"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [],
+        "contextObservationCount": 1
+      },
+      "M09": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B07"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [],
+        "contextObservationCount": 1
+      },
+      "M10": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B16"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "정의역",
+          "튜플"
+        ],
+        "contextObservationCount": 2
+      },
+      "M18": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B05"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [],
+        "contextObservationCount": 0
+      },
+      "M20": {
+        "recommendedMatchKind": "UNRESOLVED",
+        "technicalBasisIds": [
+          "B16"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "정의역",
+          "튜플"
+        ],
+        "contextObservationCount": 2
+      },
+      "M29": {
+        "recommendedMatchKind": "OVERLAPPING_SCOPE",
+        "technicalBasisIds": [
+          "B05"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "일관성 검토",
+          "의견 기록"
+        ],
+        "contextObservationCount": 0
+      },
+      "M30": {
+        "recommendedMatchKind": "OVERLAPPING_SCOPE",
+        "technicalBasisIds": [
+          "B06"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "DBMS라는 실행 주체 표기",
+          "저장 위치"
+        ],
+        "contextObservationCount": 0
+      },
+      "M35": {
+        "recommendedMatchKind": "OVERLAPPING_SCOPE",
+        "technicalBasisIds": [
+          "B05"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "일관성 검토",
+          "의견 기록"
+        ],
+        "contextObservationCount": 0
+      },
+      "M36": {
+        "recommendedMatchKind": "OVERLAPPING_SCOPE",
+        "technicalBasisIds": [
+          "B06"
+        ],
+        "notExplicitlyStatedInInspectedPassage": [
+          "DBMS라는 실행 주체 표기",
+          "저장 위치"
+        ],
+        "contextObservationCount": 0
+      }
+    },
+    "currentAssessmentMeaning": "공식 뷰어의 해당 본문과 개정 정의를 AI가 대조했음. 의미 해결·전문가·canonical·권리 승인이 아님.",
+    "currentInspectionSummary": {
+      "latestRoundRef": "official-viewer-recomparison-20261020-01",
+      "officialViewerBodyReadMappings": 10,
+      "officialViewerPagesInspected": 9,
+      "newPdfFilesCaptured": 0,
+      "pendingSemanticResolutionsInInspectedMappings": 6,
+      "partialScopeEditorialRecommendationsInInspectedMappings": 4,
+      "actualMappingStage": "PROPOSED",
+      "actualMatchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "note": "기존 비교·접근 실패·검사 기록은 각각의 기준 commit에 속하는 이력으로 보존한다."
+    }
+  },
+  "c11Supplement": {
+    "inspectedSourceCommit": "f5f3bbeae6ddb36facbe59ff233e4c4a1bbf6b1d",
+    "initialHistoryDigest": "aa4247ae6ea1c1b69e19c6817e5a8febc6875a48412935f56653e36523d3f7c1",
+    "baseline": {
+      "repository": "namola78-svg/securitylearning",
+      "commit": "ada734b07d22013e46e1fa976743b4397309b333",
+      "revisedBundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+      "revisedBundleBlobSha": "995bd341227f8085f5abafc5e647b427ad34dc98",
+      "originalBundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.json",
+      "originalBundleBlobSha": "7dec2d2a4ea4c0e03d505befe46249994815b4e0"
+    },
+    "followupMetadata": {
+      "inspectionId": "C11-FAGIN-BODY-20261020-01",
+      "checkedOn": "2026-10-20",
+      "timeZone": "Asia/Seoul",
+      "baselineCommit": "8a55730295f5958eeb6bee51dd6a7c7cd79ce7ff",
+      "baselineSupplementBlobSha": "cbe6e7cf883a1629969562048af0bde9953a95bb",
+      "existingReferenceId": "C11-REF04",
+      "priorInspectionStatus": "ABSTRACT_BODY_READ_FULL_PAPER_UNVERIFIED",
+      "namedReviewer": "이기영",
+      "judgmentAuthor": "Codex AI",
+      "method": "AI_DELEGATED_BY_NAMED_REVIEWER",
+      "isHumanPersonalAttestation": false,
+      "isCanonicalApproval": false,
+      "acquisition": {
+        "publisherUrlAttempted": "https://dl.acm.org/doi/pdf/10.1145/320557.320571",
+        "publisherFetchResult": "NO_BODY_RETURNED",
+        "authorPapersPage": "https://ronfagin.com/papers/",
+        "authorPageEntryTitle": "Multivalued dependencies and a new normal form for relational databases",
+        "linkedPdfUrl": "https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-tods77.pdf",
+        "sourceRole": "AUTHOR_LINKED_PAPER_COPY",
+        "fileBasename": "500-tods77.pdf",
+        "fileSizeBytes": 1288349,
+        "fileSha256": "95d888900d75c7b48428ad7836d5418e4c739e5c808a7d52245d1de969c95a70",
+        "pdfPageCount": 17,
+        "pdfHeaderVerified": true,
+        "titleAuthorAndImprintObserved": true,
+        "publication": {
+          "author": "Ronald Fagin",
+          "title": "Multivalued Dependencies and a New Normal Form for Relational Databases",
+          "journal": "ACM Transactions on Database Systems",
+          "volume": 2,
+          "issue": 3,
+          "month": "1977-09",
+          "printedPages": "262–278"
+        },
+        "identityLimit": "해시는 이번 저자 연결 경로에서 확보한 파일의 신원이다. 발행기관 체크섬·서명이나 ACM 경로 파일과의 바이트 동일성은 확인하지 않았다.",
+        "preservation": {
+          "fileName": "fagin-tods77.pdf",
+          "retainedForInternalReview": true
+        }
+      },
+      "readingScope": {
+        "inspectionStatus": "SELECTED_BODY_DEFINITIONS_READ_AND_VISUALLY_CHECKED",
+        "textExtractionMethods": [
+          "web PDF text retrieval",
+          "pypdf selected-page extraction"
+        ],
+        "bodySectionsRead": [
+          "2. Definition of Multivalued Dependencies: definition and notation assumptions",
+          "3. A New Normal Form: BCNF/4NF definitions and Theorem 2 statement"
+        ],
+        "pinpoints": [
+          {
+            "section": "2",
+            "printedPage": 265,
+            "pdfPhysicalPage1Based": 4,
+            "purpose": "MVD 정의·서로소 전제"
+          },
+          {
+            "section": "3",
+            "printedPage": 267,
+            "pdfPhysicalPage1Based": 6,
+            "purpose": "BCNF·4NF 정의와 Theorem 2 진술"
+          },
+          {
+            "section": "3",
+            "printedPage": 268,
+            "pdfPhysicalPage1Based": 7,
+            "purpose": "이어지는 문맥을 텍스트로 확인; 증명 독립 검증 아님"
+          }
+        ],
+        "renderedAndVisuallyCheckedPdfPages1Based": [
+          1,
+          4,
+          6
+        ],
+        "allPaperPagesRead": false,
+        "proofsIndependentlyValidated": false,
+        "algorithmsExecuted": false,
+        "caution": "화살표 등 OCR 손상 가능성은 렌더링으로 대조했다. 원문 표기는 수정하지 않았고 정의를 옮긴 편집 요약과 구분한다."
+      },
+      "notationLimit": "읽은 §2의 기본 정의는 X·Y·Z의 서로소 전제를 둔다. §8의 일반화·§6의 특수 사례를 검증한 것으로 확대하지 않는다.",
+      "conflictHandling": {
+        "existingConflictRef": "C11-CONFLICT01",
+        "decisionPreserved": "DO_NOT_USE_ARCHIVED_VENDOR_CLAIM_AS_FORMAL_DEFINITION",
+        "additionalSupport": "이전 초록 대조에 원 논문 §3의 정의·정리 진술 위치를 추가했다.",
+        "upstreamCorrectionVerified": false
+      },
+      "remainingUnverified": [
+        "논문 전체·모든 증명·분해 알고리즘의 독립 검증",
+        "1NF·2NF·3NF·5NF의 형식적 정의 전체와 종속성 보존 성질",
+        "일반 설계 절차·업무 의미·품질검증의 완전성",
+        "Q-net M11/M21의 평가 범위·깊이 및 최종 canonical 대상·전문가 심사",
+        "의도한 이용행위에 적용할 저작권·재이용 근거"
+      ],
+      "copyrightNoticeObservation": {
+        "organizationObserved": "Association for Computing Machinery",
+        "yearObserved": 1977,
+        "pdfPhysicalPage1Based": 1,
+        "noticeSummaryKo": "비영리 재출판과 고지·출처 표시 조건을 언급하는 당시 문구를 관찰했다.",
+        "isGrantApplicabilityVerified": false
+      },
+      "fileUseScopeReview": {
+        "sameWorkRightsSubjectRef": "C11-REF04",
+        "resourceUrl": "https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-tods77.pdf",
+        "intendedUse": "정의 일부와 서지·수식 표기의 내부 검토",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "verifiedRightsHolder": null,
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "expiresOn": null,
+        "reviewer": null,
+        "decision": null,
+        "permissionEvidence": null,
+        "note": "기존 초록 참조의 권리 기록을 파일 이용 허락으로 확대하지 않는다. 관찰한 고지의 적용 가능성은 미판정이다."
+      },
+      "changeBoundary": {
+        "newConcepts": 0,
+        "definitionsChanged": 0,
+        "canonicalWrites": 0,
+        "officialMappingsCreated": 0,
+        "mappingPromotions": 0,
+        "boundaryAdoptions": 0,
+        "relationAdoptions": 0,
+        "pdfAddedToGit": false,
+        "sourceImagesAddedToGit": false
+      },
+      "publicationDecision": "HOLD",
+      "validation": {
+        "checkedOn": "2026-10-20",
+        "checksPassed": 16,
+        "checks": [
+          "existing_supplement_data_exactly_preserved",
+          "same_existing_reference_resolves",
+          "baseline_reference_and_rights_counts_unchanged",
+          "downloaded_pdf_identity_recorded",
+          "author_linked_copy_not_publisher_authenticity",
+          "partial_body_read_not_whole_paper",
+          "page_numbers_match_publication_offset",
+          "rendered_pages_match_checked_outputs",
+          "three_distinct_formal_findings",
+          "conflict_rejection_preserved",
+          "unverified_scope_explicit",
+          "copyright_notice_not_approved_grant",
+          "AI_author_not_human_attestation",
+          "all_baseline_mapping_and_relation_snapshots_unchanged",
+          "no_adoption_or_canonical_publication",
+          "source_file_retained_without_publication"
+        ],
+        "scopeLimit": "문서 신원·검토 범위·스냅샷·상태 검사이며 이론의 독립 증명·공식 평가 범위·권리 승인이 아니다."
+      }
+    },
+    "findingBindings": {
+      "NF01": {
+        "findingId": "NF01",
+        "kind": "PRIMARY_BODY_DEFINITION_OBSERVED",
+        "section": "3",
+        "printedPage": 267,
+        "pdfPhysicalPage1Based": 6,
+        "isOfficialExamScopeAssertion": false
+      },
+      "NF02": {
+        "findingId": "NF02",
+        "kind": "PRIMARY_BODY_DEFINITION_OBSERVED",
+        "section": "3",
+        "printedPage": 267,
+        "pdfPhysicalPage1Based": 6,
+        "isOfficialExamScopeAssertion": false
+      },
+      "NF03": {
+        "findingId": "NF03",
+        "kind": "THEOREM_STATEMENT_OBSERVED_NOT_INDEPENDENT_PROOF",
+        "section": "3, Theorem 2",
+        "printedPage": 267,
+        "pdfPhysicalPage1Based": 6,
+        "isOfficialExamScopeAssertion": false
+      }
+    },
+    "currentPaperReadingSummary": {
+      "referenceId": "C11-REF04",
+      "latestInspectionId": "C11-FAGIN-BODY-20261020-01",
+      "selectedBodyRead": true,
+      "wholePaperVerified": false,
+      "pdfAcquired": true,
+      "originalReferenceEntryPreserved": true,
+      "formalScope": "BCNF/4NF 정의 및 Theorem 2 진술에 한정",
+      "copyrightReuseAuthorized": false,
+      "publicationDecision": "HOLD"
+    }
+  }
+}

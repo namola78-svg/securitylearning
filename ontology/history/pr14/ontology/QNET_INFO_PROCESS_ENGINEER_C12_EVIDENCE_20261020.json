@@ -1,0 +1,189 @@
+{
+  "format": "REVIEW_ONLY_DEFINITION_EVIDENCE_SUPPLEMENT",
+  "formatRevision": 1,
+  "checkedOn": "2026-10-20",
+  "timeZone": "Asia/Seoul",
+  "authoringMethod": "AI_ASSISTED_SOURCE_COMPARISON",
+  "baseline": {
+    "repository": "namola78-svg/securitylearning",
+    "commit": "5d647589c5089d4bff01baac141f67fec9ee45a1",
+    "bundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_CONCEPT_DRAFTS_20261020.json",
+    "bundleBlobSha": "7dec2d2a4ea4c0e03d505befe46249994815b4e0",
+    "candidateRef": "C12",
+    "definitionRevision": "draft-1"
+  },
+  "technicalReference": {
+    "supplementLocalReferenceId": "B18",
+    "title": "Ubuntu Noble bash(1): GNU Bourne-Again SHell",
+    "requestedUrl": "https://manpages.ubuntu.com/manpages/noble/en/man1/bash.1.html",
+    "resolvedUrl": "https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html",
+    "sourceRole": "UPSTREAM_MANPAGE_DISTRIBUTED_BY_UBUNTU",
+    "packageName": "bash",
+    "packageVersionDisplayed": "5.2.21-2ubuntu4",
+    "distributionSeries": "Ubuntu 24.04 LTS (noble)",
+    "inspectionStatus": "BODY_EXCERPT_READ",
+    "sectionsRead": [
+      "DESCRIPTION",
+      "ARGUMENTS",
+      "COMMAND EXECUTION"
+    ],
+    "acquisitionMode": "WEB_TEXT_RETRIEVAL",
+    "fileSha256": null,
+    "coverage": "셸 명령을 담은 파일을 Bash가 읽고 실행한다는 핵심 설명을 본문에서 대조했다.",
+    "limits": [
+      "Bash 구현의 배포 문헌이다. 모든 셸·POSIX 전체 사양의 본문 확인이 아니다.",
+      "페이지의 패키지 버전은 관찰한 배포판 버전이다. Q-net이 지정한 버전이나 최신판으로 채택한 것은 아니다.",
+      "GNU 웹 매뉴얼 B10 본문 미확보 기록을 대체하거나 검증 완료로 변경하지 않는다.",
+      "웹 본문을 읽었고 독립 파일 바이트의 해시·발행기관 서명·페이지 불변성은 확인하지 않았다."
+    ],
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD"
+  },
+  "definitionComparison": {
+    "candidateRef": "C12",
+    "definitionTextPreserved": "셸이 해석하는 명령을 텍스트 파일에 기록하여 실행할 수 있게 한 프로그램.",
+    "finding": "CORE_DESCRIPTION_SUPPORTED_BY_IMPLEMENTATION_MANPAGE",
+    "findingIsLifecycleState": false,
+    "definitionReviewState": "PROPOSED",
+    "supportedClauses": [
+      {
+        "claimId": "SC01",
+        "pinpoint": "DESCRIPTION",
+        "observationKo": "Bash가 파일 또는 표준 입력에서 읽은 명령을 실행하는 인터프리터라는 설명을 확인했다.",
+        "coverage": "해석 주체와 파일 입력의 관계"
+      },
+      {
+        "claimId": "SC02",
+        "pinpoint": "ARGUMENTS",
+        "observationKo": "조건에 맞는 파일 인자를 셸 명령 파일로 읽고 실행하는 설명을 확인했다.",
+        "coverage": "셸 명령을 담은 파일의 실행"
+      },
+      {
+        "claimId": "SC03",
+        "pinpoint": "COMMAND EXECUTION",
+        "observationKo": "해당 파일을 셸 명령을 포함하는 셸 스크립트로 부르는 문맥을 확인했다.",
+        "coverage": "파일과 shell script 용어의 연결"
+      }
+    ],
+    "unresolved": [
+      "일반 개념의 최종 경계와 별칭 채택",
+      "구판 shell script와 신판 쉘 스크립트의 공식 평가 범위 동등성",
+      "구현별 셸 동작의 포함 수준"
+    ],
+    "adoptedDefinitionChange": false,
+    "expertReviewer": null,
+    "expertDecision": null
+  },
+  "mappingComparisons": [
+    {
+      "mappingCandidateRef": "M12",
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocatorFromBaseline": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍언어활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "1. 운영체제 기초 활용",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "5. shell script",
+        "pdfPhysicalPages": [
+          8
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 6
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "useOfSupplement": "기술 용어의 핵심 설명을 비교할 참고 근거만 추가한다.",
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    },
+    {
+      "mappingCandidateRef": "M22",
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocatorFromBaseline": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍 언어 활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "1. 운영체제 기초 활용",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "5. 쉘 스크립트",
+        "pdfPhysicalPages": [
+          7
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 7,
+            "row": 21
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "useOfSupplement": "기술 용어의 핵심 설명을 비교할 참고 근거만 추가한다.",
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "expertReviewer": null,
+      "expertDecision": null,
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "retrievalHistory": {
+    "earlierB10Status": "SEARCH_SNIPPET_ONLY_BODY_UNVERIFIED",
+    "earlierB10StatusPreserved": true,
+    "currentRetries": [
+      {
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html",
+        "result": "FETCH_TIMEOUT_NO_BODY"
+      },
+      {
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html",
+        "result": "HTTP_403_NO_BODY"
+      },
+      {
+        "url": "https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html",
+        "result": "FETCH_FAILED_NO_BODY"
+      }
+    ]
+  },
+  "rightsReview": {
+    "copyrightNoticeObservation": {
+      "section": "COPYRIGHT",
+      "namedOrganization": "Free Software Foundation, Inc.",
+      "displayedYearRange": "1989–2022"
+    },
+    "verifiedRightsHolder": null,
+    "permissionEvidence": null,
+    "licenseAssessment": "NOT_PERFORMED",
+    "intendedUse": "정의와 범위의 내부 검토",
+    "allowedReuseActions": null,
+    "territory": null,
+    "expiresOn": null,
+    "rightsReviewer": null,
+    "decision": null,
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD"
+  },
+  "changeBoundary": {
+    "canonicalWrites": 0,
+    "officialMappingsCreated": 0,
+    "mappingPromotions": 0,
+    "newOfficialQnetSources": 0,
+    "originalBundleUnchanged": true,
+    "originalConceptCount": 16,
+    "originalMappingCount": 38,
+    "originalRelationCount": 5,
+    "originalTechnicalReferenceCount": 17
+  },
+  "publicationDecision": "HOLD"
+}

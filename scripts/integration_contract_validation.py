@@ -100,6 +100,8 @@ def _schema_errors(value: Any, spec: dict[str, Any], root: dict[str, Any], path:
     if isinstance(value, list):
         if len(value) < spec.get("minItems", 0):
             errors.append(f"{path}:minItems")
+        if "maxItems" in spec and len(value) > spec["maxItems"]:
+            errors.append(f"{path}:maxItems")
         if spec.get("uniqueItems") and len({json.dumps(item, sort_keys=True) for item in value}) != len(value):
             errors.append(f"{path}:uniqueItems")
         if "items" in spec:
@@ -120,6 +122,11 @@ def _schema_errors(value: Any, spec: dict[str, Any], root: dict[str, Any], path:
             else:
                 errors.extend(_schema_errors(child, child_schema, root, f"{path}.{key}"))
     return errors
+
+
+def schema_errors(value: Any, spec: dict[str, Any]) -> list[str]:
+    """Validate a local schema without loading or changing the canonical DTO schema."""
+    return _schema_errors(value, spec, spec, "$")
 
 
 def validate_dto(record: dict[str, Any], definition: str) -> list[str]:
@@ -394,3 +401,4 @@ def filter_public_response(
         else:
             response.append(record)
     return response, sorted(set(denied))
+
