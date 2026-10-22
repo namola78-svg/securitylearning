@@ -82,8 +82,21 @@ try:
     adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
     adb("shell", "svc", "wifi", "disable")
     adb("shell", "svc", "data", "disable")
-    assert adb("shell", "settings", "get", "global", "airplane_mode_on") == "1"
-    assert "enabled" not in adb("shell", "cmd", "wifi", "status").lower()
+    # Android changes radio state asynchronously. Match the Wi-Fi state line,
+    # rather than unrelated enabled scan/report fields in the command output.
+    deadline = time.monotonic() + 30
+    while True:
+        wifi_status = adb("shell", "cmd", "wifi", "status")
+        wifi_setting = adb("shell", "settings", "get", "global", "wifi_on")
+        if wifi_setting == "0" and re.search(r"(?mi)^wi-?fi is disabled\s*$", wifi_status):
+            break
+        assert time.monotonic() < deadline, "Wi-Fi did not disable: " + wifi_status
+        time.sleep(1)
+    airplane = adb("shell", "settings", "get", "global", "airplane_mode_on")
+    mobile_data = adb("shell", "settings", "get", "global", "mobile_data")
+    report["network"] = {"airplaneMode": airplane, "wifiSetting": wifi_setting,
+                         "wifiStatus": wifi_status, "mobileData": mobile_data}
+    assert airplane == "1" and mobile_data == "0", report["network"]
     report["device"] = {key: adb("shell", "getprop", prop) for key, prop in {
         "api": "ro.build.version.sdk", "release": "ro.build.version.release", "abi": "ro.product.cpu.abi", "fingerprint": "ro.build.fingerprint",
     }.items()}
