@@ -40,7 +40,11 @@ jobs:
           cmdline-tools-version: '15859902'
           log-accepted-android-sdk-licenses: false
       - name: Install SDK versions from the locked React Native catalog
-        run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+        run: |
+          mkdir -p mobile/test-results/android
+          sdkmanager --list > mobile/test-results/android/sdk-packages.txt
+          sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+          test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"
       - name: Build standalone internal-test APK
         run: node scripts/build-mobile-android.mjs
       - name: Verify signature, embedded Hermes, ABI and permissions

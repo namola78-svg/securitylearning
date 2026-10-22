@@ -26,7 +26,8 @@ variant uses the template's **public debug signing key**, with minification off;
 it is only an internal demo and is not a store release or a production identity.
 No EAS account, production signing key, or store submission is involved.
 
-With the Android SDK (platform/build-tools 37, NDK 27.1.12297006, CMake 3.22.1),
+With the Android SDK (platform `android-37.0`, build-tools 37.0.0,
+NDK 27.1.12297006, CMake 3.22.1),
 Java 17 and Node 24 installed, run from the repository root:
 
 ```sh
@@ -43,6 +44,9 @@ low-memory eviction, reboot, or prove behavior on a physical ARM64 device or iOS
 The APK inspector checks its signer, embedded Hermes bytecode, both ABIs, and
 absence of microphone permission. Generated `android/` and `ios/` directories are
 ignored; app configuration and the pinned lockfile are the editable source.
+The local CNG plugin adds AGP's `compileSdkMinor = 0` to Android modules using
+compile SDK 37, matching Google's published `android-37.0` platform. It leaves
+the template's target SDK unchanged and does not edit installed dependencies.
 
 CI retains the exact APK, its SHA-256, all tracked source digests, generated native
 input digests, run/attempt/checkout identity and native UI report. An APK upload
