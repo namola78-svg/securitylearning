@@ -5,7 +5,10 @@ const marker = "// SecurityLearning: Android 37.0 minor API";
 // Applies to the app and every autolinked Android library without editing npm.
 module.exports = config => withProjectBuildGradle(config, mod => {
   if (mod.modResults.language !== "groovy") throw new Error("Expected Expo Groovy Android template");
-  if (!mod.modResults.contents.includes(marker)) mod.modResults.contents += `
+  if (mod.modResults.contents.includes(marker)) return mod;
+  const anchor = 'apply plugin: "expo-root-project"';
+  if (!mod.modResults.contents.includes(anchor)) throw new Error("Expected Expo root plugin anchor");
+  const correction = `
 ${marker}
 subprojects { androidProject ->
     ["com.android.application", "com.android.library"].each { pluginId ->
@@ -19,5 +22,7 @@ subprojects { androidProject ->
     }
 }
 `;
+  // Expo/React root plugins may evaluate :app eagerly. Register callbacks first.
+  mod.modResults.contents = mod.modResults.contents.replace(anchor, correction + "\n" + anchor);
   return mod;
 });
