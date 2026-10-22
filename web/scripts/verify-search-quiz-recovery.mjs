@@ -8,18 +8,23 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { collectBodyLifecycleSource } from './body-lifecycle-source.mjs';
 import { developmentCliEnvironment, observeNextCliReadiness } from './next-cli-readiness.mjs';
+import { createRouteFailureGuard } from './search-recovery-route-guard.mjs';
 const web = process.env.WEB_DIR ?? fileURLToPath(new URL('../', import.meta.url));
 if (process.env.CI) assert.equal(process.env.WEB_DIR, undefined, 'CI checks its own checkout');
 const require = createRequire(`${web}/package.json`);
 const { chromium, expect } = require('@playwright/test');
 const mode = process.env.BROWSER_MODE ?? 'production';
 assert.ok(['production', 'development'].includes(mode));
-const output = new URL(`../test-results/search-quiz-recovery-browser/${mode}/`, import.meta.url);
+assert.ok([undefined, '1'].includes(process.env.SEARCH_RECOVERY_FAULT_EVIDENCE), 'unknown fault evidence selection');
+const output = new URL(process.env.SEARCH_RECOVERY_FAULT_EVIDENCE === '1'
+  ? `../test-results/search-quiz-route-failure-browser/${mode}/runner/`
+  : `../test-results/search-quiz-recovery-browser/${mode}/`, import.meta.url);
 await mkdir(output, { recursive: true });
 const report = { checkedOutCommit: null, sourceHead: process.env.SOURCE_HEAD ?? null, baselinePr10: '3a6fe75542157f4c41c56ebcf0bbac2fec3dd550', recoveryPr8: '1109bc403b31d40f973248de233f59b31d032497', mode, scope: 'isolated synthetic loopback; fault interception labelled per check', passed: false, phase: 'source', checks: [] };
 const root = '/api/demo/assessments/attempts';
 const search = `/search?${new URLSearchParams({ q: '비밀번호', course: 'security-engineer' })}`;
 let log = '', browser, child, base, serverError;
+const routeGuard = createRouteFailureGuard();
 async function freshBrowser() {
   if(browser) await browser.close();
   const args = ['--no-zygote','--disable-gpu'];
@@ -59,6 +64,7 @@ try {
     cwd: web, env: mode === 'development' ? developmentCliEnvironment(nextBin, port, baseEnv) : baseEnv,
     stdio:['ignore','pipe','pipe', ...(mode === 'development' ? ['ipc'] : [])],
   });
+  report.ownedServer = { cliPid: child.pid, port };
   const readiness = observeNextCliReadiness(child, mode, port);
   child.on('error', error=>{ serverError=error; });
   child.stdout.on('data', x=>{ log+=x; }); child.stderr.on('data', x=>{ log+=x; });
@@ -66,6 +72,7 @@ try {
   while(!readiness.isReady(log)) { if(serverError) throw serverError; assert.equal(child.exitCode,null,log); assert.equal(child.signalCode,null,log); assert.ok(Date.now()<deadline,'startup deadline'); await new Promise(r=>setTimeout(r,100)); }
   report.startupReadiness = readiness.snapshot();
   report.phase = 'browser-checks';
+  await routeGuard.run(async () => {
   await freshBrowser();
   report.browserVersion=browser.version();
   const errors=[];
@@ -95,7 +102,7 @@ try {
     const context=await browser.newContext({locale:'ko-KR'}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
     let posts=0,gets=0;
     page.on('request',r=>{if(r.url().includes(root)){if(r.method()==='POST')posts++;else gets++;}});
-    await page.route(`**${root}/*/submit`,async route=>{const body=route.request().postDataJSON();body.answers[0].choice=2;const seed=await route.fetch({postData:JSON.stringify(body)});assert.equal(seed.status(),200);await route.continue();});
+    await page.route(`**${root}/*/submit`,routeGuard.wrap(async route=>{const body=route.request().postDataJSON();body.answers[0].choice=2;const seed=await route.fetch({postData:JSON.stringify(body)});assert.equal(seed.status(),200);await route.continue();}));
     await gotoQuiz(page);await page.getByRole('radio',{name:/식별/}).check();await page.getByRole('button',{name:'답안 제출',exact:true}).click();
     await expect(page.locator('p[role="alert"]')).toContainText('이미 제출');assert.equal(posts,2);assert.equal(gets,0);
     const recovery=page.getByRole('link',{name:'제출 결과 다시 확인'});const target=new URL(await recovery.getAttribute('href'),base);assert.equal(target.searchParams.get('search'),search);
@@ -110,13 +117,13 @@ try {
     await freshBrowser();
     const context=await browser.newContext({locale:'ko-KR'}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));let posts=0,gets=0;
     page.on('request',r=>{if(r.url().includes(root)){if(r.method()==='POST')posts++;else gets++;}});
-    await page.route(`**${root}/*/submit`,async route=>{const committed=await route.fetch();assert.equal(committed.status(),200);await route.fulfill({status:503,json:{error:'AUDIT_LOST_COMMIT_RESPONSE'}});});
+    await page.route(`**${root}/*/submit`,routeGuard.wrap(async route=>{const committed=await route.fetch();assert.equal(committed.status(),200);await route.fulfill({status:503,json:{error:'AUDIT_LOST_COMMIT_RESPONSE'}});}));
     await gotoQuiz(page);await page.getByRole('radio',{name:/식별/}).check();await page.getByRole('button',{name:'답안 제출',exact:true}).click();
     await expect(page.locator('.quiz-panel').getByRole('status')).toContainText('정답이에요');assert.equal(posts,2);assert.equal(gets,1);await returnLink(page);
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('security-learning-state')).demoHistory.length),1);
     await page.getByRole('link',{name:'제출 결과 보기'}).click();await expect(page.getByRole('heading',{name:'연습을 마쳤어요'})).toBeVisible();await page.reload();await expect(page.getByRole('heading',{name:'연습을 마쳤어요'})).toBeVisible();await returnLink(page);
     const url=page.url();let held,release;let intercept=true;
-    await page.route(`**${root}/*`,async route=>{if(route.request().method()!=='GET')return route.continue();if(intercept){return route.fulfill({status:503,json:{error:'AUDIT_READ_FAILURE'}});}held=route;await new Promise(r=>{release=r;});await route.continue();});
+    await page.route(`**${root}/*`,routeGuard.wrap(async route=>{if(route.request().method()!=='GET')return route.continue();if(intercept){return route.fulfill({status:503,json:{error:'AUDIT_READ_FAILURE'}});}held=route;await new Promise(r=>{release=r;});await route.continue();}));
     await page.goto(url);await expect(page.locator('p[role="alert"]')).toBeVisible();await returnLink(page);
     intercept=false;await page.getByRole('button',{name:'다시 조회'}).click();await expect(page.getByRole('status')).toContainText('서버의 제출 결과');await returnLink(page);
     const end=Date.now()+5000;while(!held){assert.ok(Date.now()<end);await new Promise(r=>setTimeout(r,10));}release();
@@ -213,12 +220,26 @@ try {
     assert.equal(posts,0);assert.equal(await page.evaluate(()=>localStorage.getItem('security-learning-state')),null);
     report.checks.push({name:'PR10 flashcard flip, next, Back/Forward and reload retain card/search without assessment or learning-state mutations',passed:true,posts:0});
   }
+  routeGuard.throwIfFailed();
   assert.deepEqual(errors,[]);report.pageErrors=errors;report.passed=true;report.phase='complete';
+  });
 } catch(error){report.error=error.stack;process.exitCode=1;console.error(error.stack);}
 finally {
-  if(browser) await browser.close();
-  if(child && child.exitCode===null && child.signalCode===null && !serverError){const stopped=once(child,'exit');child.kill('SIGTERM');const kill=setTimeout(()=>child.kill('SIGKILL'),10000);try{await stopped;}finally{clearTimeout(kill);}}
-  await writeFile(new URL('results.json',output),JSON.stringify(report,null,2));
-  await writeFile(new URL('server.log',output),log);
+  const failFinalization = (field, resource, error) => {
+    report.passed = false; process.exitCode = 1;
+    (report[field] ??= []).push({ resource, errorName: error?.name ?? 'Error', code: error?.code ?? null });
+    report.error ??= `Search recovery ${resource} failed`;
+    console.error(`Search recovery ${resource} failed`);
+  };
+  try { if(browser) await browser.close(); } catch(error) { failFinalization('cleanupErrors', 'browser', error); }
+  try {
+    if(child && child.exitCode===null && child.signalCode===null && !serverError){const stopped=once(child,'exit');child.kill('SIGTERM');const kill=setTimeout(()=>child.kill('SIGKILL'),10000);try{await stopped;}finally{clearTimeout(kill);}}
+  } catch(error) { failFinalization('cleanupErrors', 'owned-cli', error); }
+  report.routeFailure = routeGuard.snapshot();
+  // A callback may reject while an otherwise successful run is closing.
+  try { routeGuard.throwIfFailed(); } catch(error) { report.passed = false; process.exitCode = 1; report.error ??= error.stack; }
+  // A failed log write must still allow JSON persistence and CLI cleanup.
+  try { await writeFile(new URL('server.log',output),log); } catch(error) { failFinalization('persistenceErrors', 'server-log', error); }
+  try { await writeFile(new URL('results.json',output),JSON.stringify(report,null,2)); } catch(error) { failFinalization('persistenceErrors', 'results-json', error); }
   console.log(JSON.stringify(report,null,2));
 }

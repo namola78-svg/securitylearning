@@ -58,3 +58,40 @@ or browser failure retains that evidence. `checkedOutCommit` remains available.
 entry point with a delayed synthetic worker and an explicit stop at the browser
 boundary, plus early-banner/CLI-exit failure. These are startup/report tests,
 not passing browser recovery groups. Real two-mode recovery remains in PR CI.
+
+## Asynchronous route failure evidence
+
+All three Playwright route callbacks use `search-recovery-route-guard.mjs`.
+Callback rejection is consumed and races the owning browser-check task, so an
+unhandled callback cannot skip this runner's normal finalization. A sanitized
+`SearchRecoveryRouteError` and allowlisted error name/code are recorded without
+copying request URLs, cookies, headers or arbitrary exception messages. Late
+rejections of interrupted browser work remain observed. The six normal groups,
+90-second startup budget and existing request/navigation assertions are intact.
+
+Browser close, owned-CLI stop, server-log write and JSON write are attempted
+independently. Cleanup or persistence errors force nonzero exit and passed=false;
+a log-write failure still permits JSON persistence. A JSON-write failure is
+reported on stderr/stdout and is not claimed as a saved JSON report. This does
+not promise persistence after SIGKILL, disk failure, or unrelated unwrapped
+event-handler exceptions.
+
+`verify-search-quiz-failure-report.mjs` covers callback rejection/late failure,
+sanitization and primary-error preservation. The startup fixture also injects
+browser-close and each output-write failure, retaining source identity and
+checking that its owned CLI receives termination.
+
+`verify-search-quiz-failure-browser.mjs` runs actual Chromium and the actual
+owned Next runner in both modes. A disposable external preload observes the
+owned CLI/browsers and makes one route.fetch reject with ECONNRESET after the
+first real capacity group. No passing product response is substituted. It
+requires child exit 1, a source-bound FAIL JSON/server log, the preceding group
+only, closed browsers and stopped CLI. A controller fallback cleanup makes the
+test fail rather than counting as runner cleanup success.
+
+The controller sets SEARCH_RECOVERY_FAULT_EVIDENCE=1 only to select the fixed
+`test-results/search-quiz-route-failure-browser/<mode>/runner/` output directory;
+it does not bypass assertions or inject the fault by itself. Normal output paths
+remain unchanged, and their raw digests must be unchanged by the fault audit.
+CI retains the fault reports and child logs in a separate always-upload artifact
+for seven days. Earlier missing reports are historical gaps, not backfilled.
