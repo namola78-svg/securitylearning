@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { fork, spawn, spawnSync } from "node:child_process";
+import { fork, spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { connect } from "node:net";
 import { once } from "node:events";
@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { stripVTControlCharacters } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
 import { mkdir, writeFile } from "node:fs/promises";
+import { collectBodyLifecycleSource } from "./body-lifecycle-source.mjs";
 
 const self = fileURLToPath(import.meta.url);
 const webDir = fileURLToPath(new URL("../", import.meta.url));
@@ -37,6 +38,7 @@ if (process.argv.includes("--server")) {
   send({ event: "ready", port, node: process.version, next: (await import("next/package.json", { with: { type: "json" } })).default.version,
     defaults: Object.fromEntries(["requestTimeout", "headersTimeout", "timeout", "keepAliveTimeout", "connectionsCheckingInterval"].map(key => [key, server[key]])) });
 } else {
+  const sourceEvidence = await collectBodyLifecycleSource(webDir);
   let log = "";
   let port;
   if (cli) {
@@ -54,7 +56,7 @@ if (process.argv.includes("--server")) {
   const events = [];
   child.on("message", message => events.push({ ...message, observedAt: Date.now() }));
   const sockets = new Set();
-  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, sourceHead: process.env.SOURCE_HEAD ?? null, checkoutHead: spawnSync("git", ["rev-parse", "HEAD"], { cwd: webDir, encoding: "utf8" }).stdout?.trim(), cases: [], startedAt: new Date().toISOString() };
+  const report = { entry: cli ? "next-cli" : "custom", mode, observability: cli ? "transport only" : "handler return and transport", baseline, ...sourceEvidence, cases: [], startedAt: new Date().toISOString() };
   async function waitFor(predicate, milliseconds = 5000) {
     const end = Date.now() + milliseconds;
     while (!predicate()) { if (startupError) throw startupError; assert.equal(child.exitCode, null, log); assert.ok(Date.now() < end, `event deadline exceeded: ${JSON.stringify(events)}\n${log}`); await delay(20); }
