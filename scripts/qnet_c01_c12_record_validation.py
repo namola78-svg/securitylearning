@@ -239,6 +239,27 @@ def validate_files(source_root, prior_root):
     return sorted(set(errors))
 
 
+def report_destination(report, source_root, prior_root):
+    """Reports must be new files outside both read-only input checkouts."""
+    if report.is_symlink():
+        raise ValueError('report destination must not be a symbolic link')
+    destination = report.resolve()
+    for root in (source_root, prior_root):
+        if destination.is_relative_to(root.resolve()):
+            raise ValueError('report destination must be outside both input directories')
+    if destination.exists():
+        raise ValueError('report destination already exists; choose a new path')
+    return destination
+
+
+def write_report(report, source_root, prior_root, result):
+    """Recheck the boundary and exclusively create; never truncate an old file."""
+    destination = report_destination(report, source_root, prior_root)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open('x', encoding='utf-8') as output:
+        output.write(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_root', type=Path)
@@ -246,8 +267,10 @@ def main(argv=None):
     parser.add_argument('--report', type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.report:
+            report_destination(args.report, args.source_root, args.prior_root)
         errors = validate_files(args.source_root, args.prior_root)
-    except (OSError, ValueError, RecursionError) as exc:
+    except (OSError, ValueError, RuntimeError) as exc:
         print('QNET_C01_C12_RECORD_INVALID_INPUT: ' + str(exc), file=sys.stderr)
         return 2
     contract = load_json(CONTRACT)
@@ -261,8 +284,11 @@ def main(argv=None):
         'personalHumanApprovals': 0, 'canonicalApprovals': 0, 'officialMappingsCreated': 0,
         'reusePermissionsGranted': 0, 'publicationDecision': 'HOLD'}
     if args.report:
-        args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        try:
+            write_report(args.report, args.source_root, args.prior_root, result)
+        except (OSError, ValueError, RuntimeError) as exc:
+            print('QNET_C01_C12_REPORT_WRITE_ERROR: ' + str(exc), file=sys.stderr)
+            return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 1 if errors else 0
 
