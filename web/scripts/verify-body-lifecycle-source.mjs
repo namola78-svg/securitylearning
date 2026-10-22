@@ -60,7 +60,7 @@ test("rejects an empty tracked web source set", async t => {
 for (const [entry, mode, file] of [["custom", "production", "after-wire.json"], ["next-cli", "production", "cli-production-wire.json"], ["next-cli", "development", "cli-development-wire.json"]]) {
   test(`preserves provenance in the ${entry}/${mode} failure report`, t => {
     const f = fixture(t); const scripts = join(f.web, "scripts"); mkdirSync(scripts);
-    for (const name of ["body-lifecycle-source.mjs", "verify-demo-body-lifecycle.mjs"]) writeFileSync(join(scripts, name), readFileSync(new URL(name, import.meta.url)));
+    for (const name of ["body-lifecycle-source.mjs", "verify-demo-body-lifecycle.mjs", "next-cli-readiness.mjs", "next-cli-ready-bridge.mjs"]) writeFileSync(join(scripts, name), readFileSync(new URL(name, import.meta.url)));
     f.commit();
     // A synthetic Next module fails at startup, exercising real report writing
     // without running the product or weakening any lifecycle assertion.
@@ -75,6 +75,6 @@ for (const [entry, mode, file] of [["custom", "production", "after-wire.json"], 
     assert.equal(report.checkoutHead, f.git("rev-parse", "HEAD")); assert.equal(report.checkoutTree, f.git("rev-parse", "HEAD^{tree}"));
     assert.equal(report.trackedWebChanges, "");
     for (const [path, hash] of Object.entries(report.sourceSha256)) assert.equal(hash, createHash("sha256").update(readFileSync(join(f.web, path))).digest("hex"));
-    assert.equal(Object.keys(report.sourceSha256).length, 3); assert.match(report.serverLog, /synthetic startup failure/);
+    assert.equal(Object.keys(report.sourceSha256).length, 5); assert.match(report.serverLog, /synthetic startup failure/);
   });
 }

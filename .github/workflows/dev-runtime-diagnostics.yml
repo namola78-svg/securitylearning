@@ -64,7 +64,7 @@ jobs:
             platform: os.platform(), arch: os.arch(), cpuCount: os.cpus().length,
             totalMemory: os.totalmem(), freeMemory: os.freemem(), loadAverage: os.loadavg(),
             startedAt: new Date().toISOString(),
-            scope: 'Controlled PR15 follow-up; original assertions and per-request deadlines unchanged'
+            scope: 'PR15 readiness-fixed source on exact Node versions; assertions and per-request deadlines unchanged'
           }, null, 2) + '\n');
           NODE
 

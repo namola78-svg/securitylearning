@@ -4,6 +4,12 @@ This isolated follow-up starts at PR15 `6adbe5be46e0524a50c298cdc58a4251dc411ec5
 CI #67 failed its Development CLI body warmup, HTTP startup and first search
 navigation. Its original failure, reports and attempts remain unchanged.
 
+While this comparison was prepared, PR15 advanced to
+`34305359bfa944d4078d7f670ab54f0d0a822f40` with an owned-worker IPC readiness
+fix. This candidate incorporates that parent without rewriting it. The CI
+matrix therefore validates the readiness-fixed source on both Node versions;
+the original-source local controls below remain separate historical evidence.
+
 ## Observed facts and uncertainty
 
 - CI #67 Web used Node 24.21.0 and Next 16.4.0. Its first CLI Development body
@@ -25,6 +31,11 @@ navigation. Its original failure, reports and attempts remain unchanged.
   conditions. Neither a Node defect nor a deterministic PR15 code regression
   is established. A new green execution would show non-reproduction, not prove
   a historical root cause or retroactively change CI #67.
+- Installed Next 16.4.0 source explicitly prints the Ready banner before loading
+  configuration; its worker sends nextServerReady after startServer completes.
+  The parent's 20 readiness/provenance regression cases passed locally. These
+  establish the synchronization gap and its test contract, not a controlled
+  reproduction of every historical timeout.
 
 ## Controlled GitHub comparison
 
@@ -35,7 +46,8 @@ The existing PR CI and its Web 15-minute / flashcard 20-minute budgets stay
 unchanged. No Node version is adopted as a product fix.
 
 Each matrix job installs the same lockfile, builds Production, then runs the
-original Development body, HTTP and search commands in their original order.
+existing Development body, HTTP and search commands in their original order,
+using the parent's initialized-worker readiness contract.
 It sends no extra warmup requests and retains the original assertions and
 30/60-second request/navigation deadlines. Later probes still run after an
 earlier failure when their prerequisites succeeded. A failed command remains
@@ -52,7 +64,8 @@ not a replacement for the full PR CI or historical CI artifacts.
 
 ## Scope
 
-Only this workflow and note are added. Product files, package/lockfile, existing
-verifiers, normal PR CI, publication policy and DTO V1 are byte-unchanged from
-PR15. No PR10 archival integration, PR13 creation-recovery merge or PR6 diagnostic
+Only this workflow and note are added relative to PR15 at `34305359`. Product
+files, package/lockfile, existing verifiers, normal PR CI, publication policy and
+DTO V1 are byte-unchanged from that parent. The parent's test-harness changes
+are identified separately above. No PR10 archival integration, PR13 creation-recovery merge or PR6 diagnostic
 reconciliation is claimed. Keep Draft / SYNTHETIC / UNKNOWN / PROPOSED / HOLD.

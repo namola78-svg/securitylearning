@@ -8,6 +8,7 @@ import { stripVTControlCharacters } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
 import { mkdir, writeFile } from "node:fs/promises";
 import { collectBodyLifecycleSource } from "./body-lifecycle-source.mjs";
+import { developmentCliEnvironment, observeNextCliReadiness } from "./next-cli-readiness.mjs";
 
 const self = fileURLToPath(import.meta.url);
 const webDir = fileURLToPath(new URL("../", import.meta.url));
@@ -45,11 +46,14 @@ if (process.argv.includes("--server")) {
     const probe = createServer(); probe.listen(0, "127.0.0.1"); await once(probe, "listening"); port = probe.address().port;
     await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()));
   }
-  const childEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1" };
+  const nextBin = fileURLToPath(import.meta.resolve("next/dist/bin/next"));
+  const baseEnv = { ...process.env, NODE_ENV: mode, NEXT_TELEMETRY_DISABLED: "1" };
+  const childEnv = cli && mode === "development" ? developmentCliEnvironment(nextBin, port, baseEnv) : baseEnv;
   const cliArgs = mode === "production" ? ["start"] : ["dev", "--webpack"];
   const child = cli
-    ? spawn(process.execPath, [fileURLToPath(import.meta.resolve("next/dist/bin/next")), ...cliArgs, "--hostname", "127.0.0.1", "--port", String(port)], { cwd: webDir, env: childEnv, stdio: ["ignore", "pipe", "pipe"] })
+    ? spawn(process.execPath, [nextBin, ...cliArgs, "--hostname", "127.0.0.1", "--port", String(port)], { cwd: webDir, env: childEnv, stdio: ["ignore", "pipe", "pipe", ...(mode === "development" ? ["ipc"] : [])] })
     : fork(self, ["--server"], { cwd: webDir, env: childEnv, silent: true });
+  const readiness = cli ? observeNextCliReadiness(child, mode, port) : null;
   let startupError;
   child.on("error", error => { startupError = error; });
   child.stdout.on("data", bytes => { log += bytes; }); child.stderr.on("data", bytes => { log += bytes; });
@@ -63,7 +67,8 @@ if (process.argv.includes("--server")) {
   }
   try {
     if (cli) {
-      await waitFor(() => /Ready in/.test(log), 60_000);
+      await waitFor(() => readiness.isReady(log), 60_000);
+      report.startupReadiness = readiness.snapshot();
       const localPort = stripVTControlCharacters(log).match(/- Local:\s+http:\/\/127\.0\.0\.1:(\d+)/)?.[1];
       assert.equal(Number(localPort), port, "CLI must bind the reserved loopback port");
       events.push({ event: "ready", entry: "next-cli", mode, port, node: process.version, next: (await import("next/package.json", { with: { type: "json" } })).default.version, observedAt: Date.now() });
