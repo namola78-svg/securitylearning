@@ -94,9 +94,22 @@ try:
         time.sleep(1)
     airplane = adb("shell", "settings", "get", "global", "airplane_mode_on")
     mobile_data = adb("shell", "settings", "get", "global", "mobile_data")
+    # A no-SIM emulator may retain a mobile-data preference of 1 in airplane
+    # mode. ConnectivityService's actual default network is authoritative.
+    deadline = time.monotonic() + 30
+    while True:
+        connectivity = adb("shell", "dumpsys", "connectivity")
+        (OUT / "connectivity.txt").write_text(connectivity)
+        default_network = next((line.strip() for line in connectivity.splitlines()
+                                if line.strip().startswith("Active default network:")), "missing")
+        if default_network == "Active default network: none":
+            break
+        assert time.monotonic() < deadline, "An active default network remains: " + default_network
+        time.sleep(1)
     report["network"] = {"airplaneMode": airplane, "wifiSetting": wifi_setting,
-                         "wifiStatus": wifi_status, "mobileData": mobile_data}
-    assert airplane == "1" and mobile_data == "0", report["network"]
+                         "wifiStatus": wifi_status, "mobileDataPreference": mobile_data,
+                         "activeDefaultNetwork": default_network}
+    assert airplane == "1", report["network"]
     report["device"] = {key: adb("shell", "getprop", prop) for key, prop in {
         "api": "ro.build.version.sdk", "release": "ro.build.version.release", "abi": "ro.product.cpu.abi", "fingerprint": "ro.build.fingerprint",
     }.items()}
