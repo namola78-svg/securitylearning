@@ -25,7 +25,7 @@ M12·M22의 현재 개정안은 `UNRESOLVED_FOR_DRAFT_2_AFTER_BODY_COMPARISON`, 
 
 ## 입력 방법
 
-각 `reviewItems[]`의 `subject`는 대상 ID, 개념별 정의 판·정의·포함/제외 범위·별칭, 원천 판·기간·해시·위치, 현재 자료 commit/blob/JSON pointer와 항목 SHA-256을 포함한다. 연결은 실제 현재 대상 정의를 포함하고 관계는 양쪽 정의를 포함한다. 경계 제안은 적용 대상 정의와, 고정된 원본 제안·현재 disposition을 참조한다. 권리 입력은 기존 20개 주체의 원천 URL·판·위치를 유지한다. 이는 모든 추가 문헌·파생 콘텐츠의 권리 검토가 완결됐다는 뜻이 아니다. 원천·파생 콘텐츠 권리는 각각 UNKNOWN/HOLD다.
+각 `reviewItems[]`의 `subject`는 대상 ID, 개념별 정의 판·정의·포함/제외 범위·별칭, 원천 판·기간·해시·위치, 현재 자료 commit/blob/JSON pointer와 항목 SHA-256을 포함한다. `recordedState`와 `recordedRecommendationStatus`는 현재 자료의 미해결 상태·부분 근거 한계·전문가 미승인을 그대로 표시하는 읽기 전용 맥락이다. 연결은 실제 현재 대상 정의를 포함하고 관계는 양쪽 정의를 포함한다. 경계 제안은 적용 대상 정의와, 고정된 원본 제안·현재 disposition을 참조한다. 권리 입력은 기존 20개 주체의 원천 URL·판·위치를 유지한다. 이는 모든 추가 문헌·파생 콘텐츠의 권리 검토가 완결됐다는 뜻이 아니다. 원천·파생 콘텐츠 권리는 각각 UNKNOWN/HOLD다.
 
 `humanReview`는 다음과 같이 실제 검토자가 직접 작성할 공간이다. 지금은 `null` 또는 빈 배열이다. `assignedReviewerName`, AI의 `recordedOn`, 과거 `delegatedAssessment`에서 값을 복사하지 않는다.
 

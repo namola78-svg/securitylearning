@@ -160,7 +160,12 @@ def make_template(root=ROOT):
         subject = {'kind': kind, 'targetId': target_id, 'bundleRevision': 'revision-3',
             'bundleCommit': BASE_COMMIT, 'bundlePath': CURRENT, 'bundleBlobSha': PINS[CURRENT],
             'recordPointer': pointer, 'recordSha256': digest(record),
-            'definitions': definitions, 'sourceEditions': editions}
+            'definitions': definitions, 'sourceEditions': editions,
+            'recordedState': {key: deepcopy(record[key]) for key in (
+                'definitionReviewState', 'mappingStage', 'matchKind', 'state',
+                'expertReviewer', 'expertDecision', 'rightsStatus', 'publicationDecision',
+                'definitionEvidenceLimits', 'scopeComparisonNote') if key in record},
+            'recordedRecommendationStatus': record.get('revisionAssessment', {}).get('currentRecommendationStatus')}
         review_id = 'V3-' + kind.upper() + '-' + target_id
         historical_index[old_id]['currentReviewIds'].append(review_id)
         rows.append({'reviewId': review_id, 'subject': subject, 'subjectBindingSha256': digest(subject),

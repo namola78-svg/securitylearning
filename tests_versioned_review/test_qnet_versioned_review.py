@@ -88,6 +88,24 @@ class VersionedReviewTests(unittest.TestCase):
             self.assertEqual(subject['sourceEditions'][0]['source']['version'], version)
             self.assertEqual(subject['sourceEditions'][0]['sourceLocator']['pdfPhysicalPages'], [page])
 
+    def test_c12_unresolved_state_is_explicit_and_preserved(self):
+        for target in ('M12', 'M22'):
+            subject = self.row(target)['subject']
+            self.assertEqual(subject['recordedState']['mappingStage'], 'PROPOSED')
+            self.assertEqual(subject['recordedState']['matchKind'], 'UNRESOLVED')
+            self.assertEqual(subject['recordedRecommendationStatus'], 'UNRESOLVED_FOR_DRAFT_2_AFTER_BODY_COMPARISON')
+            self.assertIsNone(subject['recordedState']['expertDecision'])
+
+    def test_historical_overlap_cannot_replace_current_unresolved(self):
+        self.row('M12')['subject']['recordedState']['matchKind'] = 'OVERLAPPING_SCOPE'
+        self.reject()
+
+    def test_c01_partial_evidence_limit_cannot_be_removed(self):
+        state = self.row('C01')['subject']['recordedState']
+        self.assertIn('B15', state['definitionEvidenceLimits'])
+        del state['definitionEvidenceLimits']
+        self.reject()
+
     def test_history_cannot_be_current(self):
         self.doc['reviewItems'][0] = v.load_json(ROOT / v.OLD)['conceptReviewItems'][0]
         self.reject()
