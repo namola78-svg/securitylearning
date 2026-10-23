@@ -92,12 +92,14 @@ def build():
         app, = list((derived / "Build/Products/Release-iphonesimulator").glob("*.app"))
         info = plistlib.loads((app / "Info.plist").read_bytes())
         assert info["CFBundleIdentifier"] == APP_ID
+        assert info["CFBundleSupportedPlatforms"] == ["iPhoneSimulator"]
         assert "NSMicrophoneUsageDescription" not in info
         assert "NSSpeechRecognitionUsageDescription" not in info
         assert "audio" not in info.get("UIBackgroundModes", [])
         bundle = app / "main.jsbundle"
         assert bundle.is_file() and bundle.stat().st_size > 0
         assert bundle.read_bytes()[:8].hex() == "c61fbc03c103191f", "Expected embedded Hermes release bytecode"
+        assert not run("git", "status", "--porcelain=v1", "--untracked-files=no").strip(), "CNG changed tracked build inputs"
         run("ditto", "-c", "-k", "--keepParent", str(app), str(OUT / "SecurityLearning-Demo-iOS-simulator.zip"))
         write("native-inputs.json", {str(p.relative_to(mobile)): sha(p)
               for p in sorted((mobile / "ios").rglob("*")) if p.is_file() and
@@ -173,7 +175,9 @@ def verify():
             assert result.returncode == 0, result.stdout[-6000:]
 
         def scroll(label, direction="DOWN"):
-            return "- scrollUntilVisible:\n    element:\n      text: " + json.dumps(label, ensure_ascii=False) + "\n    direction: " + direction + "\n    timeout: 30000\n"
+            # Maestro text selectors are regular expressions; punctuation in
+            # authored card questions must stay literal, including '?' and '.'.
+            return "- scrollUntilVisible:\n    element:\n      text: " + json.dumps(re.escape(label), ensure_ascii=False) + "\n    direction: " + direction + "\n    timeout: 30000\n"
 
         # Prepare native driver online. These observations are not QA passes.
         run("xcrun", "simctl", "launch", device, APP_ID)
@@ -233,7 +237,7 @@ def verify():
         flow("03-card", '- extendedWaitUntil:\n    visible: "오늘의 작은 학습"\n    timeout: 60000\n'
              + scroll("플래시카드 이어보기") + '- tapOn: "플래시카드 이어보기"\n'
              + scroll("다음 카드") + '- tapOn: "다음 카드"\n'
-             + scroll("식별과 인증의 차이는 무엇인가요?", "UP") + '- assertVisible: "식별과 인증의 차이는 무엇인가요?"\n'
+             + scroll("식별과 인증의 차이는 무엇인가요?", "UP") + '- assertVisible: "식별과 인증의 차이는 무엇인가요[?]"\n'
              + scroll("해설 확인") + '- tapOn: "해설 확인"\n'
              + scroll("식별은 주체가 누구인지 표시하는 단계이고, 인증은 주장한 신원이 맞는지 검증하는 단계입니다."))
         report["checks"]["native_card_navigation_reveal"] = "PASS"
@@ -241,7 +245,7 @@ def verify():
         launch()
         flow("04-card-restore", '- extendedWaitUntil:\n    visible: "오늘의 작은 학습"\n    timeout: 60000\n'
              + scroll("플래시카드 이어보기") + '- tapOn: "플래시카드 이어보기"\n'
-             + scroll("식별과 인증의 차이는 무엇인가요?") + '- assertVisible: "식별과 인증의 차이는 무엇인가요?"\n'
+             + scroll("식별과 인증의 차이는 무엇인가요?") + '- assertVisible: "식별과 인증의 차이는 무엇인가요[?]"\n'
              + scroll("해설 확인") + '- assertVisible: "해설 확인"\n- assertNotVisible: "해설 숨기기"\n- tapOn: "해설 확인"\n'
              + scroll("식별은 주체가 누구인지 표시하는 단계이고, 인증은 주장한 신원이 맞는지 검증하는 단계입니다."))
         report["checks"]["card_new_process_restore"] = "PASS"
