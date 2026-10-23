@@ -140,7 +140,7 @@ jobs:
         id: chromium_deps
         if: ${{ !cancelled() && steps.chromium_binary.outcome == 'success' && steps.chromium_probe.outcome == 'failure' }}
         timeout-minutes: 12
-        run: bash ../scripts/ci-install-retry.sh 300 2 test-results/ci-setup/chromium-deps.log bash ../scripts/ci-chromium-deps.sh
+        run: sudo -E env PATH="$PATH" bash ../scripts/ci-install-retry.sh 300 2 test-results/ci-setup/chromium-deps.log bash ../scripts/ci-chromium-deps.sh
 
       - name: Require a ready Chromium before product checks
         id: chromium
@@ -499,7 +499,7 @@ jobs:
         id: chromium_deps
         if: ${{ !cancelled() && steps.chromium_probe.outcome == 'failure' }}
         timeout-minutes: 12
-        run: bash ../scripts/ci-install-retry.sh 300 2 "test-results/flashcards-browser/$BROWSER_MODE/chromium-deps.log" bash ../scripts/ci-chromium-deps.sh
+        run: sudo -E env PATH="$PATH" bash ../scripts/ci-install-retry.sh 300 2 "test-results/flashcards-browser/$BROWSER_MODE/chromium-deps.log" bash ../scripts/ci-chromium-deps.sh
 
       - name: Require a ready Chromium before product checks
         id: chromium

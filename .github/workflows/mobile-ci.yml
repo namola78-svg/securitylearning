@@ -50,7 +50,7 @@ jobs:
         id: chromium_deps
         if: ${{ !cancelled() && steps.chromium_probe.outcome == 'failure' }}
         timeout-minutes: 12
-        run: bash scripts/ci-install-retry.sh 300 2 mobile/test-results/chromium-deps.log bash scripts/ci-chromium-deps.sh
+        run: sudo -E env PATH="$PATH" bash scripts/ci-install-retry.sh 300 2 mobile/test-results/chromium-deps.log bash scripts/ci-chromium-deps.sh
       - name: Require a ready Chromium before product checks
         id: chromium
         timeout-minutes: 1
