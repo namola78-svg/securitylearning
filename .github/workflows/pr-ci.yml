@@ -35,6 +35,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Transport observer calibration and failure preservation
+        run: node --test ../diagnostics/transport.test.mjs
+
       - name: ESLint
         run: npm run lint
 
@@ -241,17 +244,26 @@ jobs:
 
       - name: Production integrated search-origin recovery (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
-        run: node scripts/verify-search-quiz-recovery.mjs
+        run: node ../diagnostics/run-search-transport.mjs
         env:
           BROWSER_MODE: production
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
 
       - name: Development integrated search-origin recovery (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
-        run: node scripts/verify-search-quiz-recovery.mjs
+        run: node ../diagnostics/run-search-transport.mjs
         env:
           BROWSER_MODE: development
           SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain search transport diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: search-transport-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: web/test-results/search-transport/
+          retention-days: 30
+          if-no-files-found: error
 
       - name: Production search route failure evidence (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
