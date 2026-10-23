@@ -213,6 +213,13 @@ def verify():
             result = subprocess.run(["maestro", "--device", device, "test", "--format", "junit", "--output", str(OUT / (name + ".xml")),
                 "--debug-output", str(scratch / name), str(path)], cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=150)
             (OUT / (name + ".log")).write_text(result.stdout)
+            # Retain text diagnostics only, never the driver's screenshots.
+            for debug in (scratch / name).rglob("*"):
+                if debug.is_file() and debug.suffix in {".json", ".xml", ".log"}:
+                    relative = debug.relative_to(scratch / name)
+                    target = OUT / "driver-text" / name / relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(debug.read_bytes())
             assert result.returncode == 0, result.stdout[-6000:]
 
         def scroll(label, direction="DOWN"):
@@ -259,19 +266,23 @@ def verify():
             assert process.returncode != 0, "Terminated simulator app process is still present"
 
         launch()
-        flow("01-launch-search", '- extendedWaitUntil:\n    visible: "오늘의 작은 학습"\n    timeout: 60000\n- assertVisible: "직접 작성한 합성 학습 예시입니다. 공식 기출·자격 역량 증명이 아닙니다."\n'
-             + scroll("7개 학습 과정") + scroll("과정·개념 검색", "UP")
+        flow("01-launch", '- extendedWaitUntil:\n    visible: "오늘의 작은 학습"\n    timeout: 60000\n- assertVisible: "직접 작성한 합성 학습 예시입니다. 공식 기출·자격 역량 증명이 아닙니다."\n'
+             + scroll("7개 학습 과정") + scroll("과정·개념 검색", "UP"))
+        report["checks"]["offline_korean_launch"] = "PASS"
+        report["checks"]["audio_excluded"] = "PASS"
+        # Shared search includes the course name in a concept's searchable text:
+        # ISMS + isms-p returns one course and two concepts, not zero concepts.
+        flow("02-search", ''
              + '- tapOn: "과정·개념 검색"\n- tapOn: "과정과 개념 검색어"\n- inputText: "ISMS"\n- hideKeyboard\n'
              + scroll("ISMS-P 인증심사원") + '- tapOn: "ISMS-P 인증심사원"\n- assertVisible:\n    text: "ISMS-P 인증심사원"\n    selected: true\n'
-             + scroll("과정 1개 · 개념 0개"))
-        report["checks"]["offline_korean_launch"] = "PASS"
+             + scroll("과정 1개 · 개념 2개"))
         report["checks"]["native_search_filter"] = "PASS"
         save_and_terminate([("search", "q", "ISMS"), ("search", "course", "isms-p")])
         launch()
         flow("02-search-restore", '- extendedWaitUntil:\n    visible: "오늘의 작은 학습"\n    timeout: 60000\n'
              + scroll("과정·개념 검색") + '- tapOn: "과정·개념 검색"\n- assertVisible: "ISMS"\n'
              + scroll("ISMS-P 인증심사원") + '- assertVisible:\n    text: "ISMS-P 인증심사원"\n    selected: true\n'
-             + scroll("과정 1개 · 개념 0개"))
+             + scroll("과정 1개 · 개념 2개"))
         report["checks"]["search_new_process_restore"] = "PASS"
         save_and_terminate([("search", "q", "ISMS")])
         launch()
