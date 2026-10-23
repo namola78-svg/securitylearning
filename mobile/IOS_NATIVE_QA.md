@@ -7,6 +7,19 @@ account, distribution certificate, App Store or TestFlight upload is involved.
 
 ## Execution
 
+The current workflow uses the exact app built in native QA #2 (run
+`39942417178`, source `281bef2a1da39463a9b7cbb118471c1c1d0750e3`). That build
+passed, but UI setup failed because the original verifier selected an incompatible
+iPhone 6s Plus for iOS 27.1. This is not an app UI pass. Device selection now uses
+the runtime's own supportedDeviceTypes, preferring iPhone 17 Pro.
+
+The checkpoint verifies the outer artifact SHA-256, exact app ZIP SHA-256 and
+every archived app-file hash. All tracked source paths must match the build;
+only this document, the iOS workflow and the iOS verifier may differ. Any app,
+dependency, fixture or other source change blocks reuse. Build and verification
+heads/runs are recorded separately. For a fresh build set `IOS_USE_CHECKPOINT`
+to `0` in the workflow. The fixed checkpoint artifact expires on 2026-11-22.
+
 `Mobile iOS native QA` uses the GitHub-hosted `xcode-27` preview macOS image.
 The actual image version, Xcode build, SDKs, CocoaPods, Node and simulator runtime
 are retained with each run. Queue capacity or image incompatibility is a blocker,

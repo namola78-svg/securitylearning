@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "mobile/test-results/ios"
@@ -126,6 +127,43 @@ def cleanup():
         write("network-restored.json", {"status": "PASS", "anchor": ANCHOR})
 
 
+def checkpoint():
+    """Reuse only the pinned, successfully built app, with QA-only overrides."""
+    archive = Path(sys.argv[2])
+    assert sha(archive) == "b638d3616069a34c319e89785429233957221840ad3d63d66b5095a0efd3fa4b"
+    current = read("source.json")
+    with zipfile.ZipFile(archive) as z:
+        assert z.testzip() is None
+        built = json.loads(z.read("build.json"))
+        source = json.loads(z.read("source.json"))
+        assert built["status"] == "PASS" and built["supportedPlatforms"] == ["iPhoneSimulator"]
+        assert source["checkoutHead"] == "281bef2a1da39463a9b7cbb118471c1c1d0750e3"
+        assert source["runId"] == "39942417178" and source["attempt"] == "1"
+        overrides = {"scripts/verify-mobile-ios.py", ".github/workflows/mobile-ios.yml", "mobile/IOS_NATIVE_QA.md"}
+        assert current["files"].keys() == source["files"].keys(), "Checkpoint source inventory changed"
+        unchanged = [p for p in current["files"] if p not in overrides]
+        assert all(current["files"][p] == source["files"][p] for p in unchanged), "App/build source changed; fresh build required"
+        app_zip = OUT / "SecurityLearning-Demo-iOS-simulator.zip"
+        app_zip.write_bytes(z.read(app_zip.name))
+        assert sha(app_zip) == built["zipSHA256"] == "ab934d152174ef1566b3f25b3d4719f565753be6f04ea718f1443c3ae8d3ffbe"
+        for name in ["native-inputs.json", "xcodebuild.log", "pods.log", "prebuild.log"]:
+            (OUT / name).write_bytes(z.read(name))
+        write("build-source.json", source)
+        write("build-environment.json", json.loads(z.read("environment.json")))
+    unpacked = Path(tempfile.mkdtemp(prefix="securitylearning-ios-checkpoint-"))
+    with zipfile.ZipFile(app_zip) as z:
+        assert z.testzip() is None
+        assert all(not Path(n).is_absolute() and ".." not in Path(n).parts for n in z.namelist())
+        for name, digest in built["appFiles"].items():
+            assert hashlib.sha256(z.read("SecurityLearningDemo.app/" + name)).hexdigest() == digest
+    run("ditto", "-x", "-k", str(app_zip), str(unpacked))
+    app = unpacked / "SecurityLearningDemo.app"
+    assert plistlib.loads((app / "Info.plist").read_bytes())["CFBundleIdentifier"] == APP_ID
+    built.update(appPath=str(app), reusedBuild=True, buildRunId=source["runId"], buildSourceHead=source["checkoutHead"],
+                 verificationSourceHead=current["checkoutHead"], unchangedSourceCount=len(unchanged), allowedQAOverrides=sorted(overrides))
+    write("build.json", built)
+
+
 def block_network():
     # Probe a numeric destination to avoid confusing DNS failure with offline.
     probe = ["curl", "--noproxy", "*", "--connect-timeout", "4", "--max-time", "6", "-I", "https://1.1.1.1"]
@@ -155,10 +193,13 @@ def verify():
     try:
         app = Path(read("build.json")["appPath"])
         runtimes = json.loads(run("xcrun", "simctl", "list", "runtimes", "--json"))["runtimes"]
-        runtime = sorted((r for r in runtimes if r.get("isAvailable") and r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-")),
+        runtime = sorted((r for r in runtimes if r.get("isAvailable") and r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-")
+                          and any(t["name"].startswith("iPhone") and "Duo" not in t["name"] for t in r.get("supportedDeviceTypes", []))),
                          key=lambda r: tuple(int(n) for n in r["version"].split(".")))[-1]
-        types = json.loads(run("xcrun", "simctl", "list", "devicetypes", "--json"))["devicetypes"]
-        kind = next(t for t in reversed(types) if t["name"].startswith("iPhone") and "Duo" not in t["name"])
+        # Global devicetypes also includes obsolete iPhones. Select only a type
+        # explicitly supported by this runtime, preferring a conventional phone.
+        types = [t for t in runtime["supportedDeviceTypes"] if t["name"].startswith("iPhone") and "Duo" not in t["name"]]
+        kind = next((t for t in types if t["name"] == "iPhone 17 Pro"), types[0])
         device = run("xcrun", "simctl", "create", "SecurityLearning-iOS-QA", kind["identifier"], runtime["identifier"]).strip()
         report["device"] = {"udid": device, "type": kind, "runtime": runtime}
         run("xcrun", "simctl", "boot", device)
@@ -276,4 +317,4 @@ def finalize():
 
 
 if __name__ == "__main__":
-    {"prepare": prepare, "build": build, "verify": verify, "cleanup": cleanup, "finalize": finalize}[sys.argv[1]]()
+    {"prepare": prepare, "build": build, "checkpoint": checkpoint, "verify": verify, "cleanup": cleanup, "finalize": finalize}[sys.argv[1]]()

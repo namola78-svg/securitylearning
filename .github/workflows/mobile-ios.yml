@@ -9,6 +9,7 @@ on:
       - '.github/workflows/mobile-ios.yml'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: mobile-ios-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -21,6 +22,8 @@ jobs:
       EXPO_NO_TELEMETRY: '1'
       MAESTRO_CLI_NO_ANALYTICS: '1'
       SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+      # Frozen app built by native QA #2. Set to '0' for a fresh CNG build.
+      IOS_USE_CHECKPOINT: '1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -37,7 +40,15 @@ jobs:
       - run: npx expo install --check
         working-directory: mobile
       - name: Build unsigned standalone Release simulator app
+        if: env.IOS_USE_CHECKPOINT != '1'
         run: python3 scripts/verify-mobile-ios.py build
+      - name: Verify and reuse exact simulator app from build QA 2
+        if: env.IOS_USE_CHECKPOINT == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/namola78-svg/securitylearning/actions/artifacts/12496389466/zip > "$RUNNER_TEMP/ios-checkpoint.zip"
+          python3 scripts/verify-mobile-ios.py checkpoint "$RUNNER_TEMP/ios-checkpoint.zip"
       - name: Install pinned native UI test runner
         run: |
           curl --fail --location --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.11.0/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
