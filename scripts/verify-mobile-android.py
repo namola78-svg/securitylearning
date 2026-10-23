@@ -5,6 +5,7 @@ import re
 import subprocess
 import time
 import xml.etree.ElementTree as ET
+from mobile_android_offline_state import ensure_offline
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "mobile/test-results/android"
@@ -77,39 +78,10 @@ def launch():
 
 
 try:
-    # No Metro reverse tunnel or network is available during the entire UI test.
-    adb("reverse", "--remove-all")
-    adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
-    adb("shell", "svc", "wifi", "disable")
-    adb("shell", "svc", "data", "disable")
-    # Android changes radio state asynchronously. Match the Wi-Fi state line,
-    # rather than unrelated enabled scan/report fields in the command output.
-    deadline = time.monotonic() + 30
-    while True:
-        wifi_status = adb("shell", "cmd", "wifi", "status")
-        wifi_setting = adb("shell", "settings", "get", "global", "wifi_on")
-        if wifi_setting == "0" and re.search(r"(?mi)^wi-?fi is disabled\s*$", wifi_status):
-            break
-        assert time.monotonic() < deadline, "Wi-Fi did not disable: " + wifi_status
-        time.sleep(1)
-    airplane = adb("shell", "settings", "get", "global", "airplane_mode_on")
-    mobile_data = adb("shell", "settings", "get", "global", "mobile_data")
-    # A no-SIM emulator may retain a mobile-data preference of 1 in airplane
-    # mode. ConnectivityService's actual default network is authoritative.
-    deadline = time.monotonic() + 30
-    while True:
-        connectivity = adb("shell", "dumpsys", "connectivity")
-        (OUT / "connectivity.txt").write_text(connectivity)
-        default_network = next((line.strip() for line in connectivity.splitlines()
-                                if line.strip().startswith("Active default network:")), "missing")
-        if default_network == "Active default network: none":
-            break
-        assert time.monotonic() < deadline, "An active default network remains: " + default_network
-        time.sleep(1)
-    report["network"] = {"airplaneMode": airplane, "wifiSetting": wifi_setting,
-                         "wifiStatus": wifi_status, "mobileDataPreference": mobile_data,
-                         "activeDefaultNetwork": default_network}
-    assert airplane == "1", report["network"]
+    # Establish actual offline state before any app installation or product check.
+    # Preference-command diagnostics remain visible even if a later guard fails.
+    report["network"] = {}
+    ensure_offline(adb, report["network"], lambda value: (OUT / "connectivity.txt").write_text(value))
     report["device"] = {key: adb("shell", "getprop", prop) for key, prop in {
         "api": "ro.build.version.sdk", "release": "ro.build.version.release", "abi": "ro.product.cpu.abi", "fingerprint": "ro.build.fingerprint",
     }.items()}
