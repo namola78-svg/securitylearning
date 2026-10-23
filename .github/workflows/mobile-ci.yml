@@ -35,14 +35,26 @@ jobs:
       - run: npx expo install --check
         working-directory: mobile
       - run: npm run export --workspace @securitylearning/mobile
-      - name: Install mobile browser OS dependencies
-        timeout-minutes: 12
-        run: bash scripts/ci-install-retry.sh 300 2 mobile/test-results/chromium-deps.log bash scripts/ci-chromium-deps.sh
-      - name: Install mobile Chromium binary
+      - name: Install locked mobile Chromium binary
+        id: chromium_binary
         timeout-minutes: 5
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '60000'
         run: bash scripts/ci-install-retry.sh 120 2 mobile/test-results/chromium-install.log npx --no-install playwright install chromium
+      - name: Probe actual Chromium runtime dependencies
+        id: chromium_probe
+        continue-on-error: true
+        timeout-minutes: 1
+        run: node scripts/ci-chromium-ready.mjs mobile/test-results/chromium-readiness.json
+      - name: Install mobile browser OS dependencies only if runtime probe failed
+        id: chromium_deps
+        if: ${{ !cancelled() && steps.chromium_probe.outcome == 'failure' }}
+        timeout-minutes: 12
+        run: bash scripts/ci-install-retry.sh 300 2 mobile/test-results/chromium-deps.log bash scripts/ci-chromium-deps.sh
+      - name: Require a ready Chromium before product checks
+        id: chromium
+        timeout-minutes: 1
+        run: node scripts/ci-chromium-ready.mjs mobile/test-results/chromium-readiness.json
       - run: node scripts/verify-mobile-browser.mjs
       - run: node scripts/mobile-provenance.mjs
       - name: Retain complete source binding and POC checks

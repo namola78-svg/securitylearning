@@ -17,7 +17,7 @@ jobs:
   android:
     name: Build and inspect fresh APK
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 65
     defaults:
       run:
         shell: bash
@@ -83,7 +83,7 @@ jobs:
           timeout --kill-after=10s 60s sdkmanager --list_installed > mobile/test-results/android/sdk-packages.txt
       - name: Build standalone internal-test APK
         id: build
-        timeout-minutes: 20
+        timeout-minutes: 30
         run: node scripts/build-mobile-android.mjs 2>&1 | tee mobile/test-results/android/build.log
       - name: Verify signature, embedded Hermes, ABI and permissions
         id: inspect

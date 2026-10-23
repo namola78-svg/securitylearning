@@ -121,19 +121,32 @@ jobs:
         env:
           HTTP_MODE: development
 
-      - name: Install Chromium OS dependencies
-        id: chromium_deps
+      - name: Install locked Chromium binary before OS package changes
+        id: chromium_binary
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        timeout-minutes: 12
-        run: bash ../scripts/ci-install-retry.sh 300 2 test-results/ci-setup/chromium-deps.log bash ../scripts/ci-chromium-deps.sh
-
-      - name: Install Chromium for native locale recovery
-        id: chromium
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.chromium_deps.outcome == 'success' }}
         timeout-minutes: 5
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '60000'
         run: bash ../scripts/ci-install-retry.sh 120 2 test-results/ci-setup/chromium-install.log npx --no-install playwright install chromium --only-shell
+
+      - name: Probe actual Chromium runtime dependencies
+        id: chromium_probe
+        if: ${{ !cancelled() && steps.chromium_binary.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 1
+        run: node ../scripts/ci-chromium-ready.mjs test-results/ci-setup/chromium-readiness.json
+
+      - name: Install Chromium OS dependencies only if runtime probe failed
+        id: chromium_deps
+        if: ${{ !cancelled() && steps.chromium_binary.outcome == 'success' && steps.chromium_probe.outcome == 'failure' }}
+        timeout-minutes: 12
+        run: bash ../scripts/ci-install-retry.sh 300 2 test-results/ci-setup/chromium-deps.log bash ../scripts/ci-chromium-deps.sh
+
+      - name: Require a ready Chromium before product checks
+        id: chromium
+        if: ${{ !cancelled() && steps.chromium_binary.outcome == 'success' && (steps.chromium_probe.outcome == 'success' || steps.chromium_deps.outcome == 'success') }}
+        timeout-minutes: 1
+        run: node ../scripts/ci-chromium-ready.mjs test-results/ci-setup/chromium-readiness.json
 
       - name: Production native client response lifecycle (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
@@ -469,17 +482,29 @@ jobs:
         timeout-minutes: 3
         run: npm ci 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/npm-ci.log"
 
-      - name: Install Chromium OS dependencies for flashcards
-        id: chromium_deps
-        timeout-minutes: 12
-        run: bash ../scripts/ci-install-retry.sh 300 2 "test-results/flashcards-browser/$BROWSER_MODE/chromium-deps.log" bash ../scripts/ci-chromium-deps.sh
-
-      - name: Install Chromium for flashcards
-        id: chromium
+      - name: Install locked Chromium binary for flashcards
+        id: chromium_binary
         timeout-minutes: 5
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '60000'
         run: bash ../scripts/ci-install-retry.sh 120 2 "test-results/flashcards-browser/$BROWSER_MODE/chromium-install.log" npx --no-install playwright install chromium --only-shell
+
+      - name: Probe actual Chromium runtime dependencies
+        id: chromium_probe
+        continue-on-error: true
+        timeout-minutes: 1
+        run: node ../scripts/ci-chromium-ready.mjs "test-results/flashcards-browser/$BROWSER_MODE/chromium-readiness.json"
+
+      - name: Install Chromium OS dependencies only if runtime probe failed
+        id: chromium_deps
+        if: ${{ !cancelled() && steps.chromium_probe.outcome == 'failure' }}
+        timeout-minutes: 12
+        run: bash ../scripts/ci-install-retry.sh 300 2 "test-results/flashcards-browser/$BROWSER_MODE/chromium-deps.log" bash ../scripts/ci-chromium-deps.sh
+
+      - name: Require a ready Chromium before product checks
+        id: chromium
+        timeout-minutes: 1
+        run: node ../scripts/ci-chromium-ready.mjs "test-results/flashcards-browser/$BROWSER_MODE/chromium-readiness.json"
 
       - name: Production build (Webpack)
         id: build
@@ -503,7 +528,9 @@ jobs:
           const output = 'test-results/flashcards-browser/' + process.env.BROWSER_MODE;
           mkdirSync(output, { recursive: true });
           const steps = JSON.parse(process.env.STEP_OUTCOMES_JSON);
-          const failedSteps = Object.entries(steps).filter(([, step]) => ['failure', 'cancelled'].includes(step.outcome)).map(([id, step]) => ({ id, outcome: step.outcome }));
+          const rawFailedSteps = Object.entries(steps).filter(([, step]) => ['failure', 'cancelled'].includes(step.outcome)).map(([id, step]) => ({ id, outcome: step.outcome }));
+          const recoveredSetupFailures = rawFailedSteps.filter(step => step.id === 'chromium_probe' && steps.chromium?.outcome === 'success');
+          const failedSteps = rawFailedSteps.filter(step => !recoveredSetupFailures.includes(step));
           let results = null;
           try { results = JSON.parse(readFileSync(output + '/results.json', 'utf8')); } catch (error) {
             writeFileSync(output + '/missing-results.txt', 'Runner results unavailable: ' + error.message + '\nSee step outcomes, command/install/build logs and GitHub job logs.\n');
@@ -521,7 +548,7 @@ jobs:
             process.exitCode = 1;
           }
           writeFileSync(output + '/ci-outcomes.json', JSON.stringify({
-            steps, failedSteps, evidenceValidationError,
+            steps, failedSteps, recoveredSetupFailures, evidenceValidationError,
             failureCause: results?.error ?? evidenceValidationError ?? (failedSteps.length ? 'See failed step logs: ' + failedSteps.map(step => step.id).join(', ') : results ? null : 'Browser runner did not produce results'),
             browserVersion: results?.browserVersion ?? null,
             checks: results?.checks ?? []
