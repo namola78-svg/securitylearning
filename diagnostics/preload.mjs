@@ -18,14 +18,20 @@ assert.equal(git('status', '--porcelain', '--untracked-files=no'), '', 'tracked 
 const paths = execFileSync('git', ['-C', root, 'ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
 const sourceSha256 = Object.fromEntries(paths.map(path => [path, createHash('sha256').update(readFileSync(join(root, path))).digest('hex')]));
 const checkedOutCommit = git('rev-parse', 'HEAD'), checkedOutTree = git('rev-parse', 'HEAD^{tree}');
+// Read the object itself: shallow boundaries hide parents from `git show %P`.
+const checkedOutParents = git('cat-file', '-p', 'HEAD').split('\n')
+  .filter(line => line.startsWith('parent ')).map(line => line.slice(7));
 const requestedHead = process.env.SOURCE_HEAD ?? checkedOutCommit;
 assert.match(requestedHead, /^[a-f0-9]{40}$/);
-// A PR merge checkout must include the requested head as an ancestor.
-git('merge-base', '--is-ancestor', requestedHead, checkedOutCommit);
+// checkout@v6 defaults to depth 1: a direct parent ID is in the signed merge
+// object even when the parent object is absent. Deeper ancestry needs objects.
+if (requestedHead !== checkedOutCommit && !checkedOutParents.includes(requestedHead)) {
+  git('merge-base', '--is-ancestor', requestedHead, checkedOutCommit);
+}
 if (process.env.CI) assert.equal(process.env.GITHUB_SHA, checkedOutCommit);
 installTransportProbe(directory, {
   schema: 1, mode, requestedHead, checkedOutCommit, checkedOutTree,
-  checkedOutParents: git('show', '-s', '--format=%P', 'HEAD').split(' ').filter(Boolean),
+  checkedOutParents,
   runId: process.env.GITHUB_RUN_ID ?? null, runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null,
   nodeVersion: process.version, sourceSha256,
   command: 'node --import diagnostics/preload.mjs web/scripts/verify-search-quiz-recovery.mjs',

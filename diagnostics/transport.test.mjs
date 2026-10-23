@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -77,3 +77,47 @@ test('existing evidence is not overwritten or allowed to start a fixture server'
     assert.throws(() => read(directory, 'fixture-cleaned.json'));
   }, directory => writeFileSync(join(directory, 'context.json'), 'preserve'));
 });
+
+for (const matching of [true, false]) {
+  test(`shallow checkout ${matching ? 'accepts its raw direct parent' : 'rejects an unrelated requested head'} before runner startup`, () => {
+    const directory = mkdtempSync(join(tmpdir(), 'search-shallow-'));
+    try {
+      const origin = join(directory, 'origin'), clone = join(directory, 'clone');
+      mkdirSync(join(origin, 'diagnostics'), { recursive: true });
+      for (const name of ['preload.mjs', 'http-transport.mjs']) {
+        copyFileSync(fileURLToPath(new URL(name, import.meta.url)), join(origin, 'diagnostics', name));
+      }
+      const git = (cwd, ...args) => {
+        const result = spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8', timeout: 10000 });
+        assert.equal(result.status, 0, result.stderr); return result.stdout.trim();
+      };
+      git(origin, 'init', '-q'); git(origin, 'config', 'user.name', 'Fixture');
+      git(origin, 'config', 'user.email', 'fixture@example.invalid');
+      git(origin, 'add', '.'); git(origin, 'commit', '-qm', 'requested head');
+      const head = git(origin, 'rev-parse', 'HEAD');
+      writeFileSync(join(origin, 'checkout-marker'), 'synthetic checkout\n');
+      git(origin, 'add', '.'); git(origin, 'commit', '-qm', 'checkout');
+      const cloned = spawnSync('git', ['clone', '-q', '--depth', '1', 'file://' + origin, clone], { encoding: 'utf8', timeout: 10000 });
+      assert.equal(cloned.status, 0, cloned.stderr);
+      assert.equal(git(clone, 'rev-parse', '--is-shallow-repository'), 'true');
+      assert.equal(spawnSync('git', ['-C', clone, 'cat-file', '-e', head], { encoding: 'utf8' }).status, 1);
+      const output = join(clone, 'web/test-results/search-transport/production');
+      mkdirSync(output, { recursive: true });
+      const result = spawnSync(process.execPath, ['--import', join(clone, 'diagnostics/preload.mjs'), '-e', ''], {
+        cwd: clone, encoding: 'utf8', timeout: 10000,
+        env: { ...process.env, CI: '1', GITHUB_SHA: git(clone, 'rev-parse', 'HEAD'),
+          SOURCE_HEAD: matching ? head : '0'.repeat(40), BROWSER_MODE: 'production',
+          TRANSPORT_PROBE_DIRECTORY: output }
+      });
+      if (matching) {
+        assert.equal(result.status, 0, result.stderr);
+        assert.deepEqual(read(output, 'context.json').checkedOutParents, [head]);
+        assert.equal(read(output, 'context.json').requestedHead, head);
+        assert.equal(read(output, 'probe-outcome.json').completion, 'beforeExit');
+      } else {
+        assert.notEqual(result.status, 0);
+        assert.throws(() => read(output, 'context.json'));
+      }
+    } finally { rmSync(directory, { recursive: true, force: true }); }
+  });
+}
