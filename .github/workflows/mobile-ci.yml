@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   mobile:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     env:
       CI: 'true'
       EXPO_NO_TELEMETRY: '1'
@@ -35,7 +35,14 @@ jobs:
       - run: npx expo install --check
         working-directory: mobile
       - run: npm run export --workspace @securitylearning/mobile
-      - run: npx playwright install --with-deps chromium
+      - name: Install mobile browser OS dependencies
+        timeout-minutes: 12
+        run: bash scripts/ci-install-retry.sh 300 2 mobile/test-results/chromium-deps.log bash scripts/ci-chromium-deps.sh
+      - name: Install mobile Chromium binary
+        timeout-minutes: 5
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '60000'
+        run: bash scripts/ci-install-retry.sh 120 2 mobile/test-results/chromium-install.log npx --no-install playwright install chromium
       - run: node scripts/verify-mobile-browser.mjs
       - run: node scripts/mobile-provenance.mjs
       - name: Retain complete source binding and POC checks
@@ -45,6 +52,8 @@ jobs:
           name: mobile-poc-${{ github.event.pull_request.head.sha }}
           path: |
             mobile/test-results/*.json
+            mobile/test-results/*.log
+            mobile/test-results/*.tsv
             mobile/dist/metadata.json
           if-no-files-found: error
           retention-days: 30

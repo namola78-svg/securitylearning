@@ -13,8 +13,8 @@ concurrency:
 jobs:
   web:
     name: Web checks
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: web
@@ -121,10 +121,19 @@ jobs:
         env:
           HTTP_MODE: development
 
+      - name: Install Chromium OS dependencies
+        id: chromium_deps
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 12
+        run: bash ../scripts/ci-install-retry.sh 300 2 test-results/ci-setup/chromium-deps.log bash ../scripts/ci-chromium-deps.sh
+
       - name: Install Chromium for native locale recovery
         id: chromium
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: npx --no-install playwright install --with-deps chromium --only-shell
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.chromium_deps.outcome == 'success' }}
+        timeout-minutes: 5
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '60000'
+        run: bash ../scripts/ci-install-retry.sh 120 2 test-results/ci-setup/chromium-install.log npx --no-install playwright install chromium --only-shell
 
       - name: Production native client response lifecycle (loopback)
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
@@ -380,12 +389,21 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
-  # Keep the existing Web checks and their 15-minute budget unchanged.
+      - name: Retain browser installation evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: web-browser-setup-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: web/test-results/ci-setup/
+          retention-days: 30
+          if-no-files-found: warn
+
+  # Keep product commands unchanged; installation has a separate bounded budget.
   # Separate runners prevent .next and evidence collisions between both modes.
   flashcards:
     name: Flashcards (${{ matrix.mode }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -451,10 +469,17 @@ jobs:
         timeout-minutes: 3
         run: npm ci 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/npm-ci.log"
 
+      - name: Install Chromium OS dependencies for flashcards
+        id: chromium_deps
+        timeout-minutes: 12
+        run: bash ../scripts/ci-install-retry.sh 300 2 "test-results/flashcards-browser/$BROWSER_MODE/chromium-deps.log" bash ../scripts/ci-chromium-deps.sh
+
       - name: Install Chromium for flashcards
         id: chromium
-        timeout-minutes: 8
-        run: npx --no-install playwright install --with-deps chromium --only-shell 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/chromium-install.log"
+        timeout-minutes: 5
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '60000'
+        run: bash ../scripts/ci-install-retry.sh 120 2 "test-results/flashcards-browser/$BROWSER_MODE/chromium-install.log" npx --no-install playwright install chromium --only-shell
 
       - name: Production build (Webpack)
         id: build

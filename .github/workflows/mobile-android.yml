@@ -6,6 +6,7 @@ on:
       - 'packages/**'
       - 'package*.json'
       - 'scripts/*mobile*'
+      - 'scripts/ci-install-retry.sh'
       - '.github/workflows/mobile-android.yml'
 permissions:
   contents: read
@@ -14,8 +15,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   android:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+    name: Build and inspect fresh APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        shell: bash
     env:
       CI: 'true'
       EXPO_NO_TELEMETRY: '1'
@@ -24,6 +29,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - name: Record setup provenance before installations
+        id: provenance
+        run: python3 scripts/ci-mobile-evidence.py start
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
@@ -32,29 +40,100 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: npm ci --no-audit --no-fund
-      - run: npm test && npm run verify:fixture && npm run typecheck
-      - name: Set up Android command-line tools
+      - name: Install locked dependencies
+        id: dependencies
+        timeout-minutes: 3
+        run: npm ci --no-audit --no-fund
+      - name: Portable mobile regression
+        id: portable
+        timeout-minutes: 3
+        run: npm test && npm run verify:fixture && npm run typecheck
+      # This action previously combined tool download, licenses and package install.
+      # Separate the operations so a stalled SDK call has a bounded, named stage.
+      - name: Set up Android command-line tools (attempt 1)
+        id: tools_first
+        continue-on-error: true
+        timeout-minutes: 3
         uses: android-actions/setup-android@035682743ab223ec9c6169af09811dff8247e520
         with:
           cmdline-tools-version: '15859902'
-          log-accepted-android-sdk-licenses: false
-      - name: Install SDK versions from the locked React Native catalog
+          accept-android-sdk-licenses: false
+          packages: ''
+      - name: Set up Android command-line tools (attempt 2)
+        id: tools_retry
+        if: ${{ !cancelled() && steps.tools_first.outcome == 'failure' }}
+        timeout-minutes: 3
+        uses: android-actions/setup-android@035682743ab223ec9c6169af09811dff8247e520
+        with:
+          cmdline-tools-version: '15859902'
+          accept-android-sdk-licenses: false
+          packages: ''
+      - name: Accept SDK licenses separately
+        id: licenses
+        timeout-minutes: 7
         run: |
-          mkdir -p mobile/test-results/android
-          sdkmanager --list > mobile/test-results/android/sdk-packages.txt
-          sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+          python3 -c 'print("y\n" * 100)' > "$RUNNER_TEMP/android-license-responses"
+          bash scripts/ci-install-retry.sh 180 2 mobile/test-results/android/sdk-licenses.log bash -c 'sdkmanager --licenses < "$RUNNER_TEMP/android-license-responses"' 
+      - name: Install exact locked Android SDK packages
+        id: sdk
+        timeout-minutes: 12
+        run: |
+          bash scripts/ci-install-retry.sh 300 2 mobile/test-results/android/sdk-install.log sdkmanager 'platform-tools' 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
           test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"
+          timeout --kill-after=10s 60s sdkmanager --list_installed > mobile/test-results/android/sdk-packages.txt
       - name: Build standalone internal-test APK
-        run: node scripts/build-mobile-android.mjs
+        id: build
+        timeout-minutes: 20
+        run: node scripts/build-mobile-android.mjs 2>&1 | tee mobile/test-results/android/build.log
       - name: Verify signature, embedded Hermes, ABI and permissions
-        run: python scripts/inspect-mobile-apk.py
+        id: inspect
+        timeout-minutes: 2
+        run: python3 scripts/inspect-mobile-apk.py
+      - name: Record installation and build outcomes
+        if: always()
+        env:
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+        run: python3 scripts/ci-mobile-evidence.py outcomes
+      - name: Retain fresh test APK and build evidence independently of native QA
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: mobile-android-build-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: mobile/test-results/android/
+          if-no-files-found: error
+          retention-days: 30
+
+  native:
+    name: Fresh APK offline restoration
+    needs: android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@816722acf8fd27c9d1e9ae6ee6085da07e0d44c1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download fresh APK from this run and attempt only
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: mobile-android-build-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: mobile/test-results/android/
+      - name: Bind APK SHA-256, source tree, full source hashes, run and attempt
+        id: binding
+        run: python3 scripts/ci-mobile-evidence.py bind
       - name: Enable emulator KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Offline native UI and process restoration
+        id: native_ui
+        timeout-minutes: 15
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
           api-level: 35
@@ -63,12 +142,20 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: python scripts/verify-mobile-android.py
-      - name: Retain test APK and build/QA evidence
+          script: python3 scripts/verify-mobile-android.py
+      - name: Record native QA outcomes
+        if: always()
+        env:
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+        run: python3 scripts/ci-mobile-evidence.py outcomes
+      - name: Retain native evidence separately from APK build
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: mobile-android-${{ github.event.pull_request.head.sha }}
-          path: mobile/test-results/android/
-          if-no-files-found: warn
+          name: mobile-android-native-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            mobile/test-results/android/*.json
+            mobile/test-results/android/*.xml
+            mobile/test-results/android/*.txt
+          if-no-files-found: error
           retention-days: 30
