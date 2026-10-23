@@ -1,5 +1,7 @@
 # SecurityLearning mobile POC
 
+Separate iOS native build/offline/process-restoration gate: [IOS_NATIVE_QA.md](IOS_NATIVE_QA.md).
+
 Offline bundle of locally authored synthetic programme/concept views and flashcards.
 The first flow is programmes → search → concept → flashcards, with search conditions
 and card selection saved on the device. UI text is Korean in this POC.
@@ -112,3 +114,4 @@ Official guidance:
 
 The original Next 16.4.0 build emitted a known-vulnerability upgrade advisory.
 The web dependency version is unchanged by this mobile POC.
+
