@@ -3,7 +3,6 @@
 import { createRequire } from 'node:module';
 import { resolve, dirname } from 'node:path';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 
 const require = createRequire(resolve('package.json'));
 const { chromium } = require('playwright');
@@ -11,9 +10,10 @@ const { version: playwrightVersion } = require('playwright/package.json');
 const output = resolve(process.argv[2]);
 mkdirSync(dirname(output), { recursive: true });
 let browser;
-const result = { utc: new Date().toISOString(), playwrightVersion, executable: chromium.executablePath() };
+const result = { utc: new Date().toISOString(), playwrightVersion, declaredChromiumExecutable: chromium.executablePath() };
 try {
-  result.executableSha256 = createHash('sha256').update(readFileSync(result.executable)).digest('hex');
+  // executablePath() declares full Chromium even for an only-shell install.
+  // The actual default headless executable is selected and validated by launch().
   browser = await chromium.launch({ headless: true, timeout: 30000 });
   result.browserVersion = browser.version();
   const page = await browser.newPage();
