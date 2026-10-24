@@ -471,8 +471,15 @@ class Checker:
                 self.require(expected == set(modules), "INDEX_MODULE_SET_MISMATCH", index_path)
             except (ValueError, KeyError, TypeError, OSError) as exc:
                 self.error("INDEX_INVALID", index_path, detail=str(exc))
+        from shared_case_integrity import validate_shared_cases
+        shared = validate_shared_cases(self.root)
+        self.errors.extend(shared["errors"])
+        self.inputs.update(shared["inputSha256"])
+        for eid in shared["sharedEditorialDefinitionIds"]:
+            self.require(eid not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", self.content / "drafts", eid)
         return {"status": "FAIL" if self.errors else "PASS", "scope": "EDITORIAL_INTEGRITY_ONLY",
                 "modulesChecked": self.module_count, "assetRecordsChecked": self.asset_count,
+                **{k: v for k, v in shared.items() if k not in {"errors", "inputSha256"}},
                 "errors": sorted(self.errors, key=lambda x: (x["file"], x["at"], x["code"])),
                 "warnings": self.warnings,
                 "inputSha256": dict(sorted(self.inputs.items())), "remoteCI": "NOT_ASSESSED",
