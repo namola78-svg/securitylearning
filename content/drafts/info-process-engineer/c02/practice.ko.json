@@ -1,0 +1,331 @@
+{
+  "format": "securitylearning.editorial-practice",
+  "formatRevision": 1,
+  "moduleId": "editorial:20261024:requirements-review:1",
+  "moduleRevision": "draft-2",
+  "locale": "ko-KR",
+  "editorialOnly": true,
+  "publishable": false,
+  "publicationDecision": "HOLD",
+  "officialPastQuestionsUsed": false,
+  "questions": [
+    {
+      "id": "Q1",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "'안전하게 검색한다'에서 먼저 확인할 것은?",
+      "answerRef": "answers.ko.md#q1",
+      "modelAnswer": "보호 대상·허용/금지 행위·적용 조건과 충족 여부를 판단할 방법을 확인한다.",
+      "rationale": "'안전'만으로 구현 대상과 판정 기준이 정해지지 않는다. 특정 보안 제품을 쓰기로 임의 결정하는 답은 근거가 부족하다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q1-R1",
+            "points": 1,
+            "text": "보호 대상 또는 허용/금지 행위를 구체화할 질문"
+          },
+          {
+            "id": "Q1-R2",
+            "points": 1,
+            "text": "적용 조건과 관찰/판정 방법을 확인할 질문"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q1",
+        "Q1-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO2"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "Q-R2와 Q-R3은 왜 함께 읽을 때 문제가 드러나는가?",
+      "answerRef": "answers.ko.md#q2",
+      "modelAnswer": "동일한 최초 검색에 서로 다른 유일 기본 정렬을 지정해 동시에 적용할 수 없기 때문이다.",
+      "rationale": "요구 집합의 일관성 문제다. 사용자 선택 정렬이나 다른 화면이라는 조건은 주어지지 않았다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q2-R1",
+            "points": 1,
+            "text": "두 요구 ID와 동일 적용 조건을 연결"
+          },
+          {
+            "id": "Q2-R2",
+            "points": 1,
+            "text": "임의 조건을 보태지 않고 충돌을 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q2",
+        "Q2-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "Q-R1에 '2초 이내'만 추가하면 검증 가능한 요구로 충분한가?",
+      "answerRef": "answers.ko.md#q3",
+      "modelAnswer": "충분하지 않다. 시간의 시작·끝, 환경·자료·사례, 관찰 방법과 판정 규칙을 더 정해야 한다.",
+      "rationale": "서버 처리 시간과 사용자가 결과를 보는 시간은 다르다. 숫자가 있어도 측정 대상이 달라질 수 있다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q3-R1",
+            "points": 1,
+            "text": "숫자만으로 충분하지 않다는 결론"
+          },
+          {
+            "id": "Q3-R2",
+            "points": 1,
+            "text": "관찰 구간과 조건/방법의 누락 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q3",
+        "Q3-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "검토자가 제안한 정렬을 곧바로 확정 상태로 기록해도 되는가?",
+      "answerRef": "answers.ko.md#q4",
+      "modelAnswer": "안 된다. 수정 제안과 요구 책임자가 내릴 결정을 구분하고 확인 상태를 남긴다.",
+      "rationale": "문제 발견과 제품 정책 결정은 연결되지만 같은 행위가 아니다. 실제 승인자나 승인 사실을 만들어 넣지 않는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "제안과 확정의 구분"
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "책임자 확인 또는 미확정 상태 기록"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO2",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "요구 검토 기록에 영향을 받는 개발 항목을 적는 이유는?",
+      "answerRef": "answers.ko.md#q5",
+      "modelAnswer": "수정으로 다시 살펴야 할 화면·API·데이터·시험 항목을 추적하기 위해서다.",
+      "rationale": "수정 문장만 보관하면 파급 범위가 빠질 수 있다. 영향 후보의 기록은 구현 완료나 전체 영향 분석 완료의 증거가 아니다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q5-R1",
+            "points": 1,
+            "text": "재검토 대상을 추적한다는 목적"
+          },
+          {
+            "id": "Q5-R2",
+            "points": 1,
+            "text": "개발 영향 항목의 구체 예 또는 기록 한계"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q5",
+        "Q5-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "이 모듈을 학습하면 UML·애자일·요구 도출 전체를 다루고 완성품 시험도 통과한 것으로 볼 수 있는가?",
+      "answerRef": "answers.ko.md#q6",
+      "modelAnswer": "볼 수 없다. 이번 범위는 요구 품질 검토·검토 기록·개발 영향이며 실행 시험이나 전체 기법 교육은 수행하지 않았다.",
+      "rationale": "C02의 학습 완료도 M02의 범위 승인·자격 능력·공식 출제범위 충족으로 환산하지 않는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q6-R1",
+            "points": 1,
+            "text": "원고의 포함/제외 범위 구분"
+          },
+          {
+            "id": "Q6-R2",
+            "points": 1,
+            "text": "학습·시험·공식 매핑 승인을 구분"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q6",
+        "Q6-EXPLANATION"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "EX1",
+      "kind": "ORIGINAL_DOCUMENT_REVIEW_EXERCISE",
+      "objectiveIds": [
+        "LO1",
+        "LO2",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "title": "내보내기 요구 검토표",
+      "scenario": "가상 내보내기 서비스. 승인된 목표 수치·파일 형식 선택·책임자 결정은 제공되지 않았다. E-v1의 세 문장을 검토한다.",
+      "requirementsVersion": "E-v1",
+      "requirements": [
+        {
+          "id": "E-R1",
+          "text": "내보내기는 간편해야 한다."
+        },
+        {
+          "id": "E-R2",
+          "text": "내보내기 파일은 CSV 한 개다."
+        },
+        {
+          "id": "E-R3",
+          "text": "같은 내보내기 작업의 유일한 결과 파일은 PDF 한 개다."
+        }
+      ],
+      "instructions": [
+        "각 요구 또는 요구 쌍에 문제 유형과 근거를 적는다.",
+        "수정 방향·새 가정·미확정 사항을 구분한다.",
+        "영향이 예상되는 개발/시험 항목을 구체적으로 적는다.",
+        "CSV/PDF나 클릭 수를 확정하지 않는다. 판단 근거가 있으면 복수의 대안을 제안할 수 있다.",
+        "실제 파일 생성이나 성능 시험은 실행하지 않는다."
+      ],
+      "submissionTemplate": {
+        "columns": [
+          "요구 ID·입력 버전",
+          "문제 유형·근거",
+          "수정 방향",
+          "새 가정",
+          "남은 결정·확인 대상",
+          "개발/시험 영향 후보",
+          "상태"
+        ],
+        "rows": [
+          [
+            "E-R1 / E-v1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "OPEN"
+          ],
+          [
+            "E-R2+E-R3 / E-v1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "OPEN"
+          ]
+        ]
+      },
+      "answerRef": "answers.ko.md#ex1",
+      "rubric": {
+        "maxPoints": 10,
+        "criteria": [
+          {
+            "id": "EX1-R1",
+            "points": 2,
+            "text": "E-R1의 모호함 및 관찰 가능한 조건/판정 기준의 부재를 설명"
+          },
+          {
+            "id": "EX1-R2",
+            "points": 2,
+            "text": "E-R2+E-R3의 동일 작업·유일 파일 형식 충돌을 설명"
+          },
+          {
+            "id": "EX1-R3",
+            "points": 2,
+            "text": "구체화/조건 분리 등의 제안과 새 가정을 표시하며 임의 확정하지 않음"
+          },
+          {
+            "id": "EX1-R4",
+            "points": 2,
+            "text": "대상 사용자·시작/종료·파일 형식 등 남은 결정과 요구 책임자 확인을 기록"
+          },
+          {
+            "id": "EX1-R5",
+            "points": 2,
+            "text": "요구 ID·버전 및 화면/생성 모듈/시험 등의 개발 영향과 OPEN 상태를 기록"
+          }
+        ],
+        "partialCreditRule": "각 기준: 모두 충족 2점, 일부 근거만 제시 1점, 누락·반대 의미 0점. 표현 일치가 아닌 의미로 평가한다.",
+        "use": "EDITORIAL_PRACTICE_ONLY_NOT_CREDENTIAL_COMPETENCE"
+      },
+      "assetIds": [
+        "EX1",
+        "EX1-EXPLANATION"
+      ]
+    }
+  ],
+  "scoring": {
+    "questionMaxPoints": 12,
+    "exerciseMaxPoints": 10,
+    "totalMaxPoints": 22,
+    "automaticGrading": false,
+    "passThreshold": null,
+    "learnerEvidenceWrites": false,
+    "competenceClaimAllowed": false
+  }
+}
+
