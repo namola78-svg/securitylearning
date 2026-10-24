@@ -7,10 +7,12 @@ on:
       - 'scripts/content_integrity.py'
       - 'scripts/content_schema_validation.py'
       - 'scripts/shared_case_integrity.py'
+      - 'scripts/editorial_review_handoff.py'
       - 'scripts/integration_contract_validation.py'
       - 'tests/test_content_integrity.py'
       - 'tests/test_content_schema_engine.py'
       - 'tests/test_shared_case_integrity.py'
+      - 'tests/test_editorial_review_handoff.py'
       - '.github/workflows/content-integrity.yml'
 
 permissions:
@@ -30,12 +32,18 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_*integrity.py' -v
       - name: Validate current editorial files (read only)
         run: python3 scripts/content_integrity.py > content-integrity-result.json
+      - name: Review handoff mutation regressions (standard library only)
+        run: python3 -m unittest discover -s tests -p 'test_editorial_review_handoff.py' -v
+      - name: Check pending review evidence and rendered handoff
+        run: python3 scripts/editorial_review_handoff.py --check > editorial-review-handoff-result.json
       - name: Preserve result even when content is invalid
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: editorial-integrity-${{ github.event.pull_request.head.sha }}
-          path: content-integrity-result.json
+          path: |
+            content-integrity-result.json
+            editorial-review-handoff-result.json
           if-no-files-found: warn
 
   full-schema:
