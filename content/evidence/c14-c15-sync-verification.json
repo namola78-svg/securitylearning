@@ -1,0 +1,111 @@
+{
+  "format": "securitylearning.editorial-source-sync-verification",
+  "formatRevision": 1,
+  "checkedOn": "2026-10-25",
+  "timeZone": "Asia/Seoul",
+  "pythonVersion": "3.12.14",
+  "parentCommit": "456c9d5f82b64acd4efae4295587be6ac04132e9",
+  "status": "PASS_SCOPED_EDITORIAL_CHECKS",
+  "modules": {
+    "c14": {
+      "counts": {
+        "objectives": 4,
+        "questions": 11,
+        "cards": 7,
+        "exercises": 2
+      },
+      "assetHoldRecords": 52,
+      "snapshotEntries": 43,
+      "scoring": {
+        "questionMaxPoints": 22,
+        "exerciseMaxPoints": 16,
+        "totalMaxPoints": 38,
+        "automaticGrading": false,
+        "passThreshold": null,
+        "learnerEvidenceWrites": false,
+        "competenceClaimAllowed": false
+      }
+    },
+    "c15": {
+      "counts": {
+        "objectives": 4,
+        "questions": 11,
+        "cards": 7,
+        "exercises": 2
+      },
+      "assetHoldRecords": 61,
+      "snapshotEntries": 48,
+      "scoring": {
+        "questionMaxPoints": 22,
+        "exerciseMaxPoints": 18,
+        "totalMaxPoints": 40,
+        "automaticGrading": false,
+        "passThreshold": null,
+        "learnerEvidenceWrites": false,
+        "competenceClaimAllowed": false
+      }
+    }
+  },
+  "preservation": {
+    "c14": {
+      "oldQuestions": 10,
+      "oldExercises": 2,
+      "oldObjectives": 4,
+      "allOldItemFieldsPreserved": true,
+      "oldMarkdownFullPrefixesPreserved": [
+        "AUTHORING_REVIEW.md",
+        "answers.ko.md",
+        "lesson.ko.md"
+      ],
+      "exactByteFilesPreserved": [
+        "source.snapshot.json",
+        "verification.scope.json"
+      ]
+    },
+    "c15": {
+      "oldQuestions": 10,
+      "oldExercises": 2,
+      "oldObjectives": 4,
+      "allOldItemFieldsPreserved": true,
+      "oldMarkdownFullPrefixesPreserved": [
+        "AUTHORING_REVIEW.md",
+        "answers.ko.md",
+        "lesson.ko.md"
+      ],
+      "exactByteFilesPreserved": [
+        "booking-cases.json",
+        "booking_example.py",
+        "execution.receipt.json",
+        "flow-scenarios.json",
+        "secure_read_example.py",
+        "source.snapshot.json",
+        "verify_security_examples.py"
+      ]
+    }
+  },
+  "sourceVersion": "13",
+  "sourceModifiedAt": "2026-10-24T22:30:57.904711Z",
+  "sourceSelectedEntries": 91,
+  "uniqueSourceEntityIds": 89,
+  "originalHtmlOrZipBytesHashed": false,
+  "priorSharedCaseFileCount": 12,
+  "sharedCaseAllBytesPreserved": true,
+  "sharedCaseRerunInThisTask": false,
+  "priorC15ExamplesRerunInThisTask": false,
+  "runtimeCallsAdded": 0,
+  "fullRepositoryCheck": "NOT_RUN",
+  "knownExternalFindings": {
+    "pr": 69,
+    "c02c03PointerErrors": 12,
+    "resolvedByThisChange": false
+  },
+  "limits": [
+    "Selected entity identity/value/hash and source binding checks only",
+    "No full JSON Schema engine, full repository, product/authentication/HTTP/operational DB/cache/concurrency/atomic revocation verification",
+    "Version 13 separate concept annotation collections not imported; all human/rights/mapping/publication approvals remain HOLD"
+  ],
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

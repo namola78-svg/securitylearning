@@ -125,3 +125,8 @@ C01은 현행의 관찰 근거·가설·목표 요구를 나누어 기록하는 
 [비교 SQL](drafts/info-process-engineer/c10/relation-comparison.sql) · [새 실행 결과](drafts/info-process-engineer/c10/relation-sql.receipt.json). 집합 8개·SQLite SELECT 12개의 비교가 통과했다. PostgreSQL 실행 결과가 아니다.
 
 [공유 자료 열람 사례](drafts/info-process-engineer/document-read-case/lesson.ko.md) · [실습 1개](drafts/info-process-engineer/document-read-case/practice.ko.json) · [정답·해설](drafts/info-process-engineer/document-read-case/answers.ko.md) · [메타데이터](drafts/info-process-engineer/document-read-case/metadata.json) · [현재 실행 결과](drafts/info-process-engineer/document-read-case/execution.receipt.json). 요청 18회·제약 거절 6건을 별도 메모리 DB에서 확인했다. 이 공유 실습은 17모듈 합계와 중복 집계하지 않는다. C02/C03/C14/C15의 추가 반영, 인증·HTTP·동시 철회·운영 DB 검증은 남아 있다. 모든 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.
+
+
+## C14·C15 추가 원고 반영 — 2026-10-25
+
+[보존·동기화·검증 인계](SECURITY_SOURCE_SYNC_REVIEW.md). 각 11문항·7카드·2실습·4목표의 draft-2다. 초기 snapshot·기존 원고·코드·입력·실행 결과를 보존하며 PR68 공유 사례를 참조한다. C14의 설계 판단과 C15의 입력 계약을 분리하고 모든 승인·공개 HOLD를 유지한다. 전체 콘텐츠 검증이나 운영 시험 통과를 뜻하지 않는다.
