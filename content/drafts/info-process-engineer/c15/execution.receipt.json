@@ -1,0 +1,698 @@
+{
+  "format": "securitylearning.editorial-example-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASSED",
+  "executedAt": "2026-10-25T06:11:59.049568+09:00",
+  "pythonVersion": "3.12.14",
+  "scope": "LOCAL_PARSED_OBJECT_FUNCTIONS_WITH_SYNTHETIC_CALLBACKS_ONLY",
+  "booking": {
+    "caseCount": 16,
+    "records": [
+      {
+        "caseId": "V01",
+        "result": {
+          "ok": true,
+          "code": "ACCEPTED"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V02",
+        "result": {
+          "ok": true,
+          "code": "ACCEPTED"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V03",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "seats",
+          "reason": "RANGE"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V04",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "seats",
+          "reason": "RANGE"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V05",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "seats",
+          "reason": "TYPE"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V06",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "seats",
+          "reason": "TYPE"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V07",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "seats",
+          "reason": "TYPE"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V08",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "seats",
+          "reason": "TYPE"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V09",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "start_date",
+          "reason": "DATE_FORMAT"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V10",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "start_date",
+          "reason": "CALENDAR_DATE"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V11",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "end_date",
+          "reason": "DATE_ORDER"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V12",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "end_date",
+          "reason": "DATE_ORDER"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V13",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "payload",
+          "reason": "FIELDS"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V14",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "payload",
+          "reason": "FIELDS"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V15",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "start_date",
+          "reason": "DATE_FORMAT"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      },
+      {
+        "caseId": "V16",
+        "result": {
+          "ok": false,
+          "code": "INVALID_INPUT",
+          "field": "payload",
+          "reason": "OBJECT_REQUIRED"
+        },
+        "inputUnchanged": true,
+        "expectedMatched": true
+      }
+    ]
+  },
+  "documentFlow": {
+    "scenarioCount": 20,
+    "requestCount": 22,
+    "records": [
+      {
+        "caseId": "S01",
+        "label": "소유자 정상",
+        "steps": [
+          {
+            "result": {
+              "ok": true,
+              "code": "CONTENT",
+              "content": "SYNTHETIC-DOC-ALPHA"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 1,
+            "permissionArguments": [
+              [
+                "owner-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [
+              "DOC-0001"
+            ],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S02",
+        "label": "현재 배정 검토자 정상",
+        "steps": [
+          {
+            "result": {
+              "ok": true,
+              "code": "CONTENT",
+              "content": "SYNTHETIC-DOC-ALPHA"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 1,
+            "permissionArguments": [
+              [
+                "reviewer-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [
+              "DOC-0001"
+            ],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S03",
+        "label": "미배정자 거절",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "NOT_AVAILABLE"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 0,
+            "permissionArguments": [
+              [
+                "outsider-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S04",
+        "label": "미인증 주체",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "NOT_AVAILABLE"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S05",
+        "label": "요청의 role 필드 거절",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S06",
+        "label": "빈 ID",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S07",
+        "label": "길이 초과 ID",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S08",
+        "label": "전각 숫자 ID",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S09",
+        "label": "정수 ID",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S10",
+        "label": "필수 필드 누락",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S11",
+        "label": "배열 입력",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S12",
+        "label": "권한 조회 예외",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "SERVICE_ERROR"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 0,
+            "permissionArguments": [
+              [
+                "owner-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S13",
+        "label": "문자열 허용 응답 거절",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "NOT_AVAILABLE"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 0,
+            "permissionArguments": [
+              [
+                "owner-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S14",
+        "label": "정수 허용 응답 거절",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "NOT_AVAILABLE"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 0,
+            "permissionArguments": [
+              [
+                "owner-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S15",
+        "label": "본문 조회 예외",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "SERVICE_ERROR"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 1,
+            "permissionArguments": [
+              [
+                "owner-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [
+              "DOC-0001"
+            ],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S16",
+        "label": "null ID",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S17",
+        "label": "소문자 접두어",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S18",
+        "label": "뒤 공백 거절",
+        "steps": [
+          {
+            "result": {
+              "ok": false,
+              "code": "INVALID_INPUT"
+            },
+            "permissionCalls": 0,
+            "contentCalls": 0,
+            "permissionArguments": [],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S19",
+        "label": "문서 ID 변경은 별도 인가",
+        "steps": [
+          {
+            "result": {
+              "ok": true,
+              "code": "CONTENT",
+              "content": "SYNTHETIC-DOC-ALPHA"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 1,
+            "permissionArguments": [
+              [
+                "owner-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [
+              "DOC-0001"
+            ],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          },
+          {
+            "result": {
+              "ok": false,
+              "code": "NOT_AVAILABLE"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 0,
+            "permissionArguments": [
+              [
+                "owner-a",
+                "DOC-0002"
+              ]
+            ],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S20",
+        "label": "요청 사이 검토자 배정 철회",
+        "steps": [
+          {
+            "result": {
+              "ok": true,
+              "code": "CONTENT",
+              "content": "SYNTHETIC-DOC-ALPHA"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 1,
+            "permissionArguments": [
+              [
+                "reviewer-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [
+              "DOC-0001"
+            ],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          },
+          {
+            "result": {
+              "ok": false,
+              "code": "NOT_AVAILABLE"
+            },
+            "permissionCalls": 1,
+            "contentCalls": 0,
+            "permissionArguments": [
+              [
+                "reviewer-a",
+                "DOC-0001"
+              ]
+            ],
+            "contentArguments": [],
+            "inputUnchanged": true,
+            "expectedMatched": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "harnessOrigin": "REPOSITORY_HARNESS_RECONSTRUCTION_FROM_EXISTING_CONTRACT_TABLE_AND_RECORD",
+    "sourceHarnessRecovered": false,
+    "sourceHistoricalCaseHashReproduced": false
+  },
+  "functionCallCount": 38,
+  "sharedWithC14": true,
+  "doubleCountAcrossModulesAllowed": false,
+  "inputFilesSha256": {
+    "booking_example.py": "3602bea11acc84451607ad066d94ee69ef3132315874bb2ba23bd79202129def",
+    "booking-cases.json": "0f61e7556a376dbad12bcd4fedaeec7d73525e804ef31fa22b96282d5be27eab",
+    "secure_read_example.py": "255ea8522aad045e7471492583259ff1971c19e969c8ef3b0efb69df9e1a1fc7",
+    "flow-scenarios.json": "b3d5ec3b36fcc8ac162294d38541201842d58854c7cffe234cf9da350c2efb0c",
+    "verify_security_examples.py": "e9bfcafac05323f9bf290562ea1632f5cba7d753cc2ac4c33dc97966f3653795"
+  },
+  "currentExecutionDistinctFromInheritedRecord": true,
+  "notExecuted": [
+    "HTTP_OR_PARSER",
+    "AUTHENTICATION",
+    "REAL_PERMISSION_SOURCE",
+    "DATABASE",
+    "CACHE",
+    "ATOMIC_REVOCATION",
+    "CONCURRENCY",
+    "TIMING_SIDE_CHANNEL",
+    "PRODUCTION_LOGGING",
+    "PRODUCT_SECURITY",
+    "SIX_REQUIREMENTS_PLANS"
+  ],
+  "limits": [
+    "Only the stated synthetic inputs and callback behavior",
+    "New harness inputs are reconstructed, not recovered original fixture bytes",
+    "Earlier design plans, review and publication holds remain unchanged"
+  ],
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
