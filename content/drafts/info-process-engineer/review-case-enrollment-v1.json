@@ -1,0 +1,294 @@
+{
+  "format": "securitylearning.editorial-shared-review-case",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-25",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "modifiedAt": "2026-10-24T21:28:44.813594Z",
+    "versionId": "8",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "contentRevision": "1.8-relation-sql-draft",
+    "counts": {
+      "LearningObjective": 91,
+      "ContentBlock": 250,
+      "Question": 202,
+      "Flashcard": 122,
+      "PracticalExercise": 41,
+      "Lesson": 24,
+      "TechnicalReference": 68
+    },
+    "jsonPointer": "/caseStudies/0",
+    "caseStudySha256": "e600151443284f494fc45daa2a780c60ddcd01a74bc215b29f17238365ec876d"
+  },
+  "caseStudy": {
+    "id": "editorial:case:enrollment-review-v1",
+    "purpose": "ORIGINAL_EDUCATIONAL_TRACE_NOT_CANONICAL_ONTOLOGY",
+    "requirements": [
+      {
+        "id": "N-R1@1",
+        "kind": "CaseRequirement",
+        "text": "작성중 신청의 본인이 개설반ID를 지정해 제출하면 제출됨으로 바꾼다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "decisionState": "CASE_ASSUMPTION_ONLY"
+      },
+      {
+        "id": "N-R2@1",
+        "kind": "CaseRequirement",
+        "text": "제출됨 신청은 본인만 취소할 수 있고 취소됨으로 바뀐다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "decisionState": "CASE_ASSUMPTION_ONLY"
+      },
+      {
+        "id": "N-R3@1",
+        "kind": "CaseRequirement",
+        "text": "취소됨 신청을 제출 요청으로 다시 제출됨으로 바꿀 수 없다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "decisionState": "CASE_ASSUMPTION_ONLY"
+      },
+      {
+        "id": "N-R4@1",
+        "kind": "CaseRequirement",
+        "text": "취소 처리 뒤에도 같은 신청ID로 조회한 회원ID·개설반ID·신청ID는 유지한다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "decisionState": "CASE_ASSUMPTION_ONLY"
+      },
+      {
+        "id": "N-R5@1-draft",
+        "kind": "CaseRequirement",
+        "text": "환경 E1·자료 D1·스크립트 S1의 20회 요청 모두에서 API 수신~응답 생성이 2초 이내라는 안.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "decisionState": "PROPOSED_QUALITY_REQUIREMENT"
+      }
+    ],
+    "modelElements": [
+      {
+        "id": "N-F1",
+        "kind": "CaseModelElement",
+        "text": "작성중 / 본인 / 제출 / 개설반ID가 지정됨 / 제출됨 / 신청 식별값 유지",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R1@1"
+        ]
+      },
+      {
+        "id": "N-F2",
+        "kind": "CaseModelElement",
+        "text": "제출됨 / 본인 / 취소 / 해당 신청 본인 / 취소됨 / 세 식별값 유지",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R2@1",
+          "N-R4@1"
+        ]
+      },
+      {
+        "id": "N-F3",
+        "kind": "CaseModelElement",
+        "text": "취소됨 / 누구나 / 제출 / 취소됨 상태 / 요청 거절, 상태 유지 / 변경 없음",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R3@1"
+        ],
+        "assumptionRefs": [
+          "N-A1"
+        ]
+      },
+      {
+        "id": "N-F4",
+        "kind": "CaseModelElement",
+        "text": "그 밖 / 위 허용 조건을 만족하지 않는 요청 / 교육 가정 N-A1 / 요청 거절, 상태 유지 / 변경 없음",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R1@1",
+          "N-R2@1"
+        ],
+        "assumptionRefs": [
+          "N-A1"
+        ]
+      },
+      {
+        "id": "N-P1",
+        "kind": "CaseQualityItem",
+        "text": "N-R5의 측정 조건·판정 방법을 별도 관리한다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R5@1-draft"
+        ]
+      }
+    ],
+    "verificationPlans": [
+      {
+        "id": "N-V1",
+        "kind": "CaseVerificationPlan",
+        "text": "작성중·본인·개설반 지정 제출 → 제출됨",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R1@1"
+        ],
+        "executionState": "NOT_RUN",
+        "resultEvidence": null
+      },
+      {
+        "id": "N-V2",
+        "kind": "CaseVerificationPlan",
+        "text": "작성중·본인·개설반 누락 제출 → 거절·상태와 데이터 유지",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R1@1"
+        ],
+        "assumptionRefs": [
+          "N-A1"
+        ],
+        "executionState": "NOT_RUN",
+        "resultEvidence": null
+      },
+      {
+        "id": "N-V3",
+        "kind": "CaseVerificationPlan",
+        "text": "제출됨·타인 취소 → 거절·상태와 데이터 유지",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R2@1"
+        ],
+        "assumptionRefs": [
+          "N-A1"
+        ],
+        "executionState": "NOT_RUN",
+        "resultEvidence": null
+      },
+      {
+        "id": "N-V4",
+        "kind": "CaseVerificationPlan",
+        "text": "제출됨·본인 취소 → 취소됨·동일 세 식별값 조회",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R2@1",
+          "N-R4@1"
+        ],
+        "executionState": "NOT_RUN",
+        "resultEvidence": null
+      },
+      {
+        "id": "N-V5",
+        "kind": "CaseVerificationPlan",
+        "text": "취소됨·본인 재제출 → 거절·상태와 데이터 유지",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R3@1"
+        ],
+        "assumptionRefs": [
+          "N-A1"
+        ],
+        "executionState": "NOT_RUN",
+        "resultEvidence": null
+      },
+      {
+        "id": "N-V6",
+        "kind": "CaseVerificationPlan",
+        "text": "E1·D1·S1 정의·합의 후 20회 API 지연시간 개별 비교",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "requirementRefs": [
+          "N-R5@1-draft"
+        ],
+        "executionState": "NOT_RUN",
+        "resultEvidence": null
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "N-A1",
+        "kind": "CaseAssumption",
+        "text": "보완 표에서 허용하지 않은 요청은 거절하고 상태·데이터를 유지한다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "decisionState": "CASE_ASSUMPTION_ONLY"
+      }
+    ],
+    "changeProposals": [
+      {
+        "id": "N-R2@2-draft",
+        "kind": "CaseChangeProposal",
+        "text": "제출 완료 후 경과시간≤1800초에서만 본인 취소 허용을 검토한다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "supersedesIfApproved": "N-R2@1",
+        "decisionState": "UNDECIDED_NO_REPLACEMENT",
+        "impactRefs": [
+          "N-F2",
+          "N-F4",
+          "N-V3",
+          "N-V4",
+          "N-R4@1"
+        ]
+      }
+    ],
+    "publicationDecision": "HOLD",
+    "canonicalWrites": 0
+  },
+  "verificationBoundary": {
+    "verificationPlans": 6,
+    "executionState": "NOT_RUN",
+    "resultEvidence": null,
+    "scope": "DOCUMENT_REFERENCE_CONSISTENCY_ONLY_NO_MODEL_API_OR_PRODUCT_EXECUTION",
+    "sourceExerciseExecutionLabel": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+    "labelTreatment": "Preserved only in source snapshots; not accepted as evidence that any of the six verification plans ran"
+  },
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "copyrightVerification": "HOLD",
+  "canonicalOntologyApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

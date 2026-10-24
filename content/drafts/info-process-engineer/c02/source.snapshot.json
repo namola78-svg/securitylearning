@@ -1,0 +1,1480 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-25",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "modifiedAt": "2026-10-24T21:28:44.813594Z",
+    "versionId": "8",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "contentRevision": "1.8-relation-sql-draft",
+    "counts": {
+      "LearningObjective": 91,
+      "ContentBlock": 250,
+      "Question": 202,
+      "Flashcard": 122,
+      "PracticalExercise": 41,
+      "Lesson": 24,
+      "TechnicalReference": 68
+    },
+    "entityPointers": {
+      "editorial:lesson:de843af8-6cc1-5d81-8664-16eda0926661": "/entities/41",
+      "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456": "/entities/21",
+      "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb": "/entities/22",
+      "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa": "/entities/23",
+      "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c": "/entities/602",
+      "editorial:block:70682dff-991e-5cc8-bdf3-7c58ed6283f6": "/entities/24",
+      "editorial:block:1ce23eb0-2373-543e-952d-d81fa68a91a1": "/entities/25",
+      "editorial:block:a1bc004f-ad8d-50e3-90c6-e7bf15476feb": "/entities/26",
+      "editorial:block:f911e09a-342f-5177-9ba6-d50969778891": "/entities/27",
+      "editorial:block:22d49618-cc34-51f3-b728-fb44eea6b462": "/entities/28",
+      "editorial:block:a5d55709-2929-5f4b-8027-5f3c5d54ab65": "/entities/29",
+      "editorial:block:c1463f15-457d-587e-886a-20b2274f1c70": "/entities/603",
+      "editorial:block:0973527d-d011-550e-bc21-bcf9362c8e7d": "/entities/604",
+      "editorial:block:db211032-b028-5088-af48-4a62c3cdf7fb": "/entities/605",
+      "editorial:block:9d8c607e-3800-5376-a3a1-776ded97a3cd": "/entities/606",
+      "editorial:block:1013d8de-5124-5a31-9a9d-1206f341fb3c": "/entities/607",
+      "editorial:block:a8dc2b5a-e3ce-55c1-af19-ae2829040b35": "/entities/608",
+      "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790": "/entities/30",
+      "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610": "/entities/31",
+      "editorial:question:099eb581-4349-5995-8581-1edb9656269f": "/entities/32",
+      "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5": "/entities/33",
+      "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793": "/entities/34",
+      "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454": "/entities/35",
+      "editorial:question:89871c7e-b65b-5b8f-bc2c-91b8141afdca": "/entities/609",
+      "editorial:question:ae90d1fd-49a8-5011-bcb1-418e4f7ff577": "/entities/610",
+      "editorial:question:e5e5be8b-43b5-5df7-a696-270e17ade653": "/entities/611",
+      "editorial:question:7fa7db3b-e7bf-54b3-949d-b821e830d9ac": "/entities/612",
+      "editorial:flashcard:9484983a-7f48-5718-8b36-8c34c3e01a75": "/entities/36",
+      "editorial:flashcard:363fe538-f316-59e3-a39f-665fb9fc9725": "/entities/37",
+      "editorial:flashcard:0730b3d6-2746-515e-895b-c9d32e992ceb": "/entities/38",
+      "editorial:flashcard:878a834d-8361-51e1-9f81-d7792dc0883e": "/entities/39",
+      "editorial:flashcard:d82383fd-622c-5115-b9a8-817159d1b319": "/entities/613",
+      "editorial:flashcard:cdd2e095-2c88-52e8-a20c-a51a57b7655e": "/entities/614",
+      "editorial:practice:05d68df2-cb92-5cf0-bf64-cce34a309287": "/entities/40",
+      "editorial:practice:2e5646e6-1027-596b-86f6-8491853b6eea": "/entities/615",
+      "editorial:reference:3073682e-f6f8-52d3-914f-26c358243445": "/entities/485",
+      "editorial:reference:a2b02d5e-71d0-589a-8fbc-87b89cebbcb5": "/entities/486",
+      "editorial:reference:c6f13916-de4a-510d-bcc7-d69f05b865f5": "/entities/600"
+    }
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_COMPLETE_LIBRARY_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "5c00c51936d5657662acd755bff78ad198a2a9a3e3ef63e443399e77b1c34a2d",
+  "entities": [
+    {
+      "id": "editorial:lesson:de843af8-6cc1-5d81-8664-16eda0926661",
+      "kind": "Lesson",
+      "order": 2,
+      "title": "소프트웨어 요구사항 검토",
+      "sourceTitle": "소프트웨어 요구사항 검토",
+      "subtitle": "모호한 문장을 검토 가능한 조건으로 고치기",
+      "sourceLessonId": "editorial:20261024:requirements-review:1",
+      "candidateTarget": {
+        "candidateId": "C02",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0",
+        "sourceAssetId": "editorial:20261024:requirements-review:1",
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+        "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c"
+      ],
+      "contentBlockIds": [
+        "editorial:block:70682dff-991e-5cc8-bdf3-7c58ed6283f6",
+        "editorial:block:1ce23eb0-2373-543e-952d-d81fa68a91a1",
+        "editorial:block:a1bc004f-ad8d-50e3-90c6-e7bf15476feb",
+        "editorial:block:f911e09a-342f-5177-9ba6-d50969778891",
+        "editorial:block:22d49618-cc34-51f3-b728-fb44eea6b462",
+        "editorial:block:a5d55709-2929-5f4b-8027-5f3c5d54ab65",
+        "editorial:block:c1463f15-457d-587e-886a-20b2274f1c70",
+        "editorial:block:0973527d-d011-550e-bc21-bcf9362c8e7d",
+        "editorial:block:db211032-b028-5088-af48-4a62c3cdf7fb",
+        "editorial:block:9d8c607e-3800-5376-a3a1-776ded97a3cd",
+        "editorial:block:1013d8de-5124-5a31-9a9d-1206f341fb3c",
+        "editorial:block:a8dc2b5a-e3ce-55c1-af19-ae2829040b35"
+      ],
+      "questionIds": [
+        "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790",
+        "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
+        "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
+        "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5",
+        "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793",
+        "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
+        "editorial:question:89871c7e-b65b-5b8f-bc2c-91b8141afdca",
+        "editorial:question:ae90d1fd-49a8-5011-bcb1-418e4f7ff577",
+        "editorial:question:e5e5be8b-43b5-5df7-a696-270e17ade653",
+        "editorial:question:7fa7db3b-e7bf-54b3-949d-b821e830d9ac"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:9484983a-7f48-5718-8b36-8c34c3e01a75",
+        "editorial:flashcard:363fe538-f316-59e3-a39f-665fb9fc9725",
+        "editorial:flashcard:0730b3d6-2746-515e-895b-c9d32e992ceb",
+        "editorial:flashcard:878a834d-8361-51e1-9f81-d7792dc0883e",
+        "editorial:flashcard:d82383fd-622c-5115-b9a8-817159d1b319",
+        "editorial:flashcard:cdd2e095-2c88-52e8-a20c-a51a57b7655e"
+      ],
+      "practiceIds": [
+        "editorial:practice:05d68df2-cb92-5cf0-bf64-cce34a309287",
+        "editorial:practice:2e5646e6-1027-596b-86f6-8491853b6eea"
+      ],
+      "referenceIds": [
+        "editorial:reference:3073682e-f6f8-52d3-914f-26c358243445",
+        "editorial:reference:a2b02d5e-71d0-589a-8fbc-87b89cebbcb5",
+        "editorial:reference:c6f13916-de4a-510d-bcc7-d69f05b865f5"
+      ],
+      "misconceptions": [
+        "수치만 넣으면 요구가 자동으로 검증 가능해진다고 생각하기.",
+        "개별 문장만 읽고 요구사항 사이 충돌을 놓치기.",
+        "검토자의 수정안을 사용자·책임자의 확정 결정으로 취급하기.",
+        "완성품 시험을 통과했다는 사실과 요구 문장을 검토했다는 사실을 혼동하기."
+      ],
+      "scopeLimit": "동일 신청 업무의 모호함·삭제/보존 충돌·측정 조건·검토 이력 사례를 추가했다. 교육 가정의 예시이며 실제 서비스 정책·요구 승인, 요구 공학 전체·완성품 검증을 뜻하지 않는다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_APPROVED_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "ORIGINAL_AI_ASSISTED",
+        "lessonId": "editorial:20261024:requirements-review:1",
+        "candidateId": "C02",
+        "title": "소프트웨어 요구사항 검토",
+        "subtitle": "모호한 문장을 검토 가능한 조건으로 고치기",
+        "sourceRefs": [
+          "N1",
+          "N2"
+        ],
+        "objectives": [
+          "명확성·일관성·검증 가능성을 각각 다른 질문으로 확인한다.",
+          "단일 문장과 요구사항 집합의 문제를 구분한다.",
+          "근거·수정 제안·미확정 사항·개발 영향을 검토 기록으로 남긴다."
+        ],
+        "sections": [
+          {
+            "heading": "검토 대상은 요구사항이다",
+            "text": "이 단원에서는 만들 소프트웨어를 설명한 요구사항 문장을 살핀다. 요구가 분명한지, 서로 충돌하는지, 나중에 충족 여부를 확인할 수 있는지를 검토한다. NASA의 요구사항 분석 지침도 개별 요구와 요구 집합의 품질을 함께 살피도록 설명한다.",
+            "sourceRefs": [
+              "N1"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE"
+          },
+          {
+            "heading": "세 가지 질문을 나누어 묻는다",
+            "text": "명확성은 같은 문장을 읽은 사람이 같은 뜻으로 이해할 수 있는가의 문제다. 일관성은 같은 조건에서 동시에 지킬 수 없는 요구가 있는가의 문제다. 검증 가능성은 충족 여부를 판단할 조건과 방법이 있는가의 문제다. 예를 들어 '빠르게 검색한다'는 문장에는 시간 기준뿐 아니라 어떤 환경·자료·검색을 관찰할지도 필요하다.",
+            "sourceRefs": [
+              "N1",
+              "N2"
+            ],
+            "kind": "PARAPHRASE_WITH_ORIGINAL_EXAMPLE"
+          },
+          {
+            "heading": "수정 제안과 확정 요구를 구분한다",
+            "text": "검토자가 2초라는 숫자를 썼다고 제품 요구사항이 확정되는 것은 아니다. 목표 수치·대상 사용자·예외 조건은 요구 책임자와 합의해야 한다. UI 응답을 원했는데 서버 내부 처리 시간만 정하면 원래 목적이 빠질 수 있다. 제안에 새로 넣은 가정과 아직 결정하지 않은 사항을 표시한다.",
+            "sourceRefs": [
+              "N2"
+            ],
+            "kind": "EDITORIAL_APPLICATION"
+          },
+          {
+            "heading": "개발 영향을 구체적으로 남긴다",
+            "text": "수정이 필요한 화면·API·자료 정렬·시험 사례를 적는다. '문제가 있다'로 끝내지 않고 어느 문장이 어떤 기준을 만족하지 못하는지 연결한다. 아래 가상 사례의 수치·자료명은 학습용이며 SecurityLearning의 제품 정책이나 성능 약속이 아니다.",
+            "sourceRefs": [],
+            "kind": "ORIGINAL_PEDAGOGY"
+          }
+        ],
+        "tables": [
+          {
+            "title": "가상 검색 서비스의 검토 전 요구",
+            "columns": [
+              "ID",
+              "검토 전 문장",
+              "관찰되는 문제"
+            ],
+            "rows": [
+              [
+                "Q-R1",
+                "검색 결과를 빠르게 보여준다.",
+                "시간·관찰 구간·환경·자료·사례가 불명확하다."
+              ],
+              [
+                "Q-R2",
+                "최초 검색 결과의 기본 정렬은 최신 등록순이다.",
+                "Q-R3과 같은 조건의 기본 정렬이 충돌한다."
+              ],
+              [
+                "Q-R3",
+                "최초 검색 결과의 기본 정렬은 제목 가나다순이다.",
+                "Q-R2와 동시에 적용할 우선 규칙이 없다."
+              ]
+            ]
+          },
+          {
+            "title": "자체 작성 검토 기록 예시",
+            "columns": [
+              "검토 항목",
+              "판정 근거",
+              "제안·후속 확인",
+              "영향"
+            ],
+            "rows": [
+              [
+                "Q-R1 / 검증 가능성",
+                "관찰 구간과 합격 조건이 없다.",
+                "환경 E1·자료 D1·사례 T1의 10개 요청 각각에서 서버 처리 시작~응답 생성 완료가 2초 이내라는 초안. UI 전체 응답 목적과 맞는지 요구 책임자 확인 필요.",
+                "서버 계측·시험 자료·수용 기준"
+              ],
+              [
+                "Q-R2+Q-R3 / 일관성",
+                "최초 검색의 기본 정렬이 두 개다.",
+                "기본 정렬 하나를 선택하고 동률 처리 기준도 별도 확정한다. 검토자가 임의로 선택하지 않는다.",
+                "목록 화면·API 정렬·결과 시험"
+              ],
+              [
+                "전체 / 추적",
+                "원문·수정안의 연결이 없으면 결정 이유를 잃는다.",
+                "문장 ID·버전·검토 근거·결정 주체·상태를 남긴다.",
+                "변경 이력·재검토 범위"
+              ]
+            ]
+          }
+        ],
+        "misconceptions": [
+          "수치만 넣으면 요구가 자동으로 검증 가능해진다고 생각하기.",
+          "개별 문장만 읽고 요구사항 사이 충돌을 놓치기.",
+          "검토자의 수정안을 사용자·책임자의 확정 결정으로 취급하기.",
+          "완성품 시험을 통과했다는 사실과 요구 문장을 검토했다는 사실을 혼동하기."
+        ],
+        "questions": [
+          {
+            "question": "'안전하게 검색한다'에서 먼저 확인할 것은?",
+            "answer": "무엇을 보호하고 어떤 행위·조건을 허용하거나 막을지, 충족 여부를 어떻게 관찰할지 확인한다.",
+            "explanation": "'안전'이라는 평가어만으로는 구현 대상과 검토 기준이 정해지지 않는다."
+          },
+          {
+            "question": "Q-R2와 Q-R3은 왜 한 문장씩 읽을 때보다 함께 읽을 때 문제가 드러나는가?",
+            "answer": "동일한 최초 검색 조건에 서로 다른 기본 정렬을 요구하기 때문이다.",
+            "explanation": "요구 집합의 일관성 문제다. 선택 정렬 옵션이 있다는 가정을 임의로 보태면 안 된다."
+          },
+          {
+            "question": "Q-R1에 '2초'만 추가하면 충분한가?",
+            "answer": "충분하지 않다. 관찰 구간·환경·자료·검색 사례·판정 방법도 정해야 한다.",
+            "explanation": "서버 내부 시간과 사용자가 보는 응답 시간은 서로 다른 관찰 대상일 수 있다."
+          },
+          {
+            "question": "검토자가 제안한 정렬을 곧바로 확정 상태로 기록해도 되는가?",
+            "answer": "안 된다. 해당 사례의 결정 책임자가 확인할 제안으로 기록한다.",
+            "explanation": "검토 근거와 제품 의사결정은 연결되지만 같은 행위가 아니다."
+          },
+          {
+            "question": "요구 검토 기록에 영향을 받는 개발 항목을 적는 이유는?",
+            "answer": "어떤 구현·자료·시험을 다시 살펴야 하는지 추적하기 위해서다.",
+            "explanation": "수정 문장만 저장하면 변경의 실제 파급 범위를 놓칠 수 있다."
+          },
+          {
+            "question": "이 단원을 학습하면 UML·애자일·요구 도출 전체를 다룬 것으로 볼 수 있는가?",
+            "answer": "볼 수 없다.",
+            "explanation": "C02의 이번 범위는 요구 품질·검토 절차·개발 영향이다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "명확성의 검토 질문?",
+            "back": "같은 문장을 읽은 사람이 같은 뜻으로 이해하는가?"
+          },
+          {
+            "front": "일관성의 검토 질문?",
+            "back": "동일한 조건에서 요구들을 함께 지킬 수 있는가?"
+          },
+          {
+            "front": "검증 가능성의 검토 질문?",
+            "back": "조건·관찰 대상·방법·합격 기준으로 충족 여부를 판단할 수 있는가?"
+          },
+          {
+            "front": "검토 기록의 핵심 연결?",
+            "back": "요구 ID·버전 → 문제와 근거 → 수정 제안·미확정 사항 → 개발 영향."
+          }
+        ],
+        "practice": {
+          "title": "실습: 내보내기 요구 검토표",
+          "type": "DOCUMENT_REVIEW",
+          "prompt": "가상 서비스에 대해 E-R1 '내보내기는 간편해야 한다', E-R2 '내보내기 파일은 CSV 한 개다', E-R3 '같은 내보내기 작업의 유일한 결과 파일은 PDF 한 개다'가 제시되었다. 세 문장을 검토하고 문제 유형·수정 방향·미확정 사항·영향 항목을 적는다. 구체적 클릭 수나 파일 형식은 주어진 사실로 확정하지 않는다.",
+          "expectedColumns": [
+            "대상",
+            "문제",
+            "수정 방향·남은 결정",
+            "영향"
+          ],
+          "expectedRows": [
+            [
+              "E-R1",
+              "'간편'의 관찰 기준이 없다.",
+              "대상 사용자·작업 시작/종료·허용 단계·지원 환경을 요구 책임자와 정한다.",
+              "내보내기 화면·사용성 확인"
+            ],
+            [
+              "E-R2+E-R3",
+              "동일 작업의 유일한 결과 형식이 충돌한다.",
+              "하나를 선택할지 다른 조건의 작업으로 나눌지 결정한다. 선택 결과는 미확정이다.",
+              "생성 모듈·파일 시험·안내 문구"
+            ]
+          ],
+          "rubric": [
+            "모호성과 요구 집합 충돌을 각각 찾는다.",
+            "CSV 또는 PDF를 임의로 확정하지 않는다.",
+            "개발·시험 영향과 남은 확인 사항을 기록한다."
+          ],
+          "executionStatus": "AUTHOR_REASONED_EXAMPLE_NOT_PRODUCT_TEST"
+        },
+        "remaining": "요구 도출·협상 전 과정, 특정 기법·UML·애자일 전체, 완성 소프트웨어 시험·형식 증명은 이번 단원 범위 밖이다."
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+      "kind": "LearningObjective",
+      "text": "명확성·일관성·검증 가능성을 각각 다른 질문으로 확인한다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+      "kind": "LearningObjective",
+      "text": "단일 문장과 요구사항 집합의 문제를 구분한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+      "kind": "LearningObjective",
+      "text": "근거·수정 제안·미확정 사항·개발 영향을 검토 기록으로 남긴다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+      "kind": "LearningObjective",
+      "text": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+      "order": 4,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/goal",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:70682dff-991e-5cc8-bdf3-7c58ed6283f6",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "검토 대상은 요구사항이다",
+        "paragraphs": [
+          "이 단원에서는 만들 소프트웨어를 설명한 요구사항 문장을 살핀다. 요구가 분명한지, 서로 충돌하는지, 나중에 충족 여부를 확인할 수 있는지를 검토한다. NASA의 요구사항 분석 지침도 개별 요구와 요구 집합의 품질을 함께 살피도록 설명한다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:3073682e-f6f8-52d3-914f-26c358243445"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:1ce23eb0-2373-543e-952d-d81fa68a91a1",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "세 가지 질문을 나누어 묻는다",
+        "paragraphs": [
+          "명확성은 같은 문장을 읽은 사람이 같은 뜻으로 이해할 수 있는가의 문제다. 일관성은 같은 조건에서 동시에 지킬 수 없는 요구가 있는가의 문제다. 검증 가능성은 충족 여부를 판단할 조건과 방법이 있는가의 문제다. 예를 들어 '빠르게 검색한다'는 문장에는 시간 기준뿐 아니라 어떤 환경·자료·검색을 관찰할지도 필요하다."
+        ],
+        "epistemicKind": "PARAPHRASE_WITH_ORIGINAL_EXAMPLE"
+      },
+      "referenceIds": [
+        "editorial:reference:3073682e-f6f8-52d3-914f-26c358243445",
+        "editorial:reference:a2b02d5e-71d0-589a-8fbc-87b89cebbcb5"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:a1bc004f-ad8d-50e3-90c6-e7bf15476feb",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "수정 제안과 확정 요구를 구분한다",
+        "paragraphs": [
+          "검토자가 2초라는 숫자를 썼다고 제품 요구사항이 확정되는 것은 아니다. 목표 수치·대상 사용자·예외 조건은 요구 책임자와 합의해야 한다. UI 응답을 원했는데 서버 내부 처리 시간만 정하면 원래 목적이 빠질 수 있다. 제안에 새로 넣은 가정과 아직 결정하지 않은 사항을 표시한다."
+        ],
+        "epistemicKind": "EDITORIAL_APPLICATION"
+      },
+      "referenceIds": [
+        "editorial:reference:a2b02d5e-71d0-589a-8fbc-87b89cebbcb5"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:f911e09a-342f-5177-9ba6-d50969778891",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "prose",
+        "title": "개발 영향을 구체적으로 남긴다",
+        "paragraphs": [
+          "수정이 필요한 화면·API·자료 정렬·시험 사례를 적는다. '문제가 있다'로 끝내지 않고 어느 문장이 어떤 기준을 만족하지 못하는지 연결한다. 아래 가상 사례의 수치·자료명은 학습용이며 SecurityLearning의 제품 정책이나 성능 약속이 아니다."
+        ],
+        "epistemicKind": "ORIGINAL_PEDAGOGY"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/sections/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:22d49618-cc34-51f3-b728-fb44eea6b462",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "table",
+        "title": "가상 검색 서비스의 검토 전 요구",
+        "columns": [
+          "ID",
+          "검토 전 문장",
+          "관찰되는 문제"
+        ],
+        "rows": [
+          [
+            "Q-R1",
+            "검색 결과를 빠르게 보여준다.",
+            "시간·관찰 구간·환경·자료·사례가 불명확하다."
+          ],
+          [
+            "Q-R2",
+            "최초 검색 결과의 기본 정렬은 최신 등록순이다.",
+            "Q-R3과 같은 조건의 기본 정렬이 충돌한다."
+          ],
+          [
+            "Q-R3",
+            "최초 검색 결과의 기본 정렬은 제목 가나다순이다.",
+            "Q-R2와 동시에 적용할 우선 규칙이 없다."
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:a5d55709-2929-5f4b-8027-5f3c5d54ab65",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "table",
+        "title": "자체 작성 검토 기록 예시",
+        "columns": [
+          "검토 항목",
+          "판정 근거",
+          "제안·후속 확인",
+          "영향"
+        ],
+        "rows": [
+          [
+            "Q-R1 / 검증 가능성",
+            "관찰 구간과 합격 조건이 없다.",
+            "환경 E1·자료 D1·사례 T1의 10개 요청 각각에서 서버 처리 시작~응답 생성 완료가 2초 이내라는 초안. UI 전체 응답 목적과 맞는지 요구 책임자 확인 필요.",
+            "서버 계측·시험 자료·수용 기준"
+          ],
+          [
+            "Q-R2+Q-R3 / 일관성",
+            "최초 검색의 기본 정렬이 두 개다.",
+            "기본 정렬 하나를 선택하고 동률 처리 기준도 별도 확정한다. 검토자가 임의로 선택하지 않는다.",
+            "목록 화면·API 정렬·결과 시험"
+          ],
+          [
+            "전체 / 추적",
+            "원문·수정안의 연결이 없으면 결정 이유를 잃는다.",
+            "문장 ID·버전·검토 근거·결정 주체·상태를 남긴다.",
+            "변경 이력·재검토 범위"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/tables/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:c1463f15-457d-587e-886a-20b2274f1c70",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "prose",
+        "title": "같은 신청 업무를 문장·모델·검증 계획으로 이어 본다",
+        "paragraphs": [
+          "이 보강은 자체 작성한 가상 수강신청 업무다. 상태는 작성중·제출됨·취소됨, 행위자는 신청 본인과 그 밖의 사람이다. 신청ID·회원ID·개설반ID는 교육용 기호다. 실제 SecurityLearning의 API·권한·보존 정책을 규정하지 않는다. 아래 N- 식별자는 이 예제 안에서만 쓰는 참조이며 온톨로지 canonical ID가 아니다.",
+          "NASA의 요구 작성 점검표는 명확한 표현, 일관된 용어, 검증할 수 있는 기준 등을 살핀다. 여기서는 한 문장의 뜻이 불분명한 문제와 여러 문장이 동시에 지켜질 수 없는 문제를 나누어 기록한다. 검토자가 정한 수정안은 결정 근거와 상태를 따로 표시한다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:c6f13916-de4a-510d-bcc7-d69f05b865f5"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/case-start",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:0973527d-d011-550e-bc21-bcf9362c8e7d",
+      "kind": "ContentBlock",
+      "order": 8,
+      "content": {
+        "type": "table",
+        "title": "검토 전 다섯 문장",
+        "columns": [
+          "원문 ID",
+          "원문",
+          "발견할 점"
+        ],
+        "rows": [
+          [
+            "N-D1",
+            "신청은 간편하고 빨라야 한다.",
+            "간편함·빠름의 사용자 과제·측정 기준 미정"
+          ],
+          [
+            "N-D2",
+            "제출된 신청은 본인이 취소할 수 있다.",
+            "주체·현재 상태·결과를 보완할 출발점"
+          ],
+          [
+            "N-D3",
+            "취소 완료 즉시 신청 행과 세 식별값을 물리적으로 삭제한다.",
+            "N-D4와 같은 대상·시점에서 충돌"
+          ],
+          [
+            "N-D4",
+            "취소 완료 후 같은 신청 행의 세 식별값을 조회할 수 있어야 한다.",
+            "N-D3과 동시에 만족할 수 없음"
+          ],
+          [
+            "N-D5",
+            "취소한 신청은 제출로 되살릴 수 없다.",
+            "취소됨 상태의 후속 행동 제약"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/raw",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:db211032-b028-5088-af48-4a62c3cdf7fb",
+      "kind": "ContentBlock",
+      "order": 9,
+      "content": {
+        "type": "table",
+        "title": "비교 학습을 위한 기준안과 미확정 품질 제안",
+        "columns": [
+          "로컬 ID·버전",
+          "문장",
+          "상태"
+        ],
+        "rows": [
+          [
+            "N-R1@1",
+            "작성중 신청의 본인이 개설반ID를 지정해 제출하면 제출됨으로 바꾼다.",
+            "기능 규칙의 교육용 가정"
+          ],
+          [
+            "N-R2@1",
+            "제출됨 신청은 본인만 취소할 수 있고 취소됨으로 바뀐다.",
+            "기능 규칙의 교육용 가정"
+          ],
+          [
+            "N-R3@1",
+            "취소됨 신청을 제출 요청으로 다시 제출됨으로 바꿀 수 없다.",
+            "상태 규칙의 교육용 가정"
+          ],
+          [
+            "N-R4@1",
+            "취소 처리 뒤에도 같은 신청ID로 조회한 회원ID·개설반ID·신청ID는 유지한다.",
+            "기록 보존의 교육용 가정. 실제 보존기간 정책 아님"
+          ],
+          [
+            "N-R5@1-draft",
+            "환경 E1·자료 D1·스크립트 S1의 20회 요청 모두에서 API 수신~응답 생성이 2초 이내라는 안.",
+            "미확정 품질 요구 제안. 간편함·화면 체감 충족 여부 미확인"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/revised",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:9d8c607e-3800-5376-a3a1-776ded97a3cd",
+      "kind": "ContentBlock",
+      "order": 10,
+      "content": {
+        "type": "prose",
+        "title": "충돌을 없애기 위해 무엇을 선택했는지 밝힌다",
+        "paragraphs": [
+          "N-D3과 N-D4는 취소 직후 같은 신청 행의 식별값을 삭제하면서 동시에 그 행에서 조회하라고 요구한다. 다른 저장소에 보관한다는 조건은 원문에 없다. 검토자가 몰래 별도 이력 DB를 가정해 충돌이 사라졌다고 처리하지 않는다. 실제 업무라면 요구 책임자가 삭제·보존 범위와 목적을 결정해야 한다.",
+          "아래 분석모델 실습을 위해서는 N-D4의 식별값 보존을 채택하고 N-D3의 물리 삭제를 제외한다는 교육용 가정을 명시했다. 제출 조건 N-R1도 예제 작성을 위해 보완한 가정이다. N-A1은 표에 허용하지 않은 요청을 거절하고 상태·데이터를 유지한다는 보조 가정이다. 실제 요구의 승인 이력으로 표현하지 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/assumptions",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:1013d8de-5124-5a31-9a9d-1206f341fb3c",
+      "kind": "ContentBlock",
+      "order": 11,
+      "content": {
+        "type": "table",
+        "title": "검토 기록은 발견·제안·결정 대상을 함께 남긴다",
+        "columns": [
+          "발견",
+          "수정 또는 질문",
+          "상태",
+          "영향"
+        ],
+        "rows": [
+          [
+            "N-D1 / 모호함",
+            "누가 어떤 신청 과제를 수행하는가? 클릭 수·오입력·화면 완료 기준은?",
+            "사용자 과제·간편함 지표 미정",
+            "화면·사용성 평가 계획"
+          ],
+          [
+            "N-D1 / 빠름",
+            "N-R5의 E1·D1·S1 정의, 20회 모두≤2초와 측정 경계를 합의할 것",
+            "서버 시간 기준은 제안, 구현·계측 없음",
+            "API 계측·부하·실패/재시도 정의"
+          ],
+          [
+            "N-D3+N-D4 / 충돌",
+            "예제는 식별값 보존을 가정. 실제 삭제·보존 결정 근거는 따로 필요",
+            "교육 가정만 설정",
+            "취소 처리·조회·상태 저장"
+          ],
+          [
+            "N-D2+N-D5 / 기능 규칙",
+            "본인·현재 상태·다음 상태를 N-R2·N-R3으로 명시",
+            "교육용 기준안",
+            "버튼·API·권한별/상태별 시나리오"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/review-record",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:a8dc2b5a-e3ce-55c1-af19-ae2829040b35",
+      "kind": "ContentBlock",
+      "order": 12,
+      "content": {
+        "type": "prose",
+        "title": "숫자를 넣는 것과 원래 필요를 충족하는 것은 다르다",
+        "paragraphs": [
+          "N-R5의 2초·20회는 학습을 위한 제안 수치다. 평균≤2초와 모든 요청≤2초는 다른 판정이다. 19회가 1초이고 1회가 3초라면 평균은 1.1초지만 모든 요청 기준은 실패한다. 실제 요청을 실행한 기록이 아니라 산술 예시다.",
+          "API 수신부터 응답 생성까지라는 경계는 화면 클릭부터 결과 표시까지와 다르다. 서버 지표가 명확해져도 간편함이나 이용자의 전체 대기시간이 충족되었다고 단정하지 않는다. E1·D1·S1은 환경·자료·입력 절차의 자리표시자이므로 구체화 전에는 실행 가능한 최종 검증 명세가 아니다.",
+          "원문→개정 제안→결정 주체→모델→검증 계획의 참조를 기록한다. 여기에 실제 실행 결과·판정 근거가 아직 없다면 검증 완료로 표시하지 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/acceptance",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "'안전하게 검색한다'에서 먼저 확인할 것은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "무엇을 보호하고 어떤 행위·조건을 허용하거나 막을지, 충족 여부를 어떻게 관찰할지 확인한다.",
+      "explanation": "'안전'이라는 평가어만으로는 구현 대상과 검토 기준이 정해지지 않는다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "Q-R2와 Q-R3은 왜 한 문장씩 읽을 때보다 함께 읽을 때 문제가 드러나는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "동일한 최초 검색 조건에 서로 다른 기본 정렬을 요구하기 때문이다.",
+      "explanation": "요구 집합의 일관성 문제다. 선택 정렬 옵션이 있다는 가정을 임의로 보태면 안 된다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "Q-R1에 '2초'만 추가하면 충분한가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "충분하지 않다. 관찰 구간·환경·자료·검색 사례·판정 방법도 정해야 한다.",
+      "explanation": "서버 내부 시간과 사용자가 보는 응답 시간은 서로 다른 관찰 대상일 수 있다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "검토자가 제안한 정렬을 곧바로 확정 상태로 기록해도 되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "안 된다. 해당 사례의 결정 책임자가 확인할 제안으로 기록한다.",
+      "explanation": "검토 근거와 제품 의사결정은 연결되지만 같은 행위가 아니다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "요구 검토 기록에 영향을 받는 개발 항목을 적는 이유는?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "어떤 구현·자료·시험을 다시 살펴야 하는지 추적하기 위해서다.",
+      "explanation": "수정 문장만 저장하면 변경의 실제 파급 범위를 놓칠 수 있다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "이 단원을 학습하면 UML·애자일·요구 도출 전체를 다룬 것으로 볼 수 있는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "볼 수 없다.",
+      "explanation": "C02의 이번 범위는 요구 품질·검토 절차·개발 영향이다.",
+      "misconception": null,
+      "objectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:89871c7e-b65b-5b8f-bc2c-91b8141afdca",
+      "kind": "Question",
+      "order": 7,
+      "prompt": "N-D3의 즉시 물리 삭제와 N-D4의 취소 직후 동일 행 조회가 왜 집합 수준의 충돌인가?",
+      "answer": "동일한 신청 행·식별값·시점에 삭제와 조회 가능을 함께 요구하기 때문이다.",
+      "explanation": "별도 저장소를 임의로 가정하거나 한 문장씩 명확하다는 이유로 충돌을 무시하지 않는다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/q1",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:ae90d1fd-49a8-5011-bcb1-418e4f7ff577",
+      "kind": "Question",
+      "order": 8,
+      "prompt": "20회 모두 2초 이내라는 제안에 대해 19회 1초·1회 3초가 나왔다고 가정한다. 평균과 제안 기준 충족 여부는?",
+      "answer": "평균은 1.1초이고, 한 번이 3초여서 모든 요청≤2초 기준은 충족하지 못한다.",
+      "explanation": "평균 조건과 각 요청의 상한 조건을 바꾸어 판정하지 않는다. 실제 실행 기록이 아닌 산술 예시다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/q2",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:e5e5be8b-43b5-5df7-a696-270e17ade653",
+      "kind": "Question",
+      "order": 9,
+      "prompt": "E1·D1·S1이라는 이름과 2초만 적으면 N-R5의 최종 검증 명세가 완성되는가?",
+      "answer": "아니다. 환경·자료·입력 절차의 구체적 정의, 실패 처리, 측정 방법 등이 더 필요하다.",
+      "explanation": "참조 이름이 있다는 것과 그 내용이 충분히 정의된 것은 다르다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/q3",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:7fa7db3b-e7bf-54b3-949d-b821e830d9ac",
+      "kind": "Question",
+      "order": 10,
+      "prompt": "교육 모델이 보존 쪽을 채택했다는 이유로 실제 서비스의 삭제·보존 결정도 승인됐다고 기록해도 되는가?",
+      "answer": "안 된다. 교육 가정과 실제 요구 책임자의 결정을 구분한다.",
+      "explanation": "모델을 연습할 기준안을 정한 것은 실제 제품 정책 승인과 다르다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/q4",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:9484983a-7f48-5718-8b36-8c34c3e01a75",
+      "kind": "Flashcard",
+      "front": "명확성의 검토 질문?",
+      "back": "같은 문장을 읽은 사람이 같은 뜻으로 이해하는가?",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:363fe538-f316-59e3-a39f-665fb9fc9725",
+      "kind": "Flashcard",
+      "front": "일관성의 검토 질문?",
+      "back": "동일한 조건에서 요구들을 함께 지킬 수 있는가?",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:0730b3d6-2746-515e-895b-c9d32e992ceb",
+      "kind": "Flashcard",
+      "front": "검증 가능성의 검토 질문?",
+      "back": "조건·관찰 대상·방법·합격 기준으로 충족 여부를 판단할 수 있는가?",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/cards/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:878a834d-8361-51e1-9f81-d7792dc0883e",
+      "kind": "Flashcard",
+      "front": "검토 기록의 핵심 연결?",
+      "back": "요구 ID·버전 → 문제와 근거 → 수정 제안·미확정 사항 → 개발 영향.",
+      "order": 4,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/cards/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:d82383fd-622c-5115-b9a8-817159d1b319",
+      "kind": "Flashcard",
+      "front": "2초라는 수치가 있어도 남을 수 있는 문제는?",
+      "back": "관찰 구간·환경·자료·입력 절차·판정 방식이 미정이거나 사용자 필요와 다를 수 있다.",
+      "order": 5,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/card1",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:cdd2e095-2c88-52e8-a20c-a51a57b7655e",
+      "kind": "Flashcard",
+      "front": "충돌한 요구를 검토자가 조용히 하나로 고치면 왜 곤란한가?",
+      "back": "어떤 가정·선택으로 바뀌었는지와 결정 책임을 잃는다. 제안·교육 가정·실제 결정을 구분해 남긴다.",
+      "order": 6,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/card2",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:practice:05d68df2-cb92-5cf0-bf64-cce34a309287",
+      "kind": "PracticalExercise",
+      "title": "실습: 내보내기 요구 검토표",
+      "prompt": "가상 서비스에 대해 E-R1 '내보내기는 간편해야 한다', E-R2 '내보내기 파일은 CSV 한 개다', E-R3 '같은 내보내기 작업의 유일한 결과 파일은 PDF 한 개다'가 제시되었다. 세 문장을 검토하고 문제 유형·수정 방향·미확정 사항·영향 항목을 적는다. 구체적 클릭 수나 파일 형식은 주어진 사실로 확정하지 않는다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "대상",
+        "문제",
+        "수정 방향·남은 결정",
+        "영향"
+      ],
+      "expectedRows": [
+        [
+          "E-R1",
+          "'간편'의 관찰 기준이 없다.",
+          "대상 사용자·작업 시작/종료·허용 단계·지원 환경을 요구 책임자와 정한다.",
+          "내보내기 화면·사용성 확인"
+        ],
+        [
+          "E-R2+E-R3",
+          "동일 작업의 유일한 결과 형식이 충돌한다.",
+          "하나를 선택할지 다른 조건의 작업으로 나눌지 결정한다. 선택 결과는 미확정이다.",
+          "생성 모듈·파일 시험·안내 문구"
+        ]
+      ],
+      "rubric": [
+        "모호성과 요구 집합 충돌을 각각 찾는다.",
+        "CSV 또는 PDF를 임의로 확정하지 않는다.",
+        "개발·시험 영향과 남은 확인 사항을 기록한다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "AUTHOR_REASONED_EXAMPLE_NOT_PRODUCT_TEST",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:practice:2e5646e6-1027-596b-86f6-8491853b6eea",
+      "kind": "PracticalExercise",
+      "title": "삭제·보존 충돌과 품질 요구 검토표 작성",
+      "prompt": "검토 전 N-D1~N-D5를 사용해 원문 ID·결함·근거·수정안·미확정 사항·영향을 쓴다. 사례의 선택을 실제 서비스 결정으로 바꾸지 않는다.",
+      "tasks": [
+        "문장 자체의 모호함과 문장 사이의 충돌을 구분한다.",
+        "물리 삭제를 제외한 것이 교육 가정임을 명시한다.",
+        "N-R5가 무엇을 측정하고 무엇을 아직 설명하지 못하는지 적는다.",
+        "개발·모델·검증 계획의 재검토 대상을 연결한다."
+      ],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "모호함",
+          "N-D1: 간편함의 과제·지표와 빠름의 조건 미정"
+        ],
+        [
+          "충돌",
+          "N-D3+N-D4: 취소 직후 동일 행 삭제와 조회"
+        ],
+        [
+          "교육 가정",
+          "N-D4 채택, N-D3 제외. 실제 결정 이력 아님"
+        ],
+        [
+          "검증 제안",
+          "N-R5의 수치·조건 합의 필요, API 시간과 UI 체감 구분"
+        ]
+      ],
+      "rubric": [
+        [
+          "모호함·충돌의 근거를 구분",
+          3
+        ],
+        [
+          "제안·가정·결정을 분리",
+          3
+        ],
+        [
+          "측정 조건·판정 기준의 공백을 기록",
+          3
+        ],
+        [
+          "영향 항목을 연결",
+          1
+        ]
+      ],
+      "sourceTables": [],
+      "executionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "objectiveIds": [
+        "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/practice",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:reference:3073682e-f6f8-52d3-914f-26c358243445",
+      "kind": "TechnicalReference",
+      "sourceCode": "N1",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "N1",
+        "title": "NASA SWE-051: Software Requirements Analysis (Ver C)",
+        "url": "https://swehb.nasa.gov/spaces/SWEHBVC/pages/50888902/SWE-051+-+Software+Requirements+Analysis",
+        "pinpoint": "2 Rationale; 3 Guidance, clarity/consistency/verifiability and individual/set review",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "SUPPLEMENTAL_TECHNICAL_REFERENCE",
+        "limit": "기존 B05의 별칭 또는 대체 ID가 아니다. NASA의 요구사항 분석 지침으로 Q-net 항목의 범위·승인을 입증하지 않는다."
+      },
+      "title": "NASA SWE-051: Software Requirements Analysis (Ver C)",
+      "url": "https://swehb.nasa.gov/spaces/SWEHBVC/pages/50888902/SWE-051+-+Software+Requirements+Analysis",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:a2b02d5e-71d0-589a-8fbc-87b89cebbcb5",
+      "kind": "TechnicalReference",
+      "sourceCode": "N2",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "N2",
+        "title": "NASA Systems Engineering Handbook §4.2",
+        "url": "https://www.nasa.gov/reference/4-2-technical-requirements-definition/",
+        "pinpoint": "4.2.1.2.3–4.2.1.2.4; requirement rationale, assumptions and verifiability",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_EXCERPT_READ",
+        "role": "SUPPLEMENTAL_TECHNICAL_REFERENCE",
+        "limit": "시스템 공학 지침의 일반 원칙을 편집 참고로 사용한다. 자체 작성 수치·사례는 NASA의 요구사항이 아니다."
+      },
+      "title": "NASA Systems Engineering Handbook §4.2",
+      "url": "https://www.nasa.gov/reference/4-2-technical-requirements-definition/",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:c6f13916-de4a-510d-bcc7-d69f05b865f5",
+      "kind": "TechnicalReference",
+      "sourceCode": "RQ-NASA-C",
+      "sourceLibraryFileId": null,
+      "title": "NASA — How to Write a Good Requirement",
+      "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
+      "originalReference": {
+        "sourceId": "RQ-NASA-C",
+        "title": "NASA — How to Write a Good Requirement",
+        "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
+        "pinpoint": "Appendix C, C.2–C.4",
+        "checkedOn": "2026-10-24",
+        "inspection": "RELEVANT_BODY_READ",
+        "scopeLimit": "요구의 명확성·일관성·검증 가능성을 살피는 참고. 자체 신청 사례·시간 수치·교육용 상태 모델을 NASA가 승인한 것은 아니다."
+      },
+      "inspectionInThisCompilation": "FRESH_RELEVANT_WEB_BODY_READ",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "RQ-NASA-C",
+        "existingSourceFileModified": false
+      }
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected editorial entities only; not raw HTML bytes",
+    "Legacy repository wording, answers and rubrics intentionally preserved; source identity does not establish rendered identity",
+    "Source exercise execution label is not runtime evidence; six shared plans remain NOT_RUN"
+  ]
+}
