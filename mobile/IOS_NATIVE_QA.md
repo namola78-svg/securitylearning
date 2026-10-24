@@ -19,6 +19,13 @@ run/attempt, source tree, complete source hashes and exact APK bytes.
 POC and web jobs run independently. Compare actual source-tree hashes before
 claiming that all platform results cover the same candidate.
 
+The first integration attempt (HEAD `811bf133c6872ea21b1ad57c0a396c20959a506b`,
+iOS run `40077367656`) stopped before the native build: the online Expo
+compatibility check required newly published Expo 58.0.19 / Router 58.0.26.
+The follow-up pins those exact versions and regenerates the root lockfile with
+npm. This includes their transitive patch dependencies; it does not disable
+the compatibility check. Earlier native passes remain historical only.
+
 Historical checkpoint mode remains available only for its original exact source
 inventory and QA-only overrides. Native QA #2 (run `39942417178`, source
 `281bef2a1da39463a9b7cbb118471c1c1d0750e3`) built the old app successfully,
