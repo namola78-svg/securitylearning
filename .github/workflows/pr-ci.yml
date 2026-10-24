@@ -36,7 +36,7 @@ jobs:
         run: npm ci
 
       - name: Transport observer calibration and failure preservation
-        run: node --test ../diagnostics/transport.test.mjs
+        run: node --test ../diagnostics/transport.test.mjs ../diagnostics/server-lifecycle.test.mjs
 
       - name: ESLint
         run: npm run lint
