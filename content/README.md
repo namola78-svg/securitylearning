@@ -69,8 +69,8 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 | 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·검토 범위 | 메타데이터·출처 |
 | --- | --- | --- | --- | --- | --- |
-| C14 소프트웨어 보안 설계 | [읽기](drafts/info-process-engineer/c14/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c14/practice.ko.json) | [답안](drafts/info-process-engineer/c14/answers.ko.md) | [공유 예제](drafts/info-process-engineer/c15/secure_read_example.py) · [미수행 범위](drafts/info-process-engineer/c14/verification.scope.json) | [정보](drafts/info-process-engineer/c14/module.json) · [출처](drafts/info-process-engineer/c14/source.snapshot.json) · [검토](drafts/info-process-engineer/c14/AUTHORING_REVIEW.md) |
-| C15 입력값 검증 | [읽기](drafts/info-process-engineer/c15/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c15/practice.ko.json) | [답안](drafts/info-process-engineer/c15/answers.ko.md) | [예약 검증](drafts/info-process-engineer/c15/booking_example.py) · [16사례](drafts/info-process-engineer/c15/booking-cases.json) · [문서 읽기](drafts/info-process-engineer/c15/secure_read_example.py) · [재구성 fixture](drafts/info-process-engineer/c15/flow-scenarios.json) · [실행기](drafts/info-process-engineer/c15/verify_security_examples.py) · [현재 관찰](drafts/info-process-engineer/c15/execution.receipt.json) | [정보](drafts/info-process-engineer/c15/module.json) · [출처](drafts/info-process-engineer/c15/source.snapshot.json) · [검토](drafts/info-process-engineer/c15/AUTHORING_REVIEW.md) |
+| C14 소프트웨어 보안 설계 | [읽기](drafts/info-process-engineer/c14/lesson.ko.md) | [11문항·2실습](drafts/info-process-engineer/c14/practice.ko.json) | [답안](drafts/info-process-engineer/c14/answers.ko.md) | [공유 예제](drafts/info-process-engineer/c15/secure_read_example.py) · [미수행 범위](drafts/info-process-engineer/c14/verification.scope.json) | [정보](drafts/info-process-engineer/c14/module.json) · [초기 출처](drafts/info-process-engineer/c14/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c14/source.snapshot.v13.json) · [검토](drafts/info-process-engineer/c14/AUTHORING_REVIEW.md) |
+| C15 입력값 검증 | [읽기](drafts/info-process-engineer/c15/lesson.ko.md) | [11문항·2실습](drafts/info-process-engineer/c15/practice.ko.json) | [답안](drafts/info-process-engineer/c15/answers.ko.md) | [예약 검증](drafts/info-process-engineer/c15/booking_example.py) · [16사례](drafts/info-process-engineer/c15/booking-cases.json) · [문서 읽기](drafts/info-process-engineer/c15/secure_read_example.py) · [재구성 fixture](drafts/info-process-engineer/c15/flow-scenarios.json) · [실행기](drafts/info-process-engineer/c15/verify_security_examples.py) · [현재 관찰](drafts/info-process-engineer/c15/execution.receipt.json) | [정보](drafts/info-process-engineer/c15/module.json) · [초기 출처](drafts/info-process-engineer/c15/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c15/source.snapshot.v13.json) · [검토](drafts/info-process-engineer/c15/AUTHORING_REVIEW.md) |
 
 [보안 설계·입력 검증 묶음의 재사용·검토 기록](SECURITY_DESIGN_VALIDATION_AUTHORING_REVIEW.md)
 
@@ -139,3 +139,15 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 
 
 동시 진행된 [Draft PR70](https://github.com/namola78-svg/securitylearning/pull/70)은 PR69 위에서 포인터 12개를 정정한 별도 후보(HEAD 90a09d697b2f5b6e33c378be600d094c7fa3d708)다. PR68 기반의 이번 브랜치에는 그 정정·검증기·workflow를 합치지 않았다. PR70의 700자산 통과를 이번 803자산 입력의 통과로 전용하지 않는다.
+
+
+## C14·C15 공유 열람 사례 추가 반영 — draft-2
+
+[통합·보존·검증 범위](CONTENT_SYNC_INTEGRATION_REVIEW.md). 각 모듈은 11문항·7카드·2실습·4목표다. 기존 문항·실습·배점·코드·실행기·receipt를 보존하고 추가 본문·문항 1개·카드 1개씩을 연결했다.
+
+[공유 실습](drafts/info-process-engineer/document-read-case/practice.ko.json) · [공유 해설](drafts/info-process-engineer/document-read-case/answers.ko.md) · [기존 실행 근거](drafts/info-process-engineer/document-read-case/execution.receipt.json). C10/C11/C14/C15에 추가 원고를 연결했고 C02/C03은 남아 있다. 공유 실습·기존 24개 비교는 한 번만 집계하며 이번 신규 실행 0회다. 실제 인증·HTTP·동시 철회·운영 DB 검증으로 확대하지 않는다.
+
+[현재 편집 정합성](CONTENT_SYNC_INTEGRATION_INTEGRITY.json): 전체 FAIL, C02/C03 기존 포인터 오류 12개. 독립 PR70의 정정은 아직 이 브랜치에 포함하지 않았다. 전문가·권리·정식 온톨로지/매핑·공개 HOLD.
+
+
+이번 C14/C15 원고는 동시 제출된 PR72의 파일을 그대로 재사용했다. [PR72 원래 검토 기록](SECURITY_SOURCE_SYNC_REVIEW.md)·[현재 통합 기록](CONTENT_SYNC_INTEGRATION_REVIEW.md)을 구분한다. PR71/72 원본 브랜치는 수정하지 않았으며 통합 후보는 별도 Draft다.

@@ -4,7 +4,7 @@
   "schemaStatus": "PROPOSED_EDITORIAL_STRUCTURE_NOT_CANONICAL_DTO",
   "caseId": "editorial:case:CAP-DOCREAD-01",
   "titleKo": "수강생의 교육 자료 열람",
-  "revision": "draft-1",
+  "revision": "draft-2",
   "createdOn": "2026-10-25",
   "timeZone": "Asia/Seoul",
   "locale": "ko-KR",
@@ -108,7 +108,7 @@
       "sourceObjectiveIds": [
         "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5"
       ],
-      "moduleAdditionSynchronized": false,
+      "moduleAdditionSynchronized": true,
       "canonicalConceptId": null,
       "state": "PROPOSED",
       "sourceReferenceKind": "EDITORIAL_TRACE_NOT_OFFICIAL_EXAM_MAPPING"
@@ -120,7 +120,7 @@
       "sourceObjectiveIds": [
         "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2"
       ],
-      "moduleAdditionSynchronized": false,
+      "moduleAdditionSynchronized": true,
       "canonicalConceptId": null,
       "state": "PROPOSED",
       "sourceReferenceKind": "EDITORIAL_TRACE_NOT_OFFICIAL_EXAM_MAPPING"
@@ -206,7 +206,7 @@
       },
       "candidateRef": "C14",
       "bindingRef": "../c14/module.json#/conceptBinding",
-      "moduleAdditionSynchronized": false,
+      "moduleAdditionSynchronized": true,
       "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
     },
     {
@@ -220,7 +220,7 @@
       },
       "candidateRef": "C15",
       "bindingRef": "../c15/module.json#/conceptBinding",
-      "moduleAdditionSynchronized": false,
+      "moduleAdditionSynchronized": true,
       "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
     }
   ],
@@ -248,7 +248,7 @@
       "programmeRef": "#/programme",
       "creator": "Codex AI",
       "rightsholder": null,
-      "workVersion": "draft-1",
+      "workVersion": "draft-2",
       "acquiredOn": "2026-10-25",
       "sourceProvenance": "ORIGINAL_EDITORIAL_CASE_CONTINUED_WITH_EXPLICIT_RECONSTRUCTED_HARNESS",
       "rights": {
@@ -332,7 +332,7 @@
       "programmeRef": "#/programme",
       "creator": "Codex AI",
       "rightsholder": null,
-      "workVersion": "draft-1",
+      "workVersion": "draft-2",
       "acquiredOn": "2026-10-25",
       "sourceProvenance": "ORIGINAL_EDITORIAL_CASE_CONTINUED_WITH_EXPLICIT_RECONSTRUCTED_HARNESS",
       "rights": {
@@ -374,7 +374,7 @@
       "programmeRef": "#/programme",
       "creator": "Codex AI",
       "rightsholder": null,
-      "workVersion": "draft-1",
+      "workVersion": "draft-2",
       "acquiredOn": "2026-10-25",
       "sourceProvenance": "ORIGINAL_EDITORIAL_CASE_CONTINUED_WITH_EXPLICIT_RECONSTRUCTED_HARNESS",
       "rights": {
@@ -458,7 +458,7 @@
       "programmeRef": "#/programme",
       "creator": "Codex AI",
       "rightsholder": null,
-      "workVersion": "draft-1",
+      "workVersion": "draft-2",
       "acquiredOn": "2026-10-25",
       "sourceProvenance": "ORIGINAL_EDITORIAL_CASE_CONTINUED_WITH_EXPLICIT_RECONSTRUCTED_HARNESS",
       "rights": {
@@ -734,8 +734,52 @@
   "publicationDecision": "HOLD",
   "publishable": false,
   "limits": [
-    "Only C10/C11 module additions synchronized; other four additions pending",
+    "C10/C11/C14/C15 module additions synchronized; C02/C03 additions pending",
     "Source trace proposals and runtime observations are not canonical or official mapping approval",
     "Standalone exercise and shared runtime are counted once, separately from module totals"
-  ]
+  ],
+  "revisionHistory": [
+    {
+      "revision": "draft-1",
+      "parentCommit": "09d5803be3425f20bcf869e67e4ab6f95b116c19",
+      "moduleAdditionsSynchronized": [
+        "C10",
+        "C11"
+      ]
+    }
+  ],
+  "updatedOn": "2026-10-25",
+  "latestSourceComparison": {
+    "source": {
+      "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+      "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+      "versionId": "13",
+      "modifiedAt": "2026-10-24T22:30:57.904711Z",
+      "contentRevision": "1.13-card-practice-concepts-draft",
+      "format": "SecurityLearning.EditorialLearningBundle",
+      "counts": {
+        "ContentBlock": 264,
+        "Flashcard": 128,
+        "LearningObjective": 92,
+        "Lesson": 24,
+        "PracticalExercise": 42,
+        "Question": 208,
+        "TechnicalReference": 71
+      }
+    },
+    "snapshotFile": "source.snapshot.v12.json",
+    "selectedEntityCount": 36,
+    "selectedEntitiesUnchanged": true,
+    "entitiesSha256": "59b283806e35d14075ed87a4397cebe81ca7aba17d1db2dc418055a9db7b6dea",
+    "caseStudyUnchanged": true,
+    "caseStudySha256": "1539d0ce686a499ceb50c39622231cfed7802c1ef47fe121993e10d18d1b0475",
+    "comparisonMethod": "EXACT_ENTITY_AND_CASE_VALUE_COMPARISON_NOT_RAW_HTML_BYTES"
+  },
+  "runtimeLinkReview": {
+    "status": "RECEIPT_BYTES_HASHES_AND_CASE_TABLES_RECHECKED_NOT_RERUN",
+    "newRuntimeExecutions": 0,
+    "receiptSha256": "39748535437dcb82ba160b350eac84bc6b0ae8809028129cc37e50d3b74e1b70",
+    "receiptSourceVersion": "12",
+    "meaning": "Existing scoped run only, not a new execution or security approval"
+  }
 }

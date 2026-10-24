@@ -1,0 +1,1786 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-25",
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_COMPLETE_LIBRARY_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected source entities only, not the whole handbook",
+    "Not a raw HTML/ZIP byte hash",
+    "Inherited execution and prose remain historical; new reconstructed harness and current receipt are separate",
+    "Version 13 selected entities only; question/activity concept annotations in separate source collections are not imported."
+  ],
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "13",
+    "modifiedAt": "2026-10-24T22:30:57.904711Z",
+    "contentRevision": "1.13-card-practice-concepts-draft",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "counts": {
+      "LearningObjective": 92,
+      "ContentBlock": 264,
+      "Question": 208,
+      "Flashcard": 128,
+      "PracticalExercise": 42,
+      "Lesson": 24,
+      "TechnicalReference": 71
+    },
+    "entityPointers": {
+      "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543": "/entities/298",
+      "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf": "/entities/278",
+      "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de": "/entities/279",
+      "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e": "/entities/280",
+      "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2": "/entities/634",
+      "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee": "/entities/281",
+      "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39": "/entities/282",
+      "editorial:block:3935168b-9d87-5192-a4f7-289de713406c": "/entities/283",
+      "editorial:block:e2d518d9-3483-53fa-a4c1-da27437652b0": "/entities/284",
+      "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4": "/entities/285",
+      "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7": "/entities/286",
+      "editorial:block:fbab3e9d-dd41-575f-a979-16cf0912780d": "/entities/635",
+      "editorial:block:cac72fae-676c-58d9-ab4f-6e9f34396f18": "/entities/636",
+      "editorial:block:7642c932-bd9f-51e5-b133-1c78d7d8855a": "/entities/637",
+      "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf": "/entities/638",
+      "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9": "/entities/639",
+      "editorial:block:529bd4a3-f30c-5f23-b426-feca29eb2963": "/entities/640",
+      "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa": "/entities/810",
+      "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b": "/entities/811",
+      "editorial:question:d6491aef-82d6-5249-ad15-2b8c44c2b399": "/entities/287",
+      "editorial:question:c573f3ea-b3ef-5fd1-9e88-91db6187d182": "/entities/288",
+      "editorial:question:a8b2544e-92bc-5542-bb73-02d43c8be820": "/entities/289",
+      "editorial:question:e5b727f8-4bd2-5a6b-a5a1-8b94be765180": "/entities/290",
+      "editorial:question:7245012b-fa1c-51a4-8794-696fd98d9c38": "/entities/291",
+      "editorial:question:7d73e5d3-b29d-523a-9ca5-00d3a355410d": "/entities/292",
+      "editorial:question:db6a69d1-11ea-5ada-9c19-1551777a23e7": "/entities/641",
+      "editorial:question:01ef367e-34a4-5fc0-918c-9c4f508c0997": "/entities/642",
+      "editorial:question:f5d8134d-b4ed-56a6-bf86-0f3e6321a879": "/entities/643",
+      "editorial:question:a676a2f5-b803-5b19-a21b-ba4225ad4d2d": "/entities/644",
+      "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c": "/entities/824",
+      "editorial:flashcard:8b794b9e-1f87-5077-bd66-0aef760cd596": "/entities/293",
+      "editorial:flashcard:45dac88a-1037-5b1e-abaa-b4163796ce51": "/entities/294",
+      "editorial:flashcard:bd89087c-a2cf-5381-9d28-494e107415e9": "/entities/295",
+      "editorial:flashcard:e4b0556e-e1df-57fa-a3af-9666c57fc713": "/entities/296",
+      "editorial:flashcard:b3cfd965-cdcc-5ca6-ab18-7651b6240eaf": "/entities/645",
+      "editorial:flashcard:d9986b18-e53e-5864-83f5-2af177e464da": "/entities/646",
+      "editorial:flashcard:d98faf9a-48b0-55ab-8079-a5e35e919088": "/entities/825",
+      "editorial:practice:2874e00c-a80f-57ba-86a9-0d4eae39f715": "/entities/297",
+      "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab": "/entities/647",
+      "editorial:reference:c22cd8da-7a65-5922-a622-3eb9dc99851f": "/entities/507",
+      "editorial:reference:31569770-2a0b-5451-979c-cff35668adc8": "/entities/632",
+      "editorial:reference:e3bd2c60-51b2-5020-8ad8-a95aa599bda0": "/entities/633",
+      "editorial:reference:49288e44-4077-58bf-920f-44c1c435c5d7": "/entities/798"
+    }
+  },
+  "entities": [
+    {
+      "id": "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543",
+      "kind": "Lesson",
+      "order": 15,
+      "title": "소프트웨어 보안 설계",
+      "sourceTitle": "소프트웨어 보안 설계",
+      "subtitle": "위험을 구조·데이터 흐름의 결정과 연결하기",
+      "sourceLessonId": "draft:foundations.secure-design.v0.2",
+      "candidateTarget": {
+        "candidateId": "C14",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0",
+        "sourceAssetId": "draft:foundations.secure-design.v0.2",
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "objectiveIds": [
+        "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf",
+        "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de",
+        "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e",
+        "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2"
+      ],
+      "contentBlockIds": [
+        "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee",
+        "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39",
+        "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+        "editorial:block:e2d518d9-3483-53fa-a4c1-da27437652b0",
+        "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+        "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7",
+        "editorial:block:fbab3e9d-dd41-575f-a979-16cf0912780d",
+        "editorial:block:cac72fae-676c-58d9-ab4f-6e9f34396f18",
+        "editorial:block:7642c932-bd9f-51e5-b133-1c78d7d8855a",
+        "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf",
+        "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
+        "editorial:block:529bd4a3-f30c-5f23-b426-feca29eb2963",
+        "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+        "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b"
+      ],
+      "questionIds": [
+        "editorial:question:d6491aef-82d6-5249-ad15-2b8c44c2b399",
+        "editorial:question:c573f3ea-b3ef-5fd1-9e88-91db6187d182",
+        "editorial:question:a8b2544e-92bc-5542-bb73-02d43c8be820",
+        "editorial:question:e5b727f8-4bd2-5a6b-a5a1-8b94be765180",
+        "editorial:question:7245012b-fa1c-51a4-8794-696fd98d9c38",
+        "editorial:question:7d73e5d3-b29d-523a-9ca5-00d3a355410d",
+        "editorial:question:db6a69d1-11ea-5ada-9c19-1551777a23e7",
+        "editorial:question:01ef367e-34a4-5fc0-918c-9c4f508c0997",
+        "editorial:question:f5d8134d-b4ed-56a6-bf86-0f3e6321a879",
+        "editorial:question:a676a2f5-b803-5b19-a21b-ba4225ad4d2d",
+        "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:8b794b9e-1f87-5077-bd66-0aef760cd596",
+        "editorial:flashcard:45dac88a-1037-5b1e-abaa-b4163796ce51",
+        "editorial:flashcard:bd89087c-a2cf-5381-9d28-494e107415e9",
+        "editorial:flashcard:e4b0556e-e1df-57fa-a3af-9666c57fc713",
+        "editorial:flashcard:b3cfd965-cdcc-5ca6-ab18-7651b6240eaf",
+        "editorial:flashcard:d9986b18-e53e-5864-83f5-2af177e464da",
+        "editorial:flashcard:d98faf9a-48b0-55ab-8079-a5e35e919088"
+      ],
+      "practiceIds": [
+        "editorial:practice:2874e00c-a80f-57ba-86a9-0d4eae39f715",
+        "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab"
+      ],
+      "referenceIds": [
+        "editorial:reference:c22cd8da-7a65-5922-a622-3eb9dc99851f",
+        "editorial:reference:31569770-2a0b-5451-979c-cff35668adc8",
+        "editorial:reference:e3bd2c60-51b2-5020-8ad8-a95aa599bda0",
+        "editorial:reference:49288e44-4077-58bf-920f-44c1c435c5d7"
+      ],
+      "misconceptions": [
+        "인증 여부만 확인하면 문서별 권한 요구도 충족한다고 생각하기.",
+        "좋은 원칙 이름을 나열하면 구조와 흐름의 결정이 끝났다고 보기.",
+        "설계안을 작성한 것을 구현 시험 통과로 기록하기.",
+        "위험 하나를 완화한 뒤 남은 위험과 가정을 기록하지 않기."
+      ],
+      "scopeLimit": "기존 가상 인가 콜백 사례를 유지하고 CAP에서 SQLite 수강·배정 조회와 가상 본문 읽기를 연결했다. CAP의 요청 18회는 부분 실행 근거이며 실제 인증·정책 원천·HTTP·운영 DB·캐시·동시 철회 원자성·전체 보안 적합성은 검증하지 않았다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_APPROVED_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "ORIGINAL_AI_ASSISTED",
+        "lessonId": "draft:foundations.secure-design.v0.2",
+        "editorialSlotId": "draft:foundations.secure-design",
+        "candidateId": "C14",
+        "changeKind": "REVISION",
+        "revises": "draft:foundations.secure-design.v0.1",
+        "title": "소프트웨어 보안 설계",
+        "subtitle": "위험을 구조·데이터 흐름의 결정과 연결하기",
+        "sourceRefs": [
+          "SD1"
+        ],
+        "objectives": [
+          "보안 요구와 위험을 설계 결정에 대응시킨다.",
+          "대안 선택의 근거와 남은 위험을 구분한다.",
+          "설계 변경 뒤 다시 검토할 경로를 찾는다."
+        ],
+        "sections": [
+          {
+            "heading": "원칙을 설계 결정으로 구체화한다",
+            "text": "소프트웨어 보안 설계에서는 보호할 자산과 위험을 분석하고 구조·구성요소·데이터 흐름의 보호 방식을 결정한다. SSDF 1.1의 PW.1은 보안 요구와 위험을 설계에서 다루고, PW.1.2는 요구·위험·설계 결정을 추적·유지하는 관점을 제시한다.",
+            "sourceRefs": [
+              "SD1"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE"
+          },
+          {
+            "heading": "가상 문서 읽기 경로를 좁혀 본다",
+            "text": "학습용 서비스의 요구를 '문서 소유자와 현재 배정된 검토자만 읽는다'로 가정한다. 브라우저의 문서 ID는 서버가 수신하는 요청 값이다. 서버는 현재 사용자와 해당 문서의 배정을 확인한 뒤 저장소에서 내용을 받아 전달하도록 설계한다고 하자. 단순히 '로그인했다' 또는 '링크를 안다'는 사실만으로 이 가상 요구가 충족되지는 않는다.",
+            "sourceRefs": [],
+            "kind": "ORIGINAL_SCENARIO"
+          },
+          {
+            "heading": "대안과 남은 위험을 함께 적는다",
+            "text": "이 사례에서 영구 공개 링크는 배정 확인 경로를 건너뛸 수 있으므로 요구와 맞지 않는다. 서버를 통한 읽기 경로를 택하더라도 이미 내려받은 복사본은 회수할 수 없고, 배정 정보가 오래된 복제본이면 철회가 늦게 반영될 수 있다. 선택한 수단이 처리하는 위험과 아직 처리하지 않은 위험을 따로 기록한다.",
+            "sourceRefs": [],
+            "kind": "ORIGINAL_DESIGN_REASONING"
+          },
+          {
+            "heading": "설계 기록과 구현 증거를 구분한다",
+            "text": "결정 기록은 위험·요구·대안·선택 이유·가정·재검토 조건을 연결한다. 여기서 제시하는 확인 항목은 후속 검증 계획이다. SSDF PW.2의 설계 검토 관점과 연결해 읽되, 이 원고가 실제 구현의 보안 적합성이나 사람의 전문 검토를 대신하지는 않는다.",
+            "sourceRefs": [
+              "SD1"
+            ],
+            "kind": "EDITORIAL_APPLICATION"
+          }
+        ],
+        "tables": [
+          {
+            "title": "자체 작성 설계 결정 기록",
+            "columns": [
+              "요소",
+              "가상 사례의 내용"
+            ],
+            "rows": [
+              [
+                "자산·요구",
+                "문서 내용. 소유자·현재 배정 검토자만 읽기."
+              ],
+              [
+                "위험",
+                "다른 문서 ID 대입, 공개 링크를 통한 배정 확인 우회, 철회 지연."
+              ],
+              [
+                "비교 대안",
+                "영구 공개 링크 / 서버에서 현재 배정 확인 후 내용 전달."
+              ],
+              [
+                "선택과 이유",
+                "후자를 선택. 문서별 현재 배정을 읽기 결정에 사용할 수 있기 때문."
+              ],
+              [
+                "가정",
+                "저장소가 비공개이고 요청 경로가 대상별 검사를 거친다. 구현 확인은 아직 하지 않음."
+              ],
+              [
+                "남은 위험",
+                "사용자가 이미 저장한 사본, 오래된 배정 캐시·복제본의 영향."
+              ],
+              [
+                "재검토 조건",
+                "공유 링크·오프라인 사본·캐시·저장소 변경을 추가할 때."
+              ]
+            ]
+          },
+          {
+            "title": "요구·설계·후속 확인의 연결",
+            "columns": [
+              "가상 요구",
+              "설계 결정",
+              "후속 확인 항목"
+            ],
+            "rows": [
+              [
+                "미배정자는 문서를 읽지 못함",
+                "문서별 소유·현재 배정 확인",
+                "다른 문서 ID와 미배정 계정으로 거부되는지 확인"
+              ],
+              [
+                "철회 뒤 새 읽기 요청은 거부",
+                "철회가 읽기 결정에 반영되는 경로 정의",
+                "철회 반영 시점·캐시 조건을 명시하고 새 요청 확인"
+              ],
+              [
+                "저장소 직접 읽기도 우회 경로가 아님",
+                "비공개 저장과 접근 경로 제한을 가정",
+                "직접 URL·다른 경로가 같은 요구를 우회하지 않는지 확인"
+              ]
+            ]
+          }
+        ],
+        "misconceptions": [
+          "인증 여부만 확인하면 문서별 권한 요구도 충족한다고 생각하기.",
+          "좋은 원칙 이름을 나열하면 구조와 흐름의 결정이 끝났다고 보기.",
+          "설계안을 작성한 것을 구현 시험 통과로 기록하기.",
+          "위험 하나를 완화한 뒤 남은 위험과 가정을 기록하지 않기."
+        ],
+        "questions": [
+          {
+            "question": "가상 요구에서 로그인 사실만으로 읽기를 허용할 수 있는가?",
+            "answer": "그럴 수 없다. 문서 소유 또는 현재 배정 조건도 확인해야 한다.",
+            "explanation": "이 사례의 요구가 문서별 접근 범위를 규정한다."
+          },
+          {
+            "question": "영구 공개 링크 대안이 이 가상 요구와 충돌하는 이유는?",
+            "answer": "링크를 가진 미배정자가 배정 확인 없이 읽을 수 있는 경로가 될 수 있기 때문이다.",
+            "explanation": "링크 보유 여부와 현재 배정은 다른 조건이다."
+          },
+          {
+            "question": "서버 읽기 경로를 택하면 남은 위험이 0이 되는가?",
+            "answer": "아니다.",
+            "explanation": "예를 들어 이미 내려받은 사본이나 오래된 배정 정보의 영향은 따로 검토해야 한다."
+          },
+          {
+            "question": "철회 직후 읽기를 판단하려면 추가로 무엇을 정해야 하는가?",
+            "answer": "철회가 읽기 결정에 반영되는 시점과 캐시·복제본의 사용 조건이다.",
+            "explanation": "'철회 지원'이라는 말만으로 시간·경로 조건이 정해지지 않는다."
+          },
+          {
+            "question": "이 원고의 후속 확인 표는 실제 제품 시험 결과인가?",
+            "answer": "아니다. 가상 요구에 연결한 확인 계획이다.",
+            "explanation": "설계 결정·검증 계획·실행 증거를 구분한다."
+          },
+          {
+            "question": "공유 링크 기능을 추가할 때 무엇부터 다시 읽는가?",
+            "answer": "기존 자산·요구·흐름·가정과 우회 경로, 새 위험·재검토 조건을 읽는다.",
+            "explanation": "기존 경로의 가정을 새 경로에 자동 적용하지 않는다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "설계 결정과 연결할 출발점?",
+            "back": "보호할 자산·보안 요구·위험."
+          },
+          {
+            "front": "설계 대안을 기록하는 이유?",
+            "back": "선택한 수단의 이유와 포기한 조건을 추적하기 위해서."
+          },
+          {
+            "front": "남은 위험이란?",
+            "back": "선택한 설계로 처리하지 못했거나 추가 확인이 필요한 위험."
+          },
+          {
+            "front": "설계 기록과 검증 결과의 차이?",
+            "back": "기록은 결정·가정·계획이며, 실제 집행은 별도 실행 증거로 확인한다."
+          }
+        ],
+        "practice": {
+          "title": "실습: 공유 링크 제안의 설계 기록",
+          "type": "DESIGN_REVIEW",
+          "prompt": "위 가상 서비스에 공유 링크 기능을 제안한다. 기존 요구는 소유자와 현재 배정 검토자만 읽기다. 링크 수신자 범위·만료·재전달 정책은 미정이다. 새 경로와 기존 요구의 충돌 가능성, 필요한 결정, 남은 위험과 후속 확인을 적는다.",
+          "expectedColumns": [
+            "기록 항목",
+            "답안 예시"
+          ],
+          "expectedRows": [
+            [
+              "새 경로",
+              "링크 수신자가 읽기 요청을 보내는 경로와 저장소 직접 접근 여부"
+            ],
+            [
+              "충돌 가능성",
+              "링크 소지만으로 미배정자의 읽기를 허용하면 기존 요구와 충돌"
+            ],
+            [
+              "미정 결정",
+              "인증·배정 확인 유지 여부, 만료·철회·재전달 정책. 미정 사항을 임의로 허용하지 않음"
+            ],
+            [
+              "남은 위험",
+              "수신자가 이미 받은 사본, 철회 정보의 전파 지연"
+            ],
+            [
+              "후속 확인",
+              "확정된 요구에 맞춰 미배정·만료·철회·직접 접근을 확인"
+            ]
+          ],
+          "rubric": [
+            "요구와 새 흐름을 연결한다.",
+            "미정 정책을 결정으로 바꾸지 않는다.",
+            "대안·이유·가정·남은 위험을 구분한다."
+          ],
+          "executionStatus": "EDITORIAL_REASONING_ONLY"
+        },
+        "remaining": "보안 코딩·시험 전체, 인프라 설계 전체, 실제 시스템 인증·법적 적합성 보장은 포함하지 않는다."
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf",
+      "kind": "LearningObjective",
+      "text": "보안 요구와 위험을 설계 결정에 대응시킨다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de",
+      "kind": "LearningObjective",
+      "text": "대안 선택의 근거와 남은 위험을 구분한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e",
+      "kind": "LearningObjective",
+      "text": "설계 변경 뒤 다시 검토할 경로를 찾는다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+      "kind": "LearningObjective",
+      "text": "문서 읽기 흐름에서 입력 검사·신뢰된 주체·대상별 인가·본문 조회의 경계를 나누고 실패 뒤 호출을 확인한다.",
+      "order": 4,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/goal",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "원칙을 설계 결정으로 구체화한다",
+        "paragraphs": [
+          "소프트웨어 보안 설계에서는 보호할 자산과 위험을 분석하고 구조·구성요소·데이터 흐름의 보호 방식을 결정한다. SSDF 1.1의 PW.1은 보안 요구와 위험을 설계에서 다루고, PW.1.2는 요구·위험·설계 결정을 추적·유지하는 관점을 제시한다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:c22cd8da-7a65-5922-a622-3eb9dc99851f"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "가상 문서 읽기 경로를 좁혀 본다",
+        "paragraphs": [
+          "학습용 서비스의 요구를 '문서 소유자와 현재 배정된 검토자만 읽는다'로 가정한다. 브라우저의 문서 ID는 서버가 수신하는 요청 값이다. 서버는 현재 사용자와 해당 문서의 배정을 확인한 뒤 저장소에서 내용을 받아 전달하도록 설계한다고 하자. 단순히 '로그인했다' 또는 '링크를 안다'는 사실만으로 이 가상 요구가 충족되지는 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_SCENARIO"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "대안과 남은 위험을 함께 적는다",
+        "paragraphs": [
+          "이 사례에서 영구 공개 링크는 배정 확인 경로를 건너뛸 수 있으므로 요구와 맞지 않는다. 서버를 통한 읽기 경로를 택하더라도 이미 내려받은 복사본은 회수할 수 없고, 배정 정보가 오래된 복제본이면 철회가 늦게 반영될 수 있다. 선택한 수단이 처리하는 위험과 아직 처리하지 않은 위험을 따로 기록한다."
+        ],
+        "epistemicKind": "ORIGINAL_DESIGN_REASONING"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:e2d518d9-3483-53fa-a4c1-da27437652b0",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "prose",
+        "title": "설계 기록과 구현 증거를 구분한다",
+        "paragraphs": [
+          "결정 기록은 위험·요구·대안·선택 이유·가정·재검토 조건을 연결한다. 여기서 제시하는 확인 항목은 후속 검증 계획이다. SSDF PW.2의 설계 검토 관점과 연결해 읽되, 이 원고가 실제 구현의 보안 적합성이나 사람의 전문 검토를 대신하지는 않는다."
+        ],
+        "epistemicKind": "EDITORIAL_APPLICATION"
+      },
+      "referenceIds": [
+        "editorial:reference:c22cd8da-7a65-5922-a622-3eb9dc99851f"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/sections/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "table",
+        "title": "자체 작성 설계 결정 기록",
+        "columns": [
+          "요소",
+          "가상 사례의 내용"
+        ],
+        "rows": [
+          [
+            "자산·요구",
+            "문서 내용. 소유자·현재 배정 검토자만 읽기."
+          ],
+          [
+            "위험",
+            "다른 문서 ID 대입, 공개 링크를 통한 배정 확인 우회, 철회 지연."
+          ],
+          [
+            "비교 대안",
+            "영구 공개 링크 / 서버에서 현재 배정 확인 후 내용 전달."
+          ],
+          [
+            "선택과 이유",
+            "후자를 선택. 문서별 현재 배정을 읽기 결정에 사용할 수 있기 때문."
+          ],
+          [
+            "가정",
+            "저장소가 비공개이고 요청 경로가 대상별 검사를 거친다. 구현 확인은 아직 하지 않음."
+          ],
+          [
+            "남은 위험",
+            "사용자가 이미 저장한 사본, 오래된 배정 캐시·복제본의 영향."
+          ],
+          [
+            "재검토 조건",
+            "공유 링크·오프라인 사본·캐시·저장소 변경을 추가할 때."
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "table",
+        "title": "요구·설계·후속 확인의 연결",
+        "columns": [
+          "가상 요구",
+          "설계 결정",
+          "후속 확인 항목"
+        ],
+        "rows": [
+          [
+            "미배정자는 문서를 읽지 못함",
+            "문서별 소유·현재 배정 확인",
+            "다른 문서 ID와 미배정 계정으로 거부되는지 확인"
+          ],
+          [
+            "철회 뒤 새 읽기 요청은 거부",
+            "철회가 읽기 결정에 반영되는 경로 정의",
+            "철회 반영 시점·캐시 조건을 명시하고 새 요청 확인"
+          ],
+          [
+            "저장소 직접 읽기도 우회 경로가 아님",
+            "비공개 저장과 접근 경로 제한을 가정",
+            "직접 URL·다른 경로가 같은 요구를 우회하지 않는지 확인"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/tables/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:fbab3e9d-dd41-575f-a979-16cf0912780d",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "prose",
+        "title": "같은 문서 ID라도 입력 규칙과 읽기 권한은 별개다",
+        "paragraphs": [
+          "기존 문서 읽기 설계의 보강 사례다. 클라이언트는 document_id 하나만 보낸다. 주체는 인증 경계에서 확인되어 별도 전달된 trusted_subject라고 가정한다. 서버가 이 주체와 대상 문서의 현재 읽기 허용 여부를 조회하고, 정확한 True가 나온 경우에만 본문 조회 함수를 호출한다. 이 함수 자체가 로그인·세션 검증을 수행하지는 않는다.",
+          "OWASP는 기본 거부와 각 요청의 권한 확인을 설명한다. 여기서는 그 관점을 자체 가상 함수에 적용한다. 형식에 맞는 DOC-0001이라는 값도 누가 읽을 수 있는지는 말해 주지 않는다. payload의 owner·role·user_id를 신뢰된 주체로 사용하는 경로는 만들지 않았다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:31569770-2a0b-5451-979c-cff35668adc8"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/boundary",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:cac72fae-676c-58d9-ab4f-6e9f34396f18",
+      "kind": "ContentBlock",
+      "order": 8,
+      "content": {
+        "type": "table",
+        "title": "자산·위험·판단 위치를 나누는 설계 기록",
+        "columns": [
+          "항목",
+          "자체 가상 설계",
+          "검토할 한계"
+        ],
+        "rows": [
+          [
+            "보호 자산",
+            "가상 문서 본문",
+            "이미 정상 전달된 사본은 회수하지 않음"
+          ],
+          [
+            "외부 요청",
+            "document_id만 허용",
+            "HTTP 본문 크기·파서·라우팅은 미구현"
+          ],
+          [
+            "주체",
+            "trusted_subject를 별도 인자로 받음",
+            "인증 계층이 신뢰할 수 있는 값이어야 함"
+          ],
+          [
+            "인가 원천",
+            "permission_lookup(주체, 대상)의 정확한 bool True",
+            "콜백의 배정 데이터·동작 자체가 옳다는 전제"
+          ],
+          [
+            "본문 접근",
+            "인가 허용 뒤 content_lookup 호출",
+            "인가와 조회 사이 변경의 원자성을 보장하지 않음"
+          ],
+          [
+            "오류 응답",
+            "알려진 코드만 반환, 예외 문자열·본문 제외",
+            "운영 로깅·모니터링은 별도 설계 필요"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/design",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:7642c932-bd9f-51e5-b133-1c78d7d8855a",
+      "kind": "ContentBlock",
+      "order": 9,
+      "content": {
+        "type": "prose",
+        "title": "실패한 뒤 무엇을 호출하지 않았는지도 본다",
+        "paragraphs": [
+          "처리 순서는 파싱된 객체 검사→신뢰된 주체 유무 확인→대상별 인가 조회→본문 조회→성공 반환이다. 이 예제에서 입력 실패는 인가·본문 콜백 모두 0회, 미배정 또는 인가 조회 오류는 본문 콜백 0회여야 한다. 오류를 잡았다는 이유로 allow=True를 기본값으로 넣으면 이 흐름의 목적이 무너진다.",
+          "허용 응답은 정확한 bool True로 정했다. 문자열 allow나 정수 1을 truthy라는 이유로 허용하지 않는다. 이는 이 교육용 콜백 계약이다. 실제 인가 라이브러리에서는 반환 타입·오류 상태·거절 규칙을 그 API에 맞게 명시해야 한다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:31569770-2a0b-5451-979c-cff35668adc8"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/ordering",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf",
+      "kind": "ContentBlock",
+      "order": 10,
+      "content": {
+        "type": "table",
+        "title": "가상 호출 경로의 기대와 실제 확인",
+        "columns": [
+          "상황",
+          "반환 코드",
+          "인가/본문 호출",
+          "해석"
+        ],
+        "rows": [
+          [
+            "입력 형식 불일치",
+            "INVALID_INPUT",
+            "0 / 0",
+            "다음 단계 중단"
+          ],
+          [
+            "정상 ID·미배정 주체",
+            "NOT_AVAILABLE",
+            "1 / 0",
+            "본문을 먼저 읽지 않음"
+          ],
+          [
+            "인가 조회 예외",
+            "SERVICE_ERROR",
+            "1 / 0",
+            "조회 실패를 허용으로 바꾸지 않음"
+          ],
+          [
+            "허용 뒤 본문 조회 예외",
+            "SERVICE_ERROR",
+            "1 / 1",
+            "본문 요청은 했으나 성공 내용은 반환하지 않음"
+          ],
+          [
+            "DOC-0001 성공 뒤 DOC-0002 요청",
+            "CONTENT 뒤 NOT_AVAILABLE",
+            "각 요청 1회 / 두 번째 본문 0회",
+            "문서별로 다시 인가"
+          ],
+          [
+            "검토자 배정을 두 요청 사이 철회",
+            "CONTENT 뒤 NOT_AVAILABLE",
+            "각 요청 1회 / 철회 뒤 본문 0회",
+            "가상 원천 변경을 다음 요청이 확인"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/paths",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
+      "kind": "ContentBlock",
+      "order": 11,
+      "content": {
+        "type": "prose",
+        "title": "이 작은 함수의 통과로 주장하지 않는 것",
+        "paragraphs": [
+          "시험은 가상 콜백을 사용한다. 소유자·검토자 배정 원천이 올바른지, 전달된 주체가 실제 인증을 거쳤는지, 모든 HTTP 경로가 이 함수를 통하는지는 확인하지 않았다. 인가 조회와 본문 조회 사이에 철회·문서 소유 변경이 일어나는 경우도 원자적으로 처리하지 않는다. 실제 시스템은 저장소·트랜잭션·인가 일관성에 맞는 해결이 필요하다.",
+          "요청 간 가상 배정을 철회한 사례는 다음 호출에서 재확인하는지 보여 준다. 동시 철회, 지연된 캐시·복제본, 저장소 직접 URL, 응답 시간 차이, 세션·CSRF·속도 제한을 시험한 결과로 확장하지 않는다. 이전 C02·C03의 검증 계획 6개도 이번 함수 실행으로 완료 처리하지 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/remaining",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:529bd4a3-f30c-5f23-b426-feca29eb2963",
+      "kind": "ContentBlock",
+      "order": 12,
+      "content": {
+        "type": "table",
+        "title": "외부 응답과 내부 원인의 구분",
+        "columns": [
+          "외부 코드",
+          "이 예제에서의 뜻",
+          "응답에 넣지 않는 것"
+        ],
+        "rows": [
+          [
+            "INVALID_INPUT",
+            "객체·필드·문서 ID 계약 불일치",
+            "원문 payload와 원문 값"
+          ],
+          [
+            "NOT_AVAILABLE",
+            "주체 미확인 또는 명시적 허용 없음",
+            "문서 본문·소유자·배정 상세"
+          ],
+          [
+            "SERVICE_ERROR",
+            "인가 또는 본문 의존성 실패",
+            "예외 메시지·스택·내부 경로"
+          ],
+          [
+            "CONTENT",
+            "해당 호출에서 본문 문자열 반환 성공",
+            "실제 서비스 전체의 보안 인증을 뜻하지 않음"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/errors",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+      "kind": "ContentBlock",
+      "order": 13,
+      "content": {
+        "type": "prose",
+        "title": "통합 사례 5: 정상 입력 다음에도 자료별 인가가 필요하다",
+        "paragraphs": [
+          "유효한 문서 ID만으로 본문을 읽지 않는다. 신뢰된 주체가 있는지 확인한 다음 수강·문서별 배정을 DB에서 조회한다. 정상 입력의 미허용·미존재 사례는 NOT_AVAILABLE, 권한 조회 또는 본문 의존성의 내부 오류는 SERVICE_ERROR라는 자체 코드로 반환한다.",
+          "거절 경로에서는 본문 콜백이 호출되지 않는지, 실패 응답이 ok·code만 가지는지, 가상 본문과 내부 예외 표시 문자열이 포함되지 않는지 대조했다. 인가 SQL은 SQLite에서 실행했고 본문 의존성은 가상 콜백이다. SQL 오류·본문 오류는 고의로 주입한 실패다.",
+          "배정 철회 T17은 첫 요청 OK 뒤 allowed를 0으로 바꾸고 두 번째 요청을 새로 실행해 NOT_AVAILABLE을 확인했다. 인가와 본문 읽기 사이의 동시 철회를 시험하거나 원자적으로 막는 구현은 아니다. 직접 저장소 URL·캐시·로그인·브라우저 경로도 다루지 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:49288e44-4077-58bf-920f-44c1c435c5d7"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C14/teaching",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b",
+      "kind": "ContentBlock",
+      "order": 14,
+      "content": {
+        "type": "table",
+        "title": "열람 요청 18회의 관찰 요약",
+        "columns": [
+          "사례",
+          "상황",
+          "응답",
+          "권한·본문 호출"
+        ],
+        "rows": [
+          [
+            "T01",
+            "정상 열람",
+            "OK",
+            "1·1"
+          ],
+          [
+            "T02",
+            "수강 중이나 명시적 허용 없음",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T03",
+            "허용 배정이 있어도 수강 취소",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T04",
+            "타 개설반·배정 없음",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T05",
+            "존재하지 않는 자료",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T06",
+            "클라이언트 학습자 필드 끼워 넣기",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T07",
+            "객체 대신 배열",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T08",
+            "문서 ID 정수",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T09",
+            "ID 대소문자 경계",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T10",
+            "ID 뒤 개행",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T11",
+            "신뢰된 주체 없음",
+            "NO_SUBJECT",
+            "0·0"
+          ],
+          [
+            "T12",
+            "권한 SQL 예외",
+            "SERVICE_ERROR",
+            "1·0"
+          ],
+          [
+            "T13",
+            "본문 의존성 예외",
+            "SERVICE_ERROR",
+            "1·1"
+          ],
+          [
+            "T14",
+            "본문 값 None",
+            "SERVICE_ERROR",
+            "1·1"
+          ],
+          [
+            "T15",
+            "매개변수의 따옴표는 SQL로 합치지 않음",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T16",
+            "ASCII 밖 숫자",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T17/1",
+            "철회 전",
+            "OK",
+            "1·1"
+          ],
+          [
+            "T17/2",
+            "요청 사이 철회 후",
+            "NOT_AVAILABLE",
+            "1·0"
+          ]
+        ],
+        "note": "통합 교육 사례의 자체 규칙·입력·관찰값이다. 운영 정책·정식 온톨로지 승인이 아니다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/executions",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:d6491aef-82d6-5249-ad15-2b8c44c2b399",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "가상 요구에서 로그인 사실만으로 읽기를 허용할 수 있는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "그럴 수 없다. 문서 소유 또는 현재 배정 조건도 확인해야 한다.",
+      "explanation": "이 사례의 요구가 문서별 접근 범위를 규정한다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:c573f3ea-b3ef-5fd1-9e88-91db6187d182",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "영구 공개 링크 대안이 이 가상 요구와 충돌하는 이유는?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "링크를 가진 미배정자가 배정 확인 없이 읽을 수 있는 경로가 될 수 있기 때문이다.",
+      "explanation": "링크 보유 여부와 현재 배정은 다른 조건이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:a8b2544e-92bc-5542-bb73-02d43c8be820",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "서버 읽기 경로를 택하면 남은 위험이 0이 되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "아니다.",
+      "explanation": "예를 들어 이미 내려받은 사본이나 오래된 배정 정보의 영향은 따로 검토해야 한다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:e5b727f8-4bd2-5a6b-a5a1-8b94be765180",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "철회 직후 읽기를 판단하려면 추가로 무엇을 정해야 하는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "철회가 읽기 결정에 반영되는 시점과 캐시·복제본의 사용 조건이다.",
+      "explanation": "'철회 지원'이라는 말만으로 시간·경로 조건이 정해지지 않는다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:7245012b-fa1c-51a4-8794-696fd98d9c38",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "이 원고의 후속 확인 표는 실제 제품 시험 결과인가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "아니다. 가상 요구에 연결한 확인 계획이다.",
+      "explanation": "설계 결정·검증 계획·실행 증거를 구분한다.",
+      "misconception": null,
+      "objectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:7d73e5d3-b29d-523a-9ca5-00d3a355410d",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "공유 링크 기능을 추가할 때 무엇부터 다시 읽는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "기존 자산·요구·흐름·가정과 우회 경로, 새 위험·재검토 조건을 읽는다.",
+      "explanation": "기존 경로의 가정을 새 경로에 자동 적용하지 않는다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:db6a69d1-11ea-5ada-9c19-1551777a23e7",
+      "kind": "Question",
+      "order": 7,
+      "prompt": "인가 원천에서 예외가 났는데 예외 처리에서 allowed=True로 계속 진행하면 무엇이 잘못되는가?",
+      "answer": "실패를 허용으로 바꾸어 본문을 조회할 수 있다. 이 계약에서는 SERVICE_ERROR로 끝내고 본문 조회 0회를 유지한다.",
+      "explanation": "예외를 잡는 것과 권한 결정을 안전하게 마치는 것은 다르다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+        "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/q1",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:01ef367e-34a4-5fc0-918c-9c4f508c0997",
+      "kind": "Question",
+      "order": 8,
+      "prompt": "같은 주체가 DOC-0001을 읽은 뒤 DOC-0002를 요청했다. 첫 성공을 근거로 두 번째 인가를 생략해도 되는가?",
+      "answer": "안 된다. 주체와 새 대상의 허용 여부를 다시 확인한다.",
+      "explanation": "S19는 두 번째 대상의 형식은 유효하지만 허용되지 않아 본문을 조회하지 않는 사례다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/q2",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:f5d8134d-b4ed-56a6-bf86-0f3e6321a879",
+      "kind": "Question",
+      "order": 9,
+      "prompt": "본문 조회 콜백이 예외를 냈다. 외부 SERVICE_ERROR에 예외 원문을 덧붙여도 이 예제와 같은 계약인가?",
+      "answer": "아니다. 이 예제의 실패 응답은 ok와 code만 가지며 내부 예외 원문을 포함하지 않는다.",
+      "explanation": "운영 진단 기록은 별도 보호·수집 방식을 설계할 대상이다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/q3",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:a676a2f5-b803-5b19-a21b-ba4225ad4d2d",
+      "kind": "Question",
+      "order": 10,
+      "prompt": "두 요청 사이 배정을 지운 시험이 통과하면 인가 조회와 본문 조회 사이의 동시 철회까지 해결됐는가?",
+      "answer": "아니다. 그 시험은 다음 요청의 재확인만 보여 준다. 인가와 조회의 원자성·캐시 일관성은 검증하지 않았다.",
+      "explanation": "직렬 호출에서 확인한 범위를 동시성 보장으로 넓히지 않는다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+        "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/q4",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c",
+      "kind": "Question",
+      "order": 11,
+      "prompt": "T17의 두 번째 요청이 거절됐으므로 권한 SQL 직후 본문을 읽기 직전에 일어나는 동시 철회도 원자적으로 차단됐다고 말할 수 있는가?",
+      "answer": "없다. 이번 검증은 두 요청 사이 변경과 다음 요청 재확인에 한정된다.",
+      "explanation": "동시성·트랜잭션·외부 본문 경계는 별도 설계와 검증이 필요하다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C14/question",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:8b794b9e-1f87-5077-bd66-0aef760cd596",
+      "kind": "Flashcard",
+      "front": "설계 결정과 연결할 출발점?",
+      "back": "보호할 자산·보안 요구·위험.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:45dac88a-1037-5b1e-abaa-b4163796ce51",
+      "kind": "Flashcard",
+      "front": "설계 대안을 기록하는 이유?",
+      "back": "선택한 수단의 이유와 포기한 조건을 추적하기 위해서.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:bd89087c-a2cf-5381-9d28-494e107415e9",
+      "kind": "Flashcard",
+      "front": "남은 위험이란?",
+      "back": "선택한 설계로 처리하지 못했거나 추가 확인이 필요한 위험.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/cards/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:e4b0556e-e1df-57fa-a3af-9666c57fc713",
+      "kind": "Flashcard",
+      "front": "설계 기록과 검증 결과의 차이?",
+      "back": "기록은 결정·가정·계획이며, 실제 집행은 별도 실행 증거로 확인한다.",
+      "order": 4,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/cards/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:b3cfd965-cdcc-5ca6-ab18-7651b6240eaf",
+      "kind": "Flashcard",
+      "front": "인가 조회 실패 뒤 검사할 호출 수는?",
+      "back": "이 교육 계약에서는 본문 조회 0회다. 실패를 기본 허용으로 바꾸지 않는다.",
+      "order": 5,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/card1",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:d9986b18-e53e-5864-83f5-2af177e464da",
+      "kind": "Flashcard",
+      "front": "요청 간 철회 검사와 동시 철회 보장은 같은가?",
+      "back": "아니다. 다음 요청의 재확인과 인가·조회 사이의 원자적 일관성은 다른 문제다.",
+      "order": 6,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/card2",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:d98faf9a-48b0-55ab-8079-a5e35e919088",
+      "kind": "Flashcard",
+      "front": "T17의 두 번째 요청이 거절됐으므로 권한 SQL 직후 본문을 읽기 직전에 일어나는 동시 철회도 원자적으로 차단됐다고 말할 수 있는가?",
+      "back": "없다. 이번 검증은 두 요청 사이 변경과 다음 요청 재확인에 한정된다.",
+      "order": 7,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C14/card",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:practice:2874e00c-a80f-57ba-86a9-0d4eae39f715",
+      "kind": "PracticalExercise",
+      "title": "실습: 공유 링크 제안의 설계 기록",
+      "prompt": "위 가상 서비스에 공유 링크 기능을 제안한다. 기존 요구는 소유자와 현재 배정 검토자만 읽기다. 링크 수신자 범위·만료·재전달 정책은 미정이다. 새 경로와 기존 요구의 충돌 가능성, 필요한 결정, 남은 위험과 후속 확인을 적는다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "기록 항목",
+        "답안 예시"
+      ],
+      "expectedRows": [
+        [
+          "새 경로",
+          "링크 수신자가 읽기 요청을 보내는 경로와 저장소 직접 접근 여부"
+        ],
+        [
+          "충돌 가능성",
+          "링크 소지만으로 미배정자의 읽기를 허용하면 기존 요구와 충돌"
+        ],
+        [
+          "미정 결정",
+          "인증·배정 확인 유지 여부, 만료·철회·재전달 정책. 미정 사항을 임의로 허용하지 않음"
+        ],
+        [
+          "남은 위험",
+          "수신자가 이미 받은 사본, 철회 정보의 전파 지연"
+        ],
+        [
+          "후속 확인",
+          "확정된 요구에 맞춰 미배정·만료·철회·직접 접근을 확인"
+        ]
+      ],
+      "rubric": [
+        "요구와 새 흐름을 연결한다.",
+        "미정 정책을 결정으로 바꾸지 않는다.",
+        "대안·이유·가정·남은 위험을 구분한다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "EDITORIAL_REASONING_ONLY",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf",
+        "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de",
+        "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab",
+      "kind": "PracticalExercise",
+      "title": "문서 읽기 경계와 실패 경로 대조",
+      "prompt": "가상 read_document 흐름의 입력·주체·인가·본문 접근을 나누어 그린다. 실제 웹 서비스가 아닌 콜백 예제임을 명시한다.",
+      "tasks": [
+        "입력 실패·미배정·인가 예외·본문 예외의 반환과 콜백 호출 수를 적는다.",
+        "문서 ID 변경과 요청 간 배정 철회의 차이를 설명한다.",
+        "인증 계층·인가 원천·저장소에 관한 전제를 적는다.",
+        "실제 구현 시 추가 검토할 우회 경로와 동시성 문제를 남긴다."
+      ],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "입력 실패",
+          "INVALID_INPUT, 인가 0 / 본문 0"
+        ],
+        [
+          "미배정·인가 예외",
+          "본문 0. 각각 NOT_AVAILABLE / SERVICE_ERROR"
+        ],
+        [
+          "본문 예외",
+          "인가 1 / 본문 1, 내용·예외 원문 미반환"
+        ],
+        [
+          "남은 검토",
+          "인증 전제·모든 경로·저장소 직접 읽기·동시 철회·캐시"
+        ]
+      ],
+      "rubric": [
+        [
+          "각 실패의 중단 위치를 구분",
+          4
+        ],
+        [
+          "입력과 인가를 분리",
+          2
+        ],
+        [
+          "시험의 전제·잔여 위험을 설명",
+          3
+        ],
+        [
+          "이전 검증 계획과 구분",
+          1
+        ]
+      ],
+      "sourceTables": [],
+      "executionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "objectiveIds": [
+        "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+        "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf",
+        "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de",
+        "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/practice",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:reference:c22cd8da-7a65-5922-a622-3eb9dc99851f",
+      "kind": "TechnicalReference",
+      "sourceCode": "SD1",
+      "sourceLibraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+      "originalReference": {
+        "sourceId": "SD1",
+        "title": "NIST SP 800-218, SSDF Version 1.1",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+        "version": "February 2022 / Version 1.1",
+        "pinpoint": "PW.1, PW.1.1, PW.1.2, PW.2; printed pp.11–12 / PDF physical pp.20–21",
+        "checkedOn": "2026-10-24",
+        "inspection": "RELEVANT_TEXT_READ_AND_PW1_TABLE_VISUALLY_INSPECTED",
+        "role": "TECHNICAL_REFERENCE",
+        "limit": "기존 후보의 기술 범위를 보완하는 참고다. 최신판 여부·제품 적합성·공식 매핑·사람의 승인을 판정하지 않는다."
+      },
+      "title": "NIST SP 800-218, SSDF Version 1.1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:31569770-2a0b-5451-979c-cff35668adc8",
+      "kind": "TechnicalReference",
+      "sourceCode": "SEC-OWASP-AUTH",
+      "sourceLibraryFileId": null,
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "originalReference": {
+        "sourceId": "SEC-OWASP-AUTH",
+        "title": "OWASP — Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "pinpoint": "Deny by Default; Validate the Permissions on Every Request; Exit Safely when Authorization Checks Fail",
+        "checkedOn": "2026-10-24",
+        "inspection": "RELEVANT_BODY_READ",
+        "scopeLimit": "기본 거부·요청별 인가 확인 참고. 실제 인증·배정 원천의 정합성·철회의 원자성 검증을 대신하지 않는다."
+      },
+      "inspectionInThisCompilation": "FRESH_RELEVANT_WEB_BODY_READ",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "SEC-OWASP-AUTH",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:reference:e3bd2c60-51b2-5020-8ad8-a95aa599bda0",
+      "kind": "TechnicalReference",
+      "sourceCode": "SEC-OWASP-ERROR",
+      "sourceLibraryFileId": null,
+      "title": "OWASP — Error Handling Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+      "originalReference": {
+        "sourceId": "SEC-OWASP-ERROR",
+        "title": "OWASP — Error Handling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+        "pinpoint": "Introduction; Objective; Proposition",
+        "checkedOn": "2026-10-24",
+        "inspection": "RELEVANT_BODY_READ",
+        "scopeLimit": "사용자 응답에 내부 예외 정보를 노출하지 않는 관점 참고. 이번 예제는 HTTP 오류·운영 로깅·관측 체계를 구현하지 않는다."
+      },
+      "inspectionInThisCompilation": "FRESH_RELEVANT_WEB_BODY_READ",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "SEC-OWASP-ERROR",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:reference:49288e44-4077-58bf-920f-44c1c435c5d7",
+      "kind": "TechnicalReference",
+      "sourceCode": "CAP-OWASP-AUTHORIZATION",
+      "sourceLibraryFileId": null,
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "originalReference": {
+        "sourceId": "CAP-OWASP-AUTHORIZATION",
+        "title": "OWASP — Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "pinpoint": "Deny by Default; Validate Permissions on Every Request",
+        "checkedOn": "2026-10-25",
+        "inspection": "RELEVANT_BODY_READ",
+        "scopeLimit": "원칙의 참고다. 이 사례의 수강 상태·배정·응답 코드는 자체 교육 계약이며 OWASP 인증 구현이 아니다."
+      },
+      "inspectionInThisCompilation": "FRESH_RELEVANT_WEB_BODY_READ",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP-OWASP-AUTHORIZATION",
+        "existingSourceFileModified": false
+      }
+    }
+  ],
+  "entitiesSha256": "96ec04264bc948d2ceebff54242195241aa11a774eb048b30556d3355addbda5"
+}

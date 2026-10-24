@@ -10,9 +10,9 @@
     "bundleRevision": "revision-3"
   },
   "repositoryParent": {
-    "pr": 68,
-    "head": "456c9d5f82b64acd4efae4295587be6ac04132e9",
-    "tree": "f978090d204344328024cbb9c36ae3ebf668b03f"
+    "pr": 71,
+    "head": "09d5803be3425f20bcf869e67e4ab6f95b116c19",
+    "tree": "0ac3c9ac639e7e8deb52df94b8040acffee53738"
   },
   "latestHandbookAtCapture": {
     "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
@@ -34,13 +34,13 @@
   "counts": {
     "candidateModules": 17,
     "unresolvedMappingCandidates": 38,
-    "repositoryQuestions": 162,
-    "repositoryCards": 96,
+    "repositoryQuestions": 164,
+    "repositoryCards": 98,
     "repositoryExercises": 34,
     "repositoryObjectives": 70,
-    "assetHoldRecords": 803,
+    "assetHoldRecords": 819,
     "preservedVariantReviewRequired": 2,
-    "syncReviewRequired": 4,
+    "syncReviewRequired": 2,
     "latestHandbookCandidateSubset": {
       "questions": 166,
       "cards": 100,
@@ -2938,32 +2938,32 @@
       "titleKo": "소프트웨어 보안 설계",
       "definitionRevision": "draft-1",
       "moduleId": "draft:foundations.secure-design.v0.2",
-      "moduleRevision": "draft-1",
+      "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 61,
       "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c14/lesson.ko.md",
-          "blobSha": "433e7e59bf3ba74c4dbf4862efd3e7a96c2589e4"
+          "blobSha": "9d39402bdd341cef6fc9c1430d83ed9007dfead3"
         },
         "practice": {
           "path": "drafts/info-process-engineer/c14/practice.ko.json",
-          "blobSha": "8dd1b954cc11aac3a09d5907d8728809e3ac23b9"
+          "blobSha": "e498ca495bdc8a21a06eeb68db987e39a690f49e"
         },
         "answers": {
           "path": "drafts/info-process-engineer/c14/answers.ko.md",
-          "blobSha": "d00e97a955c9411c00de1f6f026fe1c61843378d"
+          "blobSha": "6924d8d91fa05b451ad9052829746b123fb913e4"
         },
         "metadata": {
           "path": "drafts/info-process-engineer/c14/module.json",
-          "blobSha": "c613cb3a01342d4cb91706704d475416de581d90"
+          "blobSha": "7dcff28ddc33c8f19e617f78ce9c4ffe9f0dabc7"
         }
       },
       "repositoryCounts": {
         "objectives": 4,
-        "questions": 10,
-        "cards": 6,
+        "questions": 11,
+        "cards": 7,
         "exercises": 2
       },
       "latestHandbookCounts": {
@@ -2972,7 +2972,7 @@
         "cards": 7,
         "exercises": 2
       },
-      "assetHoldRecords": 44,
+      "assetHoldRecords": 52,
       "mappingCandidates": [
         {
           "id": "M14",
@@ -3099,34 +3099,31 @@
         }
       ],
       "sourceCaptureRecord": {
-        "snapshotFile": "source.snapshot.json",
-        "jsonPointer": "/entities/0",
-        "entityId": "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543",
-        "entitySha256": "ef74f58827ef6cdbf2e6eeb43a8458c195a4209e78326e60b644154e08bc579c",
-        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
         "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
-        "libraryVersionId": "5",
-        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
-        "capturedLibraryEntityPointer": "/entities/298",
-        "snapshotEntitiesSha256": "ec29f8650d0b50c4f4b3e389a2134bc83854cfcee686b040afa024862768b7b6",
-        "sourceBundleCountsAtCapture": {
-          "LearningObjective": 85,
-          "ContentBlock": 212,
-          "Question": 178,
-          "Flashcard": 110,
-          "PracticalExercise": 35,
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "13",
+        "modifiedAt": "2026-10-24T22:30:57.904711Z",
+        "contentRevision": "1.13-card-practice-concepts-draft",
+        "format": "SecurityLearning.EditorialLearningBundle",
+        "counts": {
+          "LearningObjective": 92,
+          "ContentBlock": 264,
+          "Question": 208,
+          "Flashcard": 128,
+          "PracticalExercise": 42,
           "Lesson": 24,
-          "TechnicalReference": 50
+          "TechnicalReference": 71
         },
-        "identityUse": "EDITORIAL_IDS_NOT_CANONICAL_IDS"
+        "snapshotFile": "source.snapshot.v13.json",
+        "entitiesSha256": "96ec04264bc948d2ceebff54242195241aa11a774eb048b30556d3355addbda5",
+        "reconciliationFile": "source.reconciliation.json",
+        "scope": "SELECTED_ENTITIES_ONLY"
       },
       "freshness": {
-        "status": "SYNC_REVIEW_REQUIRED",
+        "status": "SELECTED_ENTITIES_MATCH_AT_CAPTURE",
         "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
-        "missingLatestQuestionIdsByExactPromptComparison": [
-          "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c"
-        ],
+        "missingLatestQuestionIdsByExactPromptComparison": [],
         "assetLinkComparisons": {
           "objectives": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
@@ -3136,18 +3133,14 @@
           },
           "questions": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
-            "latestMinusRepositoryCount": 1,
-            "missingLatestIds": [
-              "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c"
-            ],
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
             "repositoryIdsAbsentFromLatest": []
           },
           "cards": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
-            "latestMinusRepositoryCount": 1,
-            "missingLatestIds": [
-              "editorial:flashcard:d98faf9a-48b0-55ab-8079-a5e35e919088"
-            ],
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
             "repositoryIdsAbsentFromLatest": []
           },
           "exercises": {
@@ -3159,10 +3152,11 @@
         },
         "unmatchedRepositoryQuestionPrompts": [],
         "snapshotComparison": {
-          "snapshotFile": "source.snapshot.json",
+          "snapshotFile": "source.snapshot.v13.json",
           "available": true,
-          "capturedEntries": 38,
+          "capturedEntries": 43,
           "unchangedIds": [
+            "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543",
             "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf",
             "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de",
             "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e",
@@ -3179,6 +3173,8 @@
             "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf",
             "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
             "editorial:block:529bd4a3-f30c-5f23-b426-feca29eb2963",
+            "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+            "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b",
             "editorial:question:d6491aef-82d6-5249-ad15-2b8c44c2b399",
             "editorial:question:c573f3ea-b3ef-5fd1-9e88-91db6187d182",
             "editorial:question:a8b2544e-92bc-5542-bb73-02d43c8be820",
@@ -3189,21 +3185,22 @@
             "editorial:question:01ef367e-34a4-5fc0-918c-9c4f508c0997",
             "editorial:question:f5d8134d-b4ed-56a6-bf86-0f3e6321a879",
             "editorial:question:a676a2f5-b803-5b19-a21b-ba4225ad4d2d",
+            "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c",
             "editorial:flashcard:8b794b9e-1f87-5077-bd66-0aef760cd596",
             "editorial:flashcard:45dac88a-1037-5b1e-abaa-b4163796ce51",
             "editorial:flashcard:bd89087c-a2cf-5381-9d28-494e107415e9",
             "editorial:flashcard:e4b0556e-e1df-57fa-a3af-9666c57fc713",
             "editorial:flashcard:b3cfd965-cdcc-5ca6-ab18-7651b6240eaf",
             "editorial:flashcard:d9986b18-e53e-5864-83f5-2af177e464da",
+            "editorial:flashcard:d98faf9a-48b0-55ab-8079-a5e35e919088",
             "editorial:practice:2874e00c-a80f-57ba-86a9-0d4eae39f715",
             "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab",
             "editorial:reference:c22cd8da-7a65-5922-a622-3eb9dc99851f",
             "editorial:reference:31569770-2a0b-5451-979c-cff35668adc8",
-            "editorial:reference:e3bd2c60-51b2-5020-8ad8-a95aa599bda0"
+            "editorial:reference:e3bd2c60-51b2-5020-8ad8-a95aa599bda0",
+            "editorial:reference:49288e44-4077-58bf-920f-44c1c435c5d7"
           ],
-          "changedIds": [
-            "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543"
-          ],
+          "changedIds": [],
           "absentFromLatestIds": [],
           "limits": []
         },
@@ -3217,32 +3214,32 @@
       "titleKo": "입력값 검증",
       "definitionRevision": "draft-1",
       "moduleId": "draft:foundations.input-validation.v0.2",
-      "moduleRevision": "draft-1",
+      "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 61,
       "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c15/lesson.ko.md",
-          "blobSha": "a96c9ce9441c7f4cdbcc674c83a5d35d8126e0bd"
+          "blobSha": "2f7904f82b265312c1b89bc0abe9432af8533b0a"
         },
         "practice": {
           "path": "drafts/info-process-engineer/c15/practice.ko.json",
-          "blobSha": "63fa56e02270aa166ef96ac6d8105474d4fd7257"
+          "blobSha": "fd884fa12ff33a07a4ceed35d96ebf5af732572b"
         },
         "answers": {
           "path": "drafts/info-process-engineer/c15/answers.ko.md",
-          "blobSha": "89f174bfe9caf3eb9b78da305585a222f2fd1067"
+          "blobSha": "83b77ef18b48a64f2b9292a4c66e3285465316e3"
         },
         "metadata": {
           "path": "drafts/info-process-engineer/c15/module.json",
-          "blobSha": "cb00908497db4c0bc4b3279a6025912e585723c3"
+          "blobSha": "aa07ca75d220597bf13c4cac9dcb8bb15e5f4fec"
         }
       },
       "repositoryCounts": {
         "objectives": 4,
-        "questions": 10,
-        "cards": 6,
+        "questions": 11,
+        "cards": 7,
         "exercises": 2
       },
       "latestHandbookCounts": {
@@ -3251,7 +3248,7 @@
         "cards": 7,
         "exercises": 2
       },
-      "assetHoldRecords": 53,
+      "assetHoldRecords": 61,
       "mappingCandidates": [
         {
           "id": "M15",
@@ -3305,34 +3302,31 @@
         }
       ],
       "sourceCaptureRecord": {
-        "snapshotFile": "source.snapshot.json",
-        "jsonPointer": "/entities/0",
-        "entityId": "editorial:lesson:656c4855-d999-5e8c-8946-ae668c53e518",
-        "entitySha256": "e2386891305f7a352d003ebdea4b06466c959392004e22e37d03860ed4eb6047",
-        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
         "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
-        "libraryVersionId": "5",
-        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
-        "capturedLibraryEntityPointer": "/entities/322",
-        "snapshotEntitiesSha256": "7af04bfe5a9ac79175060ab87d41fb301050aafbb8e38c27e26bced13908efe5",
-        "sourceBundleCountsAtCapture": {
-          "LearningObjective": 85,
-          "ContentBlock": 212,
-          "Question": 178,
-          "Flashcard": 110,
-          "PracticalExercise": 35,
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "13",
+        "modifiedAt": "2026-10-24T22:30:57.904711Z",
+        "contentRevision": "1.13-card-practice-concepts-draft",
+        "format": "SecurityLearning.EditorialLearningBundle",
+        "counts": {
+          "LearningObjective": 92,
+          "ContentBlock": 264,
+          "Question": 208,
+          "Flashcard": 128,
+          "PracticalExercise": 42,
           "Lesson": 24,
-          "TechnicalReference": 50
+          "TechnicalReference": 71
         },
-        "identityUse": "EDITORIAL_IDS_NOT_CANONICAL_IDS"
+        "snapshotFile": "source.snapshot.v13.json",
+        "entitiesSha256": "8aaff1d2d26b8f6bcc6149296a51fb7cbe329733e45321e0f25bcfa52567fbde",
+        "reconciliationFile": "source.reconciliation.json",
+        "scope": "SELECTED_ENTITIES_ONLY"
       },
       "freshness": {
-        "status": "SYNC_REVIEW_REQUIRED",
+        "status": "SELECTED_ENTITIES_MATCH_AT_CAPTURE",
         "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
-        "missingLatestQuestionIdsByExactPromptComparison": [
-          "editorial:question:a8934811-5e5a-5f41-abbb-219db2fa07b9"
-        ],
+        "missingLatestQuestionIdsByExactPromptComparison": [],
         "assetLinkComparisons": {
           "objectives": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
@@ -3342,18 +3336,14 @@
           },
           "questions": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
-            "latestMinusRepositoryCount": 1,
-            "missingLatestIds": [
-              "editorial:question:a8934811-5e5a-5f41-abbb-219db2fa07b9"
-            ],
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
             "repositoryIdsAbsentFromLatest": []
           },
           "cards": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
-            "latestMinusRepositoryCount": 1,
-            "missingLatestIds": [
-              "editorial:flashcard:30940483-e017-5ca0-b78e-4f9a497d28e7"
-            ],
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
             "repositoryIdsAbsentFromLatest": []
           },
           "exercises": {
@@ -3365,10 +3355,11 @@
         },
         "unmatchedRepositoryQuestionPrompts": [],
         "snapshotComparison": {
-          "snapshotFile": "source.snapshot.json",
+          "snapshotFile": "source.snapshot.v13.json",
           "available": true,
-          "capturedEntries": 43,
+          "capturedEntries": 48,
           "unchangedIds": [
+            "editorial:lesson:656c4855-d999-5e8c-8946-ae668c53e518",
             "editorial:objective:793373aa-4424-5513-80e3-72625922a113",
             "editorial:objective:a941444a-2c25-5c97-b016-c8f0ce77a4b5",
             "editorial:objective:76725e37-be3d-517a-8525-be58241d1d40",
@@ -3389,6 +3380,8 @@
             "editorial:block:fe2e62fc-448e-5c0b-817c-f7f96212204a",
             "editorial:block:34a96851-31e0-52f8-b676-5fd4770c0338",
             "editorial:block:93cd7e41-d5e0-53de-a199-02ac78d47746",
+            "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e",
+            "editorial:block:696c4ad7-ba2e-5301-a2e8-c9ee31b9a409",
             "editorial:question:4f497f80-dbb5-55f8-b858-4a71a24ae9ba",
             "editorial:question:c8ccd836-7db4-5432-afb2-18d0bd73e239",
             "editorial:question:50eee7b8-8bbd-5dda-ae02-c4fff95b0f64",
@@ -3399,22 +3392,23 @@
             "editorial:question:62731fd5-1c71-55ac-87b0-772ce46890af",
             "editorial:question:076b2896-6d2a-5d96-817d-3f52c8c00e46",
             "editorial:question:fef95a18-f044-5d9b-acab-355cbddfc39d",
+            "editorial:question:a8934811-5e5a-5f41-abbb-219db2fa07b9",
             "editorial:flashcard:2c5526bf-1854-5808-938d-5764955519bf",
             "editorial:flashcard:3759b93c-410d-5272-8e1a-96fcb7523e06",
             "editorial:flashcard:a50699a7-b647-5041-be98-ce03886c94c8",
             "editorial:flashcard:643b64a8-0d2a-5988-a080-9cf90bc20d1f",
             "editorial:flashcard:c3b75498-74ee-5075-9e12-662413bba8aa",
             "editorial:flashcard:2b6ad4f8-d001-500e-afbc-9e786d137f47",
+            "editorial:flashcard:30940483-e017-5ca0-b78e-4f9a497d28e7",
             "editorial:practice:02fdf17f-991d-5864-831d-599c2c95d8da",
             "editorial:practice:8ff6cdbc-9b60-51c1-b2a2-3d06350bda97",
             "editorial:reference:ca2fdedf-7c77-5b65-aa81-c52576ef550c",
             "editorial:reference:a09d9d8c-8a08-5cd9-9c08-cd3db9099d85",
+            "editorial:reference:2d30d2ba-4f41-55b1-9314-889bad3306d0",
             "editorial:reference:31569770-2a0b-5451-979c-cff35668adc8",
             "editorial:reference:e3bd2c60-51b2-5020-8ad8-a95aa599bda0"
           ],
-          "changedIds": [
-            "editorial:lesson:656c4855-d999-5e8c-8946-ae668c53e518"
-          ],
+          "changedIds": [],
           "absentFromLatestIds": [],
           "limits": []
         },
@@ -3683,7 +3677,7 @@
   "limits": [
     "Module existence is not a completed, current, approved textbook or full exam coverage",
     "Full 24-lesson handbook and seven tracks are not exhausted by this 17-candidate index",
-    "C12/C13 additions linked to current snapshots. Old script, receipt, diagram and scope preserved. C12 new scoped file reads executed; C13 no network execution. Other four integrated-case module additions and C02/C03 wording review remain open. Separate version13 concept annotation collections are not imported",
+    "C14/C15 additions linked to current snapshots and existing shared case. Old files and scoped receipts preserved; no new runtime executions. C02/C03 integrated-case additions and preserved wording review remain open. Separate version13 concept annotations are not imported",
     "Runtime exercise results are per-module scoped records, not one product test suite"
   ],
   "rightsStatus": "UNKNOWN",
@@ -3698,19 +3692,21 @@
       "includedInCandidateModuleCounts": false,
       "moduleAdditionsSynchronized": [
         "C10",
-        "C11"
+        "C11",
+        "C14",
+        "C15"
       ],
       "moduleAdditionsPending": [
         "C02",
-        "C03",
-        "C14",
-        "C15"
+        "C03"
       ],
       "runtimeChecks": 24,
       "officialMappingApprovals": 0,
       "canonicalWrites": 0,
       "publicationDecision": "HOLD",
-      "publishable": false
+      "publishable": false,
+      "newRuntimeExecutions": 0,
+      "runtimeChecksMeaning": "EXISTING_PR68_RECEIPT_NOT_RERUN_OR_RECOUNTED"
     }
   ],
   "knownIntegrityFindings": {
@@ -3732,6 +3728,17 @@
       "includedInThisBranch": false,
       "merged": false,
       "reportedResult": "PASS_ON_SEPARATE_17_MODULE_700_ASSET_BRANCH_NOT_THIS_803_ASSET_INPUT"
-    }
+    },
+    "currentInspectionFile": "CONTENT_SYNC_INTEGRATION_INTEGRITY.json"
+  },
+  "integrationSources": {
+    "basePr": 71,
+    "baseHead": "09d5803be3425f20bcf869e67e4ab6f95b116c19",
+    "importedPr": 72,
+    "importedHead": "bd24aeca9e41fc80b4c7fc9fd63941803c698872",
+    "importedSourceBasePr": 68,
+    "moduleManuscriptsByteIdenticalToPr72": true,
+    "priorBranchUpdates": false,
+    "manifest": "evidence/pr71-pr72-content-integration.json"
   }
 }

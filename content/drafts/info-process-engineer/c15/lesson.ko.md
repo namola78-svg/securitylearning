@@ -329,3 +329,56 @@ C14는 설계 DETAIL, C15는 입력데이터 검증 및 표현 LEAF의 미승인
 | [SEC-OWASP-ERROR](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html) | Introduction; Objective; Proposition | 제한된 기술 참고 / 공식 매핑 승인 아님 |
 
 단원·내용 블록·문제·카드·실습별 원본 편집 ID·snapshot 포인터·해시는 [module.json](module.json)과 [source.snapshot.json](source.snapshot.json)에 연결했다. 학습목표 연결은 AI 편집 제안이다.
+
+
+---
+
+<a id="source-sync-v13"></a>
+## 추가 원고: 공유 자료 열람 사례
+
+기존 본문과 과거 실행 표현은 이전 집필 회차 기록으로 보존한다. 아래 내용은 통합 교재 version 13의 기존 추가 원고다. [공유 사례](../document-read-case/lesson.ko.md)의 코드·입력·실행 기록을 참조하며 이 모듈에서 다시 저장하거나 실행 수를 중복 합산하지 않는다.
+
+공유 사례의 수강·배정 조건은 자체 가상 교육 계약이다. 실제 인증·HTTP·운영 DB·저장소 직접 접근·캐시·동시 철회 원자성은 미검증이다. 입력 검증·대상별 인가·질의 매개변수화·출력 인코딩은 별도 통제다.
+
+<a id="source-block-17"></a>
+### 통합 사례 4: 본문 입력에서 학습자 ID를 받지 않는다
+
+이번 입력은 이미 파싱된 Python dict이며 document_id 필드 하나만 허용한다. 숫자로 변환하거나 공백을 잘라 문법을 맞춰 주지 않는다. 학습자 ID를 추가한 dict는 BAD_INPUT으로 끝나고 권한 SQL·본문 조회가 모두 0회다. 실제 HTTP JSON 파서·본문 크기 제한을 시험한 것은 아니다.
+
+문서 ID는 길이 8인 str이고 전체가 DOC-[0-9]{4}와 일치해야 한다. 소문자 접두사·정수·뒤 개행·전각 숫자의 경계 입력을 각각 거절했다. 문법을 통과한 DOC-9999도 실제로 존재하거나 허용됐다는 뜻은 아니다.
+
+신뢰된 주체는 함수의 별도 인자로 전달된다. 테스트에서 s1을 인자로 넣은 것은 로그인이나 세션 검증의 실행 근거가 아니다. 제품에서는 그 인자가 어떤 경계에서 나온 것인지 별도로 구현·검증해야 한다.
+
+<a id="source-block-18"></a>
+### 실제 입력 경계 사례
+
+| 사례 | 입력 요약 | 응답 / 권한·본문 호출 |
+| --- | --- | --- |
+| T06 | 클라이언트 학습자 필드 끼워 넣기 | BAD_INPUT / 0·0 |
+| T07 | 객체 대신 배열 | BAD_INPUT / 0·0 |
+| T08 | 문서 ID 정수 | BAD_INPUT / 0·0 |
+| T09 | ID 대소문자 경계 | BAD_INPUT / 0·0 |
+| T10 | ID 뒤 개행 | BAD_INPUT / 0·0 |
+| T11 | 신뢰된 주체 없음 | NO_SUBJECT / 0·0 |
+| T16 | ASCII 밖 숫자 | BAD_INPUT / 0·0 |
+
+통합 교육 사례의 자체 규칙·입력·관찰값이다. 운영 정책·정식 온톨로지 승인이 아니다.
+
+### 추가 연습문제 Q11
+
+T06에서 입력 dict에 learner_id=s1을 추가했는데 별도 신뢰된 주체는 s2다. 어느 ID로 읽기를 계속하는가?
+
+[정답·해설·평가 기준](answers.ko.md#q11)
+
+<a id="source-card-7"></a>
+### 추가 복습 카드
+
+| 앞면 | 뒷면 |
+| --- | --- |
+| T06에서 입력 dict에 learner_id=s1을 추가했는데 별도 신뢰된 주체는 s2다. 어느 ID로 읽기를 계속하는가? | 어느 ID로도 계속하지 않는다. 추가 필드를 거절해 BAD_INPUT으로 끝나며 권한·본문 호출은 모두 0회다. |
+
+참고: [OWASP — Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — Validate Structured Data; Regular Expressions. 관련 본문만 확인했으며 가상 데이터·코드·문항은 원고의 독자 교육 자료다. 원문 본문·예제는 복제하지 않았다.
+
+현재 배점 제안: 문항 22점 + 실습 18점 = 40점. 기존 EX1·EX2와 루브릭은 보존했다. 합격선·자동 채점·학습자 evidence 쓰기는 없다.
+
+전문가·권리 확인·정식 매핑 승인·운영 공개 HOLD, publishable=false.

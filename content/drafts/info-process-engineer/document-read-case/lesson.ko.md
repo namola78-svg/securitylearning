@@ -19,8 +19,8 @@
 | CAP-C02 | C02 | 공유 원고에 보존·해당 모듈 추가 반영은 별도 |
 | CAP-C11 | C11 | C10/C11 추가 반영 |
 | CAP-C10 | C10 | C10/C11 추가 반영 |
-| CAP-C15 | C15 | 공유 원고에 보존·해당 모듈 추가 반영은 별도 |
-| CAP-C14 | C14 | 공유 원고에 보존·해당 모듈 추가 반영은 별도 |
+| CAP-C15 | C15 | C14/C15 추가 반영 |
+| CAP-C14 | C14 | C14/C15 추가 반영 |
 | CAP-C03 | C03 | 공유 원고에 보존·해당 모듈 추가 반영은 별도 |
 
 원고의 코드·표 정의를 보존하고 공개된 표·기대 결과에서 실행 입력과 검증 프로그램을 재구성했다. 원래 보지 못한 사례 파일/검증기와 같은 바이트·해시라고 주장하지 않는다. 출처의 이전 실행 기록과 이번 receipt도 구분한다.
@@ -305,3 +305,8 @@ SQLite 외래 키 지침과 OWASP의 입력·인가 분리, 기본 거절·요�
 - `CAP-OWASP-VALIDATION`: [OWASP — Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html). 관련 원칙만 참고, 권리·전문가·공개 HOLD.
 
 - `CAP-SQLITE-FK`: [SQLite — Foreign Key Support](https://www.sqlite.org/foreignkeys.html). 관련 원칙만 참고, 권리·전문가·공개 HOLD.
+
+
+## draft-2 연결 현황 — 2026-10-25
+
+C10/C11에 이어 C14/C15의 본문·추가 문항·카드를 모듈에 연결했다. C02/C03의 추가 반영은 남아 있다. 공유 원본 36개 엔티티와 caseStudy는 최신 교재 version 13에서도 동일해 초기 version 12 snapshot을 유지했다. 코드·스키마·재구성 입력·실행기·receipt·정답·루브릭은 바꾸지 않았다. 이번 신규 실행은 0회이며 이전 24개 비교를 반복 합산하지 않는다. 전문가·권리·정식 온톨로지/매핑·공개 HOLD.
