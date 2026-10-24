@@ -53,11 +53,11 @@ export const flashcards = [
 ];
 
 export const quizQuestions = [
-  { id: "q-1", conceptId: "least-privilege", prompt: "최소 권한 원칙을 가장 잘 설명한 것은 무엇인가요?", options: ["모든 사용자에게 동일한 관리자 권한을 부여한다", "업무 수행에 필요한 최소 수준의 권한만 부여한다", "권한을 한 번 부여하면 회수하지 않는다", "사용자별로 권한 검토를 생략한다"], answer: 1, explanation: "최소 권한 원칙은 업무에 필요한 범위만 권한을 부여하고 불필요한 권한을 제한합니다." },
-  { id: "q-2", conceptId: "identity-authentication", prompt: "사용자 ID를 입력하는 단계에 해당하는 것은 무엇인가요?", options: ["인가", "식별", "감사", "암호화"], answer: 1, explanation: "식별은 주체의 식별자를 제시하는 단계입니다. 인증은 그 신원을 확인합니다." },
-  { id: "q-3", conceptId: "input-validation", prompt: "신뢰할 수 없는 입력을 처리할 때 적절한 기본 조치는 무엇인가요?", options: ["형식과 허용 범위를 확인한다", "검증 없이 문자열을 질의문에 연결한다", "오류 메시지를 모두 숨기고 검증도 생략한다", "입력은 내부 사용자에게서만 온다고 가정한다"], answer: 0, explanation: "입력값은 형식과 범위를 확인하고 안전한 질의 작성 방식 등 문맥에 맞는 통제를 함께 적용합니다." },
-  { id: "q-4", conceptId: "control-purpose", prompt: "보안 통제의 효과를 확인하기 위해 구체적으로 정리할 항목은 무엇인가요?", options: ["통제 목적과 확인 방법", "개인별 학습 시간만", "관련 위험을 기록하지 않는 것", "책임자를 지정하지 않는 것"], answer: 0, explanation: "이 합성 예시에서는 통제 목적과 함께 책임, 범위, 확인 방법을 정리합니다." },
-  { id: "q-5", conceptId: "relational-data-model", prompt: "관계형 데이터 모델에서 각 행을 고유하게 식별하는 데 주로 사용하는 것은 무엇인가요?", options: ["기본 키", "화면 색상", "파일 확장자", "세션 타이머"], answer: 0, explanation: "기본 키는 테이블의 각 행을 식별하는 데 사용합니다." },
+  { id: "q-1", conceptId: "least-privilege", prompt: "최소 권한 원칙을 가장 잘 설명한 것은 무엇인가요?", options: ["모든 사용자에게 동일한 관리자 권한을 부여한다", "업무 수행에 필요한 최소 수준의 권한만 부여한다", "권한을 한 번 부여하면 회수하지 않는다", "사용자별로 권한 검토를 생략한다"] },
+  { id: "q-2", conceptId: "identity-authentication", prompt: "사용자 ID를 입력하는 단계에 해당하는 것은 무엇인가요?", options: ["인가", "식별", "감사", "암호화"] },
+  { id: "q-3", conceptId: "input-validation", prompt: "신뢰할 수 없는 입력을 처리할 때 적절한 기본 조치는 무엇인가요?", options: ["형식과 허용 범위를 확인한다", "검증 없이 문자열을 질의문에 연결한다", "오류 메시지를 모두 숨기고 검증도 생략한다", "입력은 내부 사용자에게서만 온다고 가정한다"] },
+  { id: "q-4", conceptId: "control-purpose", prompt: "보안 통제의 효과를 확인하기 위해 구체적으로 정리할 항목은 무엇인가요?", options: ["통제 목적과 확인 방법", "개인별 학습 시간만", "관련 위험을 기록하지 않는 것", "책임자를 지정하지 않는 것"] },
+  { id: "q-5", conceptId: "relational-data-model", prompt: "관계형 데이터 모델에서 각 행을 고유하게 식별하는 데 주로 사용하는 것은 무엇인가요?", options: ["기본 키", "화면 색상", "파일 확장자", "세션 타이머"] },
 ];
 
 export const exams = [

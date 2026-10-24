@@ -1,0 +1,605 @@
+name: PR CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Check out PR merge commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Synthetic ontology and DTO V1 tests
+        working-directory: .
+        run: |
+          python3 --version
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: Body, search and HTTP startup source and owned CLI readiness regression
+        run: node --test scripts/verify-body-lifecycle-source.mjs scripts/verify-next-cli-readiness.mjs scripts/verify-http-startup-probe.mjs scripts/verify-search-quiz-startup.mjs scripts/verify-body-lifecycle-evidence-regression.mjs scripts/verify-search-quiz-failure-report.mjs
+
+      - name: Vitest
+        run: npm test
+
+      - name: Production build (Webpack)
+        id: build
+        run: npm run build -- --webpack
+
+      - name: Production request body lifecycle (loopback)
+        run: node scripts/verify-demo-body-lifecycle.mjs
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production demo capacity and concurrent admission (loopback)
+        run: node scripts/verify-demo-capacity.mjs
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production Next CLI request body lifecycle (loopback)
+        run: node scripts/verify-demo-body-lifecycle.mjs --cli
+        env:
+          HTTP_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development Next CLI request body lifecycle (loopback)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/verify-demo-body-lifecycle.mjs --cli
+        env:
+          HTTP_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Verify body reports against committed source and CI identity
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/verify-body-lifecycle-evidence.mjs
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain request body and capacity evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: body-lifecycle-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/lifecycle-review/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Production response transmission lifecycle (loopback)
+        run: node scripts/verify-demo-response-lifecycle.mjs
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development response transmission lifecycle (loopback)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/verify-demo-response-lifecycle.mjs
+        env:
+          HTTP_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain response transmission lifecycle evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: response-lifecycle-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/response-lifecycle/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Production HTTP regression (loopback)
+        run: npm run test:http
+        env:
+          HTTP_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development HTTP regression (loopback)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run test:http
+        env:
+          HTTP_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain HTTP startup probe evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: http-startup-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: web/test-results/http-startup/
+          retention-days: 30
+          if-no-files-found: warn
+
+  browser:
+    name: Browser regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Check out PR merge commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Production build (Webpack)
+        id: build
+        run: npm run build -- --webpack
+
+      - name: Install Chromium for native locale recovery
+        id: chromium
+        timeout-minutes: 12
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx --no-install playwright install --with-deps chromium --only-shell
+
+      - name: Production native client response lifecycle (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs assessment-client-lifecycle
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain native client response lifecycle evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-client-lifecycle-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-client-lifecycle-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Production demo capacity feedback (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs assessment-capacity-feedback
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain demo capacity feedback evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-capacity-feedback-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-capacity-feedback-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Production locale recovery with JavaScript disabled (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:locale-browser
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development locale recovery with JavaScript disabled (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:locale-browser
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production learning UI and Axe checks (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:browser:ci
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production course and concept search (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:search-browser
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development course and concept search (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:search-browser
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production integrated search-origin recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/verify-search-quiz-recovery.mjs
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development integrated search-origin recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/verify-search-quiz-recovery.mjs
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production search route failure evidence (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/verify-search-quiz-failure-browser.mjs
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development search route failure evidence (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/verify-search-quiz-failure-browser.mjs
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain search route failure evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: search-route-failure-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: web/test-results/search-quiz-route-failure-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Production creation-response recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs creation-recovery
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development creation-response recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs creation-recovery
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production recovery guidance (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs recovery-guidance
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Development recovery guidance (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node scripts/run-browser-ci.mjs recovery-guidance
+        env:
+          BROWSER_MODE: development
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production synthetic assessment flow (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:assessment-browser
+        env:
+          BROWSER_MODE: production
+          BROWSER_SUITE: assessment
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production synthetic assessment error recovery (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:assessment-recovery
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production synthetic assessment multi-tab ownership (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:assessment-tabs
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production synthetic result history (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:assessment-history
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production synthetic result review (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:assessment-review
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production synthetic answer check (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:assessment-answer-check
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Production synthetic exam restoration (loopback)
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:assessment-resume
+        env:
+          BROWSER_MODE: production
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+
+      - name: Retain synthetic exam restoration evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-resume-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-resume-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain synthetic answer check evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-answer-check-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-answer-check-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain synthetic result review evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-review-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-review-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain synthetic history evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-history-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-history-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain synthetic assessment tab evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-tabs-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-tabs-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain synthetic assessment recovery evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-recovery-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-recovery-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain synthetic assessment evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: assessment-browser-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/assessment-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain learning UI browser evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ui-browser-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/ui-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain locale browser evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: locale-browser-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/locale-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain course and concept search evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: learning-search-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/learning-search-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+
+      - name: Retain integrated search-origin recovery evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: search-quiz-recovery-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/search-quiz-recovery-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain creation-response recovery evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: creation-recovery-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/creation-recovery-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Retain recovery guidance evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recovery-guidance-${{ github.event.pull_request.head.sha }}
+          path: web/test-results/recovery-guidance-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+  # Keep the existing Web checks and their 15-minute budget unchanged.
+  # Separate runners prevent .next and evidence collisions between both modes.
+  flashcards:
+    name: Flashcards (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [production, development]
+    defaults:
+      run:
+        working-directory: web
+        shell: bash
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      BROWSER_MODE: ${{ matrix.mode }}
+      SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out PR merge commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Record flashcard CI provenance before dependency installation
+        id: provenance
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+          const git = (...args) => execFileSync('git', ['-C', '..', ...args], { encoding: 'utf8' }).trim();
+          const paths = execFileSync('git', ['-C', '..', 'ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+          const sourceSha256 = Object.fromEntries(paths.map(path => [path, createHash('sha256').update(readFileSync('../' + path)).digest('hex')]));
+          const output = 'test-results/flashcards-browser/' + process.env.BROWSER_MODE;
+          mkdirSync(output, { recursive: true });
+          writeFileSync(output + '/ci-context.json', JSON.stringify({
+            mode: process.env.BROWSER_MODE,
+            command: 'npm run test:flashcards-browser',
+            requestedHead: process.env.SOURCE_HEAD,
+            checkedOutCommit: git('rev-parse', 'HEAD'),
+            checkedOutTree: git('rev-parse', 'HEAD^{tree}'),
+            checkedOutParents: git('cat-file', '-p', 'HEAD').split('\n').filter(line => line.startsWith('parent ')).map(line => line.slice(7)),
+            githubSha: process.env.GITHUB_SHA,
+            runId: process.env.GITHUB_RUN_ID,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            runUrl: process.env.GITHUB_SERVER_URL + '/' + process.env.GITHUB_REPOSITORY + '/actions/runs/' + process.env.GITHUB_RUN_ID,
+            nodeVersion: process.version,
+            expectedCheckpoints: 19,
+            sourceSha256,
+            historicalBaseline: {
+              runId: '39541882308', runNumber: 60,
+              head: '3a6fe75542157f4c41c56ebcf0bbac2fec3dd550',
+              conclusion: 'success',
+              flashcardsExecuted: false,
+              note: 'Historical result only; this run supplies separate flashcard evidence.'
+            }
+          }, null, 2));
+          NODE
+
+      - name: Install locked dependencies
+        id: dependencies
+        timeout-minutes: 3
+        run: npm ci 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/npm-ci.log"
+
+      - name: Install Chromium for flashcards
+        id: chromium
+        timeout-minutes: 12
+        run: npx --no-install playwright install --with-deps chromium --only-shell 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/chromium-install.log"
+
+      - name: Production build (Webpack)
+        id: build
+        if: ${{ matrix.mode == 'production' }}
+        timeout-minutes: 5
+        run: npm run build -- --webpack 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/build.log"
+
+      - name: Flashcard, learning UI and locale browser checks
+        id: browser
+        timeout-minutes: 8
+        run: npm run test:flashcards-browser 2>&1 | tee "test-results/flashcards-browser/$BROWSER_MODE/command.log"
+
+      - name: Record outcomes and validate successful evidence
+        if: ${{ always() }}
+        env:
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+          const output = 'test-results/flashcards-browser/' + process.env.BROWSER_MODE;
+          mkdirSync(output, { recursive: true });
+          const steps = JSON.parse(process.env.STEP_OUTCOMES_JSON);
+          const failedSteps = Object.entries(steps).filter(([, step]) => ['failure', 'cancelled'].includes(step.outcome)).map(([id, step]) => ({ id, outcome: step.outcome }));
+          let results = null;
+          try { results = JSON.parse(readFileSync(output + '/results.json', 'utf8')); } catch (error) {
+            writeFileSync(output + '/missing-results.txt', 'Runner results unavailable: ' + error.message + '\nSee step outcomes, command/install/build logs and GitHub job logs.\n');
+          }
+          let evidenceValidationError = null;
+          try {
+            if (steps.browser?.outcome === 'success') {
+              assert.equal(results?.passed, true, 'successful browser step must produce passing runner evidence');
+              assert.ok(results.browserVersion, 'browser version must be recorded');
+              assert.equal(results.checks.length, 19, 'all existing P1 checkpoints must run');
+            }
+          } catch (error) {
+            evidenceValidationError = error.stack ?? error.message;
+            console.error(evidenceValidationError);
+            process.exitCode = 1;
+          }
+          writeFileSync(output + '/ci-outcomes.json', JSON.stringify({
+            steps, failedSteps, evidenceValidationError,
+            failureCause: results?.error ?? evidenceValidationError ?? (failedSteps.length ? 'See failed step logs: ' + failedSteps.map(step => step.id).join(', ') : results ? null : 'Browser runner did not produce results'),
+            browserVersion: results?.browserVersion ?? null,
+            checks: results?.checks ?? []
+          }, null, 2));
+          NODE
+
+      - name: Retain flashcard browser evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: flashcards-browser-${{ matrix.mode }}-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: web/test-results/flashcards-browser/${{ matrix.mode }}/
+          retention-days: 30
+          if-no-files-found: error

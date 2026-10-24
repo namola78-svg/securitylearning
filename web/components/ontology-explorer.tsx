@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ConceptLabel } from "@/components/concept-label";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { getCourse } from "@/lib/data";
 import type { CanonicalUiData } from "@/lib/canonical/adapter";
+import type { UiLocale } from "@/lib/locale";
 
 const relationNames: Record<string, string> = {
   broader: "상위 개념",
@@ -24,7 +26,7 @@ const nodePositions = [
 ];
 const center = { x: 400, y: 250 };
 
-export function OntologyExplorer({ data }: { data: CanonicalUiData }) {
+export function OntologyExplorer({ data, uiLocale = "ko" }: { data: CanonicalUiData; uiLocale?: UiLocale }) {
   const [selected, setSelected] = useState("least-privilege");
   const concept = data.concepts.find((item) => item.routeId === selected);
   if (!concept) return <section className="ontology-notice" role="alert"><strong>개념을 표시할 수 없습니다.</strong><p>선택한 개념이 검증된 DEMO 데이터에 없습니다.</p></section>;
@@ -48,7 +50,7 @@ export function OntologyExplorer({ data }: { data: CanonicalUiData }) {
     </section>
     <div className="ontology-layout">
       <Card className="graph-card">
-        <div className="graph-heading"><div><p className="eyebrow">개념 지도 · DEMO</p><h2>{concept.title}</h2></div><div className="graph-key" aria-label="관계 범례"><span><i className="key-dot"/>개념 노드</span><span><i className="key-arrow"/>저장된 방향</span><span><i className="key-line"/>합성 관계 힌트</span></div></div>
+        <div className="graph-heading"><div><p className="eyebrow">개념 지도 · DEMO</p><h2><ConceptLabel label={concept.label} uiLocale={uiLocale}/></h2></div><div className="graph-key" aria-label="관계 범례"><span><i className="key-dot"/>개념 노드</span><span><i className="key-arrow"/>저장된 방향</span><span><i className="key-line"/>합성 관계 힌트</span></div></div>
         <div className="graph-canvas" role="group" aria-label={`${concept.title} 중심의 합성 개념 관계 지도`}>
           <svg className="graph-lines" viewBox="0 0 800 500" role="img" aria-label="관계 화살표는 계약에 저장된 주체에서 객체 방향을 나타냅니다.">
             <defs><marker id="relation-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>

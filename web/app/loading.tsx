@@ -1,1 +1,0 @@
-export default function Loading() { return <div className="page-wrap" aria-live="polite"><p className="eyebrow">LOADING</p><h1>학습 자료를 불러오고 있어요</h1><div className="skeleton-line"/><div className="skeleton-line short"/></div>; }
