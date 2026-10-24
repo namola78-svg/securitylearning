@@ -51,8 +51,8 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 | 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·관찰 | 메타데이터·출처 |
 | --- | --- | --- | --- | --- | --- |
-| C10 관계형 데이터 모델 | [읽기](drafts/info-process-engineer/c10/lesson.ko.md) | [6문항·1실습](drafts/info-process-engineer/c10/practice.ko.json) | [답안](drafts/info-process-engineer/c10/answers.ko.md) | [Python 집합](drafts/info-process-engineer/c10/relation_example.py) · [현재 관찰](drafts/info-process-engineer/c10/execution.receipt.json) | [정보](drafts/info-process-engineer/c10/module.json) · [출처](drafts/info-process-engineer/c10/source.snapshot.json) · [검토](drafts/info-process-engineer/c10/AUTHORING_REVIEW.md) |
-| C11 데이터 모델링 | [읽기](drafts/info-process-engineer/c11/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c11/practice.ko.json) | [답안](drafts/info-process-engineer/c11/answers.ko.md) | [SQLite 조각](drafts/info-process-engineer/c11/schema.fragment.sql) · [표본](drafts/info-process-engineer/c11/sample-data.json) · [실행기](drafts/info-process-engineer/c11/verify_worked_examples.py) · [현재 관찰](drafts/info-process-engineer/c11/execution.receipt.json) | [정보](drafts/info-process-engineer/c11/module.json) · [출처](drafts/info-process-engineer/c11/source.snapshot.json) · [검토](drafts/info-process-engineer/c11/AUTHORING_REVIEW.md) |
+| C10 관계형 데이터 모델 | [읽기](drafts/info-process-engineer/c10/lesson.ko.md) | [15문항·3실습](drafts/info-process-engineer/c10/practice.ko.json) | [답안](drafts/info-process-engineer/c10/answers.ko.md) | [Python 집합](drafts/info-process-engineer/c10/relation_example.py) · [현재 관찰](drafts/info-process-engineer/c10/execution.receipt.json) | [정보](drafts/info-process-engineer/c10/module.json) · [초기 출처](drafts/info-process-engineer/c10/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c10/source.snapshot.v12.json) · [검토](drafts/info-process-engineer/c10/AUTHORING_REVIEW.md) |
+| C11 데이터 모델링 | [읽기](drafts/info-process-engineer/c11/lesson.ko.md) | [11문항·2실습](drafts/info-process-engineer/c11/practice.ko.json) | [답안](drafts/info-process-engineer/c11/answers.ko.md) | [SQLite 조각](drafts/info-process-engineer/c11/schema.fragment.sql) · [표본](drafts/info-process-engineer/c11/sample-data.json) · [실행기](drafts/info-process-engineer/c11/verify_worked_examples.py) · [현재 관찰](drafts/info-process-engineer/c11/execution.receipt.json) | [정보](drafts/info-process-engineer/c11/module.json) · [초기 출처](drafts/info-process-engineer/c11/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c11/source.snapshot.v12.json) · [검토](drafts/info-process-engineer/c11/AUTHORING_REVIEW.md) |
 
 [관계 모델·모델링 묶음의 재사용·검토 기록](RELATIONAL_MODELING_AUTHORING_REVIEW.md)
 
@@ -116,3 +116,12 @@ C01은 현행의 관찰 근거·가설·목표 요구를 나누어 기록하는 
 [보존·추가·산술 검증 범위](QUERY_SOURCE_SYNC_REVIEW.md). C09-A는 11문항·6카드·2실습, C09-B는 10문항·6카드·2실습이다. 기존 원고·계획·SQL·출처·관찰 대장을 보존하고 중첩 루프·포함 집계·합성 반복 자료를 추가했다.
 
 [합성 수치](drafts/info-process-engineer/c09-b/synthetic-nodes.json) · [산술 실행기](drafts/info-process-engineer/c09-b/verify_synthetic_query.py) · [현재 산술 결과](drafts/info-process-engineer/c09-b/execution.receipt.json) · [빈 실측 대장](drafts/info-process-engineer/c09-b/comparison-observations.json) · [검증 범위](drafts/info-process-engineer/c09-b/verification.scope.json). 13개 PASS는 합성 산술이며 실제 DB·계획·성능 개선 검증이 아니다. 모든 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.
+
+
+## C10·C11 원고 추가 반영 — draft-2
+
+[보존·추가·실행 범위 검토](RELATIONAL_SOURCE_SYNC_REVIEW.md). C10은 15문항·9카드·3실습·5목표, C11은 11문항·7카드·2실습·6목표다. 기존 집합·정규화 예제와 실행 결과를 보존하고 집합/SQL의 중복·NULL·결합 비교를 추가했다.
+
+[비교 SQL](drafts/info-process-engineer/c10/relation-comparison.sql) · [새 실행 결과](drafts/info-process-engineer/c10/relation-sql.receipt.json). 집합 8개·SQLite SELECT 12개의 비교가 통과했다. PostgreSQL 실행 결과가 아니다.
+
+[공유 자료 열람 사례](drafts/info-process-engineer/document-read-case/lesson.ko.md) · [실습 1개](drafts/info-process-engineer/document-read-case/practice.ko.json) · [정답·해설](drafts/info-process-engineer/document-read-case/answers.ko.md) · [메타데이터](drafts/info-process-engineer/document-read-case/metadata.json) · [현재 실행 결과](drafts/info-process-engineer/document-read-case/execution.receipt.json). 요청 18회·제약 거절 6건을 별도 메모리 DB에서 확인했다. 이 공유 실습은 17모듈 합계와 중복 집계하지 않는다. C02/C03/C14/C15의 추가 반영, 인증·HTTP·동시 철회·운영 DB 검증은 남아 있다. 모든 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.

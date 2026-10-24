@@ -1,0 +1,635 @@
+{
+  "format": "securitylearning.editorial-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASS",
+  "executedAt": "2026-10-25T07:23:27.579191+09:00",
+  "timeZone": "Asia/Seoul",
+  "pythonVersion": "3.12.14",
+  "sqliteVersion": "3.53.1",
+  "scope": "EIGHT_EXPLICIT_SET_CASES_AND_TWELVE_SQLITE_MEMORY_SELECTS",
+  "sourceAtCapture": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "12",
+    "modifiedAt": "2026-10-24T22:17:36.436187Z",
+    "contentRevision": "1.12-all-question-classification-draft",
+    "format": "SecurityLearning.EditorialLearningBundle"
+  },
+  "setCheckCount": 8,
+  "sqliteStatementCount": 12,
+  "checkCount": 20,
+  "records": [
+    {
+      "id": "S1",
+      "engine": "PYTHON_SET",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "id": "S2",
+      "engine": "PYTHON_SET",
+      "actual": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "id": "S3",
+      "engine": "PYTHON_SET",
+      "actual": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "expected": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S4",
+      "engine": "PYTHON_SET",
+      "actual": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s2",
+          "A"
+        ]
+      ],
+      "expected": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s2",
+          "A"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S5",
+      "engine": "PYTHON_SET",
+      "actual": [
+        [
+          "s1",
+          "A",
+          "active"
+        ],
+        [
+          "s1",
+          "A",
+          "cancelled"
+        ],
+        [
+          "s1",
+          "B",
+          "active"
+        ],
+        [
+          "s1",
+          "B",
+          "cancelled"
+        ],
+        [
+          "s2",
+          "A",
+          "active"
+        ],
+        [
+          "s2",
+          "A",
+          "cancelled"
+        ],
+        [
+          "s3",
+          "B",
+          "active"
+        ],
+        [
+          "s3",
+          "B",
+          "cancelled"
+        ]
+      ],
+      "expected": [
+        [
+          "s1",
+          "A",
+          "active"
+        ],
+        [
+          "s1",
+          "A",
+          "cancelled"
+        ],
+        [
+          "s1",
+          "B",
+          "active"
+        ],
+        [
+          "s1",
+          "B",
+          "cancelled"
+        ],
+        [
+          "s2",
+          "A",
+          "active"
+        ],
+        [
+          "s2",
+          "A",
+          "cancelled"
+        ],
+        [
+          "s3",
+          "B",
+          "active"
+        ],
+        [
+          "s3",
+          "B",
+          "cancelled"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S6",
+      "engine": "PYTHON_SET",
+      "actual": [
+        [
+          "s1",
+          "A",
+          "DB"
+        ],
+        [
+          "s1",
+          "B",
+          "NET"
+        ],
+        [
+          "s2",
+          "A",
+          "DB"
+        ],
+        [
+          "s3",
+          "B",
+          "NET"
+        ]
+      ],
+      "expected": [
+        [
+          "s1",
+          "A",
+          "DB"
+        ],
+        [
+          "s1",
+          "B",
+          "NET"
+        ],
+        [
+          "s2",
+          "A",
+          "DB"
+        ],
+        [
+          "s3",
+          "B",
+          "NET"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "S7",
+      "engine": "PYTHON_SET",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "S8",
+      "engine": "PYTHON_SET",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "Q1",
+      "engine": "SQLITE",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B')) SELECT course FROM r ORDER BY course;",
+      "actual": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "expected": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q2",
+      "engine": "SQLITE",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B')) SELECT DISTINCT course FROM r ORDER BY course;",
+      "actual": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "expected": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q3",
+      "engine": "SQLITE",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B'),('s2','A')) SELECT student,course FROM r ORDER BY student,course;",
+      "actual": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s1",
+          "B"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s3",
+          "B"
+        ]
+      ],
+      "expected": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s1",
+          "B"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s3",
+          "B"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q4",
+      "engine": "SQLITE",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B'),('s2','A')) SELECT DISTINCT student,course FROM r ORDER BY student,course;",
+      "actual": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s1",
+          "B"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s3",
+          "B"
+        ]
+      ],
+      "expected": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s1",
+          "B"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s3",
+          "B"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q5",
+      "engine": "SQLITE",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B')), c(course,title) AS (VALUES ('A','DB'),('A','DB2'),('B','NET')) SELECT r.student,r.course,c.title FROM r JOIN c ON r.course=c.course ORDER BY r.student,r.course,c.title;",
+      "actual": [
+        [
+          "s1",
+          "A",
+          "DB"
+        ],
+        [
+          "s1",
+          "A",
+          "DB2"
+        ],
+        [
+          "s1",
+          "B",
+          "NET"
+        ],
+        [
+          "s2",
+          "A",
+          "DB"
+        ],
+        [
+          "s2",
+          "A",
+          "DB2"
+        ],
+        [
+          "s3",
+          "B",
+          "NET"
+        ]
+      ],
+      "expected": [
+        [
+          "s1",
+          "A",
+          "DB"
+        ],
+        [
+          "s1",
+          "A",
+          "DB2"
+        ],
+        [
+          "s1",
+          "B",
+          "NET"
+        ],
+        [
+          "s2",
+          "A",
+          "DB"
+        ],
+        [
+          "s2",
+          "A",
+          "DB2"
+        ],
+        [
+          "s3",
+          "B",
+          "NET"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q6",
+      "engine": "SQLITE",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B')), c(course,title) AS (VALUES ('A','DB'),('A','DB2'),('B','NET')) SELECT DISTINCT r.student,r.course FROM r JOIN c ON r.course=c.course ORDER BY r.student,r.course;",
+      "actual": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s1",
+          "B"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s3",
+          "B"
+        ]
+      ],
+      "expected": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s1",
+          "B"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s3",
+          "B"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q7",
+      "engine": "SQLITE",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT student FROM g WHERE score = NULL ORDER BY student;",
+      "actual": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "id": "Q8",
+      "engine": "SQLITE",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT student FROM g WHERE score IS NULL ORDER BY student;",
+      "actual": [
+        [
+          "s2"
+        ],
+        [
+          "s4"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s4"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q9",
+      "engine": "SQLITE",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT student FROM g WHERE NOT(score = 90) ORDER BY student;",
+      "actual": [
+        [
+          "s3"
+        ]
+      ],
+      "expected": [
+        [
+          "s3"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q10",
+      "engine": "SQLITE",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT student FROM g WHERE score = 90 OR NOT(score = 90) ORDER BY student;",
+      "actual": [
+        [
+          "s1"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q11",
+      "engine": "SQLITE",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT DISTINCT score FROM g ORDER BY CASE WHEN score IS NULL THEN 0 ELSE 1 END,score;",
+      "actual": [
+        [
+          null
+        ],
+        [
+          0
+        ],
+        [
+          90
+        ]
+      ],
+      "expected": [
+        [
+          null
+        ],
+        [
+          0
+        ],
+        [
+          90
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q12",
+      "engine": "SQLITE",
+      "sql": "SELECT NULL = NULL, NULL IS NULL, NOT(NULL = 90), (NULL = 90) OR NOT(NULL = 90);",
+      "actual": [
+        [
+          null,
+          1,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          null,
+          1,
+          null,
+          null
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "filesSha256": {
+    "relation-sql-cases.json": "4ce86dac3de9a762952cd7e61e8ae52cd096c07ecbe0a5e4287839c10ae59e9c",
+    "relation-comparison.sql": "1ac0eb34e1288017340fd48372124c4c9eb0c84fce7a162e528470ca88a153c7",
+    "verify_relation_cases.py": "5463319816d5bfea58611410693e88b2663484b16a8a6c17a2ed7868c7fee18f"
+  },
+  "sourceHistoricalPassedFlagsReused": false,
+  "previousExamplesRerun": false,
+  "postgresqlExecuted": false,
+  "productionDataUsed": false,
+  "persistentDatabaseCreated": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Explicit finite examples, not a general proof of relational theory or all DBMS behavior",
+    "Set display sorting is presentation only, not relation ordering",
+    "S7/S8 repository counterexample inputs are explicit; original unseen harness identity is not claimed",
+    "SQLite NULL/boolean representations are not PostgreSQL output; PostgreSQL was not executed"
+  ]
+}

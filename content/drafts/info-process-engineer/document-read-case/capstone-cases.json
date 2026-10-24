@@ -1,0 +1,395 @@
+{
+  "format": "securitylearning.editorial-capstone-cases",
+  "formatRevision": 1,
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "12",
+    "modifiedAt": "2026-10-24T22:17:36.436187Z",
+    "contentRevision": "1.12-all-question-classification-draft",
+    "format": "SecurityLearning.EditorialLearningBundle"
+  },
+  "dataKind": "SYNTHETIC_ONLY",
+  "reconstruction": "Repository harness and explicit inputs reconstructed from source tables and expected results; original unseen case bytes/hashes are not claimed identical",
+  "sourceRequestTableEntityId": "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b",
+  "sourceReceiptEntityId": "editorial:block:68a9e794-1ef6-5caf-9e11-619c536f88c6",
+  "requests": [
+    {
+      "id": "T01",
+      "payload": {
+        "document_id": "DOC-0001"
+      },
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": true,
+          "code": "OK",
+          "body": "LESSON_ONE_SENTINEL"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 1
+      }
+    },
+    {
+      "id": "T02",
+      "payload": {
+        "document_id": "DOC-0001"
+      },
+      "trustedLearner": "s2",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T03",
+      "payload": {
+        "document_id": "DOC-0002"
+      },
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T04",
+      "payload": {
+        "document_id": "DOC-0002"
+      },
+      "trustedLearner": "s2",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T05",
+      "payload": {
+        "document_id": "DOC-9999"
+      },
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T06",
+      "payload": {
+        "document_id": "DOC-0001",
+        "learner_id": "s1"
+      },
+      "trustedLearner": "s2",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T07",
+      "payload": [],
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T08",
+      "payload": {
+        "document_id": 123
+      },
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T09",
+      "payload": {
+        "document_id": "doc-0001"
+      },
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T10",
+      "payload": {
+        "document_id": "DOC-0001\n"
+      },
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T11",
+      "payload": {
+        "document_id": "DOC-0001"
+      },
+      "trustedLearner": null,
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NO_SUBJECT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T12",
+      "payload": {
+        "document_id": "DOC-0001"
+      },
+      "trustedLearner": "s1",
+      "fault": "permission_error",
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "SERVICE_ERROR"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T13",
+      "payload": {
+        "document_id": "DOC-0001"
+      },
+      "trustedLearner": "s1",
+      "fault": "body_error",
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "SERVICE_ERROR"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 1
+      }
+    },
+    {
+      "id": "T14",
+      "payload": {
+        "document_id": "DOC-0001"
+      },
+      "trustedLearner": "s1",
+      "fault": "body_none",
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "SERVICE_ERROR"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 1
+      }
+    },
+    {
+      "id": "T15",
+      "payload": {
+        "document_id": "DOC-0001"
+      },
+      "trustedLearner": "s1' OR '1'='1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T16",
+      "payload": {
+        "document_id": "DOC-０００１"
+      },
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      }
+    },
+    {
+      "id": "T17/1",
+      "payload": {
+        "document_id": "DOC-0001"
+      },
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": false,
+      "expected": {
+        "result": {
+          "ok": true,
+          "code": "OK",
+          "body": "LESSON_ONE_SENTINEL"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 1
+      }
+    },
+    {
+      "id": "T17/2",
+      "payload": {
+        "document_id": "DOC-0001"
+      },
+      "trustedLearner": "s1",
+      "fault": null,
+      "revokeBefore": true,
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "D01",
+      "sql": "INSERT INTO enrollment VALUES (?,?,?)",
+      "parameters": [
+        "s1",
+        "O1",
+        "ACTIVE"
+      ],
+      "expectedException": "IntegrityError"
+    },
+    {
+      "id": "D02",
+      "sql": "INSERT INTO document_grant VALUES (?,?,?)",
+      "parameters": [
+        "s1",
+        "DOC-0001",
+        1
+      ],
+      "expectedException": "IntegrityError"
+    },
+    {
+      "id": "D03",
+      "sql": "INSERT INTO enrollment VALUES (?,?,?)",
+      "parameters": [
+        "s3",
+        "O404",
+        "ACTIVE"
+      ],
+      "expectedException": "IntegrityError"
+    },
+    {
+      "id": "D04",
+      "sql": "INSERT INTO document_grant VALUES (?,?,?)",
+      "parameters": [
+        "s3",
+        "DOC-4040",
+        1
+      ],
+      "expectedException": "IntegrityError"
+    },
+    {
+      "id": "D05",
+      "sql": "INSERT INTO enrollment VALUES (?,?,?)",
+      "parameters": [
+        "s3",
+        "O1",
+        "WAITING"
+      ],
+      "expectedException": "IntegrityError"
+    },
+    {
+      "id": "D06",
+      "sql": "INSERT INTO document_grant VALUES (?,?,?)",
+      "parameters": [
+        "s3",
+        "DOC-0001",
+        2
+      ],
+      "expectedException": "IntegrityError"
+    }
+  ],
+  "bodies": {
+    "DOC-0001": "LESSON_ONE_SENTINEL",
+    "DOC-0002": "LESSON_TWO_SENTINEL"
+  },
+  "exceptionSentinel": "EDUCATIONAL_EXCEPTION_SENTINEL",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
