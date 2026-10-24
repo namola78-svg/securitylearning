@@ -91,3 +91,117 @@ ERROR·없음은 이 원고의 표시용 결과다. ERROR는 문자열 데이터
 - [NIST DADS: list](https://xlinux.nist.gov/dads/HTML/list.html), 정의·주석 관련 본문 확인 2026-10-24. 링크된 구현·논문 전체는 확인하지 않았다.
 
 기존 원고·통합 교재의 ID·개별 권리와 고정 커밋은 [module.json](module.json), 재사용·보강·미해결 검토는 [AUTHORING_REVIEW.md](AUTHORING_REVIEW.md)를 따른다.
+
+
+---
+
+## draft-3 추가 사례 — 2026-10-25
+
+위 원문은 draft-2를 보존했다. 그 안의 시점·문항 수·총점·미실행 설명은 이전 집필 단계 기록이다. 기존 문제·실습의 내용과 루브릭은 유지하며 현재 추가분과 module.json을 함께 읽는다. 신규 코드는 기존 종이 실습 EX1을 실행했다는 증거가 아니다.
+
+이번 보강은 성공·실패의 상태 코드와 반환값·남은 내용을 함께 추적한다. 이전 표의 ERROR는 추상 오류 표현이고, 새 구현은 EMPTY·FULL·INDEX_ERROR를 구분하는 별도 교육 계약이다. None도 정상 항목이므로 값 칸만으로 실패를 판단하지 않는다.
+
+### 추가 목표 LO4
+
+위치 삭제와 값 삭제를 구분하고 엄격한 위치 계약의 실패 뒤 상태를 확인한다.
+
+<a id="source-block-5"></a>
+
+### 같은 값 두 개: 어느 위치를 지울 것인가
+
+시작 상태는 [A, B, A]다. removeAt(2)는 두 번째 A가 있는 위치 2를 제거해 [A, B]를 남긴다. 첫 번째 A를 값으로 찾는 연산과는 다르다. 뒤이어 위치 1에 X를 넣으면 [A, X, B]가 되고 B의 위치는 1에서 2로 바뀐다. 위치 번호를 항목의 영구 식별자로 사용하지 않는다.
+
+이번 TeachingList는 위치를 bool이 아닌 int로만 받고, get·removeAt은 0≤i<n, insert는 0≤i≤n에서 허용한다. 음수·너무 큰 값·True는 INDEX_ERROR이고 상태를 보존한다. 이 규칙은 교재의 엄격한 인터페이스다. 파이썬 list 자체의 음수 인덱스·삽입 범위 처리와 구분한다.
+
+원고 ID: `editorial:block:059befe0-d6c4-574b-8a12-1292b00beb3b`. 참고: 독자 교육 사례.
+
+<a id="source-block-6"></a>
+
+### 반환 상태와 내용의 단계별 대조
+
+| 순서 | 연산 | 반환 (상태, 값) | 연산 뒤 상태 |
+| --- | --- | --- | --- |
+| 1 | get(1) | ('OK', 'B') | ['A', 'B', 'A'] |
+| 2 | removeAt(2) | ('OK', 'A') | ['A', 'B'] |
+| 3 | insert(1, 'X') | ('OK', None) | ['A', 'X', 'B'] |
+| 4 | get(2) | ('OK', 'B') | ['A', 'X', 'B'] |
+| 5 | removeAt(-1) | ('INDEX_ERROR', None) | ['A', 'X', 'B'] |
+| 6 | insert(99, 'Z') | ('INDEX_ERROR', None) | ['A', 'X', 'B'] |
+| 7 | get(3) | ('INDEX_ERROR', None) | ['A', 'X', 'B'] |
+| 8 | insert(3, None) | ('OK', None) | ['A', 'X', 'B', None] |
+| 9 | get(3) | ('OK', None) | ['A', 'X', 'B', None] |
+| 10 | removeAt(3) | ('OK', None) | ['A', 'X', 'B'] |
+| 11 | insert(True, 'Z') | ('INDEX_ERROR', None) | ['A', 'X', 'B'] |
+| 12 | removeAt(0) | ('OK', 'A') | ['X', 'B'] |
+
+자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다.
+
+원고 ID: `editorial:block:086f284d-17fb-50d6-963c-5962d9add0c2`. 참고: 독자 교육 사례.
+
+<a id="source-block-7"></a>
+
+### 값 삭제와 파이썬 기본 위치 규칙을 구분한다
+
+Python list.remove(x)는 값이 x와 같은 첫 항목을 삭제한다. 따라서 [A, B, A]에서 remove(A)의 결과는 [B, A]이고, 이 사례 removeAt(2)의 [A, B]와 다르다. 이 교재의 removeAt은 내부에서 pop(index)를 사용하며 제거한 항목을 돌려준다.
+
+파이썬 기본 목록의 [-1]은 마지막 항목을 가리킨다. 또한 기본 insert의 큰 위치는 끝 삽입으로 처리될 수 있다. 이번 TeachingList는 실제 접근 전에 유효 범위를 검사해 이 동작을 거절한다. get(n)은 없던 위치라 실패하지만 insert(n, x)는 끝에 넣는 유효 연산이라는 차이도 확인한다.
+
+원고 ID: `editorial:block:02f85eaf-c118-51f9-a4cd-c773fe7d9a63`. 참고: `editorial:reference:fe7fcf8f-b807-5002-8e7d-39a53fcdd2ca`, `editorial:reference:d3e62d74-1332-5974-ad13-583f5f772877`.
+
+<a id="source-block-8"></a>
+
+### 직접 실행할 수 있는 교육용 구현
+
+```python
+class TeachingList:
+    """Explicit strict indices, distinct from Python list's native conventions."""
+    def __init__(self, values):
+        self._items = list(values)
+
+    def snapshot(self):
+        return list(self._items)
+
+    def get(self, index):
+        if type(index) is not int or not 0 <= index < len(self._items):
+            return ('INDEX_ERROR', None)
+        return ('OK', self._items[index])
+
+    def insert(self, index, value):
+        if type(index) is not int or not 0 <= index <= len(self._items):
+            return ('INDEX_ERROR', None)
+        self._items.insert(index, value)
+        return ('OK', None)
+
+    def removeAt(self, index):
+        if type(index) is not int or not 0 <= index < len(self._items):
+            return ('INDEX_ERROR', None)
+        return ('OK', self._items.pop(index))
+```
+
+- 패키지 structure_examples.py의 같은 클래스 정의다.
+- 공개 snapshot은 평탄한 값 목록의 복사본이다. 중첩 객체 복사·동시 접근·성능을 검증한 예제가 아니다.
+
+원고 ID: `editorial:block:657829dd-cf0b-5bba-9198-c3db66d61249`. 참고: `editorial:reference:d3e62d74-1332-5974-ad13-583f5f772877`.
+
+<a id="additional-cards"></a>
+
+### 추가 복습 카드
+
+| ID | 앞면 | 뒷면 |
+| --- | --- | --- |
+| FC3 | removeAt(2)와 remove(A)는 같은 연산인가? | 아니다. 하나는 위치를 선택하고 다른 하나는 값과 같은 첫 항목을 선택한다. 중복값에서 결과가 달라질 수 있다. |
+| FC4 | 길이 n에서 읽기와 삽입의 끝 경계는? | 이 교육 계약의 get·removeAt은 n 미만, insert는 n까지 허용한다. 위치는 영구 식별자가 아니다. |
+
+### 실행과 기술 원천의 경계
+
+공유 [예제 코드](../c04/structure_examples.py)·[기대 추적](../c04/trace-cases.json)·[실행기](../c04/verify_structure_examples.py)·[현재 관찰](../c04/execution.receipt.json)을 사용한다. 새 스택 12단계·큐 13단계·리스트 12단계와 기본 API 대조 4개를 한 번의 공유 실행으로 확인한다. 이 수를 각 모듈에 반복 합산하지 않는다. 현재 실행 환경과 파일 해시는 receipt에 기록하며 이전 원고 실행과 구분한다.
+
+공식 기준·기출문제는 복제하지 않았다. 정의·API 동작은 아래 기술 원천의 한정된 참고이고, 용량 2·FULL 거절·엄격한 위치 검사·상태 튜플은 독자 교육 계약이다. Python 문서 표시 판본 3.12.15와 현재 실행 Python 3.12.14를 동일 패치 판본으로 표시하지 않는다.
+
+- `editorial:reference:50e781ee-176f-5e37-9329-91d38f2c5d08` / T-NIST-4: [NIST DADS: list](https://xlinux.nist.gov/dads/HTML/list.html) — Definition and Note. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
+
+- `editorial:reference:d3e62d74-1332-5974-ad13-583f5f772877` / DS-PY-SEQUENCE: [Python 3.12 — Mutable Sequence Types](https://docs.python.org/3.12/library/stdtypes.html#mutable-sequence-types) — Mutable Sequence Types와 Common Sequence Operations의 인덱스·슬라이스 규칙. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
+
+- `editorial:reference:fe7fcf8f-b807-5002-8e7d-39a53fcdd2ca` / DS-PY-TUTORIAL: [Python 3.12 — Data Structures](https://docs.python.org/3.12/tutorial/datastructures.html) — §5.1, §5.1.1, §5.1.2. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
+
+출제기준 참조는 module.json의 programme·conceptBinding·mappingReferences에 연결했다. 이전 고정 기록의 버전·PDF 위치를 승계했으며 이번에 공식 PDF를 재판독하지 않았다. PROPOSED/UNRESOLVED를 확정 출제범위로 승격하지 않는다. 전문가·저작권·정식 온톨로지/매핑·운영 공개는 HOLD다.

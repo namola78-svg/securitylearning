@@ -1,0 +1,604 @@
+{
+  "format": "securitylearning.editorial-structure-traces",
+  "formatRevision": 1,
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "9",
+    "modifiedAt": "2026-10-24T21:36:00.294585Z",
+    "contentRevision": "1.9-cross-unit-case-draft",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "counts": {
+      "ContentBlock": 264,
+      "Flashcard": 128,
+      "LearningObjective": 92,
+      "Lesson": 24,
+      "PracticalExercise": 42,
+      "Question": 208,
+      "TechnicalReference": 71
+    }
+  },
+  "authoringKind": "SOURCE_TABLES_TRANSCRIBED_TO_EXECUTABLE_EXPECTATIONS",
+  "cases": [
+    {
+      "candidateId": "C05",
+      "caseId": "stack",
+      "className": "TeachingStack",
+      "initialState": [],
+      "sourceEntityId": "editorial:block:3d045f22-9e8e-54f4-a5a6-d9ea29e1172d",
+      "sourceTableSha256": "33e4a64f22e0f110bf7ac788a86580866ffdd431f933b9c0fe7f0e5742655f20",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "push",
+          "arguments": [
+            "A"
+          ],
+          "sourceOperation": "push('A')",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "A"
+          ]
+        },
+        {
+          "step": 2,
+          "operation": "push",
+          "arguments": [
+            "B"
+          ],
+          "sourceOperation": "push('B')",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 3,
+          "operation": "top",
+          "arguments": [],
+          "sourceOperation": "top()",
+          "expectedReturn": [
+            "OK",
+            "B"
+          ],
+          "expectedState": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 4,
+          "operation": "pop",
+          "arguments": [],
+          "sourceOperation": "pop()",
+          "expectedReturn": [
+            "OK",
+            "B"
+          ],
+          "expectedState": [
+            "A"
+          ]
+        },
+        {
+          "step": 5,
+          "operation": "push",
+          "arguments": [
+            "C"
+          ],
+          "sourceOperation": "push('C')",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "step": 6,
+          "operation": "pop",
+          "arguments": [],
+          "sourceOperation": "pop()",
+          "expectedReturn": [
+            "OK",
+            "C"
+          ],
+          "expectedState": [
+            "A"
+          ]
+        },
+        {
+          "step": 7,
+          "operation": "pop",
+          "arguments": [],
+          "sourceOperation": "pop()",
+          "expectedReturn": [
+            "OK",
+            "A"
+          ],
+          "expectedState": []
+        },
+        {
+          "step": 8,
+          "operation": "pop",
+          "arguments": [],
+          "sourceOperation": "pop()",
+          "expectedReturn": [
+            "EMPTY",
+            null
+          ],
+          "expectedState": []
+        },
+        {
+          "step": 9,
+          "operation": "top",
+          "arguments": [],
+          "sourceOperation": "top()",
+          "expectedReturn": [
+            "EMPTY",
+            null
+          ],
+          "expectedState": []
+        },
+        {
+          "step": 10,
+          "operation": "push",
+          "arguments": [
+            null
+          ],
+          "sourceOperation": "push(None)",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            null
+          ]
+        },
+        {
+          "step": 11,
+          "operation": "top",
+          "arguments": [],
+          "sourceOperation": "top()",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            null
+          ]
+        },
+        {
+          "step": 12,
+          "operation": "pop",
+          "arguments": [],
+          "sourceOperation": "pop()",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": []
+        }
+      ]
+    },
+    {
+      "candidateId": "C06",
+      "caseId": "queue",
+      "className": "TeachingQueue",
+      "initialState": [],
+      "sourceEntityId": "editorial:block:c4249ba4-dc28-59dd-a545-7eb262bf1538",
+      "sourceTableSha256": "fadc935053e161c8b51d0a4967eb486852f9b8249a0790298f1066a82da8a56b",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "enqueue",
+          "arguments": [
+            "A"
+          ],
+          "sourceOperation": "enqueue('A')",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "A"
+          ]
+        },
+        {
+          "step": 2,
+          "operation": "enqueue",
+          "arguments": [
+            "B"
+          ],
+          "sourceOperation": "enqueue('B')",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 3,
+          "operation": "enqueue",
+          "arguments": [
+            "C"
+          ],
+          "sourceOperation": "enqueue('C')",
+          "expectedReturn": [
+            "FULL",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 4,
+          "operation": "dequeue",
+          "arguments": [],
+          "sourceOperation": "dequeue()",
+          "expectedReturn": [
+            "OK",
+            "A"
+          ],
+          "expectedState": [
+            "B"
+          ]
+        },
+        {
+          "step": 5,
+          "operation": "enqueue",
+          "arguments": [
+            "C"
+          ],
+          "sourceOperation": "enqueue('C')",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "step": 6,
+          "operation": "front",
+          "arguments": [],
+          "sourceOperation": "front()",
+          "expectedReturn": [
+            "OK",
+            "B"
+          ],
+          "expectedState": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "step": 7,
+          "operation": "dequeue",
+          "arguments": [],
+          "sourceOperation": "dequeue()",
+          "expectedReturn": [
+            "OK",
+            "B"
+          ],
+          "expectedState": [
+            "C"
+          ]
+        },
+        {
+          "step": 8,
+          "operation": "dequeue",
+          "arguments": [],
+          "sourceOperation": "dequeue()",
+          "expectedReturn": [
+            "OK",
+            "C"
+          ],
+          "expectedState": []
+        },
+        {
+          "step": 9,
+          "operation": "dequeue",
+          "arguments": [],
+          "sourceOperation": "dequeue()",
+          "expectedReturn": [
+            "EMPTY",
+            null
+          ],
+          "expectedState": []
+        },
+        {
+          "step": 10,
+          "operation": "front",
+          "arguments": [],
+          "sourceOperation": "front()",
+          "expectedReturn": [
+            "EMPTY",
+            null
+          ],
+          "expectedState": []
+        },
+        {
+          "step": 11,
+          "operation": "enqueue",
+          "arguments": [
+            null
+          ],
+          "sourceOperation": "enqueue(None)",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            null
+          ]
+        },
+        {
+          "step": 12,
+          "operation": "front",
+          "arguments": [],
+          "sourceOperation": "front()",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            null
+          ]
+        },
+        {
+          "step": 13,
+          "operation": "dequeue",
+          "arguments": [],
+          "sourceOperation": "dequeue()",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": []
+        }
+      ]
+    },
+    {
+      "candidateId": "C07",
+      "caseId": "list",
+      "className": "TeachingList",
+      "initialState": [
+        "A",
+        "B",
+        "A"
+      ],
+      "sourceEntityId": "editorial:block:086f284d-17fb-50d6-963c-5962d9add0c2",
+      "sourceTableSha256": "89c42c24c2e4a7f279f28b4d0e6c685f8967064fa186c05adccf7f1a7f4e8fbe",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "get",
+          "arguments": [
+            1
+          ],
+          "sourceOperation": "get(1)",
+          "expectedReturn": [
+            "OK",
+            "B"
+          ],
+          "expectedState": [
+            "A",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "step": 2,
+          "operation": "removeAt",
+          "arguments": [
+            2
+          ],
+          "sourceOperation": "removeAt(2)",
+          "expectedReturn": [
+            "OK",
+            "A"
+          ],
+          "expectedState": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 3,
+          "operation": "insert",
+          "arguments": [
+            1,
+            "X"
+          ],
+          "sourceOperation": "insert(1, 'X')",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "X",
+            "B"
+          ]
+        },
+        {
+          "step": 4,
+          "operation": "get",
+          "arguments": [
+            2
+          ],
+          "sourceOperation": "get(2)",
+          "expectedReturn": [
+            "OK",
+            "B"
+          ],
+          "expectedState": [
+            "A",
+            "X",
+            "B"
+          ]
+        },
+        {
+          "step": 5,
+          "operation": "removeAt",
+          "arguments": [
+            -1
+          ],
+          "sourceOperation": "removeAt(-1)",
+          "expectedReturn": [
+            "INDEX_ERROR",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "X",
+            "B"
+          ]
+        },
+        {
+          "step": 6,
+          "operation": "insert",
+          "arguments": [
+            99,
+            "Z"
+          ],
+          "sourceOperation": "insert(99, 'Z')",
+          "expectedReturn": [
+            "INDEX_ERROR",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "X",
+            "B"
+          ]
+        },
+        {
+          "step": 7,
+          "operation": "get",
+          "arguments": [
+            3
+          ],
+          "sourceOperation": "get(3)",
+          "expectedReturn": [
+            "INDEX_ERROR",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "X",
+            "B"
+          ]
+        },
+        {
+          "step": 8,
+          "operation": "insert",
+          "arguments": [
+            3,
+            null
+          ],
+          "sourceOperation": "insert(3, None)",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "X",
+            "B",
+            null
+          ]
+        },
+        {
+          "step": 9,
+          "operation": "get",
+          "arguments": [
+            3
+          ],
+          "sourceOperation": "get(3)",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "X",
+            "B",
+            null
+          ]
+        },
+        {
+          "step": 10,
+          "operation": "removeAt",
+          "arguments": [
+            3
+          ],
+          "sourceOperation": "removeAt(3)",
+          "expectedReturn": [
+            "OK",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "X",
+            "B"
+          ]
+        },
+        {
+          "step": 11,
+          "operation": "insert",
+          "arguments": [
+            true,
+            "Z"
+          ],
+          "sourceOperation": "insert(True, 'Z')",
+          "expectedReturn": [
+            "INDEX_ERROR",
+            null
+          ],
+          "expectedState": [
+            "A",
+            "X",
+            "B"
+          ]
+        },
+        {
+          "step": 12,
+          "operation": "removeAt",
+          "arguments": [
+            0
+          ],
+          "sourceOperation": "removeAt(0)",
+          "expectedReturn": [
+            "OK",
+            "A"
+          ],
+          "expectedState": [
+            "X",
+            "B"
+          ]
+        }
+      ]
+    }
+  ],
+  "expectationsAreObservations": false,
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
