@@ -1,0 +1,53 @@
+{
+  "format": "securitylearning.editorial-verification-scope",
+  "formatRevision": 1,
+  "preparedOn": "2026-10-25",
+  "scope": "C08_C16_SHARED_ROUTINE_COMPARISON_DRAFT",
+  "checksPerformed": [
+    "Original manuscript preservation",
+    "Selected source JSON value/hash/pointer consistency",
+    "Exact shared SQL text equality with source code block",
+    "Plan references, expected-value transcription and no observed results",
+    "Official source record and proposed mapping preservation"
+  ],
+  "environmentCheck": {
+    "scope": "COMMAND_LOOKUP_ON_PATH_ONLY_NOT_COMPLETE_INSTALLATION_INVENTORY",
+    "tools": {
+      "postgres": "NOT_FOUND_ON_PATH",
+      "psql": "NOT_FOUND_ON_PATH",
+      "initdb": "NOT_FOUND_ON_PATH",
+      "docker": "NOT_FOUND_ON_PATH"
+    }
+  },
+  "notExecuted": [
+    "PostgreSQL parser",
+    "Database connection",
+    "CREATE PROCEDURE/FUNCTION",
+    "CALL and SELECT",
+    "Error and boundary cases",
+    "ROLLBACK and schema cleanup observation",
+    "Role and authorization tests",
+    "Trigger, retry and concurrency behavior",
+    "Query plan, body execution count and performance"
+  ],
+  "databaseExecutedInThisTask": false,
+  "postgresParserExecuted": false,
+  "transactionOutcomeObserved": false,
+  "sharedSqlFile": "routine-comparison-lab.sql",
+  "sharedSqlSha256": "6a883d90d9bdd5de8b0475f5771ec08fa7e496ec332a7d48d3fb8e93ff7a96cd",
+  "observationPlan": "observation-plan.json",
+  "observedResultCount": 0,
+  "runtimePassedCount": 0,
+  "sourceExecutionLabel": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+  "sourceLabelTreatment": "Inconsistent inherited source exercise label retained only as source provenance, not SQL execution evidence",
+  "substituteExecutionUsed": false,
+  "meaning": "No Python arithmetic or SQLite run can establish PostgreSQL execution here",
+  "productionDatabaseConnection": false,
+  "automaticExecutionConfigured": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
