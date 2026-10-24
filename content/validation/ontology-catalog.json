@@ -1,0 +1,1983 @@
+{
+  "format": "securitylearning.pinned-editorial-ontology-catalog",
+  "commit": "014315756832f43234e0d24351c703edc502cb4a",
+  "sources": [
+    {
+      "sourceId": "qnet-info-process-engineer-2026",
+      "version": "2026",
+      "reportId": 991,
+      "pages": 24,
+      "file": "qnet-info-process-engineer-2026.pdf",
+      "sha256": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+      "effectiveStartInclusive": "2026-01-01",
+      "effectiveEndInclusive": "2026-12-31",
+      "canonicalEndExclusiveProposal": "2027-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=991",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "version": "2027-2029",
+      "reportId": 1453,
+      "pages": 23,
+      "file": "qnet-info-process-engineer-2027-2029.pdf",
+      "sha256": "1fe8466be9b169a68cf87fdc27df66c931b8b84b041acab4a34b07bec1eccf4f",
+      "effectiveStartInclusive": "2027-01-01",
+      "effectiveEndInclusive": "2029-12-31",
+      "canonicalEndExclusiveProposal": "2030-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=1453",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "concepts": [
+    {
+      "candidateId": "C01",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "변경 대상 시스템의 기능·구성·운영 환경과 제약을 조사하여 현재 상태와 변경 시 고려사항을 기술하는 활동.",
+      "includedScope": [
+        "기능과 구성 파악",
+        "운영 환경·성능 제약 조사",
+        "목표 시스템 검토에 필요한 현황 정리"
+      ],
+      "excludedScope": [
+        "목표 시스템 설계 전체",
+        "성능 튜닝 자체",
+        "보안 진단 전부"
+      ],
+      "jsonPointer": "/conceptCandidates/0"
+    },
+    {
+      "candidateId": "C02",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "소프트웨어 요구사항의 명확성·일관성·검증 가능성과 개발 영향을 정해진 기준으로 살피고 문제점을 기록하는 활동.",
+      "includedScope": [
+        "요구사항 품질 검토",
+        "기준·절차에 따른 확인",
+        "개발 영향 검토"
+      ],
+      "excludedScope": [
+        "완성 소프트웨어의 동작 시험",
+        "요구 도출·협상 전부",
+        "형식 증명"
+      ],
+      "jsonPointer": "/conceptCandidates/1"
+    },
+    {
+      "candidateId": "C03",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-2",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "요구와 업무를 표현한 분석모델의 적절성·일관성과 개발 영향을 검토하고 보완 의견을 기록하는 활동.",
+      "includedScope": [
+        "모델과 요구의 대응 검토",
+        "모델의 적절성·일관성 및 개발 영향 검토",
+        "보완 의견 기록"
+      ],
+      "excludedScope": [
+        "모델 작성 활동 전체",
+        "모델링·요구사항 도구 숙련 전체",
+        "UML·모든 모델링 기법 전체",
+        "모델의 수학적 형식 검증 전체"
+      ],
+      "jsonPointer": "/conceptCandidates/2"
+    },
+    {
+      "candidateId": "C04",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "데이터를 저장·접근·갱신하는 연산과 함께 데이터 요소를 조직하는 방식.",
+      "includedScope": [
+        "구조와 연산의 관계",
+        "추상적 동작과 구현의 구분",
+        "스택·큐·리스트 등 구조의 분류"
+      ],
+      "excludedScope": [
+        "개별 언어 문법 전체",
+        "알고리즘 전체",
+        "데이터베이스 스키마 전체"
+      ],
+      "jsonPointer": "/conceptCandidates/3"
+    },
+    {
+      "candidateId": "C05",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "가장 나중에 추가한 요소를 먼저 제거하는 LIFO 규칙의 자료구조.",
+      "includedScope": [
+        "push·pop의 추상 동작",
+        "최상단 요소 접근"
+      ],
+      "excludedScope": [
+        "프로세스 호출 스택의 구체 구현 전체",
+        "FIFO 큐",
+        "스레드 안전성 자동 보장"
+      ],
+      "jsonPointer": "/conceptCandidates/4"
+    },
+    {
+      "candidateId": "C06",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "먼저 추가한 요소를 먼저 제거하는 FIFO 규칙의 자료구조.",
+      "includedScope": [
+        "추가·제거 연산",
+        "선입선출 순서"
+      ],
+      "excludedScope": [
+        "우선순위 큐의 우선순위 규칙",
+        "분산 메시지 브로커 전체",
+        "LIFO 스택"
+      ],
+      "jsonPointer": "/conceptCandidates/5"
+    },
+    {
+      "candidateId": "C07",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "요소를 순서 있는 열로 다루며 위치와 순서에 따라 접근·삽입·삭제를 정의하는 자료구조.",
+      "includedScope": [
+        "순서 있는 요소 열",
+        "배열 기반·연결 기반 구현 가능성"
+      ],
+      "excludedScope": [
+        "연결 리스트만으로 범위 한정",
+        "집합의 무순서 의미",
+        "프로그래밍 언어별 list API 전체"
+      ],
+      "jsonPointer": "/conceptCandidates/6"
+    },
+    {
+      "candidateId": "C08",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-2",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "DBMS에 정의하고 호출하여 데이터베이스 작업의 절차를 수행하는 이름 있는 루틴.",
+      "includedScope": [
+        "DBMS 내부 정의·호출",
+        "매개변수와 본문"
+      ],
+      "excludedScope": [
+        "애플리케이션의 모든 데이터 접근 코드",
+        "모든 DBMS 호출·트랜잭션 규칙 일반화"
+      ],
+      "jsonPointer": "/conceptCandidates/7"
+    },
+    {
+      "candidateId": "C09-A",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-2",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "쿼리의 실행계획 노드와 추정 비용·예상 행 수를 해석하여 처리 방식과 예상 비용 특성을 설명하는 활동.",
+      "includedScope": [
+        "계획 노드와 처리 경로 해석",
+        "추정 비용·예상 행 수의 의미 구분"
+      ],
+      "excludedScope": [
+        "추정 비용을 실제 밀리초로 취급",
+        "실제 실행 성능 측정 전체",
+        "쿼리 변경 자체와 성능 개선 보장"
+      ],
+      "jsonPointer": "/conceptCandidates/8"
+    },
+    {
+      "candidateId": "C09-B",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-2",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "정해진 데이터·환경·실행 조건에서 쿼리를 실행하여 실행 시간과 계획 노드별 실제 행 수를 관찰하고 조건과 함께 기록하는 활동.",
+      "includedScope": [
+        "실행 조건과 관찰값 기록",
+        "추정치와 실제 시간·행 수 구분",
+        "행 수와 반복 횟수 등 도구 값의 의미 확인"
+      ],
+      "excludedScope": [
+        "처리량·부하 시험 방법 전체",
+        "반복 측정의 통계 설계",
+        "추정 비용만을 실측으로 보고",
+        "측정만으로 최적화 성공 단정"
+      ],
+      "jsonPointer": "/conceptCandidates/9"
+    },
+    {
+      "candidateId": "C10",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-2",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "데이터를 정의역에서 취한 값으로 이루어진 튜플의 집합인 관계들을 통해 표현하는 데이터 모델.",
+      "includedScope": [
+        "정의역에서 취한 값",
+        "튜플과 관계의 집합적 표현"
+      ],
+      "excludedScope": [
+        "SQL 테이블과 수학적 관계의 완전 동일시",
+        "중복 행·NULL·행 순서 등 SQL 동작의 일반화",
+        "키·무결성 제약·관계 연산·정규화의 전체 이론",
+        "데이터 모델링 활동 전체"
+      ],
+      "jsonPointer": "/conceptCandidates/10"
+    },
+    {
+      "candidateId": "C11",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "업무의 데이터와 관계·제약을 식별하여 개념적 또는 논리적 표현으로 조직하고 설계를 검토하는 활동.",
+      "includedScope": [
+        "개체·관계·제약 식별",
+        "개념·논리 수준 표현",
+        "모델 품질 검토"
+      ],
+      "excludedScope": [
+        "관계형 모델 자체와의 동일시",
+        "물리 저장공간 구현 전체",
+        "정규화 한 기법만으로 한정"
+      ],
+      "jsonPointer": "/conceptCandidates/11"
+    },
+    {
+      "candidateId": "C12",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-2",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "셸 명령을 담고 있으며 셸이 그 명령을 읽어 실행하는 파일.",
+      "includedScope": [
+        "셸 명령을 담은 파일과 셸에 의한 명령 해석·실행의 관계",
+        "실행 가능한 파일의 명령 호출과 sh의 command_file 피연산자 방식의 구분"
+      ],
+      "excludedScope": [
+        "모든 스크립트 언어 또는 운영체제 전체",
+        "Bash 확장 문법을 모든 셸의 공통 규칙으로 간주",
+        "문자열·표준 입력의 모든 셸 명령 실행을 파일 기반 스크립트와 자동 동일시",
+        "모든 스크립트 파일의 실행 가능 비트를 필수로 간주"
+      ],
+      "jsonPointer": "/conceptCandidates/12"
+    },
+    {
+      "candidateId": "C13",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "개방형 시스템 간 통신 기능을 일곱 계층으로 나누고 계층 간 관계를 설명하는 개념적 참조 체계.",
+      "includedScope": [
+        "일곱 계층의 역할",
+        "서비스·인터페이스·프로토콜 구분"
+      ],
+      "excludedScope": [
+        "인터넷 프로토콜 스택과의 일대일 동일시",
+        "특정 구현의 적합성 보장",
+        "구판 네트워크 7계층이 OSI라는 자동 판정"
+      ],
+      "jsonPointer": "/conceptCandidates/13"
+    },
+    {
+      "candidateId": "C14",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "소프트웨어의 보안 요구와 위험을 분석하여 구조·구성요소·데이터 흐름의 보호 방식을 결정하고 근거를 기록하는 활동.",
+      "includedScope": [
+        "보안 요구와 설계 결정 연결",
+        "위협·위험을 고려한 설계",
+        "설계 근거 기록"
+      ],
+      "excludedScope": [
+        "보안 코딩·시험 전체",
+        "인프라 보안 설계 전체",
+        "시스템 인증·법적 적합성 보장"
+      ],
+      "jsonPointer": "/conceptCandidates/14"
+    },
+    {
+      "candidateId": "C15",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "입력 데이터를 사용하기 전에 기대한 형식·자료형과 업무 의미상의 제약을 만족하는지 확인하여 부적합 입력을 처리하는 통제.",
+      "includedScope": [
+        "구문·의미 제약 확인",
+        "허용 값·범위 규칙",
+        "부적합 입력 처리"
+      ],
+      "excludedScope": [
+        "출력 인코딩 자체",
+        "인가 판단",
+        "SQL 매개변수화 자체",
+        "입력 정제와의 자동 동일시"
+      ],
+      "jsonPointer": "/conceptCandidates/15"
+    },
+    {
+      "candidateId": "C16",
+      "canonicalConceptId": null,
+      "definitionRevision": "draft-1",
+      "definitionReviewState": "PROPOSED",
+      "definitionKo": "사용자가 DBMS에 정의하고 인자에 대한 연산 결과를 단일 값으로 반환하도록 한 함수.",
+      "includedScope": [
+        "함수 정의·인자·반환 형식",
+        "쿼리에서 함수 호출"
+      ],
+      "excludedScope": [
+        "집합·테이블 반환 함수 전체",
+        "프로시저와의 동일시",
+        "입력에 대한 출력의 불변성·무부작용 자동 보장"
+      ],
+      "jsonPointer": "/conceptCandidates/16"
+    }
+  ],
+  "mappings": [
+    {
+      "mappingCandidateId": "M01",
+      "candidateConceptRef": "C01",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어설계",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 현행 시스템 분석",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 1
+          },
+          {
+            "page": 1,
+            "row": 2
+          },
+          {
+            "page": 1,
+            "row": 3
+          },
+          {
+            "page": 1,
+            "row": 4
+          },
+          {
+            "page": 1,
+            "row": 5
+          },
+          {
+            "page": 1,
+            "row": 6
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/0"
+    },
+    {
+      "mappingCandidateId": "M02",
+      "candidateConceptRef": "C02",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어설계",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "2. 요구사항 확인",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 7
+          },
+          {
+            "page": 1,
+            "row": 8
+          },
+          {
+            "page": 1,
+            "row": 9
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/1"
+    },
+    {
+      "mappingCandidateId": "M03",
+      "candidateConceptRef": "C03",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어설계",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "3. 분석모델 확인",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 10
+          },
+          {
+            "page": 1,
+            "row": 11
+          },
+          {
+            "page": 1,
+            "row": 12
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/2"
+    },
+    {
+      "mappingCandidateId": "M04",
+      "candidateConceptRef": "C04",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "1. 자료구조",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          2,
+          3
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 2,
+            "row": 20
+          },
+          {
+            "page": 2,
+            "row": 21
+          },
+          {
+            "page": 3,
+            "row": 1
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/3"
+    },
+    {
+      "mappingCandidateId": "M05",
+      "candidateConceptRef": "C05",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "1. 자료구조",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "1. 스택",
+        "pdfPhysicalPages": [
+          2
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 2,
+            "row": 20
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/4"
+    },
+    {
+      "mappingCandidateId": "M06",
+      "candidateConceptRef": "C06",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "1. 자료구조",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "2. 큐",
+        "pdfPhysicalPages": [
+          2
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 2,
+            "row": 21
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/5"
+    },
+    {
+      "mappingCandidateId": "M07",
+      "candidateConceptRef": "C07",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "1. 자료구조",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "3. 리스트 등",
+        "pdfPhysicalPages": [
+          3
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 3,
+            "row": 1
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/6"
+    },
+    {
+      "mappingCandidateId": "M08",
+      "candidateConceptRef": "C08",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "2. 데이터 조작 프로시저작성",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": "1. 프로시저",
+        "pdfPhysicalPages": [
+          3
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 3,
+            "row": 2
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/7"
+    },
+    {
+      "mappingCandidateId": "M09",
+      "candidateConceptRef": "C09-B",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "3. 데이터 조작 프로시저최적화",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "leafRaw": "1. 쿼리(Query) 성능 측정",
+        "pdfPhysicalPages": [
+          3
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 3,
+            "row": 5
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/8"
+    },
+    {
+      "mappingCandidateId": "M10",
+      "candidateConceptRef": "C10",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "1. 관계데이터베이스 모델",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "1. 관계 데이터 모델",
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 13
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/9"
+    },
+    {
+      "mappingCandidateId": "M11",
+      "candidateConceptRef": "C11",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "1. 데이터모델링 및 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 16
+          },
+          {
+            "page": 5,
+            "row": 17
+          },
+          {
+            "page": 5,
+            "row": 18
+          },
+          {
+            "page": 5,
+            "row": 19
+          },
+          {
+            "page": 5,
+            "row": 20
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/10"
+    },
+    {
+      "mappingCandidateId": "M12",
+      "candidateConceptRef": "C12",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍언어활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "1. 운영체제 기초 활용",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "5. shell script",
+        "pdfPhysicalPages": [
+          8
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 6
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/11"
+    },
+    {
+      "mappingCandidateId": "M13",
+      "candidateConceptRef": "C13",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍언어활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "2. 네트워크 기초 활용",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": "2. 네트워크 7 계층",
+        "pdfPhysicalPages": [
+          8
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 8
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/12"
+    },
+    {
+      "mappingCandidateId": "M14",
+      "candidateConceptRef": "C14",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "정보시스템구축관리",
+        "majorRaw": "3. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          9
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 9,
+            "row": 9
+          },
+          {
+            "page": 9,
+            "row": 10
+          },
+          {
+            "page": 9,
+            "row": 11
+          },
+          {
+            "page": 9,
+            "row": 12
+          },
+          {
+            "page": 9,
+            "row": 13
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/13"
+    },
+    {
+      "mappingCandidateId": "M15",
+      "candidateConceptRef": "C15",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "정보시스템구축관리",
+        "majorRaw": "3. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "2. 입력데이터 검증 및 표현",
+        "pdfPhysicalPages": [
+          9
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 9,
+            "row": 10
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/14"
+    },
+    {
+      "mappingCandidateId": "M16",
+      "candidateConceptRef": "C16",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스구축",
+        "majorRaw": "1. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "3. 사용자 정의 함수",
+        "pdfPhysicalPages": [
+          4
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 4,
+            "row": 17
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/15"
+    },
+    {
+      "mappingCandidateId": "M17",
+      "candidateConceptRef": "C02",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어 개발",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 요구사항 확인",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 1
+          },
+          {
+            "page": 1,
+            "row": 2
+          },
+          {
+            "page": 1,
+            "row": 3
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/16"
+    },
+    {
+      "mappingCandidateId": "M18",
+      "candidateConceptRef": "C03",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어 개발",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "2. 분석모델 확인",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 4
+          },
+          {
+            "page": 1,
+            "row": 5
+          },
+          {
+            "page": 1,
+            "row": 6
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/17"
+    },
+    {
+      "mappingCandidateId": "M19",
+      "candidateConceptRef": "C04",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍 언어 활용",
+        "majorRaw": "2. 프로그래밍 언어 활용",
+        "detailRaw": "1. 기본문법 활용",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "2. 자료구조",
+        "pdfPhysicalPages": [
+          7
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 7,
+            "row": 6
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/18"
+    },
+    {
+      "mappingCandidateId": "M20",
+      "candidateConceptRef": "C10",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스 구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "관계데이터베이스 모델",
+        "detailPrintedOrdinalRaw": null,
+        "detailSiblingPosition": 1,
+        "leafRaw": "1. 관계 데이터 모델",
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 6
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/19"
+    },
+    {
+      "mappingCandidateId": "M21",
+      "candidateConceptRef": "C11",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스 구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "2. 데이터모델링 및 설계",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 9
+          },
+          {
+            "page": 5,
+            "row": 10
+          },
+          {
+            "page": 5,
+            "row": 11
+          },
+          {
+            "page": 5,
+            "row": 12
+          },
+          {
+            "page": 5,
+            "row": 13
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/20"
+    },
+    {
+      "mappingCandidateId": "M22",
+      "candidateConceptRef": "C12",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍 언어 활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "1. 운영체제 기초 활용",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "5. 쉘 스크립트",
+        "pdfPhysicalPages": [
+          7
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 7,
+            "row": 21
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/21"
+    },
+    {
+      "mappingCandidateId": "M23",
+      "candidateConceptRef": "C13",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "프로그래밍 언어 활용",
+        "majorRaw": "3. 응용 SW 기초 기술활용",
+        "detailRaw": "2. 네트워크 기초 활용",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": "2. OSI 계층형 모델",
+        "pdfPhysicalPages": [
+          8
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 2
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/22"
+    },
+    {
+      "mappingCandidateId": "M24",
+      "candidateConceptRef": "C14",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "정보시스템 구축관리",
+        "majorRaw": "2. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          8,
+          9
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 17
+          },
+          {
+            "page": 8,
+            "row": 18
+          },
+          {
+            "page": 8,
+            "row": 19
+          },
+          {
+            "page": 8,
+            "row": 20
+          },
+          {
+            "page": 9,
+            "row": 1
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/23"
+    },
+    {
+      "mappingCandidateId": "M25",
+      "candidateConceptRef": "C15",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "정보시스템 구축관리",
+        "majorRaw": "2. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "2. 입력데이터 검증 및 표현",
+        "pdfPhysicalPages": [
+          8
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 8,
+            "row": 18
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/24"
+    },
+    {
+      "mappingCandidateId": "M26",
+      "candidateConceptRef": "C16",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스 구축",
+        "majorRaw": "1. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "3. 사용자 정의 함수",
+        "pdfPhysicalPages": [
+          4
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 4,
+            "row": 10
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/25"
+    },
+    {
+      "mappingCandidateId": "M27",
+      "candidateConceptRef": "C01",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 현행 시스템 분석하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          11,
+          12
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/26"
+    },
+    {
+      "mappingCandidateId": "M28",
+      "candidateConceptRef": "C02",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "2. 요구사항 확인하기",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          12
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/27"
+    },
+    {
+      "mappingCandidateId": "M29",
+      "candidateConceptRef": "C03",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "3. 분석모델 확인하기",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          12
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/28"
+    },
+    {
+      "mappingCandidateId": "M30",
+      "candidateConceptRef": "C08",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "8. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          20
+        ],
+        "locatorScope": "PERFORMANCE_CRITERION"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/29"
+    },
+    {
+      "mappingCandidateId": "M31",
+      "candidateConceptRef": "C14",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "9. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          21
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/30"
+    },
+    {
+      "mappingCandidateId": "M32",
+      "candidateConceptRef": "C16",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "8. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          20
+        ],
+        "locatorScope": "PERFORMANCE_CRITERION"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/31"
+    },
+    {
+      "mappingCandidateId": "M33",
+      "candidateConceptRef": "C01",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "1. 현행 시스템 분석하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          10,
+          11
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/32"
+    },
+    {
+      "mappingCandidateId": "M34",
+      "candidateConceptRef": "C02",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "2. 요구사항 확인하기",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          11
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/33"
+    },
+    {
+      "mappingCandidateId": "M35",
+      "candidateConceptRef": "C03",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "3. 분석모델 확인하기",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          11
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/34"
+    },
+    {
+      "mappingCandidateId": "M36",
+      "candidateConceptRef": "C08",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "8. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": 1,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          19
+        ],
+        "locatorScope": "PERFORMANCE_CRITERION"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/35"
+    },
+    {
+      "mappingCandidateId": "M37",
+      "candidateConceptRef": "C14",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "9. 소프트웨어 개발 보안 구축",
+        "detailRaw": "1. SW개발 보안 설계하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          20
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/36"
+    },
+    {
+      "mappingCandidateId": "M38",
+      "candidateConceptRef": "C16",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "8. SQL 응용",
+        "detailRaw": "1. 절차형 SQL 작성하기",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "performanceOrdinal": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          19
+        ],
+        "locatorScope": "PERFORMANCE_CRITERION"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "publicationDecision": "HOLD",
+      "jsonPointer": "/mappingCandidates/37"
+    }
+  ],
+  "reviewItems": [
+    {
+      "reviewId": "V3-CONCEPT-C01",
+      "targetId": "C01",
+      "subjectBindingSha256": "b0868be428802981847a2287b0a18e3bd4b9ee313fcfa380459ab6af2354a0d1"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C02",
+      "targetId": "C02",
+      "subjectBindingSha256": "ee19e871a269a6db7143986264708f9abc703d62164f17bf40d13ce86238b753"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C03",
+      "targetId": "C03",
+      "subjectBindingSha256": "30bfff3f6cecb53c52be7f3439b031cd69108044f9e548600e72c037c13a82b7"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C04",
+      "targetId": "C04",
+      "subjectBindingSha256": "10e2a27104fcb424c9741b5757dad69d82d5ea6b44f25e96527827d26d9b4b2e"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C05",
+      "targetId": "C05",
+      "subjectBindingSha256": "ce710c7302468d606d255b92846dc60143f15e5aeb669547cdfe91e9295d35fa"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C06",
+      "targetId": "C06",
+      "subjectBindingSha256": "564f2ff7c4334c0c9c2e2187a780d5acb6826448b1599871d3d18fa92cfde43b"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C07",
+      "targetId": "C07",
+      "subjectBindingSha256": "a93a64065226ee8967b7d8b4d027e31567d0f20da7ddad3482535342f76753b1"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C08",
+      "targetId": "C08",
+      "subjectBindingSha256": "7e48e1d8a69abbbd22782e55268f0218ef755084283c800161a703460b322ec0"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C09-A",
+      "targetId": "C09-A",
+      "subjectBindingSha256": "935770843eb15c0fb25efb121ff63976e0b554869cf39e25e4c4a5ace4dc09b3"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C09-B",
+      "targetId": "C09-B",
+      "subjectBindingSha256": "c92d6393655b1efc48b1e91c36d6d7bae6d5c97d7c610d93d79ff8d17b28417d"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C10",
+      "targetId": "C10",
+      "subjectBindingSha256": "f6e2da9981ba2e546433deb467a30ecf1ddcd80146761b1d877aca2154020777"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C11",
+      "targetId": "C11",
+      "subjectBindingSha256": "63fb2ef70e6ce155ffda207b1776992be0b94e0021ac8edb0f74396a8ae510e1"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C12",
+      "targetId": "C12",
+      "subjectBindingSha256": "7410b60bc1496c198567fb27542ef88cab81cd729afefdcf1d323244d149d80f"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C13",
+      "targetId": "C13",
+      "subjectBindingSha256": "2a587f5baa9614b1b57a0d7037067a458e5a860fcf5c9e3fb7780d0dea93c406"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C14",
+      "targetId": "C14",
+      "subjectBindingSha256": "e305e6bc1c45cb33e1c640334c146ff5ef567e580324f02065fe516a89f1a269"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C15",
+      "targetId": "C15",
+      "subjectBindingSha256": "11a52e418e4fdb8618860603ed59206b7b7121753ae5490c6ff2f66cd5ee29ea"
+    },
+    {
+      "reviewId": "V3-CONCEPT-C16",
+      "targetId": "C16",
+      "subjectBindingSha256": "100d6475bea565887460b9072cf4ce0dcf7250987e895be91a642f5a0a9dd046"
+    },
+    {
+      "reviewId": "V3-MAPPING-M01",
+      "targetId": "M01",
+      "subjectBindingSha256": "fde017d968c7430ec6c28e306c629fd8eaea7ffbada79661315517fc01300147"
+    },
+    {
+      "reviewId": "V3-MAPPING-M02",
+      "targetId": "M02",
+      "subjectBindingSha256": "0e75fb85e02a0aaa2eaa704c8871f38a7939e94734d3f707b8067f3d43de2093"
+    },
+    {
+      "reviewId": "V3-MAPPING-M03",
+      "targetId": "M03",
+      "subjectBindingSha256": "060ca69308bfa032d003fd58e798895162a4b607a634014a4443bedd43953a8f"
+    },
+    {
+      "reviewId": "V3-MAPPING-M04",
+      "targetId": "M04",
+      "subjectBindingSha256": "ac1755e11b777bbf50a57f7690f9145520ab254311094a251e7268fdcae393af"
+    },
+    {
+      "reviewId": "V3-MAPPING-M05",
+      "targetId": "M05",
+      "subjectBindingSha256": "96e4e50496b6769f433ab3bd7e34d36426eb1ff2cdbe43101109524ce64a512f"
+    },
+    {
+      "reviewId": "V3-MAPPING-M06",
+      "targetId": "M06",
+      "subjectBindingSha256": "484fd30803dc62e683e15364390b9d69a05283ba1c1665cb3283f0c84af74f27"
+    },
+    {
+      "reviewId": "V3-MAPPING-M07",
+      "targetId": "M07",
+      "subjectBindingSha256": "dd3531dd9de76019f7a7032239aba5efe3ad4afe1bbc7f6ebb5fa50c8b8fd61e"
+    },
+    {
+      "reviewId": "V3-MAPPING-M08",
+      "targetId": "M08",
+      "subjectBindingSha256": "9c645fdff71c9119ecccc99bece6f5ad117388257740791e01ce9b994844af9f"
+    },
+    {
+      "reviewId": "V3-MAPPING-M09",
+      "targetId": "M09",
+      "subjectBindingSha256": "54eaedee3bc91b9003c78dbf093a632b92dd43cd2818e8c8a93415bceb456c1c"
+    },
+    {
+      "reviewId": "V3-MAPPING-M10",
+      "targetId": "M10",
+      "subjectBindingSha256": "0cc840a5738935044d71bd4d9eaf5239c46d54d064e40ec373ae0eaf406fd1f4"
+    },
+    {
+      "reviewId": "V3-MAPPING-M11",
+      "targetId": "M11",
+      "subjectBindingSha256": "13188f478daaf4066e41e25acfa453cc7afff2505dd8130fffc73eb939bc42c9"
+    },
+    {
+      "reviewId": "V3-MAPPING-M12",
+      "targetId": "M12",
+      "subjectBindingSha256": "7a1b0f252c998ab4b4bfc4c0f2a8cb7879f10c623ce314440b9746e6bd837ed8"
+    },
+    {
+      "reviewId": "V3-MAPPING-M13",
+      "targetId": "M13",
+      "subjectBindingSha256": "fad014b5e0d5e3958460cba90fbdfd85cb7d36f257ca3f0f9451459ffcdab55d"
+    },
+    {
+      "reviewId": "V3-MAPPING-M14",
+      "targetId": "M14",
+      "subjectBindingSha256": "0f4815cc92ce261bcb56281e56753124f2d64585e3356a2bce1870222773e23b"
+    },
+    {
+      "reviewId": "V3-MAPPING-M15",
+      "targetId": "M15",
+      "subjectBindingSha256": "572db3107800a78ef8a8cd5f15215a9d862ccc4a270a7d9dfe53f66ca1d4ec84"
+    },
+    {
+      "reviewId": "V3-MAPPING-M16",
+      "targetId": "M16",
+      "subjectBindingSha256": "145eb74b3a2541454b00eee0f17f16e7f229e7c77213aeb0e8fc5329e51fe14c"
+    },
+    {
+      "reviewId": "V3-MAPPING-M17",
+      "targetId": "M17",
+      "subjectBindingSha256": "ddf0ccc4739fb2e925f8360506759b436d091b1c173b78a5bdb91176af5ba9a1"
+    },
+    {
+      "reviewId": "V3-MAPPING-M18",
+      "targetId": "M18",
+      "subjectBindingSha256": "d20de5ab06b13dd9e8b3c3f6a09b7bc5eb14d350e1542ff6cf8b9b3f246372d9"
+    },
+    {
+      "reviewId": "V3-MAPPING-M19",
+      "targetId": "M19",
+      "subjectBindingSha256": "984233968ca6f13c58a91d2174b858fd1a6f30fcb36ea4e86abb740c9c95a448"
+    },
+    {
+      "reviewId": "V3-MAPPING-M20",
+      "targetId": "M20",
+      "subjectBindingSha256": "0696da19684afe53348cbb2f3209a5fcd297fb468a73fb53c1354bc544abe591"
+    },
+    {
+      "reviewId": "V3-MAPPING-M21",
+      "targetId": "M21",
+      "subjectBindingSha256": "f2a8ac47ac80bbce802705b8eb781b0cc4ef0cd4b4e815c873dc592c10d8a21c"
+    },
+    {
+      "reviewId": "V3-MAPPING-M22",
+      "targetId": "M22",
+      "subjectBindingSha256": "ff1cf1e0b4733a870083f1a5e9a1cb62246c5dd54514a11dbfaf9eb56ae1a671"
+    },
+    {
+      "reviewId": "V3-MAPPING-M23",
+      "targetId": "M23",
+      "subjectBindingSha256": "4bc3b8f898f1400508bbd7594891558c70280f6184a13c4baa4e3dfd804a53ea"
+    },
+    {
+      "reviewId": "V3-MAPPING-M24",
+      "targetId": "M24",
+      "subjectBindingSha256": "8f9c97f7b4d6b1a67e6e1fc1ab1e45adbed401266fef3f81556d4c63327cdd5a"
+    },
+    {
+      "reviewId": "V3-MAPPING-M25",
+      "targetId": "M25",
+      "subjectBindingSha256": "d8c2edaf6e740a8c108e4206d922d61a991d5e7c24673c23e41ec92512725bb2"
+    },
+    {
+      "reviewId": "V3-MAPPING-M26",
+      "targetId": "M26",
+      "subjectBindingSha256": "95a54f595416f7b0407b20da40f7901d8581db216de12dc1e221b7e92f846480"
+    },
+    {
+      "reviewId": "V3-MAPPING-M27",
+      "targetId": "M27",
+      "subjectBindingSha256": "c14657fc7a926b7f4971adbfade7dd38aa8d563e8e0f3d30cd757bb5da0821f2"
+    },
+    {
+      "reviewId": "V3-MAPPING-M28",
+      "targetId": "M28",
+      "subjectBindingSha256": "a6370b5097de88a21ae76f857655cbc2ef13ba15e93b9ae2d9e0d0caf08a275c"
+    },
+    {
+      "reviewId": "V3-MAPPING-M29",
+      "targetId": "M29",
+      "subjectBindingSha256": "57c894d35317f50d2d4a2fcaab5c285e1a20f27ebdcf7cbb89d7bf36ea82e80d"
+    },
+    {
+      "reviewId": "V3-MAPPING-M30",
+      "targetId": "M30",
+      "subjectBindingSha256": "32d693b33584dfba2fd5b7b3acb12cffb2f62942bd106571b498ecb7317119a3"
+    },
+    {
+      "reviewId": "V3-MAPPING-M31",
+      "targetId": "M31",
+      "subjectBindingSha256": "39e801913e76ed715f553d97a8aba05d6a9437d2fe0996245df1940f421f0ee2"
+    },
+    {
+      "reviewId": "V3-MAPPING-M32",
+      "targetId": "M32",
+      "subjectBindingSha256": "9ffcf6e5d5a843e6f051bb3964643039574584b0421d9bfe7b5764050d5d4125"
+    },
+    {
+      "reviewId": "V3-MAPPING-M33",
+      "targetId": "M33",
+      "subjectBindingSha256": "9f8b7a4be2dbda8a9f78a54e8fbb649e3b0e2d93fa297cfc1ffcd135ec8a057c"
+    },
+    {
+      "reviewId": "V3-MAPPING-M34",
+      "targetId": "M34",
+      "subjectBindingSha256": "10c8d5786bdb65447931ae8acc4349d3b642c2c4db2742d26d5894e182f043b0"
+    },
+    {
+      "reviewId": "V3-MAPPING-M35",
+      "targetId": "M35",
+      "subjectBindingSha256": "40f51d602f05c043c9072fb34c6ae88e666c87c70ff97eec47e7788f75c81ba1"
+    },
+    {
+      "reviewId": "V3-MAPPING-M36",
+      "targetId": "M36",
+      "subjectBindingSha256": "abc85eb1c12a6032c0c9a8baa4169c767566d198c976a24648bd1193f29cdffa"
+    },
+    {
+      "reviewId": "V3-MAPPING-M37",
+      "targetId": "M37",
+      "subjectBindingSha256": "0a1a7040b4db2a4f9b9d45214a0f1c2e0cd1e69e688774174ff9c0b0712e367a"
+    },
+    {
+      "reviewId": "V3-MAPPING-M38",
+      "targetId": "M38",
+      "subjectBindingSha256": "e152f8af505c5c32c1abc50bbe07d93266edf4d504fc177a4d9d6b465a38881f"
+    },
+    {
+      "reviewId": "V3-RELATION-R01",
+      "targetId": "R01",
+      "subjectBindingSha256": "41f46d9edcc4a704e333c94816bd08e46d50a0760c58c76a0736740f1af65285"
+    },
+    {
+      "reviewId": "V3-RELATION-R02",
+      "targetId": "R02",
+      "subjectBindingSha256": "380c595d026723fa568a4b2b7e5ce347da1c7d69ccdf2490699658a592bd59fd"
+    },
+    {
+      "reviewId": "V3-RELATION-R03",
+      "targetId": "R03",
+      "subjectBindingSha256": "324309589b229138fb2f858cfed0ac0eac89e8e569a069bdd1c89ac61b61c583"
+    },
+    {
+      "reviewId": "V3-RELATION-R04",
+      "targetId": "R04",
+      "subjectBindingSha256": "19d2fd44dc232bbad07f1cb7575f3c29961645276a2053761b2e7d8bd6bb7df8"
+    },
+    {
+      "reviewId": "V3-RELATION-R05",
+      "targetId": "R05",
+      "subjectBindingSha256": "0390fe108aee17d70aed622f09184631f923976b4a30a24697e92ded8a8e0604"
+    },
+    {
+      "reviewId": "V3-BOUNDARY-BR01",
+      "targetId": "BR01",
+      "subjectBindingSha256": "00105144e1c256ec9196a7c03f0e0cd23ea51c8bb62f058128171c50baccc102"
+    },
+    {
+      "reviewId": "V3-BOUNDARY-BR02",
+      "targetId": "BR02",
+      "subjectBindingSha256": "64fffd9d45b881a165348baeabac627531c2b944e7b2e72c5f2590236c3a2241"
+    },
+    {
+      "reviewId": "V3-BOUNDARY-BR03",
+      "targetId": "BR03",
+      "subjectBindingSha256": "dad147059864f8f34a2e083c9fbb9256a526c096a5141dc33cb8d0f08674c08a"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR01",
+      "targetId": "WR01",
+      "subjectBindingSha256": "046bb3c518dd6b9fc9c2c414e4577623550ca16d2606312baf9b767d69334775"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR02",
+      "targetId": "WR02",
+      "subjectBindingSha256": "9392ab8ef4a404b549e608dd87ddd4f888c7850c7435d805f5331c13dd76ce10"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR03",
+      "targetId": "WR03",
+      "subjectBindingSha256": "19e6f56c048150673290349b7183f9dc81158bdb5a3f9cf8ac990f9618521ae2"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR04",
+      "targetId": "WR04",
+      "subjectBindingSha256": "81c7b76e539acded8a073308cb0df51cbb3ef6d797c11df2f08caa41cd5d0731"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR05",
+      "targetId": "WR05",
+      "subjectBindingSha256": "2e7b446de67bd1e474f29cd8aa56126a3b4b07b92f38d76d4b78c4011811bfce"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR06",
+      "targetId": "WR06",
+      "subjectBindingSha256": "5a4a368d1a509dd7e3994fe1e9292087bdd1e5b139bdb667fe89860f1788a2d9"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR07",
+      "targetId": "WR07",
+      "subjectBindingSha256": "689728b041fc7f883972fbf7ae5058b447a80106f60f4a663c5c90b13bc2f5b9"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR08",
+      "targetId": "WR08",
+      "subjectBindingSha256": "508cb708ee491dd55d4bb364f239ab9e2e20a0fe6911094b0442a8fa9db84cbe"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR09",
+      "targetId": "WR09",
+      "subjectBindingSha256": "c6a699ecd964558feddea342c760daf0605cbff11b39fae2f7183a125af74c54"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR10",
+      "targetId": "WR10",
+      "subjectBindingSha256": "05d80ebee08b8000c39897cf77954d28dc21d466319ad378c248cb56d9cec87d"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR11",
+      "targetId": "WR11",
+      "subjectBindingSha256": "953b358b67c58cbbd130273f27ea517e97ce99cfe45e2c5b6e54c3fa7bbdbe77"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR12",
+      "targetId": "WR12",
+      "subjectBindingSha256": "46f362e17f7f614398f1c9b9a5f1a9ecb5522b7f6ece7c230ac5e6608daf97b6"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR13",
+      "targetId": "WR13",
+      "subjectBindingSha256": "0acbd48cf4836b991180ca66de6aecdc7fb07d97060e1da05212cffec8d55113"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR14",
+      "targetId": "WR14",
+      "subjectBindingSha256": "758c2143fa811406e14671adc2802513a93f8deb785c732257d4985584033e73"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR15",
+      "targetId": "WR15",
+      "subjectBindingSha256": "6a3ff948cfcef77e03efbf8d2cafe1e474ed9b7285b00051a61658b22214d053"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR16",
+      "targetId": "WR16",
+      "subjectBindingSha256": "9cb9394f7c8d7a8cc2cfc9f4ad569320b066b803f8ef40b7b25a067fa572b76d"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR17",
+      "targetId": "WR17",
+      "subjectBindingSha256": "9fe3ef53979898df8c6007c1b46d1b7d161bcc0f1269ef231ac327232cc2eb46"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR18",
+      "targetId": "WR18",
+      "subjectBindingSha256": "34a64423241f25af88319722c68e9189a61dd34d1782bc96e70660aaa5e3f1a1"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR19",
+      "targetId": "WR19",
+      "subjectBindingSha256": "d4fd6243ffad0d916decf91a238d029aff29499330be10866adda61a834144be"
+    },
+    {
+      "reviewId": "V3-RIGHTS-WR20",
+      "targetId": "WR20",
+      "subjectBindingSha256": "b16c01f8769ceacd8b8ef31a9ba085d4c01e524c25e751531c1a3a9303135c4a"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+      "blobSha": "39991e71476f53247f6335194806c80c72c50789"
+    },
+    {
+      "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+      "blobSha": "c6ac9e7f41e684b295d310ed105862ddc4ad788b"
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Offline projection of existing repository records, not freshly fetched official PDF bytes or human approval.",
+    "Catalog edits require explicit code review, checksum update and regression checks."
+  ]
+}

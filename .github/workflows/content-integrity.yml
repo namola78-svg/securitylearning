@@ -1,0 +1,35 @@
+name: Editorial content integrity
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'scripts/content_integrity.py'
+      - 'scripts/integration_contract_validation.py'
+      - 'tests/test_content_integrity.py'
+      - '.github/workflows/content-integrity.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  editorial:
+    name: Editorial integrity and mutation regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Regressions (standard library only)
+        run: python3 -m unittest discover -s tests -p 'test_content_integrity.py' -v
+      - name: Validate current editorial files (read only)
+        run: python3 scripts/content_integrity.py > content-integrity-result.json
+      - name: Preserve result even when content is invalid
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: editorial-integrity-${{ github.event.pull_request.head.sha }}
+          path: content-integrity-result.json
+          if-no-files-found: warn
