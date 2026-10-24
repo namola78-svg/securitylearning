@@ -20,6 +20,7 @@ DIALECT = "https://json-schema.org/draft/2020-12/schema"
 SCHEMA = VALIDATION / "editorial-integrity.schema.json"
 LOCK = VALIDATION / "schema-engine-linux-cp312.lock"
 SHARED_SCHEMA = VALIDATION / "shared-case.schema.json"
+GUIDE_SCHEMA = VALIDATION / "learning-guide.schema.json"
 
 
 class EngineUnavailable(RuntimeError):
@@ -76,10 +77,15 @@ class FullEngine:
         if shared_schema.get("$schema") != DIALECT:
             raise ValueError("shared schema Draft 2020-12 dialect required")
         self.schema.setdefault("$defs", {}).update(shared_schema["$defs"])
+        guide_schema = strict_json(GUIDE_SCHEMA)
+        if guide_schema.get("$schema") != DIALECT:
+            raise ValueError("guide schema Draft 2020-12 dialect required")
+        self.schema["$defs"].update(guide_schema["$defs"])
         reject_external_refs(self.schema)
         Draft202012Validator.check_schema(self.schema)
         self.validators = {}
-        for kind in ("module", "practice", "snapshot", "sharedMetadata", "sharedCase", "sharedPractice"):
+        for kind in ("module", "practice", "snapshot", "sharedMetadata", "sharedCase", "sharedPractice",
+                     "learningGuide", "learningGuideSource"):
             if kind not in self.schema.get("$defs", {}):
                 raise ValueError("missing document definition: " + kind)
             spec = dict(self.schema, **{"$ref": "#/$defs/" + kind})
@@ -107,13 +113,18 @@ def scheduled_documents(content):
     for module in sorted((content / "drafts").rglob("module.json")):
         module.resolve().relative_to(content)
         try:
-            declaration = strict_json(module)["files"]["practice"]
+            metadata = strict_json(module)
+            declaration = metadata["files"]["practice"]
         except (ValueError, OSError, KeyError, TypeError):
             declaration = None
+            metadata = {}
         yield "module", module
         yield "practice", declared_path(module.parent, declaration)
         for snapshot in sorted(module.parent.glob("source.snapshot*.json")):
             yield "snapshot", snapshot
+        if "learningGuideMetadata" in metadata.get("files", {}) or (module.parent / "learning-guide.json").exists():
+            for kind, key in (("learningGuide", "learningGuideMetadata"), ("learningGuideSource", "learningGuideSource")):
+                yield kind, declared_path(module.parent, metadata.get("files", {}).get(key))
     for metadata in sorted((content / "drafts").rglob("metadata.json")):
         metadata.resolve().relative_to(content)
         yield "sharedMetadata", metadata
@@ -158,6 +169,7 @@ def validate_full(root=ROOT, schema_path=SCHEMA):
                               "dependencies": engine.versions,
                               "schemaSha256": hashlib.sha256(Path(schema_path).read_bytes()).hexdigest(),
                               "sharedSchemaSha256": hashlib.sha256(SHARED_SCHEMA.read_bytes()).hexdigest(),
+                              "guideSchemaSha256": hashlib.sha256(GUIDE_SCHEMA.read_bytes()).hexdigest(),
                               "lockSha256": hashlib.sha256(LOCK.read_bytes()).hexdigest(),
                               "schemaSelfValidation": "PASS", "networkRetrieval": "DISABLED",
                               "documentCount": len(documents), "documents": documents}

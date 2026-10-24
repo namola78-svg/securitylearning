@@ -91,17 +91,17 @@ class EditorialReviewHandoffTests(unittest.TestCase):
         self.assertTrue(all("/c02/" in p or "/c03/" in p for p in inputs))
         self.assertTrue(all(len(v) == 64 for v in inputs.values()))
 
-    def test_editorial_prompt_change_stales_handoff_even_if_integrity_passes(self):
+    def test_editorial_prompt_change_blocks_export_when_guide_is_stale(self):
         path = self.root / self.packet["entries"][0]["practiceFile"]
         self.change_json(path, lambda d: d["questions"][0].update({"prompt": "changed editorial prompt"}))
-        result = self.check()
-        self.assertEqual(result["status"], "FAIL")
-        self.assertIn("REVIEW_PACKET_CONTENT_OR_INPUT_MISMATCH", result["errors"])
+        with self.assertRaisesRegex(ValueError, "integrity must pass"):
+            self.check()
 
     def test_local_objective_wording_change_stales_handoff(self):
         path = self.root / self.packet["entries"][0]["moduleFile"]
         self.change_json(path, lambda d: d["learningObjectives"][0].update({"text": "changed wording"}))
-        self.assertEqual(self.check()["status"], "FAIL")
+        with self.assertRaisesRegex(ValueError, "integrity must pass"):
+            self.check()
 
     def test_rubric_text_change_stales_handoff(self):
         path = self.root / self.packet["entries"][0]["practiceFile"]
@@ -111,9 +111,8 @@ class EditorialReviewHandoffTests(unittest.TestCase):
     def test_alignment_change_cannot_silently_remove_pending_row(self):
         path = self.root / self.packet["entries"][0]["practiceFile"]
         self.change_json(path, lambda d: d["questions"][0].update({"objectiveIds": ["LO1"]}))
-        result = self.check()
-        self.assertEqual(result["reviewEntries"], 8)
-        self.assertEqual(result["status"], "FAIL")
+        with self.assertRaisesRegex(ValueError, "integrity must pass"):
+            self.check()
 
     def test_reconciliation_hash_mismatch_blocks_export(self):
         path = self.root / self.packet["entries"][0]["reconciliationFile"]

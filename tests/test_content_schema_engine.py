@@ -52,7 +52,9 @@ class ContentSchemaEngineTests(unittest.TestCase):
         result = validate_full()
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["fullSchemaEngine"], "PASS")
-        self.assertEqual(result["schemaEngine"]["documentCount"], 67)
+        self.assertEqual(result["schemaEngine"]["documentCount"], 69)
+        self.assertEqual({d["kind"] for d in result["schemaEngine"]["documents"]
+                          if "learning-guide" in d["file"]}, {"learningGuide", "learningGuideSource"})
         self.assertEqual(result["sharedCasesChecked"], 1)
         self.assertEqual(result["sharedAssetRecordsChecked"], 11)
         self.assertEqual(result["schemaEngine"]["schemaSelfValidation"], "PASS")
@@ -67,6 +69,16 @@ class ContentSchemaEngineTests(unittest.TestCase):
             result = validate_full(self.root)
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(before, {p: p.read_bytes() for p in before})
+
+    def test_real_engine_requires_unknown_rights_on_both_guide_wrappers(self):
+        engine = FullEngine()
+        base = ROOT / "content/drafts/info-process-engineer/c02"
+        for name, kind in (("learning-guide.json", "learningGuide"), ("learning-guide.source.json", "learningGuideSource")):
+            with self.subTest(kind=kind):
+                value = strict_json(base / name)
+                self.assertEqual(engine.errors(value, kind), [])
+                del value["rightsStatus"]
+                self.assertTrue(any(e["keyword"] == "required" for e in engine.errors(value, kind)))
 
     def test_anyof_is_evaluated_by_real_engine(self):
         schema = self.custom_schema(lambda d: d["$defs"]["module"]["properties"].update(

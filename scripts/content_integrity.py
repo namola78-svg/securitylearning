@@ -498,11 +498,16 @@ class Checker:
         shared = validate_shared_cases(self.root)
         self.errors.extend(shared["errors"])
         self.inputs.update(shared["inputSha256"])
+        from learning_guide_integrity import validate_guides
+        guides = validate_guides(self.root)
+        self.errors.extend(guides["errors"])
+        self.inputs.update(guides["inputSha256"])
         for eid in shared["sharedEditorialDefinitionIds"]:
             self.require(eid not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", self.content / "drafts", eid)
         return {"status": "FAIL" if self.errors else "PASS", "scope": "EDITORIAL_INTEGRITY_ONLY",
                 "modulesChecked": self.module_count, "assetRecordsChecked": self.asset_count,
                 **{k: v for k, v in shared.items() if k not in {"errors", "inputSha256"}},
+                **{k: v for k, v in guides.items() if k not in {"errors", "inputSha256"}},
                 "errors": sorted(self.errors, key=lambda x: (x["file"], x["at"], x["code"])),
                 "warnings": self.warnings,
                 "inputSha256": dict(sorted(self.inputs.items())), "remoteCI": "NOT_ASSESSED",

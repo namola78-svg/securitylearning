@@ -160,3 +160,8 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 [공유 CAP-EX1](drafts/info-process-engineer/document-read-case/practice.ko.json) · [정답·10점 루브릭](drafts/info-process-engineer/document-read-case/answers.ko.md). C03은 이 실습을 참조하며 EX3/모듈 점수로 복제하지 않는다. 여섯 단계의 추가 원고 연결은 갖췄고 기존 표현·별도 개념/목표/맥락 컬렉션·교육 정확성 검토는 남아 있다. 새 runtime 0회이며 기존 실행 근거를 반복 합산하지 않는다.
 
 이전 PR73 및 SHELL_OSI/CONTENT_SYNC_INTEGRATION의 FAIL 기록은 당시 입력의 역사다. 현재 입력은 [새 검사 결과](REQUIREMENTS_CAPSTONE_INTEGRITY.json)를 따른다. 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.
+
+
+## C02 목표별 학습 안내 — draft-5
+
+[학습 안내·독자 가상 사례4개](drafts/info-process-engineer/c02/learning-guide.ko.md) · [연결 메타데이터](drafts/info-process-engineer/c02/learning-guide.json) · [선택 원본·위치·해시](drafts/info-process-engineer/c02/learning-guide.source.json) · [검토 기록](C02_LEARNING_GUIDE_REVIEW.md). 기존 본문·11문항·7카드·2실습·배점과 목표 표현은 유지했다. 목표4개·문제11개(범위 확인1개 포함)·카드/실습9개의 편집 연결 제안을 제공하며 성취·오개념 진단·공식 매핑 승인이 아니다. 새 사례는 점수 없는 설명으로 문항/실습 합계에 더하지 않았다. 전문가·권리·정식 온톨로지·공개 HOLD.

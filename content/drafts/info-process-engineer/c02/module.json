@@ -3,7 +3,7 @@
   "formatRevision": 1,
   "schemaStatus": "PROPOSED_EDITORIAL_METADATA_NOT_RUNTIME_DTO",
   "moduleId": "editorial:20261024:requirements-review:1",
-  "revision": "draft-4",
+  "revision": "draft-5",
   "titleKo": "소프트웨어 요구사항 검토",
   "locale": "ko-KR",
   "createdOn": "2026-10-24",
@@ -574,7 +574,10 @@
     "sharedDocumentCase": "../document-read-case/lesson.ko.md",
     "sharedCaseMetadata": "../document-read-case/metadata.json",
     "sharedCasePractice": "../document-read-case/practice.ko.json",
-    "sharedCaseReceipt": "../document-read-case/execution.receipt.json"
+    "sharedCaseReceipt": "../document-read-case/execution.receipt.json",
+    "learningGuide": "learning-guide.ko.md",
+    "learningGuideMetadata": "learning-guide.json",
+    "learningGuideSource": "learning-guide.source.json"
   },
   "assetReviewRecords": [
     {
@@ -4291,6 +4294,138 @@
       "conceptBindingRef": "#/conceptBinding",
       "programmeRef": "#/programme",
       "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT"
+    },
+    {
+      "id": "LEARNING-GUIDE",
+      "kind": "learning_content",
+      "file": "learning-guide.ko.md",
+      "fragment": null,
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-25",
+      "workVersion": "draft-5",
+      "sourceProvenance": "ORIGINAL_EDITORIAL_GUIDE_WITH_PINNED_SELECTED_ANNOTATION_REFERENCES",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C02 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT"
+    },
+    {
+      "id": "LEARNING-GUIDE-METADATA",
+      "kind": "learning_content",
+      "file": "learning-guide.json",
+      "fragment": null,
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-25",
+      "workVersion": "draft-5",
+      "sourceProvenance": "ORIGINAL_EDITORIAL_GUIDE_WITH_PINNED_SELECTED_ANNOTATION_REFERENCES",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C02 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT"
+    },
+    {
+      "id": "LEARNING-GUIDE-SOURCE",
+      "kind": "learning_content",
+      "file": "learning-guide.source.json",
+      "fragment": null,
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-25",
+      "workVersion": "draft-5",
+      "sourceProvenance": "ORIGINAL_EDITORIAL_GUIDE_WITH_PINNED_SELECTED_ANNOTATION_REFERENCES",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C02 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT"
     }
   ],
   "authorityBoundary": {
@@ -4322,7 +4457,10 @@
     "Twelve question pointers inherit the verified PR75 repair from pinned PR70; no new repair against parent",
     "CAP-EX1 linked once as a standalone shared exercise, not duplicated in C03 exercise count or points",
     "No runtime rerun; source passed flags are historical, real authentication/HTTP/concurrent revocation unverified",
-    "Separate version15 ontology/classification/objective/context collections not imported or approved"
+    "Separate version15 ontology/classification/objective/context collections not imported or approved",
+    "Learning guide annotations are proposed editorial references, not canonical equality, assessment validity or learner diagnosis",
+    "Existing wording/goal variants and boundary question remain under review; no legacy goal rewrite",
+    "Guide sidecar JSON is separately checked for source hashes/links; module/shared-case schemas do not claim to validate every sidecar contract"
   ],
   "updatedOn": "2026-10-25",
   "integratedSource": {
@@ -4810,8 +4948,8 @@
     "results": null,
     "canonicalWrites": 0
   },
-  "parentPr": 75,
-  "parentCommit": "2c1c22c262ad558cb3465c466eae791e3a1335a4",
+  "parentPr": 78,
+  "parentCommit": "bee3cc45f494bf6a1060dd52cd865bc2c119f517",
   "integratedSourceHistory": [
     {
       "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
@@ -4847,5 +4985,18 @@
     "newRuntimeExecutions": 0,
     "canonicalRelationsImported": 0,
     "separateExerciseNotInModuleCount": true
+  },
+  "learningGuide": {
+    "id": "editorial:20261024:requirements-review:1:guide:1",
+    "metadata": "learning-guide.json",
+    "source": "learning-guide.source.json",
+    "sourceVersion": "17",
+    "sourceRecordsSha256": "22aec273c583ca775c064054fe9bce8ac7eb48e370a1980708bd36f984b1466b",
+    "status": "PROPOSED_EDITORIAL_GUIDE_WITH_VARIANT_HOLD",
+    "newQuestionBankQuestions": 0,
+    "newExercises": 0,
+    "originalUnscoredWorkedExamples": 4,
+    "canonicalWrites": 0,
+    "learnerDiagnosisPerformed": false
   }
 }

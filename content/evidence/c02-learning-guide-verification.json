@@ -1,0 +1,86 @@
+{
+  "format": "securitylearning.editorial-c02-learning-guide-qa",
+  "formatRevision": 1,
+  "preparedOn": "2026-10-25",
+  "timeZone": "Asia/Seoul",
+  "parentPr": 78,
+  "parentCommit": "bee3cc45f494bf6a1060dd52cd865bc2c119f517",
+  "status": "PASS_SCOPED_SOURCE_LINK_AND_PRESERVATION_QA",
+  "coreContentPreserved": {
+    "questions": 11,
+    "cards": 7,
+    "exercises": 2,
+    "objectives": 4,
+    "points": 42,
+    "legacyLedgersAndSnapshotsUnchanged": true
+  },
+  "guide": {
+    "sourceVersion": "17",
+    "sourceRecords": 92,
+    "objectiveRoutes": 4,
+    "questionAnnotations": 11,
+    "boundaryQuestions": 1,
+    "activityAnnotations": 9,
+    "editorialConcepts": 5,
+    "sourceMisconceptionRecords": 8,
+    "originalUnscoredWorkedExamples": 4,
+    "newBankQuestions": 0,
+    "newExercises": 0,
+    "localQuestionWordingVariantsReviewHold": 6,
+    "objectiveWordingVariantsReviewHold": 3
+  },
+  "checks": [
+    "92 full source values and semantic hashes match original JSON pointers",
+    "All local JSON/Markdown links and source references resolve",
+    "Only exact question/answer/explanation matches in both objective bindings are selected for goal routes",
+    "Q6 guideObjectiveIds remains empty; original question fields unchanged",
+    "Concepts remain editorial references, no canonical equality",
+    "Existing file/scoring/right/definition/mapping fields preserved",
+    "Worked-example mean/ceiling and counterexample sort orders checked as editorial arithmetic"
+  ],
+  "negativeControlsRejected": [
+    "Forced boundary question objective",
+    "Changed source record hash",
+    "Wrong local question target"
+  ],
+  "formalSchemaCoverage": "Guide sidecars not covered by module/shared schema; this is separate scoped QA",
+  "moduleAndSharedEngine": {
+    "documents": 67,
+    "modules": 17,
+    "moduleAssetRecords": 840,
+    "sharedAssetRecords": 11,
+    "status": "PASS",
+    "warningsHold": 9
+  },
+  "pythonRegression": {
+    "tests": 171,
+    "status": "PASS",
+    "changedOnlyExpectedAssetCount": "837_TO_840"
+  },
+  "newLearningExampleRuntimeExecutions": 0,
+  "learnerDiagnosisPerformed": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "addedPaths": [
+    "content/C02_LEARNING_GUIDE_INTEGRITY.json",
+    "content/C02_LEARNING_GUIDE_REVIEW.md",
+    "content/drafts/info-process-engineer/c02/learning-guide.json",
+    "content/drafts/info-process-engineer/c02/learning-guide.ko.md",
+    "content/drafts/info-process-engineer/c02/learning-guide.source.json",
+    "content/evidence/c02-learning-guide-tests.txt",
+    "content/evidence/c02-learning-guide-verification.json"
+  ],
+  "modifiedPaths": [
+    "content/CANDIDATE_MODULE_INDEX.json",
+    "content/CANDIDATE_MODULE_INDEX.md",
+    "content/README.md",
+    "content/drafts/info-process-engineer/c02/lesson.ko.md",
+    "content/drafts/info-process-engineer/c02/module.json",
+    "content/drafts/info-process-engineer/c02/practice.ko.json",
+    "tests/test_content_integrity.py"
+  ],
+  "rightsStatus": "UNKNOWN",
+  "expertReview": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

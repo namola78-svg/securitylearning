@@ -135,7 +135,7 @@ def safe_cell(text):
 
 def render_markdown(packet):
     lines = ["# C02·C03 목표 연결 차이 — 사람 검토 인계", "",
-             "기준 콘텐츠 HEAD: `" + packet["baselineContentHead"] + "`. 아래는 저장된 근거의 기계 대조이며 사람 판정이 아니다.", "",
+             "최초 인계 기준 HEAD: `" + packet["baselineContentHead"] + "`. 현재 입력은 JSON 대장의 파일 해시로 확인한다. 아래는 저장된 근거의 기계 대조이며 사람 판정이 아니다.", "",
              "**" + str(packet["reviewEntryCount"]) + "건의 REVIEW HOLD를 유지한다. 판정·검토자·근거는 비어 있으며 원고·목표·권리·매핑을 바꾸지 않는다.**", "",
              "원천의 `answer`/`explanation`을 저장소의 `modelAnswer`/`rationale`과 나란히 제시한다. 문자열 차이는 의미 차이의 확정이 아니다.", "",
              "| 검토 ID | 저장소 목표 | 원천 목표의 저장소 별칭 | 문항 |", "| --- | --- | --- | --- |"]
