@@ -2,6 +2,8 @@
 
 ## 현재 통합 검증 — 2026-10-25 KST
 
+C14·C15 대장에 PR82의 기존 종류/역할 검사까지 연결한 현재 후보는 [출처 종류 통합 기록](C14_C15_SOURCE_KIND_INTEGRATION_20261025.md)을 따른다. 원고·분류 대장은 보존하며 로컬201회귀·정식67문서 검사와 C14/C15 격리 변조4건을 구분해 기록한다. 아래 #78/#83의 기록은 각 원래 고정 입력의 결과다.
+
 C14·C15의 후속 기존 분류·목표 연결은 [선택 원천 및 검토 대장](review/security-annotations.md)을 참조한다. 별도 `python3 scripts/security_annotation_review.py --check`가 읽기 전용 결속·재생성 검사를 수행한다. 정식 엔진67문서 범위와 별개이며 전문가·의미·공식 매핑 승인이나 새로운 학습 실행 근거가 아니다.
 
 현재 기준은 Draft #78 HEAD `bee3cc45f494bf6a1060dd52cd865bc2c119f517`이다. [공유 계약과 정식 엔진 설명](SHARED_CASE_INTEGRATION_20261025.md), [C14·C15 검토 인계](../SECURITY_MODULE_HANDOFF_20261025.md), [이번 결과](../evidence/security-handoff/current-result.json), [171개 회귀 로그](../evidence/security-handoff/python-tests.txt)를 참조한다.
