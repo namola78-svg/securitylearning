@@ -1,0 +1,125 @@
+name: Q-net source-only regression
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ontology/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/qnet-source-only.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Source identity and approval boundaries
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the exact PR head
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Record execution source and file hashes
+        env:
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, platform, subprocess
+          from pathlib import Path
+
+          output = Path('ci-evidence/qnet-source-only')
+          output.mkdir(parents=True)
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          expected = os.environ['EXPECTED_HEAD_SHA']
+          base = '3d8985622cd61150a8f735eef23e7a58a9a49a4c'
+          subprocess.run(['git', 'merge-base', '--is-ancestor', base, actual], check=True)
+          def tree_entries(ref):
+              entries = subprocess.check_output(['git', 'ls-tree', '-r', '-z', ref]).split(b'\0')
+              return {entry.split(b'\t', 1)[1].decode(): entry.split(b'\t', 1)[0].decode()
+                      for entry in entries if entry}
+          before, after = tree_entries(base), tree_entries(actual)
+          changed = sorted(path for path in before.keys() | after.keys()
+                           if before.get(path) != after.get(path))
+          allowed = sorted([
+              '.github/workflows/qnet-source-only.yml',
+              'ontology/QNET_INFO_PROCESS_ENGINEER_SOURCE_VERIFICATION_20261022.md',
+              'ontology/official-source-registry.md',
+              'tests/test_qnet_source_only.py',
+          ])
+          assert changed == allowed, ('Integration scope differs from the four reviewed paths', changed)
+          assert set(before) <= set(after), 'Existing main files must not be removed'
+          tracked = subprocess.check_output(['git', 'ls-files', '-z']).split(b'\0')
+          hashes = {}
+          for entry in tracked:
+              if not entry:
+                  continue
+              path = entry.decode('utf-8')
+              data = Path(path).read_bytes()
+              hashes[path] = {
+                  'sha256': hashlib.sha256(data).hexdigest(),
+                  'git_blob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest(),
+              }
+          report = {
+              'checked_out_sha': actual,
+              'expected_pr_head_sha': expected,
+              'head_matches': actual == expected,
+              'checked_out_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+              'event_sha': os.environ['GITHUB_SHA'],
+              'event_ref': os.environ['GITHUB_REF'],
+              'event_name': os.environ['GITHUB_EVENT_NAME'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'pr_number': os.environ['PR_NUMBER'],
+              'python': platform.python_version(),
+              'integration_base_sha': base,
+              'integration_base_tree': subprocess.check_output(['git', 'rev-parse', base + '^{tree}'], text=True).strip(),
+              'changed_paths': changed,
+              'preserved_main_files': len(before) - 1,
+              'scope': 'LOCAL_POLICY_ONLY_NO_APPROVAL_PROMOTION',
+              'files': hashes,
+          }
+          (output / 'source-manifest.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+          assert report['head_matches'], 'Checkout differs from the requested PR head'
+          PY
+      - name: Run all local policy regressions
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee ci-evidence/qnet-source-only/unittest.log
+      - name: Verify source bytes after regressions
+        run: |
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          output = Path('ci-evidence/qnet-source-only')
+          report = json.loads((output / 'source-manifest.json').read_text())
+          actual_paths = subprocess.check_output(['git', 'ls-files', '-z']).decode().strip('\0').split('\0')
+          assert set(actual_paths) == set(report['files']), 'Tracked inventory changed'
+          for path, expected in report['files'].items():
+              data = Path(path).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == expected['sha256'], path
+              assert hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest() == expected['git_blob'], path
+          result = {'source_unchanged': True, 'tracked_files': len(actual_paths),
+                    'checked_out_sha': report['checked_out_sha'],
+                    'checked_out_tree': report['checked_out_tree']}
+          (output / 'source-after.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(json.dumps(result))
+          PY
+      - name: Preserve source identity and actual test output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: qnet-source-only-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-evidence/qnet-source-only/
+          if-no-files-found: error
+          retention-days: 30
