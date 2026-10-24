@@ -26,6 +26,7 @@ def main():
             'observedAt':datetime.now(ZoneInfo('Asia/Seoul')).isoformat(),'package':{k:receipt[k] for k in ('name','version','shasum','integrity')},
             'psycopg':psycopg.__version__,'remoteDatabaseAccess':False,'operationalAllowed':False}
     record.update(sourceHead=os.getenv('SOURCE_HEAD'),testedCommit=os.getenv('GITHUB_SHA'),
+                  runId=os.getenv('GITHUB_RUN_ID'),runAttempt=os.getenv('GITHUB_RUN_ATTEMPT'),
                   sourceHashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(HERE.iterdir()) if p.suffix in ('.py','.sql')})
     planned=[n.name for n in ast.walk(ast.parse((HERE/'test_native_pg.py').read_text())) if isinstance(n,ast.AsyncFunctionDef) and n.name.startswith('test_')]
     record['plannedTestMethods']=len(planned)
@@ -79,7 +80,8 @@ def main():
         stream=io.StringIO();result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
         (HERE/'native-results.txt').write_text(stream.getvalue())
         import test_native_pg
-        record.update(nativeStatus='PASS' if result.wasSuccessful() else 'FAIL',clusterStarted=True,testMethods=result.testsRun,failures=len(result.failures),errors=len(result.errors),sqlstateChecks=test_native_pg.EVENTS)
+        complete=result.wasSuccessful() and not (result.skipped or result.expectedFailures or result.unexpectedSuccesses)
+        record.update(nativeStatus='PASS' if complete else 'FAIL',clusterStarted=True,testMethods=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped),expectedFailures=len(result.expectedFailures),unexpectedSuccesses=len(result.unexpectedSuccesses),sqlstateChecks=test_native_pg.EVENTS)
     except Exception as error:
         record['harnessError']=str(error)
         record['nativeStatus']='HARNESS_FAILURE'
@@ -104,6 +106,6 @@ def main():
         record['processLogSha256']=hashlib.sha256(''.join(logs).encode()).hexdigest()
         (HERE/'native-receipt.json').write_text(json.dumps(record,ensure_ascii=False,indent=2))
     print(json.dumps(record,ensure_ascii=False))
-    if result is None or not result.wasSuccessful() or not record['clusterStopped'] or not record['temporaryDirectoryRemoved']:raise SystemExit(1)
+    if result is None or record.get('nativeStatus')!='PASS' or not record['clusterStopped'] or not record['temporaryDirectoryRemoved']:raise SystemExit(1)
 
 if __name__=='__main__':main()

@@ -53,6 +53,9 @@ jobs:
       - name: Run 85 isolated synthetic model tests
         run: python3 run_models.py
 
+      - name: Run offline evidence-gate regressions
+        run: python3 run_models.py --gate
+
       - name: Run 16 native DB cases in a disposable socket-only cluster
         run: python3 pg_read_validation/run_native.py
 

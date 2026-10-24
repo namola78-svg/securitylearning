@@ -47,6 +47,7 @@ mkdir -p local-pg-runtime/packages
 npm pack --ignore-scripts --json --pack-destination local-pg-runtime/packages @embedded-postgres/linux-x64@17.10.0-beta.17 > local-pg-runtime/package-receipt.json
 python3 pg_read_validation/static_validate.py
 python3 run_models.py
+python3 run_models.py --gate
 python3 pg_read_validation/run_native.py
 python3 collect_evidence.py
 ```
@@ -62,3 +63,12 @@ fixture sources, receipts, synthetic test logs and a SHA-256 inventory. Current
 run ID, attempt, source head and tested merge commit are recorded independently
 of old CI evidence. Existing PR CI and all operational/content publication HOLDs
 remain unchanged. No historical CI result validates this new tree.
+
+The 9 offline evidence-gate regressions have their own receipt and are separate
+from the 85 model tests and 16 native DB cases. The evidence collector writes
+its summary and hash inventory before exiting
+with code 2 on `VALIDATION_HOLD`. Missing/malformed receipts, source or run/attempt
+mismatches, skipped/expected-failure tests, and unproved cluster cleanup cannot
+produce a successful evidence step. Offline gate regression fixtures deliberately
+fabricate receipt inputs; they validate the collector's exit/artifact behavior,
+and do not count as execution of any native PostgreSQL case.
