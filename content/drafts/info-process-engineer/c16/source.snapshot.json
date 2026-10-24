@@ -1,0 +1,1137 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-24",
+  "timeZone": "Asia/Seoul",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "modifiedAt": "2026-10-24T12:17:48.063958Z",
+    "versionId": "1",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "formatVersion": "1.0-draft",
+    "entityPointers": {
+      "editorial:lesson:951b19e1-aa15-51c3-8252-d6e05591d5be": "/entities/345",
+      "editorial:objective:e4c08ca0-0ead-5dd3-8e4b-3755dd171fcb": "/entities/323",
+      "editorial:objective:59a37a81-d76f-5a11-a88f-3d49f99e6dd0": "/entities/324",
+      "editorial:objective:bd12bdb8-f7c7-5cfd-a497-bd32fd5d021c": "/entities/325",
+      "editorial:block:bd2b57f8-366d-58e8-81c6-0cab168cc991": "/entities/326",
+      "editorial:block:2fa24143-8528-5bf0-98a7-0398c15609ba": "/entities/327",
+      "editorial:block:9cba6b82-2b85-53e7-8919-ec4baa1a383c": "/entities/328",
+      "editorial:block:1ba6449a-aac1-5d87-8620-61a17771c545": "/entities/329",
+      "editorial:block:9a5df906-0be5-56c1-bb84-0517086ff3c1": "/entities/330",
+      "editorial:block:d75aac64-e32a-55b6-809b-408c89620d1d": "/entities/331",
+      "editorial:block:6856b2f6-9ee9-5aa1-b2ca-36c3457001ce": "/entities/332",
+      "editorial:block:3234c2eb-fc01-599d-a181-7ea130a473fb": "/entities/333",
+      "editorial:question:d2ce75d0-e01a-5054-8d87-3c115c0359ac": "/entities/334",
+      "editorial:question:8ce6769a-b369-54f0-a9d9-e29fabd7135d": "/entities/335",
+      "editorial:question:ccb1e9c1-bcef-5da7-87d3-bfbd804aac7d": "/entities/336",
+      "editorial:question:0bf69f43-4f9c-5f79-944c-9e3931e2c712": "/entities/337",
+      "editorial:question:d928c163-51ca-5277-83b5-c9ca0816efe0": "/entities/338",
+      "editorial:question:abcc6dcd-6a4a-51eb-a6c7-00ef8c138d00": "/entities/339",
+      "editorial:flashcard:e86ba887-1416-52cb-8f20-e87c50b90ee6": "/entities/340",
+      "editorial:flashcard:f74c029d-c753-51e8-8482-aec64683bace": "/entities/341",
+      "editorial:flashcard:882137ae-9570-584a-bddf-18fc6b1aedee": "/entities/342",
+      "editorial:flashcard:0f81f741-f0ef-5b3d-ade8-34eb24cd921d": "/entities/343",
+      "editorial:practice:a6183b0e-773c-5cce-bc58-aac6cd2dd580": "/entities/344",
+      "editorial:reference:7dec7404-68a9-50ef-8af1-51759b4c3aba": "/entities/509",
+      "editorial:reference:a11b6c86-e869-5af1-8b35-921783905b75": "/entities/493",
+      "editorial:reference:180527ac-8637-51b1-874d-090b93b4daed": "/entities/494",
+      "editorial:reference:21b2f7da-c67a-53c2-8f62-7f4ef2317757": "/entities/495"
+    },
+    "counts": {
+      "LearningObjective": 76,
+      "ContentBlock": 158,
+      "Question": 142,
+      "Flashcard": 92,
+      "PracticalExercise": 26,
+      "Lesson": 24,
+      "TechnicalReference": 40
+    }
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_LIBRARY_FULL_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "9ae23cd1efaa441fcf455ad7c226fb7c8f04892b18cd72500aba8d1fa5bd2c8a",
+  "entities": [
+    {
+      "id": "editorial:lesson:951b19e1-aa15-51c3-8252-d6e05591d5be",
+      "kind": "Lesson",
+      "order": 17,
+      "title": "스칼라 사용자 정의 DB 함수",
+      "sourceTitle": "스칼라 사용자 정의 DB 함수",
+      "subtitle": "입력·단일 반환값·쿼리 호출을 구분하기",
+      "sourceLessonId": "editorial:20261024:scalar-db-function:1",
+      "candidateTarget": {
+        "candidateId": "C16",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3",
+        "sourceAssetId": "editorial:20261024:scalar-db-function:1",
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "editorial:objective:e4c08ca0-0ead-5dd3-8e4b-3755dd171fcb",
+        "editorial:objective:59a37a81-d76f-5a11-a88f-3d49f99e6dd0",
+        "editorial:objective:bd12bdb8-f7c7-5cfd-a497-bd32fd5d021c"
+      ],
+      "contentBlockIds": [
+        "editorial:block:bd2b57f8-366d-58e8-81c6-0cab168cc991",
+        "editorial:block:2fa24143-8528-5bf0-98a7-0398c15609ba",
+        "editorial:block:9cba6b82-2b85-53e7-8919-ec4baa1a383c",
+        "editorial:block:1ba6449a-aac1-5d87-8620-61a17771c545",
+        "editorial:block:9a5df906-0be5-56c1-bb84-0517086ff3c1",
+        "editorial:block:d75aac64-e32a-55b6-809b-408c89620d1d",
+        "editorial:block:6856b2f6-9ee9-5aa1-b2ca-36c3457001ce",
+        "editorial:block:3234c2eb-fc01-599d-a181-7ea130a473fb"
+      ],
+      "questionIds": [
+        "editorial:question:d2ce75d0-e01a-5054-8d87-3c115c0359ac",
+        "editorial:question:8ce6769a-b369-54f0-a9d9-e29fabd7135d",
+        "editorial:question:ccb1e9c1-bcef-5da7-87d3-bfbd804aac7d",
+        "editorial:question:0bf69f43-4f9c-5f79-944c-9e3931e2c712",
+        "editorial:question:d928c163-51ca-5277-83b5-c9ca0816efe0",
+        "editorial:question:abcc6dcd-6a4a-51eb-a6c7-00ef8c138d00"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:e86ba887-1416-52cb-8f20-e87c50b90ee6",
+        "editorial:flashcard:f74c029d-c753-51e8-8482-aec64683bace",
+        "editorial:flashcard:882137ae-9570-584a-bddf-18fc6b1aedee",
+        "editorial:flashcard:0f81f741-f0ef-5b3d-ade8-34eb24cd921d"
+      ],
+      "practiceIds": [
+        "editorial:practice:a6183b0e-773c-5cce-bc58-aac6cd2dd580"
+      ],
+      "referenceIds": [
+        "editorial:reference:7dec7404-68a9-50ef-8af1-51759b4c3aba",
+        "editorial:reference:a11b6c86-e869-5af1-8b35-921783905b75",
+        "editorial:reference:180527ac-8637-51b1-874d-090b93b4daed",
+        "editorial:reference:21b2f7da-c67a-53c2-8f62-7f4ef2317757"
+      ],
+      "misconceptions": [
+        "스칼라 함수가 포함된 모든 SELECT는 한 행만 반환한다고 생각하기.",
+        "사용자 정의 함수이면 모두 같은 인자에 항상 같은 결과라고 가정하기.",
+        "STRICT가 NULL을 0으로 바꾼다고 이해하기.",
+        "프로시저와 함수의 호출문을 제품 구분 없이 서로 바꾸기."
+      ],
+      "scopeLimit": "집합·테이블 반환 함수 전체, 성능·동시성 보장, 모든 함수의 불변성·무부작용 증명, DBMS 간 포괄적 등가성은 제외한다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_APPROVED_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "ORIGINAL_AI_ASSISTED",
+        "lessonId": "editorial:20261024:scalar-db-function:1",
+        "candidateId": "C16",
+        "title": "스칼라 사용자 정의 DB 함수",
+        "subtitle": "입력·단일 반환값·쿼리 호출을 구분하기",
+        "sourceRefs": [
+          "P3",
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "objectives": [
+          "함수 이름·인자 형식·반환 형식을 읽는다.",
+          "한 번의 스칼라 호출과 전체 쿼리의 행 수를 구분한다.",
+          "불변성·NULL 처리의 명시적 선언을 확인한다."
+        ],
+        "sections": [
+          {
+            "heading": "스칼라는 한 번의 호출 결과에 관한 말이다",
+            "text": "이번 대상은 사용자가 DBMS에 정의하고 결과를 단일 값으로 돌려주는 함수다. 자체 작성 minutes_to_seconds는 분 단위 numeric 값을 받아 초 단위 numeric 값 하나로 환산한다. RETURNS numeric을 읽어 반환 형식을 확인한다. 집합·테이블 반환 함수 전체로 범위를 확대하지 않는다.",
+            "sourceRefs": [
+              "P3"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE_WITH_ORIGINAL_EXAMPLE"
+          },
+          {
+            "heading": "쿼리 안에서 함수를 적용한다",
+            "text": "PostgreSQL에서는 이 함수를 SELECT 식으로 호출할 수 있다. 입력 행 네 개에 각각 적용하면 쿼리 결과도 네 행일 수 있다. 각 호출의 결과가 값 하나라는 사실과 전체 SELECT가 한 행이라는 주장은 다르다. 아래 예제는 A·B·C·D 네 입력을 순서대로 관찰한다.",
+            "sourceRefs": [
+              "P2",
+              "P4"
+            ],
+            "kind": "VERSIONED_REFERENCE_WITH_ORIGINAL_EXAMPLE"
+          },
+          {
+            "heading": "성질은 이름으로 추정하지 않는다",
+            "text": "예제는 입력 값에 60을 곱할 뿐이고, IMMUTABLE을 명시했다. PostgreSQL에서 이 속성은 같은 인자에 같은 결과라는 등의 약속을 최적화기에 전달한다. 모든 스칼라 함수가 자동으로 불변이거나 무부작용이라는 뜻은 아니다. 함수의 본문·참조 데이터·설정을 함께 검토해야 한다.",
+            "sourceRefs": [
+              "P3"
+            ],
+            "kind": "VERSIONED_TECHNICAL_PARAPHRASE"
+          },
+          {
+            "heading": "NULL 처리를 별도로 읽는다",
+            "text": "예제는 STRICT를 선언했다. PostgreSQL은 인자가 NULL이면 함수를 실행하지 않고 NULL 결과를 가정한다. NULL을 0으로 변환하는 예제가 아니며, 이 성질도 '스칼라'라는 말만으로 결정되지 않는다. 실습의 수치는 작은 유한 값으로 한정하며 업무상 음수 허용 같은 정책은 정의하지 않았다.",
+            "sourceRefs": [
+              "P3"
+            ],
+            "kind": "VERSIONED_TECHNICAL_PARAPHRASE"
+          }
+        ],
+        "tables": [
+          {
+            "title": "함수의 구성 읽기",
+            "columns": [
+              "구성",
+              "예제",
+              "의미"
+            ],
+            "rows": [
+              [
+                "이름",
+                "minutes_to_seconds",
+                "호출할 사용자 정의 함수"
+              ],
+              [
+                "인자",
+                "p_minutes numeric",
+                "분 단위 수치 입력"
+              ],
+              [
+                "반환 형식",
+                "RETURNS numeric",
+                "호출 한 번당 수치 값 하나"
+              ],
+              [
+                "본문",
+                "RETURN p_minutes * 60",
+                "환산식"
+              ],
+              [
+                "명시한 속성",
+                "IMMUTABLE / STRICT",
+                "불변성 약속 / NULL 입력 처리"
+              ]
+            ]
+          },
+          {
+            "title": "자체 작성 결과표 — 실행 로그가 아닌 예상값",
+            "columns": [
+              "입력 행",
+              "minutes",
+              "seconds 예상"
+            ],
+            "rows": [
+              [
+                "A",
+                1,
+                60
+              ],
+              [
+                "B",
+                2.5,
+                150
+              ],
+              [
+                "C",
+                0,
+                0
+              ],
+              [
+                "D",
+                "NULL",
+                "NULL"
+              ]
+            ]
+          },
+          {
+            "title": "PostgreSQL 18 예제 범위에서의 비교",
+            "columns": [
+              "구분",
+              "C08 프로시저 예제",
+              "C16 스칼라 함수 예제"
+            ],
+            "rows": [
+              [
+                "정의",
+                "CREATE PROCEDURE",
+                "CREATE FUNCTION ... RETURNS numeric"
+              ],
+              [
+                "호출",
+                "CALL ...",
+                "SELECT ... 또는 쿼리 식"
+              ],
+              [
+                "관찰",
+                "재고 표의 값이 변경됨",
+                "호출 식의 수치 결과"
+              ],
+              [
+                "주의",
+                "출력 매개변수를 가질 수도 있음",
+                "전체 함수가 자동으로 불변·무부작용인 것은 아님"
+              ]
+            ]
+          }
+        ],
+        "code": {
+          "language": "sql",
+          "dialect": "PostgreSQL 18",
+          "title": "독립 실습 SQL",
+          "text": "-- PostgreSQL 18 / 새 실습용 DB에서 실행하는 독립 예제\n-- 아래 결과표는 예상값이며 이번 환경에서 실행한 로그가 아니다.\nBEGIN;\n\nCREATE SCHEMA sl_lesson_c16_20261024;\n\nCREATE FUNCTION sl_lesson_c16_20261024.minutes_to_seconds(\n    p_minutes numeric\n)\nRETURNS numeric\nLANGUAGE SQL\nIMMUTABLE\nSTRICT\nRETURN p_minutes * 60;\n\n-- 한 번의 호출에서 numeric 값 하나를 예상한다.\nSELECT sl_lesson_c16_20261024.minutes_to_seconds(2.5) AS seconds;\n\n-- 입력 행 네 개마다 함수를 적용한다.\nSELECT label,\n       sl_lesson_c16_20261024.minutes_to_seconds(minutes) AS seconds\n  FROM (VALUES\n        ('A', 1::numeric),\n        ('B', 2.5::numeric),\n        ('C', 0::numeric),\n        ('D', NULL::numeric)\n       ) AS samples(label, minutes)\n ORDER BY label;\n\nROLLBACK;",
+          "status": "DOCUMENT_COMPARED_NOT_EXECUTED",
+          "notes": [
+            "스키마 생성 권한이 있는 새 실습용 DB와 해당 이름의 스키마가 없는 상태를 전제로 한다.",
+            "첫 SELECT의 예상값은 수치 150이다. 도구가 표시하는 소수 자릿수는 여기서 동일성을 판정하는 기준이 아니다.",
+            "D 행의 NULL은 0이 아니다. 출력 도구에서 빈칸처럼 보이더라도 의미를 구분한다.",
+            "실습은 별도 스키마에서 시작해 마지막 ROLLBACK으로 끝나도록 구성했다. 이번 환경에서 실행한 SQL 로그는 없다."
+          ]
+        },
+        "misconceptions": [
+          "스칼라 함수가 포함된 모든 SELECT는 한 행만 반환한다고 생각하기.",
+          "사용자 정의 함수이면 모두 같은 인자에 항상 같은 결과라고 가정하기.",
+          "STRICT가 NULL을 0으로 바꾼다고 이해하기.",
+          "프로시저와 함수의 호출문을 제품 구분 없이 서로 바꾸기."
+        ],
+        "questions": [
+          {
+            "question": "minutes_to_seconds(2.5)의 예상 반환 형식과 값은?",
+            "answer": "numeric 형식의 수치 150.",
+            "explanation": "본문이 2.5에 60을 곱한다. 문자열 '150초'를 반환하도록 정의하지 않았다."
+          },
+          {
+            "question": "네 입력 행마다 이 스칼라 함수를 적용하면 결과가 반드시 한 행인가?",
+            "answer": "아니다. 예제 쿼리는 네 입력 행에 대한 네 결과 행을 예상한다.",
+            "explanation": "스칼라는 각 호출의 반환값에 관한 말이지 전체 쿼리의 행 수를 한 개로 제한하지 않는다."
+          },
+          {
+            "question": "입력이 NULL일 때 예제의 예상 결과는?",
+            "answer": "NULL.",
+            "explanation": "STRICT를 명시했기 때문이다. 0으로 바꾸는 규칙은 없다."
+          },
+          {
+            "question": "이 함수가 IMMUTABLE인 이유를 '스칼라이기 때문'이라고 설명해도 되는가?",
+            "answer": "안 된다.",
+            "explanation": "예제 본문과 명시적 속성의 약속을 읽어야 한다. 스칼라 여부만으로 불변성은 정해지지 않는다."
+          },
+          {
+            "question": "RETURNS TABLE 형식의 모든 사용자 정의 함수를 이 C16 단원에 포함하는가?",
+            "answer": "포함하지 않는다.",
+            "explanation": "현재 후보는 단일 값 반환의 좁은 범위를 대상으로 한다."
+          },
+          {
+            "question": "이 예제 함수를 PostgreSQL 18에서 CALL로 호출하는 것으로 바꾸어도 되는가?",
+            "answer": "그렇게 바꾸지 않는다. SELECT 식의 함수 호출을 사용한다.",
+            "explanation": "CALL은 프로시저 호출을 위한 구문이다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "스칼라 사용자 정의 DB 함수의 이번 범위?",
+            "back": "인자를 받아 호출 한 번에 단일 값을 반환하는 DB 함수."
+          },
+          {
+            "front": "RETURNS는 무엇을 읽는 단서인가?",
+            "back": "반환 형식. 이 예제는 numeric이다."
+          },
+          {
+            "front": "한 호출의 단일 값과 쿼리 행 수는 같은가?",
+            "back": "다르다. 여러 입력 행에 각각 함수를 적용할 수 있다."
+          },
+          {
+            "front": "STRICT와 IMMUTABLE은 자동 성질인가?",
+            "back": "아니다. PostgreSQL에서 별도로 읽고 검토할 함수 속성이다."
+          }
+        ],
+        "practice": {
+          "title": "실습: 단일 값과 여러 결과 행",
+          "type": "SQL_DRAFT_EXERCISE",
+          "prompt": "독립 실습 SQL을 읽고 단일 호출과 네 입력 행 쿼리의 결과를 작성한다. 각 행에 반환값이 몇 개인지, 전체 결과가 몇 행인지 구분한다. PostgreSQL 18 실습 DB에서 실행할 경우 예상표와 실제 결과를 별도로 기록한다.",
+          "expectedColumns": [
+            "관찰",
+            "예상 결과"
+          ],
+          "expectedRows": [
+            [
+              "단일 호출",
+              "수치 150 한 값"
+            ],
+            [
+              "A",
+              "60"
+            ],
+            [
+              "B",
+              "150"
+            ],
+            [
+              "C",
+              "0"
+            ],
+            [
+              "D",
+              "NULL"
+            ],
+            [
+              "네 입력 행 쿼리",
+              "결과 4행, 행마다 seconds 값 하나"
+            ]
+          ],
+          "rubric": [
+            "150을 숫자 반환값으로 설명한다.",
+            "NULL과 0을 구분한다.",
+            "한 호출의 결과와 전체 쿼리의 행 수를 구분한다.",
+            "문서 대조와 실제 DB 실행의 검증 수준을 구분한다."
+          ],
+          "executionStatus": "NOT_RUN_NO_LOCAL_POSTGRESQL"
+        },
+        "remaining": "집합·테이블 반환 함수 전체, 성능·동시성 보장, 모든 함수의 불변성·무부작용 증명, DBMS 간 포괄적 등가성은 제외한다."
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:e4c08ca0-0ead-5dd3-8e4b-3755dd171fcb",
+      "kind": "LearningObjective",
+      "text": "함수 이름·인자 형식·반환 형식을 읽는다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:59a37a81-d76f-5a11-a88f-3d49f99e6dd0",
+      "kind": "LearningObjective",
+      "text": "한 번의 스칼라 호출과 전체 쿼리의 행 수를 구분한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:bd12bdb8-f7c7-5cfd-a497-bd32fd5d021c",
+      "kind": "LearningObjective",
+      "text": "불변성·NULL 처리의 명시적 선언을 확인한다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:bd2b57f8-366d-58e8-81c6-0cab168cc991",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "스칼라는 한 번의 호출 결과에 관한 말이다",
+        "paragraphs": [
+          "이번 대상은 사용자가 DBMS에 정의하고 결과를 단일 값으로 돌려주는 함수다. 자체 작성 minutes_to_seconds는 분 단위 numeric 값을 받아 초 단위 numeric 값 하나로 환산한다. RETURNS numeric을 읽어 반환 형식을 확인한다. 집합·테이블 반환 함수 전체로 범위를 확대하지 않는다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE_WITH_ORIGINAL_EXAMPLE"
+      },
+      "referenceIds": [
+        "editorial:reference:7dec7404-68a9-50ef-8af1-51759b4c3aba"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:2fa24143-8528-5bf0-98a7-0398c15609ba",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "쿼리 안에서 함수를 적용한다",
+        "paragraphs": [
+          "PostgreSQL에서는 이 함수를 SELECT 식으로 호출할 수 있다. 입력 행 네 개에 각각 적용하면 쿼리 결과도 네 행일 수 있다. 각 호출의 결과가 값 하나라는 사실과 전체 SELECT가 한 행이라는 주장은 다르다. 아래 예제는 A·B·C·D 네 입력을 순서대로 관찰한다."
+        ],
+        "epistemicKind": "VERSIONED_REFERENCE_WITH_ORIGINAL_EXAMPLE"
+      },
+      "referenceIds": [
+        "editorial:reference:a11b6c86-e869-5af1-8b35-921783905b75",
+        "editorial:reference:180527ac-8637-51b1-874d-090b93b4daed"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:9cba6b82-2b85-53e7-8919-ec4baa1a383c",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "성질은 이름으로 추정하지 않는다",
+        "paragraphs": [
+          "예제는 입력 값에 60을 곱할 뿐이고, IMMUTABLE을 명시했다. PostgreSQL에서 이 속성은 같은 인자에 같은 결과라는 등의 약속을 최적화기에 전달한다. 모든 스칼라 함수가 자동으로 불변이거나 무부작용이라는 뜻은 아니다. 함수의 본문·참조 데이터·설정을 함께 검토해야 한다."
+        ],
+        "epistemicKind": "VERSIONED_TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:7dec7404-68a9-50ef-8af1-51759b4c3aba"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:1ba6449a-aac1-5d87-8620-61a17771c545",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "prose",
+        "title": "NULL 처리를 별도로 읽는다",
+        "paragraphs": [
+          "예제는 STRICT를 선언했다. PostgreSQL은 인자가 NULL이면 함수를 실행하지 않고 NULL 결과를 가정한다. NULL을 0으로 변환하는 예제가 아니며, 이 성질도 '스칼라'라는 말만으로 결정되지 않는다. 실습의 수치는 작은 유한 값으로 한정하며 업무상 음수 허용 같은 정책은 정의하지 않았다."
+        ],
+        "epistemicKind": "VERSIONED_TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:7dec7404-68a9-50ef-8af1-51759b4c3aba"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:9a5df906-0be5-56c1-bb84-0517086ff3c1",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "table",
+        "title": "함수의 구성 읽기",
+        "columns": [
+          "구성",
+          "예제",
+          "의미"
+        ],
+        "rows": [
+          [
+            "이름",
+            "minutes_to_seconds",
+            "호출할 사용자 정의 함수"
+          ],
+          [
+            "인자",
+            "p_minutes numeric",
+            "분 단위 수치 입력"
+          ],
+          [
+            "반환 형식",
+            "RETURNS numeric",
+            "호출 한 번당 수치 값 하나"
+          ],
+          [
+            "본문",
+            "RETURN p_minutes * 60",
+            "환산식"
+          ],
+          [
+            "명시한 속성",
+            "IMMUTABLE / STRICT",
+            "불변성 약속 / NULL 입력 처리"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:d75aac64-e32a-55b6-809b-408c89620d1d",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "table",
+        "title": "자체 작성 결과표 — 실행 로그가 아닌 예상값",
+        "columns": [
+          "입력 행",
+          "minutes",
+          "seconds 예상"
+        ],
+        "rows": [
+          [
+            "A",
+            1,
+            60
+          ],
+          [
+            "B",
+            2.5,
+            150
+          ],
+          [
+            "C",
+            0,
+            0
+          ],
+          [
+            "D",
+            "NULL",
+            "NULL"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/tables/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:6856b2f6-9ee9-5aa1-b2ca-36c3457001ce",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "table",
+        "title": "PostgreSQL 18 예제 범위에서의 비교",
+        "columns": [
+          "구분",
+          "C08 프로시저 예제",
+          "C16 스칼라 함수 예제"
+        ],
+        "rows": [
+          [
+            "정의",
+            "CREATE PROCEDURE",
+            "CREATE FUNCTION ... RETURNS numeric"
+          ],
+          [
+            "호출",
+            "CALL ...",
+            "SELECT ... 또는 쿼리 식"
+          ],
+          [
+            "관찰",
+            "재고 표의 값이 변경됨",
+            "호출 식의 수치 결과"
+          ],
+          [
+            "주의",
+            "출력 매개변수를 가질 수도 있음",
+            "전체 함수가 자동으로 불변·무부작용인 것은 아님"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/tables/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:3234c2eb-fc01-599d-a181-7ea130a473fb",
+      "kind": "ContentBlock",
+      "order": 8,
+      "content": {
+        "type": "code",
+        "language": "sql",
+        "dialect": "PostgreSQL 18",
+        "title": "독립 실습 SQL",
+        "text": "-- PostgreSQL 18 / 새 실습용 DB에서 실행하는 독립 예제\n-- 아래 결과표는 예상값이며 이번 환경에서 실행한 로그가 아니다.\nBEGIN;\n\nCREATE SCHEMA sl_lesson_c16_20261024;\n\nCREATE FUNCTION sl_lesson_c16_20261024.minutes_to_seconds(\n    p_minutes numeric\n)\nRETURNS numeric\nLANGUAGE SQL\nIMMUTABLE\nSTRICT\nRETURN p_minutes * 60;\n\n-- 한 번의 호출에서 numeric 값 하나를 예상한다.\nSELECT sl_lesson_c16_20261024.minutes_to_seconds(2.5) AS seconds;\n\n-- 입력 행 네 개마다 함수를 적용한다.\nSELECT label,\n       sl_lesson_c16_20261024.minutes_to_seconds(minutes) AS seconds\n  FROM (VALUES\n        ('A', 1::numeric),\n        ('B', 2.5::numeric),\n        ('C', 0::numeric),\n        ('D', NULL::numeric)\n       ) AS samples(label, minutes)\n ORDER BY label;\n\nROLLBACK;",
+        "status": "DOCUMENT_COMPARED_NOT_EXECUTED",
+        "notes": [
+          "스키마 생성 권한이 있는 새 실습용 DB와 해당 이름의 스키마가 없는 상태를 전제로 한다.",
+          "첫 SELECT의 예상값은 수치 150이다. 도구가 표시하는 소수 자릿수는 여기서 동일성을 판정하는 기준이 아니다.",
+          "D 행의 NULL은 0이 아니다. 출력 도구에서 빈칸처럼 보이더라도 의미를 구분한다.",
+          "실습은 별도 스키마에서 시작해 마지막 ROLLBACK으로 끝나도록 구성했다. 이번 환경에서 실행한 SQL 로그는 없다."
+        ]
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/code",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:d2ce75d0-e01a-5054-8d87-3c115c0359ac",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "minutes_to_seconds(2.5)의 예상 반환 형식과 값은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "numeric 형식의 수치 150.",
+      "explanation": "본문이 2.5에 60을 곱한다. 문자열 '150초'를 반환하도록 정의하지 않았다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:e4c08ca0-0ead-5dd3-8e4b-3755dd171fcb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:8ce6769a-b369-54f0-a9d9-e29fabd7135d",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "네 입력 행마다 이 스칼라 함수를 적용하면 결과가 반드시 한 행인가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "아니다. 예제 쿼리는 네 입력 행에 대한 네 결과 행을 예상한다.",
+      "explanation": "스칼라는 각 호출의 반환값에 관한 말이지 전체 쿼리의 행 수를 한 개로 제한하지 않는다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:59a37a81-d76f-5a11-a88f-3d49f99e6dd0"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:ccb1e9c1-bcef-5da7-87d3-bfbd804aac7d",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "입력이 NULL일 때 예제의 예상 결과는?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "NULL.",
+      "explanation": "STRICT를 명시했기 때문이다. 0으로 바꾸는 규칙은 없다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:bd12bdb8-f7c7-5cfd-a497-bd32fd5d021c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:0bf69f43-4f9c-5f79-944c-9e3931e2c712",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "이 함수가 IMMUTABLE인 이유를 '스칼라이기 때문'이라고 설명해도 되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "안 된다.",
+      "explanation": "예제 본문과 명시적 속성의 약속을 읽어야 한다. 스칼라 여부만으로 불변성은 정해지지 않는다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:bd12bdb8-f7c7-5cfd-a497-bd32fd5d021c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:d928c163-51ca-5277-83b5-c9ca0816efe0",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "RETURNS TABLE 형식의 모든 사용자 정의 함수를 이 C16 단원에 포함하는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "포함하지 않는다.",
+      "explanation": "현재 후보는 단일 값 반환의 좁은 범위를 대상으로 한다.",
+      "misconception": null,
+      "objectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:abcc6dcd-6a4a-51eb-a6c7-00ef8c138d00",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "이 예제 함수를 PostgreSQL 18에서 CALL로 호출하는 것으로 바꾸어도 되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "그렇게 바꾸지 않는다. SELECT 식의 함수 호출을 사용한다.",
+      "explanation": "CALL은 프로시저 호출을 위한 구문이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:e4c08ca0-0ead-5dd3-8e4b-3755dd171fcb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:e86ba887-1416-52cb-8f20-e87c50b90ee6",
+      "kind": "Flashcard",
+      "front": "스칼라 사용자 정의 DB 함수의 이번 범위?",
+      "back": "인자를 받아 호출 한 번에 단일 값을 반환하는 DB 함수.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:f74c029d-c753-51e8-8482-aec64683bace",
+      "kind": "Flashcard",
+      "front": "RETURNS는 무엇을 읽는 단서인가?",
+      "back": "반환 형식. 이 예제는 numeric이다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:882137ae-9570-584a-bddf-18fc6b1aedee",
+      "kind": "Flashcard",
+      "front": "한 호출의 단일 값과 쿼리 행 수는 같은가?",
+      "back": "다르다. 여러 입력 행에 각각 함수를 적용할 수 있다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:0f81f741-f0ef-5b3d-ade8-34eb24cd921d",
+      "kind": "Flashcard",
+      "front": "STRICT와 IMMUTABLE은 자동 성질인가?",
+      "back": "아니다. PostgreSQL에서 별도로 읽고 검토할 함수 속성이다.",
+      "order": 4,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:practice:a6183b0e-773c-5cce-bc58-aac6cd2dd580",
+      "kind": "PracticalExercise",
+      "title": "실습: 단일 값과 여러 결과 행",
+      "prompt": "독립 실습 SQL을 읽고 단일 호출과 네 입력 행 쿼리의 결과를 작성한다. 각 행에 반환값이 몇 개인지, 전체 결과가 몇 행인지 구분한다. PostgreSQL 18 실습 DB에서 실행할 경우 예상표와 실제 결과를 별도로 기록한다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "관찰",
+        "예상 결과"
+      ],
+      "expectedRows": [
+        [
+          "단일 호출",
+          "수치 150 한 값"
+        ],
+        [
+          "A",
+          "60"
+        ],
+        [
+          "B",
+          "150"
+        ],
+        [
+          "C",
+          "0"
+        ],
+        [
+          "D",
+          "NULL"
+        ],
+        [
+          "네 입력 행 쿼리",
+          "결과 4행, 행마다 seconds 값 하나"
+        ]
+      ],
+      "rubric": [
+        "150을 숫자 반환값으로 설명한다.",
+        "NULL과 0을 구분한다.",
+        "한 호출의 결과와 전체 쿼리의 행 수를 구분한다.",
+        "문서 대조와 실제 DB 실행의 검증 수준을 구분한다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "NOT_RUN_NO_LOCAL_POSTGRESQL",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:59a37a81-d76f-5a11-a88f-3d49f99e6dd0",
+        "editorial:objective:bd12bdb8-f7c7-5cfd-a497-bd32fd5d021c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:reference:7dec7404-68a9-50ef-8af1-51759b4c3aba",
+      "kind": "TechnicalReference",
+      "sourceCode": "P3",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "P3",
+        "title": "PostgreSQL 18 — CREATE FUNCTION",
+        "url": "https://www.postgresql.org/docs/18/sql-createfunction.html",
+        "pinpoint": "Synopsis; rettype; SETOF; volatility; STRICT; SQL body",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_EXCERPT_READ",
+        "role": "VERSIONED_IMPLEMENTATION_REFERENCE",
+        "limit": "스칼라 함수만 집필 대상으로 삼는다. 불변성·무부작용은 모든 함수에 자동으로 부여되는 성질이 아니다."
+      },
+      "title": "PostgreSQL 18 — CREATE FUNCTION",
+      "url": "https://www.postgresql.org/docs/18/sql-createfunction.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:a11b6c86-e869-5af1-8b35-921783905b75",
+      "kind": "TechnicalReference",
+      "sourceCode": "P2",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "P2",
+        "title": "PostgreSQL 18 — CALL",
+        "url": "https://www.postgresql.org/docs/18/sql-call.html",
+        "pinpoint": "Description; Notes",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "VERSIONED_IMPLEMENTATION_REFERENCE",
+        "limit": "출력 매개변수와 명시적 트랜잭션의 제약을 구분한다. 모든 프로시저가 결과를 전혀 돌려주지 않는다는 근거로 쓰지 않는다."
+      },
+      "title": "PostgreSQL 18 — CALL",
+      "url": "https://www.postgresql.org/docs/18/sql-call.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:180527ac-8637-51b1-874d-090b93b4daed",
+      "kind": "TechnicalReference",
+      "sourceCode": "P4",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "P4",
+        "title": "PostgreSQL 18 — User-Defined Procedures §36.4",
+        "url": "https://www.postgresql.org/docs/18/xproc.html",
+        "pinpoint": "procedure/function differences",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "VERSIONED_IMPLEMENTATION_REFERENCE",
+        "limit": "함수 값 반환과 프로시저의 출력 매개변수를 구분한다."
+      },
+      "title": "PostgreSQL 18 — User-Defined Procedures §36.4",
+      "url": "https://www.postgresql.org/docs/18/xproc.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:21b2f7da-c67a-53c2-8f62-7f4ef2317757",
+      "kind": "TechnicalReference",
+      "sourceCode": "P5",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "P5",
+        "title": "PostgreSQL 18 — ROLLBACK",
+        "url": "https://www.postgresql.org/docs/18/sql-rollback.html",
+        "pinpoint": "Description",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "VERSIONED_IMPLEMENTATION_REFERENCE",
+        "limit": "실습을 BEGIN/ROLLBACK으로 구성하는 설명 근거. 이 환경에서 SQL 실행이 이루어졌다는 증거는 아니다."
+      },
+      "title": "PostgreSQL 18 — ROLLBACK",
+      "url": "https://www.postgresql.org/docs/18/sql-rollback.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected editorial entities only, not the complete 24-lesson bundle",
+    "Raw Library file and ZIP bytes were not hash-verified",
+    "Existing review and source execution states are historical records, not approvals"
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "format": "securitylearning.editorial-practice",
+  "formatRevision": 1,
+  "moduleId": "editorial:20261024:scalar-db-function:1",
+  "moduleRevision": "draft-2",
+  "locale": "ko-KR",
+  "editorialOnly": true,
+  "publishable": false,
+  "publicationDecision": "HOLD",
+  "officialPastQuestionsUsed": false,
+  "questions": [
+    {
+      "id": "Q1",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:d2ce75d0-e01a-5054-8d87-3c115c0359ac",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/12",
+        "entityId": "editorial:question:d2ce75d0-e01a-5054-8d87-3c115c0359ac",
+        "entitySha256": "3cf001d04c95d9e59361fc02b7f10caac7249b0f02cd8044064d544c342993e1",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/334"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:e4c08ca0-0ead-5dd3-8e4b-3755dd171fcb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C16",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "minutes_to_seconds(2.5)의 예상 반환 형식과 값은?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "numeric 형식의 수치 150.",
+      "rationale": "본문이 2.5에 60을 곱한다. 문자열 '150초'를 반환하도록 정의하지 않았다.",
+      "answerRef": "answers.ko.md#q1",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q1-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q1-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q1",
+        "Q1-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:8ce6769a-b369-54f0-a9d9-e29fabd7135d",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/13",
+        "entityId": "editorial:question:8ce6769a-b369-54f0-a9d9-e29fabd7135d",
+        "entitySha256": "f7085be0436a2cf370bf31d643779011972b05d072efd2da2f4d620403c6ca66",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/335"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:59a37a81-d76f-5a11-a88f-3d49f99e6dd0"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C16",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "네 입력 행마다 이 스칼라 함수를 적용하면 결과가 반드시 한 행인가?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "아니다. 예제 쿼리는 네 입력 행에 대한 네 결과 행을 예상한다.",
+      "rationale": "스칼라는 각 호출의 반환값에 관한 말이지 전체 쿼리의 행 수를 한 개로 제한하지 않는다.",
+      "answerRef": "answers.ko.md#q2",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q2-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q2-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q2",
+        "Q2-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:ccb1e9c1-bcef-5da7-87d3-bfbd804aac7d",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/14",
+        "entityId": "editorial:question:ccb1e9c1-bcef-5da7-87d3-bfbd804aac7d",
+        "entitySha256": "18cfcfeb5a1a1ee9172734490ddb0a7920f1d29bad2315fa0221a704ee204d25",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/336"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:bd12bdb8-f7c7-5cfd-a497-bd32fd5d021c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C16",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "입력이 NULL일 때 예제의 예상 결과는?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "NULL.",
+      "rationale": "STRICT를 명시했기 때문이다. 0으로 바꾸는 규칙은 없다.",
+      "answerRef": "answers.ko.md#q3",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q3-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q3-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q3",
+        "Q3-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:0bf69f43-4f9c-5f79-944c-9e3931e2c712",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/15",
+        "entityId": "editorial:question:0bf69f43-4f9c-5f79-944c-9e3931e2c712",
+        "entitySha256": "fc4ed4306f094bd3603471ab498f3f8080ece2d42dc95be29342e56f51d49712",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/337"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:bd12bdb8-f7c7-5cfd-a497-bd32fd5d021c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C16",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "이 함수가 IMMUTABLE인 이유를 '스칼라이기 때문'이라고 설명해도 되는가?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "안 된다.",
+      "rationale": "예제 본문과 명시적 속성의 약속을 읽어야 한다. 스칼라 여부만으로 불변성은 정해지지 않는다.",
+      "answerRef": "answers.ko.md#q4",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:d928c163-51ca-5277-83b5-c9ca0816efe0",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/16",
+        "entityId": "editorial:question:d928c163-51ca-5277-83b5-c9ca0816efe0",
+        "entitySha256": "cca80f428c6587ee6393cb52beb24ac69d8339071cabd72afed43f1f2a85da02",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/338"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [],
+      "sourceObjectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "conceptCandidateRef": "C16",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "RETURNS TABLE 형식의 모든 사용자 정의 함수를 이 C16 단원에 포함하는가?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "포함하지 않는다.",
+      "rationale": "현재 후보는 단일 값 반환의 좁은 범위를 대상으로 한다.",
+      "answerRef": "answers.ko.md#q5",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q5-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q5-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q5",
+        "Q5-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:abcc6dcd-6a4a-51eb-a6c7-00ef8c138d00",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/17",
+        "entityId": "editorial:question:abcc6dcd-6a4a-51eb-a6c7-00ef8c138d00",
+        "entitySha256": "9233eec9bd71c08091ae2e1c1f6006c752def995d5ba4036db212632c7026dc9",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/339"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:e4c08ca0-0ead-5dd3-8e4b-3755dd171fcb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C16",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "이 예제 함수를 PostgreSQL 18에서 CALL로 호출하는 것으로 바꾸어도 되는가?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "그렇게 바꾸지 않는다. SELECT 식의 함수 호출을 사용한다.",
+      "rationale": "CALL은 프로시저 호출을 위한 구문이다.",
+      "answerRef": "answers.ko.md#q6",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q6-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q6-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q6",
+        "Q6-EXPLANATION"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "EX1",
+      "kind": "ORIGINAL_SQL_READING_EXERCISE",
+      "sourceEntityId": "editorial:practice:a6183b0e-773c-5cce-bc58-aac6cd2dd580",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/22",
+        "entityId": "editorial:practice:a6183b0e-773c-5cce-bc58-aac6cd2dd580",
+        "entitySha256": "1d7a2e76e7349a824c1398c6370bc2d2f51cd5614ab60e5801cb8cc6db3a1d93",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/344"
+      },
+      "objectiveIds": [
+        "LO2",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:59a37a81-d76f-5a11-a88f-3d49f99e6dd0",
+        "editorial:objective:bd12bdb8-f7c7-5cfd-a497-bd32fd5d021c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C16",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "title": "실습: 단일 값과 여러 결과 행",
+      "prompt": "독립 실습 SQL을 읽고 단일 호출과 네 입력 행 쿼리의 결과를 작성한다. 각 행에 반환값이 몇 개인지, 전체 결과가 몇 행인지 구분한다. PostgreSQL 18 실습 DB에서 실행할 경우 예상표와 실제 결과를 별도로 기록한다.",
+      "expectedColumns": [
+        "관찰",
+        "예상 결과"
+      ],
+      "expectedRows": [
+        [
+          "단일 호출",
+          "수치 150 한 값"
+        ],
+        [
+          "A",
+          "60"
+        ],
+        [
+          "B",
+          "150"
+        ],
+        [
+          "C",
+          "0"
+        ],
+        [
+          "D",
+          "NULL"
+        ],
+        [
+          "네 입력 행 쿼리",
+          "결과 4행, 행마다 seconds 값 하나"
+        ]
+      ],
+      "sourceRubric": [
+        "150을 숫자 반환값으로 설명한다.",
+        "NULL과 0을 구분한다.",
+        "한 호출의 결과와 전체 쿼리의 행 수를 구분한다.",
+        "문서 대조와 실제 DB 실행의 검증 수준을 구분한다."
+      ],
+      "sourceExecutionStatus": "NOT_RUN_NO_LOCAL_POSTGRESQL",
+      "currentExecutionStatus": "NOT_RUN_NO_LOCAL_POSTGRESQL",
+      "databaseExecutedInThisTask": false,
+      "sqlFile": "example.sql",
+      "answerRef": "answers.ko.md#ex1",
+      "submissionTemplate": {
+        "columns": [
+          "관찰",
+          "예상 결과"
+        ],
+        "rows": [
+          [
+            "단일 호출",
+            ""
+          ],
+          [
+            "A",
+            ""
+          ],
+          [
+            "B",
+            ""
+          ],
+          [
+            "C",
+            ""
+          ],
+          [
+            "D",
+            ""
+          ],
+          [
+            "네 입력 행 쿼리",
+            ""
+          ]
+        ]
+      },
+      "rubric": {
+        "maxPoints": 8,
+        "authorship": "REPOSITORY_EDITORIAL_SCORING_ADDITION",
+        "criteria": [
+          {
+            "id": "EX1-R1",
+            "points": 2,
+            "text": "150을 숫자 반환값으로 설명한다."
+          },
+          {
+            "id": "EX1-R2",
+            "points": 2,
+            "text": "NULL과 0을 구분한다."
+          },
+          {
+            "id": "EX1-R3",
+            "points": 2,
+            "text": "한 호출의 결과와 전체 쿼리의 행 수를 구분한다."
+          },
+          {
+            "id": "EX1-R4",
+            "points": 2,
+            "text": "문서 대조와 실제 DB 실행의 검증 수준을 구분한다."
+          }
+        ],
+        "partialCreditRule": "각 기준 모두 충족 2점, 일부 근거만 제시 1점, 누락·반대 의미 0점.",
+        "equivalentWordingAccepted": true,
+        "use": "EDITORIAL_PRACTICE_ONLY_NOT_CREDENTIAL_COMPETENCE"
+      },
+      "assetIds": [
+        "EX1",
+        "EX1-EXPLANATION"
+      ]
+    }
+  ],
+  "scoring": {
+    "questionMaxPoints": 12,
+    "exerciseMaxPoints": 8,
+    "totalMaxPoints": 20,
+    "automaticGrading": false,
+    "passThreshold": null,
+    "learnerEvidenceWrites": false,
+    "competenceClaimAllowed": false
+  }
+}

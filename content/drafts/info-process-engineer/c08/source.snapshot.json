@@ -1,0 +1,1052 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-24",
+  "timeZone": "Asia/Seoul",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "modifiedAt": "2026-10-24T12:17:48.063958Z",
+    "versionId": "1",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "formatVersion": "1.0-draft",
+    "entityPointers": {
+      "editorial:lesson:d8a2193f-d16e-5a2a-a941-4791e60e232d": "/entities/142",
+      "editorial:objective:d4adb55c-7261-5a19-8269-78fabc2be339": "/entities/121",
+      "editorial:objective:8cd3bd3d-084f-586f-b83b-92df87714f6b": "/entities/122",
+      "editorial:objective:14a81d83-2dee-5e7e-9933-34a2f2c27768": "/entities/123",
+      "editorial:block:9bd7ac47-b2bc-51d5-b9a2-314c0e7c8a0c": "/entities/124",
+      "editorial:block:4e55de35-f372-5022-880d-973213e658ba": "/entities/125",
+      "editorial:block:1b8ecc13-9b74-5ee8-883d-a226241d9e60": "/entities/126",
+      "editorial:block:675bbf4e-4e69-51f6-a23b-aa08d362e7a2": "/entities/127",
+      "editorial:block:e2a66f5b-5b3d-50d9-af5a-318a3e3259ca": "/entities/128",
+      "editorial:block:1ccbe400-46b1-5030-a2a4-e695ab40a678": "/entities/129",
+      "editorial:block:68d326c9-6f18-5b85-8991-ced8200773e3": "/entities/130",
+      "editorial:question:0cdfe4ca-eff2-53bd-9a67-497475c13a83": "/entities/131",
+      "editorial:question:757a92fd-748c-5d2f-9670-7fab0345b7ad": "/entities/132",
+      "editorial:question:8a3cb4b9-f7b9-57ec-892f-87670c7ad993": "/entities/133",
+      "editorial:question:c58cd3f8-f81b-512d-b1ed-b7e87582f469": "/entities/134",
+      "editorial:question:e5996aab-93c5-5b82-8939-ef65e5046e92": "/entities/135",
+      "editorial:question:c00abe06-e4f0-524c-8327-d1ebbed38661": "/entities/136",
+      "editorial:flashcard:7bf5a3c0-030f-5b45-9712-055f0886fe33": "/entities/137",
+      "editorial:flashcard:7c133432-a240-5815-9fd6-2e4a521d1c5d": "/entities/138",
+      "editorial:flashcard:fa8f1e5a-c6e3-5db8-976a-60841dee6edf": "/entities/139",
+      "editorial:flashcard:726cb51d-1423-5907-9c46-8e0dca69fcef": "/entities/140",
+      "editorial:practice:d604f7cf-74c4-578b-b4df-cd5e3f0e424c": "/entities/141",
+      "editorial:reference:b0a831ac-3bc0-5440-b1c5-c0c944eec71c": "/entities/492",
+      "editorial:reference:a11b6c86-e869-5af1-8b35-921783905b75": "/entities/493",
+      "editorial:reference:180527ac-8637-51b1-874d-090b93b4daed": "/entities/494",
+      "editorial:reference:21b2f7da-c67a-53c2-8f62-7f4ef2317757": "/entities/495"
+    },
+    "counts": {
+      "LearningObjective": 76,
+      "ContentBlock": 158,
+      "Question": 142,
+      "Flashcard": 92,
+      "PracticalExercise": 26,
+      "Lesson": 24,
+      "TechnicalReference": 40
+    }
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_LIBRARY_FULL_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "26b11b0826ae64d1e19347f4d71dab14e084357bd48e8a80c7008fad6f870e46",
+  "entities": [
+    {
+      "id": "editorial:lesson:d8a2193f-d16e-5a2a-a941-4791e60e232d",
+      "kind": "Lesson",
+      "order": 8,
+      "title": "DBMS 저장 프로시저",
+      "sourceTitle": "DBMS 저장 프로시저",
+      "subtitle": "이름 있는 DB 루틴의 정의·매개변수·호출을 읽기",
+      "sourceLessonId": "editorial:20261024:db-stored-procedure:1",
+      "candidateTarget": {
+        "candidateId": "C08",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2",
+        "sourceAssetId": "editorial:20261024:db-stored-procedure:1",
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "editorial:objective:d4adb55c-7261-5a19-8269-78fabc2be339",
+        "editorial:objective:8cd3bd3d-084f-586f-b83b-92df87714f6b",
+        "editorial:objective:14a81d83-2dee-5e7e-9933-34a2f2c27768"
+      ],
+      "contentBlockIds": [
+        "editorial:block:9bd7ac47-b2bc-51d5-b9a2-314c0e7c8a0c",
+        "editorial:block:4e55de35-f372-5022-880d-973213e658ba",
+        "editorial:block:1b8ecc13-9b74-5ee8-883d-a226241d9e60",
+        "editorial:block:675bbf4e-4e69-51f6-a23b-aa08d362e7a2",
+        "editorial:block:e2a66f5b-5b3d-50d9-af5a-318a3e3259ca",
+        "editorial:block:1ccbe400-46b1-5030-a2a4-e695ab40a678",
+        "editorial:block:68d326c9-6f18-5b85-8991-ced8200773e3"
+      ],
+      "questionIds": [
+        "editorial:question:0cdfe4ca-eff2-53bd-9a67-497475c13a83",
+        "editorial:question:757a92fd-748c-5d2f-9670-7fab0345b7ad",
+        "editorial:question:8a3cb4b9-f7b9-57ec-892f-87670c7ad993",
+        "editorial:question:c58cd3f8-f81b-512d-b1ed-b7e87582f469",
+        "editorial:question:e5996aab-93c5-5b82-8939-ef65e5046e92",
+        "editorial:question:c00abe06-e4f0-524c-8327-d1ebbed38661"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:7bf5a3c0-030f-5b45-9712-055f0886fe33",
+        "editorial:flashcard:7c133432-a240-5815-9fd6-2e4a521d1c5d",
+        "editorial:flashcard:fa8f1e5a-c6e3-5db8-976a-60841dee6edf",
+        "editorial:flashcard:726cb51d-1423-5907-9c46-8e0dca69fcef"
+      ],
+      "practiceIds": [
+        "editorial:practice:d604f7cf-74c4-578b-b4df-cd5e3f0e424c"
+      ],
+      "referenceIds": [
+        "editorial:reference:b0a831ac-3bc0-5440-b1c5-c0c944eec71c",
+        "editorial:reference:a11b6c86-e869-5af1-8b35-921783905b75",
+        "editorial:reference:180527ac-8637-51b1-874d-090b93b4daed",
+        "editorial:reference:21b2f7da-c67a-53c2-8f62-7f4ef2317757"
+      ],
+      "misconceptions": [
+        "CREATE PROCEDURE를 실행하면 곧바로 재고 변경 본문도 수행된다고 생각하기.",
+        "프로시저라는 이유로 중복 호출이 자동 방지된다고 생각하기.",
+        "일치 행이 없는데 자동 INSERT가 일어날 것으로 기대하기.",
+        "한 DBMS의 호출·반환·트랜잭션 규칙을 모든 DBMS에 적용하기."
+      ],
+      "scopeLimit": "DBMS별 상세 트랜잭션·권한·동시성·오류 처리·성능 보장, 모든 애플리케이션 데이터 접근 루틴은 제외한다. 이 예제는 실제 재고 업무의 완성 구현이 아니다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_APPROVED_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "ORIGINAL_AI_ASSISTED",
+        "lessonId": "editorial:20261024:db-stored-procedure:1",
+        "candidateId": "C08",
+        "title": "DBMS 저장 프로시저",
+        "subtitle": "이름 있는 DB 루틴의 정의·매개변수·호출을 읽기",
+        "sourceRefs": [
+          "P1",
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "objectives": [
+          "루틴의 이름·입력 매개변수·본문을 식별한다.",
+          "PostgreSQL 18에서 프로시저를 정의하고 CALL로 호출하는 흐름을 설명한다.",
+          "실행 전후 데이터 상태와 호출 횟수를 구분한다."
+        ],
+        "sections": [
+          {
+            "heading": "루틴을 정의하는 일과 호출하는 일",
+            "text": "DBMS 저장 프로시저는 DBMS에 정의한 이름 있는 루틴이다. 이 단원은 PostgreSQL 18의 CREATE PROCEDURE와 CALL을 예로 든다. 정의문은 처리할 본문을 등록하고, 호출문은 구체적인 인자를 전달해 실행한다. 애플리케이션의 모든 데이터 접근 코드를 저장 프로시저라고 부르지 않는다.",
+            "sourceRefs": [
+              "P1",
+              "P2"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE"
+          },
+          {
+            "heading": "입력 값이 본문의 대상과 연산을 정한다",
+            "text": "자체 작성 예제 add_stock의 p_item_id는 변경할 상품을 고르고, p_delta는 더할 수량이다. 본문은 일치하는 행의 quantity에 p_delta를 더한다. 같은 인자를 다시 보내면 같은 증가 연산을 한 번 더 수행하도록 작성했다. 등록한 루틴 이름이 있다고 중복 실행이 자동으로 제거되는 것은 아니다.",
+            "sourceRefs": [],
+            "kind": "ORIGINAL_EXAMPLE_EXPLANATION"
+          },
+          {
+            "heading": "반환과 데이터 변경을 구분한다",
+            "text": "PostgreSQL의 프로시저는 함수 값의 RETURNS 선언으로 결과를 내는 형태가 아니지만 출력 매개변수로 데이터를 돌려줄 수 있다. 이번 예제에는 출력 매개변수가 없고, 별도 SELECT로 변경 후 표를 관찰한다. 따라서 '모든 프로시저는 결과를 전혀 돌려주지 않는다'는 식으로 일반화하지 않는다.",
+            "sourceRefs": [
+              "P4"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE"
+          },
+          {
+            "heading": "트랜잭션은 별도 규칙을 따른다",
+            "text": "PostgreSQL에서 명시적 트랜잭션 블록 안의 CALL은 호출된 프로시저 내부에서 트랜잭션 제어문을 실행할 수 없다. 이 예제의 프로시저 본문에는 COMMIT·ROLLBACK이 없다. 바깥 BEGIN과 ROLLBACK으로 실습을 구성한다. BEGIN ATOMIC은 SQL 본문의 블록 표기이며 외부 BEGIN과 같은 역할로 읽지 않는다.",
+            "sourceRefs": [
+              "P1",
+              "P2",
+              "P5"
+            ],
+            "kind": "VERSIONED_TECHNICAL_PARAPHRASE"
+          }
+        ],
+        "tables": [
+          {
+            "title": "정의·호출·관찰의 구분",
+            "columns": [
+              "구문",
+              "역할",
+              "이번 예제에서 볼 것"
+            ],
+            "rows": [
+              [
+                "CREATE PROCEDURE",
+                "DBMS에 루틴 정의",
+                "이름·두 입력 형식·UPDATE 본문"
+              ],
+              [
+                "CALL add_stock(101, 2)",
+                "인자를 넣어 실행",
+                "101번 행에 2를 더함"
+              ],
+              [
+                "SELECT ... ORDER BY item_id",
+                "변경 후 데이터 관찰",
+                "101번 수량 5, 202번 수량 5 예상"
+              ],
+              [
+                "ROLLBACK",
+                "바깥 트랜잭션 취소",
+                "실습 변경을 확정하지 않음"
+              ]
+            ]
+          },
+          {
+            "title": "자체 작성 상태 추적 — 실행 로그가 아닌 예상값",
+            "columns": [
+              "시점",
+              "101번 수량",
+              "202번 수량",
+              "해석"
+            ],
+            "rows": [
+              [
+                "초기",
+                3,
+                5,
+                "두 행에서 시작"
+              ],
+              [
+                "add_stock(101, 2) 1회 뒤",
+                5,
+                5,
+                "101만 증가"
+              ],
+              [
+                "같은 호출 2회 누적 뒤",
+                7,
+                5,
+                "증가가 다시 적용됨"
+              ],
+              [
+                "add_stock(999, 2) 뒤",
+                7,
+                5,
+                "일치 행 없음. 999 행 자동 생성 없음"
+              ]
+            ]
+          }
+        ],
+        "code": {
+          "language": "sql",
+          "dialect": "PostgreSQL 18",
+          "title": "독립 실습 SQL",
+          "text": "-- PostgreSQL 18 / 새 실습용 DB에서 실행하는 독립 예제\n-- 아래 결과표는 예상값이며 이번 환경에서 실행한 로그가 아니다.\nBEGIN;\n\nCREATE SCHEMA sl_lesson_c08_20261024;\n\nCREATE TABLE sl_lesson_c08_20261024.stock (\n    item_id integer PRIMARY KEY,\n    quantity integer NOT NULL CHECK (quantity >= 0)\n);\n\nINSERT INTO sl_lesson_c08_20261024.stock (item_id, quantity)\nVALUES (101, 3), (202, 5);\n\nCREATE PROCEDURE sl_lesson_c08_20261024.add_stock(\n    p_item_id integer,\n    p_delta integer\n)\nLANGUAGE SQL\nBEGIN ATOMIC\n    UPDATE sl_lesson_c08_20261024.stock\n       SET quantity = quantity + p_delta\n     WHERE item_id = p_item_id;\nEND;\n\nCALL sl_lesson_c08_20261024.add_stock(101, 2);\n\n-- 관찰 A: (101, 5), (202, 5)를 예상한다.\nSELECT item_id, quantity\n  FROM sl_lesson_c08_20261024.stock\n ORDER BY item_id;\n\nCALL sl_lesson_c08_20261024.add_stock(101, 2);\nCALL sl_lesson_c08_20261024.add_stock(999, 2);\n\n-- 관찰 B: (101, 7), (202, 5)를 예상한다.\n-- 999 행은 자동 생성되지 않는다.\nSELECT item_id, quantity\n  FROM sl_lesson_c08_20261024.stock\n ORDER BY item_id;\n\nROLLBACK;",
+          "status": "DOCUMENT_COMPARED_NOT_EXECUTED",
+          "notes": [
+            "스키마 생성 권한이 있는 새 실습용 DB를 전제로 한다. 실제 서비스 DB와 연결하는 절차는 포함하지 않는다.",
+            "해당 이름의 스키마가 없는 상태에서 전체 스크립트를 순서대로 실행하도록 구성했다.",
+            "없는 상품을 오류로 처리하거나 중복 호출을 제어하는 요구는 예제 본문에 구현하지 않았다.",
+            "관찰 결과가 나오기 전 종료하거나 오류가 발생하면 같은 세션의 트랜잭션 상태를 확인한다. 이 자료는 DBMS 실행 로그를 제공하지 않는다."
+          ]
+        },
+        "misconceptions": [
+          "CREATE PROCEDURE를 실행하면 곧바로 재고 변경 본문도 수행된다고 생각하기.",
+          "프로시저라는 이유로 중복 호출이 자동 방지된다고 생각하기.",
+          "일치 행이 없는데 자동 INSERT가 일어날 것으로 기대하기.",
+          "한 DBMS의 호출·반환·트랜잭션 규칙을 모든 DBMS에 적용하기."
+        ],
+        "questions": [
+          {
+            "question": "이 예제에서 루틴을 등록하는 문장과 실행하는 문장은?",
+            "answer": "등록은 CREATE PROCEDURE, 실행은 CALL이다.",
+            "explanation": "정의와 인자를 넣는 호출은 서로 다른 단계다."
+          },
+          {
+            "question": "초기 101번 수량이 3일 때 add_stock(101, 2)를 두 번 실행하면?",
+            "answer": "중간 5, 최종 7을 예상한다.",
+            "explanation": "본문이 기존 수량에 더하도록 작성되었으며 중복 제거 로직이 없다."
+          },
+          {
+            "question": "p_item_id와 p_delta의 역할은?",
+            "answer": "p_item_id는 대상 행, p_delta는 더할 수량을 정한다.",
+            "explanation": "본문의 WHERE와 SET을 각각 따라 읽는다."
+          },
+          {
+            "question": "999번 행이 없을 때 현재 본문은 그 행을 생성하는가?",
+            "answer": "생성하지 않는다.",
+            "explanation": "예제는 UPDATE만 수행한다. 없는 상품을 오류로 표시하는 별도 구현도 없다."
+          },
+          {
+            "question": "'프로시저는 데이터를 전혀 반환할 수 없다'는 말은 PostgreSQL 18에서 맞는가?",
+            "answer": "맞지 않는다. 출력 매개변수로 데이터를 돌려줄 수 있다.",
+            "explanation": "함수 값 반환과 출력 매개변수를 구분한다. 이번 예제에는 출력 매개변수가 없다."
+          },
+          {
+            "question": "이 실습의 CALL을 감싼 BEGIN 때문에 본문에 COMMIT을 마음대로 넣어도 되는가?",
+            "answer": "안 된다.",
+            "explanation": "명시적 트랜잭션 블록 안의 CALL에 적용되는 PostgreSQL 제약을 확인해야 한다. 현재 본문에는 트랜잭션 제어문이 없다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "저장 프로시저의 핵심 구성?",
+            "back": "DBMS에 정의된 이름·매개변수·실행 본문."
+          },
+          {
+            "front": "PostgreSQL 18의 프로시저 호출문?",
+            "back": "CALL 이름(인자). 함수 호출과 구분한다."
+          },
+          {
+            "front": "예제에서 같은 증가 호출을 반복하면?",
+            "back": "본문이 다시 수행되어 수량이 추가로 증가한다."
+          },
+          {
+            "front": "출력 매개변수가 없을 때 데이터 변경은 어떻게 관찰하는가?",
+            "back": "예제에서는 별도 SELECT로 변경 전후 표를 비교한다."
+          }
+        ],
+        "practice": {
+          "title": "실습: 두 번 호출과 없는 대상 비교",
+          "type": "SQL_DRAFT_EXERCISE",
+          "prompt": "위 전체 SQL을 읽고 관찰 A·B의 두 행을 먼저 예측한다. 독립된 PostgreSQL 18 실습 DB가 있다면 스키마가 없는 새 세션에서 전체 스크립트를 순서대로 실행하여 예측과 비교한다. 999번 호출이 추가 행을 만들거나 변경량을 알려준다고 가정하지 않는다.",
+          "expectedColumns": [
+            "관찰",
+            "item_id",
+            "quantity 예상"
+          ],
+          "expectedRows": [
+            [
+              "A",
+              101,
+              5
+            ],
+            [
+              "A",
+              202,
+              5
+            ],
+            [
+              "B",
+              101,
+              7
+            ],
+            [
+              "B",
+              202,
+              5
+            ]
+          ],
+          "rubric": [
+            "정의와 호출 단계가 다름을 설명한다.",
+            "반복 호출 후 7을 예측한다.",
+            "999가 자동 생성되지 않음을 확인 대상으로 적는다.",
+            "예상값과 실제 실행 결과가 있을 경우 그 로그를 구분해 기록한다."
+          ],
+          "executionStatus": "NOT_RUN_NO_LOCAL_POSTGRESQL"
+        },
+        "remaining": "DBMS별 상세 트랜잭션·권한·동시성·오류 처리·성능 보장, 모든 애플리케이션 데이터 접근 루틴은 제외한다. 이 예제는 실제 재고 업무의 완성 구현이 아니다."
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:d4adb55c-7261-5a19-8269-78fabc2be339",
+      "kind": "LearningObjective",
+      "text": "루틴의 이름·입력 매개변수·본문을 식별한다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:8cd3bd3d-084f-586f-b83b-92df87714f6b",
+      "kind": "LearningObjective",
+      "text": "PostgreSQL 18에서 프로시저를 정의하고 CALL로 호출하는 흐름을 설명한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:14a81d83-2dee-5e7e-9933-34a2f2c27768",
+      "kind": "LearningObjective",
+      "text": "실행 전후 데이터 상태와 호출 횟수를 구분한다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:9bd7ac47-b2bc-51d5-b9a2-314c0e7c8a0c",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "루틴을 정의하는 일과 호출하는 일",
+        "paragraphs": [
+          "DBMS 저장 프로시저는 DBMS에 정의한 이름 있는 루틴이다. 이 단원은 PostgreSQL 18의 CREATE PROCEDURE와 CALL을 예로 든다. 정의문은 처리할 본문을 등록하고, 호출문은 구체적인 인자를 전달해 실행한다. 애플리케이션의 모든 데이터 접근 코드를 저장 프로시저라고 부르지 않는다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:b0a831ac-3bc0-5440-b1c5-c0c944eec71c",
+        "editorial:reference:a11b6c86-e869-5af1-8b35-921783905b75"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:4e55de35-f372-5022-880d-973213e658ba",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "입력 값이 본문의 대상과 연산을 정한다",
+        "paragraphs": [
+          "자체 작성 예제 add_stock의 p_item_id는 변경할 상품을 고르고, p_delta는 더할 수량이다. 본문은 일치하는 행의 quantity에 p_delta를 더한다. 같은 인자를 다시 보내면 같은 증가 연산을 한 번 더 수행하도록 작성했다. 등록한 루틴 이름이 있다고 중복 실행이 자동으로 제거되는 것은 아니다."
+        ],
+        "epistemicKind": "ORIGINAL_EXAMPLE_EXPLANATION"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:1b8ecc13-9b74-5ee8-883d-a226241d9e60",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "반환과 데이터 변경을 구분한다",
+        "paragraphs": [
+          "PostgreSQL의 프로시저는 함수 값의 RETURNS 선언으로 결과를 내는 형태가 아니지만 출력 매개변수로 데이터를 돌려줄 수 있다. 이번 예제에는 출력 매개변수가 없고, 별도 SELECT로 변경 후 표를 관찰한다. 따라서 '모든 프로시저는 결과를 전혀 돌려주지 않는다'는 식으로 일반화하지 않는다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:180527ac-8637-51b1-874d-090b93b4daed"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:675bbf4e-4e69-51f6-a23b-aa08d362e7a2",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "prose",
+        "title": "트랜잭션은 별도 규칙을 따른다",
+        "paragraphs": [
+          "PostgreSQL에서 명시적 트랜잭션 블록 안의 CALL은 호출된 프로시저 내부에서 트랜잭션 제어문을 실행할 수 없다. 이 예제의 프로시저 본문에는 COMMIT·ROLLBACK이 없다. 바깥 BEGIN과 ROLLBACK으로 실습을 구성한다. BEGIN ATOMIC은 SQL 본문의 블록 표기이며 외부 BEGIN과 같은 역할로 읽지 않는다."
+        ],
+        "epistemicKind": "VERSIONED_TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:b0a831ac-3bc0-5440-b1c5-c0c944eec71c",
+        "editorial:reference:a11b6c86-e869-5af1-8b35-921783905b75",
+        "editorial:reference:21b2f7da-c67a-53c2-8f62-7f4ef2317757"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:e2a66f5b-5b3d-50d9-af5a-318a3e3259ca",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "table",
+        "title": "정의·호출·관찰의 구분",
+        "columns": [
+          "구문",
+          "역할",
+          "이번 예제에서 볼 것"
+        ],
+        "rows": [
+          [
+            "CREATE PROCEDURE",
+            "DBMS에 루틴 정의",
+            "이름·두 입력 형식·UPDATE 본문"
+          ],
+          [
+            "CALL add_stock(101, 2)",
+            "인자를 넣어 실행",
+            "101번 행에 2를 더함"
+          ],
+          [
+            "SELECT ... ORDER BY item_id",
+            "변경 후 데이터 관찰",
+            "101번 수량 5, 202번 수량 5 예상"
+          ],
+          [
+            "ROLLBACK",
+            "바깥 트랜잭션 취소",
+            "실습 변경을 확정하지 않음"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:1ccbe400-46b1-5030-a2a4-e695ab40a678",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "table",
+        "title": "자체 작성 상태 추적 — 실행 로그가 아닌 예상값",
+        "columns": [
+          "시점",
+          "101번 수량",
+          "202번 수량",
+          "해석"
+        ],
+        "rows": [
+          [
+            "초기",
+            3,
+            5,
+            "두 행에서 시작"
+          ],
+          [
+            "add_stock(101, 2) 1회 뒤",
+            5,
+            5,
+            "101만 증가"
+          ],
+          [
+            "같은 호출 2회 누적 뒤",
+            7,
+            5,
+            "증가가 다시 적용됨"
+          ],
+          [
+            "add_stock(999, 2) 뒤",
+            7,
+            5,
+            "일치 행 없음. 999 행 자동 생성 없음"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/tables/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:68d326c9-6f18-5b85-8991-ced8200773e3",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "code",
+        "language": "sql",
+        "dialect": "PostgreSQL 18",
+        "title": "독립 실습 SQL",
+        "text": "-- PostgreSQL 18 / 새 실습용 DB에서 실행하는 독립 예제\n-- 아래 결과표는 예상값이며 이번 환경에서 실행한 로그가 아니다.\nBEGIN;\n\nCREATE SCHEMA sl_lesson_c08_20261024;\n\nCREATE TABLE sl_lesson_c08_20261024.stock (\n    item_id integer PRIMARY KEY,\n    quantity integer NOT NULL CHECK (quantity >= 0)\n);\n\nINSERT INTO sl_lesson_c08_20261024.stock (item_id, quantity)\nVALUES (101, 3), (202, 5);\n\nCREATE PROCEDURE sl_lesson_c08_20261024.add_stock(\n    p_item_id integer,\n    p_delta integer\n)\nLANGUAGE SQL\nBEGIN ATOMIC\n    UPDATE sl_lesson_c08_20261024.stock\n       SET quantity = quantity + p_delta\n     WHERE item_id = p_item_id;\nEND;\n\nCALL sl_lesson_c08_20261024.add_stock(101, 2);\n\n-- 관찰 A: (101, 5), (202, 5)를 예상한다.\nSELECT item_id, quantity\n  FROM sl_lesson_c08_20261024.stock\n ORDER BY item_id;\n\nCALL sl_lesson_c08_20261024.add_stock(101, 2);\nCALL sl_lesson_c08_20261024.add_stock(999, 2);\n\n-- 관찰 B: (101, 7), (202, 5)를 예상한다.\n-- 999 행은 자동 생성되지 않는다.\nSELECT item_id, quantity\n  FROM sl_lesson_c08_20261024.stock\n ORDER BY item_id;\n\nROLLBACK;",
+        "status": "DOCUMENT_COMPARED_NOT_EXECUTED",
+        "notes": [
+          "스키마 생성 권한이 있는 새 실습용 DB를 전제로 한다. 실제 서비스 DB와 연결하는 절차는 포함하지 않는다.",
+          "해당 이름의 스키마가 없는 상태에서 전체 스크립트를 순서대로 실행하도록 구성했다.",
+          "없는 상품을 오류로 처리하거나 중복 호출을 제어하는 요구는 예제 본문에 구현하지 않았다.",
+          "관찰 결과가 나오기 전 종료하거나 오류가 발생하면 같은 세션의 트랜잭션 상태를 확인한다. 이 자료는 DBMS 실행 로그를 제공하지 않는다."
+        ]
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/code",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:0cdfe4ca-eff2-53bd-9a67-497475c13a83",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "이 예제에서 루틴을 등록하는 문장과 실행하는 문장은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "등록은 CREATE PROCEDURE, 실행은 CALL이다.",
+      "explanation": "정의와 인자를 넣는 호출은 서로 다른 단계다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:d4adb55c-7261-5a19-8269-78fabc2be339"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:757a92fd-748c-5d2f-9670-7fab0345b7ad",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "초기 101번 수량이 3일 때 add_stock(101, 2)를 두 번 실행하면?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "중간 5, 최종 7을 예상한다.",
+      "explanation": "본문이 기존 수량에 더하도록 작성되었으며 중복 제거 로직이 없다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:14a81d83-2dee-5e7e-9933-34a2f2c27768"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:8a3cb4b9-f7b9-57ec-892f-87670c7ad993",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "p_item_id와 p_delta의 역할은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "p_item_id는 대상 행, p_delta는 더할 수량을 정한다.",
+      "explanation": "본문의 WHERE와 SET을 각각 따라 읽는다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:d4adb55c-7261-5a19-8269-78fabc2be339"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:c58cd3f8-f81b-512d-b1ed-b7e87582f469",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "999번 행이 없을 때 현재 본문은 그 행을 생성하는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "생성하지 않는다.",
+      "explanation": "예제는 UPDATE만 수행한다. 없는 상품을 오류로 표시하는 별도 구현도 없다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:14a81d83-2dee-5e7e-9933-34a2f2c27768"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:e5996aab-93c5-5b82-8939-ef65e5046e92",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "'프로시저는 데이터를 전혀 반환할 수 없다'는 말은 PostgreSQL 18에서 맞는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "맞지 않는다. 출력 매개변수로 데이터를 돌려줄 수 있다.",
+      "explanation": "함수 값 반환과 출력 매개변수를 구분한다. 이번 예제에는 출력 매개변수가 없다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:8cd3bd3d-084f-586f-b83b-92df87714f6b"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:c00abe06-e4f0-524c-8327-d1ebbed38661",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "이 실습의 CALL을 감싼 BEGIN 때문에 본문에 COMMIT을 마음대로 넣어도 되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "안 된다.",
+      "explanation": "명시적 트랜잭션 블록 안의 CALL에 적용되는 PostgreSQL 제약을 확인해야 한다. 현재 본문에는 트랜잭션 제어문이 없다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:8cd3bd3d-084f-586f-b83b-92df87714f6b"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:7bf5a3c0-030f-5b45-9712-055f0886fe33",
+      "kind": "Flashcard",
+      "front": "저장 프로시저의 핵심 구성?",
+      "back": "DBMS에 정의된 이름·매개변수·실행 본문.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:7c133432-a240-5815-9fd6-2e4a521d1c5d",
+      "kind": "Flashcard",
+      "front": "PostgreSQL 18의 프로시저 호출문?",
+      "back": "CALL 이름(인자). 함수 호출과 구분한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:fa8f1e5a-c6e3-5db8-976a-60841dee6edf",
+      "kind": "Flashcard",
+      "front": "예제에서 같은 증가 호출을 반복하면?",
+      "back": "본문이 다시 수행되어 수량이 추가로 증가한다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:726cb51d-1423-5907-9c46-8e0dca69fcef",
+      "kind": "Flashcard",
+      "front": "출력 매개변수가 없을 때 데이터 변경은 어떻게 관찰하는가?",
+      "back": "예제에서는 별도 SELECT로 변경 전후 표를 비교한다.",
+      "order": 4,
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:practice:d604f7cf-74c4-578b-b4df-cd5e3f0e424c",
+      "kind": "PracticalExercise",
+      "title": "실습: 두 번 호출과 없는 대상 비교",
+      "prompt": "위 전체 SQL을 읽고 관찰 A·B의 두 행을 먼저 예측한다. 독립된 PostgreSQL 18 실습 DB가 있다면 스키마가 없는 새 세션에서 전체 스크립트를 순서대로 실행하여 예측과 비교한다. 999번 호출이 추가 행을 만들거나 변경량을 알려준다고 가정하지 않는다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "관찰",
+        "item_id",
+        "quantity 예상"
+      ],
+      "expectedRows": [
+        [
+          "A",
+          101,
+          5
+        ],
+        [
+          "A",
+          202,
+          5
+        ],
+        [
+          "B",
+          101,
+          7
+        ],
+        [
+          "B",
+          202,
+          5
+        ]
+      ],
+      "rubric": [
+        "정의와 호출 단계가 다름을 설명한다.",
+        "반복 호출 후 7을 예측한다.",
+        "999가 자동 생성되지 않음을 확인 대상으로 적는다.",
+        "예상값과 실제 실행 결과가 있을 경우 그 로그를 구분해 기록한다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "NOT_RUN_NO_LOCAL_POSTGRESQL",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:8cd3bd3d-084f-586f-b83b-92df87714f6b",
+        "editorial:objective:14a81d83-2dee-5e7e-9933-34a2f2c27768"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:reference:b0a831ac-3bc0-5440-b1c5-c0c944eec71c",
+      "kind": "TechnicalReference",
+      "sourceCode": "P1",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "P1",
+        "title": "PostgreSQL 18 — CREATE PROCEDURE",
+        "url": "https://www.postgresql.org/docs/18/sql-createprocedure.html",
+        "pinpoint": "Synopsis; Description; sql_body; Notes",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "VERSIONED_IMPLEMENTATION_REFERENCE",
+        "limit": "PostgreSQL 18의 예시다. 다른 DBMS의 문법·실행·트랜잭션 규칙으로 일반화하지 않는다."
+      },
+      "title": "PostgreSQL 18 — CREATE PROCEDURE",
+      "url": "https://www.postgresql.org/docs/18/sql-createprocedure.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:a11b6c86-e869-5af1-8b35-921783905b75",
+      "kind": "TechnicalReference",
+      "sourceCode": "P2",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "P2",
+        "title": "PostgreSQL 18 — CALL",
+        "url": "https://www.postgresql.org/docs/18/sql-call.html",
+        "pinpoint": "Description; Notes",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "VERSIONED_IMPLEMENTATION_REFERENCE",
+        "limit": "출력 매개변수와 명시적 트랜잭션의 제약을 구분한다. 모든 프로시저가 결과를 전혀 돌려주지 않는다는 근거로 쓰지 않는다."
+      },
+      "title": "PostgreSQL 18 — CALL",
+      "url": "https://www.postgresql.org/docs/18/sql-call.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:180527ac-8637-51b1-874d-090b93b4daed",
+      "kind": "TechnicalReference",
+      "sourceCode": "P4",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "P4",
+        "title": "PostgreSQL 18 — User-Defined Procedures §36.4",
+        "url": "https://www.postgresql.org/docs/18/xproc.html",
+        "pinpoint": "procedure/function differences",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "VERSIONED_IMPLEMENTATION_REFERENCE",
+        "limit": "함수 값 반환과 프로시저의 출력 매개변수를 구분한다."
+      },
+      "title": "PostgreSQL 18 — User-Defined Procedures §36.4",
+      "url": "https://www.postgresql.org/docs/18/xproc.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:21b2f7da-c67a-53c2-8f62-7f4ef2317757",
+      "kind": "TechnicalReference",
+      "sourceCode": "P5",
+      "sourceLibraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+      "originalReference": {
+        "sourceId": "P5",
+        "title": "PostgreSQL 18 — ROLLBACK",
+        "url": "https://www.postgresql.org/docs/18/sql-rollback.html",
+        "pinpoint": "Description",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "VERSIONED_IMPLEMENTATION_REFERENCE",
+        "limit": "실습을 BEGIN/ROLLBACK으로 구성하는 설명 근거. 이 환경에서 SQL 실행이 이루어졌다는 증거는 아니다."
+      },
+      "title": "PostgreSQL 18 — ROLLBACK",
+      "url": "https://www.postgresql.org/docs/18/sql-rollback.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected editorial entities only, not the complete 24-lesson bundle",
+    "Raw Library file and ZIP bytes were not hash-verified",
+    "Existing review and source execution states are historical records, not approvals"
+  ]
+}
