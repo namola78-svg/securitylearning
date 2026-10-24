@@ -1,0 +1,815 @@
+{
+  "format": "securitylearning.editorial-handoff-verification",
+  "revision": 1,
+  "createdOn": "2026-10-25",
+  "timeZone": "Asia/Seoul",
+  "basePr": 78,
+  "baseHead": "bee3cc45f494bf6a1060dd52cd865bc2c119f517",
+  "baseTree": "adc95a32ef1e9965998d25a71ba731ee30a7f900",
+  "scope": "NAVIGATION_AND_AI_EDITORIAL_HANDOFF_NOT_HUMAN_APPROVAL",
+  "modules": [
+    {
+      "candidate": "C14",
+      "moduleId": "draft:foundations.secure-design.v0.2",
+      "editorialEntityId": "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543",
+      "definitionRevision": "draft-1",
+      "learningObjectives": 4,
+      "questions": 11,
+      "exercises": 2,
+      "cards": 7,
+      "assetReviewRecords": 52,
+      "scoring": {
+        "questionMaxPoints": 22,
+        "exerciseMaxPoints": 16,
+        "totalMaxPoints": 38,
+        "automaticGrading": false,
+        "passThreshold": null,
+        "learnerEvidenceWrites": false,
+        "competenceClaimAllowed": false
+      },
+      "mappingReferences": [
+        {
+          "mappingCandidateId": "M14",
+          "candidateConceptRef": "C14",
+          "sourceId": "qnet-info-process-engineer-2026",
+          "sourceVersion": "2026",
+          "sourceLocator": {
+            "examMode": "WRITTEN",
+            "subjectRaw": "정보시스템구축관리",
+            "majorRaw": "3. 소프트웨어 개발 보안 구축",
+            "detailRaw": "1. SW개발 보안 설계",
+            "detailPrintedOrdinalRaw": "1.",
+            "detailSiblingPosition": 1,
+            "leafRaw": null,
+            "pdfPhysicalPages": [
+              9
+            ],
+            "extractedLeafTableRows": [
+              {
+                "page": 9,
+                "row": 9
+              },
+              {
+                "page": 9,
+                "row": 10
+              },
+              {
+                "page": 9,
+                "row": 11
+              },
+              {
+                "page": 9,
+                "row": 12
+              },
+              {
+                "page": 9,
+                "row": 13
+              }
+            ],
+            "locatorScope": "DETAIL"
+          },
+          "mappingStage": "PROPOSED",
+          "matchKind": "UNRESOLVED",
+          "canonicalConceptId": null,
+          "officialExamItemId": null,
+          "scopeComparisonNote": "원문 아래 입력·보안 기능·예외·데이터·코드·캡슐화·API 범주가 있다. 설계 활동 초안과 범위 비교가 필요하다.",
+          "publicationDecision": "HOLD",
+          "record": {
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+            "jsonPointer": "/mappingCandidates/13"
+          },
+          "reviewRef": {
+            "reviewId": "V3-MAPPING-M14",
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+            "subjectBindingSha256": "0f4815cc92ce261bcb56281e56753124f2d64585e3356a2bce1870222773e23b",
+            "personalDirectReviewRecorded": false,
+            "canonicalApproval": null
+          }
+        },
+        {
+          "mappingCandidateId": "M24",
+          "candidateConceptRef": "C14",
+          "sourceId": "qnet-info-process-engineer-2027-2029",
+          "sourceVersion": "2027-2029",
+          "sourceLocator": {
+            "examMode": "WRITTEN",
+            "subjectRaw": "정보시스템 구축관리",
+            "majorRaw": "2. 소프트웨어 개발 보안 구축",
+            "detailRaw": "1. SW개발 보안 설계",
+            "detailPrintedOrdinalRaw": "1.",
+            "detailSiblingPosition": 1,
+            "leafRaw": null,
+            "pdfPhysicalPages": [
+              8,
+              9
+            ],
+            "extractedLeafTableRows": [
+              {
+                "page": 8,
+                "row": 17
+              },
+              {
+                "page": 8,
+                "row": 18
+              },
+              {
+                "page": 8,
+                "row": 19
+              },
+              {
+                "page": 8,
+                "row": 20
+              },
+              {
+                "page": 9,
+                "row": 1
+              }
+            ],
+            "locatorScope": "DETAIL"
+          },
+          "mappingStage": "PROPOSED",
+          "matchKind": "UNRESOLVED",
+          "canonicalConceptId": null,
+          "officialExamItemId": null,
+          "scopeComparisonNote": "원문 아래 입력·보안 기능·예외·데이터·코드·캡슐화·API 범주가 있다. 설계 활동 초안과 범위 비교가 필요하다.",
+          "publicationDecision": "HOLD",
+          "record": {
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+            "jsonPointer": "/mappingCandidates/23"
+          },
+          "reviewRef": {
+            "reviewId": "V3-MAPPING-M24",
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+            "subjectBindingSha256": "8f9c97f7b4d6b1a67e6e1fc1ab1e45adbed401266fef3f81556d4c63327cdd5a",
+            "personalDirectReviewRecorded": false,
+            "canonicalApproval": null
+          }
+        },
+        {
+          "mappingCandidateId": "M31",
+          "candidateConceptRef": "C14",
+          "sourceId": "qnet-info-process-engineer-2026",
+          "sourceVersion": "2026",
+          "sourceLocator": {
+            "examMode": "PRACTICAL",
+            "subjectRaw": "정보처리실무",
+            "majorRaw": "9. 소프트웨어 개발 보안 구축",
+            "detailRaw": "1. SW개발 보안 설계하기",
+            "detailPrintedOrdinalRaw": "1.",
+            "detailSiblingPosition": 1,
+            "performanceOrdinal": null,
+            "leafRaw": null,
+            "pdfPhysicalPages": [
+              21
+            ],
+            "locatorScope": "DETAIL"
+          },
+          "mappingStage": "PROPOSED",
+          "matchKind": "UNRESOLVED",
+          "canonicalConceptId": null,
+          "officialExamItemId": null,
+          "scopeComparisonNote": "보안 요구·설계 외에 구현 환경과 일정 계획도 포함하는 원문이다. 분할 가능성을 검토한다.",
+          "publicationDecision": "HOLD",
+          "record": {
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+            "jsonPointer": "/mappingCandidates/30"
+          },
+          "reviewRef": {
+            "reviewId": "V3-MAPPING-M31",
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+            "subjectBindingSha256": "39e801913e76ed715f553d97a8aba05d6a9437d2fe0996245df1940f421f0ee2",
+            "personalDirectReviewRecorded": false,
+            "canonicalApproval": null
+          }
+        },
+        {
+          "mappingCandidateId": "M37",
+          "candidateConceptRef": "C14",
+          "sourceId": "qnet-info-process-engineer-2027-2029",
+          "sourceVersion": "2027-2029",
+          "sourceLocator": {
+            "examMode": "PRACTICAL",
+            "subjectRaw": "정보처리실무",
+            "majorRaw": "9. 소프트웨어 개발 보안 구축",
+            "detailRaw": "1. SW개발 보안 설계하기",
+            "detailPrintedOrdinalRaw": "1.",
+            "detailSiblingPosition": 1,
+            "performanceOrdinal": null,
+            "leafRaw": null,
+            "pdfPhysicalPages": [
+              20
+            ],
+            "locatorScope": "DETAIL"
+          },
+          "mappingStage": "PROPOSED",
+          "matchKind": "UNRESOLVED",
+          "canonicalConceptId": null,
+          "officialExamItemId": null,
+          "scopeComparisonNote": "보안 요구·설계 외에 구현 환경과 일정 계획도 포함하는 원문이다. 분할 가능성을 검토한다.",
+          "publicationDecision": "HOLD",
+          "record": {
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+            "jsonPointer": "/mappingCandidates/36"
+          },
+          "reviewRef": {
+            "reviewId": "V3-MAPPING-M37",
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+            "subjectBindingSha256": "0a1a7040b4db2a4f9b9d45214a0f1c2e0cd1e69e688774174ff9c0b0712e367a",
+            "personalDirectReviewRecorded": false,
+            "canonicalApproval": null
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "C15",
+      "moduleId": "draft:foundations.input-validation.v0.2",
+      "editorialEntityId": "editorial:lesson:656c4855-d999-5e8c-8946-ae668c53e518",
+      "definitionRevision": "draft-1",
+      "learningObjectives": 4,
+      "questions": 11,
+      "exercises": 2,
+      "cards": 7,
+      "assetReviewRecords": 61,
+      "scoring": {
+        "questionMaxPoints": 22,
+        "exerciseMaxPoints": 18,
+        "totalMaxPoints": 40,
+        "automaticGrading": false,
+        "passThreshold": null,
+        "learnerEvidenceWrites": false,
+        "competenceClaimAllowed": false
+      },
+      "mappingReferences": [
+        {
+          "mappingCandidateId": "M15",
+          "candidateConceptRef": "C15",
+          "sourceId": "qnet-info-process-engineer-2026",
+          "sourceVersion": "2026",
+          "sourceLocator": {
+            "examMode": "WRITTEN",
+            "subjectRaw": "정보시스템구축관리",
+            "majorRaw": "3. 소프트웨어 개발 보안 구축",
+            "detailRaw": "1. SW개발 보안 설계",
+            "detailPrintedOrdinalRaw": "1.",
+            "detailSiblingPosition": 1,
+            "leafRaw": "2. 입력데이터 검증 및 표현",
+            "pdfPhysicalPages": [
+              9
+            ],
+            "extractedLeafTableRows": [
+              {
+                "page": 9,
+                "row": 10
+              }
+            ],
+            "locatorScope": "LEAF"
+          },
+          "mappingStage": "PROPOSED",
+          "matchKind": "UNRESOLVED",
+          "canonicalConceptId": null,
+          "officialExamItemId": null,
+          "scopeComparisonNote": "원문 검증 및 표현이 입력값 검증 초안보다 넓을 수 있다. 출력 표현까지 이 개념으로 흡수하지 않는다.",
+          "publicationDecision": "HOLD",
+          "record": {
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+            "jsonPointer": "/mappingCandidates/14"
+          },
+          "reviewRef": {
+            "reviewId": "V3-MAPPING-M15",
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+            "subjectBindingSha256": "572db3107800a78ef8a8cd5f15215a9d862ccc4a270a7d9dfe53f66ca1d4ec84",
+            "personalDirectReviewRecorded": false,
+            "canonicalApproval": null
+          }
+        },
+        {
+          "mappingCandidateId": "M25",
+          "candidateConceptRef": "C15",
+          "sourceId": "qnet-info-process-engineer-2027-2029",
+          "sourceVersion": "2027-2029",
+          "sourceLocator": {
+            "examMode": "WRITTEN",
+            "subjectRaw": "정보시스템 구축관리",
+            "majorRaw": "2. 소프트웨어 개발 보안 구축",
+            "detailRaw": "1. SW개발 보안 설계",
+            "detailPrintedOrdinalRaw": "1.",
+            "detailSiblingPosition": 1,
+            "leafRaw": "2. 입력데이터 검증 및 표현",
+            "pdfPhysicalPages": [
+              8
+            ],
+            "extractedLeafTableRows": [
+              {
+                "page": 8,
+                "row": 18
+              }
+            ],
+            "locatorScope": "LEAF"
+          },
+          "mappingStage": "PROPOSED",
+          "matchKind": "UNRESOLVED",
+          "canonicalConceptId": null,
+          "officialExamItemId": null,
+          "scopeComparisonNote": "원문 검증 및 표현이 입력값 검증 초안보다 넓을 수 있다. 출력 표현까지 이 개념으로 흡수하지 않는다.",
+          "publicationDecision": "HOLD",
+          "record": {
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+            "jsonPointer": "/mappingCandidates/24"
+          },
+          "reviewRef": {
+            "reviewId": "V3-MAPPING-M25",
+            "commit": "014315756832f43234e0d24351c703edc502cb4a",
+            "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+            "subjectBindingSha256": "d8c2edaf6e740a8c108e4206d922d61a991d5e7c24673c23e41ec92512725bb2",
+            "personalDirectReviewRecorded": false,
+            "canonicalApproval": null
+          }
+        }
+      ]
+    }
+  ],
+  "securityFileRecords": [
+    {
+      "path": "content/drafts/info-process-engineer/c14/AUTHORING_REVIEW.md",
+      "gitBlobSha": "35fd0a482ed58ed67f1751cc39885e9464bcad63",
+      "sha256": "795c353bc2ccc5811861879465e640dd14e727f0006e88e9f75c550dd97a2357"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/answers.ko.md",
+      "gitBlobSha": "6924d8d91fa05b451ad9052829746b123fb913e4",
+      "sha256": "62fb42b7761787c3d693a6569418f4805e245d699e1a40b3dfb24be9a83fba37"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+      "gitBlobSha": "9d39402bdd341cef6fc9c1430d83ed9007dfead3",
+      "sha256": "f38acca9c5a745704e1c1b302b1e0a9cdded15c03a03f5acd4dec4fa08506404"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/module.json",
+      "gitBlobSha": "7dcff28ddc33c8f19e617f78ce9c4ffe9f0dabc7",
+      "sha256": "d752d9a080a58e5b60ea2f23528c74fcdf2d4709a910ab20246bf66646fa16c8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/practice.ko.json",
+      "gitBlobSha": "e498ca495bdc8a21a06eeb68db987e39a690f49e",
+      "sha256": "0033f9366e200a94c35cf64c4dfb3f19eccf86cc56774fd50a1f432c741daf6b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.reconciliation.json",
+      "gitBlobSha": "e4dc30c9f76083d5de67e8aefc95ed4ac10f2a3c",
+      "sha256": "5ac1ba93933c323910749c7c2a1c6326ec9ae700e3f2d103d775cd24862e696a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.snapshot.json",
+      "gitBlobSha": "40539f441076b6dab7392f8420b4aa77fe806f63",
+      "sha256": "f843ab8ceaf6a2f123e4719ee7f057265bbcf6963bd8aaaba9a6b87ac44c89bd"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.snapshot.v13.json",
+      "gitBlobSha": "e51f1108b59d6ebce551490afd28bf05eca59ab8",
+      "sha256": "0cdb76c46a3e160e7644c44e632d1f320a41d9a5b7eebb61bf8f5df2359d9142"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/verification.scope.json",
+      "gitBlobSha": "988b5e7b378506884636e71f1cc8833548a9f9b6",
+      "sha256": "3e8e21ff8b8919bd59a6c72c0d69bf9da1663af512a980d7dbbf5cc0bd1073e6"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/AUTHORING_REVIEW.md",
+      "gitBlobSha": "256ba507b1dca8d7f3ced7fd7a4a5b255deade5d",
+      "sha256": "25ed68aa43ad9e0ad8b047382bd3b12a952ffacdae4bc6d7bfc94417c0514e4e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/answers.ko.md",
+      "gitBlobSha": "83b77ef18b48a64f2b9292a4c66e3285465316e3",
+      "sha256": "6a07bdf5a99c92a0be063ab0b4b406fa5a3189eec6efa94fc5cafe8a5b9a6864"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/booking-cases.json",
+      "gitBlobSha": "eacecc8e9ce7311f28e1b5e6dd7dae69cafadb9f",
+      "sha256": "0f61e7556a376dbad12bcd4fedaeec7d73525e804ef31fa22b96282d5be27eab"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/booking_example.py",
+      "gitBlobSha": "cce8d71ccbcc527d974c6ca52943c6bbc73b677f",
+      "sha256": "3602bea11acc84451607ad066d94ee69ef3132315874bb2ba23bd79202129def"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+      "gitBlobSha": "64f0d3fbec51adde3bb7ee80ffe5d9bddcb4dd36",
+      "sha256": "5392be5fb09477561c34217f37a101a645749b2a212ec78dda6dd1825fd4900e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/flow-scenarios.json",
+      "gitBlobSha": "c8e075d15409f1fa13e788b1dc5b71adefdd2f4b",
+      "sha256": "b3d5ec3b36fcc8ac162294d38541201842d58854c7cffe234cf9da350c2efb0c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+      "gitBlobSha": "2f7904f82b265312c1b89bc0abe9432af8533b0a",
+      "sha256": "b604097161f039f3a50a12d601962c167c03e952668eeeaec540ed1cae155c14"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/module.json",
+      "gitBlobSha": "aa07ca75d220597bf13c4cac9dcb8bb15e5f4fec",
+      "sha256": "8bd5471b05ebb197a3ad0f9309587e231240dd92cd4c63d10f05334bd7cab25a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/practice.ko.json",
+      "gitBlobSha": "fd884fa12ff33a07a4ceed35d96ebf5af732572b",
+      "sha256": "785d6e12e204a4f601977475d515bc2586f1a17a9ae5a2e1ab73c29d2bcf41a9"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/secure_read_example.py",
+      "gitBlobSha": "dd2d1740383755846715e276a07c64c2d29a202f",
+      "sha256": "255ea8522aad045e7471492583259ff1971c19e969c8ef3b0efb69df9e1a1fc7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.reconciliation.json",
+      "gitBlobSha": "e33fb0b2913ee3a50bf05a90cde46cd7aca59c3f",
+      "sha256": "5eb808c938036aaa2b1fee438b051635608472792342dbbf93c09671eeb70eee"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.snapshot.json",
+      "gitBlobSha": "628f6afb0ed919c7e1d21fe4992c080bf5b0003f",
+      "sha256": "d2c24edeed0c61c639948dfb12888c8a0add2ba0a6f0e5c6a3bc07e92471d827"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.snapshot.v13.json",
+      "gitBlobSha": "11539e9c6212b9d61b1e97a6b8d37401091dc43d",
+      "sha256": "20e08e03f036d4b21c1da5574ce796f054b2443e0372b950df293302cabcaa4c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/verify_security_examples.py",
+      "gitBlobSha": "ed71a86bdc02542101d6f56d94bed0aed6d164a8",
+      "sha256": "e9bfcafac05323f9bf290562ea1632f5cba7d753cc2ac4c33dc97966f3653795"
+    }
+  ],
+  "preservedDraftFiles": [
+    "content/drafts/info-process-engineer/c01/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c01/answers.ko.md",
+    "content/drafts/info-process-engineer/c01/execution.receipt.json",
+    "content/drafts/info-process-engineer/c01/lesson.ko.md",
+    "content/drafts/info-process-engineer/c01/module.json",
+    "content/drafts/info-process-engineer/c01/practice.ko.json",
+    "content/drafts/info-process-engineer/c01/source.snapshot.json",
+    "content/drafts/info-process-engineer/c01/synthetic-data.json",
+    "content/drafts/info-process-engineer/c01/verify_synthetic_statistics.py",
+    "content/drafts/info-process-engineer/c02/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c02/answers.ko.md",
+    "content/drafts/info-process-engineer/c02/lesson.ko.md",
+    "content/drafts/info-process-engineer/c02/module.json",
+    "content/drafts/info-process-engineer/c02/practice.ko.json",
+    "content/drafts/info-process-engineer/c02/source.capstone-reconciliation.json",
+    "content/drafts/info-process-engineer/c02/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c02/source.snapshot.json",
+    "content/drafts/info-process-engineer/c02/source.snapshot.v15.json",
+    "content/drafts/info-process-engineer/c03/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c03/answers.ko.md",
+    "content/drafts/info-process-engineer/c03/lesson.ko.md",
+    "content/drafts/info-process-engineer/c03/module.json",
+    "content/drafts/info-process-engineer/c03/practice.ko.json",
+    "content/drafts/info-process-engineer/c03/source.capstone-reconciliation.json",
+    "content/drafts/info-process-engineer/c03/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c03/source.snapshot.json",
+    "content/drafts/info-process-engineer/c03/source.snapshot.v15.json",
+    "content/drafts/info-process-engineer/c04/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c04/answers.ko.md",
+    "content/drafts/info-process-engineer/c04/execution.receipt.json",
+    "content/drafts/info-process-engineer/c04/lesson.ko.md",
+    "content/drafts/info-process-engineer/c04/module.json",
+    "content/drafts/info-process-engineer/c04/practice.ko.json",
+    "content/drafts/info-process-engineer/c04/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c04/source.snapshot.json",
+    "content/drafts/info-process-engineer/c04/structure_examples.py",
+    "content/drafts/info-process-engineer/c04/trace-cases.json",
+    "content/drafts/info-process-engineer/c04/verify_structure_examples.py",
+    "content/drafts/info-process-engineer/c05/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c05/answers.ko.md",
+    "content/drafts/info-process-engineer/c05/lesson.ko.md",
+    "content/drafts/info-process-engineer/c05/module.json",
+    "content/drafts/info-process-engineer/c05/practice.ko.json",
+    "content/drafts/info-process-engineer/c05/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c05/source.snapshot.json",
+    "content/drafts/info-process-engineer/c06/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c06/answers.ko.md",
+    "content/drafts/info-process-engineer/c06/lesson.ko.md",
+    "content/drafts/info-process-engineer/c06/module.json",
+    "content/drafts/info-process-engineer/c06/practice.ko.json",
+    "content/drafts/info-process-engineer/c06/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c06/source.snapshot.json",
+    "content/drafts/info-process-engineer/c07/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c07/answers.ko.md",
+    "content/drafts/info-process-engineer/c07/lesson.ko.md",
+    "content/drafts/info-process-engineer/c07/module.json",
+    "content/drafts/info-process-engineer/c07/practice.ko.json",
+    "content/drafts/info-process-engineer/c07/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c07/source.snapshot.json",
+    "content/drafts/info-process-engineer/c08/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c08/answers.ko.md",
+    "content/drafts/info-process-engineer/c08/example.sql",
+    "content/drafts/info-process-engineer/c08/lesson.ko.md",
+    "content/drafts/info-process-engineer/c08/module.json",
+    "content/drafts/info-process-engineer/c08/observation-plan.json",
+    "content/drafts/info-process-engineer/c08/practice.ko.json",
+    "content/drafts/info-process-engineer/c08/routine-comparison-lab.sql",
+    "content/drafts/info-process-engineer/c08/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c08/source.snapshot.json",
+    "content/drafts/info-process-engineer/c08/source.snapshot.v10.json",
+    "content/drafts/info-process-engineer/c08/verification.scope.json",
+    "content/drafts/info-process-engineer/c09-a/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c09-a/answers.ko.md",
+    "content/drafts/info-process-engineer/c09-a/lesson.ko.md",
+    "content/drafts/info-process-engineer/c09-a/module.json",
+    "content/drafts/info-process-engineer/c09-a/practice.ko.json",
+    "content/drafts/info-process-engineer/c09-a/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c09-a/source.snapshot.json",
+    "content/drafts/info-process-engineer/c09-a/source.snapshot.v11.json",
+    "content/drafts/info-process-engineer/c09-a/synthetic-plan.txt",
+    "content/drafts/info-process-engineer/c09-b/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c09-b/answers.ko.md",
+    "content/drafts/info-process-engineer/c09-b/comparison-observations.json",
+    "content/drafts/info-process-engineer/c09-b/example.sql",
+    "content/drafts/info-process-engineer/c09-b/execution.receipt.json",
+    "content/drafts/info-process-engineer/c09-b/lesson.ko.md",
+    "content/drafts/info-process-engineer/c09-b/module.json",
+    "content/drafts/info-process-engineer/c09-b/observation-template.json",
+    "content/drafts/info-process-engineer/c09-b/practice.ko.json",
+    "content/drafts/info-process-engineer/c09-b/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c09-b/source.snapshot.json",
+    "content/drafts/info-process-engineer/c09-b/source.snapshot.v11.json",
+    "content/drafts/info-process-engineer/c09-b/synthetic-nodes.json",
+    "content/drafts/info-process-engineer/c09-b/verification.scope.json",
+    "content/drafts/info-process-engineer/c09-b/verify_synthetic_query.py",
+    "content/drafts/info-process-engineer/c10/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c10/answers.ko.md",
+    "content/drafts/info-process-engineer/c10/execution.receipt.json",
+    "content/drafts/info-process-engineer/c10/lesson.ko.md",
+    "content/drafts/info-process-engineer/c10/module.json",
+    "content/drafts/info-process-engineer/c10/practice.ko.json",
+    "content/drafts/info-process-engineer/c10/relation-comparison.sql",
+    "content/drafts/info-process-engineer/c10/relation-sql-cases.json",
+    "content/drafts/info-process-engineer/c10/relation-sql.receipt.json",
+    "content/drafts/info-process-engineer/c10/relation_example.py",
+    "content/drafts/info-process-engineer/c10/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c10/source.snapshot.json",
+    "content/drafts/info-process-engineer/c10/source.snapshot.v12.json",
+    "content/drafts/info-process-engineer/c10/verify_relation_cases.py",
+    "content/drafts/info-process-engineer/c11/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c11/answers.ko.md",
+    "content/drafts/info-process-engineer/c11/execution.receipt.json",
+    "content/drafts/info-process-engineer/c11/lesson.ko.md",
+    "content/drafts/info-process-engineer/c11/module.json",
+    "content/drafts/info-process-engineer/c11/practice.ko.json",
+    "content/drafts/info-process-engineer/c11/sample-data.json",
+    "content/drafts/info-process-engineer/c11/schema.fragment.sql",
+    "content/drafts/info-process-engineer/c11/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c11/source.snapshot.json",
+    "content/drafts/info-process-engineer/c11/source.snapshot.v12.json",
+    "content/drafts/info-process-engineer/c11/verify_worked_examples.py",
+    "content/drafts/info-process-engineer/c12/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c12/answers.ko.md",
+    "content/drafts/info-process-engineer/c12/execution.receipt.json",
+    "content/drafts/info-process-engineer/c12/file-read-cases.json",
+    "content/drafts/info-process-engineer/c12/file-read.receipt.json",
+    "content/drafts/info-process-engineer/c12/lesson.ko.md",
+    "content/drafts/info-process-engineer/c12/lesson.sh",
+    "content/drafts/info-process-engineer/c12/module.json",
+    "content/drafts/info-process-engineer/c12/practice.ko.json",
+    "content/drafts/info-process-engineer/c12/read_one_file.sh",
+    "content/drafts/info-process-engineer/c12/shell-cases.json",
+    "content/drafts/info-process-engineer/c12/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c12/source.snapshot.json",
+    "content/drafts/info-process-engineer/c12/source.snapshot.v13.json",
+    "content/drafts/info-process-engineer/c12/verify_file_read.py",
+    "content/drafts/info-process-engineer/c12/verify_shell_example.py",
+    "content/drafts/info-process-engineer/c13/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c13/answers.ko.md",
+    "content/drafts/info-process-engineer/c13/diagram.svg",
+    "content/drafts/info-process-engineer/c13/lesson.ko.md",
+    "content/drafts/info-process-engineer/c13/module.json",
+    "content/drafts/info-process-engineer/c13/network-observations.json",
+    "content/drafts/info-process-engineer/c13/network-verification.scope.json",
+    "content/drafts/info-process-engineer/c13/practice.ko.json",
+    "content/drafts/info-process-engineer/c13/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c13/source.snapshot.json",
+    "content/drafts/info-process-engineer/c13/source.snapshot.v13.json",
+    "content/drafts/info-process-engineer/c13/verification.scope.json",
+    "content/drafts/info-process-engineer/c14/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c14/answers.ko.md",
+    "content/drafts/info-process-engineer/c14/lesson.ko.md",
+    "content/drafts/info-process-engineer/c14/module.json",
+    "content/drafts/info-process-engineer/c14/practice.ko.json",
+    "content/drafts/info-process-engineer/c14/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c14/source.snapshot.json",
+    "content/drafts/info-process-engineer/c14/source.snapshot.v13.json",
+    "content/drafts/info-process-engineer/c14/verification.scope.json",
+    "content/drafts/info-process-engineer/c15/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c15/answers.ko.md",
+    "content/drafts/info-process-engineer/c15/booking-cases.json",
+    "content/drafts/info-process-engineer/c15/booking_example.py",
+    "content/drafts/info-process-engineer/c15/execution.receipt.json",
+    "content/drafts/info-process-engineer/c15/flow-scenarios.json",
+    "content/drafts/info-process-engineer/c15/lesson.ko.md",
+    "content/drafts/info-process-engineer/c15/module.json",
+    "content/drafts/info-process-engineer/c15/practice.ko.json",
+    "content/drafts/info-process-engineer/c15/secure_read_example.py",
+    "content/drafts/info-process-engineer/c15/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c15/source.snapshot.json",
+    "content/drafts/info-process-engineer/c15/source.snapshot.v13.json",
+    "content/drafts/info-process-engineer/c15/verify_security_examples.py",
+    "content/drafts/info-process-engineer/c16/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/c16/answers.ko.md",
+    "content/drafts/info-process-engineer/c16/example.sql",
+    "content/drafts/info-process-engineer/c16/lesson.ko.md",
+    "content/drafts/info-process-engineer/c16/module.json",
+    "content/drafts/info-process-engineer/c16/practice.ko.json",
+    "content/drafts/info-process-engineer/c16/source.reconciliation.json",
+    "content/drafts/info-process-engineer/c16/source.snapshot.json",
+    "content/drafts/info-process-engineer/c16/source.snapshot.v10.json",
+    "content/drafts/info-process-engineer/document-read-case/AUTHORING_REVIEW.md",
+    "content/drafts/info-process-engineer/document-read-case/answers.ko.md",
+    "content/drafts/info-process-engineer/document-read-case/capstone-cases.json",
+    "content/drafts/info-process-engineer/document-read-case/capstone-schema.sql",
+    "content/drafts/info-process-engineer/document-read-case/capstone_reader.py",
+    "content/drafts/info-process-engineer/document-read-case/case.json",
+    "content/drafts/info-process-engineer/document-read-case/execution.receipt.json",
+    "content/drafts/info-process-engineer/document-read-case/lesson.ko.md",
+    "content/drafts/info-process-engineer/document-read-case/metadata.json",
+    "content/drafts/info-process-engineer/document-read-case/practice.ko.json",
+    "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+    "content/drafts/info-process-engineer/document-read-case/verify_capstone.py",
+    "content/drafts/info-process-engineer/review-case-enrollment-v1.json"
+  ],
+  "preservedDraftFileCount": 194,
+  "locallyComparedParentBlobCount": 261,
+  "sourceClaim": "PINNED_REPOSITORY_SNAPSHOTS_REUSED_NO_NEW_LIBRARY_OR_OFFICIAL_PDF_ACQUISITION",
+  "localValidation": {
+    "fullSchemaDocuments": 67,
+    "moduleCount": 17,
+    "moduleAssetRecords": 837,
+    "sharedCases": 1,
+    "sharedAssetRecords": 11,
+    "sharedExercises": 1,
+    "errors": 0,
+    "reviewHoldWarnings": 9,
+    "pythonTests": 171,
+    "skipped": 0,
+    "result": {
+      "path": "content/evidence/security-handoff/current-result.json",
+      "gitBlobSha": "a5f3770c2f423bc4707055a8e01c9ec32deb95e4",
+      "sha256": "bb88543995359be859fea574b19158331ee9e7ff3132b75e9fda550ef2086a01"
+    },
+    "testLog": {
+      "path": "content/evidence/security-handoff/python-tests.txt",
+      "gitBlobSha": "2c98a49295d911bf8a40ed835f2e85cb312da91f",
+      "sha256": "e3113fdb3ad471019f2e507bb2de55e2a049c5bcfe4f117d7ff1a69ec7059012"
+    },
+    "engineCommand": "python scripts/content_schema_validation.py",
+    "testCommand": "python -m unittest discover -s tests -p 'test_*.py' -v",
+    "dependencyLock": {
+      "path": "content/validation/schema-engine-linux-cp312.lock",
+      "gitBlobSha": "42ebfa18705f14d60db9b45f10bcfefb39b11305",
+      "sha256": "fa2f97f114c4a7d3d6d0bfb5a92813d404268d0c5d04538917155299a9318c59"
+    },
+    "engineEnvironment": "EXISTING_HASH_LOCKED_CPYTHON_3_12_LINUX_X86_64_VENV",
+    "newLearningRuntimeExecutions": 0,
+    "productTests": "NOT_RUN"
+  },
+  "documentationLinksChecked": {
+    "count": 216,
+    "broken": [],
+    "resolvedLinksSha256": "121ca820b681edb89015e180ad84f03672c72fff1d37ac155280bc7e85b886da",
+    "newHandoffLinks": [
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c14/lesson.ko.md",
+        "resolved": "content/drafts/info-process-engineer/c14/lesson.ko.md"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c15/lesson.ko.md",
+        "resolved": "content/drafts/info-process-engineer/c15/lesson.ko.md"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c14/practice.ko.json",
+        "resolved": "content/drafts/info-process-engineer/c14/practice.ko.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c15/practice.ko.json",
+        "resolved": "content/drafts/info-process-engineer/c15/practice.ko.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c14/answers.ko.md",
+        "resolved": "content/drafts/info-process-engineer/c14/answers.ko.md"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c15/answers.ko.md",
+        "resolved": "content/drafts/info-process-engineer/c15/answers.ko.md"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c14/module.json",
+        "resolved": "content/drafts/info-process-engineer/c14/module.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c15/module.json",
+        "resolved": "content/drafts/info-process-engineer/c15/module.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c14/source.snapshot.v13.json",
+        "resolved": "content/drafts/info-process-engineer/c14/source.snapshot.v13.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c14/source.reconciliation.json",
+        "resolved": "content/drafts/info-process-engineer/c14/source.reconciliation.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c15/source.snapshot.v13.json",
+        "resolved": "content/drafts/info-process-engineer/c15/source.snapshot.v13.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/c15/source.reconciliation.json",
+        "resolved": "content/drafts/info-process-engineer/c15/source.reconciliation.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "drafts/info-process-engineer/document-read-case/practice.ko.json",
+        "resolved": "content/drafts/info-process-engineer/document-read-case/practice.ko.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "evidence/security-handoff/current-result.json",
+        "resolved": "content/evidence/security-handoff/current-result.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "evidence/security-handoff/python-tests.txt",
+        "resolved": "content/evidence/security-handoff/python-tests.txt"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "evidence/security-handoff/verification-receipt.json",
+        "resolved": "content/evidence/security-handoff/verification-receipt.json"
+      },
+      {
+        "from": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+        "target": "validation/SHARED_CASE_INTEGRATION_20261025.md",
+        "resolved": "content/validation/SHARED_CASE_INTEGRATION_20261025.md"
+      }
+    ]
+  },
+  "changedPaths": [
+    "content/README.md",
+    "content/validation/README.md",
+    "content/SECURITY_MODULE_HANDOFF_20261025.md",
+    "content/evidence/security-handoff/current-result.json",
+    "content/evidence/security-handoff/python-tests.txt",
+    "content/evidence/security-handoff/verification-receipt.json"
+  ],
+  "remoteCI": "NOT_ASSESSED_FOR_NEW_SUBMISSION_HEAD",
+  "inheritedRemoteObservation": {
+    "head": "bee3cc45f494bf6a1060dd52cd865bc2c119f517",
+    "runIds": [
+      40141788746,
+      40141788759
+    ],
+    "serviceConclusion": "FAILURE",
+    "actualChecks": "NOT_RUN",
+    "runnerId": 0,
+    "steps": [],
+    "cause": "UNDETERMINED"
+  },
+  "expertReview": "HOLD",
+  "copyrightVerification": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "canonicalOntologyApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "canonicalWrites": 0,
+  "mappingPromotions": 0,
+  "reusePermissionsGranted": 0,
+  "learnerEvidenceWrites": 0
+}

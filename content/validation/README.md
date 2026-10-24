@@ -1,5 +1,17 @@
 # 공통 편집 정합성 검증 — 검토 제안
 
+## 현재 통합 검증 — 2026-10-25 KST
+
+현재 기준은 Draft #78 HEAD `bee3cc45f494bf6a1060dd52cd865bc2c119f517`이다. [공유 계약과 정식 엔진 설명](SHARED_CASE_INTEGRATION_20261025.md), [C14·C15 검토 인계](../SECURITY_MODULE_HANDOFF_20261025.md), [이번 결과](../evidence/security-handoff/current-result.json), [171개 회귀 로그](../evidence/security-handoff/python-tests.txt)를 참조한다.
+
+로컬에서 **JSON67개 정식 엔진 PASS / 17모듈·837자산 PASS / 공유1사례·11자산·1실습 PASS / Python171개 PASS(skip0)**다. 기존 목표 차이9건 REVIEW HOLD, 원격 실제 CI NOT_RUN, 제품·학습 예제 runtime NOT_RUN이며 전문가·권리·공식 매핑·공개 승인을 뜻하지 않는다.
+
+정식 엔진 재현은 기존 hash lock을 설치한 CPython3.12/Linux x86_64 환경에서 `python scripts/content_schema_validation.py`와 `python -m unittest discover -s tests -p 'test_*.py' -v`를 실행한다. 의존성 누락은 NOT_RUN/실패이며 subset으로 대체 통과하지 않는다.
+
+## 아래는 초기 PR69의 고정 입력·당시 결과
+
+아래 PR67 기준700자산·105회귀·포인터12개 FAIL·정식 엔진 NOT_RUN은 역사 기록이다. 현재 #78의 837자산·171회귀·67문서와 혼용하지 않는다. 최초 결과와 검증 한계를 삭제하거나 현재 PASS로 덮어쓰지 않았다.
+
 2026-10-25 KST. 적용 기준은 PR #67 HEAD `db7a2689a37931f7f57055570ade0af53967bc0c`이다. #60 이후 추가·동기화된 원고가 이미 있어 최신 17개 후보 모듈을 읽는다. 이 검증 규칙과 JSON 구조는 편집 도구의 제안이며 승인된 런타임 DTO·온톨로지·공개 gate가 아니다.
 
 ```bash
