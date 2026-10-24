@@ -1,0 +1,948 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-24",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "modifiedAt": "2026-10-24T12:52:10.947496Z",
+    "versionId": "4",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "contentRevision": "1.4-security-flow-draft",
+    "counts": {
+      "LearningObjective": 83,
+      "ContentBlock": 199,
+      "Question": 170,
+      "Flashcard": 106,
+      "PracticalExercise": 33,
+      "Lesson": 24,
+      "TechnicalReference": 48
+    },
+    "entityPointers": {
+      "editorial:lesson:12a75989-6a6b-5d6f-9501-c765d64a0d0a": "/entities/277",
+      "editorial:objective:b3d54590-9a50-5eb8-8dce-2ded4c02bc49": "/entities/256",
+      "editorial:objective:8664c0da-60b6-56e4-ae64-80eb4a2be6b2": "/entities/257",
+      "editorial:objective:349c1f80-256c-5fea-85ab-62c58125561c": "/entities/258",
+      "editorial:block:ed4eb1ec-e59a-5df8-b5a4-425cbb472219": "/entities/259",
+      "editorial:block:687c5161-32f9-5772-98c0-cdb8a2d93d29": "/entities/260",
+      "editorial:block:8e4e4478-5ce6-5a8f-a858-3b37090faf3c": "/entities/261",
+      "editorial:block:a8a5e79e-f82c-5224-93c4-0eb8a14b87fd": "/entities/262",
+      "editorial:block:1ccb81be-1c26-5f28-9815-ab5952ce471a": "/entities/263",
+      "editorial:block:dc97940a-cf5c-564f-8c3c-8d9869ba27d2": "/entities/264",
+      "editorial:block:a1e5b821-a581-5ab7-9ddb-0c8c36677814": "/entities/265",
+      "editorial:question:c22f0fa2-300c-5cae-87f2-a7c5a6093698": "/entities/266",
+      "editorial:question:0022b745-784f-585b-bef2-760a17bb13e2": "/entities/267",
+      "editorial:question:9382f9e7-9449-59c2-b681-dd0c6c40b449": "/entities/268",
+      "editorial:question:025000cc-8364-5387-9903-2b029075e58c": "/entities/269",
+      "editorial:question:d1afbcac-aae2-5664-823a-9f68bb356fcc": "/entities/270",
+      "editorial:question:658f1741-90b2-57f6-9509-d4e73a7bec24": "/entities/271",
+      "editorial:flashcard:cf23ccb1-2327-5039-8ab0-6f9f7a9201e5": "/entities/272",
+      "editorial:flashcard:d059e194-baec-5b44-870c-cc10979308ea": "/entities/273",
+      "editorial:flashcard:7b68c3e4-cf59-527e-bc45-6187cd1fc095": "/entities/274",
+      "editorial:flashcard:41ca3eaf-4f2f-5904-85c2-0b20c8842c70": "/entities/275",
+      "editorial:practice:0b0706f2-4851-5fb4-b304-ba2a35594e8a": "/entities/276",
+      "editorial:reference:44ebf1ea-952f-5dde-bf0b-67ce786e3346": "/entities/506"
+    }
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_COMPLETE_LIBRARY_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "4509a7ef5c233ce0936851fffc5ebe105dc43e69689beb950b0732c3cc9f788e",
+  "entities": [
+    {
+      "id": "editorial:lesson:12a75989-6a6b-5d6f-9501-c765d64a0d0a",
+      "kind": "Lesson",
+      "order": 14,
+      "title": "OSI 기본참조모델",
+      "sourceTitle": "OSI 기본참조모델",
+      "subtitle": "7계층과 서비스·프로토콜·구현 접점을 구분하기",
+      "sourceLessonId": "editorial:20261024:osi-basic-reference-model:1",
+      "candidateTarget": {
+        "candidateId": "C13",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3",
+        "sourceAssetId": "editorial:20261024:osi-basic-reference-model:1",
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "objectiveIds": [
+        "editorial:objective:b3d54590-9a50-5eb8-8dce-2ded4c02bc49",
+        "editorial:objective:8664c0da-60b6-56e4-ae64-80eb4a2be6b2",
+        "editorial:objective:349c1f80-256c-5fea-85ab-62c58125561c"
+      ],
+      "contentBlockIds": [
+        "editorial:block:ed4eb1ec-e59a-5df8-b5a4-425cbb472219",
+        "editorial:block:687c5161-32f9-5772-98c0-cdb8a2d93d29",
+        "editorial:block:8e4e4478-5ce6-5a8f-a858-3b37090faf3c",
+        "editorial:block:a8a5e79e-f82c-5224-93c4-0eb8a14b87fd",
+        "editorial:block:1ccb81be-1c26-5f28-9815-ab5952ce471a",
+        "editorial:block:dc97940a-cf5c-564f-8c3c-8d9869ba27d2",
+        "editorial:block:a1e5b821-a581-5ab7-9ddb-0c8c36677814"
+      ],
+      "questionIds": [
+        "editorial:question:c22f0fa2-300c-5cae-87f2-a7c5a6093698",
+        "editorial:question:0022b745-784f-585b-bef2-760a17bb13e2",
+        "editorial:question:9382f9e7-9449-59c2-b681-dd0c6c40b449",
+        "editorial:question:025000cc-8364-5387-9903-2b029075e58c",
+        "editorial:question:d1afbcac-aae2-5664-823a-9f68bb356fcc",
+        "editorial:question:658f1741-90b2-57f6-9509-d4e73a7bec24"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:cf23ccb1-2327-5039-8ab0-6f9f7a9201e5",
+        "editorial:flashcard:d059e194-baec-5b44-870c-cc10979308ea",
+        "editorial:flashcard:7b68c3e4-cf59-527e-bc45-6187cd1fc095",
+        "editorial:flashcard:41ca3eaf-4f2f-5904-85c2-0b20c8842c70"
+      ],
+      "practiceIds": [
+        "editorial:practice:0b0706f2-4851-5fb4-b304-ba2a35594e8a"
+      ],
+      "referenceIds": [
+        "editorial:reference:44ebf1ea-952f-5dde-bf0b-67ce786e3346"
+      ],
+      "misconceptions": [
+        "동료 계층의 논리적 관계를 같은 번호 사이의 직접 물리선으로 보기.",
+        "로컬 함수 이름을 그대로 국제 프로토콜 규격이라고 생각하기.",
+        "7계층 표가 특정 구현의 기능 분리·적합성을 입증한다고 보기.",
+        "비슷한 교재 표제만으로 기존 공식 연결 후보를 확정하기."
+      ],
+      "scopeLimit": "특정 인터넷 스택과의 일대일 대응, 장비·구현 적합성 보장, 구판 표제의 자동 동의어 승인은 제외한다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_APPROVED_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "ORIGINAL_AI_ASSISTED",
+        "lessonId": "editorial:20261024:osi-basic-reference-model:1",
+        "editorialSlotId": "editorial:osi-basic-reference-model",
+        "candidateId": "C13",
+        "changeKind": "NEW_UNIT",
+        "revises": null,
+        "title": "OSI 기본참조모델",
+        "subtitle": "7계층과 서비스·프로토콜·구현 접점을 구분하기",
+        "sourceRefs": [
+          "OSI1"
+        ],
+        "objectives": [
+          "일곱 계층의 이름과 대표 역할을 설명한다.",
+          "인접 계층의 서비스 이용과 동료 개체의 프로토콜을 구분한다.",
+          "참조모델 설명과 특정 구현의 적합성 판단을 구분한다."
+        ],
+        "sections": [
+          {
+            "heading": "통신 기능을 나누어 보는 참조 체계",
+            "text": "X.200은 OSI의 일곱 계층과 계층 간 관계를 설명한다. 아래 표는 역할을 입문 수준으로 줄인 것이며 모드별 기능 전체를 나열하지 않는다.",
+            "sourceRefs": [
+              "OSI1"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE"
+          },
+          {
+            "heading": "서비스·프로토콜·접점을 구분한다",
+            "text": "일반적인 중간 계층 N을 생각하자. 서비스는 위 계층에 제공하는 능력이고, 프로토콜은 동료 N 개체의 통신 행동을 정하는 규칙·형식이다. 인접 계층의 서비스 이용 접점과 구체적인 호출 방식은 구분한다. 이 단원에서 '인터페이스'는 그 구현 접점을 설명하는 말이며 X.200이 하나의 프로그램 API를 정했다는 뜻은 아니다.",
+            "sourceRefs": [
+              "OSI1"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE"
+          },
+          {
+            "heading": "가상 호출과 통신 규칙을 분류해 본다",
+            "text": "자체 학습 사례에서 A 시스템의 위 구성요소가 아래 구성요소의 send(data)를 호출한다고 하자. send라는 함수 이름은 이 사례의 로컬 호출 표현이다. A·B의 동료 구성요소가 메시지 필드와 교환 순서를 합의했다는 설명은 프로토콜 관점이다. 실제 패킷이나 네트워크를 실행한 사례가 아니다.",
+            "sourceRefs": [],
+            "kind": "ORIGINAL_SCENARIO"
+          },
+          {
+            "heading": "표와 구현의 차이를 남긴다",
+            "text": "이 원고는 특정 TCP/IP 대응표나 장비 적합성 판정을 만들지 않는다. '네트워크 7계층'이라는 표제만으로 기존 출제기준 표현과 OSI가 같은 범위라고 승인하지도 않는다. 구현을 설명하려면 실제 기능·경로와 근거를 추가로 살펴야 한다.",
+            "sourceRefs": [],
+            "kind": "EDITORIAL_SCOPE_LIMIT"
+          }
+        ],
+        "tables": [
+          {
+            "title": "7계층의 대표 역할 — 축약 설명",
+            "columns": [
+              "번호",
+              "계층",
+              "대표 역할"
+            ],
+            "rows": [
+              [
+                "7",
+                "응용 Application",
+                "응용 프로세스에 통신 기능 제공"
+              ],
+              [
+                "6",
+                "표현 Presentation",
+                "교환 정보의 공통 표현·전송 구문"
+              ],
+              [
+                "5",
+                "세션 Session",
+                "대화 구성·동기화"
+              ],
+              [
+                "4",
+                "전송 Transport",
+                "종단 간 데이터 전달"
+              ],
+              [
+                "3",
+                "네트워크 Network",
+                "경로·중계를 포함한 네트워크 전달"
+              ],
+              [
+                "2",
+                "데이터 링크 Data Link",
+                "링크 수준 전달·오류 검출"
+              ],
+              [
+                "1",
+                "물리 Physical",
+                "물리 연결에서 비트 전송"
+              ]
+            ]
+          },
+          {
+            "title": "자체 가상 사례의 관점 분류",
+            "columns": [
+              "설명",
+              "관점",
+              "구분 이유"
+            ],
+            "rows": [
+              [
+                "위 구성요소에 데이터 전달 능력을 제공",
+                "서비스",
+                "무엇을 제공하는가"
+              ],
+              [
+                "위 구성요소가 send(data)를 호출",
+                "구현 접점·인터페이스",
+                "로컬에서 어떻게 이용하는가"
+              ],
+              [
+                "동료 구성요소 사이 메시지 필드·순서 합의",
+                "프로토콜",
+                "서로 어떤 통신 규칙을 따르는가"
+              ]
+            ]
+          }
+        ],
+        "diagram": {
+          "kind": "OSI_SERVICE_PEER_COMPARISON",
+          "title": "중간 두 계층만 고른 개념도",
+          "note": "실선은 한 시스템 안의 인접 계층 서비스 이용, 점선은 동료 개체의 프로토콜 관계를 나타낸다. 점선은 계층 사이를 건너뛰는 물리 전송선을 뜻하지 않는다."
+        },
+        "misconceptions": [
+          "동료 계층의 논리적 관계를 같은 번호 사이의 직접 물리선으로 보기.",
+          "로컬 함수 이름을 그대로 국제 프로토콜 규격이라고 생각하기.",
+          "7계층 표가 특정 구현의 기능 분리·적합성을 입증한다고 보기.",
+          "비슷한 교재 표제만으로 기존 공식 연결 후보를 확정하기."
+        ],
+        "questions": [
+          {
+            "question": "서비스와 프로토콜은 같은 말인가?",
+            "answer": "아니다. 제공하는 능력과 동료 사이 통신 규칙을 구분한다.",
+            "explanation": "가상 사례의 전달 능력과 메시지 합의를 나눠 본다."
+          },
+          {
+            "question": "가상 함수 send(data)의 이름만으로 어떤 국제 프로토콜인지 알 수 있는가?",
+            "answer": "알 수 없다.",
+            "explanation": "이름은 사례의 로컬 호출 표현이다."
+          },
+          {
+            "question": "응용 다음 아래 계층의 이름은?",
+            "answer": "표현 계층.",
+            "explanation": "위에서부터 응용·표현·세션 순이다."
+          },
+          {
+            "question": "계층 표에 오류 검출이 있으니 실제 장비의 모든 오류가 복구된다고 결론 낼 수 있는가?",
+            "answer": "그럴 수 없다.",
+            "explanation": "축약 역할과 실제 구현의 보장은 다르다."
+          },
+          {
+            "question": "동료 개체의 프로토콜 관계를 그린 점선을 실제 직접 전송선으로 읽어도 되는가?",
+            "answer": "안 된다.",
+            "explanation": "그림은 논리적 관계를 구분하는 개념도다."
+          },
+          {
+            "question": "표제가 '네트워크 7계층'이면 기존 공식 항목과 OSI의 동일 범위가 승인되는가?",
+            "answer": "승인되지 않는다.",
+            "explanation": "원문 문맥과 후보 범위를 별도로 검토해야 한다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "7계층의 위에서 아래 순서?",
+            "back": "응용·표현·세션·전송·네트워크·데이터 링크·물리."
+          },
+          {
+            "front": "서비스를 읽는 질문?",
+            "back": "위 계층에 어떤 능력을 제공하는가?"
+          },
+          {
+            "front": "프로토콜을 읽는 질문?",
+            "back": "동료 개체가 어떤 규칙·형식으로 통신하는가?"
+          },
+          {
+            "front": "참조모델만으로 확정하지 않는 것?",
+            "back": "특정 구현의 적합성, TCP/IP와의 일대일 동일성, 공식 항목 범위의 승인."
+          }
+        ],
+        "practice": {
+          "title": "실습: 제공 능력·로컬 호출·교환 규칙 분류",
+          "type": "CONCEPT_CLASSIFICATION",
+          "prompt": "자체 가상 사례의 세 문장을 분류한다. A '상위 구성요소에 메시지 전달 능력을 제공한다', B '상위 코드가 로컬 send(data)를 호출한다', C '두 동료 구성요소는 type·length 필드와 응답 순서를 합의했다'. 각 관점과 추가로 알 수 없는 사실을 적는다.",
+          "expectedColumns": [
+            "문장",
+            "관점",
+            "이 문장만으로 알 수 없는 것"
+          ],
+          "expectedRows": [
+            [
+              "A",
+              "서비스",
+              "구체적 로컬 API·실제 전달 보장"
+            ],
+            [
+              "B",
+              "구현 접점·인터페이스",
+              "국제 프로토콜 종류·원격 교환 규칙"
+            ],
+            [
+              "C",
+              "프로토콜",
+              "실제 코드·전송 성공·표준 적합성"
+            ]
+          ],
+          "rubric": [
+            "세 관점을 구분한다.",
+            "문장에서 제공하지 않는 사실을 임의로 채우지 않는다.",
+            "개념 분류가 실제 통신 시험이 아님을 설명한다."
+          ],
+          "executionStatus": "EDITORIAL_REASONING_ONLY"
+        },
+        "remaining": "특정 인터넷 스택과의 일대일 대응, 장비·구현 적합성 보장, 구판 표제의 자동 동의어 승인은 제외한다."
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:b3d54590-9a50-5eb8-8dce-2ded4c02bc49",
+      "kind": "LearningObjective",
+      "text": "일곱 계층의 이름과 대표 역할을 설명한다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:8664c0da-60b6-56e4-ae64-80eb4a2be6b2",
+      "kind": "LearningObjective",
+      "text": "인접 계층의 서비스 이용과 동료 개체의 프로토콜을 구분한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:349c1f80-256c-5fea-85ab-62c58125561c",
+      "kind": "LearningObjective",
+      "text": "참조모델 설명과 특정 구현의 적합성 판단을 구분한다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:ed4eb1ec-e59a-5df8-b5a4-425cbb472219",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "통신 기능을 나누어 보는 참조 체계",
+        "paragraphs": [
+          "X.200은 OSI의 일곱 계층과 계층 간 관계를 설명한다. 아래 표는 역할을 입문 수준으로 줄인 것이며 모드별 기능 전체를 나열하지 않는다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:44ebf1ea-952f-5dde-bf0b-67ce786e3346"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:687c5161-32f9-5772-98c0-cdb8a2d93d29",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "서비스·프로토콜·접점을 구분한다",
+        "paragraphs": [
+          "일반적인 중간 계층 N을 생각하자. 서비스는 위 계층에 제공하는 능력이고, 프로토콜은 동료 N 개체의 통신 행동을 정하는 규칙·형식이다. 인접 계층의 서비스 이용 접점과 구체적인 호출 방식은 구분한다. 이 단원에서 '인터페이스'는 그 구현 접점을 설명하는 말이며 X.200이 하나의 프로그램 API를 정했다는 뜻은 아니다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:44ebf1ea-952f-5dde-bf0b-67ce786e3346"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:8e4e4478-5ce6-5a8f-a858-3b37090faf3c",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "가상 호출과 통신 규칙을 분류해 본다",
+        "paragraphs": [
+          "자체 학습 사례에서 A 시스템의 위 구성요소가 아래 구성요소의 send(data)를 호출한다고 하자. send라는 함수 이름은 이 사례의 로컬 호출 표현이다. A·B의 동료 구성요소가 메시지 필드와 교환 순서를 합의했다는 설명은 프로토콜 관점이다. 실제 패킷이나 네트워크를 실행한 사례가 아니다."
+        ],
+        "epistemicKind": "ORIGINAL_SCENARIO"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:a8a5e79e-f82c-5224-93c4-0eb8a14b87fd",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "prose",
+        "title": "표와 구현의 차이를 남긴다",
+        "paragraphs": [
+          "이 원고는 특정 TCP/IP 대응표나 장비 적합성 판정을 만들지 않는다. '네트워크 7계층'이라는 표제만으로 기존 출제기준 표현과 OSI가 같은 범위라고 승인하지도 않는다. 구현을 설명하려면 실제 기능·경로와 근거를 추가로 살펴야 한다."
+        ],
+        "epistemicKind": "EDITORIAL_SCOPE_LIMIT"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:1ccb81be-1c26-5f28-9815-ab5952ce471a",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "table",
+        "title": "7계층의 대표 역할 — 축약 설명",
+        "columns": [
+          "번호",
+          "계층",
+          "대표 역할"
+        ],
+        "rows": [
+          [
+            "7",
+            "응용 Application",
+            "응용 프로세스에 통신 기능 제공"
+          ],
+          [
+            "6",
+            "표현 Presentation",
+            "교환 정보의 공통 표현·전송 구문"
+          ],
+          [
+            "5",
+            "세션 Session",
+            "대화 구성·동기화"
+          ],
+          [
+            "4",
+            "전송 Transport",
+            "종단 간 데이터 전달"
+          ],
+          [
+            "3",
+            "네트워크 Network",
+            "경로·중계를 포함한 네트워크 전달"
+          ],
+          [
+            "2",
+            "데이터 링크 Data Link",
+            "링크 수준 전달·오류 검출"
+          ],
+          [
+            "1",
+            "물리 Physical",
+            "물리 연결에서 비트 전송"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:dc97940a-cf5c-564f-8c3c-8d9869ba27d2",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "table",
+        "title": "자체 가상 사례의 관점 분류",
+        "columns": [
+          "설명",
+          "관점",
+          "구분 이유"
+        ],
+        "rows": [
+          [
+            "위 구성요소에 데이터 전달 능력을 제공",
+            "서비스",
+            "무엇을 제공하는가"
+          ],
+          [
+            "위 구성요소가 send(data)를 호출",
+            "구현 접점·인터페이스",
+            "로컬에서 어떻게 이용하는가"
+          ],
+          [
+            "동료 구성요소 사이 메시지 필드·순서 합의",
+            "프로토콜",
+            "서로 어떤 통신 규칙을 따르는가"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/tables/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:a1e5b821-a581-5ab7-9ddb-0c8c36677814",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "diagram",
+        "title": "중간 두 계층만 고른 개념도",
+        "note": "실선은 한 시스템 안의 인접 계층 서비스 이용, 점선은 동료 개체의 프로토콜 관계를 나타낸다. 점선은 계층 사이를 건너뛰는 물리 전송선을 뜻하지 않는다.",
+        "svg": "<svg viewBox=\"0 0 760 340\" role=\"img\" aria-labelledby=\"u14-osi-diagram-title u14-osi-diagram-desc\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"u14-osi-diagram-title\">인접 계층 서비스 이용과 동료 개체 프로토콜 관계</title><desc id=\"u14-osi-diagram-desc\">시스템 A와 B 각각에 위 계층 N+1과 아래 계층 N을 표시한다. 같은 시스템 안의 세로 실선은 서비스 이용을, 두 N 개체 사이의 가로 점선은 논리적 프로토콜 관계를 뜻한다.</desc><defs><marker id=\"u14-osi-arrow\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 Z\" fill=\"#19658b\"/></marker></defs><g font-family=\"system-ui, sans-serif\" font-size=\"17\" text-anchor=\"middle\" fill=\"#17324b\"><text x=\"145\" y=\"28\" font-weight=\"700\">시스템 A</text><text x=\"615\" y=\"28\" font-weight=\"700\">시스템 B</text><rect x=\"35\" y=\"55\" width=\"220\" height=\"70\" rx=\"9\" fill=\"#edf5fa\" stroke=\"#a9bdcc\"/><text x=\"145\" y=\"96\">위 계층 N+1 개체</text><rect x=\"505\" y=\"55\" width=\"220\" height=\"70\" rx=\"9\" fill=\"#edf5fa\" stroke=\"#a9bdcc\"/><text x=\"615\" y=\"96\">위 계층 N+1 개체</text><rect x=\"35\" y=\"230\" width=\"220\" height=\"70\" rx=\"9\" fill=\"#e0eef5\" stroke=\"#a9bdcc\"/><text x=\"145\" y=\"272\">N 개체 A</text><rect x=\"505\" y=\"230\" width=\"220\" height=\"70\" rx=\"9\" fill=\"#e0eef5\" stroke=\"#a9bdcc\"/><text x=\"615\" y=\"272\">N 개체 B</text><line x1=\"145\" y1=\"125\" x2=\"145\" y2=\"225\" stroke=\"#19658b\" stroke-width=\"2.5\" marker-end=\"url(#u14-osi-arrow)\"/><line x1=\"615\" y1=\"125\" x2=\"615\" y2=\"225\" stroke=\"#19658b\" stroke-width=\"2.5\" marker-end=\"url(#u14-osi-arrow)\"/><text x=\"210\" y=\"181\" font-size=\"15\">서비스 이용</text><text x=\"680\" y=\"181\" font-size=\"15\">서비스 이용</text><line x1=\"255\" y1=\"265\" x2=\"505\" y2=\"265\" stroke=\"#677e92\" stroke-dasharray=\"8 5\" stroke-width=\"2.5\"/><text x=\"380\" y=\"248\" font-size=\"16\">논리적 프로토콜 관계</text><text x=\"380\" y=\"330\" font-size=\"14\" fill=\"#53657a\">개념 구분을 위한 자체 도식 · 직접 물리 전송선이 아님</text></g></svg>"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/diagram",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:c22f0fa2-300c-5cae-87f2-a7c5a6093698",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "서비스와 프로토콜은 같은 말인가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "아니다. 제공하는 능력과 동료 사이 통신 규칙을 구분한다.",
+      "explanation": "가상 사례의 전달 능력과 메시지 합의를 나눠 본다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:8664c0da-60b6-56e4-ae64-80eb4a2be6b2"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:0022b745-784f-585b-bef2-760a17bb13e2",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "가상 함수 send(data)의 이름만으로 어떤 국제 프로토콜인지 알 수 있는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "알 수 없다.",
+      "explanation": "이름은 사례의 로컬 호출 표현이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:8664c0da-60b6-56e4-ae64-80eb4a2be6b2"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:9382f9e7-9449-59c2-b681-dd0c6c40b449",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "응용 다음 아래 계층의 이름은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "표현 계층.",
+      "explanation": "위에서부터 응용·표현·세션 순이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:b3d54590-9a50-5eb8-8dce-2ded4c02bc49"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:025000cc-8364-5387-9903-2b029075e58c",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "계층 표에 오류 검출이 있으니 실제 장비의 모든 오류가 복구된다고 결론 낼 수 있는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "그럴 수 없다.",
+      "explanation": "축약 역할과 실제 구현의 보장은 다르다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:349c1f80-256c-5fea-85ab-62c58125561c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:d1afbcac-aae2-5664-823a-9f68bb356fcc",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "동료 개체의 프로토콜 관계를 그린 점선을 실제 직접 전송선으로 읽어도 되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "안 된다.",
+      "explanation": "그림은 논리적 관계를 구분하는 개념도다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:8664c0da-60b6-56e4-ae64-80eb4a2be6b2"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:658f1741-90b2-57f6-9509-d4e73a7bec24",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "표제가 '네트워크 7계층'이면 기존 공식 항목과 OSI의 동일 범위가 승인되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "승인되지 않는다.",
+      "explanation": "원문 문맥과 후보 범위를 별도로 검토해야 한다.",
+      "misconception": null,
+      "objectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:cf23ccb1-2327-5039-8ab0-6f9f7a9201e5",
+      "kind": "Flashcard",
+      "front": "7계층의 위에서 아래 순서?",
+      "back": "응용·표현·세션·전송·네트워크·데이터 링크·물리.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:d059e194-baec-5b44-870c-cc10979308ea",
+      "kind": "Flashcard",
+      "front": "서비스를 읽는 질문?",
+      "back": "위 계층에 어떤 능력을 제공하는가?",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:7b68c3e4-cf59-527e-bc45-6187cd1fc095",
+      "kind": "Flashcard",
+      "front": "프로토콜을 읽는 질문?",
+      "back": "동료 개체가 어떤 규칙·형식으로 통신하는가?",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:41ca3eaf-4f2f-5904-85c2-0b20c8842c70",
+      "kind": "Flashcard",
+      "front": "참조모델만으로 확정하지 않는 것?",
+      "back": "특정 구현의 적합성, TCP/IP와의 일대일 동일성, 공식 항목 범위의 승인.",
+      "order": 4,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:practice:0b0706f2-4851-5fb4-b304-ba2a35594e8a",
+      "kind": "PracticalExercise",
+      "title": "실습: 제공 능력·로컬 호출·교환 규칙 분류",
+      "prompt": "자체 가상 사례의 세 문장을 분류한다. A '상위 구성요소에 메시지 전달 능력을 제공한다', B '상위 코드가 로컬 send(data)를 호출한다', C '두 동료 구성요소는 type·length 필드와 응답 순서를 합의했다'. 각 관점과 추가로 알 수 없는 사실을 적는다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "문장",
+        "관점",
+        "이 문장만으로 알 수 없는 것"
+      ],
+      "expectedRows": [
+        [
+          "A",
+          "서비스",
+          "구체적 로컬 API·실제 전달 보장"
+        ],
+        [
+          "B",
+          "구현 접점·인터페이스",
+          "국제 프로토콜 종류·원격 교환 규칙"
+        ],
+        [
+          "C",
+          "프로토콜",
+          "실제 코드·전송 성공·표준 적합성"
+        ]
+      ],
+      "rubric": [
+        "세 관점을 구분한다.",
+        "문장에서 제공하지 않는 사실을 임의로 채우지 않는다.",
+        "개념 분류가 실제 통신 시험이 아님을 설명한다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "EDITORIAL_REASONING_ONLY",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/3/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:8664c0da-60b6-56e4-ae64-80eb4a2be6b2",
+        "editorial:objective:349c1f80-256c-5fea-85ab-62c58125561c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:reference:44ebf1ea-952f-5dde-bf0b-67ce786e3346",
+      "kind": "TechnicalReference",
+      "sourceCode": "OSI1",
+      "sourceLibraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+      "originalReference": {
+        "sourceId": "OSI1",
+        "title": "ITU-T X.200 (07/1994), OSI Basic Reference Model",
+        "url": "https://www.itu.int/rec/T-REC-X.200-199407-I/en",
+        "documentUrl": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-X.200-199407-I!!PDF-E&lang=e&type=items",
+        "version": "1994-07 / X.200",
+        "pinpoint": "§5.2, §6.1–6.2, §7.1–7.7 Purpose; printed pp.6–8,28–30,32–49",
+        "checkedOn": "2026-10-24",
+        "inspection": "SELECTED_CLAUSES_READ",
+        "role": "PRIMARY_STANDARD",
+        "limit": "개념적 계층과 서비스·프로토콜·구현 접점을 구분한다. 특정 TCP/IP 구현·장비의 일대일 대응이나 적합성을 승인하지 않는다."
+      },
+      "title": "ITU-T X.200 (07/1994), OSI Basic Reference Model",
+      "url": "https://www.itu.int/rec/T-REC-X.200-199407-I/en",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected source entities only, not the whole handbook",
+    "Not a raw HTML/ZIP byte hash",
+    "Inherited shell execution records and retrieval outcomes are not current-run results"
+  ]
+}

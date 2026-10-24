@@ -1,0 +1,1492 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-24",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "modifiedAt": "2026-10-24T12:52:10.947496Z",
+    "versionId": "4",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "contentRevision": "1.4-security-flow-draft",
+    "counts": {
+      "LearningObjective": 83,
+      "ContentBlock": 199,
+      "Question": 170,
+      "Flashcard": 106,
+      "PracticalExercise": 33,
+      "Lesson": 24,
+      "TechnicalReference": 48
+    },
+    "entityPointers": {
+      "editorial:lesson:292ec43f-1a06-5491-9e32-888379abb8df": "/entities/255",
+      "editorial:objective:8147790c-2dce-537a-a883-ea76eb9d672e": "/entities/232",
+      "editorial:objective:d240d979-2c88-5b4c-9bba-93d82fe62183": "/entities/233",
+      "editorial:objective:0a6fa88d-ef6a-51ed-9fbd-8d7c4ff9a78c": "/entities/234",
+      "editorial:block:4a9880f7-f07d-5d1a-8167-98cb5181ab41": "/entities/235",
+      "editorial:block:b27837b6-d489-5187-8abd-5180194999e0": "/entities/236",
+      "editorial:block:cc640a57-fe49-516a-8511-88dc1095b7b2": "/entities/237",
+      "editorial:block:23364258-8cf8-583b-a3cf-57da3a01e2f1": "/entities/238",
+      "editorial:block:b2be0df7-4dae-5c92-b61b-f75a48fa4df6": "/entities/239",
+      "editorial:block:f2853306-427b-56e6-b323-d460fafc427b": "/entities/240",
+      "editorial:block:26fa08e7-ea03-55e2-b154-28dba4947d48": "/entities/241",
+      "editorial:block:6ea771a5-438d-506c-b228-0d25ffc37c85": "/entities/242",
+      "editorial:block:a3f3e41e-bd4c-5248-b313-20584f130a08": "/entities/243",
+      "editorial:question:80a173ba-0660-5847-bebf-c0e21667a6b0": "/entities/244",
+      "editorial:question:71befdc2-ee82-570b-9e1a-33b642fc8fd0": "/entities/245",
+      "editorial:question:08c43d24-2ae5-5f82-92a7-615274bec7eb": "/entities/246",
+      "editorial:question:6538fb45-b906-5f74-b3a4-4a8731e7eee5": "/entities/247",
+      "editorial:question:05e52979-b1c3-57fb-87e4-4d67566150fd": "/entities/248",
+      "editorial:question:28b6cde9-0d7b-5d12-8753-8e24e33a1ee4": "/entities/249",
+      "editorial:flashcard:e47d5423-553e-5627-8f45-a931e30cacc1": "/entities/250",
+      "editorial:flashcard:ee8526c4-23c4-5414-a798-1deb7e926baf": "/entities/251",
+      "editorial:flashcard:05e1f7aa-43dd-500b-b5b5-b447063b7276": "/entities/252",
+      "editorial:flashcard:ba587a49-0434-57b2-89f0-1b4d01efef1b": "/entities/253",
+      "editorial:practice:1ef1d502-8932-5f27-9ce9-33effeb24295": "/entities/254",
+      "editorial:reference:f72bf141-0966-5d6e-a6d1-0730026ee9d8": "/entities/504",
+      "editorial:reference:a1e59f03-bcac-556f-9076-b891168899f5": "/entities/505"
+    }
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_COMPLETE_LIBRARY_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "b64269c7b21f4ea35532d80bd3acfd1c0c4829de8774730df9294e762534f42c",
+  "entities": [
+    {
+      "id": "editorial:lesson:292ec43f-1a06-5491-9e32-888379abb8df",
+      "kind": "Lesson",
+      "order": 13,
+      "title": "셸 스크립트",
+      "sourceTitle": "셸 스크립트",
+      "subtitle": "명령 파일·해석기·인자·호출 방식을 나누어 읽기",
+      "sourceLessonId": "editorial:20261024:shell-script-file:1",
+      "candidateTarget": {
+        "candidateId": "C12",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4",
+        "sourceAssetId": "editorial:20261024:shell-script-file:1",
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "objectiveIds": [
+        "editorial:objective:8147790c-2dce-537a-a883-ea76eb9d672e",
+        "editorial:objective:d240d979-2c88-5b4c-9bba-93d82fe62183",
+        "editorial:objective:0a6fa88d-ef6a-51ed-9fbd-8d7c4ff9a78c"
+      ],
+      "contentBlockIds": [
+        "editorial:block:4a9880f7-f07d-5d1a-8167-98cb5181ab41",
+        "editorial:block:b27837b6-d489-5187-8abd-5180194999e0",
+        "editorial:block:cc640a57-fe49-516a-8511-88dc1095b7b2",
+        "editorial:block:23364258-8cf8-583b-a3cf-57da3a01e2f1",
+        "editorial:block:b2be0df7-4dae-5c92-b61b-f75a48fa4df6",
+        "editorial:block:f2853306-427b-56e6-b323-d460fafc427b",
+        "editorial:block:26fa08e7-ea03-55e2-b154-28dba4947d48",
+        "editorial:block:6ea771a5-438d-506c-b228-0d25ffc37c85",
+        "editorial:block:a3f3e41e-bd4c-5248-b313-20584f130a08"
+      ],
+      "questionIds": [
+        "editorial:question:80a173ba-0660-5847-bebf-c0e21667a6b0",
+        "editorial:question:71befdc2-ee82-570b-9e1a-33b642fc8fd0",
+        "editorial:question:08c43d24-2ae5-5f82-92a7-615274bec7eb",
+        "editorial:question:6538fb45-b906-5f74-b3a4-4a8731e7eee5",
+        "editorial:question:05e52979-b1c3-57fb-87e4-4d67566150fd",
+        "editorial:question:28b6cde9-0d7b-5d12-8753-8e24e33a1ee4"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:e47d5423-553e-5627-8f45-a931e30cacc1",
+        "editorial:flashcard:ee8526c4-23c4-5414-a798-1deb7e926baf",
+        "editorial:flashcard:05e1f7aa-43dd-500b-b5b5-b447063b7276",
+        "editorial:flashcard:ba587a49-0434-57b2-89f0-1b4d01efef1b"
+      ],
+      "practiceIds": [
+        "editorial:practice:1ef1d502-8932-5f27-9ce9-33effeb24295"
+      ],
+      "referenceIds": [
+        "editorial:reference:f72bf141-0966-5d6e-a6d1-0730026ee9d8",
+        "editorial:reference:a1e59f03-bcac-556f-9076-b891168899f5"
+      ],
+      "misconceptions": [
+        "파일을 읽는 sh와 스크립트 파일 자체를 같은 것으로 보기.",
+        "sh file로 읽는 경우에도 항상 실행 비트가 필수라고 생각하기.",
+        "큰따옴표·인자 수·출력 경로를 무시하고 결과만 보기.",
+        "몇 개 셸 예제의 통과를 전체 POSIX·운영체제 호환성으로 확대하기."
+      ],
+      "scopeLimit": "전체 POSIX 규격·GNU 웹 매뉴얼 본문·모든 Bash 확장·다른 운영체제·공식 평가 깊이·출제기준 판 사이의 의미 동등성은 검증하지 않았다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_APPROVED_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "ORIGINAL_AI_ASSISTED",
+        "lessonId": "editorial:20261024:shell-script-file:1",
+        "editorialSlotId": "editorial:shell-script-file",
+        "candidateId": "C12",
+        "title": "셸 스크립트",
+        "subtitle": "명령 파일·해석기·인자·호출 방식을 나누어 읽기",
+        "remaining": "전체 POSIX 규격·GNU 웹 매뉴얼 본문·모든 Bash 확장·다른 운영체제·공식 평가 깊이·출제기준 판 사이의 의미 동등성은 검증하지 않았다.",
+        "sourceRefs": [
+          "SH1",
+          "SH2"
+        ],
+        "objectives": [
+          "스크립트 파일과 명령을 해석하는 셸을 구분한다.",
+          "sh file 방식과 실행 파일 직접 호출의 조건을 구분한다.",
+          "인자·표준 출력·표준 오류·종료 상태를 관찰한다."
+        ],
+        "sections": [
+          {
+            "heading": "파일과 셸의 관계",
+            "text": "이 단원은 셸 명령을 담은 파일을 셸이 읽어 실행하는 경우를 다룬다. dash 배포판 매뉴얼과 Bash 배포 문헌에서 파일 입력·명령 인자 방식을 참고했다. 문자열·표준 입력으로 실행되는 모든 명령을 파일 기반 스크립트와 자동 동일시하지 않는다.",
+            "sourceRefs": [
+              "SH1",
+              "SH2"
+            ],
+            "kind": "IMPLEMENTATION_REFERENCE"
+          },
+          {
+            "heading": "해석기를 지정하는 호출과 직접 호출",
+            "text": "sh lesson.sh NAME은 선택한 sh가 파일을 읽는 방식이다. 이 예제에서는 읽을 수 있는 파일을 넘기며 실행 비트가 없는 상태도 관찰한다. ./lesson.sh처럼 직접 호출할 때의 실행 권한·해석기 선택 조건과 나누어 읽는다. 두 호출 방식을 모든 운영체제에서 동일하게 일반화하지 않는다.",
+            "sourceRefs": [
+              "SH1",
+              "SH2"
+            ],
+            "kind": "VERSIONED_IMPLEMENTATION_EXPLANATION"
+          },
+          {
+            "heading": "자체 예제의 계약",
+            "text": "예제는 비어 있지 않은 인자 하나를 받으면 인사 문장을 표준 출력에 쓰고 0으로 끝낸다. 인자가 없거나 비었거나 둘 이상이면 사용법을 표준 오류에 쓰고 2로 끝낸다. 종료값 2는 이 학습 예제가 정한 값이다. 데이터를 파일에 저장하거나 외부 명령을 실행하는 예제가 아니다.",
+            "sourceRefs": [],
+            "kind": "ORIGINAL_CONTRACT"
+          },
+          {
+            "heading": "인자를 인자로 유지한다",
+            "text": "본문의 큰따옴표로 묶인 $1과 고정된 printf 형식을 따라 읽는다. 호출 시 'A B'를 하나의 인자로 넘기면 공백을 가진 문자열 하나로 출력한다. 실제 관찰은 아래 로컬 dash·Bash 결과로 한정하며, POSIX 규범 전체나 모든 Bash 확장을 검증했다는 뜻이 아니다.",
+            "sourceRefs": [
+              "SH1"
+            ],
+            "kind": "IMPLEMENTATION_REFERENCE_WITH_ORIGINAL_EXAMPLE"
+          }
+        ],
+        "tables": [
+          {
+            "title": "호출과 관측을 분리하기",
+            "columns": [
+              "부분",
+              "예제에서의 의미"
+            ],
+            "rows": [
+              [
+                "lesson.sh",
+                "명령을 담은 파일"
+              ],
+              [
+                "sh lesson.sh 'A B'",
+                "선택된 sh가 파일을 읽고 인자 하나를 받음"
+              ],
+              [
+                "$# / $1",
+                "인자 수 / 첫 인자"
+              ],
+              [
+                "printf의 정상 출력",
+                "표준 출력에 인사 문장"
+              ],
+              [
+                "오류 출력·exit 2",
+                "표준 오류에 사용법, 예제가 정한 실패 상태"
+              ]
+            ]
+          },
+          {
+            "title": "문헌과 실행 환경의 구분",
+            "columns": [
+              "근거",
+              "이번 상태"
+            ],
+            "rows": [
+              [
+                "POSIX 2024 공식 HTML",
+                "403으로 본문 미확보. 이전 검토 이력과 구분"
+              ],
+              [
+                "GNU Shell Scripts 웹 문서",
+                "시간 초과로 본문 미확보"
+              ],
+              [
+                "Debian dash / Ubuntu Bash 매뉴얼",
+                "선택 절 읽음. 배포 문헌으로 기록"
+              ],
+              [
+                "로컬 실행",
+                "dash 0.5.12-6ubuntu5와 Bash 5.2.21에서 각 7사례 실행 일치. 직접 호출 조건 2건도 관찰."
+              ]
+            ]
+          }
+        ],
+        "code": {
+          "language": "sh",
+          "dialect": "파일 기반 셸 입문 예제",
+          "title": "lesson.sh",
+          "text": "#!/bin/sh\n# 자체 작성 입문 예제: 정확히 하나의 비어 있지 않은 인자를 받는다.\nif [ \"$#\" -ne 1 ] || [ -z \"$1\" ]; then\n    printf '%s\\n' '사용법: sh lesson.sh NAME' >&2\n    exit 2\nfi\n\nprintf '안녕하세요, %s\\n' \"$1\"\nexit 0",
+          "status": "14_LOCAL_RUNS_AND_2_INVOCATION_CHECKS_PASSED",
+          "notes": [
+            "코드의 /bin/sh는 이 환경에서 dash를 가리킨다. 로컬 Bash 실행은 별도 해석기로 파일을 읽는 방식으로 비교한다.",
+            "sh file의 실행과 파일 직접 호출을 구분하여 관찰한다. Windows 등의 실행 조건은 이번 검증 범위가 아니다.",
+            "GNU 웹 매뉴얼·POSIX 본문 미확보 상태와 기존 C12의 평가 깊이·판 사이 의미 검토는 해결로 처리하지 않는다."
+          ]
+        },
+        "shellCases": [
+          {
+            "caseId": "S01",
+            "label": "인자 없음",
+            "args": [],
+            "expectedExit": 2,
+            "expectedStdout": "",
+            "expectedStderr": "사용법: sh lesson.sh NAME\n"
+          },
+          {
+            "caseId": "S02",
+            "label": "한글 인자",
+            "args": [
+              "온톨로지"
+            ],
+            "expectedExit": 0,
+            "expectedStdout": "안녕하세요, 온톨로지\n",
+            "expectedStderr": ""
+          },
+          {
+            "caseId": "S03",
+            "label": "공백을 가진 인자 하나",
+            "args": [
+              "A B"
+            ],
+            "expectedExit": 0,
+            "expectedStdout": "안녕하세요, A B\n",
+            "expectedStderr": ""
+          },
+          {
+            "caseId": "S04",
+            "label": "빈 인자",
+            "args": [
+              ""
+            ],
+            "expectedExit": 2,
+            "expectedStdout": "",
+            "expectedStderr": "사용법: sh lesson.sh NAME\n"
+          },
+          {
+            "caseId": "S05",
+            "label": "대시로 시작한 인자",
+            "args": [
+              "-n"
+            ],
+            "expectedExit": 0,
+            "expectedStdout": "안녕하세요, -n\n",
+            "expectedStderr": ""
+          },
+          {
+            "caseId": "S06",
+            "label": "두 인자",
+            "args": [
+              "A",
+              "B"
+            ],
+            "expectedExit": 2,
+            "expectedStdout": "",
+            "expectedStderr": "사용법: sh lesson.sh NAME\n"
+          },
+          {
+            "caseId": "S07",
+            "label": "별표 문자열 인자",
+            "args": [
+              "*"
+            ],
+            "expectedExit": 0,
+            "expectedStdout": "안녕하세요, *\n",
+            "expectedStderr": ""
+          }
+        ],
+        "misconceptions": [
+          "파일을 읽는 sh와 스크립트 파일 자체를 같은 것으로 보기.",
+          "sh file로 읽는 경우에도 항상 실행 비트가 필수라고 생각하기.",
+          "큰따옴표·인자 수·출력 경로를 무시하고 결과만 보기.",
+          "몇 개 셸 예제의 통과를 전체 POSIX·운영체제 호환성으로 확대하기."
+        ],
+        "questions": [
+          {
+            "question": "sh lesson.sh NAME에서 명령 파일을 읽는 주체는?",
+            "answer": "그 호출에서 선택된 sh 해석기.",
+            "explanation": "파일과 해석기를 구분한다."
+          },
+          {
+            "question": "이 예제에 인자를 두 개 넘기면 어떤 결과를 기대하는가?",
+            "answer": "표준 오류에 사용법, 종료 상태 2.",
+            "explanation": "예제 계약이 정확히 하나의 인자를 요구한다."
+          },
+          {
+            "question": "'A B'를 하나의 인자로 전달하면?",
+            "answer": "표준 출력에 '안녕하세요, A B' 한 줄을 기대한다.",
+            "explanation": "공백을 가진 인자 하나로 다룬다."
+          },
+          {
+            "question": "sh file과 ./file은 언제나 같은 권한 조건으로 실행되는가?",
+            "answer": "그렇게 일반화하지 않는다.",
+            "explanation": "파일 읽기 방식과 직접 실행의 조건을 나누어 관찰한다."
+          },
+          {
+            "question": "종료 상태 2는 모든 셸 스크립트에 공통인 사용법 오류 규칙인가?",
+            "answer": "아니다.",
+            "explanation": "여기서는 자체 예제가 정한 실패 값이다."
+          },
+          {
+            "question": "이 로컬 검증으로 POSIX 원문 전체와 모든 Bash 확장이 확인됐는가?",
+            "answer": "확인되지 않았다.",
+            "explanation": "문헌 취득 상태와 로컬 실행 범위를 분리했다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "스크립트 파일과 셸의 관계?",
+            "back": "파일에 담긴 명령을 셸이 읽어 해석·실행한다."
+          },
+          {
+            "front": "파일 읽기 호출의 예?",
+            "back": "sh lesson.sh NAME. 선택된 sh가 파일을 읽는다."
+          },
+          {
+            "front": "관측해야 할 세 결과?",
+            "back": "표준 출력·표준 오류·종료 상태."
+          },
+          {
+            "front": "두 셸 예제 통과의 한계?",
+            "back": "해당 환경·예제의 결과이며 전체 규격 적합성·다른 운영체제를 보장하지 않는다."
+          }
+        ],
+        "practice": {
+          "title": "실습: 출력 경로와 호출 조건 대조",
+          "type": "LOCAL_SHELL_FILE_EXAMPLE",
+          "prompt": "7개 인자 사례의 stdout·stderr·종료 상태를 예측한다. 읽기만 가능한 파일을 sh에 전달한 경우와 같은 파일을 직접 실행한 경우의 차이도 관찰한다. 소스 코드나 문자열을 eval하는 실습은 하지 않는다.",
+          "expectedColumns": [
+            "관찰",
+            "예상"
+          ],
+          "expectedRows": [
+            [
+              "정상 인자 하나",
+              "stdout 인사 / stderr 비어 있음 / 0"
+            ],
+            [
+              "없음·빈 값·두 인자",
+              "stdout 비어 있음 / stderr 사용법 / 2"
+            ],
+            [
+              "읽기 가능한 비실행 파일을 sh에 전달",
+              "이 로컬 예제에서 읽어 실행 가능"
+            ],
+            [
+              "동일 비실행 파일 직접 호출",
+              "로컬 직접 실행 권한 조건과 구분해 관찰"
+            ]
+          ],
+          "rubric": [
+            "세 출력 결과를 분리한다.",
+            "공백·별표가 인자 값으로 유지되는지 확인한다.",
+            "파일 읽기와 직접 실행을 나눈다.",
+            "규격·평가 범위 미확인을 해결로 기록하지 않는다."
+          ],
+          "executionStatus": "LOCAL_SHELL_EXAMPLES_PASSED_NOT_POSIX_CERTIFICATION"
+        },
+        "executionResults": {
+          "syntax": [
+            {
+              "invoked": "/bin/sh",
+              "resolved": "/usr/bin/dash",
+              "syntaxExit": 0
+            },
+            {
+              "invoked": "/bin/bash",
+              "resolved": "/usr/bin/bash",
+              "syntaxExit": 0
+            }
+          ],
+          "cases": [
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S01",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S02",
+              "exit": 0,
+              "stdout": "안녕하세요, 온톨로지\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S03",
+              "exit": 0,
+              "stdout": "안녕하세요, A B\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S04",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S05",
+              "exit": 0,
+              "stdout": "안녕하세요, -n\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S06",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S07",
+              "exit": 0,
+              "stdout": "안녕하세요, *\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S01",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S02",
+              "exit": 0,
+              "stdout": "안녕하세요, 온톨로지\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S03",
+              "exit": 0,
+              "stdout": "안녕하세요, A B\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S04",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S05",
+              "exit": 0,
+              "stdout": "안녕하세요, -n\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S06",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S07",
+              "exit": 0,
+              "stdout": "안녕하세요, *\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            }
+          ],
+          "directReadOnly": {
+            "fileMode": "0600",
+            "invocation": "direct",
+            "observed": "PermissionError",
+            "expectedMatched": true
+          },
+          "directExecutable": {
+            "fileMode": "0700",
+            "invocation": "direct_via_shebang",
+            "exit": 0,
+            "stdout": "안녕하세요, 온톨로지\n",
+            "stderr": "",
+            "expectedMatched": true
+          }
+        }
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:8147790c-2dce-537a-a883-ea76eb9d672e",
+      "kind": "LearningObjective",
+      "text": "스크립트 파일과 명령을 해석하는 셸을 구분한다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:d240d979-2c88-5b4c-9bba-93d82fe62183",
+      "kind": "LearningObjective",
+      "text": "sh file 방식과 실행 파일 직접 호출의 조건을 구분한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:0a6fa88d-ef6a-51ed-9fbd-8d7c4ff9a78c",
+      "kind": "LearningObjective",
+      "text": "인자·표준 출력·표준 오류·종료 상태를 관찰한다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:4a9880f7-f07d-5d1a-8167-98cb5181ab41",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "파일과 셸의 관계",
+        "paragraphs": [
+          "이 단원은 셸 명령을 담은 파일을 셸이 읽어 실행하는 경우를 다룬다. dash 배포판 매뉴얼과 Bash 배포 문헌에서 파일 입력·명령 인자 방식을 참고했다. 문자열·표준 입력으로 실행되는 모든 명령을 파일 기반 스크립트와 자동 동일시하지 않는다."
+        ],
+        "epistemicKind": "IMPLEMENTATION_REFERENCE"
+      },
+      "referenceIds": [
+        "editorial:reference:f72bf141-0966-5d6e-a6d1-0730026ee9d8",
+        "editorial:reference:a1e59f03-bcac-556f-9076-b891168899f5"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:b27837b6-d489-5187-8abd-5180194999e0",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "해석기를 지정하는 호출과 직접 호출",
+        "paragraphs": [
+          "sh lesson.sh NAME은 선택한 sh가 파일을 읽는 방식이다. 이 예제에서는 읽을 수 있는 파일을 넘기며 실행 비트가 없는 상태도 관찰한다. ./lesson.sh처럼 직접 호출할 때의 실행 권한·해석기 선택 조건과 나누어 읽는다. 두 호출 방식을 모든 운영체제에서 동일하게 일반화하지 않는다."
+        ],
+        "epistemicKind": "VERSIONED_IMPLEMENTATION_EXPLANATION"
+      },
+      "referenceIds": [
+        "editorial:reference:f72bf141-0966-5d6e-a6d1-0730026ee9d8",
+        "editorial:reference:a1e59f03-bcac-556f-9076-b891168899f5"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:cc640a57-fe49-516a-8511-88dc1095b7b2",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "자체 예제의 계약",
+        "paragraphs": [
+          "예제는 비어 있지 않은 인자 하나를 받으면 인사 문장을 표준 출력에 쓰고 0으로 끝낸다. 인자가 없거나 비었거나 둘 이상이면 사용법을 표준 오류에 쓰고 2로 끝낸다. 종료값 2는 이 학습 예제가 정한 값이다. 데이터를 파일에 저장하거나 외부 명령을 실행하는 예제가 아니다."
+        ],
+        "epistemicKind": "ORIGINAL_CONTRACT"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:23364258-8cf8-583b-a3cf-57da3a01e2f1",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "prose",
+        "title": "인자를 인자로 유지한다",
+        "paragraphs": [
+          "본문의 큰따옴표로 묶인 $1과 고정된 printf 형식을 따라 읽는다. 호출 시 'A B'를 하나의 인자로 넘기면 공백을 가진 문자열 하나로 출력한다. 실제 관찰은 아래 로컬 dash·Bash 결과로 한정하며, POSIX 규범 전체나 모든 Bash 확장을 검증했다는 뜻이 아니다."
+        ],
+        "epistemicKind": "IMPLEMENTATION_REFERENCE_WITH_ORIGINAL_EXAMPLE"
+      },
+      "referenceIds": [
+        "editorial:reference:f72bf141-0966-5d6e-a6d1-0730026ee9d8"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/sections/3",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:b2be0df7-4dae-5c92-b61b-f75a48fa4df6",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "table",
+        "title": "호출과 관측을 분리하기",
+        "columns": [
+          "부분",
+          "예제에서의 의미"
+        ],
+        "rows": [
+          [
+            "lesson.sh",
+            "명령을 담은 파일"
+          ],
+          [
+            "sh lesson.sh 'A B'",
+            "선택된 sh가 파일을 읽고 인자 하나를 받음"
+          ],
+          [
+            "$# / $1",
+            "인자 수 / 첫 인자"
+          ],
+          [
+            "printf의 정상 출력",
+            "표준 출력에 인사 문장"
+          ],
+          [
+            "오류 출력·exit 2",
+            "표준 오류에 사용법, 예제가 정한 실패 상태"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:f2853306-427b-56e6-b323-d460fafc427b",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "table",
+        "title": "문헌과 실행 환경의 구분",
+        "columns": [
+          "근거",
+          "이번 상태"
+        ],
+        "rows": [
+          [
+            "POSIX 2024 공식 HTML",
+            "403으로 본문 미확보. 이전 검토 이력과 구분"
+          ],
+          [
+            "GNU Shell Scripts 웹 문서",
+            "시간 초과로 본문 미확보"
+          ],
+          [
+            "Debian dash / Ubuntu Bash 매뉴얼",
+            "선택 절 읽음. 배포 문헌으로 기록"
+          ],
+          [
+            "로컬 실행",
+            "dash 0.5.12-6ubuntu5와 Bash 5.2.21에서 각 7사례 실행 일치. 직접 호출 조건 2건도 관찰."
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/tables/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:26fa08e7-ea03-55e2-b154-28dba4947d48",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "code",
+        "language": "sh",
+        "dialect": "파일 기반 셸 입문 예제",
+        "title": "lesson.sh",
+        "text": "#!/bin/sh\n# 자체 작성 입문 예제: 정확히 하나의 비어 있지 않은 인자를 받는다.\nif [ \"$#\" -ne 1 ] || [ -z \"$1\" ]; then\n    printf '%s\\n' '사용법: sh lesson.sh NAME' >&2\n    exit 2\nfi\n\nprintf '안녕하세요, %s\\n' \"$1\"\nexit 0",
+        "status": "14_LOCAL_RUNS_AND_2_INVOCATION_CHECKS_PASSED",
+        "notes": [
+          "코드의 /bin/sh는 이 환경에서 dash를 가리킨다. 로컬 Bash 실행은 별도 해석기로 파일을 읽는 방식으로 비교한다.",
+          "sh file의 실행과 파일 직접 호출을 구분하여 관찰한다. Windows 등의 실행 조건은 이번 검증 범위가 아니다.",
+          "GNU 웹 매뉴얼·POSIX 본문 미확보 상태와 기존 C12의 평가 깊이·판 사이 의미 검토는 해결로 처리하지 않는다."
+        ]
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/code",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:6ea771a5-438d-506c-b228-0d25ffc37c85",
+      "kind": "ContentBlock",
+      "order": 8,
+      "content": {
+        "type": "historical-execution-record",
+        "title": "원고에 기록된 실행 근거",
+        "record": {
+          "syntax": [
+            {
+              "invoked": "/bin/sh",
+              "resolved": "/usr/bin/dash",
+              "syntaxExit": 0
+            },
+            {
+              "invoked": "/bin/bash",
+              "resolved": "/usr/bin/bash",
+              "syntaxExit": 0
+            }
+          ],
+          "cases": [
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S01",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S02",
+              "exit": 0,
+              "stdout": "안녕하세요, 온톨로지\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S03",
+              "exit": 0,
+              "stdout": "안녕하세요, A B\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S04",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S05",
+              "exit": 0,
+              "stdout": "안녕하세요, -n\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S06",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/sh",
+              "resolvedShell": "/usr/bin/dash",
+              "caseId": "S07",
+              "exit": 0,
+              "stdout": "안녕하세요, *\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S01",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S02",
+              "exit": 0,
+              "stdout": "안녕하세요, 온톨로지\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S03",
+              "exit": 0,
+              "stdout": "안녕하세요, A B\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S04",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S05",
+              "exit": 0,
+              "stdout": "안녕하세요, -n\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S06",
+              "exit": 2,
+              "stdout": "",
+              "stderr": "사용법: sh lesson.sh NAME\n",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            },
+            {
+              "shell": "/bin/bash",
+              "resolvedShell": "/usr/bin/bash",
+              "caseId": "S07",
+              "exit": 0,
+              "stdout": "안녕하세요, *\n",
+              "stderr": "",
+              "expectedMatched": true,
+              "fileMode": "0600"
+            }
+          ],
+          "directReadOnly": {
+            "fileMode": "0600",
+            "invocation": "direct",
+            "observed": "PermissionError",
+            "expectedMatched": true
+          },
+          "directExecutable": {
+            "fileMode": "0700",
+            "invocation": "direct_via_shebang",
+            "exit": 0,
+            "stdout": "안녕하세요, 온톨로지\n",
+            "stderr": "",
+            "expectedMatched": true
+          }
+        },
+        "reviewUse": "NOT_REEXECUTED_IN_THIS_COMPILATION"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/executionResults",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:a3f3e41e-bd4c-5248-b313-20584f130a08",
+      "kind": "ContentBlock",
+      "order": 9,
+      "content": {
+        "type": "case-data",
+        "title": "셸 인자 사례",
+        "cases": [
+          {
+            "caseId": "S01",
+            "label": "인자 없음",
+            "args": [],
+            "expectedExit": 2,
+            "expectedStdout": "",
+            "expectedStderr": "사용법: sh lesson.sh NAME\n"
+          },
+          {
+            "caseId": "S02",
+            "label": "한글 인자",
+            "args": [
+              "온톨로지"
+            ],
+            "expectedExit": 0,
+            "expectedStdout": "안녕하세요, 온톨로지\n",
+            "expectedStderr": ""
+          },
+          {
+            "caseId": "S03",
+            "label": "공백을 가진 인자 하나",
+            "args": [
+              "A B"
+            ],
+            "expectedExit": 0,
+            "expectedStdout": "안녕하세요, A B\n",
+            "expectedStderr": ""
+          },
+          {
+            "caseId": "S04",
+            "label": "빈 인자",
+            "args": [
+              ""
+            ],
+            "expectedExit": 2,
+            "expectedStdout": "",
+            "expectedStderr": "사용법: sh lesson.sh NAME\n"
+          },
+          {
+            "caseId": "S05",
+            "label": "대시로 시작한 인자",
+            "args": [
+              "-n"
+            ],
+            "expectedExit": 0,
+            "expectedStdout": "안녕하세요, -n\n",
+            "expectedStderr": ""
+          },
+          {
+            "caseId": "S06",
+            "label": "두 인자",
+            "args": [
+              "A",
+              "B"
+            ],
+            "expectedExit": 2,
+            "expectedStdout": "",
+            "expectedStderr": "사용법: sh lesson.sh NAME\n"
+          },
+          {
+            "caseId": "S07",
+            "label": "별표 문자열 인자",
+            "args": [
+              "*"
+            ],
+            "expectedExit": 0,
+            "expectedStdout": "안녕하세요, *\n",
+            "expectedStderr": ""
+          }
+        ]
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/shellCases",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:80a173ba-0660-5847-bebf-c0e21667a6b0",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "sh lesson.sh NAME에서 명령 파일을 읽는 주체는?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "그 호출에서 선택된 sh 해석기.",
+      "explanation": "파일과 해석기를 구분한다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:8147790c-2dce-537a-a883-ea76eb9d672e"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:71befdc2-ee82-570b-9e1a-33b642fc8fd0",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "이 예제에 인자를 두 개 넘기면 어떤 결과를 기대하는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "표준 오류에 사용법, 종료 상태 2.",
+      "explanation": "예제 계약이 정확히 하나의 인자를 요구한다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:0a6fa88d-ef6a-51ed-9fbd-8d7c4ff9a78c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:08c43d24-2ae5-5f82-92a7-615274bec7eb",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "'A B'를 하나의 인자로 전달하면?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "표준 출력에 '안녕하세요, A B' 한 줄을 기대한다.",
+      "explanation": "공백을 가진 인자 하나로 다룬다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:0a6fa88d-ef6a-51ed-9fbd-8d7c4ff9a78c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:6538fb45-b906-5f74-b3a4-4a8731e7eee5",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "sh file과 ./file은 언제나 같은 권한 조건으로 실행되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "그렇게 일반화하지 않는다.",
+      "explanation": "파일 읽기 방식과 직접 실행의 조건을 나누어 관찰한다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:d240d979-2c88-5b4c-9bba-93d82fe62183"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:05e52979-b1c3-57fb-87e4-4d67566150fd",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "종료 상태 2는 모든 셸 스크립트에 공통인 사용법 오류 규칙인가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "아니다.",
+      "explanation": "여기서는 자체 예제가 정한 실패 값이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:0a6fa88d-ef6a-51ed-9fbd-8d7c4ff9a78c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:28b6cde9-0d7b-5d12-8753-8e24e33a1ee4",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "이 로컬 검증으로 POSIX 원문 전체와 모든 Bash 확장이 확인됐는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "확인되지 않았다.",
+      "explanation": "문헌 취득 상태와 로컬 실행 범위를 분리했다.",
+      "misconception": null,
+      "objectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:e47d5423-553e-5627-8f45-a931e30cacc1",
+      "kind": "Flashcard",
+      "front": "스크립트 파일과 셸의 관계?",
+      "back": "파일에 담긴 명령을 셸이 읽어 해석·실행한다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:ee8526c4-23c4-5414-a798-1deb7e926baf",
+      "kind": "Flashcard",
+      "front": "파일 읽기 호출의 예?",
+      "back": "sh lesson.sh NAME. 선택된 sh가 파일을 읽는다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:05e1f7aa-43dd-500b-b5b5-b447063b7276",
+      "kind": "Flashcard",
+      "front": "관측해야 할 세 결과?",
+      "back": "표준 출력·표준 오류·종료 상태.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/cards/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:ba587a49-0434-57b2-89f0-1b4d01efef1b",
+      "kind": "Flashcard",
+      "front": "두 셸 예제 통과의 한계?",
+      "back": "해당 환경·예제의 결과이며 전체 규격 적합성·다른 운영체제를 보장하지 않는다.",
+      "order": 4,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/cards/3",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:practice:1ef1d502-8932-5f27-9ce9-33effeb24295",
+      "kind": "PracticalExercise",
+      "title": "실습: 출력 경로와 호출 조건 대조",
+      "prompt": "7개 인자 사례의 stdout·stderr·종료 상태를 예측한다. 읽기만 가능한 파일을 sh에 전달한 경우와 같은 파일을 직접 실행한 경우의 차이도 관찰한다. 소스 코드나 문자열을 eval하는 실습은 하지 않는다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "관찰",
+        "예상"
+      ],
+      "expectedRows": [
+        [
+          "정상 인자 하나",
+          "stdout 인사 / stderr 비어 있음 / 0"
+        ],
+        [
+          "없음·빈 값·두 인자",
+          "stdout 비어 있음 / stderr 사용법 / 2"
+        ],
+        [
+          "읽기 가능한 비실행 파일을 sh에 전달",
+          "이 로컬 예제에서 읽어 실행 가능"
+        ],
+        [
+          "동일 비실행 파일 직접 호출",
+          "로컬 직접 실행 권한 조건과 구분해 관찰"
+        ]
+      ],
+      "rubric": [
+        "세 출력 결과를 분리한다.",
+        "공백·별표가 인자 값으로 유지되는지 확인한다.",
+        "파일 읽기와 직접 실행을 나눈다.",
+        "규격·평가 범위 미확인을 해결로 기록하지 않는다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "LOCAL_SHELL_EXAMPLES_PASSED_NOT_POSIX_CERTIFICATION",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/4/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:8147790c-2dce-537a-a883-ea76eb9d672e",
+        "editorial:objective:d240d979-2c88-5b4c-9bba-93d82fe62183",
+        "editorial:objective:0a6fa88d-ef6a-51ed-9fbd-8d7c4ff9a78c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:reference:f72bf141-0966-5d6e-a6d1-0730026ee9d8",
+      "kind": "TechnicalReference",
+      "sourceCode": "SH1",
+      "sourceLibraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+      "originalReference": {
+        "sourceId": "SH1",
+        "title": "Debian bookworm dash(1)",
+        "url": "https://manpages.debian.org/bookworm/dash/dash.1.en.html",
+        "pinpoint": "Overview; Invocation; Quoting; positional parameters; printf",
+        "inspection": "SELECTED_SECTIONS_READ",
+        "checkedOn": "2026-10-24",
+        "role": "DISTRIBUTION_IMPLEMENTATION_MANUAL",
+        "limit": "배포판 매뉴얼이며 POSIX 규범 문서 전체가 아니다. 로컬 Ubuntu dash와 같은 배포판 빌드라는 뜻도 아니다."
+      },
+      "title": "Debian bookworm dash(1)",
+      "url": "https://manpages.debian.org/bookworm/dash/dash.1.en.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:a1e59f03-bcac-556f-9076-b891168899f5",
+      "kind": "TechnicalReference",
+      "sourceCode": "SH2",
+      "sourceLibraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+      "originalReference": {
+        "sourceId": "SH2",
+        "title": "Ubuntu Noble bash(1)",
+        "url": "https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html",
+        "pinpoint": "DESCRIPTION; ARGUMENTS; COMMAND EXECUTION",
+        "inspection": "SELECTED_SECTIONS_READ",
+        "checkedOn": "2026-10-24",
+        "role": "DISTRIBUTION_IMPLEMENTATION_MANUAL",
+        "limit": "Bash 배포 문헌이다. POSIX 원문·GNU 웹 매뉴얼 본문의 검증으로 대체하지 않는다."
+      },
+      "title": "Ubuntu Noble bash(1)",
+      "url": "https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected source entities only, not the whole handbook",
+    "Not a raw HTML/ZIP byte hash",
+    "Inherited shell execution records and retrieval outcomes are not current-run results"
+  ]
+}

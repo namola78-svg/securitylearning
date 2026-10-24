@@ -54,6 +54,15 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 [관계 모델·모델링 묶음의 재사용·검토 기록](RELATIONAL_MODELING_AUTHORING_REVIEW.md)
 
+셸과 OSI 모듈은 독립 학습 주제다. 셸의 파일·해석기·인자 관찰과 OSI의 개념적 계층·서비스·프로토콜 분류를 구분한다.
+
+| 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·검토 범위 | 메타데이터·출처 |
+| --- | --- | --- | --- | --- | --- |
+| C12 셸 스크립트 | [읽기](drafts/info-process-engineer/c12/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c12/practice.ko.json) | [답안](drafts/info-process-engineer/c12/answers.ko.md) | [스크립트](drafts/info-process-engineer/c12/lesson.sh) · [7사례](drafts/info-process-engineer/c12/shell-cases.json) · [실행기](drafts/info-process-engineer/c12/verify_shell_example.py) · [현재 관찰](drafts/info-process-engineer/c12/execution.receipt.json) | [정보](drafts/info-process-engineer/c12/module.json) · [출처](drafts/info-process-engineer/c12/source.snapshot.json) · [검토](drafts/info-process-engineer/c12/AUTHORING_REVIEW.md) |
+| C13 OSI 기본참조모델 | [읽기](drafts/info-process-engineer/c13/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c13/practice.ko.json) | [답안](drafts/info-process-engineer/c13/answers.ko.md) | [독자 도식](drafts/info-process-engineer/c13/diagram.svg) · [미수행 범위](drafts/info-process-engineer/c13/verification.scope.json) | [정보](drafts/info-process-engineer/c13/module.json) · [출처](drafts/info-process-engineer/c13/source.snapshot.json) · [검토](drafts/info-process-engineer/c13/AUTHORING_REVIEW.md) |
+
+[셸·OSI 묶음의 재사용·검토 기록](SHELL_OSI_AUTHORING_REVIEW.md)
+
 본문과 문항은 독자 집필한 교육 자료이며, 가상 사례만 SYNTHETIC이다. 공식 문항·기출문제·공식 교재가 아니다. `ORIGINAL_EDITORIAL_DRAFT`는 집필 성격만 표현하며 기존 DTO의 dataset lane이나 승인 enum에 새 값을 추가하지 않는다.
 
 모든 파일은 편집 검토 전용이다. 앱/API/검색/학습 evidence/RDF/운영 DB가 이 디렉터리를 읽도록 연결하지 않았다. `publishable=false`, 권리 UNKNOWN, 전문가·canonical·공식 매핑 승인 및 공개 HOLD를 유지한다. 작성자의 독창성 진술도 재이용 허가 증거를 대신하지 않는다.
