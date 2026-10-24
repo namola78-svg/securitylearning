@@ -45,6 +45,15 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 [쿼리 묶음의 재사용·검토 기록](QUERY_ANALYSIS_AUTHORING_REVIEW.md)
 
+관계 모델과 데이터 모델링 묶음은 수학적 관계의 정의와 업무를 모델로 표현하는 활동을 구분한다. 기존 원고와 C11 정규화 보강 사례를 재사용했고, 로컬 교육용 실행 결과는 제품·공식 매핑 검증과 분리했다.
+
+| 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·관찰 | 메타데이터·출처 |
+| --- | --- | --- | --- | --- | --- |
+| C10 관계형 데이터 모델 | [읽기](drafts/info-process-engineer/c10/lesson.ko.md) | [6문항·1실습](drafts/info-process-engineer/c10/practice.ko.json) | [답안](drafts/info-process-engineer/c10/answers.ko.md) | [Python 집합](drafts/info-process-engineer/c10/relation_example.py) · [현재 관찰](drafts/info-process-engineer/c10/execution.receipt.json) | [정보](drafts/info-process-engineer/c10/module.json) · [출처](drafts/info-process-engineer/c10/source.snapshot.json) · [검토](drafts/info-process-engineer/c10/AUTHORING_REVIEW.md) |
+| C11 데이터 모델링 | [읽기](drafts/info-process-engineer/c11/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c11/practice.ko.json) | [답안](drafts/info-process-engineer/c11/answers.ko.md) | [SQLite 조각](drafts/info-process-engineer/c11/schema.fragment.sql) · [표본](drafts/info-process-engineer/c11/sample-data.json) · [실행기](drafts/info-process-engineer/c11/verify_worked_examples.py) · [현재 관찰](drafts/info-process-engineer/c11/execution.receipt.json) | [정보](drafts/info-process-engineer/c11/module.json) · [출처](drafts/info-process-engineer/c11/source.snapshot.json) · [검토](drafts/info-process-engineer/c11/AUTHORING_REVIEW.md) |
+
+[관계 모델·모델링 묶음의 재사용·검토 기록](RELATIONAL_MODELING_AUTHORING_REVIEW.md)
+
 본문과 문항은 독자 집필한 교육 자료이며, 가상 사례만 SYNTHETIC이다. 공식 문항·기출문제·공식 교재가 아니다. `ORIGINAL_EDITORIAL_DRAFT`는 집필 성격만 표현하며 기존 DTO의 dataset lane이나 승인 enum에 새 값을 추가하지 않는다.
 
 모든 파일은 편집 검토 전용이다. 앱/API/검색/학습 evidence/RDF/운영 DB가 이 디렉터리를 읽도록 연결하지 않았다. `publishable=false`, 권리 UNKNOWN, 전문가·canonical·공식 매핑 승인 및 공개 HOLD를 유지한다. 작성자의 독창성 진술도 재이용 허가 증거를 대신하지 않는다.

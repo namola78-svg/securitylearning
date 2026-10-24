@@ -1,0 +1,141 @@
+{
+  "format": "securitylearning.editorial-example-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASSED",
+  "executedAt": "2026-10-24T12:52:10.486229+00:00",
+  "pythonVersion": "3.12.14",
+  "sqliteVersion": "3.53.1",
+  "scope": "C11_SYNTHETIC_SQLITE_MEMORY_SAMPLE_ONLY",
+  "connection": ":memory:",
+  "inputFilesSha256": {
+    "schema.fragment.sql": "285bbd74ee847adae7d5fa8197491f03aad453e39bb60192bd99e73be75d03b7",
+    "sample-data.json": "1a9a04d4bc915899cf2abd1b8262e6fe9bc611497d4b60e721fcc19c59da0af1",
+    "verify_worked_examples.py": "74f6cf14771ed0a851622013b103248dbe6f27a2eb7a7c5a55acf8b1e109cb25"
+  },
+  "checks": [
+    {
+      "name": "foreign_keys_enabled",
+      "passed": true
+    },
+    {
+      "name": "sample_join_restores_all_four_rows_and_six_values",
+      "passed": true
+    },
+    {
+      "name": "duplicate_enrollment_rejected",
+      "passed": true,
+      "expectedError": "SQLITE_CONSTRAINT_PRIMARYKEY",
+      "observedError": "SQLITE_CONSTRAINT_PRIMARYKEY"
+    },
+    {
+      "name": "unknown_member_rejected",
+      "passed": true,
+      "expectedError": "SQLITE_CONSTRAINT_FOREIGNKEY",
+      "observedError": "SQLITE_CONSTRAINT_FOREIGNKEY"
+    },
+    {
+      "name": "unknown_offering_rejected",
+      "passed": true,
+      "expectedError": "SQLITE_CONSTRAINT_FOREIGNKEY",
+      "observedError": "SQLITE_CONSTRAINT_FOREIGNKEY"
+    },
+    {
+      "name": "unknown_course_rejected",
+      "passed": true,
+      "expectedError": "SQLITE_CONSTRAINT_FOREIGNKEY",
+      "observedError": "SQLITE_CONSTRAINT_FOREIGNKEY"
+    },
+    {
+      "name": "null_member_rejected",
+      "passed": true,
+      "expectedError": "SQLITE_CONSTRAINT_NOTNULL",
+      "observedError": "SQLITE_CONSTRAINT_NOTNULL"
+    },
+    {
+      "name": "null_offering_rejected",
+      "passed": true,
+      "expectedError": "SQLITE_CONSTRAINT_NOTNULL",
+      "observedError": "SQLITE_CONSTRAINT_NOTNULL"
+    },
+    {
+      "name": "null_status_rejected",
+      "passed": true,
+      "expectedError": "SQLITE_CONSTRAINT_NOTNULL",
+      "observedError": "SQLITE_CONSTRAINT_NOTNULL"
+    },
+    {
+      "name": "invalid_status_rejected",
+      "passed": true,
+      "expectedError": "SQLITE_CONSTRAINT_CHECK",
+      "observedError": "SQLITE_CONSTRAINT_CHECK"
+    },
+    {
+      "name": "homonym_with_distinct_member_id_is_allowed",
+      "passed": true
+    },
+    {
+      "name": "one_course_update_reflected_in_three_joined_rows",
+      "passed": true
+    },
+    {
+      "name": "all_sample_data_preserved_after_checks",
+      "passed": true
+    },
+    {
+      "name": "foreign_key_check_has_no_violations",
+      "passed": true
+    }
+  ],
+  "checkCount": 14,
+  "negativeConstraintCases": 8,
+  "restoredSampleRows": [
+    [
+      "M1",
+      "민",
+      "O1",
+      "C1",
+      "SQL 기초",
+      "신청"
+    ],
+    [
+      "M1",
+      "민",
+      "O2",
+      "C1",
+      "SQL 기초",
+      "수강"
+    ],
+    [
+      "M2",
+      "준",
+      "O1",
+      "C1",
+      "SQL 기초",
+      "대기"
+    ],
+    [
+      "M2",
+      "준",
+      "O3",
+      "C2",
+      "네트워크 기초",
+      "신청"
+    ]
+  ],
+  "rowOrderMeaning": "Python-sorted comparison only; unsorted SQL output order is not asserted",
+  "currentExecutionDistinctFromInheritedRecord": true,
+  "notExecuted": [
+    "C01_LATENCY_ARITHMETIC",
+    "POSTGRESQL",
+    "PRODUCTION_DB",
+    "PRODUCT_SECURITY",
+    "PERFORMANCE",
+    "CONCURRENCY"
+  ],
+  "limits": [
+    "Sample reconstruction and constraint checks are not a general normalization proof",
+    "No official mapping, expert, rights or operational approval"
+  ],
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

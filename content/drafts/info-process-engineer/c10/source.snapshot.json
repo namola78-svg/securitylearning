@@ -1,0 +1,1174 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-24",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "modifiedAt": "2026-10-24T12:42:44.194625Z",
+    "versionId": "3",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "contentRevision": "1.3-requirements-trace-draft",
+    "counts": {
+      "LearningObjective": 81,
+      "ContentBlock": 186,
+      "Question": 162,
+      "Flashcard": 102,
+      "PracticalExercise": 31,
+      "Lesson": 24,
+      "TechnicalReference": 45
+    },
+    "entityPointers": {
+      "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f": "/entities/210",
+      "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b": "/entities/187",
+      "editorial:objective:10fc27e7-a545-5e30-806b-0189f1be64cb": "/entities/188",
+      "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe": "/entities/189",
+      "editorial:block:e5e67902-c9b5-58ea-a4e1-b8dce0f776a1": "/entities/190",
+      "editorial:block:838ad063-3bcd-55d0-be42-674125b4b438": "/entities/191",
+      "editorial:block:61a5febb-8ad9-52dd-b143-265e223c82c6": "/entities/192",
+      "editorial:block:5935286e-18ed-5ebe-9e56-31a114c5bf3a": "/entities/193",
+      "editorial:block:3c784173-5810-52f6-8eb3-6c4fdef86318": "/entities/194",
+      "editorial:block:8d972f25-e797-59ae-8395-4cfe97001525": "/entities/195",
+      "editorial:block:e5c51e15-2ed8-5f7c-b90b-b093798a6762": "/entities/196",
+      "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe": "/entities/197",
+      "editorial:block:00e14252-e3aa-5a6a-8751-30f01ac38fb2": "/entities/198",
+      "editorial:question:3c0a26d2-114d-5316-923d-caa72d3183ef": "/entities/199",
+      "editorial:question:3432e7c8-3e26-5cce-b054-81cdcfc51bad": "/entities/200",
+      "editorial:question:222dc45f-1877-5d03-9fb0-6f6d565d0796": "/entities/201",
+      "editorial:question:2cf979b2-6bfd-5496-b0b5-8a683add5529": "/entities/202",
+      "editorial:question:d81962f8-a84d-593b-aa9d-816fcae1a579": "/entities/203",
+      "editorial:question:8643ad64-2394-51ff-90a9-98e65447b97f": "/entities/204",
+      "editorial:flashcard:95d916a6-2e8c-5dc7-a4fd-79d7b66731a7": "/entities/205",
+      "editorial:flashcard:9276a6d6-e661-53b4-94b1-1d9646c17689": "/entities/206",
+      "editorial:flashcard:a479f403-8ed4-526e-b489-6f513aaac5ec": "/entities/207",
+      "editorial:flashcard:3b97c508-be64-57b1-a675-a471a79b12fe": "/entities/208",
+      "editorial:practice:be42f238-e7c5-5a9b-8d01-91b0d6a1b3a5": "/entities/209",
+      "editorial:reference:65f7bd91-1820-5f85-8571-244bd2d8ec99": "/entities/498",
+      "editorial:reference:dbc57e65-d2c0-57ac-9c76-33d7b89347c4": "/entities/499",
+      "editorial:reference:eeaa973c-b949-506b-b671-2fe3ab269ccc": "/entities/500",
+      "editorial:reference:0b748bff-7cb8-50ca-9b10-0ff7e8f40309": "/entities/501"
+    }
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_COMPLETE_LIBRARY_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "26ea010a76454938b4e00230a7474f83d39c101d6618916b6e3691cff98ebf5c",
+  "entities": [
+    {
+      "id": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+      "kind": "Lesson",
+      "order": 11,
+      "title": "관계형 데이터 모델",
+      "sourceTitle": "관계형 데이터 모델",
+      "subtitle": "정의역·튜플·집합으로 된 관계를 SQL 표현과 구분하기",
+      "sourceLessonId": "editorial:20261024:relational-math-model:1",
+      "candidateTarget": {
+        "candidateId": "C10",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2",
+        "sourceAssetId": "editorial:20261024:relational-math-model:1",
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "objectiveIds": [
+        "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b",
+        "editorial:objective:10fc27e7-a545-5e30-806b-0189f1be64cb",
+        "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe"
+      ],
+      "contentBlockIds": [
+        "editorial:block:e5e67902-c9b5-58ea-a4e1-b8dce0f776a1",
+        "editorial:block:838ad063-3bcd-55d0-be42-674125b4b438",
+        "editorial:block:61a5febb-8ad9-52dd-b143-265e223c82c6",
+        "editorial:block:5935286e-18ed-5ebe-9e56-31a114c5bf3a",
+        "editorial:block:3c784173-5810-52f6-8eb3-6c4fdef86318",
+        "editorial:block:8d972f25-e797-59ae-8395-4cfe97001525",
+        "editorial:block:e5c51e15-2ed8-5f7c-b90b-b093798a6762",
+        "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+        "editorial:block:00e14252-e3aa-5a6a-8751-30f01ac38fb2"
+      ],
+      "questionIds": [
+        "editorial:question:3c0a26d2-114d-5316-923d-caa72d3183ef",
+        "editorial:question:3432e7c8-3e26-5cce-b054-81cdcfc51bad",
+        "editorial:question:222dc45f-1877-5d03-9fb0-6f6d565d0796",
+        "editorial:question:2cf979b2-6bfd-5496-b0b5-8a683add5529",
+        "editorial:question:d81962f8-a84d-593b-aa9d-816fcae1a579",
+        "editorial:question:8643ad64-2394-51ff-90a9-98e65447b97f"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:95d916a6-2e8c-5dc7-a4fd-79d7b66731a7",
+        "editorial:flashcard:9276a6d6-e661-53b4-94b1-1d9646c17689",
+        "editorial:flashcard:a479f403-8ed4-526e-b489-6f513aaac5ec",
+        "editorial:flashcard:3b97c508-be64-57b1-a675-a471a79b12fe"
+      ],
+      "practiceIds": [
+        "editorial:practice:be42f238-e7c5-5a9b-8d01-91b0d6a1b3a5"
+      ],
+      "referenceIds": [
+        "editorial:reference:65f7bd91-1820-5f85-8571-244bd2d8ec99",
+        "editorial:reference:dbc57e65-d2c0-57ac-9c76-33d7b89347c4",
+        "editorial:reference:eeaa973c-b949-506b-b671-2fe3ab269ccc",
+        "editorial:reference:0b748bff-7cb8-50ca-9b10-0ff7e8f40309"
+      ],
+      "misconceptions": [
+        "같은 튜플을 다시 적으면 관계의 원소 수가 증가한다고 생각하기.",
+        "관계 원소의 표시 순서와 튜플 내부 자리를 같은 문제로 보기.",
+        "정의역 곱의 모든 조합을 항상 저장해야 한다고 보기.",
+        "SQL 구현의 모든 동작이 관계의 수학적 성질과 같다고 가정하기."
+      ],
+      "scopeLimit": "키·무결성·관계 연산·정규화 전체 이론, 모든 SQL 중복·NULL 의미, 데이터 모델링 활동 전체는 제외한다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_APPROVED_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "ORIGINAL_AI_ASSISTED",
+        "lessonId": "editorial:20261024:relational-math-model:1",
+        "editorialSlotId": "editorial:relational-math-model",
+        "candidateId": "C10",
+        "changeKind": "NEW_UNIT",
+        "revises": null,
+        "title": "관계형 데이터 모델",
+        "subtitle": "정의역·튜플·집합으로 된 관계를 SQL 표현과 구분하기",
+        "sourceRefs": [
+          "RM1",
+          "PG1",
+          "PG2",
+          "PG3"
+        ],
+        "objectives": [
+          "정의역에서 값을 고른 튜플과 튜플 집합인 관계를 설명한다.",
+          "관계 원소의 순서와 튜플 내부 자리의 의미를 구분한다.",
+          "SQL의 중복·정렬 동작과 수학적 관계를 자동 동일시하지 않는다."
+        ],
+        "sections": [
+          {
+            "heading": "값을 고를 범위를 먼저 정한다",
+            "text": "Codd의 관계 설명은 주어진 정의역들에서 값을 취한 튜플의 집합을 사용한다. 이 단원은 두 정의역 D_member와 D_course를 두고 (member, course) 순서로 쓴다. 가능한 모든 쌍의 집합 D_member × D_course에서 일부를 고른 관계 R을 생각하면 된다.",
+            "sourceRefs": [
+              "RM1"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE_WITH_ORIGINAL_NOTATION"
+          },
+          {
+            "heading": "튜플 안의 자리와 관계 원소의 나열 순서는 다르다",
+            "text": "자체 예제에서 (M1, C1)의 첫 값은 회원, 둘째 값은 과정이다. 자리를 바꾼 (C1, M1)은 같은 뜻으로 읽을 수 없고 주어진 정의역에도 맞지 않는다. 반면 관계 R의 원소 두 개를 화면에서 어느 줄에 먼저 적는지는 R 자체를 바꾸지 않는다.",
+            "sourceRefs": [
+              "RM1"
+            ],
+            "kind": "PARAPHRASE_WITH_ORIGINAL_EXAMPLE"
+          },
+          {
+            "heading": "같은 튜플을 다시 적어도 집합은 늘지 않는다",
+            "text": "R을 {(M1, C1), (M2, C2)}로 두면 같은 (M1, C1)을 다시 나열해도 서로 다른 원소는 두 개다. 정의역에서 가능한 조합이 네 개라고 R이 네 개 모두를 포함해야 하는 것은 아니다. 아래 Python set 예제는 이 가상 수학 사례를 계산하는 보조 수단이다.",
+            "sourceRefs": [],
+            "kind": "ORIGINAL_PEDAGOGY"
+          },
+          {
+            "heading": "SQL 테이블과 완전히 같은 동작이라고 가정하지 않는다",
+            "text": "PostgreSQL의 SELECT는 중복을 유지할 수 있고 DISTINCT는 중복 제거를 지정한다. 정렬하지 않은 결과의 표시 순서도 의존할 대상이 아니다. SQL 테이블·키·NULL·쿼리 동작 전체를 여기의 관계 정의와 동일시하지 않는다. 기존 테이블·PK·FK 원고는 SQL 입문 보충으로 따로 두고, 이 예제는 NULL을 정의역에 포함하지 않는다.",
+            "sourceRefs": [
+              "PG1",
+              "PG2",
+              "PG3"
+            ],
+            "kind": "IMPLEMENTATION_COMPARISON"
+          }
+        ],
+        "tables": [
+          {
+            "title": "자체 작성 수학 예제",
+            "columns": [
+              "대상",
+              "내용",
+              "구분"
+            ],
+            "rows": [
+              [
+                "D_member",
+                "{M1, M2}",
+                "회원 값을 고르는 범위"
+              ],
+              [
+                "D_course",
+                "{C1, C2}",
+                "과정 값을 고르는 범위"
+              ],
+              [
+                "가능한 모든 쌍",
+                "{(M1,C1),(M1,C2),(M2,C1),(M2,C2)}",
+                "두 정의역의 곱"
+              ],
+              [
+                "관계 R",
+                "{(M1,C1),(M2,C2)}",
+                "가능한 쌍 가운데 선택된 원소 집합"
+              ]
+            ]
+          },
+          {
+            "title": "표현 변경과 의미 변경",
+            "columns": [
+              "조작",
+              "R에 대한 판단",
+              "이유"
+            ],
+            "rows": [
+              [
+                "두 원소의 화면 표시 순서 변경",
+                "같은 관계",
+                "집합 원소의 나열 순서가 바뀜"
+              ],
+              [
+                "(M1,C1)을 한 번 더 나열",
+                "원소 수는 여전히 2",
+                "같은 집합 원소의 반복"
+              ],
+              [
+                "(M1,C1)을 (C1,M1)로 바꿈",
+                "주어진 정의역·자리 규칙 위반",
+                "튜플 내부 자리의 의미가 다름"
+              ],
+              [
+                "(M1,C2)를 새로 추가",
+                "새 관계, 원소 수 3",
+                "다른 튜플이 추가됨"
+              ]
+            ]
+          },
+          {
+            "title": "관계 모델과 SQL 입문을 나누어 읽기",
+            "columns": [
+              "관점",
+              "수학 예제",
+              "SQL 비교 참고"
+            ],
+            "rows": [
+              [
+                "중복",
+                "같은 튜플의 반복은 새 집합 원소가 아님",
+                "SELECT ALL / DISTINCT의 차이를 별도 확인"
+              ],
+              [
+                "표시 순서",
+                "관계 원소를 어느 줄에 적는지로 R이 바뀌지 않음",
+                "필요한 출력 정렬은 ORDER BY로 지정"
+              ],
+              [
+                "제약 이론",
+                "이번에는 정의역과 튜플 집합만 다룸",
+                "PK·FK·NULL·정규화 전체는 별도 원고 범위"
+              ]
+            ]
+          }
+        ],
+        "code": {
+          "language": "python",
+          "dialect": "Python 3.12 / 수학 사례 계산",
+          "title": "관계 집합의 보조 계산",
+          "text": "from itertools import product\n\nmembers = {\"M1\", \"M2\"}\ncourses = {\"C1\", \"C2\"}\nobservations = [(\"M1\", \"C1\"), (\"M1\", \"C1\"), (\"M2\", \"C2\")]\nrelation = set(observations)\n\ndef in_domains(pair):\n    return len(pair) == 2 and pair[0] in members and pair[1] in courses\n\nresults = {\n    \"observed_rows\": len(observations),\n    \"relation_members\": len(relation),\n    \"cartesian_product_members\": len(set(product(members, courses))),\n    \"repeat_does_not_change_set\": relation | {(\"M1\", \"C1\")} == relation,\n    \"reorder_does_not_change_set\": set(reversed(observations)) == relation,\n    \"all_members_in_domains\": all(in_domains(t) for t in relation),\n    \"swapped_pair_is_valid\": in_domains((\"C1\", \"M1\")),\n}\nfor name, value in results.items():\n    print(name, value)",
+          "status": "LOCAL_SET_EXAMPLE_PASSED",
+          "notes": [
+            "Python set은 사례의 원소 수·집합 동일성을 계산하기 위한 도구다. DBMS 실행이나 모든 관계 이론의 구현을 뜻하지 않는다.",
+            "SQL SELECT의 실행 결과를 Python 계산으로 검증했다고 표현하지 않는다."
+          ]
+        },
+        "expectedComputation": {
+          "observed_rows": 3,
+          "relation_members": 2,
+          "cartesian_product_members": 4,
+          "repeat_does_not_change_set": true,
+          "reorder_does_not_change_set": true,
+          "all_members_in_domains": true,
+          "swapped_pair_is_valid": false
+        },
+        "misconceptions": [
+          "같은 튜플을 다시 적으면 관계의 원소 수가 증가한다고 생각하기.",
+          "관계 원소의 표시 순서와 튜플 내부 자리를 같은 문제로 보기.",
+          "정의역 곱의 모든 조합을 항상 저장해야 한다고 보기.",
+          "SQL 구현의 모든 동작이 관계의 수학적 성질과 같다고 가정하기."
+        ],
+        "questions": [
+          {
+            "question": "주어진 두 정의역의 가능한 모든 쌍은 몇 개인가?",
+            "answer": "4개.",
+            "explanation": "회원 2개와 과정 2개의 조합이다."
+          },
+          {
+            "question": "R={(M1,C1),(M2,C2)}의 원소 수는?",
+            "answer": "2개.",
+            "explanation": "관계는 가능한 모든 조합 가운데 일부를 포함할 수 있다."
+          },
+          {
+            "question": "R에 이미 있는 (M1,C1)을 다시 합치면 원소 수는?",
+            "answer": "2개 그대로다.",
+            "explanation": "같은 집합 원소의 반복이다."
+          },
+          {
+            "question": "(M1,C1)을 (C1,M1)로 바꿔도 같은 튜플인가?",
+            "answer": "아니다.",
+            "explanation": "정해 둔 (member, course) 자리의 의미와 정의역 조건에 맞지 않는다."
+          },
+          {
+            "question": "두 관계 원소를 화면에서 반대 줄 순서로 적으면 다른 관계인가?",
+            "answer": "아니다.",
+            "explanation": "집합 원소의 표시 순서만 바뀐 것이다."
+          },
+          {
+            "question": "SELECT 결과에 같은 행이 반복되는 사례를 곧 수학적 관계의 중복 원소라고 부를 수 있는가?",
+            "answer": "그렇게 동일시하지 않는다.",
+            "explanation": "SQL의 결과 중복 처리와 관계의 집합 성질을 나누어 설명해야 한다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "이번 단원의 관계 R이란?",
+            "back": "각 자리의 정의역에 맞는 튜플들의 집합."
+          },
+          {
+            "front": "관계 원소를 다시 나열하면?",
+            "back": "같은 튜플이면 새 집합 원소가 늘지 않는다."
+          },
+          {
+            "front": "튜플 자리와 관계 원소 표시 순서의 차이?",
+            "back": "전자는 값의 역할에 관계하고 후자는 집합의 나열 표현이다."
+          },
+          {
+            "front": "기존 SQL 테이블·키 원고와의 관계?",
+            "back": "구현 입문 보충으로 분리해 읽고 이 수학적 정의와 자동 동일시하지 않는다."
+          }
+        ],
+        "practice": {
+          "title": "실습: 원소·중복·정의역 분류",
+          "type": "RELATIONAL_SET_EXAMPLE",
+          "prompt": "D_member={M1,M2}, D_course={C1,C2}일 때 후보 (M1,C1), (M1,C1), (M2,C2), (M3,C1), (C1,M1)을 살핀다. 주어진 정의역에 맞는 서로 다른 튜플과 맞지 않는 후보를 적는다. 잘못된 후보를 조용히 삭제하는 DB 입력 정책을 정의하는 과제는 아니다.",
+          "expectedColumns": [
+            "대상",
+            "판단",
+            "근거"
+          ],
+          "expectedRows": [
+            [
+              "(M1,C1) 반복",
+              "서로 다른 원소 1개로 계산",
+              "동일 튜플"
+            ],
+            [
+              "(M2,C2)",
+              "다른 원소 1개",
+              "두 자리의 정의역 충족"
+            ],
+            [
+              "(M3,C1)",
+              "정의역 불충족",
+              "M3가 D_member에 없음"
+            ],
+            [
+              "(C1,M1)",
+              "정의역·자리 불충족",
+              "첫 값은 회원, 둘째 값은 과정이어야 함"
+            ]
+          ],
+          "rubric": [
+            "정의역에 맞는 서로 다른 원소가 2개임을 보인다.",
+            "중복과 정의역 오류를 구분한다.",
+            "튜플 자리 의미를 설명한다.",
+            "수학적 분류와 DB 입력 처리 정책을 구분한다."
+          ],
+          "executionStatus": "LOCAL_SET_COMPUTATION_PASSED_NOT_DB_TEST"
+        },
+        "remaining": "키·무결성·관계 연산·정규화 전체 이론, 모든 SQL 중복·NULL 의미, 데이터 모델링 활동 전체는 제외한다.",
+        "executionResults": {
+          "observed": {
+            "observed_rows": 3,
+            "relation_members": 2,
+            "cartesian_product_members": 4,
+            "repeat_does_not_change_set": true,
+            "reorder_does_not_change_set": true,
+            "all_members_in_domains": true,
+            "swapped_pair_is_valid": false
+          },
+          "expectedMatched": true,
+          "stdout": "observed_rows 3\nrelation_members 2\ncartesian_product_members 4\nrepeat_does_not_change_set True\nreorder_does_not_change_set True\nall_members_in_domains True\nswapped_pair_is_valid False\n",
+          "sqlExecuted": false
+        }
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b",
+      "kind": "LearningObjective",
+      "text": "정의역에서 값을 고른 튜플과 튜플 집합인 관계를 설명한다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:10fc27e7-a545-5e30-806b-0189f1be64cb",
+      "kind": "LearningObjective",
+      "text": "관계 원소의 순서와 튜플 내부 자리의 의미를 구분한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+      "kind": "LearningObjective",
+      "text": "SQL의 중복·정렬 동작과 수학적 관계를 자동 동일시하지 않는다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:e5e67902-c9b5-58ea-a4e1-b8dce0f776a1",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "값을 고를 범위를 먼저 정한다",
+        "paragraphs": [
+          "Codd의 관계 설명은 주어진 정의역들에서 값을 취한 튜플의 집합을 사용한다. 이 단원은 두 정의역 D_member와 D_course를 두고 (member, course) 순서로 쓴다. 가능한 모든 쌍의 집합 D_member × D_course에서 일부를 고른 관계 R을 생각하면 된다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE_WITH_ORIGINAL_NOTATION"
+      },
+      "referenceIds": [
+        "editorial:reference:65f7bd91-1820-5f85-8571-244bd2d8ec99"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:838ad063-3bcd-55d0-be42-674125b4b438",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "튜플 안의 자리와 관계 원소의 나열 순서는 다르다",
+        "paragraphs": [
+          "자체 예제에서 (M1, C1)의 첫 값은 회원, 둘째 값은 과정이다. 자리를 바꾼 (C1, M1)은 같은 뜻으로 읽을 수 없고 주어진 정의역에도 맞지 않는다. 반면 관계 R의 원소 두 개를 화면에서 어느 줄에 먼저 적는지는 R 자체를 바꾸지 않는다."
+        ],
+        "epistemicKind": "PARAPHRASE_WITH_ORIGINAL_EXAMPLE"
+      },
+      "referenceIds": [
+        "editorial:reference:65f7bd91-1820-5f85-8571-244bd2d8ec99"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:61a5febb-8ad9-52dd-b143-265e223c82c6",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "같은 튜플을 다시 적어도 집합은 늘지 않는다",
+        "paragraphs": [
+          "R을 {(M1, C1), (M2, C2)}로 두면 같은 (M1, C1)을 다시 나열해도 서로 다른 원소는 두 개다. 정의역에서 가능한 조합이 네 개라고 R이 네 개 모두를 포함해야 하는 것은 아니다. 아래 Python set 예제는 이 가상 수학 사례를 계산하는 보조 수단이다."
+        ],
+        "epistemicKind": "ORIGINAL_PEDAGOGY"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:5935286e-18ed-5ebe-9e56-31a114c5bf3a",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "prose",
+        "title": "SQL 테이블과 완전히 같은 동작이라고 가정하지 않는다",
+        "paragraphs": [
+          "PostgreSQL의 SELECT는 중복을 유지할 수 있고 DISTINCT는 중복 제거를 지정한다. 정렬하지 않은 결과의 표시 순서도 의존할 대상이 아니다. SQL 테이블·키·NULL·쿼리 동작 전체를 여기의 관계 정의와 동일시하지 않는다. 기존 테이블·PK·FK 원고는 SQL 입문 보충으로 따로 두고, 이 예제는 NULL을 정의역에 포함하지 않는다."
+        ],
+        "epistemicKind": "IMPLEMENTATION_COMPARISON"
+      },
+      "referenceIds": [
+        "editorial:reference:dbc57e65-d2c0-57ac-9c76-33d7b89347c4",
+        "editorial:reference:eeaa973c-b949-506b-b671-2fe3ab269ccc",
+        "editorial:reference:0b748bff-7cb8-50ca-9b10-0ff7e8f40309"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:3c784173-5810-52f6-8eb3-6c4fdef86318",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "table",
+        "title": "자체 작성 수학 예제",
+        "columns": [
+          "대상",
+          "내용",
+          "구분"
+        ],
+        "rows": [
+          [
+            "D_member",
+            "{M1, M2}",
+            "회원 값을 고르는 범위"
+          ],
+          [
+            "D_course",
+            "{C1, C2}",
+            "과정 값을 고르는 범위"
+          ],
+          [
+            "가능한 모든 쌍",
+            "{(M1,C1),(M1,C2),(M2,C1),(M2,C2)}",
+            "두 정의역의 곱"
+          ],
+          [
+            "관계 R",
+            "{(M1,C1),(M2,C2)}",
+            "가능한 쌍 가운데 선택된 원소 집합"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:8d972f25-e797-59ae-8395-4cfe97001525",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "table",
+        "title": "표현 변경과 의미 변경",
+        "columns": [
+          "조작",
+          "R에 대한 판단",
+          "이유"
+        ],
+        "rows": [
+          [
+            "두 원소의 화면 표시 순서 변경",
+            "같은 관계",
+            "집합 원소의 나열 순서가 바뀜"
+          ],
+          [
+            "(M1,C1)을 한 번 더 나열",
+            "원소 수는 여전히 2",
+            "같은 집합 원소의 반복"
+          ],
+          [
+            "(M1,C1)을 (C1,M1)로 바꿈",
+            "주어진 정의역·자리 규칙 위반",
+            "튜플 내부 자리의 의미가 다름"
+          ],
+          [
+            "(M1,C2)를 새로 추가",
+            "새 관계, 원소 수 3",
+            "다른 튜플이 추가됨"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/tables/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:e5c51e15-2ed8-5f7c-b90b-b093798a6762",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "table",
+        "title": "관계 모델과 SQL 입문을 나누어 읽기",
+        "columns": [
+          "관점",
+          "수학 예제",
+          "SQL 비교 참고"
+        ],
+        "rows": [
+          [
+            "중복",
+            "같은 튜플의 반복은 새 집합 원소가 아님",
+            "SELECT ALL / DISTINCT의 차이를 별도 확인"
+          ],
+          [
+            "표시 순서",
+            "관계 원소를 어느 줄에 적는지로 R이 바뀌지 않음",
+            "필요한 출력 정렬은 ORDER BY로 지정"
+          ],
+          [
+            "제약 이론",
+            "이번에는 정의역과 튜플 집합만 다룸",
+            "PK·FK·NULL·정규화 전체는 별도 원고 범위"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/tables/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+      "kind": "ContentBlock",
+      "order": 8,
+      "content": {
+        "type": "code",
+        "language": "python",
+        "dialect": "Python 3.12 / 수학 사례 계산",
+        "title": "관계 집합의 보조 계산",
+        "text": "from itertools import product\n\nmembers = {\"M1\", \"M2\"}\ncourses = {\"C1\", \"C2\"}\nobservations = [(\"M1\", \"C1\"), (\"M1\", \"C1\"), (\"M2\", \"C2\")]\nrelation = set(observations)\n\ndef in_domains(pair):\n    return len(pair) == 2 and pair[0] in members and pair[1] in courses\n\nresults = {\n    \"observed_rows\": len(observations),\n    \"relation_members\": len(relation),\n    \"cartesian_product_members\": len(set(product(members, courses))),\n    \"repeat_does_not_change_set\": relation | {(\"M1\", \"C1\")} == relation,\n    \"reorder_does_not_change_set\": set(reversed(observations)) == relation,\n    \"all_members_in_domains\": all(in_domains(t) for t in relation),\n    \"swapped_pair_is_valid\": in_domains((\"C1\", \"M1\")),\n}\nfor name, value in results.items():\n    print(name, value)",
+        "status": "LOCAL_SET_EXAMPLE_PASSED",
+        "notes": [
+          "Python set은 사례의 원소 수·집합 동일성을 계산하기 위한 도구다. DBMS 실행이나 모든 관계 이론의 구현을 뜻하지 않는다.",
+          "SQL SELECT의 실행 결과를 Python 계산으로 검증했다고 표현하지 않는다."
+        ]
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/code",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:00e14252-e3aa-5a6a-8751-30f01ac38fb2",
+      "kind": "ContentBlock",
+      "order": 9,
+      "content": {
+        "type": "historical-execution-record",
+        "title": "원고에 기록된 실행 근거",
+        "record": {
+          "observed": {
+            "observed_rows": 3,
+            "relation_members": 2,
+            "cartesian_product_members": 4,
+            "repeat_does_not_change_set": true,
+            "reorder_does_not_change_set": true,
+            "all_members_in_domains": true,
+            "swapped_pair_is_valid": false
+          },
+          "expectedMatched": true,
+          "stdout": "observed_rows 3\nrelation_members 2\ncartesian_product_members 4\nrepeat_does_not_change_set True\nreorder_does_not_change_set True\nall_members_in_domains True\nswapped_pair_is_valid False\n",
+          "sqlExecuted": false
+        },
+        "reviewUse": "NOT_REEXECUTED_IN_THIS_COMPILATION"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/executionResults",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:3c0a26d2-114d-5316-923d-caa72d3183ef",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "주어진 두 정의역의 가능한 모든 쌍은 몇 개인가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "4개.",
+      "explanation": "회원 2개와 과정 2개의 조합이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:3432e7c8-3e26-5cce-b054-81cdcfc51bad",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "R={(M1,C1),(M2,C2)}의 원소 수는?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "2개.",
+      "explanation": "관계는 가능한 모든 조합 가운데 일부를 포함할 수 있다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:222dc45f-1877-5d03-9fb0-6f6d565d0796",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "R에 이미 있는 (M1,C1)을 다시 합치면 원소 수는?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "2개 그대로다.",
+      "explanation": "같은 집합 원소의 반복이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:2cf979b2-6bfd-5496-b0b5-8a683add5529",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "(M1,C1)을 (C1,M1)로 바꿔도 같은 튜플인가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "아니다.",
+      "explanation": "정해 둔 (member, course) 자리의 의미와 정의역 조건에 맞지 않는다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:10fc27e7-a545-5e30-806b-0189f1be64cb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:d81962f8-a84d-593b-aa9d-816fcae1a579",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "두 관계 원소를 화면에서 반대 줄 순서로 적으면 다른 관계인가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "아니다.",
+      "explanation": "집합 원소의 표시 순서만 바뀐 것이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:10fc27e7-a545-5e30-806b-0189f1be64cb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:8643ad64-2394-51ff-90a9-98e65447b97f",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "SELECT 결과에 같은 행이 반복되는 사례를 곧 수학적 관계의 중복 원소라고 부를 수 있는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "그렇게 동일시하지 않는다.",
+      "explanation": "SQL의 결과 중복 처리와 관계의 집합 성질을 나누어 설명해야 한다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:95d916a6-2e8c-5dc7-a4fd-79d7b66731a7",
+      "kind": "Flashcard",
+      "front": "이번 단원의 관계 R이란?",
+      "back": "각 자리의 정의역에 맞는 튜플들의 집합.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:9276a6d6-e661-53b4-94b1-1d9646c17689",
+      "kind": "Flashcard",
+      "front": "관계 원소를 다시 나열하면?",
+      "back": "같은 튜플이면 새 집합 원소가 늘지 않는다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:a479f403-8ed4-526e-b489-6f513aaac5ec",
+      "kind": "Flashcard",
+      "front": "튜플 자리와 관계 원소 표시 순서의 차이?",
+      "back": "전자는 값의 역할에 관계하고 후자는 집합의 나열 표현이다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:3b97c508-be64-57b1-a675-a471a79b12fe",
+      "kind": "Flashcard",
+      "front": "기존 SQL 테이블·키 원고와의 관계?",
+      "back": "구현 입문 보충으로 분리해 읽고 이 수학적 정의와 자동 동일시하지 않는다.",
+      "order": 4,
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:practice:be42f238-e7c5-5a9b-8d01-91b0d6a1b3a5",
+      "kind": "PracticalExercise",
+      "title": "실습: 원소·중복·정의역 분류",
+      "prompt": "D_member={M1,M2}, D_course={C1,C2}일 때 후보 (M1,C1), (M1,C1), (M2,C2), (M3,C1), (C1,M1)을 살핀다. 주어진 정의역에 맞는 서로 다른 튜플과 맞지 않는 후보를 적는다. 잘못된 후보를 조용히 삭제하는 DB 입력 정책을 정의하는 과제는 아니다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "대상",
+        "판단",
+        "근거"
+      ],
+      "expectedRows": [
+        [
+          "(M1,C1) 반복",
+          "서로 다른 원소 1개로 계산",
+          "동일 튜플"
+        ],
+        [
+          "(M2,C2)",
+          "다른 원소 1개",
+          "두 자리의 정의역 충족"
+        ],
+        [
+          "(M3,C1)",
+          "정의역 불충족",
+          "M3가 D_member에 없음"
+        ],
+        [
+          "(C1,M1)",
+          "정의역·자리 불충족",
+          "첫 값은 회원, 둘째 값은 과정이어야 함"
+        ]
+      ],
+      "rubric": [
+        "정의역에 맞는 서로 다른 원소가 2개임을 보인다.",
+        "중복과 정의역 오류를 구분한다.",
+        "튜플 자리 의미를 설명한다.",
+        "수학적 분류와 DB 입력 처리 정책을 구분한다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "LOCAL_SET_COMPUTATION_PASSED_NOT_DB_TEST",
+      "provenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b",
+        "editorial:objective:10fc27e7-a545-5e30-806b-0189f1be64cb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:reference:65f7bd91-1820-5f85-8571-244bd2d8ec99",
+      "kind": "TechnicalReference",
+      "sourceCode": "RM1",
+      "sourceLibraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+      "originalReference": {
+        "sourceId": "RM1",
+        "title": "E. F. Codd, A Relational Model of Data for Large Shared Data Banks",
+        "url": "https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf",
+        "version": "Communications of the ACM 13(6), June 1970",
+        "pinpoint": "§1.3, printed p.379 / PDF physical p.3",
+        "checkedOn": "2026-10-24",
+        "inspection": "RELEVANT_TEXT_AND_PAGE_IMAGE_READ",
+        "role": "PRIMARY_RESEARCH_PAPER",
+        "limit": "기본 관계·정의역·튜플의 범위만 참고한다. 논문의 모든 연산·정규화 이론이나 현대 SQL 전체를 다룬 것으로 보지 않는다."
+      },
+      "title": "E. F. Codd, A Relational Model of Data for Large Shared Data Banks",
+      "url": "https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:dbc57e65-d2c0-57ac-9c76-33d7b89347c4",
+      "kind": "TechnicalReference",
+      "sourceCode": "PG1",
+      "sourceLibraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+      "originalReference": {
+        "sourceId": "PG1",
+        "title": "PostgreSQL 18 — Concepts",
+        "url": "https://www.postgresql.org/docs/18/tutorial-concepts.html",
+        "version": "18",
+        "pinpoint": "§2.2",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "IMPLEMENTATION_COMPARISON",
+        "limit": "SQL 구현과 수학적 모델을 구분하기 위한 참고. PostgreSQL 실행 검증을 수행한 것은 아니다."
+      },
+      "title": "PostgreSQL 18 — Concepts",
+      "url": "https://www.postgresql.org/docs/18/tutorial-concepts.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:eeaa973c-b949-506b-b671-2fe3ab269ccc",
+      "kind": "TechnicalReference",
+      "sourceCode": "PG2",
+      "sourceLibraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+      "originalReference": {
+        "sourceId": "PG2",
+        "title": "PostgreSQL 18 — Select Lists",
+        "url": "https://www.postgresql.org/docs/18/queries-select-lists.html",
+        "version": "18",
+        "pinpoint": "§7.3.3 DISTINCT / ALL",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "IMPLEMENTATION_COMPARISON",
+        "limit": "SQL 결과의 중복 제거 여부를 설명한다. 모든 SQL 동작과 관계의 동일성을 주장하지 않는다."
+      },
+      "title": "PostgreSQL 18 — Select Lists",
+      "url": "https://www.postgresql.org/docs/18/queries-select-lists.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:0b748bff-7cb8-50ca-9b10-0ff7e8f40309",
+      "kind": "TechnicalReference",
+      "sourceCode": "PG3",
+      "sourceLibraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+      "originalReference": {
+        "sourceId": "PG3",
+        "title": "PostgreSQL 18 — Sorting Rows",
+        "url": "https://www.postgresql.org/docs/18/queries-order.html",
+        "version": "18",
+        "pinpoint": "§7.5",
+        "checkedOn": "2026-10-24",
+        "inspection": "BODY_READ",
+        "role": "IMPLEMENTATION_COMPARISON",
+        "limit": "정렬을 지정하지 않은 결과의 표시 순서에 의존하지 않는다는 설명 근거다."
+      },
+      "title": "PostgreSQL 18 — Sorting Rows",
+      "url": "https://www.postgresql.org/docs/18/queries-order.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected source entities only, not the whole handbook",
+    "Not a raw HTML/ZIP byte hash",
+    "Inherited execution records remain historical; mixed C11/C01 source receipt does not prove all checks were rerun here"
+  ]
+}
