@@ -64,6 +64,8 @@ python3 -m venv .venv-content-schema
 
 기존 편집 workflow에 별도 **Full editorial schema engine** job을 추가했다. CPython 3.12를 고정한 뒤 해시 잠금 설치 → 엔진 회귀 → 실제 schema/교차 검사 → 항상 보고서 업로드 시도로 이어진다. setup-python v6는 공식 tag 조회에서 확인한 commit `ece7cb06caefa5fff74198d8649806c4678c61a1`로 고정했다. 기존 편집 job·제품 workflow·필수 검사 설정과 예산은 보존한다.
 
+최초 제출 `8500dea7783146a2394988a5b3aa73b180a1bc0c`에는 pip 명령의 `--only-binary=:all:` 뒤 콜론을 YAML plain scalar에 넣은 구문 오류가 있었다. 최초 push workflow run `40140218748`은 FAILURE/job 0이었다. 명령을 YAML 블록으로 정정하고 PyYAML 6.0.3으로 파싱 및 두 job 구성을 확인했다. 이는 workflow 실행 통과를 뜻하지 않는다. [최초 실패와 정정 기록](evidence/full-schema/workflow-syntax-and-initial-failure.json)을 남겼으며 엔진/회귀 코드·원고·schema는 이 정정에서 바뀌지 않았다. 기존 로컬 엔진/회귀 결과와 workflow의 구문 검사를 구분한다.
+
 실제 원격 결과는 새 제출 HEAD의 run/job/runner/steps 조회 후 PR 본문에 기록한다. 로컬 PASS와 미설치 환경의 skip을 원격 엔진 PASS로 표시하지 않는다. 원격 job이 시작되지 않았으면 실제 검사는 NOT_RUN이다.
 
 **전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD, rights UNKNOWN, publishable=false.** main·기존 Draft 병합·배포·앱/API/운영 DB 연결·학습 evidence 쓰기는 수행하지 않았다.

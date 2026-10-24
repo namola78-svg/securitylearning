@@ -50,7 +50,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned engine and dependencies with wheel hashes
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
       - name: Full engine regressions
         run: python -m unittest discover -s tests -p 'test_content_schema_engine.py' -v
       - name: Full engine plus cross-file integrity

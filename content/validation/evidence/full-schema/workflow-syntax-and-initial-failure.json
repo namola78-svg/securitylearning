@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "parser": "PyYAML",
+  "version": "6.0.3",
+  "scope": "YAML_SYNTAX_AND_TWO_JOB_CONFIGURATION_NOT_GITHUB_RUNNER_EXECUTION",
+  "workflowSha256": "ef73de71c7a89ac0547fcad4254ac480ad25668972baa07d7fd0d34d510e2773",
+  "jobs": [
+    "editorial",
+    "full-schema"
+  ],
+  "initialSubmission": {
+    "head": "8500dea7783146a2394988a5b3aa73b180a1bc0c",
+    "pushWorkflowRun": 40140218748,
+    "serviceConclusion": "FAILURE",
+    "localParserFailure": "ScannerError at line53: unquoted colon in only-binary option",
+    "fix": "Use YAML block scalar for the pip command",
+    "runtimeOrEngineExecution": "NOT_RUN"
+  },
+  "remoteCI": "NOT_ASSESSED"
+}
