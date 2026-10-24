@@ -2,6 +2,8 @@
 
 ## 현재 통합 검증 — 2026-10-25 KST
 
+C14·C15의 후속 기존 분류·목표 연결은 [선택 원천 및 검토 대장](review/security-annotations.md)을 참조한다. 별도 `python3 scripts/security_annotation_review.py --check`가 읽기 전용 결속·재생성 검사를 수행한다. 정식 엔진67문서 범위와 별개이며 전문가·의미·공식 매핑 승인이나 새로운 학습 실행 근거가 아니다.
+
 현재 기준은 Draft #78 HEAD `bee3cc45f494bf6a1060dd52cd865bc2c119f517`이다. [공유 계약과 정식 엔진 설명](SHARED_CASE_INTEGRATION_20261025.md), [C14·C15 검토 인계](../SECURITY_MODULE_HANDOFF_20261025.md), [이번 결과](../evidence/security-handoff/current-result.json), [171개 회귀 로그](../evidence/security-handoff/python-tests.txt)를 참조한다.
 
 로컬에서 **JSON67개 정식 엔진 PASS / 17모듈·837자산 PASS / 공유1사례·11자산·1실습 PASS / Python171개 PASS(skip0)**다. 기존 목표 차이9건 REVIEW HOLD, 원격 실제 CI NOT_RUN, 제품·학습 예제 runtime NOT_RUN이며 전문가·권리·공식 매핑·공개 승인을 뜻하지 않는다.

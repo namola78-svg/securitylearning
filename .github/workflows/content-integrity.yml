@@ -7,10 +7,12 @@ on:
       - 'scripts/content_integrity.py'
       - 'scripts/content_schema_validation.py'
       - 'scripts/shared_case_integrity.py'
+      - 'scripts/security_annotation_review.py'
       - 'scripts/integration_contract_validation.py'
       - 'tests/test_content_integrity.py'
       - 'tests/test_content_schema_engine.py'
       - 'tests/test_shared_case_integrity.py'
+      - 'tests/test_security_annotation_review.py'
       - '.github/workflows/content-integrity.yml'
 
 permissions:
@@ -27,15 +29,21 @@ jobs:
         with:
           persist-credentials: false
       - name: Regressions (standard library only)
-        run: python3 -m unittest discover -s tests -p 'test_*integrity.py' -v
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*integrity.py' -v
+          python3 -m unittest discover -s tests -p 'test_security_annotation_review.py' -v
       - name: Validate current editorial files (read only)
         run: python3 scripts/content_integrity.py > content-integrity-result.json
+      - name: Check existing C14 C15 annotation handoff (read only)
+        run: python3 scripts/security_annotation_review.py --check > security-annotation-review-result.json
       - name: Preserve result even when content is invalid
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: editorial-integrity-${{ github.event.pull_request.head.sha }}
-          path: content-integrity-result.json
+          path: |
+            content-integrity-result.json
+            security-annotation-review-result.json
           if-no-files-found: warn
 
   full-schema:

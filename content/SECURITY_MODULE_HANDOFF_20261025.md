@@ -74,3 +74,11 @@ JSON67개는 module17/practice17/snapshot29 및 공유 metadata/case/practice/sn
 ## 남은 판단과 HOLD
 
 정확성·교육 효과·목표 표현 차이·후속 교재 컬렉션·공식 판 사이 범위/평가 깊이는 사람 검토가 필요하다. 실제 전문가 검토, 저작권/재이용 허가, 정식 온톨로지/공식 매핑 승인 및 운영 공개는 **HOLD**, rights **UNKNOWN**, `publishable=false`를 유지한다. 이 인계는 사람 판단·허가·canonical 관계·학습 evidence를 생성하지 않는다.
+
+## 후속: 기존 문항·활동·목표 분류의 저장소 연결
+
+PR79 고정 HEAD `7d58340596863c64f3a6cc88536b2816351f4c52`를 부모로 교재 version18(`modifiedAt=2026-10-24T23:25:25.382012Z`)의 embedded bundle JSON을 읽었다. [기존 연결 검토 대장](validation/review/security-annotations.md)과 [선택 원천](validation/review/security-annotations.source.v18.json)에 평가 문항20·범위 경계 문항2·카드14·모듈 실습4·목표8 및 본문 색인32개를 연결했다. 개념8개·오개념 초안19개와 합쳐 선택 원천 레코드는107개다. 새 원고·문항·카드·실습을 집필한 수가 아니다.
+
+등록된 고유 선택 엔티티89개의 값은 v18과 동일하다. 기존 module/source.snapshot.v13.json과 공식 후보 정의·매핑을 수정하지 않는다. 판이 다른 전체 HTML 바이트나 모든 후속 컬렉션의 동일성을 주장하지 않는다. 범위 경계 문항2개에 평가 개념·목표를 억지로 부여하지 않았고, 인가·입력 구문·업무 규칙·근거 범위 등 세부 편집 개념을 단원 소속 및 공식 후보와 구분했다.
+
+기존 실습2개에 남은 `NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT`는 원천의 검토 메모와 함께 보존했다. 이를 현재 실행 통과로 사용하지 않는다. 외부 참조8개 중 문항5개는 대상 모듈 밖의 원천 참조이며, 문항1개·과거 기록 블록1개·CAP-EX1은 기존 공유 snapshot으로 연결한다. 기존 실습·실행 수를 새로 합산하지 않는다. 사람 검토·권리·공식 매핑·공개 HOLD는 그대로다.

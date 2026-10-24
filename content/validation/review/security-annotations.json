@@ -1,0 +1,5104 @@
+{
+  "format": "securitylearning.security-annotation-review",
+  "revision": 1,
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "18",
+    "modifiedAt": "2026-10-24T23:25:25.382012Z",
+    "contentRevision": "1.18-identity-control-teaching-lab-draft",
+    "readScope": "COMPLETE_EMBEDDED_EDITORIAL_LEARNING_BUNDLE_JSON_FROM_RENDERED_LINES_3200_3270",
+    "rawFileByteHashVerified": false
+  },
+  "sourceSnapshotSha256": "f741571a6e7fd498eeafddba6c60a45787ce4fc64b5285a330c3464d7a16c6f8",
+  "modules": [
+    {
+      "candidateId": "C14",
+      "moduleId": "draft:foundations.secure-design.v0.2",
+      "editorialEntityId": "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543",
+      "definitionRevision": "draft-1",
+      "definitionSource": {
+        "candidateId": "C14",
+        "definitionRevision": "draft-1",
+        "canonicalConceptId": null,
+        "definitionReviewState": "PROPOSED",
+        "bindingKind": "EDITORIAL_TARGET_ONLY_NOT_APPROVED_MAPPING",
+        "definitionKo": "소프트웨어의 보안 요구와 위험을 분석하여 구조·구성요소·데이터 흐름의 보호 방식을 결정하고 근거를 기록하는 활동.",
+        "repository": "namola78-svg/securitylearning",
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "blobSha": "39991e71476f53247f6335194806c80c72c50789",
+        "jsonPointer": "/conceptCandidates/14",
+        "reviewRef": {
+          "reviewId": "V3-CONCEPT-C14",
+          "commit": "014315756832f43234e0d24351c703edc502cb4a",
+          "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+          "subjectBindingSha256": "e305e6bc1c45cb33e1c640334c146ff5ef567e580324f02065fe516a89f1a269",
+          "personalDirectReviewRecorded": false,
+          "canonicalApproval": null
+        },
+        "definitionEvidenceLimits": null,
+        "editorialDisposition": "DEFINITION_CARRIED_FORWARD"
+      },
+      "mappingCandidateIds": [
+        "M14",
+        "M24",
+        "M31",
+        "M37"
+      ]
+    },
+    {
+      "candidateId": "C15",
+      "moduleId": "draft:foundations.input-validation.v0.2",
+      "editorialEntityId": "editorial:lesson:656c4855-d999-5e8c-8946-ae668c53e518",
+      "definitionRevision": "draft-1",
+      "definitionSource": {
+        "candidateId": "C15",
+        "definitionRevision": "draft-1",
+        "canonicalConceptId": null,
+        "definitionReviewState": "PROPOSED",
+        "bindingKind": "EDITORIAL_TARGET_ONLY_NOT_APPROVED_MAPPING",
+        "definitionKo": "입력 데이터를 사용하기 전에 기대한 형식·자료형과 업무 의미상의 제약을 만족하는지 확인하여 부적합 입력을 처리하는 통제.",
+        "repository": "namola78-svg/securitylearning",
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "blobSha": "39991e71476f53247f6335194806c80c72c50789",
+        "jsonPointer": "/conceptCandidates/15",
+        "reviewRef": {
+          "reviewId": "V3-CONCEPT-C15",
+          "commit": "014315756832f43234e0d24351c703edc502cb4a",
+          "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+          "subjectBindingSha256": "11a52e418e4fdb8618860603ed59206b7b7121753ae5490c6ff2f66cd5ee29ea",
+          "personalDirectReviewRecorded": false,
+          "canonicalApproval": null
+        },
+        "definitionEvidenceLimits": null,
+        "editorialDisposition": "DEFINITION_CARRIED_FORWARD"
+      },
+      "mappingCandidateIds": [
+        "M15",
+        "M25"
+      ]
+    }
+  ],
+  "inputSha256": {
+    "content/drafts/info-process-engineer/c14/AUTHORING_REVIEW.md": "795c353bc2ccc5811861879465e640dd14e727f0006e88e9f75c550dd97a2357",
+    "content/drafts/info-process-engineer/c14/answers.ko.md": "62fb42b7761787c3d693a6569418f4805e245d699e1a40b3dfb24be9a83fba37",
+    "content/drafts/info-process-engineer/c14/lesson.ko.md": "f38acca9c5a745704e1c1b302b1e0a9cdded15c03a03f5acd4dec4fa08506404",
+    "content/drafts/info-process-engineer/c14/module.json": "d752d9a080a58e5b60ea2f23528c74fcdf2d4709a910ab20246bf66646fa16c8",
+    "content/drafts/info-process-engineer/c14/practice.ko.json": "0033f9366e200a94c35cf64c4dfb3f19eccf86cc56774fd50a1f432c741daf6b",
+    "content/drafts/info-process-engineer/c14/source.reconciliation.json": "5ac1ba93933c323910749c7c2a1c6326ec9ae700e3f2d103d775cd24862e696a",
+    "content/drafts/info-process-engineer/c14/source.snapshot.json": "f843ab8ceaf6a2f123e4719ee7f057265bbcf6963bd8aaaba9a6b87ac44c89bd",
+    "content/drafts/info-process-engineer/c14/source.snapshot.v13.json": "0cdb76c46a3e160e7644c44e632d1f320a41d9a5b7eebb61bf8f5df2359d9142",
+    "content/drafts/info-process-engineer/c14/verification.scope.json": "3e8e21ff8b8919bd59a6c72c0d69bf9da1663af512a980d7dbbf5cc0bd1073e6",
+    "content/drafts/info-process-engineer/c15/AUTHORING_REVIEW.md": "25ed68aa43ad9e0ad8b047382bd3b12a952ffacdae4bc6d7bfc94417c0514e4e",
+    "content/drafts/info-process-engineer/c15/answers.ko.md": "6a07bdf5a99c92a0be063ab0b4b406fa5a3189eec6efa94fc5cafe8a5b9a6864",
+    "content/drafts/info-process-engineer/c15/booking-cases.json": "0f61e7556a376dbad12bcd4fedaeec7d73525e804ef31fa22b96282d5be27eab",
+    "content/drafts/info-process-engineer/c15/booking_example.py": "3602bea11acc84451607ad066d94ee69ef3132315874bb2ba23bd79202129def",
+    "content/drafts/info-process-engineer/c15/execution.receipt.json": "5392be5fb09477561c34217f37a101a645749b2a212ec78dda6dd1825fd4900e",
+    "content/drafts/info-process-engineer/c15/flow-scenarios.json": "b3d5ec3b36fcc8ac162294d38541201842d58854c7cffe234cf9da350c2efb0c",
+    "content/drafts/info-process-engineer/c15/lesson.ko.md": "b604097161f039f3a50a12d601962c167c03e952668eeeaec540ed1cae155c14",
+    "content/drafts/info-process-engineer/c15/module.json": "8bd5471b05ebb197a3ad0f9309587e231240dd92cd4c63d10f05334bd7cab25a",
+    "content/drafts/info-process-engineer/c15/practice.ko.json": "785d6e12e204a4f601977475d515bc2586f1a17a9ae5a2e1ab73c29d2bcf41a9",
+    "content/drafts/info-process-engineer/c15/secure_read_example.py": "255ea8522aad045e7471492583259ff1971c19e969c8ef3b0efb69df9e1a1fc7",
+    "content/drafts/info-process-engineer/c15/source.reconciliation.json": "5eb808c938036aaa2b1fee438b051635608472792342dbbf93c09671eeb70eee",
+    "content/drafts/info-process-engineer/c15/source.snapshot.json": "d2c24edeed0c61c639948dfb12888c8a0add2ba0a6f0e5c6a3bc07e92471d827",
+    "content/drafts/info-process-engineer/c15/source.snapshot.v13.json": "20e08e03f036d4b21c1da5574ce796f054b2443e0372b950df293302cabcaa4c",
+    "content/drafts/info-process-engineer/c15/verify_security_examples.py": "e9bfcafac05323f9bf290562ea1632f5cba7d753cc2ac4c33dc97966f3653795",
+    "content/drafts/info-process-engineer/document-read-case/lesson.ko.md": "1b46ee2bdf20153245878a54f37b5a5b831f677d1e75d6a5c78d9b487ea6913b",
+    "content/drafts/info-process-engineer/document-read-case/metadata.json": "bf8d769835ecd753723f96312e0c8f12ebcbb50dd42c1452381fca369a351a66",
+    "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json": "bfe43dd47a6a395f807fbeed692fb5b12441ccd63006d01804505d6cde84ddfc",
+    "content/validation/review/security-annotations.source.v18.json": "f741571a6e7fd498eeafddba6c60a45787ce4fc64b5285a330c3464d7a16c6f8"
+  },
+  "counts": {
+    "assessmentQuestionAnnotations": 20,
+    "boundaryQuestionAnnotations": 2,
+    "activityAnnotations": 18,
+    "objectiveAnnotations": 8,
+    "blockIndexRecords": 32,
+    "editorialConcepts": 8,
+    "misconceptionDrafts": 19,
+    "selectedSourceRecords": 107,
+    "unchangedUniqueSourceEntities": 89
+  },
+  "annotations": [
+    {
+      "annotationId": "editorial:question-annotation:fc83d127-3b8f-5449-8de1-c826412889d8",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:db6a69d1-11ea-5ada-9c19-1551777a23e7",
+      "target": {
+        "label": "C14/Q7",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/6"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/0/value",
+      "sourceValueSha256": "cd0ccb4f81cd7bab87d5d5a16063f689929aa6837171e22f2c0af199984bed2d",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "인가 원천 실패와 허용 결정",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:7642c932-bd9f-51e5-b133-1c78d7d8855a",
+          "localReference": {
+            "label": "C14/B9",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-9"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:5169d2fe-4ad1-502d-9816-7e0bf8b75ed0",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:01ef367e-34a4-5fc0-918c-9c4f508c0997",
+      "target": {
+        "label": "C14/Q8",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/7"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/1/value",
+      "sourceValueSha256": "84b7462ef02770921b39ed44afb04cfce45d39cb07a8678b3d35c4907b518296",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "주체가 같아도 새로운 대상은 별도 판단",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf",
+          "localReference": {
+            "label": "C14/B10",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-10"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:fbab3e9d-dd41-575f-a979-16cf0912780d",
+          "localReference": {
+            "label": "C14/B7",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-7"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:bc336443-d0e7-5cd7-b2f8-40c428366faa",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:f5d8134d-b4ed-56a6-bf86-0f3e6321a879",
+      "target": {
+        "label": "C14/Q9",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/8"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/2/value",
+      "sourceValueSha256": "4ef7807750d59b1950f96195c175cea5fd75cb8ada4a73edc340c9fdc786607b",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "외부 실패 응답 계약과 내부 진단 원문",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:529bd4a3-f30c-5f23-b426-feca29eb2963",
+          "localReference": {
+            "label": "C14/B12",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-12"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:c1b42e90-e524-5bb2-8d59-a2cd62fd8648",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:a676a2f5-b803-5b19-a21b-ba4225ad4d2d",
+      "target": {
+        "label": "C14/Q10",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/9"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/3/value",
+      "sourceValueSha256": "b778ebc4c89782739e3fc4a58572f414befaea27b617b0d2f0f8a401f13d587d",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "요청 사이 철회와 인가·조회 사이 동시 철회",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
+          "localReference": {
+            "label": "C14/B11",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-11"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c",
+          "localReference": {
+            "label": "C14/Q11",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/10"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:5a2f482c-2258-5211-9240-612ed08bc444",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c",
+      "target": {
+        "label": "C14/Q11",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/10"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/4/value",
+      "sourceValueSha256": "b06f2a0e3c17de26fb78d730d959063086e4008b52baee5e8f38d0005900a786",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "다음 요청의 재확인과 원자적 철회 보장",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+          "localReference": {
+            "label": "C14/B13",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "source-block-13"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:a676a2f5-b803-5b19-a21b-ba4225ad4d2d",
+          "localReference": {
+            "label": "C14/Q10",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/9"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:6ab0977d-e382-5a10-a63c-ffb87b4eaa09",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:6bccc15e-0583-5a23-9514-ee6957174dbe",
+      "target": {
+        "label": "C15/Q7",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/6"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/5/value",
+      "sourceValueSha256": "5e24bd1851e761d8a1a2ea3bd2d342093314814b4177ed019e67bcc7351ffa80",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        }
+      ],
+      "meaning": "ASCII 전체 일치와 비슷한 Unicode 표시",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:570db77b-5a31-5c4a-b806-249927181c97",
+          "localReference": {
+            "label": "C15/B12",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-12"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:f10dbf5a-909a-5ba4-b153-37777c551a12",
+          "localReference": {
+            "label": "C15/B10",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-10"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:5c91975a-6564-5183-b87c-01bc5691416d",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:62731fd5-1c71-55ac-87b0-772ce46890af",
+      "target": {
+        "label": "C15/Q8",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/7"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/6/value",
+      "sourceValueSha256": "b9c14ff9db2abaabff8a2a98884f4447232255037d83eb3f9b171f2a5d7e299c",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:ecc3373c-50ab-5e67-aeec-9c6a44fc0cd6",
+          "code": "U-identity-authentication",
+          "label": "식별과 인증의 구분"
+        }
+      ],
+      "meaning": "추가 필드 거절과 실제 인증 경계",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:570db77b-5a31-5c4a-b806-249927181c97",
+          "localReference": {
+            "label": "C15/B12",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-12"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:229ee561-605c-5549-97fc-cad49c2d278a",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:076b2896-6d2a-5d96-817d-3f52c8c00e46",
+      "target": {
+        "label": "C15/Q9",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/8"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/7/value",
+      "sourceValueSha256": "4fca96ac8997b4aabbc3849e8470b1a946b5682f39149fec9a1d75efa8aefc6f",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "가상 인가 콜백의 정확한 bool True 계약과 truthy",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:f40e5cdc-7cf9-53bb-aa0f-e1fd80c1dbb9",
+          "localReference": {
+            "label": "C15/EXECUTION_RECEIPT",
+            "file": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:feb42f29-605d-5189-a4f0-a3e80b9af1b4",
+          "localReference": {
+            "label": "C15/B11",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-11"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:cb70f6db-0345-5654-baa3-7c08f54a22e9",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:fef95a18-f044-5d9b-acab-355cbddfc39d",
+      "target": {
+        "label": "C15/Q10",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/9"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/8/value",
+      "sourceValueSha256": "13cd381602e15fb06d9863298b189a010257b1c46cb895de1ad10edf5a3c8c7b",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        }
+      ],
+      "meaning": "실패 응답과 의존성 호출 중단의 별도 관찰",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:34a96851-31e0-52f8-b676-5fd4770c0338",
+          "localReference": {
+            "label": "C15/B15",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-15"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:fe2e62fc-448e-5c0b-817c-f7f96212204a",
+          "localReference": {
+            "label": "C15/B14",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-14"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:8187ef39-6252-5b0f-89fb-2e14812ca730",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:a8934811-5e5a-5f41-abbb-219db2fa07b9",
+      "target": {
+        "label": "C15/Q11",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/10"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/9/value",
+      "sourceValueSha256": "583e75800db1179803fa32a8d5e125e546230e5171797d38608f5b749a228c0e",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:ecc3373c-50ab-5e67-aeec-9c6a44fc0cd6",
+          "code": "U-identity-authentication",
+          "label": "식별과 인증의 구분"
+        }
+      ],
+      "meaning": "추가 필드 거절과 신뢰된 주체의 별도 전달",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e",
+          "localReference": {
+            "label": "C15/B17",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "source-block-17"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:7935362b-0812-5584-8ca0-6a312b0cb09f",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:d6491aef-82d6-5249-ad15-2b8c44c2b399",
+      "target": {
+        "label": "C14/Q1",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/0"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/10/value",
+      "sourceValueSha256": "947b46867fa9b0014ebc1731473b15c0491887459ffb57196dab610e8248caa8",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "로그인 확인과 문서별 소유·현재 배정",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39",
+          "localReference": {
+            "label": "C14/B2",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+          "localReference": {
+            "label": "C14/B5",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:77c4dabd-6f0b-5900-a409-80a36bfd5eb4",
+          "localReference": null,
+          "scope": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+        },
+        {
+          "entityId": "editorial:question:a2f99176-839d-5685-9771-faa0766ae1b8",
+          "localReference": null,
+          "scope": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:1eac7e95-50c1-513b-8c02-35788e0b9110",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:c573f3ea-b3ef-5fd1-9e88-91db6187d182",
+      "target": {
+        "label": "C14/Q2",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/1"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/11/value",
+      "sourceValueSha256": "64ff59f4f9ce2f19d35649f53ec31f7ab76c8b2b9fbb99ea7dbb71243653f4a0",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "영구 링크 보유와 현재 자료별 배정",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+          "localReference": {
+            "label": "C14/B3",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+          "localReference": {
+            "label": "C14/B5",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:7c61fb53-1274-53e4-9762-39c900750840",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:a8b2544e-92bc-5542-bb73-02d43c8be820",
+      "target": {
+        "label": "C14/Q3",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/2"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/12/value",
+      "sourceValueSha256": "af2fba88966a913214b439b36750cb57086621b1e9ebe2bc4598157f404adeef",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "서버 읽기 대안과 사본·오래된 배정의 위험",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+          "localReference": {
+            "label": "C14/B3",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:7d73e5d3-b29d-523a-9ca5-00d3a355410d",
+          "localReference": {
+            "label": "C14/Q6",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/5"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:2cf802d5-9f4f-5b92-9ce7-07904e0dfa9e",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:e5b727f8-4bd2-5a6b-a5a1-8b94be765180",
+      "target": {
+        "label": "C14/Q4",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/3"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/13/value",
+      "sourceValueSha256": "1a3ee6b5b45e630d40c816d84a54d2e7cc3c84a6e40be360d002576d4e6b4148",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "철회 기능 명칭과 읽기·캐시·복제본 반영 시점",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39",
+          "localReference": {
+            "label": "C14/B2",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+          "localReference": {
+            "label": "C14/B3",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7",
+          "localReference": {
+            "label": "C14/B6",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-6"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:a1ce6116-a6f6-5c44-8c2a-d0b791753a9d",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:7d73e5d3-b29d-523a-9ca5-00d3a355410d",
+      "target": {
+        "label": "C14/Q6",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/5"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/14/value",
+      "sourceValueSha256": "e27ba99307301d7644deb6258eb10d2c6b9813116e991ef879221efcd850a685",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        },
+        {
+          "id": "editorial:concept:f49994c0-d275-59eb-8607-4f79a84c6acd",
+          "code": "S-REQUIREMENT-TRACE",
+          "label": "요구 추적"
+        }
+      ],
+      "meaning": "기존 설계 가정과 새 공유 경로의 위험·재검토",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+          "localReference": {
+            "label": "C14/B5",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee",
+          "localReference": {
+            "label": "C14/B1",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:e2d518d9-3483-53fa-a4c1-da27437652b0",
+          "localReference": {
+            "label": "C14/B4",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:a8b2544e-92bc-5542-bb73-02d43c8be820",
+          "localReference": {
+            "label": "C14/Q3",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/2"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:5abcebb4-b202-51cf-adc9-20cd4fedf440",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:4f497f80-dbb5-55f8-b858-4a71a24ae9ba",
+      "target": {
+        "label": "C15/Q1",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/0"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/15/value",
+      "sourceValueSha256": "534051e6192fca01e5783c59876394c4b6e5a3291eda5b49ff2a204b57c38987",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393",
+          "code": "S-INPUT-BUSINESS",
+          "label": "입력 업무 규칙 검증"
+        },
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "날짜 형식과 시작·종료의 업무 의미 관계",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:741be870-b737-5e14-873c-3c7124b82858",
+          "localReference": {
+            "label": "C15/B1",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:50eee7b8-8bbd-5dda-ae02-c4fff95b0f64",
+          "localReference": {
+            "label": "C15/Q3",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/2"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:e7b7c5c3-3c1a-56ef-80b2-ce18b1204d5d",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:c8ccd836-7db4-5432-afb2-18d0bd73e239",
+      "target": {
+        "label": "C15/Q2",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/1"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/16/value",
+      "sourceValueSha256": "25326129374609da54de18094d3331681403120b440ec23ec52180163d8f2910",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "문자열 숫자와 정수만 허용하는 자료형 계약",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:7fddce1c-6291-58ea-85a5-edae2bf6e3c0",
+          "localReference": {
+            "label": "C15/B2",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:927debee-dcd8-56b3-bb74-6e76ec2e654b",
+          "localReference": {
+            "label": "C15/BOOKING_EXAMPLE",
+            "file": "content/drafts/info-process-engineer/c15/booking_example.py",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:1902b9c7-e371-5402-aa84-54966352e57c",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:50eee7b8-8bbd-5dda-ae02-c4fff95b0f64",
+      "target": {
+        "label": "C15/Q3",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/2"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/17/value",
+      "sourceValueSha256": "50a0c017eb95821c679f011e4195b068f712233e951893ab814e1223c110ea26",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393",
+          "code": "S-INPUT-BUSINESS",
+          "label": "입력 업무 규칙 검증"
+        },
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "종료가 늦어야 함과 같은 날짜의 경계",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:927debee-dcd8-56b3-bb74-6e76ec2e654b",
+          "localReference": {
+            "label": "C15/BOOKING_EXAMPLE",
+            "file": "content/drafts/info-process-engineer/c15/booking_example.py",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:4f497f80-dbb5-55f8-b858-4a71a24ae9ba",
+          "localReference": {
+            "label": "C15/Q1",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:325baa62-932c-5dc0-bf31-7947f0aefef1",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:2c338203-7ca3-539f-965b-3869afe49c9d",
+      "target": {
+        "label": "C15/Q4",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/3"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/18/value",
+      "sourceValueSha256": "31c3f01f124a6db5351f3d9d2ff3d648645965727d2b650b79d0b14881b6e26c",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "알 수 없는 필드의 거절과 조용한 무시",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:741be870-b737-5e14-873c-3c7124b82858",
+          "localReference": {
+            "label": "C15/B1",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:927debee-dcd8-56b3-bb74-6e76ec2e654b",
+          "localReference": {
+            "label": "C15/BOOKING_EXAMPLE",
+            "file": "content/drafts/info-process-engineer/c15/booking_example.py",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:6a7d3c2c-2a39-5dcb-92c9-77bf5a60f773",
+      "collection": "questionConceptAnnotations/annotations",
+      "targetEntityId": "editorial:question:67057064-a24e-5d14-a9fa-d3daa614223d",
+      "target": {
+        "label": "C15/Q5",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/4"
+      },
+      "sourcePointer": "/questionConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/19/value",
+      "sourceValueSha256": "13acea3b6b90a8de0ba9aa8f5fcacbec15e49393e6c54261196af36cd485f446",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "입력 검증 결과와 저장·인가의 수행 여부",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:19617f68-dc95-5dad-894a-cd101e39f037",
+          "localReference": {
+            "label": "C15/B6",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:a974386c-a87a-597e-83e5-9723c30461d2",
+          "localReference": {
+            "label": "C15/B4",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:e6be3a83-5bea-5f69-8c16-34b672c5b035",
+      "collection": "questionConceptAnnotations/boundaryAnnotations",
+      "targetEntityId": "editorial:question:7245012b-fa1c-51a4-8794-696fd98d9c38",
+      "target": {
+        "label": "C14/Q5",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/questions/4"
+      },
+      "sourcePointer": "/questionConceptAnnotations/boundaryAnnotations/-1",
+      "selectedRecordPointer": "/records/20/value",
+      "sourceValueSha256": "ab97991faa03a84434b498a8897682ffd319902fcebc1dd027864f24c721c58c",
+      "boundaryOnly": true,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "후속 확인 계획과 실제 제품 시험 결과",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7",
+          "localReference": {
+            "label": "C14/B6",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:e2d518d9-3483-53fa-a4c1-da27437652b0",
+          "localReference": {
+            "label": "C14/B4",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:090c207e-a546-56d6-b6f6-a4645a36fa0f",
+          "localReference": null,
+          "scope": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:question-annotation:a41e8485-1caf-50c5-9d96-a67cdeb0e75f",
+      "collection": "questionConceptAnnotations/boundaryAnnotations",
+      "targetEntityId": "editorial:question:b715575f-2fb8-5b90-bf11-e7c43a91f99d",
+      "target": {
+        "label": "C15/Q6",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/questions/5"
+      },
+      "sourcePointer": "/questionConceptAnnotations/boundaryAnnotations/-1",
+      "selectedRecordPointer": "/records/21/value",
+      "sourceValueSha256": "f0023e993edd5f8e83285b84748c3c4a1dfbae872251e1b7f960fcd3c568f4bf",
+      "boundaryOnly": true,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "파싱된 함수 입력 검사와 웹 요청 전체의 경계",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:19617f68-dc95-5dad-894a-cd101e39f037",
+          "localReference": {
+            "label": "C15/B6",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:a974386c-a87a-597e-83e5-9723c30461d2",
+          "localReference": {
+            "label": "C15/B4",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:29a235be-46e3-5a62-abaf-002a346f6464",
+          "localReference": null,
+          "scope": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+        },
+        {
+          "entityId": "editorial:question:9834717a-a762-5f72-8556-8de84531523b",
+          "localReference": {
+            "label": "shared/source",
+            "file": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+            "fragment": "/entities/28"
+          },
+          "scope": "EXISTING_SHARED_CASE_REFERENCE_NOT_NEW_MODULE_ASSET"
+        },
+        {
+          "entityId": "editorial:question:ddb6e3d8-672b-5c81-9d42-479cd0745224",
+          "localReference": null,
+          "scope": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:8e854188-97a7-5472-9342-0a453a80a748",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:8b794b9e-1f87-5077-bd66-0aef760cd596",
+      "target": {
+        "label": "C14/FC1",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/22/value",
+      "sourceValueSha256": "bd1ab03a10f94cf2239e29d12ac19ed44c4c517c15182054e2c4e9b1c12155d9",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "자산·보안 요구·위험과 설계 결정",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+          "localReference": {
+            "label": "C14/B5",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee",
+          "localReference": {
+            "label": "C14/B1",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-1"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:6093ada5-ca21-5fc5-9182-8da944903db9",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:45dac88a-1037-5b1e-abaa-b4163796ce51",
+      "target": {
+        "label": "C14/FC2",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/23/value",
+      "sourceValueSha256": "85015b5f476302b7b1d44b3342116fe7b76e36ae4a74259726fd1b3c11e58702",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        },
+        {
+          "id": "editorial:concept:f49994c0-d275-59eb-8607-4f79a84c6acd",
+          "code": "S-REQUIREMENT-TRACE",
+          "label": "요구 추적"
+        }
+      ],
+      "meaning": "대안 선택의 이유·포기 조건·재검토 근거",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+          "localReference": {
+            "label": "C14/B3",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+          "localReference": {
+            "label": "C14/B5",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:193bfb6b-e1fa-5c8a-8f2e-038284fb96f6",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:bd89087c-a2cf-5381-9d28-494e107415e9",
+      "target": {
+        "label": "C14/FC3",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/24/value",
+      "sourceValueSha256": "b01534868b3ad7f0b39c6940084c17f35e2b3dfc8b23bd7e92284b4e8a30e256",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "선택한 설계 뒤 미처리·미확인 위험",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+          "localReference": {
+            "label": "C14/B3",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:da6c2831-894b-5119-9281-793bf4196576",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:e4b0556e-e1df-57fa-a3af-9666c57fc713",
+      "target": {
+        "label": "C14/FC4",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/25/value",
+      "sourceValueSha256": "8d0a87b812306acb3467a5fc0d7d680a8da5009951288e56e20d11c44e59efef",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        },
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "설계 가정·계획과 실제 집행 기록",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7",
+          "localReference": {
+            "label": "C14/B6",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:e2d518d9-3483-53fa-a4c1-da27437652b0",
+          "localReference": {
+            "label": "C14/B4",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:1a6dde58-1498-52f0-ad7c-ded90a590faf",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:b3cfd965-cdcc-5ca6-ab18-7651b6240eaf",
+      "target": {
+        "label": "C14/FC5",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/26/value",
+      "sourceValueSha256": "c5412fbd7a125abe4a899bef0b31fb11ca354cf76c73c680ac704ebae96c6563",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "인가 실패의 중단과 본문 호출 0회",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:7642c932-bd9f-51e5-b133-1c78d7d8855a",
+          "localReference": {
+            "label": "C14/B9",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-9"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf",
+          "localReference": {
+            "label": "C14/B10",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-10"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:c7a4295c-bec7-522b-acf3-ae9a58fbcb19",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:d9986b18-e53e-5864-83f5-2af177e464da",
+      "target": {
+        "label": "C14/FC6",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/27/value",
+      "sourceValueSha256": "f9b76717c38920f361d52aa6ec1cc2139ebebccc28dee239bba45b1f83db2849",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "요청 사이 철회와 인가·조회의 원자성",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
+          "localReference": {
+            "label": "C14/B11",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-11"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:f8845af9-417d-588a-9f50-2b9afc30821e",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:d98faf9a-48b0-55ab-8079-a5e35e919088",
+      "target": {
+        "label": "C14/FC7",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "source-card-7"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/28/value",
+      "sourceValueSha256": "8633ebf100f9d4f2a26cfde55c6a3f0ffda6daf2cb27711ed0dde453f1059172",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "T17의 다음 요청 재확인과 동시 철회",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b",
+          "localReference": {
+            "label": "C14/B14",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "source-block-14"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+          "localReference": {
+            "label": "C14/B13",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "source-block-13"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:49ab9fe4-f994-54a2-88c0-d696607154e4",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:practice:2874e00c-a80f-57ba-86a9-0d4eae39f715",
+      "target": {
+        "label": "C14/EX1",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/exercises/0"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/29/value",
+      "sourceValueSha256": "ad2a541c59f2602e7a438636fdbfe38237bdea4772b519ad8b95d44aa0ca9c2f",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:f49994c0-d275-59eb-8607-4f79a84c6acd",
+          "code": "S-REQUIREMENT-TRACE",
+          "label": "요구 추적"
+        }
+      ],
+      "meaning": "공유 링크 경로·기존 배정 요구·미정 정책·남은 위험",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39",
+          "localReference": {
+            "label": "C14/B2",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+          "localReference": {
+            "label": "C14/B3",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+          "localReference": {
+            "label": "C14/B5",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7",
+          "localReference": {
+            "label": "C14/B6",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de",
+          "localReference": {
+            "label": "C14/LO2",
+            "file": "content/drafts/info-process-engineer/c14/module.json",
+            "fragment": "/learningObjectives/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf",
+          "localReference": {
+            "label": "C14/LO1",
+            "file": "content/drafts/info-process-engineer/c14/module.json",
+            "fragment": "/learningObjectives/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e",
+          "localReference": {
+            "label": "C14/LO3",
+            "file": "content/drafts/info-process-engineer/c14/module.json",
+            "fragment": "/learningObjectives/2"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:ff6f4722-3916-5045-9648-b13e48a18cb7",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab",
+      "target": {
+        "label": "C14/EX2",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/exercises/1"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/30/value",
+      "sourceValueSha256": "12d49d6d38288ca228455d2c4f4cf46e12139c7359866e836bab9b1fd6f30f6c",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        }
+      ],
+      "meaning": "입력·주체·인가·본문 접근의 실패 중단과 전제",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
+          "localReference": {
+            "label": "C14/B11",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-11"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:529bd4a3-f30c-5f23-b426-feca29eb2963",
+          "localReference": {
+            "label": "C14/B12",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-12"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:7642c932-bd9f-51e5-b133-1c78d7d8855a",
+          "localReference": {
+            "label": "C14/B9",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-9"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf",
+          "localReference": {
+            "label": "C14/B10",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-10"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:cac72fae-676c-58d9-ab4f-6e9f34396f18",
+          "localReference": {
+            "label": "C14/B8",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-8"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:fbab3e9d-dd41-575f-a979-16cf0912780d",
+          "localReference": {
+            "label": "C14/B7",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-7"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de",
+          "localReference": {
+            "label": "C14/LO2",
+            "file": "content/drafts/info-process-engineer/c14/module.json",
+            "fragment": "/learningObjectives/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf",
+          "localReference": {
+            "label": "C14/LO1",
+            "file": "content/drafts/info-process-engineer/c14/module.json",
+            "fragment": "/learningObjectives/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+          "localReference": {
+            "label": "C14/LO4",
+            "file": "content/drafts/info-process-engineer/c14/module.json",
+            "fragment": "/learningObjectives/3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e",
+          "localReference": {
+            "label": "C14/LO3",
+            "file": "content/drafts/info-process-engineer/c14/module.json",
+            "fragment": "/learningObjectives/2"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:aff3cd87-8927-5df2-9831-48c9e9b61d5d",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:2c5526bf-1854-5808-938d-5764955519bf",
+      "target": {
+        "label": "C15/FC1",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/31/value",
+      "sourceValueSha256": "df4e95198c48fae3f50cc97a0bd4358e5578f0499ee19fbbbcd08c1a5c105346",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393",
+          "code": "S-INPUT-BUSINESS",
+          "label": "입력 업무 규칙 검증"
+        }
+      ],
+      "meaning": "자료형·형식과 업무 값·관계 조건",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:741be870-b737-5e14-873c-3c7124b82858",
+          "localReference": {
+            "label": "C15/B1",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-1"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:1c8d4ba0-bf6a-5eff-89cc-306c22e38ec9",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:3759b93c-410d-5272-8e1a-96fcb7523e06",
+      "target": {
+        "label": "C15/FC2",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/32/value",
+      "sourceValueSha256": "1448df93b859487ac484b7ba0e349067ade349c6413c03c0d372fc6396c5768d",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        },
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        }
+      ],
+      "meaning": "정해진 오류 반환·종료와 보정·부분 저장의 차이",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:6a2c4fe9-4a85-56ed-b1dc-fb10319c8088",
+          "localReference": {
+            "label": "C15/B3",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:7fddce1c-6291-58ea-85a5-edae2bf6e3c0",
+          "localReference": {
+            "label": "C15/B2",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-2"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:c8043fab-fa0f-5d11-b917-e3355ebc0374",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:a50699a7-b647-5041-be98-ce03886c94c8",
+      "target": {
+        "label": "C15/FC3",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/33/value",
+      "sourceValueSha256": "5478a91426753cd30d668328ab64148dd18f8da24529c1aea563057c4fd8836a",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "검증 통과와 인가·질의·출력 방어의 범위",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:19617f68-dc95-5dad-894a-cd101e39f037",
+          "localReference": {
+            "label": "C15/B6",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:a974386c-a87a-597e-83e5-9723c30461d2",
+          "localReference": {
+            "label": "C15/B4",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:b60847fb-362b-5d37-8fd5-a7dda7cfecaa",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:643b64a8-0d2a-5988-a080-9cf90bc20d1f",
+      "target": {
+        "label": "C15/FC4",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/34/value",
+      "sourceValueSha256": "fd05ecdbb16522a8b337949810fc9f1b34739ca67292e72b154a0f5bd3c0902b",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        },
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393",
+          "code": "S-INPUT-BUSINESS",
+          "label": "입력 업무 규칙 검증"
+        }
+      ],
+      "meaning": "최소·최대·바깥 값·자료형·누락·관계의 경계",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:4414b151-6218-54ba-934d-275b1ec54899",
+          "localReference": {
+            "label": "C15/BOOKING_CASES",
+            "file": "content/drafts/info-process-engineer/c15/booking-cases.json",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:927debee-dcd8-56b3-bb74-6e76ec2e654b",
+          "localReference": {
+            "label": "C15/BOOKING_EXAMPLE",
+            "file": "content/drafts/info-process-engineer/c15/booking_example.py",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:ed158359-f070-52ec-be1a-9c09afc03834",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:c3b75498-74ee-5075-9e12-662413bba8aa",
+      "target": {
+        "label": "C15/FC5",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/35/value",
+      "sourceValueSha256": "8e1a554a0c7bea96874ab19e0114f5f155541c57f71e3c92888771a48981094c",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        }
+      ],
+      "meaning": "문서 ID 문법·존재와 대상별 권한",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:570db77b-5a31-5c4a-b806-249927181c97",
+          "localReference": {
+            "label": "C15/B12",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-12"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:f10dbf5a-909a-5ba4-b153-37777c551a12",
+          "localReference": {
+            "label": "C15/B10",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-10"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:23cc2275-97cd-5141-886a-d4fdb02fe239",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:2b6ad4f8-d001-500e-afbc-9e786d137f47",
+      "target": {
+        "label": "C15/FC6",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "review-cards"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/36/value",
+      "sourceValueSha256": "a733e4cd1e63644b1aeabc707779eb8a31ef02cee375a8c79db360e80e735903",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        },
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "순수 함수 코드와 미구현 HTTP 상태 매핑",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:34a96851-31e0-52f8-b676-5fd4770c0338",
+          "localReference": {
+            "label": "C15/B15",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-15"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:a974386c-a87a-597e-83e5-9723c30461d2",
+          "localReference": {
+            "label": "C15/B4",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:2c78a1f9-9bc6-50ed-9263-bf1a2e3c6f60",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:flashcard:30940483-e017-5ca0-b78e-4f9a497d28e7",
+      "target": {
+        "label": "C15/FC7",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "source-card-7"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/37/value",
+      "sourceValueSha256": "5b6c139b3ab05dfe562ceaabe87f55d6a1c9d6cb58e666c0d859cbf6833fda4b",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:ecc3373c-50ab-5e67-aeec-9c6a44fc0cd6",
+          "code": "U-identity-authentication",
+          "label": "식별과 인증의 구분"
+        }
+      ],
+      "meaning": "추가 learner_id 거절과 신뢰된 주체의 별도 전달",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:696c4ad7-ba2e-5301-a2e8-c9ee31b9a409",
+          "localReference": {
+            "label": "C15/B18",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "source-block-18"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e",
+          "localReference": {
+            "label": "C15/B17",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "source-block-17"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:7f90fd97-d9bc-52d3-9fc6-4a444649b40a",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:practice:02fdf17f-991d-5864-831d-599c2c95d8da",
+      "target": {
+        "label": "C15/EX1",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/exercises/0"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/38/value",
+      "sourceValueSha256": "c9718ade8df3495f1ba7a4163edc11e318df4932158cf26fc5896bbffd93d2a9",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        },
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393",
+          "code": "S-INPUT-BUSINESS",
+          "label": "입력 업무 규칙 검증"
+        },
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        }
+      ],
+      "meaning": "날짜·좌석·필드 경계의 판정과 함수 밖 요청 제한",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:4414b151-6218-54ba-934d-275b1ec54899",
+          "localReference": {
+            "label": "C15/BOOKING_CASES",
+            "file": "content/drafts/info-process-engineer/c15/booking-cases.json",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:741be870-b737-5e14-873c-3c7124b82858",
+          "localReference": {
+            "label": "C15/B1",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:7fddce1c-6291-58ea-85a5-edae2bf6e3c0",
+          "localReference": {
+            "label": "C15/B2",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:927debee-dcd8-56b3-bb74-6e76ec2e654b",
+          "localReference": {
+            "label": "C15/BOOKING_EXAMPLE",
+            "file": "content/drafts/info-process-engineer/c15/booking_example.py",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:a974386c-a87a-597e-83e5-9723c30461d2",
+          "localReference": {
+            "label": "C15/B4",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:76725e37-be3d-517a-8525-be58241d1d40",
+          "localReference": {
+            "label": "C15/LO3",
+            "file": "content/drafts/info-process-engineer/c15/module.json",
+            "fragment": "/learningObjectives/2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:793373aa-4424-5513-80e3-72625922a113",
+          "localReference": {
+            "label": "C15/LO1",
+            "file": "content/drafts/info-process-engineer/c15/module.json",
+            "fragment": "/learningObjectives/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:a941444a-2c25-5c97-b016-c8f0ce77a4b5",
+          "localReference": {
+            "label": "C15/LO2",
+            "file": "content/drafts/info-process-engineer/c15/module.json",
+            "fragment": "/learningObjectives/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:db307b66-057b-59b5-b508-06f35d8aa6b9",
+      "collection": "activityConceptAnnotations/annotations",
+      "targetEntityId": "editorial:practice:8ff6cdbc-9b60-51c1-b2a2-3d06350bda97",
+      "target": {
+        "label": "C15/EX2",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/exercises/1"
+      },
+      "sourcePointer": "/activityConceptAnnotations/annotations/-1",
+      "selectedRecordPointer": "/records/39/value",
+      "sourceValueSha256": "2c34c1aed4ee92864a1b21aaa127a652ed294bf7d0379e35d7ae1de0989beb6f",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "code": "S-EVIDENCE-SCOPE",
+          "label": "검증 근거의 범위"
+        }
+      ],
+      "meaning": "문서 ID·의존성 타입·실패 호출·입력 보존과 실행 범위",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:34a96851-31e0-52f8-b676-5fd4770c0338",
+          "localReference": {
+            "label": "C15/B15",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-15"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:570db77b-5a31-5c4a-b806-249927181c97",
+          "localReference": {
+            "label": "C15/B12",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-12"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:f10dbf5a-909a-5ba4-b153-37777c551a12",
+          "localReference": {
+            "label": "C15/B10",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-10"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:f40e5cdc-7cf9-53bb-aa0f-e1fd80c1dbb9",
+          "localReference": {
+            "label": "C15/EXECUTION_RECEIPT",
+            "file": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:fe2e62fc-448e-5c0b-817c-f7f96212204a",
+          "localReference": {
+            "label": "C15/B14",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-14"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:feb42f29-605d-5189-a4f0-a3e80b9af1b4",
+          "localReference": {
+            "label": "C15/B11",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-11"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+          "localReference": {
+            "label": "C15/LO4",
+            "file": "content/drafts/info-process-engineer/c15/module.json",
+            "fragment": "/learningObjectives/3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:76725e37-be3d-517a-8525-be58241d1d40",
+          "localReference": {
+            "label": "C15/LO3",
+            "file": "content/drafts/info-process-engineer/c15/module.json",
+            "fragment": "/learningObjectives/2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:793373aa-4424-5513-80e3-72625922a113",
+          "localReference": {
+            "label": "C15/LO1",
+            "file": "content/drafts/info-process-engineer/c15/module.json",
+            "fragment": "/learningObjectives/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:objective:a941444a-2c25-5c97-b016-c8f0ce77a4b5",
+          "localReference": {
+            "label": "C15/LO2",
+            "file": "content/drafts/info-process-engineer/c15/module.json",
+            "fragment": "/learningObjectives/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:objective-annotation:3b50d8ad-d152-5c17-8268-3297be697091",
+      "collection": "objectiveContentLinks/annotations",
+      "targetEntityId": "editorial:objective:62522ade-7c90-56f7-a453-421b4c68afcf",
+      "target": {
+        "label": "C14/LO1",
+        "file": "content/drafts/info-process-engineer/c14/module.json",
+        "fragment": "/learningObjectives/0"
+      },
+      "sourcePointer": "/objectiveContentLinks/annotations/-1",
+      "selectedRecordPointer": "/records/40/value",
+      "sourceValueSha256": "10f1cdf962e9b1302c471d973d54fb6dc7e30af172af0e139258372037926a81",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "보호 자산·요구·위험과 읽기 경로의 설계 대응",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39",
+          "localReference": {
+            "label": "C14/B2",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+          "localReference": {
+            "label": "C14/B5",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:cac72fae-676c-58d9-ab4f-6e9f34396f18",
+          "localReference": {
+            "label": "C14/B8",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-8"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee",
+          "localReference": {
+            "label": "C14/B1",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:2874e00c-a80f-57ba-86a9-0d4eae39f715",
+          "localReference": {
+            "label": "C14/EX1",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/exercises/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab",
+          "localReference": {
+            "label": "C14/EX2",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/exercises/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:c573f3ea-b3ef-5fd1-9e88-91db6187d182",
+          "localReference": {
+            "label": "C14/Q2",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:d6491aef-82d6-5249-ad15-2b8c44c2b399",
+          "localReference": {
+            "label": "C14/Q1",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:db6a69d1-11ea-5ada-9c19-1551777a23e7",
+          "localReference": {
+            "label": "C14/Q7",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/6"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:objective-annotation:78336749-49e3-542a-835a-051314036de0",
+      "collection": "objectiveContentLinks/annotations",
+      "targetEntityId": "editorial:objective:2c08ef52-539e-556c-95ec-b815b01550de",
+      "target": {
+        "label": "C14/LO2",
+        "file": "content/drafts/info-process-engineer/c14/module.json",
+        "fragment": "/learningObjectives/1"
+      },
+      "sourcePointer": "/objectiveContentLinks/annotations/-1",
+      "selectedRecordPointer": "/records/41/value",
+      "sourceValueSha256": "fcca74186f78eef0c9fb6acd95e6788cc59fc2638559bfe8c5dff2cb5a26043d",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "대안의 이유·가정·사본·정책 지연 등 남은 위험",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+          "localReference": {
+            "label": "C14/B3",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+          "localReference": {
+            "label": "C14/B5",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
+          "localReference": {
+            "label": "C14/B11",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-11"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:2874e00c-a80f-57ba-86a9-0d4eae39f715",
+          "localReference": {
+            "label": "C14/EX1",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/exercises/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab",
+          "localReference": {
+            "label": "C14/EX2",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/exercises/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:a676a2f5-b803-5b19-a21b-ba4225ad4d2d",
+          "localReference": {
+            "label": "C14/Q10",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/9"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:a8b2544e-92bc-5542-bb73-02d43c8be820",
+          "localReference": {
+            "label": "C14/Q3",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:e5b727f8-4bd2-5a6b-a5a1-8b94be765180",
+          "localReference": {
+            "label": "C14/Q4",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/3"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:objective-annotation:857c8df0-a158-5512-b78f-443879237fd4",
+      "collection": "objectiveContentLinks/annotations",
+      "targetEntityId": "editorial:objective:84a1edbe-09c0-521e-9428-678a726d753e",
+      "target": {
+        "label": "C14/LO3",
+        "file": "content/drafts/info-process-engineer/c14/module.json",
+        "fragment": "/learningObjectives/2"
+      },
+      "sourcePointer": "/objectiveContentLinks/annotations/-1",
+      "selectedRecordPointer": "/records/42/value",
+      "sourceValueSha256": "2724cf028a20745724d0539ea28c4b03d221d7712d3da4ff4d8eb9421a0046a1",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        },
+        {
+          "id": "editorial:concept:f49994c0-d275-59eb-8607-4f79a84c6acd",
+          "code": "S-REQUIREMENT-TRACE",
+          "label": "요구 추적"
+        }
+      ],
+      "meaning": "새 공유 경로와 기존 요구·우회 가능성의 재검토",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+          "localReference": {
+            "label": "C14/B3",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+          "localReference": {
+            "label": "C14/B5",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7",
+          "localReference": {
+            "label": "C14/B6",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee",
+          "localReference": {
+            "label": "C14/B1",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:e2d518d9-3483-53fa-a4c1-da27437652b0",
+          "localReference": {
+            "label": "C14/B4",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:2874e00c-a80f-57ba-86a9-0d4eae39f715",
+          "localReference": {
+            "label": "C14/EX1",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/exercises/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab",
+          "localReference": {
+            "label": "C14/EX2",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/exercises/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:7d73e5d3-b29d-523a-9ca5-00d3a355410d",
+          "localReference": {
+            "label": "C14/Q6",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/5"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:objective-annotation:bd88dff6-2418-5927-a1a5-60517d8546b4",
+      "collection": "objectiveContentLinks/annotations",
+      "targetEntityId": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+      "target": {
+        "label": "C14/LO4",
+        "file": "content/drafts/info-process-engineer/c14/module.json",
+        "fragment": "/learningObjectives/3"
+      },
+      "sourcePointer": "/objectiveContentLinks/annotations/-1",
+      "selectedRecordPointer": "/records/43/value",
+      "sourceValueSha256": "8da249d374296be9f5e3585462f0f42281a00d826b9b57eb417b052f397ca044",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        },
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "입력·주체·인가·본문 조회의 실패 중단과 검사 범위",
+      "historicalReferenceBlockIds": [
+        "editorial:block:93cd7e41-d5e0-53de-a199-02ac78d47746",
+        "editorial:block:68a9e794-1ef6-5caf-9e11-619c536f88c6"
+      ],
+      "references": [
+        {
+          "entityId": "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b",
+          "localReference": {
+            "label": "C14/B14",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "source-block-14"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
+          "localReference": {
+            "label": "C14/B11",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-11"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:529bd4a3-f30c-5f23-b426-feca29eb2963",
+          "localReference": {
+            "label": "C14/B12",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-12"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+          "localReference": {
+            "label": "C14/B13",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "source-block-13"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:68a9e794-1ef6-5caf-9e11-619c536f88c6",
+          "localReference": {
+            "label": "shared/source",
+            "file": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+            "fragment": "/entities/17"
+          },
+          "scope": "EXISTING_SHARED_CASE_REFERENCE_NOT_NEW_MODULE_ASSET"
+        },
+        {
+          "entityId": "editorial:block:7642c932-bd9f-51e5-b133-1c78d7d8855a",
+          "localReference": {
+            "label": "C14/B9",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-9"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf",
+          "localReference": {
+            "label": "C14/B10",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-10"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:93cd7e41-d5e0-53de-a199-02ac78d47746",
+          "localReference": {
+            "label": "C15/FLOW_SCENARIOS",
+            "file": "content/drafts/info-process-engineer/c15/flow-scenarios.json",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:cac72fae-676c-58d9-ab4f-6e9f34396f18",
+          "localReference": {
+            "label": "C14/B8",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-8"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:fbab3e9d-dd41-575f-a979-16cf0912780d",
+          "localReference": {
+            "label": "C14/B7",
+            "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+            "fragment": "block-7"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:29fd1c2d-d4bc-5547-8478-adf2df5c0a3b",
+          "localReference": {
+            "label": "shared/source",
+            "file": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+            "fragment": "/entities/30"
+          },
+          "scope": "EXISTING_SHARED_CASE_REFERENCE_NOT_NEW_MODULE_ASSET"
+        },
+        {
+          "entityId": "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab",
+          "localReference": {
+            "label": "C14/EX2",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/exercises/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:01ef367e-34a4-5fc0-918c-9c4f508c0997",
+          "localReference": {
+            "label": "C14/Q8",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/7"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c",
+          "localReference": {
+            "label": "C14/Q11",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/10"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:a676a2f5-b803-5b19-a21b-ba4225ad4d2d",
+          "localReference": {
+            "label": "C14/Q10",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/9"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:db6a69d1-11ea-5ada-9c19-1551777a23e7",
+          "localReference": {
+            "label": "C14/Q7",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:f5d8134d-b4ed-56a6-bf86-0f3e6321a879",
+          "localReference": {
+            "label": "C14/Q9",
+            "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+            "fragment": "/questions/8"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:objective-annotation:913632d8-997e-5761-9dff-3ca5433e4d89",
+      "collection": "objectiveContentLinks/annotations",
+      "targetEntityId": "editorial:objective:793373aa-4424-5513-80e3-72625922a113",
+      "target": {
+        "label": "C15/LO1",
+        "file": "content/drafts/info-process-engineer/c15/module.json",
+        "fragment": "/learningObjectives/0"
+      },
+      "sourcePointer": "/objectiveContentLinks/annotations/-1",
+      "selectedRecordPointer": "/records/44/value",
+      "sourceValueSha256": "b37850f01c23ba108078aba6408f6dd04bc91d3b34fe329d038e197a58d8bef3",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        },
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393",
+          "code": "S-INPUT-BUSINESS",
+          "label": "입력 업무 규칙 검증"
+        }
+      ],
+      "meaning": "허용 자료형·형식과 날짜·좌석의 업무 관계",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:6a2c4fe9-4a85-56ed-b1dc-fb10319c8088",
+          "localReference": {
+            "label": "C15/B3",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:741be870-b737-5e14-873c-3c7124b82858",
+          "localReference": {
+            "label": "C15/B1",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:7fddce1c-6291-58ea-85a5-edae2bf6e3c0",
+          "localReference": {
+            "label": "C15/B2",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:927debee-dcd8-56b3-bb74-6e76ec2e654b",
+          "localReference": {
+            "label": "C15/BOOKING_EXAMPLE",
+            "file": "content/drafts/info-process-engineer/c15/booking_example.py",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:02fdf17f-991d-5864-831d-599c2c95d8da",
+          "localReference": {
+            "label": "C15/EX1",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/exercises/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:8ff6cdbc-9b60-51c1-b2a2-3d06350bda97",
+          "localReference": {
+            "label": "C15/EX2",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/exercises/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:2c338203-7ca3-539f-965b-3869afe49c9d",
+          "localReference": {
+            "label": "C15/Q4",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:4f497f80-dbb5-55f8-b858-4a71a24ae9ba",
+          "localReference": {
+            "label": "C15/Q1",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:50eee7b8-8bbd-5dda-ae02-c4fff95b0f64",
+          "localReference": {
+            "label": "C15/Q3",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:6bccc15e-0583-5a23-9514-ee6957174dbe",
+          "localReference": {
+            "label": "C15/Q7",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:c8ccd836-7db4-5432-afb2-18d0bd73e239",
+          "localReference": {
+            "label": "C15/Q2",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:objective-annotation:5a61a762-e099-5ccf-b4bd-841398b3b04c",
+      "collection": "objectiveContentLinks/annotations",
+      "targetEntityId": "editorial:objective:a941444a-2c25-5c97-b016-c8f0ce77a4b5",
+      "target": {
+        "label": "C15/LO2",
+        "file": "content/drafts/info-process-engineer/c15/module.json",
+        "fragment": "/learningObjectives/1"
+      },
+      "sourcePointer": "/objectiveContentLinks/annotations/-1",
+      "selectedRecordPointer": "/records/45/value",
+      "sourceValueSha256": "97009b970a443cd7fc7df3216864a0f225efc38ce7a40530cb73b9040e495108",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        },
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393",
+          "code": "S-INPUT-BUSINESS",
+          "label": "입력 업무 규칙 검증"
+        }
+      ],
+      "meaning": "누락·NULL·자료형·좌석·날짜 경계를 예상과 대조",
+      "historicalReferenceBlockIds": [
+        "editorial:block:462583e3-7ca5-53f7-82b6-8c350d18e2b7"
+      ],
+      "references": [
+        {
+          "entityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+          "localReference": {
+            "label": "C15/B5",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-5"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:4414b151-6218-54ba-934d-275b1ec54899",
+          "localReference": {
+            "label": "C15/BOOKING_CASES",
+            "file": "content/drafts/info-process-engineer/c15/booking-cases.json",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:462583e3-7ca5-53f7-82b6-8c350d18e2b7",
+          "localReference": {
+            "label": "C15/B8",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-8"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:6a2c4fe9-4a85-56ed-b1dc-fb10319c8088",
+          "localReference": {
+            "label": "C15/B3",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-3"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:7fddce1c-6291-58ea-85a5-edae2bf6e3c0",
+          "localReference": {
+            "label": "C15/B2",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-2"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:927debee-dcd8-56b3-bb74-6e76ec2e654b",
+          "localReference": {
+            "label": "C15/BOOKING_EXAMPLE",
+            "file": "content/drafts/info-process-engineer/c15/booking_example.py",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:02fdf17f-991d-5864-831d-599c2c95d8da",
+          "localReference": {
+            "label": "C15/EX1",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/exercises/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:8ff6cdbc-9b60-51c1-b2a2-3d06350bda97",
+          "localReference": {
+            "label": "C15/EX2",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/exercises/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:fef95a18-f044-5d9b-acab-355cbddfc39d",
+          "localReference": {
+            "label": "C15/Q10",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/9"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:objective-annotation:970dc52e-1fb1-5717-bb1c-ea67de4f17af",
+      "collection": "objectiveContentLinks/annotations",
+      "targetEntityId": "editorial:objective:76725e37-be3d-517a-8525-be58241d1d40",
+      "target": {
+        "label": "C15/LO3",
+        "file": "content/drafts/info-process-engineer/c15/module.json",
+        "fragment": "/learningObjectives/2"
+      },
+      "sourcePointer": "/objectiveContentLinks/annotations/-1",
+      "selectedRecordPointer": "/records/46/value",
+      "sourceValueSha256": "d32ced458d1b5020c444c02bf95a3faafafa18e90969625b61cbbe133be51c96",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "입력 검증과 인가·질의·출력·요청 전체 방어의 구분",
+      "historicalReferenceBlockIds": [],
+      "references": [
+        {
+          "entityId": "editorial:block:19617f68-dc95-5dad-894a-cd101e39f037",
+          "localReference": {
+            "label": "C15/B6",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:570db77b-5a31-5c4a-b806-249927181c97",
+          "localReference": {
+            "label": "C15/B12",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-12"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:a974386c-a87a-597e-83e5-9723c30461d2",
+          "localReference": {
+            "label": "C15/B4",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-4"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:02fdf17f-991d-5864-831d-599c2c95d8da",
+          "localReference": {
+            "label": "C15/EX1",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/exercises/0"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:8ff6cdbc-9b60-51c1-b2a2-3d06350bda97",
+          "localReference": {
+            "label": "C15/EX2",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/exercises/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:62731fd5-1c71-55ac-87b0-772ce46890af",
+          "localReference": {
+            "label": "C15/Q8",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/7"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:67057064-a24e-5d14-a9fa-d3daa614223d",
+          "localReference": {
+            "label": "C15/Q5",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/4"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:objective-annotation:a83c2360-ed6a-5b8d-8da1-ae18fb64716a",
+      "collection": "objectiveContentLinks/annotations",
+      "targetEntityId": "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+      "target": {
+        "label": "C15/LO4",
+        "file": "content/drafts/info-process-engineer/c15/module.json",
+        "fragment": "/learningObjectives/3"
+      },
+      "sourcePointer": "/objectiveContentLinks/annotations/-1",
+      "selectedRecordPointer": "/records/47/value",
+      "sourceValueSha256": "575ddc3e8ecadf1d451d6cb0940650eda6698da8303c16fc01ffe0ec0c2965cf",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+          "code": "S-INPUT-SYNTAX",
+          "label": "입력 구문 검증"
+        },
+        {
+          "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+          "code": "S-OBJECT-AUTHORIZATION",
+          "label": "대상별 인가"
+        }
+      ],
+      "meaning": "문서 ID·추가 필드·실패 호출과 신뢰된 주체의 별도 경계",
+      "historicalReferenceBlockIds": [
+        "editorial:block:93cd7e41-d5e0-53de-a199-02ac78d47746"
+      ],
+      "references": [
+        {
+          "entityId": "editorial:block:34a96851-31e0-52f8-b676-5fd4770c0338",
+          "localReference": {
+            "label": "C15/B15",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-15"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:570db77b-5a31-5c4a-b806-249927181c97",
+          "localReference": {
+            "label": "C15/B12",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-12"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:696c4ad7-ba2e-5301-a2e8-c9ee31b9a409",
+          "localReference": {
+            "label": "C15/B18",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "source-block-18"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e",
+          "localReference": {
+            "label": "C15/B17",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "source-block-17"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:93cd7e41-d5e0-53de-a199-02ac78d47746",
+          "localReference": {
+            "label": "C15/FLOW_SCENARIOS",
+            "file": "content/drafts/info-process-engineer/c15/flow-scenarios.json",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:f10dbf5a-909a-5ba4-b153-37777c551a12",
+          "localReference": {
+            "label": "C15/B10",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-10"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:f40e5cdc-7cf9-53bb-aa0f-e1fd80c1dbb9",
+          "localReference": {
+            "label": "C15/EXECUTION_RECEIPT",
+            "file": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+            "fragment": ""
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:fe2e62fc-448e-5c0b-817c-f7f96212204a",
+          "localReference": {
+            "label": "C15/B14",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-14"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:block:feb42f29-605d-5189-a4f0-a3e80b9af1b4",
+          "localReference": {
+            "label": "C15/B11",
+            "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+            "fragment": "block-11"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:practice:29fd1c2d-d4bc-5547-8478-adf2df5c0a3b",
+          "localReference": {
+            "label": "shared/source",
+            "file": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+            "fragment": "/entities/30"
+          },
+          "scope": "EXISTING_SHARED_CASE_REFERENCE_NOT_NEW_MODULE_ASSET"
+        },
+        {
+          "entityId": "editorial:practice:8ff6cdbc-9b60-51c1-b2a2-3d06350bda97",
+          "localReference": {
+            "label": "C15/EX2",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/exercises/1"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:076b2896-6d2a-5d96-817d-3f52c8c00e46",
+          "localReference": {
+            "label": "C15/Q9",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/8"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:62731fd5-1c71-55ac-87b0-772ce46890af",
+          "localReference": {
+            "label": "C15/Q8",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/7"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:6bccc15e-0583-5a23-9514-ee6957174dbe",
+          "localReference": {
+            "label": "C15/Q7",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/6"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:a8934811-5e5a-5f41-abbb-219db2fa07b9",
+          "localReference": {
+            "label": "C15/Q11",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/10"
+          },
+          "scope": "REGISTERED_TARGET"
+        },
+        {
+          "entityId": "editorial:question:fef95a18-f044-5d9b-acab-355cbddfc39d",
+          "localReference": {
+            "label": "C15/Q10",
+            "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+            "fragment": "/questions/9"
+          },
+          "scope": "REGISTERED_TARGET"
+        }
+      ],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee",
+      "target": {
+        "label": "C14/B1",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-1"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/88",
+      "selectedRecordPointer": "/records/48/value",
+      "sourceValueSha256": "ab846fa8c5f9d8ec0a94bde65311057bdcf5a6bf628bb7197b2146ebf2b47ddb",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39",
+      "target": {
+        "label": "C14/B2",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-2"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/89",
+      "selectedRecordPointer": "/records/49/value",
+      "sourceValueSha256": "6167e38f59148f68f3a2bb438d5de12405e9392d1c7ebff72156363d09a3611a",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:3935168b-9d87-5192-a4f7-289de713406c",
+      "target": {
+        "label": "C14/B3",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-3"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/90",
+      "selectedRecordPointer": "/records/50/value",
+      "sourceValueSha256": "5ab43bc181846b68d588625a6a3b9b46fa7f265d96548ddb568cee92ef691d97",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:e2d518d9-3483-53fa-a4c1-da27437652b0",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:e2d518d9-3483-53fa-a4c1-da27437652b0",
+      "target": {
+        "label": "C14/B4",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-4"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/91",
+      "selectedRecordPointer": "/records/51/value",
+      "sourceValueSha256": "a1756e87d11e6fca4891d4544973de3972ac242cb2d2acea72d5469e3837a2d0",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:48d7352e-53de-5cae-bbd9-c512f42ef4e4",
+      "target": {
+        "label": "C14/B5",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-5"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/92",
+      "selectedRecordPointer": "/records/52/value",
+      "sourceValueSha256": "2940c07d4daf1bbdc06b0b9b389069003e4c4e6a380b35a746d20f966d602893",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:a748d55a-a187-5688-a5ff-3f1c9a3999b7",
+      "target": {
+        "label": "C14/B6",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-6"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/93",
+      "selectedRecordPointer": "/records/53/value",
+      "sourceValueSha256": "7fc0aeccf42c71ac277d8d0ec9c0769cecf01607efcb905dad5cbb29d4b21c37",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:741be870-b737-5e14-873c-3c7124b82858",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:741be870-b737-5e14-873c-3c7124b82858",
+      "target": {
+        "label": "C15/B1",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-1"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/94",
+      "selectedRecordPointer": "/records/54/value",
+      "sourceValueSha256": "c66d0c619b1e16f2999101cb8770896839ef00e49a498e2229c9548d48543abf",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:7fddce1c-6291-58ea-85a5-edae2bf6e3c0",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:7fddce1c-6291-58ea-85a5-edae2bf6e3c0",
+      "target": {
+        "label": "C15/B2",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-2"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/95",
+      "selectedRecordPointer": "/records/55/value",
+      "sourceValueSha256": "8e4a371d00fc981bb183afd8ed3df9af71b757c03c4d91cc3326f5b236919900",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:6a2c4fe9-4a85-56ed-b1dc-fb10319c8088",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:6a2c4fe9-4a85-56ed-b1dc-fb10319c8088",
+      "target": {
+        "label": "C15/B3",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-3"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/96",
+      "selectedRecordPointer": "/records/56/value",
+      "sourceValueSha256": "bedfd47c237aec0ba29687ea5a2b64ca3bb3debe3db6fbe70b9ce2bc97e04e4a",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:a974386c-a87a-597e-83e5-9723c30461d2",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:a974386c-a87a-597e-83e5-9723c30461d2",
+      "target": {
+        "label": "C15/B4",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-4"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/97",
+      "selectedRecordPointer": "/records/57/value",
+      "sourceValueSha256": "da4bec539909168226f2e8c0a8789fa1e34031e3d774188ec45115483ee36bd3",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:01483985-1ebf-5819-9c7b-19f8dcd111a8",
+      "target": {
+        "label": "C15/B5",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-5"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/98",
+      "selectedRecordPointer": "/records/58/value",
+      "sourceValueSha256": "d7349ef754be808309a0c491e4ad622a16e4e9caebe1f5a6c589ed0d5124a589",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:19617f68-dc95-5dad-894a-cd101e39f037",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:19617f68-dc95-5dad-894a-cd101e39f037",
+      "target": {
+        "label": "C15/B6",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-6"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/99",
+      "selectedRecordPointer": "/records/59/value",
+      "sourceValueSha256": "cd3f652a2b8ed87735ece79542a30f0bfb5e86f1197ac2f66d58eec862464605",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:927debee-dcd8-56b3-bb74-6e76ec2e654b",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:927debee-dcd8-56b3-bb74-6e76ec2e654b",
+      "target": {
+        "label": "C15/BOOKING_EXAMPLE",
+        "file": "content/drafts/info-process-engineer/c15/booking_example.py",
+        "fragment": ""
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/100",
+      "selectedRecordPointer": "/records/60/value",
+      "sourceValueSha256": "47a238e6f21988fa23e926ab9324c4cb4ad7bded866096463f2d1e037ded0bce",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "ILLUSTRATIVE_CODE_NOT_EXECUTION_PROOF",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:462583e3-7ca5-53f7-82b6-8c350d18e2b7",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:462583e3-7ca5-53f7-82b6-8c350d18e2b7",
+      "target": {
+        "label": "C15/B8",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-8"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/101",
+      "selectedRecordPointer": "/records/61/value",
+      "sourceValueSha256": "eba639db148a19707291dd6de037e95bd04b9ae0a417205c38e73f61a9bba56c",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "HISTORICAL_REFERENCE_RECORD",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:4414b151-6218-54ba-934d-275b1ec54899",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:4414b151-6218-54ba-934d-275b1ec54899",
+      "target": {
+        "label": "C15/BOOKING_CASES",
+        "file": "content/drafts/info-process-engineer/c15/booking-cases.json",
+        "fragment": ""
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/102",
+      "selectedRecordPointer": "/records/62/value",
+      "sourceValueSha256": "f14e78afb2e7ae7e121b46653905251ce934826375b3d9c042f946eea284e1c1",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "SCENARIO_INPUT",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:fbab3e9d-dd41-575f-a979-16cf0912780d",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:fbab3e9d-dd41-575f-a979-16cf0912780d",
+      "target": {
+        "label": "C14/B7",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-7"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/186",
+      "selectedRecordPointer": "/records/63/value",
+      "sourceValueSha256": "a2e749b2faafacb85b4f96c330b0faf345599bfec220e2e595c41a95cf35b303",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:cac72fae-676c-58d9-ab4f-6e9f34396f18",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:cac72fae-676c-58d9-ab4f-6e9f34396f18",
+      "target": {
+        "label": "C14/B8",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-8"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/187",
+      "selectedRecordPointer": "/records/64/value",
+      "sourceValueSha256": "efd85abef09579a2122bc0729a2d77ac1a64c67f83e91cdb78ab4201b6ad1034",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:7642c932-bd9f-51e5-b133-1c78d7d8855a",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:7642c932-bd9f-51e5-b133-1c78d7d8855a",
+      "target": {
+        "label": "C14/B9",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-9"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/188",
+      "selectedRecordPointer": "/records/65/value",
+      "sourceValueSha256": "e5a4cdef6f04ed6671d5be92c0cb2930711e77351fddb7ddc5711c08c51ac2a8",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:8c73bba7-2608-5407-b2e5-d074ff1e89cf",
+      "target": {
+        "label": "C14/B10",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-10"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/189",
+      "selectedRecordPointer": "/records/66/value",
+      "sourceValueSha256": "0f1ef8365a33c51da71b258d4eec6326f71042e82997daa73a05088627b4a633",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:4a37b2e6-1628-5534-9f06-025acd2abee9",
+      "target": {
+        "label": "C14/B11",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-11"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/190",
+      "selectedRecordPointer": "/records/67/value",
+      "sourceValueSha256": "670bb859a3dcc1934a7bfb7385c75b6af5e18a9728b08d21887dbd785e5d7d3c",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:529bd4a3-f30c-5f23-b426-feca29eb2963",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:529bd4a3-f30c-5f23-b426-feca29eb2963",
+      "target": {
+        "label": "C14/B12",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "block-12"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/191",
+      "selectedRecordPointer": "/records/68/value",
+      "sourceValueSha256": "8a4a3d21df6fe66ef74cc8b3ba6a1d67accbfe191ded174e0eca673b46717265",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:f10dbf5a-909a-5ba4-b153-37777c551a12",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:f10dbf5a-909a-5ba4-b153-37777c551a12",
+      "target": {
+        "label": "C15/B10",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-10"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/192",
+      "selectedRecordPointer": "/records/69/value",
+      "sourceValueSha256": "a9909b642d357d65af3fbbad8d0aafb533a4f9d545e40c57b06d56b48e0b0a5b",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:feb42f29-605d-5189-a4f0-a3e80b9af1b4",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:feb42f29-605d-5189-a4f0-a3e80b9af1b4",
+      "target": {
+        "label": "C15/B11",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-11"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/193",
+      "selectedRecordPointer": "/records/70/value",
+      "sourceValueSha256": "5cdf7eba9eb685226fe5cee408ab8a52c6b394bb96bb91460a245dd96a47d469",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:570db77b-5a31-5c4a-b806-249927181c97",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:570db77b-5a31-5c4a-b806-249927181c97",
+      "target": {
+        "label": "C15/B12",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-12"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/194",
+      "selectedRecordPointer": "/records/71/value",
+      "sourceValueSha256": "ec6db4782f4c45ac1a5f635ff14b59d72bf8f4569454316da0848ecb611f1118",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:f40e5cdc-7cf9-53bb-aa0f-e1fd80c1dbb9",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:f40e5cdc-7cf9-53bb-aa0f-e1fd80c1dbb9",
+      "target": {
+        "label": "C15/EXECUTION_RECEIPT",
+        "file": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+        "fragment": ""
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/195",
+      "selectedRecordPointer": "/records/72/value",
+      "sourceValueSha256": "a73abee39b1f1166f63cc8030174afcbaca19f02aba61a973e577d202044a903",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "ILLUSTRATIVE_CODE_NOT_EXECUTION_PROOF",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:fe2e62fc-448e-5c0b-817c-f7f96212204a",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:fe2e62fc-448e-5c0b-817c-f7f96212204a",
+      "target": {
+        "label": "C15/B14",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-14"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/196",
+      "selectedRecordPointer": "/records/73/value",
+      "sourceValueSha256": "9290dd6d2e8f0c6aa58971d571d1a069858d22c5ac9ac0116984358af2bceb01",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:34a96851-31e0-52f8-b676-5fd4770c0338",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:34a96851-31e0-52f8-b676-5fd4770c0338",
+      "target": {
+        "label": "C15/B15",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "block-15"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/197",
+      "selectedRecordPointer": "/records/74/value",
+      "sourceValueSha256": "f9415b9cf5087e99dbd78ecd5be127503ba1d61f862d49cc7446c4575b8c6414",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:93cd7e41-d5e0-53de-a199-02ac78d47746",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:93cd7e41-d5e0-53de-a199-02ac78d47746",
+      "target": {
+        "label": "C15/FLOW_SCENARIOS",
+        "file": "content/drafts/info-process-engineer/c15/flow-scenarios.json",
+        "fragment": ""
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/198",
+      "selectedRecordPointer": "/records/75/value",
+      "sourceValueSha256": "0b206122ccc2cc9016f23856a36976d6fd0eaf190067606727a7fb8a147d4b86",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "HISTORICAL_REFERENCE_RECORD",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e",
+      "target": {
+        "label": "C15/B17",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "source-block-17"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/256",
+      "selectedRecordPointer": "/records/76/value",
+      "sourceValueSha256": "c270c5b6b8ced773b6bea008d008da029bf01215e4f5d4ac46e0f6cdbb427c40",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:696c4ad7-ba2e-5301-a2e8-c9ee31b9a409",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:696c4ad7-ba2e-5301-a2e8-c9ee31b9a409",
+      "target": {
+        "label": "C15/B18",
+        "file": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+        "fragment": "source-block-18"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/257",
+      "selectedRecordPointer": "/records/77/value",
+      "sourceValueSha256": "f24453612d76c9890c294b00106aea716e97ed9a983ddbb6ed7375fe4aced89b",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+          "code": "C15",
+          "label": "입력값 검증"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+      "target": {
+        "label": "C14/B13",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "source-block-13"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/258",
+      "selectedRecordPointer": "/records/78/value",
+      "sourceValueSha256": "b1d59782b14f9155ae7d113736963989290b650f03996d7f9dce0fc1397da464",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXPLANATION",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "annotationId": "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b",
+      "collection": "objectiveContentLinks/contentBlockIndex",
+      "targetEntityId": "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b",
+      "target": {
+        "label": "C14/B14",
+        "file": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+        "fragment": "source-block-14"
+      },
+      "sourcePointer": "/objectiveContentLinks/contentBlockIndex/259",
+      "selectedRecordPointer": "/records/79/value",
+      "sourceValueSha256": "6434a23bd638774c0364b64305b4f476ce7be0ce51dff15c3e419138632a1dd9",
+      "boundaryOnly": false,
+      "editorialConcepts": [
+        {
+          "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+          "code": "C14",
+          "label": "소프트웨어 보안 설계"
+        }
+      ],
+      "meaning": "EXAMPLE_OR_COMPARISON_TABLE",
+      "historicalReferenceBlockIds": [],
+      "references": [],
+      "humanReview": {
+        "decision": null,
+        "reviewer": null,
+        "evidence": null,
+        "reviewedOn": null
+      },
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    }
+  ],
+  "externalReferences": [
+    {
+      "entityId": "editorial:question:77c4dabd-6f0b-5900-a409-80a36bfd5eb4",
+      "kind": "Question",
+      "sourcePointer": "/entities/434",
+      "semanticSha256": "e49a1c4caead72b1380f90a2adddd04c2725dcba11c7f06d1d8d0e091e4828a5",
+      "meaning": "SOURCE_REFERENCE_ONLY_NO_NEW_TARGET_MODULE_DEFINITION",
+      "repositoryResolution": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+    },
+    {
+      "entityId": "editorial:question:29a235be-46e3-5a62-abaf-002a346f6464",
+      "kind": "Question",
+      "sourcePointer": "/entities/457",
+      "semanticSha256": "4026eaccbf7a201d550d2366d70e931525c0f837d1714a6a021da0812fa164d8",
+      "meaning": "SOURCE_REFERENCE_ONLY_NO_NEW_TARGET_MODULE_DEFINITION",
+      "repositoryResolution": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+    },
+    {
+      "entityId": "editorial:question:a2f99176-839d-5685-9771-faa0766ae1b8",
+      "kind": "Question",
+      "sourcePointer": "/entities/475",
+      "semanticSha256": "4295a85bc8e2ad2f11d9c275a058eb3188857992cab2e3ff581a93450e8480aa",
+      "meaning": "SOURCE_REFERENCE_ONLY_NO_NEW_TARGET_MODULE_DEFINITION",
+      "repositoryResolution": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+    },
+    {
+      "entityId": "editorial:question:090c207e-a546-56d6-b6f6-a4645a36fa0f",
+      "kind": "Question",
+      "sourcePointer": "/entities/625",
+      "semanticSha256": "5434d7c3603d39974f0eecbd4b1087a62f5cac1c1d1faa4e8447cb8065528069",
+      "meaning": "SOURCE_REFERENCE_ONLY_NO_NEW_TARGET_MODULE_DEFINITION",
+      "repositoryResolution": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+    },
+    {
+      "entityId": "editorial:question:ddb6e3d8-672b-5c81-9d42-479cd0745224",
+      "kind": "Question",
+      "sourcePointer": "/entities/724",
+      "semanticSha256": "fd900348f95467cae7c4d7a6edd59f98f4bb51364b171d38e054ebfa7644f4a9",
+      "meaning": "SOURCE_REFERENCE_ONLY_NO_NEW_TARGET_MODULE_DEFINITION",
+      "repositoryResolution": "SOURCE_ONLY_NOT_DEFINED_IN_C14_C15"
+    },
+    {
+      "entityId": "editorial:block:68a9e794-1ef6-5caf-9e11-619c536f88c6",
+      "kind": "ContentBlock",
+      "sourcePointer": "/entities/815",
+      "semanticSha256": "b81de5233a01df8c9fe7905057dd7e6f6b9d611b15fb6dd7f4e8ef17b5117139",
+      "meaning": "SOURCE_REFERENCE_ONLY_NO_NEW_TARGET_MODULE_DEFINITION",
+      "repositoryResolution": "EXISTING_SHARED_CASE_REFERENCE_NOT_NEW_MODULE_ASSET",
+      "localReference": {
+        "label": "shared/source",
+        "file": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+        "fragment": "/entities/17"
+      }
+    },
+    {
+      "entityId": "editorial:question:9834717a-a762-5f72-8556-8de84531523b",
+      "kind": "Question",
+      "sourcePointer": "/entities/826",
+      "semanticSha256": "220c358e9c90a73af1b792f14f41598a146a6e6055886b16e4e5d1235cb48af6",
+      "meaning": "SOURCE_REFERENCE_ONLY_NO_NEW_TARGET_MODULE_DEFINITION",
+      "repositoryResolution": "EXISTING_SHARED_CASE_REFERENCE_NOT_NEW_MODULE_ASSET",
+      "localReference": {
+        "label": "shared/source",
+        "file": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+        "fragment": "/entities/28"
+      }
+    },
+    {
+      "entityId": "editorial:practice:29fd1c2d-d4bc-5547-8478-adf2df5c0a3b",
+      "kind": "PracticalExercise",
+      "sourcePointer": "/entities/828",
+      "semanticSha256": "024ef9ff3a3837e625ddb5d9575dad03c41a75ad3ee880658aa84259dce34c02",
+      "meaning": "SOURCE_REFERENCE_ONLY_NO_NEW_TARGET_MODULE_DEFINITION",
+      "repositoryResolution": "EXISTING_SHARED_CASE_REFERENCE_NOT_NEW_MODULE_ASSET",
+      "localReference": {
+        "label": "shared/source",
+        "file": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+        "fragment": "/entities/30"
+      }
+    }
+  ],
+  "sourceExecutionNotes": [
+    {
+      "annotationId": "editorial:activity-annotation:ff6f4722-3916-5045-9648-b13e48a18cb7",
+      "target": {
+        "label": "C14/EX2",
+        "file": "content/drafts/info-process-engineer/c14/practice.ko.json",
+        "fragment": "/exercises/1"
+      },
+      "sourceExecutionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "reviewState": "HOLD",
+      "note": "원문의 공통 상태 문자열이 자료구조 기록을 가리킨다. 이 실습의 연결 근거와 범위로 구분하며 실행 완료로 사용하지 않는다.",
+      "currentRuntimeExecution": false
+    },
+    {
+      "annotationId": "editorial:activity-annotation:db307b66-057b-59b5-b508-06f35d8aa6b9",
+      "target": {
+        "label": "C15/EX2",
+        "file": "content/drafts/info-process-engineer/c15/practice.ko.json",
+        "fragment": "/exercises/1"
+      },
+      "sourceExecutionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "reviewState": "HOLD",
+      "note": "원문의 공통 상태 문자열이 자료구조 기록을 가리킨다. 이 실습의 연결 근거와 범위로 구분하며 실행 완료로 사용하지 않는다.",
+      "currentRuntimeExecution": false
+    }
+  ],
+  "existingModuleReviewWarnings": [
+    {
+      "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+      "file": "content/drafts/info-process-engineer/c02/practice.ko.json",
+      "at": "Q1"
+    },
+    {
+      "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+      "file": "content/drafts/info-process-engineer/c02/practice.ko.json",
+      "at": "Q3"
+    },
+    {
+      "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+      "file": "content/drafts/info-process-engineer/c02/practice.ko.json",
+      "at": "Q5"
+    },
+    {
+      "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+      "file": "content/drafts/info-process-engineer/c02/practice.ko.json",
+      "at": "Q6"
+    },
+    {
+      "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+      "file": "content/drafts/info-process-engineer/c03/practice.ko.json",
+      "at": "Q1"
+    },
+    {
+      "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+      "file": "content/drafts/info-process-engineer/c03/practice.ko.json",
+      "at": "Q2"
+    },
+    {
+      "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+      "file": "content/drafts/info-process-engineer/c03/practice.ko.json",
+      "at": "Q3"
+    },
+    {
+      "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+      "file": "content/drafts/info-process-engineer/c03/practice.ko.json",
+      "at": "Q5"
+    },
+    {
+      "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+      "file": "content/drafts/info-process-engineer/c03/practice.ko.json",
+      "at": "Q6"
+    }
+  ],
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "officialMappingApproval": "HOLD",
+  "canonicalOntologyApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "canonicalWrites": 0,
+  "officialMappingPromotions": 0,
+  "learnerEvidenceWrites": 0,
+  "learnerDiagnosisPerformed": false,
+  "learnerCompletionObserved": false,
+  "newRuntimeExecutions": 0
+}
