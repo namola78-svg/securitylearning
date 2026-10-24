@@ -151,3 +151,8 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 
 
 이번 C14/C15 원고는 동시 제출된 PR72의 파일을 그대로 재사용했다. [PR72 원래 검토 기록](SECURITY_SOURCE_SYNC_REVIEW.md)·[현재 통합 기록](CONTENT_SYNC_INTEGRATION_REVIEW.md)을 구분한다. PR71/72 원본 브랜치는 수정하지 않았으며 통합 후보는 별도 Draft다.
+
+
+## 공통 편집 검증·포인터 정정 통합 — 2026-10-25
+
+[정정 전후 결과와 재현 안내](validation/C14_C15_INTEGRATION_20261025.md). PR73 통합 입력에 PR70의 공통 검증·포인터 정정을 재사용했다. 등록17모듈·819자산 편집 검사 PASS, 목표 표현 차이9건 검토 HOLD, Python107개 PASS다. C12/C13/C14/C15와 공유 사례의 바이트를 보존하며 정식 schema 엔진·제품 실행은 NOT_RUN이다. 모든 권리·전문가·매핑·공개 HOLD를 유지한다.

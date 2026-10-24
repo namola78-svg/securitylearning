@@ -1,0 +1,530 @@
+"""Read-only editorial checks. No network, example execution or approval writes.
+
+Uses the existing structural schema subset checker; this is not a claim of
+full JSON Schema 2020-12 engine conformance or an approved runtime DTO.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from integration_contract_validation import _schema_errors
+
+ROOT = Path(__file__).resolve().parents[1]
+VALIDATION = ROOT / "content" / "validation"
+PIN = "014315756832f43234e0d24351c703edc502cb4a"
+BUNDLE_PATH = "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json"
+REVIEW_PATH = "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json"
+BUNDLE_BLOB = "39991e71476f53247f6335194806c80c72c50789"
+CATALOG_SHA256 = "f3176948554a07dd5323f19a6444e3532541aa953d5a9842aaf2d4c9d0e8f6a9"
+
+
+def semantic_hash(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                     separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def pointer(value, ref):
+    """RFC 6901, including strict array indices (never Python negative indices)."""
+    if not isinstance(ref, str) or (ref and not ref.startswith("/")):
+        raise ValueError("invalid JSON pointer")
+    if not ref:
+        return value
+    for raw in ref[1:].split("/"):
+        if re.search(r"~(?![01])", raw):
+            raise ValueError("invalid pointer escape")
+        token = raw.replace("~1", "/").replace("~0", "~")
+        if isinstance(value, list):
+            if not re.fullmatch(r"0|[1-9][0-9]*", token):
+                raise ValueError("invalid array index")
+            value = value[int(token)]
+        elif isinstance(value, dict):
+            value = value[token]
+        else:
+            raise ValueError("pointer traverses scalar")
+    return value
+
+
+def strict_json(path):
+    def pairs(items):
+        out = {}
+        for k, v in items:
+            if k in out:
+                raise ValueError("duplicate JSON member: " + k)
+            out[k] = v
+        return out
+    def bad_constant(value):
+        raise ValueError("non-finite JSON number: " + value)
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs,
+                      parse_constant=bad_constant)
+
+
+def walk(value, location=""):
+    if isinstance(value, dict):
+        yield location, value
+        for k, child in value.items():
+            yield from walk(child, location + "/" + k.replace("~", "~0").replace("/", "~1"))
+    elif isinstance(value, list):
+        for i, child in enumerate(value):
+            yield from walk(child, location + "/" + str(i))
+
+
+class Checker:
+    def __init__(self, root):
+        self.root = Path(root).resolve()
+        self.content = self.root / "content"
+        self.errors = []
+        self.warnings = []
+        self.inputs = {}
+        self.cache = {}
+        self.module_ids = set()
+        self.editorial_ids = set()
+        self.module_count = 0
+        self.asset_count = 0
+        self.schema = strict_json(VALIDATION / "editorial-integrity.schema.json")
+        catalog_path = VALIDATION / "ontology-catalog.json"
+        if hashlib.sha256(catalog_path.read_bytes()).hexdigest() != CATALOG_SHA256:
+            raise ValueError("pinned ontology catalog hash mismatch")
+        self.catalog = strict_json(catalog_path)
+
+    def error(self, code, file, at="", detail=""):
+        self.errors.append({"code": code, "file": str(Path(file).relative_to(self.root)),
+                            "at": at, "detail": detail})
+
+    def require(self, ok, code, file, at="", detail=""):
+        if not ok:
+            self.error(code, file, at, detail)
+
+    def read(self, path):
+        path.resolve().relative_to(self.content.resolve())
+        if path not in self.cache:
+            self.inputs[str(path.relative_to(self.root))] = hashlib.sha256(path.read_bytes()).hexdigest()
+            self.cache[path] = strict_json(path) if path.suffix == ".json" else path.read_text(encoding="utf-8")
+        return self.cache[path]
+
+    def local(self, base, ref, origin, at="", fragment=None):
+        """Resolve only under content, checking symlinks before reading anything."""
+        try:
+            if not isinstance(ref, str) or not ref or "\\" in ref:
+                raise ValueError("relative path required")
+            parsed = urlsplit(ref)
+            if parsed.scheme or parsed.netloc or parsed.query or Path(unquote(parsed.path)).is_absolute():
+                raise ValueError("relative local path required")
+            target = (base / unquote(parsed.path)).resolve()
+            target.relative_to(self.content.resolve())
+            if not target.is_file():
+                raise ValueError("file missing")
+            value = self.read(target)
+            anchor = fragment if fragment is not None else unquote(parsed.fragment)
+            if anchor:
+                if target.suffix == ".json":
+                    pointer(value, anchor)
+                elif target.suffix in {".md", ".svg"}:
+                    if anchor not in anchors(value):
+                        raise ValueError("anchor missing: " + anchor)
+                else:
+                    raise ValueError("unsupported fragment target")
+            return target, value
+        except (ValueError, OSError, KeyError, IndexError, TypeError) as exc:
+            self.error("LOCAL_REFERENCE_INVALID", origin, at, str(exc))
+            return None, None
+
+    def structure(self, data, kind, path):
+        errors = _schema_errors(data, self.schema["$defs"][kind], self.schema, "$")
+        for e in errors:
+            self.error("STRUCTURE_INVALID", path, e)
+        return not errors
+
+    def unique(self, items, key, file, at):
+        ids = [x.get(key) for x in items]
+        self.require(len(ids) == len(set(ids)), "DUPLICATE_ID", file, at)
+
+    def protected(self, data, file):
+        guards = {"publishable": False, "publicationDecision": "HOLD", "rightsStatus": "UNKNOWN",
+                  "canonicalConceptId": None, "officialExamItemId": None,
+                  "canonicalApproval": None, "personalDirectReviewRecorded": False,
+                  "mappingStage": "PROPOSED", "matchKind": "UNRESOLVED"}
+        guards.update({k: 0 for k in ("canonicalWrites", "officialMappingsCreated", "mappingPromotions",
+                                      "reusePermissionsGranted", "learnerEvidenceWrites")})
+        for at, node in walk(data):
+            for key, expected in guards.items():
+                if key in node:
+                    valid = type(node[key]) is type(expected) and node[key] == expected
+                    if key == "learnerEvidenceWrites":
+                        valid = type(node[key]) in (int, bool) and node[key] == 0
+                    self.require(valid,
+                                 "AUTHORITY_ESCALATION", file, at + "/" + key)
+
+    def source_ref(self, node, module, base, file, at):
+        """Accept both historical local pointers and original bundle pointers.
+
+        entityPointers is authoritative for the latter. Never index the compact
+        snapshot using an original bundle index or silently repair either form.
+        """
+        refs = [node.get("sourceReference"), node.get("currentSourceReference")]
+        refs += node.get("sourceReferences", [])
+        if "snapshotFile" in node and ("entityId" in node or "sourceEntityId" in node):
+            refs.append(node)
+        refs = [r for r in refs if isinstance(r, dict) and "snapshotFile" in r]
+        entity_id = node.get("sourceEntityId")
+        if entity_id:
+            self.require(bool(refs), "SOURCE_REFERENCE_REQUIRED", file, at)
+        for r in refs:
+            target, snap = self.local(base, r.get("snapshotFile"), file, at)
+            if not isinstance(snap, dict):
+                continue
+            try:
+                eid = r.get("entityId", r.get("sourceEntityId"))
+                self.require(eid == entity_id or entity_id is None, "SOURCE_ID_MISMATCH", file, at)
+                entities = snap["entities"]
+                matches = [e for e in entities if e["id"] == eid]
+                if len(matches) != 1:
+                    raise ValueError("source entity missing or ambiguous")
+                entity = matches[0]
+                self.require(r.get("entitySha256") == semantic_hash(entity), "SOURCE_ENTITY_HASH_MISMATCH", file, at)
+                if "sourceObjectiveIds" in node:
+                    self.require(node["sourceObjectiveIds"] == entity.get("objectiveIds"),
+                                 "SOURCE_OBJECTIVE_CAPTURE_MISMATCH", file, at)
+                captured = snap["source"]["entityPointers"][eid]
+                if "capturedLibraryEntityPointer" in r:
+                    self.require(pointer(snap, r["jsonPointer"]) == entity,
+                                 "SNAPSHOT_POINTER_MISMATCH", file, at)
+                    self.require(r["capturedLibraryEntityPointer"] == captured,
+                                 "SOURCE_POINTER_MISMATCH", file, at)
+                else:
+                    self.require(r.get("jsonPointer") == captured, "SOURCE_POINTER_MISMATCH", file, at)
+                aliases = {"libraryFileId": "libraryFileId", "versionId": "versionId",
+                           "libraryVersionId": "versionId", "modifiedAt": "modifiedAt",
+                           "libraryModifiedAt": "modifiedAt"}
+                for key, source_key in aliases.items():
+                    if key in r:
+                        self.require(r[key] == snap["source"].get(source_key),
+                                     "SOURCE_VERSION_MISMATCH", file, at + "/" + key)
+                for key in ("entitiesSha256", "snapshotEntitiesSha256"):
+                    if key in r:
+                        self.require(r[key] == snap["entitiesSha256"], "SNAPSHOT_HASH_MISMATCH", file, at)
+            except (KeyError, IndexError, TypeError, ValueError) as exc:
+                self.error("SOURCE_REFERENCE_INVALID", file, at, str(exc))
+
+    def review_ref(self, ref, target_id, file, at):
+        rows = self.catalog["reviewItems"]
+        row = next((r for r in rows if r["reviewId"] == ref.get("reviewId")), None)
+        self.require(row is not None and row["targetId"] == target_id,
+                     "REVIEW_BINDING_MISMATCH", file, at)
+        self.require(ref.get("commit") == PIN and ref.get("path") == REVIEW_PATH,
+                     "REVIEW_PIN_MISMATCH", file, at)
+        if row and "subjectBindingSha256" in ref:
+            self.require(ref["subjectBindingSha256"] == row["subjectBindingSha256"],
+                         "REVIEW_HASH_MISMATCH", file, at)
+
+    def ontology(self, m, file):
+        binding = m["conceptBinding"]
+        cid = binding["candidateId"]
+        row = next((r for r in self.catalog["concepts"] if r["candidateId"] == cid), None)
+        if row is None:
+            self.error("UNKNOWN_CONCEPT", file, "/conceptBinding")
+            return
+        for k in ("definitionRevision", "definitionKo", "definitionReviewState", "canonicalConceptId"):
+            self.require(binding.get(k) == row[k], "CONCEPT_DEFINITION_MISMATCH", file, "/conceptBinding/" + k)
+        for k, expected in {"repository": "namola78-svg/securitylearning", "commit": PIN,
+                            "path": BUNDLE_PATH, "blobSha": BUNDLE_BLOB,
+                            "jsonPointer": row["jsonPointer"]}.items():
+            self.require(binding.get(k) == expected, "CONCEPT_PIN_MISMATCH", file, "/conceptBinding/" + k)
+        self.review_ref(binding["reviewRef"], cid, file, "/conceptBinding/reviewRef")
+        programme = m["programme"]
+        versions = {s["version"] for s in self.catalog["sources"] if any(
+            x["sourceId"] == s["sourceId"] and x["candidateConceptRef"] == cid for x in self.catalog["mappings"])}
+        self.require(programme["id"] == "cred:info_process_engineer" and programme["type"] == "credential"
+                     and programme["primaryCriterionVersion"] == ("2026" if "2026" in versions else None)
+                     and programme["futureCriterionVersions"] == (["2027-2029"] if "2027-2029" in versions else [])
+                     and programme["otherProgrammeMappings"] == [], "PROGRAMME_SCOPE_MISMATCH", file)
+        sources = {s["sourceId"]: s for s in self.catalog["sources"]}
+        self.unique(m["officialSourceRecords"], "sourceId", file, "/officialSourceRecords")
+        expected_source_ids = {x["sourceId"] for x in self.catalog["mappings"] if x["candidateConceptRef"] == cid}
+        self.require({s["sourceId"] for s in m["officialSourceRecords"]} == expected_source_ids,
+                     "OFFICIAL_SOURCE_SET_MISMATCH", file)
+        for source in m["officialSourceRecords"]:
+            expected = sources.get(source["sourceId"], {})
+            for k, v in expected.items():
+                self.require(k in source and source[k] == v, "OFFICIAL_SOURCE_MISMATCH", file,
+                             "/officialSourceRecords/" + source["sourceId"] + "/" + k)
+        expected_maps = {r["mappingCandidateId"]: r for r in self.catalog["mappings"] if r["candidateConceptRef"] == cid}
+        self.unique(m["mappingReferences"], "mappingCandidateId", file, "/mappingReferences")
+        self.require({r["mappingCandidateId"] for r in m["mappingReferences"]} == set(expected_maps),
+                     "MAPPING_SET_MISMATCH", file)
+        for ref in m["mappingReferences"]:
+            expected = expected_maps.get(ref["mappingCandidateId"])
+            if expected is None:
+                self.error("MAPPING_CONCEPT_MISMATCH", file, ref["mappingCandidateId"])
+                continue
+            for k in ("candidateConceptRef", "sourceId", "sourceLocator", "mappingStage", "matchKind",
+                      "canonicalConceptId", "officialExamItemId", "publicationDecision"):
+                self.require(ref.get(k) == expected[k], "MAPPING_RECORD_MISMATCH", file,
+                             "/mappingReferences/" + ref["mappingCandidateId"] + "/" + k)
+            self.require(ref.get("sourceVersion") == sources[expected["sourceId"]]["version"],
+                         "CRITERION_VERSION_MISMATCH", file, ref["mappingCandidateId"])
+            self.require(ref.get("record") == {"commit": PIN, "path": BUNDLE_PATH,
+                                               "jsonPointer": expected["jsonPointer"]},
+                         "MAPPING_PIN_MISMATCH", file, ref["mappingCandidateId"])
+            self.review_ref(ref["reviewRef"], ref["mappingCandidateId"], file, ref["mappingCandidateId"])
+
+    def module(self, file):
+        m = self.read(file)
+        if not self.structure(m, "module", file):
+            return
+        base = file.parent
+        self.module_count += 1
+        self.require(m["moduleId"] not in self.module_ids, "DUPLICATE_MODULE_ID", file)
+        self.module_ids.add(m["moduleId"])
+        self.protected(m, file)
+        for name, ref in m["files"].items():
+            self.local(base, ref, file, "/files/" + name)
+        practice_path, q = self.local(base, m["files"]["practice"], file)
+        if not practice_path or not self.structure(q, "practice", practice_path):
+            return
+        self.protected(q, practice_path)
+        self.require(q["moduleId"] == m["moduleId"] and q["moduleRevision"] == m["revision"]
+                     and q["locale"] == m["locale"], "MODULE_PRACTICE_MISMATCH", practice_path)
+        self.ontology(m, file)
+        for coll in (m["learningObjectives"], m.get("contentBlocks", []), q["questions"], q["exercises"]):
+            self.unique(coll, "id", file, "local IDs")
+            for item in coll:
+                eid = item["sourceEntityId"]
+                self.require(eid not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", file, item["id"])
+                self.editorial_ids.add(eid)
+                self.source_ref(item, m, base, file, item["id"])
+                if item.get("lessonAnchor"):
+                    self.local(base, m["files"]["lesson"], file, item["id"], item["lessonAnchor"])
+                if item.get("file"):
+                    self.local(base, item["file"], file, item["id"], item.get("fragment"))
+        if "editorialEntityId" in m:
+            self.require(m["editorialEntityId"] not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", file)
+            self.editorial_ids.add(m["editorialEntityId"])
+        self.source_ref(m["integratedSource"], m, base, file, "/integratedSource")
+        for i, source in enumerate(m["technicalSources"]):
+            self.source_ref(source, m, base, file, "/technicalSources/" + str(i))
+        # Older integratedSource records are snapshot-level rather than entity-level.
+        snap_path, snapshot = self.local(base, m["integratedSource"].get("snapshotFile"), file)
+        if isinstance(snapshot, dict):
+            for key, source_key in {"libraryFileId": "libraryFileId", "versionId": "versionId",
+                                    "libraryVersionId": "versionId", "modifiedAt": "modifiedAt",
+                                    "libraryModifiedAt": "modifiedAt"}.items():
+                if key in m["integratedSource"]:
+                    self.require(m["integratedSource"][key] == snapshot["source"].get(source_key),
+                                 "SOURCE_VERSION_MISMATCH", file, "/integratedSource/" + key)
+            for k in ("entitiesSha256", "snapshotEntitiesSha256"):
+                if k in m["integratedSource"]:
+                    self.require(m["integratedSource"][k] == snapshot.get("entitiesSha256"),
+                                 "SNAPSHOT_HASH_MISMATCH", file, "/integratedSource")
+        objectives = {o["id"]: o["sourceEntityId"] for o in m["learningObjectives"]}
+        assets = m["assetReviewRecords"]
+        self.asset_count += len(assets)
+        self.unique(assets, "id", file, "/assetReviewRecords")
+        asset_map = {a["id"]: a for a in assets}
+        self.require("LESSON" in asset_map, "LESSON_ASSET_REQUIRED", file)
+        for block in m.get("contentBlocks", []):
+            asset = asset_map.get(block["id"])
+            self.require(asset is not None and asset.get("sourceEntityId") == block["sourceEntityId"],
+                         "CONTENT_BLOCK_ASSET_MISMATCH", file, block["id"])
+        for a in assets:
+            if re.fullmatch(r"FC[0-9]+", a["id"]):
+                self.require(isinstance(a.get("sourceEntityId"), str)
+                             and a["sourceEntityId"].startswith("editorial:flashcard:"),
+                             "CARD_SOURCE_ID_REQUIRED", file, a["id"])
+            practice_asset = a["kind"] in {"question", "practical_exercise"} and a["file"] == m["files"]["practice"]
+            if practice_asset:
+                self.require("jsonPointer" in a or "fragment" in a, "ASSET_POINTER_REQUIRED", file, a["id"])
+            target, data = self.local(base, a["file"], file, a["id"], a.get("fragment"))
+            if target and ("jsonPointer" in a or (practice_asset and "fragment" in a)):
+                try:
+                    value = pointer(data, a.get("jsonPointer", a.get("fragment")))
+                    self.require(isinstance(value, dict) and value.get("id") == a["id"]
+                                 and value.get("sourceEntityId") == a.get("sourceEntityId"),
+                                 "ASSET_POINTER_TARGET_MISMATCH", file, a["id"])
+                except (ValueError, KeyError, IndexError, TypeError) as exc:
+                    self.error("ASSET_POINTER_INVALID", file, a["id"], str(exc))
+            self.source_ref(a, m, base, file, "/assetReviewRecords/" + a["id"])
+            if "conceptBindingRef" in a:
+                self.require(a["conceptBindingRef"] == "#/conceptBinding" and a.get("programmeRef") == "#/programme",
+                             "ASSET_BINDING_MISMATCH", file, a["id"])
+        all_items = q["questions"] + q["exercises"]
+        self.unique(all_items, "id", practice_path, "questions+exercises")
+        question_score = exercise_score = 0
+        for i, item in enumerate(all_items):
+            at = item["id"]
+            self.require(item["conceptCandidateRef"] == m["conceptBinding"]["candidateId"],
+                         "ITEM_CONCEPT_MISMATCH", practice_path, at)
+            refs = item["objectiveIds"]
+            self.require(all(x in objectives for x in refs), "OBJECTIVE_REFERENCE_INVALID", practice_path, at)
+            if all(x in objectives for x in refs):
+                if "sourceObjectiveIds" in item:
+                    same = item["sourceObjectiveIds"] == [objectives[x] for x in refs]
+                    if not same:
+                        _, reconciliation = self.local(base, m["integratedSource"].get("reconciliationFile"), file, at)
+                        variants = reconciliation.get("preservedVariants", []) if isinstance(reconciliation, dict) else []
+                        recorded = any(v.get("repositoryId") == at
+                                       and v.get("sourceEntityId") == item["sourceEntityId"]
+                                       and v.get("sourceObjectiveIds") == item["sourceObjectiveIds"]
+                                       and v.get("repositoryObjectiveIdsPreserved") == refs
+                                       and v.get("treatment") == "PRESERVED_REPOSITORY_VARIANT_NOT_EXACT_SOURCE_RENDER"
+                                       for v in variants)
+                        self.require(recorded, "OBJECTIVE_SOURCE_MISMATCH", practice_path, at)
+                        if recorded:
+                            self.warnings.append({"code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
+                                                  "file": str(practice_path.relative_to(self.root)), "at": at})
+                    self.require(all(x in objectives.values() for x in item["sourceObjectiveIds"]),
+                                 "SOURCE_OBJECTIVE_REFERENCE_INVALID", practice_path, at)
+            self.require(bool(item.get("prompt")) or (bool(item.get("scenario")) and bool(item.get("instructions"))),
+                         "ITEM_PROMPT_REQUIRED", practice_path, at)
+            if item.get("contextRef"):
+                self.local(base, item["contextRef"], practice_path, at)
+            self.require(bool(refs) or item.get("alignmentState") == "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+                         "OBJECTIVE_LINK_REQUIRED", practice_path, at)
+            target, text = self.local(base, item["answerRef"], practice_path, at)
+            self.require(target == (base / m["files"]["answers"]).resolve()
+                         and urlsplit(item["answerRef"]).fragment == at.lower(),
+                         "ANSWER_TARGET_MISMATCH", practice_path, at)
+            if text is not None:
+                section = anchor_section(text, at.lower())
+                for key in ("modelAnswer", "rationale"):
+                    if key in item:
+                        self.require(normalize(item[key]) in normalize(section),
+                                     "ANSWER_TEXT_MISMATCH", practice_path, at + "/" + key)
+            self.require(set(item["assetIds"]) == {at, at + "-EXPLANATION"},
+                         "ITEM_ASSET_PAIR_MISMATCH", practice_path, at)
+            for aid in (at, at + "-EXPLANATION"):
+                a = asset_map.get(aid)
+                self.require(a is not None and a.get("sourceEntityId") == item["sourceEntityId"],
+                             "ITEM_ASSET_MISSING_OR_MISMATCH", practice_path, aid)
+                if a and aid.endswith("-EXPLANATION"):
+                    self.require(a["file"] == m["files"]["answers"] and a.get("fragment") == at.lower(),
+                                 "EXPLANATION_TARGET_MISMATCH", file, aid)
+            rubric = item["rubric"]
+            self.unique(rubric["criteria"], "id", practice_path, at + "/rubric")
+            self.require(sum(c["points"] for c in rubric["criteria"]) == rubric["maxPoints"],
+                         "RUBRIC_SCORE_MISMATCH", practice_path, at)
+            if i < len(q["questions"]):
+                question_score += rubric["maxPoints"]
+            else:
+                exercise_score += rubric["maxPoints"]
+        for key, expected in {"questionMaxPoints": question_score, "exerciseMaxPoints": exercise_score,
+                              "totalMaxPoints": question_score + exercise_score}.items():
+            self.require(q["scoring"][key] == expected, "SCORING_TOTAL_MISMATCH", practice_path, key)
+        for md in base.glob("*.md"):
+            text = self.read(md)
+            explicit = re.findall(r"\b(?:id|name)=[\"']([^\"']+)[\"']", text)
+            self.require(len(explicit) == len(set(explicit)), "DUPLICATE_ANCHOR", md)
+            for ref in markdown_links(text):
+                if not urlsplit(ref).scheme and not ref.startswith("//"):
+                    self.local(base, ref, md)
+        for snapfile in base.glob("source.snapshot*.json"):
+            snap = self.read(snapfile)
+            if not self.structure(snap, "snapshot", snapfile):
+                continue
+            self.protected(snap, snapfile)
+            self.unique(snap["entities"], "id", snapfile, "/entities")
+            self.require(semantic_hash(snap["entities"]) == snap["entitiesSha256"],
+                         "SNAPSHOT_HASH_MISMATCH", snapfile)
+            entity_ids = {e["id"] for e in snap["entities"]}
+            self.require(set(snap["source"]["entityPointers"]) == entity_ids,
+                         "SNAPSHOT_POINTER_SET_MISMATCH", snapfile)
+            origins = list(snap["source"]["entityPointers"].values())
+            self.require(len(origins) == len(set(origins)), "SNAPSHOT_ORIGIN_POINTER_DUPLICATE", snapfile)
+            self.require(all(re.fullmatch(r"/entities/(0|[1-9][0-9]*)", x)
+                             for x in snap["source"]["entityPointers"].values()),
+                         "SNAPSHOT_ORIGIN_POINTER_INVALID", snapfile)
+
+    def run(self):
+        modules = sorted((self.content / "drafts").rglob("module.json"))
+        self.require(bool(modules), "NO_MODULES", self.content / "drafts")
+        for file in modules:
+            try:
+                self.module(file)
+            except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+                self.error("MALFORMED_INPUT", file, detail=str(exc))
+        index_path = self.content / "CANDIDATE_MODULE_INDEX.json"
+        if index_path.exists():
+            try:
+                index = self.read(index_path)
+                expected = set()
+                for row in index["modules"]:
+                    target, data = self.local(self.content, row["files"]["metadata"]["path"], index_path)
+                    if target:
+                        expected.add(target)
+                        self.require(data.get("moduleId") == row["moduleId"]
+                                     and data.get("conceptBinding", {}).get("candidateId") == row["candidateId"],
+                                     "INDEX_ID_MISMATCH", index_path, row["candidateId"])
+                        _, practice = self.local(target.parent, data["files"]["practice"], index_path)
+                        if isinstance(practice, dict):
+                            counts = {"objectives": len(data["learningObjectives"]),
+                                      "questions": len(practice["questions"]), "exercises": len(practice["exercises"]),
+                                      "cards": sum(1 for a in data["assetReviewRecords"] if re.fullmatch(r"FC[0-9]+", a["id"]))}
+                            self.require(row["repositoryCounts"] == counts
+                                         and row["assetHoldRecords"] == len(data["assetReviewRecords"]),
+                                         "INDEX_COUNTS_MISMATCH", index_path, row["candidateId"])
+                self.require(expected == set(modules), "INDEX_MODULE_SET_MISMATCH", index_path)
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                self.error("INDEX_INVALID", index_path, detail=str(exc))
+        return {"status": "FAIL" if self.errors else "PASS", "scope": "EDITORIAL_INTEGRITY_ONLY",
+                "modulesChecked": self.module_count, "assetRecordsChecked": self.asset_count,
+                "errors": sorted(self.errors, key=lambda x: (x["file"], x["at"], x["code"])),
+                "warnings": self.warnings,
+                "inputSha256": dict(sorted(self.inputs.items())), "remoteCI": "NOT_ASSESSED",
+                "fullSchemaEngine": "NOT_RUN", "productTests": "NOT_RUN",
+                "expertApproval": "HOLD", "rightsStatus": "UNKNOWN", "publishable": False}
+
+
+def normalize(text):
+    return re.sub(r"\s+", "", re.sub(r"[*_`]", "", text))
+
+
+def anchors(text):
+    # Code examples cannot provide fake anchors for a document reference.
+    text = re.sub(r"(?ms)^(`{3,}|~{3,}).*?^\1[^\n]*$", "", text)
+    result = re.findall(r"\b(?:id|name)=[\"']([^\"']+)[\"']", text)
+    counts = Counter()
+    for heading in re.findall(r"(?m)^#{1,6}\s+(.+?)\s*#*\s*$", text):
+        slug = re.sub(r"[^\w\-\s]", "", heading.lower()).replace(" ", "-")
+        result.append(slug if not counts[slug] else slug + "-" + str(counts[slug]))
+        counts[slug] += 1
+    return result
+
+
+def anchor_section(text, anchor):
+    match = re.search(r"<(?:a|span)\b[^>]*(?:id|name)=[\"']" + re.escape(anchor) + r"[\"'][^>]*>", text)
+    if not match:
+        return ""
+    tail = text[match.end():]
+    return re.split(r"<(?:a|span)\b[^>]*(?:id|name)=[\"']", tail, maxsplit=1)[0]
+
+
+def markdown_links(text):
+    text = re.sub(r"(?ms)^(`{3,}|~{3,}).*?^\1[^\n]*$", "", text)
+    return re.findall(r"!?\[[^\]]*\]\(([^\s)]+)\)", text)
+
+
+def validate_repository(root=ROOT):
+    return Checker(root).run()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args()
+    try:
+        result = validate_repository(args.root)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        result = {"status": "FAIL", "errors": [{"code": "VALIDATOR_CONFIGURATION_INVALID", "detail": str(exc)}],
+                  "remoteCI": "NOT_ASSESSED", "publishable": False}
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+    return 0 if result["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
