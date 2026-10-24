@@ -58,21 +58,33 @@ class ContentIntegrityTests(unittest.TestCase):
         self.assertFalse(result["publishable"])
         self.assertEqual(before, {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in before})
 
-    def test_positive_full_tree_with_only_temporary_pointer_repairs_and_preserved_variants(self):
+    def test_current_full_tree_passes_with_preserved_variants(self):
         shutil.rmtree(self.root / "content")
         shutil.copytree(ROOT / "content", self.root / "content", ignore=shutil.ignore_patterns("validation"))
-        for c in ("c02", "c03"):
-            path = self.root / "content/drafts/info-process-engineer" / c / "module.json"
-            data = strict_json(path)
-            for asset in data["assetReviewRecords"]:
-                if asset.get("jsonPointer") == "/questions/-1":
-                    asset["jsonPointer"] = "/questions/" + str(int(asset["id"][1:]) - 1)
-            write_json(path, data)
         result = validate_repository(self.root)
         self.assertEqual(result["errors"], [])
         self.assertEqual(result["modulesChecked"], 17)
         self.assertEqual(result["assetRecordsChecked"], 700)
         self.assertEqual(len(result["warnings"]), 9)
+
+    def test_reintroduced_c02_c03_negative_pointers_are_all_rejected(self):
+        shutil.rmtree(self.root / "content")
+        shutil.copytree(ROOT / "content", self.root / "content", ignore=shutil.ignore_patterns("validation"))
+        expected = set()
+        for c in ("c02", "c03"):
+            path = self.root / "content/drafts/info-process-engineer" / c / "module.json"
+            data = strict_json(path)
+            for asset in data["assetReviewRecords"]:
+                if asset["id"] in {"Q1", "Q2", "Q3", "Q4", "Q5", "Q6"}:
+                    self.assertEqual(asset.get("jsonPointer"), "/questions/" + str(int(asset["id"][1:]) - 1))
+                    asset["jsonPointer"] = "/questions/-1"
+                    expected.add((str(path.relative_to(self.root)), asset["id"]))
+            write_json(path, data)
+        result = validate_repository(self.root)
+        self.assertEqual(result["status"], "FAIL")
+        self.assertEqual(len(result["errors"]), 12)
+        self.assertEqual({e["code"] for e in result["errors"]}, {"ASSET_POINTER_INVALID"})
+        self.assertEqual({(e["file"], e["at"]) for e in result["errors"]}, expected)
 
     def test_duplicate_module_and_editorial_ids_across_directories_fail(self):
         shutil.copytree(self.base, self.base.parent / "duplicate")
