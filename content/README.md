@@ -160,3 +160,8 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 [공유 CAP-EX1](drafts/info-process-engineer/document-read-case/practice.ko.json) · [정답·10점 루브릭](drafts/info-process-engineer/document-read-case/answers.ko.md). C03은 이 실습을 참조하며 EX3/모듈 점수로 복제하지 않는다. 여섯 단계의 추가 원고 연결은 갖췄고 기존 표현·별도 개념/목표/맥락 컬렉션·교육 정확성 검토는 남아 있다. 새 runtime 0회이며 기존 실행 근거를 반복 합산하지 않는다.
 
 이전 PR73 및 SHELL_OSI/CONTENT_SYNC_INTEGRATION의 FAIL 기록은 당시 입력의 역사다. 현재 입력은 [새 검사 결과](REQUIREMENTS_CAPSTONE_INTEGRITY.json)를 따른다. 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.
+
+
+## 최신 통합본의 정식 엔진 실행 — 2026-10-25
+
+[PR76 입력의 정식 엔진 통합 안내](validation/INTEGRATED_FULL_SCHEMA_20261025.md). JSON63문서와 등록17모듈·837자산 편집 검사 PASS, Python128개 PASS(skip0), 기존 목표 표현 차이9건 검토 HOLD다. 앞선 정식 엔진 NOT_RUN/과거 입력 결과는 당시 이력으로 유지한다. 공유 사례 metadata는 NOT_VALIDATED_NO_SCHEMA이며 제품·운영 검증과 권리·전문가·매핑·공개 승인은 별도 HOLD다.

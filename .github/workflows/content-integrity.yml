@@ -5,8 +5,10 @@ on:
     paths:
       - 'content/**'
       - 'scripts/content_integrity.py'
+      - 'scripts/content_schema_validation.py'
       - 'scripts/integration_contract_validation.py'
       - 'tests/test_content_integrity.py'
+      - 'tests/test_content_schema_engine.py'
       - '.github/workflows/content-integrity.yml'
 
 permissions:
@@ -32,4 +34,32 @@ jobs:
         with:
           name: editorial-integrity-${{ github.event.pull_request.head.sha }}
           path: content-integrity-result.json
+          if-no-files-found: warn
+
+  full-schema:
+    name: Full editorial schema engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: CPython 3.12 for the wheel hash lock
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned engine and dependencies with wheel hashes
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: Full engine regressions
+        run: python -m unittest discover -s tests -p 'test_content_schema_engine.py' -v
+      - name: Full engine plus cross-file integrity
+        run: python scripts/content_schema_validation.py > full-schema-result.json
+      - name: Preserve full engine result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: editorial-full-schema-${{ github.event.pull_request.head.sha }}
+          path: full-schema-result.json
           if-no-files-found: warn
