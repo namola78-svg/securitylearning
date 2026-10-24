@@ -60,8 +60,8 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 | 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·검토 범위 | 메타데이터·출처 |
 | --- | --- | --- | --- | --- | --- |
-| C12 셸 스크립트 | [읽기](drafts/info-process-engineer/c12/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c12/practice.ko.json) | [답안](drafts/info-process-engineer/c12/answers.ko.md) | [스크립트](drafts/info-process-engineer/c12/lesson.sh) · [7사례](drafts/info-process-engineer/c12/shell-cases.json) · [실행기](drafts/info-process-engineer/c12/verify_shell_example.py) · [현재 관찰](drafts/info-process-engineer/c12/execution.receipt.json) | [정보](drafts/info-process-engineer/c12/module.json) · [출처](drafts/info-process-engineer/c12/source.snapshot.json) · [검토](drafts/info-process-engineer/c12/AUTHORING_REVIEW.md) |
-| C13 OSI 기본참조모델 | [읽기](drafts/info-process-engineer/c13/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c13/practice.ko.json) | [답안](drafts/info-process-engineer/c13/answers.ko.md) | [독자 도식](drafts/info-process-engineer/c13/diagram.svg) · [미수행 범위](drafts/info-process-engineer/c13/verification.scope.json) | [정보](drafts/info-process-engineer/c13/module.json) · [출처](drafts/info-process-engineer/c13/source.snapshot.json) · [검토](drafts/info-process-engineer/c13/AUTHORING_REVIEW.md) |
+| C12 셸 스크립트 | [읽기](drafts/info-process-engineer/c12/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c12/practice.ko.json) | [답안](drafts/info-process-engineer/c12/answers.ko.md) | [스크립트](drafts/info-process-engineer/c12/lesson.sh) · [7사례](drafts/info-process-engineer/c12/shell-cases.json) · [실행기](drafts/info-process-engineer/c12/verify_shell_example.py) · [현재 관찰](drafts/info-process-engineer/c12/execution.receipt.json) | [정보](drafts/info-process-engineer/c12/module.json) · [초기 출처](drafts/info-process-engineer/c12/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c12/source.snapshot.v13.json) · [검토](drafts/info-process-engineer/c12/AUTHORING_REVIEW.md) |
+| C13 OSI 기본참조모델 | [읽기](drafts/info-process-engineer/c13/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c13/practice.ko.json) | [답안](drafts/info-process-engineer/c13/answers.ko.md) | [독자 도식](drafts/info-process-engineer/c13/diagram.svg) · [미수행 범위](drafts/info-process-engineer/c13/verification.scope.json) | [정보](drafts/info-process-engineer/c13/module.json) · [초기 출처](drafts/info-process-engineer/c13/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c13/source.snapshot.v13.json) · [검토](drafts/info-process-engineer/c13/AUTHORING_REVIEW.md) |
 
 [셸·OSI 묶음의 재사용·검토 기록](SHELL_OSI_AUTHORING_REVIEW.md)
 
@@ -125,3 +125,17 @@ C01은 현행의 관찰 근거·가설·목표 요구를 나누어 기록하는 
 [비교 SQL](drafts/info-process-engineer/c10/relation-comparison.sql) · [새 실행 결과](drafts/info-process-engineer/c10/relation-sql.receipt.json). 집합 8개·SQLite SELECT 12개의 비교가 통과했다. PostgreSQL 실행 결과가 아니다.
 
 [공유 자료 열람 사례](drafts/info-process-engineer/document-read-case/lesson.ko.md) · [실습 1개](drafts/info-process-engineer/document-read-case/practice.ko.json) · [정답·해설](drafts/info-process-engineer/document-read-case/answers.ko.md) · [메타데이터](drafts/info-process-engineer/document-read-case/metadata.json) · [현재 실행 결과](drafts/info-process-engineer/document-read-case/execution.receipt.json). 요청 18회·제약 거절 6건을 별도 메모리 DB에서 확인했다. 이 공유 실습은 17모듈 합계와 중복 집계하지 않는다. C02/C03/C14/C15의 추가 반영, 인증·HTTP·동시 철회·운영 DB 검증은 남아 있다. 모든 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.
+
+
+## C12·C13 원고 추가 반영 — draft-2
+
+[보존·추가·실행 범위](SHELL_OSI_SOURCE_SYNC_REVIEW.md). 각 모듈은 10문항·6카드·2실습·4목표다. 기존 셸 예제·실행 결과와 OSI 도식·미실행 범위를 보존했다.
+
+C12 [파일 읽기 코드](drafts/info-process-engineer/c12/read_one_file.sh) · [재구성 입력](drafts/info-process-engineer/c12/file-read-cases.json) · [실행기](drafts/info-process-engineer/c12/verify_file_read.py) · [새 관찰](drafts/info-process-engineer/c12/file-read.receipt.json). 읽기 20회·구문 2회·기본 파이프라인 관찰 2회가 통과했다. 실제 권한/디스크 장애·직접 실행·POSIX 적합성 검증은 아니다.
+
+C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observations.json) · [현재 미실행 범위](drafts/info-process-engineer/c13/network-verification.scope.json). DNS·TCP·TLS·HTTP·패킷 캡처·장비 검사는 NOT_RUN이며 원고의 과거 실행 라벨과 구분한다.
+
+독립 PR69가 보고한 C02/C03 포인터 오류 12개는 해결로 표시하지 않았다. 전문가·권리·정식 온톨로지/매핑·공개 HOLD.
+
+
+동시 진행된 [Draft PR70](https://github.com/namola78-svg/securitylearning/pull/70)은 PR69 위에서 포인터 12개를 정정한 별도 후보(HEAD 90a09d697b2f5b6e33c378be600d094c7fa3d708)다. PR68 기반의 이번 브랜치에는 그 정정·검증기·workflow를 합치지 않았다. PR70의 700자산 통과를 이번 803자산 입력의 통과로 전용하지 않는다.

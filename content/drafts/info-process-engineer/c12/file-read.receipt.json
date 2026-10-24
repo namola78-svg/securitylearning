@@ -1,0 +1,445 @@
+{
+  "format": "securitylearning.editorial-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASS",
+  "executedAt": "2026-10-25T07:34:48.931402+09:00",
+  "timeZone": "Asia/Seoul",
+  "pythonVersion": "3.12.14",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
+  "versions": {
+    "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+    "dashPackage": "0.5.12-6ubuntu5"
+  },
+  "scope": "TWENTY_EXPLICIT_RECONSTRUCTED_DISPOSABLE_FILE_READS_TWO_SYNTAX_TWO_DEFAULT_PIPELINE_CHECKS",
+  "sourceAtCapture": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "13",
+    "modifiedAt": "2026-10-24T22:30:57.904711Z",
+    "contentRevision": "1.13-card-practice-concepts-draft",
+    "format": "SecurityLearning.EditorialLearningBundle"
+  },
+  "scenarioExecutions": 20,
+  "syntaxChecks": 2,
+  "pipelineChecks": 2,
+  "checkCount": 24,
+  "records": [
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F1",
+      "label": "plain.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "first\nsecond\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "first\nsecond\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F2",
+      "label": "two words.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "space path\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "space path\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F3",
+      "label": "report*.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "literal star\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "literal star\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F4",
+      "label": "-report.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "leading hyphen\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "leading hyphen\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F5",
+      "label": "학습.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "독자 실습 자료\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "독자 실습 자료\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F6",
+      "label": "missing",
+      "actual": {
+        "exit": 66,
+        "stdout": "",
+        "stderr": "REGULAR_FILE_REQUIRED\n"
+      },
+      "expected": {
+        "exit": 66,
+        "stdout": "",
+        "stderr": "REGULAR_FILE_REQUIRED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F7",
+      "label": "no arguments",
+      "actual": {
+        "exit": 64,
+        "stdout": "",
+        "stderr": "ONE_FILE_ARGUMENT_REQUIRED\n"
+      },
+      "expected": {
+        "exit": 64,
+        "stdout": "",
+        "stderr": "ONE_FILE_ARGUMENT_REQUIRED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F8",
+      "label": "two arguments",
+      "actual": {
+        "exit": 64,
+        "stdout": "",
+        "stderr": "ONE_FILE_ARGUMENT_REQUIRED\n"
+      },
+      "expected": {
+        "exit": 64,
+        "stdout": "",
+        "stderr": "ONE_FILE_ARGUMENT_REQUIRED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F9",
+      "label": "directory",
+      "actual": {
+        "exit": 66,
+        "stdout": "",
+        "stderr": "REGULAR_FILE_REQUIRED\n"
+      },
+      "expected": {
+        "exit": 66,
+        "stdout": "",
+        "stderr": "REGULAR_FILE_REQUIRED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/dash",
+      "caseId": "F10",
+      "label": "injected cat failure",
+      "actual": {
+        "exit": 74,
+        "stdout": "",
+        "stderr": "READ_FAILED\n"
+      },
+      "expected": {
+        "exit": 74,
+        "stdout": "",
+        "stderr": "READ_FAILED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F1",
+      "label": "plain.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "first\nsecond\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "first\nsecond\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F2",
+      "label": "two words.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "space path\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "space path\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F3",
+      "label": "report*.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "literal star\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "literal star\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F4",
+      "label": "-report.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "leading hyphen\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "leading hyphen\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F5",
+      "label": "학습.txt",
+      "actual": {
+        "exit": 0,
+        "stdout": "독자 실습 자료\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "독자 실습 자료\n",
+        "stderr": ""
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F6",
+      "label": "missing",
+      "actual": {
+        "exit": 66,
+        "stdout": "",
+        "stderr": "REGULAR_FILE_REQUIRED\n"
+      },
+      "expected": {
+        "exit": 66,
+        "stdout": "",
+        "stderr": "REGULAR_FILE_REQUIRED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F7",
+      "label": "no arguments",
+      "actual": {
+        "exit": 64,
+        "stdout": "",
+        "stderr": "ONE_FILE_ARGUMENT_REQUIRED\n"
+      },
+      "expected": {
+        "exit": 64,
+        "stdout": "",
+        "stderr": "ONE_FILE_ARGUMENT_REQUIRED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F8",
+      "label": "two arguments",
+      "actual": {
+        "exit": 64,
+        "stdout": "",
+        "stderr": "ONE_FILE_ARGUMENT_REQUIRED\n"
+      },
+      "expected": {
+        "exit": 64,
+        "stdout": "",
+        "stderr": "ONE_FILE_ARGUMENT_REQUIRED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F9",
+      "label": "directory",
+      "actual": {
+        "exit": 66,
+        "stdout": "",
+        "stderr": "REGULAR_FILE_REQUIRED\n"
+      },
+      "expected": {
+        "exit": 66,
+        "stdout": "",
+        "stderr": "REGULAR_FILE_REQUIRED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "caseId": "F10",
+      "label": "injected cat failure",
+      "actual": {
+        "exit": 74,
+        "stdout": "",
+        "stderr": "READ_FAILED\n"
+      },
+      "expected": {
+        "exit": 74,
+        "stdout": "",
+        "stderr": "READ_FAILED\n"
+      },
+      "fixturesUnchanged": true,
+      "passed": true
+    }
+  ],
+  "syntax": [
+    {
+      "shell": "/usr/bin/dash",
+      "exitStatus": 0,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "exitStatus": 0,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "pipelineObservations": [
+    {
+      "shell": "/usr/bin/dash",
+      "command": "false | true; status=$?; printf \"%s\\n\" \"$status\"",
+      "actual": {
+        "exit": 0,
+        "stdout": "0\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "0\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "scope": "DEFAULT_EXPLICIT_INVOCATION_NO_PIPEFAIL_REQUESTED"
+    },
+    {
+      "shell": "/usr/bin/bash",
+      "command": "false | true; status=$?; printf \"%s\\n\" \"$status\"",
+      "actual": {
+        "exit": 0,
+        "stdout": "0\n",
+        "stderr": ""
+      },
+      "expected": {
+        "exit": 0,
+        "stdout": "0\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "scope": "DEFAULT_EXPLICIT_INVOCATION_NO_PIPEFAIL_REQUESTED"
+    }
+  ],
+  "temporaryDirectoryRemoved": true,
+  "filesSha256": {
+    "read_one_file.sh": "0af2cd7d74fe6030b205293e01a994de46e85499bcc4357c2022e3f3c9af0dcf",
+    "file-read-cases.json": "9d855b37ee8654e2c29edae67f797d1f8c7a9259438a87a91c4fc7258b61f3ab",
+    "verify_file_read.py": "03676e8235531ece7b1ffaff0cb887bf78e28b599105ff4334e8283e53d53eda"
+  },
+  "originalHarnessByteIdentityClaimed": false,
+  "sourceHistoricalPassedFlagsReused": false,
+  "previousExampleRerun": false,
+  "directInvocationTested": false,
+  "actualPermissionFailureTested": false,
+  "actualDiskFailureTested": false,
+  "partialOutputRecoveryTested": false,
+  "networkExecuted": false,
+  "posixConformanceClaimed": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "limits": [
+    "Fake cat exits 5 without output; no real permission/disk/output fault tested",
+    "Script is invoked by interpreter; no direct invocation, symlink/race or atomic-output guarantee",
+    "Debian manual version and local Ubuntu package versions are separate records",
+    "No current execution claim for original greeting script"
+  ],
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
