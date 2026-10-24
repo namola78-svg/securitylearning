@@ -6,13 +6,13 @@
 
 - [C02 모듈 메타데이터](drafts/info-process-engineer/c02/module.json)
 - [C02 학습 본문](drafts/info-process-engineer/c02/lesson.ko.md)
-- [C02 연습문제·실습](drafts/info-process-engineer/c02/practice.ko.json)
+- [C02 11문항·2실습](drafts/info-process-engineer/c02/practice.ko.json)
 - [C02 정답·해설·실습 평가](drafts/info-process-engineer/c02/answers.ko.md)
 - [기존 원고 재사용 및 검토 인계](drafts/info-process-engineer/c02/AUTHORING_REVIEW.md)
 
 - [C03 모듈 메타데이터](drafts/info-process-engineer/c03/module.json)
 - [C03 학습 본문](drafts/info-process-engineer/c03/lesson.ko.md)
-- [C03 연습문제·실습](drafts/info-process-engineer/c03/practice.ko.json)
+- [C03 11문항·2모듈 실습·공유 실습 참조](drafts/info-process-engineer/c03/practice.ko.json)
 - [C03 정답·해설·실습 평가](drafts/info-process-engineer/c03/answers.ko.md)
 - [C03 기존 원고 재사용 및 검토 인계](drafts/info-process-engineer/c03/AUTHORING_REVIEW.md)
 
@@ -153,6 +153,10 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 이번 C14/C15 원고는 동시 제출된 PR72의 파일을 그대로 재사용했다. [PR72 원래 검토 기록](SECURITY_SOURCE_SYNC_REVIEW.md)·[현재 통합 기록](CONTENT_SYNC_INTEGRATION_REVIEW.md)을 구분한다. PR71/72 원본 브랜치는 수정하지 않았으며 통합 후보는 별도 Draft다.
 
 
-## 공통 편집 검증·포인터 정정 통합 — 2026-10-25
+## C02·C03 공유 사례 추가 반영 — draft-4
 
-[정정 전후 결과와 재현 안내](validation/C14_C15_INTEGRATION_20261025.md). PR73 통합 입력에 PR70의 공통 검증·포인터 정정을 재사용했다. 등록17모듈·819자산 편집 검사 PASS, 목표 표현 차이9건 검토 HOLD, Python107개 PASS다. C12/C13/C14/C15와 공유 사례의 바이트를 보존하며 정식 schema 엔진·제품 실행은 NOT_RUN이다. 모든 권리·전문가·매핑·공개 HOLD를 유지한다.
+[원고 보존·포인터 정정·실습 연결 검토](REQUIREMENTS_CAPSTONE_REVIEW.md). 각 11문항·7카드·2모듈 실습이며 목표는 C02 4개, C03 5개다. 기존 문항·배점·초기 snapshot·표현 차이 대장을 보존했다. PR75에 포함된 PR70의 Q1~Q6 포인터 정정을 승계했다.
+
+[공유 CAP-EX1](drafts/info-process-engineer/document-read-case/practice.ko.json) · [정답·10점 루브릭](drafts/info-process-engineer/document-read-case/answers.ko.md). C03은 이 실습을 참조하며 EX3/모듈 점수로 복제하지 않는다. 여섯 단계의 추가 원고 연결은 갖췄고 기존 표현·별도 개념/목표/맥락 컬렉션·교육 정확성 검토는 남아 있다. 새 runtime 0회이며 기존 실행 근거를 반복 합산하지 않는다.
+
+이전 PR73 및 SHELL_OSI/CONTENT_SYNC_INTEGRATION의 FAIL 기록은 당시 입력의 역사다. 현재 입력은 [새 검사 결과](REQUIREMENTS_CAPSTONE_INTEGRITY.json)를 따른다. 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.

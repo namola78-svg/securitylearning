@@ -4,7 +4,7 @@
   "schemaStatus": "PROPOSED_EDITORIAL_STRUCTURE_NOT_CANONICAL_DTO",
   "caseId": "editorial:case:CAP-DOCREAD-01",
   "titleKo": "수강생의 교육 자료 열람",
-  "revision": "draft-2",
+  "revision": "draft-3",
   "createdOn": "2026-10-25",
   "timeZone": "Asia/Seoul",
   "locale": "ko-KR",
@@ -72,7 +72,7 @@
       "sourceObjectiveIds": [
         "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c"
       ],
-      "moduleAdditionSynchronized": false,
+      "moduleAdditionSynchronized": true,
       "canonicalConceptId": null,
       "state": "PROPOSED",
       "sourceReferenceKind": "EDITORIAL_TRACE_NOT_OFFICIAL_EXAM_MAPPING"
@@ -132,7 +132,7 @@
       "sourceObjectiveIds": [
         "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e"
       ],
-      "moduleAdditionSynchronized": false,
+      "moduleAdditionSynchronized": true,
       "canonicalConceptId": null,
       "state": "PROPOSED",
       "sourceReferenceKind": "EDITORIAL_TRACE_NOT_OFFICIAL_EXAM_MAPPING"
@@ -150,7 +150,7 @@
       },
       "candidateRef": "C02",
       "bindingRef": "../c02/module.json#/conceptBinding",
-      "moduleAdditionSynchronized": false,
+      "moduleAdditionSynchronized": true,
       "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
     },
     {
@@ -164,7 +164,7 @@
       },
       "candidateRef": "C03",
       "bindingRef": "../c03/module.json#/conceptBinding",
-      "moduleAdditionSynchronized": false,
+      "moduleAdditionSynchronized": true,
       "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
     },
     {
@@ -248,7 +248,7 @@
       "programmeRef": "#/programme",
       "creator": "Codex AI",
       "rightsholder": null,
-      "workVersion": "draft-2",
+      "workVersion": "draft-3",
       "acquiredOn": "2026-10-25",
       "sourceProvenance": "ORIGINAL_EDITORIAL_CASE_CONTINUED_WITH_EXPLICIT_RECONSTRUCTED_HARNESS",
       "rights": {
@@ -332,7 +332,7 @@
       "programmeRef": "#/programme",
       "creator": "Codex AI",
       "rightsholder": null,
-      "workVersion": "draft-2",
+      "workVersion": "draft-3",
       "acquiredOn": "2026-10-25",
       "sourceProvenance": "ORIGINAL_EDITORIAL_CASE_CONTINUED_WITH_EXPLICIT_RECONSTRUCTED_HARNESS",
       "rights": {
@@ -374,7 +374,7 @@
       "programmeRef": "#/programme",
       "creator": "Codex AI",
       "rightsholder": null,
-      "workVersion": "draft-2",
+      "workVersion": "draft-3",
       "acquiredOn": "2026-10-25",
       "sourceProvenance": "ORIGINAL_EDITORIAL_CASE_CONTINUED_WITH_EXPLICIT_RECONSTRUCTED_HARNESS",
       "rights": {
@@ -458,7 +458,7 @@
       "programmeRef": "#/programme",
       "creator": "Codex AI",
       "rightsholder": null,
-      "workVersion": "draft-2",
+      "workVersion": "draft-3",
       "acquiredOn": "2026-10-25",
       "sourceProvenance": "ORIGINAL_EDITORIAL_CASE_CONTINUED_WITH_EXPLICIT_RECONSTRUCTED_HARNESS",
       "rights": {
@@ -734,7 +734,7 @@
   "publicationDecision": "HOLD",
   "publishable": false,
   "limits": [
-    "C10/C11/C14/C15 module additions synchronized; C02/C03 additions pending",
+    "All six source stage module additions linked; legacy wording, educational accuracy, annotation collections and approvals remain under review",
     "Source trace proposals and runtime observations are not canonical or official mapping approval",
     "Standalone exercise and shared runtime are counted once, separately from module totals"
   ],
@@ -746,6 +746,16 @@
         "C10",
         "C11"
       ]
+    },
+    {
+      "revision": "draft-2",
+      "parentCommit": "2c1c22c262ad558cb3465c466eae791e3a1335a4",
+      "moduleAdditionsSynchronized": [
+        "C10",
+        "C11",
+        "C14",
+        "C15"
+      ]
     }
   ],
   "updatedOn": "2026-10-25",
@@ -753,9 +763,9 @@
     "source": {
       "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
       "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
-      "versionId": "13",
-      "modifiedAt": "2026-10-24T22:30:57.904711Z",
-      "contentRevision": "1.13-card-practice-concepts-draft",
+      "versionId": "15",
+      "modifiedAt": "2026-10-24T22:51:56.179754Z",
+      "contentRevision": "1.15-context-learning-supplements-draft",
       "format": "SecurityLearning.EditorialLearningBundle",
       "counts": {
         "ContentBlock": 264,
@@ -776,7 +786,7 @@
     "comparisonMethod": "EXACT_ENTITY_AND_CASE_VALUE_COMPARISON_NOT_RAW_HTML_BYTES"
   },
   "runtimeLinkReview": {
-    "status": "RECEIPT_BYTES_HASHES_AND_CASE_TABLES_RECHECKED_NOT_RERUN",
+    "status": "RECEIPT_BYTES_HASHES_AND_SOURCE_CASE_RECHECKED_NOT_RERUN",
     "newRuntimeExecutions": 0,
     "receiptSha256": "39748535437dcb82ba160b350eac84bc6b0ae8809028129cc37e50d3b74e1b70",
     "receiptSourceVersion": "12",
