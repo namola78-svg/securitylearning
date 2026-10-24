@@ -1,0 +1,74 @@
+name: Mobile iOS native QA
+on:
+  pull_request:
+    paths:
+      - 'mobile/**'
+      - 'packages/**'
+      - 'package*.json'
+      - 'scripts/*mobile*'
+      - '.github/workflows/mobile-ios.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mobile-ios-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 55
+    env:
+      CI: 'true'
+      EXPO_NO_TELEMETRY: '1'
+      MAESTRO_CLI_NO_ANALYTICS: '1'
+      SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+      # Build this integration HEAD; the old checkpoint source inventory differs.
+      IOS_USE_CHECKPOINT: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Record environment and initialize NOT_RUN results
+        run: python3 scripts/verify-mobile-ios.py prepare
+      - run: npm ci --no-audit --no-fund
+      - run: npm test && npm run verify:fixture && npm run typecheck
+      - run: npx expo install --check
+        working-directory: mobile
+      - name: Build unsigned standalone Release simulator app
+        if: env.IOS_USE_CHECKPOINT != '1'
+        run: python3 scripts/verify-mobile-ios.py build
+      - name: Verify and reuse exact simulator app from build QA 2
+        if: env.IOS_USE_CHECKPOINT == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/namola78-svg/securitylearning/actions/artifacts/12496389466/zip > "$RUNNER_TEMP/ios-checkpoint.zip"
+          python3 scripts/verify-mobile-ios.py checkpoint "$RUNNER_TEMP/ios-checkpoint.zip"
+      - name: Install pinned native UI test runner
+        run: |
+          curl --fail --location --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.11.0/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
+          echo '5384593cb4e7a106489e75a821d157dd43f4e438df6bc308b72e82c685e1283a  '"$RUNNER_TEMP/maestro.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/maestro-cli"
+          echo "$RUNNER_TEMP/maestro-cli/maestro/bin" >> "$GITHUB_PATH"
+      - name: Offline native learning and new-process restoration
+        timeout-minutes: 12
+        run: python3 scripts/verify-mobile-ios.py verify
+      - name: Restore networking even after interrupted QA
+        if: always()
+        run: python3 scripts/verify-mobile-ios.py cleanup
+      - name: Record final gate
+        if: always()
+        run: python3 scripts/verify-mobile-ios.py finalize
+      - name: Retain iOS app and evidence separately from Android
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: mobile-ios-${{ github.event.pull_request.head.sha }}
+          path: mobile/test-results/ios/
+          if-no-files-found: error
+          retention-days: 30
