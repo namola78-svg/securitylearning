@@ -1,0 +1,76 @@
+{
+  "format": "securitylearning.editorial-c03-learning-guide-qa",
+  "preparedOn": "2026-10-25",
+  "timeZone": "Asia/Seoul",
+  "parentPr": 81,
+  "parentCommit": "bfe31a351ff889c28e7ba35f9c4ace7cbee2b2a4",
+  "status": "PASS_SCOPED_SOURCE_LINK_AND_PRESERVATION_QA",
+  "sourceVersion": "19",
+  "sourceRecords": 110,
+  "corePreserved": {
+    "questions": 11,
+    "cards": 7,
+    "moduleExercises": 2,
+    "linkedSharedExercises": 1,
+    "objectives": 5,
+    "points": 44
+  },
+  "guide": {
+    "objectiveRoutes": 5,
+    "questionAnnotations": 11,
+    "boundaryQuestions": 1,
+    "activityAnnotations": 10,
+    "originalUnscoredWorkedExamples": 5,
+    "newBankQuestions": 0,
+    "newExercises": 0,
+    "wordingVariantQuestionsHold": 6,
+    "wordingVariantObjectivesHold": 3
+  },
+  "negativeControlsRejected": [
+    "Forced boundary goal",
+    "Changed source record hash",
+    "Wrong question target",
+    "Variant question inserted into exact route",
+    "Wrong proposed boundary expected value"
+  ],
+  "checks": [
+    "110 full source values and semantic hashes match selected original bundle pointers",
+    "Question/objective/block/activity reference role and source kind/ID agree",
+    "Local Markdown/JSON references resolve",
+    "Exact prompt/answer/explanation plus source/local objective intersection selects routes",
+    "Existing fields/scoring/rights/definition/mappings/snapshots preserved",
+    "Shared CAP-EX1 remains singly owned; parent C02 guide unchanged",
+    "Synthetic boundary values checked as editorial reasoning, not product execution"
+  ],
+  "formalSchemaCoverage": "Guide JSON sidecars separately checked; not in module/shared schema contract",
+  "formalSchemaDocuments": 67,
+  "moduleAssets": 843,
+  "sharedAssets": 11,
+  "regressionTests": 171,
+  "warningReviewHold": 9,
+  "runtimeLearningExecutions": 0,
+  "learnerEvidenceWrites": 0,
+  "canonicalWrites": 0,
+  "addedPaths": [
+    "content/C03_LEARNING_GUIDE_INTEGRITY.json",
+    "content/C03_LEARNING_GUIDE_REVIEW.md",
+    "content/drafts/info-process-engineer/c03/learning-guide.json",
+    "content/drafts/info-process-engineer/c03/learning-guide.ko.md",
+    "content/drafts/info-process-engineer/c03/learning-guide.source.json",
+    "content/evidence/c03-learning-guide-tests.txt",
+    "content/evidence/c03-learning-guide-verification.json"
+  ],
+  "modifiedPaths": [
+    "content/CANDIDATE_MODULE_INDEX.json",
+    "content/CANDIDATE_MODULE_INDEX.md",
+    "content/README.md",
+    "content/drafts/info-process-engineer/c03/lesson.ko.md",
+    "content/drafts/info-process-engineer/c03/module.json",
+    "content/drafts/info-process-engineer/c03/practice.ko.json",
+    "tests/test_content_integrity.py"
+  ],
+  "rightsStatus": "UNKNOWN",
+  "expertReview": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
