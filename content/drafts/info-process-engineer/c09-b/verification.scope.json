@@ -1,0 +1,47 @@
+{
+  "format": "securitylearning.editorial-verification-scope",
+  "formatRevision": 1,
+  "preparedOn": "2026-10-25",
+  "scope": "C09_A_B_SHARED_SYNTHETIC_ARITHMETIC_NOT_QUERY_EXECUTION",
+  "syntheticArithmetic": {
+    "status": "PASS",
+    "fixture": "synthetic-nodes.json",
+    "verifier": "verify_synthetic_query.py",
+    "receipt": "execution.receipt.json",
+    "checkCount": 13,
+    "receiptSha256": "adf8bb79d6f1fc574392726dc0ce85fda05e60147c0a12301e20a42edf1d5b4b"
+  },
+  "databaseExecution": "NOT_RUN",
+  "postgresParserExecution": "NOT_RUN",
+  "explainExecution": "NOT_RUN",
+  "performanceMeasured": false,
+  "realResultEquivalenceVerified": false,
+  "statisticalSignificanceEvaluated": false,
+  "environmentCheck": {
+    "scope": "COMMAND_LOOKUP_ON_PATH_ONLY",
+    "tools": {
+      "postgres": "NOT_FOUND_ON_PATH",
+      "psql": "NOT_FOUND_ON_PATH",
+      "initdb": "NOT_FOUND_ON_PATH",
+      "docker": "NOT_FOUND_ON_PATH"
+    }
+  },
+  "sourceExecutionLabelTreatment": "Historical executionRecord and inherited source exercise label are not current execution evidence",
+  "preservedArtifacts": "Old source snapshots, original synthetic plan, SQL and initial observation template are unchanged",
+  "notVerified": [
+    "SQL syntax/engine acceptance",
+    "Actual plans, buffer/time/rows observations",
+    "Real workload latency",
+    "Index/statistics causal attribution",
+    "Performance improvement or statistical significance",
+    "Parallel or other join variants"
+  ],
+  "productionDatabaseConnection": false,
+  "automaticExecutionConfigured": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
