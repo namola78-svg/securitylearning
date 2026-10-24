@@ -1,8 +1,8 @@
 # Search recovery transport diagnostics (Draft; publication HOLD)
 
-This independent main-target candidate ports the seven diagnostic paths from fixed PR #44 (`cd83997738b2b49a68ea737d608416b8d56e875d`) onto main after PR #46 (`2b5ec48769f6ebb9f915d0faa3de576230718352`, tree `f10aaf5fce735cb6aa75385384582afcdc36675e`). Main and PR #44 diverged by two commits on each side from PR #43 (`1c39cd3266e0777d75c4b5580413cc623660251f`). It adds observation of the original standalone search recovery runner. All product code, dependencies, security settings, HTTP assertions, six search recovery groups, failure-evidence controller and other existing checks remain unchanged. The main publication-boundary report is preserved byte-for-byte (blob `5a23969484286ee3998b9d1a850c4585a3e52dc6`).
+This independent main-target candidate ports the seven diagnostic paths from fixed PR #44 (`cd83997738b2b49a68ea737d608416b8d56e875d`) onto main after PR #48 (`2097144bfa3eed638684eb80bb88dadfa5c818ac`, tree `61b538d589df1b379bb898e372294f9244dca1c0`). PR #49 originally targeted post-PR #46 main (`2b5ec48769f6ebb9f915d0faa3de576230718352`); the subsequent PR #48 main merge only corrected the publication-boundary document. The current candidate preserves that latest report byte-for-byte. All product code, dependencies, security settings, HTTP assertions, six search recovery groups, failure-evidence controller and other existing checks remain unchanged.
 
-CI #110 validates the older PR #44 combination only; it is not execution evidence for this main-target source. The new candidate requires its own source-bound CI results. The separate stacked Draft PR #47 lifecycle extension is outside this seven-path port. Main integration does not authorize operational publication.
+CI #110 validates the older PR #44 combination, and CI #114 validates PR #49's earlier post-PR #46 tree (`759999c35b6a808c91f42a9b7762e39a7beda870`). Neither is execution evidence for this updated complete tree. The new candidate requires its own source-bound CI results. The separate stacked Draft PR #47 lifecycle extension is outside this seven-path port. Main integration does not authorize operational publication.
 
 The historical Development `ECONNRESET` happened during the API overflow POST following browser capacity feedback. Three subsequent six-group runs and five idle-boundary conditions did not reproduce it. This candidate does not establish a cause or implement a product fix. Its synthetic reset fixture is observer calibration, not historical reproduction.
 
@@ -20,7 +20,7 @@ The existing four CI jobs and every original check/artifact step remain. Only th
 
 ## Boundaries
 
-This is a separate Draft candidate. PR #37/#38/#39/#40/#43, main and production are not modified or merged. P5 Supabase INSERT permission remains HOLD. No database, RLS, migration, deployment, approval or publication action is included. Next.js stays pinned to 16.4.2 with `experimental.agentUpgrade: 'security'` from PR #43. Future `ECONNRESET` evidence needs evaluation at the same source/run/attempt; do not add retries or declare a root cause from the calibration fixture.
+This diagnostics-only Draft does not modify or merge main or production. Existing PR histories remain separate. P5 Supabase INSERT permission remains HOLD. No database, RLS, migration, deployment, approval or publication action is included. Next.js stays pinned to 16.4.2 with `experimental.agentUpgrade: 'security'` from PR #43. Future `ECONNRESET` evidence needs evaluation at the same source/run/attempt; do not add retries or declare a root cause from the calibration fixture.
 
 ## Initial CI failure and correction
 
