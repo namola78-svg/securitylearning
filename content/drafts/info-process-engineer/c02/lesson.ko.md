@@ -317,3 +317,8 @@ Q7–Q10과 EX2는 [문제 파일](practice.ko.json), [정답·해설](answers.k
 공식 출제기준의 원문·기출문제를 복제하지 않았다. 자체 가상 계약과 원천의 한정된 기술 원칙을 구분했다. conceptBinding·programme·mappingReferences·officialSourceRecords·권위 경계는 유지하며 공식 PDF 재판독·판 사이 동등성·출제 깊이를 승인하지 않았다.
 
 version 15의 별도 온톨로지 초안·문항/카드/실습 분류·목표별 링크·맥락 보충 컬렉션은 이번에 가져오거나 승인하지 않았다. 모든 매핑은 PROPOSED/UNRESOLVED, rights UNKNOWN, publishable=false, 전문가·저작권·정식 온톨로지/매핑·공개 HOLD다.
+
+
+## 목표별로 다시 읽기 — draft-5
+
+[학습 안내와 네 가지 가상 사례](learning-guide.ko.md)에서 기존 목표·문제·카드·실습으로 이어 읽을 수 있다. 기존 정답·배점·표현 차이는 보존하고, 새 사례는 점수 없는 설명으로 구분했다. 연결 제안·범위 확인 문제·검토 HOLD는 [별도 메타데이터](learning-guide.json)를 따른다.
