@@ -1,0 +1,71 @@
+name: Disposable PostgreSQL validation
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/disposable-postgres.yml'
+      - 'validation/disposable-postgres/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: disposable-postgres-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  native-fixture:
+    name: Synthetic PostgreSQL read boundary
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: validation/disposable-postgres
+    env:
+      SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+      BASE_SOURCE: ${{ github.event.pull_request.base.sha }}
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - name: Check out merge tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js for pinned binary package
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Verify Python and install hash-locked validation dependencies
+        run: |
+          python3 -c "import sys; assert sys.version_info[:2] == (3, 12), sys.version"
+          python3 -m pip install --only-binary=:all: --require-hashes --target local-pg-runtime/python -r requirements-ci.txt
+
+      - name: Fetch exact PostgreSQL binary package without install scripts
+        run: |
+          mkdir -p local-pg-runtime/packages
+          npm pack --ignore-scripts --json --pack-destination local-pg-runtime/packages --fetch-retries=0 --fetch-timeout=30000 @embedded-postgres/linux-x64@17.10.0-beta.17 > local-pg-runtime/package-receipt.json
+
+      - name: Validate SQL and Python candidate syntax
+        run: python3 pg_read_validation/static_validate.py
+
+      - name: Run 85 isolated synthetic model tests
+        run: python3 run_models.py
+
+      - name: Run 16 native DB cases in a disposable socket-only cluster
+        run: python3 pg_read_validation/run_native.py
+
+      - name: Collect bounded evidence and tracked fixture sources
+        if: ${{ always() }}
+        run: python3 collect_evidence.py
+
+      - name: Retain validation evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: disposable-postgres-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: validation/disposable-postgres/evidence/
+          retention-days: 30
+          if-no-files-found: error
+          include-hidden-files: true
