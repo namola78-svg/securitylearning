@@ -1,0 +1,380 @@
+{
+  "format": "securitylearning.editorial-practice",
+  "formatRevision": 1,
+  "moduleId": "editorial:20261024:stack:1",
+  "moduleRevision": "draft-2",
+  "locale": "ko-KR",
+  "editorialOnly": true,
+  "publishable": false,
+  "publicationDecision": "HOLD",
+  "officialPastQuestionsUsed": false,
+  "questions": [
+    {
+      "id": "Q1",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:995cd5ca-ebf0-553c-9884-fea2566bbc34",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/86",
+        "entityId": "editorial:question:995cd5ca-ebf0-553c-9884-fea2566bbc34",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/1/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "objectiveIds": [
+        "LO1",
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:c310ba01-ce11-54cd-83c1-21aabb0df328",
+        "editorial:objective:abf164b5-a084-5b64-a035-add7edf6a411"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C05",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "push(4), push(7), pop()의 반환값과 남은 상태는?",
+      "contextRef": "lesson.ko.md#example",
+      "answerRef": "answers.ko.md#q1",
+      "modelAnswer": "반환값 7, 남은 상태 [4].",
+      "rationale": "마지막으로 들어간 7이 먼저 제거된다.",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q1-R1",
+            "points": 1,
+            "text": "주어진 조건에 맞는 결론 또는 반환값/상태를 제시"
+          },
+          {
+            "id": "Q1-R2",
+            "points": 1,
+            "text": "해당 연산 규칙 또는 범위에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q1",
+        "Q1-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:da85cefd-4d2e-5cda-9bbb-51c8c3907713",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/87",
+        "entityId": "editorial:question:da85cefd-4d2e-5cda-9bbb-51c8c3907713",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/1/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "objectiveIds": [
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:abf164b5-a084-5b64-a035-add7edf6a411"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C05",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "상태 [X, Y]에서 top()을 두 번 호출하면 무엇이 남는가?",
+      "contextRef": "lesson.ko.md#example",
+      "answerRef": "answers.ko.md#q2",
+      "modelAnswer": "[X, Y]. 두 반환값은 모두 Y다.",
+      "rationale": "이 예제의 top은 조회 연산이다.",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q2-R1",
+            "points": 1,
+            "text": "주어진 조건에 맞는 결론 또는 반환값/상태를 제시"
+          },
+          {
+            "id": "Q2-R2",
+            "points": 1,
+            "text": "해당 연산 규칙 또는 범위에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q2",
+        "Q2-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:34a9f416-1f0d-53ad-b4e7-e1cbe8dac01a",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/88",
+        "entityId": "editorial:question:34a9f416-1f0d-53ad-b4e7-e1cbe8dac01a",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/1/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "objectiveIds": [
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:e4c2b32a-db4d-593b-b72f-12ca02421ac9"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C05",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "빈 스택에서 pop()의 결과를 항상 null이라고 써도 되는가?",
+      "contextRef": "lesson.ko.md#example",
+      "answerRef": "answers.ko.md#q3",
+      "modelAnswer": "안 된다. 선택한 API 또는 예제의 오류 계약을 확인해야 한다.",
+      "rationale": "LIFO 규칙만으로 오류 표현까지 결정되지는 않는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q3-R1",
+            "points": 1,
+            "text": "주어진 조건에 맞는 결론 또는 반환값/상태를 제시"
+          },
+          {
+            "id": "Q3-R2",
+            "points": 1,
+            "text": "해당 연산 규칙 또는 범위에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q3",
+        "Q3-EXPLANATION"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "EX1",
+      "kind": "ORIGINAL_DOCUMENT_TRACE_EXERCISE",
+      "sourceEntityId": "editorial:practice:c35ca17d-0d4d-5144-8f79-1608cef7e552",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/91",
+        "entityId": "editorial:practice:c35ca17d-0d4d-5144-8f79-1608cef7e552",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/1/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "objectiveIds": [
+        "LO1",
+        "LO2",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:c310ba01-ce11-54cd-83c1-21aabb0df328",
+        "editorial:objective:abf164b5-a084-5b64-a035-add7edf6a411",
+        "editorial:objective:e4c2b32a-db4d-593b-b72f-12ca02421ac9"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C05",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "title": "미니 실습: 되돌리기 목록 추적",
+      "prompt": "빈 스택에서 push('제목수정'), push('색상변경'), pop(), push('문단추가'), pop(), pop(), pop()을 수행한다. 문자열은 가상 작업 이름이다. 실제 편집기를 구현하는 과제는 아니다. 빈 스택에서는 ERROR를 반환한다.",
+      "expectedColumns": [
+        "연산",
+        "반환값",
+        "연산 뒤 상태"
+      ],
+      "expectedRows": [
+        [
+          "push(제목수정)",
+          "없음",
+          "[제목수정]"
+        ],
+        [
+          "push(색상변경)",
+          "없음",
+          "[제목수정, 색상변경]"
+        ],
+        [
+          "pop",
+          "색상변경",
+          "[제목수정]"
+        ],
+        [
+          "push(문단추가)",
+          "없음",
+          "[제목수정, 문단추가]"
+        ],
+        [
+          "pop",
+          "문단추가",
+          "[제목수정]"
+        ],
+        [
+          "pop",
+          "제목수정",
+          "[]"
+        ],
+        [
+          "pop",
+          "ERROR",
+          "[]"
+        ]
+      ],
+      "sourceRubric": [
+        "제거 순서가 색상변경→문단추가→제목수정인지 확인한다.",
+        "마지막 오류 뒤에도 빈 상태임을 기록한다.",
+        "top과 pop을 구분해 말한다."
+      ],
+      "executionStatus": "SOURCE_DRAFT_EXERCISE_NOT_EXECUTION_EVIDENCE",
+      "runtimeExecutedInThisTask": false,
+      "boundaryChecks": [
+        {
+          "id": "BC1",
+          "initialState": [
+            "제목수정"
+          ],
+          "operation": "top",
+          "expectedReturn": "제목수정",
+          "expectedState": [
+            "제목수정"
+          ],
+          "rationale": "top은 읽기만 한다. 다음 pop의 제거와 구분한다."
+        },
+        {
+          "id": "BC2",
+          "initialState": [],
+          "operation": "top",
+          "expectedReturn": "ERROR",
+          "expectedState": [],
+          "rationale": "이 단원의 빈 스택 조회 정책이다. 실제 라이브러리 계약과 구분한다."
+        }
+      ],
+      "boundaryChecksAuthorship": "REPOSITORY_EDITORIAL_ADDITION_BASED_ON_EXISTING_EXAMPLE_CONTRACT",
+      "boundaryChecksUse": "MODEL_ANSWER_NOT_RUNTIME_OBSERVATION",
+      "submissionTemplate": {
+        "columns": [
+          "연산",
+          "반환값",
+          "연산 뒤 상태"
+        ],
+        "rows": [
+          [
+            "push(제목수정)",
+            "",
+            ""
+          ],
+          [
+            "push(색상변경)",
+            "",
+            ""
+          ],
+          [
+            "pop",
+            "",
+            ""
+          ],
+          [
+            "push(문단추가)",
+            "",
+            ""
+          ],
+          [
+            "pop",
+            "",
+            ""
+          ],
+          [
+            "pop",
+            "",
+            ""
+          ],
+          [
+            "pop",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answerRef": "answers.ko.md#ex1",
+      "rubric": {
+        "maxPoints": 6,
+        "authorship": "REPOSITORY_EDITORIAL_SCORING_ADDITION",
+        "criteria": [
+          {
+            "id": "EX1-R1",
+            "points": 2,
+            "text": "제거 순서가 색상변경→문단추가→제목수정인지 확인한다."
+          },
+          {
+            "id": "EX1-R2",
+            "points": 2,
+            "text": "마지막 오류 뒤에도 빈 상태임을 기록한다."
+          },
+          {
+            "id": "EX1-R3",
+            "points": 2,
+            "text": "top과 pop을 구분해 말한다."
+          }
+        ],
+        "partialCreditRule": "각 기준 모두 충족 2점, 일부 근거만 제시 1점, 누락·반대 의미 0점.",
+        "equivalentWordingAccepted": true,
+        "use": "EDITORIAL_PRACTICE_ONLY_NOT_CREDENTIAL_COMPETENCE"
+      },
+      "assetIds": [
+        "EX1",
+        "EX1-EXPLANATION"
+      ]
+    }
+  ],
+  "scoring": {
+    "questionMaxPoints": 6,
+    "exerciseMaxPoints": 6,
+    "totalMaxPoints": 12,
+    "automaticGrading": false,
+    "passThreshold": null,
+    "learnerEvidenceWrites": false,
+    "competenceClaimAllowed": false
+  }
+}
