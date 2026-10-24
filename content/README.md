@@ -36,6 +36,15 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 [DB 루틴 묶음의 재사용·검토 기록](DB_ROUTINES_AUTHORING_REVIEW.md)
 
+쿼리 두 모듈은 추정 계획 해석과 실제 실행 통계 관찰을 구분한다. C09-A에는 공식 연결 후보가 없으며, M09를 C09-A로 옮기지 않는다.
+
+| 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·출처 | 메타데이터·검토 |
+| --- | --- | --- | --- | --- | --- |
+| C09-A 실행계획 분석 | [읽기](drafts/info-process-engineer/c09-a/lesson.ko.md) | [7문항·실습](drafts/info-process-engineer/c09-a/practice.ko.json) | [답안](drafts/info-process-engineer/c09-a/answers.ko.md) | [합성 계획](drafts/info-process-engineer/c09-a/synthetic-plan.txt) · [출처](drafts/info-process-engineer/c09-a/source.snapshot.json) | [정보](drafts/info-process-engineer/c09-a/module.json) · [검토](drafts/info-process-engineer/c09-a/AUTHORING_REVIEW.md) |
+| C09-B 실행 성능 측정 | [읽기](drafts/info-process-engineer/c09-b/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c09-b/practice.ko.json) | [답안](drafts/info-process-engineer/c09-b/answers.ko.md) | [SQL](drafts/info-process-engineer/c09-b/example.sql) · [빈 관찰 대장](drafts/info-process-engineer/c09-b/observation-template.json) · [출처](drafts/info-process-engineer/c09-b/source.snapshot.json) | [정보](drafts/info-process-engineer/c09-b/module.json) · [검토](drafts/info-process-engineer/c09-b/AUTHORING_REVIEW.md) |
+
+[쿼리 묶음의 재사용·검토 기록](QUERY_ANALYSIS_AUTHORING_REVIEW.md)
+
 본문과 문항은 독자 집필한 교육 자료이며, 가상 사례만 SYNTHETIC이다. 공식 문항·기출문제·공식 교재가 아니다. `ORIGINAL_EDITORIAL_DRAFT`는 집필 성격만 표현하며 기존 DTO의 dataset lane이나 승인 enum에 새 값을 추가하지 않는다.
 
 모든 파일은 편집 검토 전용이다. 앱/API/검색/학습 evidence/RDF/운영 DB가 이 디렉터리를 읽도록 연결하지 않았다. `publishable=false`, 권리 UNKNOWN, 전문가·canonical·공식 매핑 승인 및 공개 HOLD를 유지한다. 작성자의 독창성 진술도 재이용 허가 증거를 대신하지 않는다.

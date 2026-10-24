@@ -1,0 +1,4 @@
+Sort  (cost=24.08..24.10 rows=6 width=8)
+  Sort Key: item_id
+  ->  Seq Scan on sample_items  (cost=0.00..24.00 rows=6 width=8)
+        Filter: (group_id = 2)

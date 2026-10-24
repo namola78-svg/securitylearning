@@ -1,0 +1,1046 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-24",
+  "timeZone": "Asia/Seoul",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "modifiedAt": "2026-10-24T12:32:56.202748Z",
+    "versionId": "2",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "formatVersion": "1.0-draft",
+    "entityPointers": {
+      "editorial:lesson:1a7261ba-35f9-5853-88fe-d3c4945636f8": "/entities/186",
+      "editorial:objective:e7520a52-eed7-5dd1-a415-ce77fcf7ac6e": "/entities/164",
+      "editorial:objective:b94197ea-9ff7-5e06-a193-5c6a3a03e649": "/entities/165",
+      "editorial:objective:82a9ab36-72bd-5f33-8cc3-58175908551e": "/entities/166",
+      "editorial:block:f2cb62cb-66b5-57ce-9cdc-6c16963f1bbe": "/entities/167",
+      "editorial:block:eae24cbc-4b29-53c4-95f7-f456b7f6cbcb": "/entities/168",
+      "editorial:block:39788e03-d2e3-50b5-9078-cdfe8e2f8e4c": "/entities/169",
+      "editorial:block:da6f8d50-d418-59c7-9c57-6bb67dbf5b72": "/entities/170",
+      "editorial:block:17acc505-a58a-5f67-841b-4c2e2fb2179e": "/entities/171",
+      "editorial:block:2c0ba583-bada-557b-b868-b625f3cd9276": "/entities/172",
+      "editorial:block:c75f48fe-ab0f-55ee-a7b1-5b4e21e13267": "/entities/173",
+      "editorial:block:99fbc462-7e6c-5978-a0cc-d31339192cc8": "/entities/174",
+      "editorial:question:060e3abd-a7c9-57f2-a229-7a31f93d17c0": "/entities/175",
+      "editorial:question:48c3bd10-0bc9-56a3-aa50-8e62d540cca7": "/entities/176",
+      "editorial:question:e3f9958b-86f3-5ef6-ad99-57d1f0fc54e3": "/entities/177",
+      "editorial:question:1732ca31-0e8b-54bc-a557-5d69080f321f": "/entities/178",
+      "editorial:question:15f6049c-31f0-505b-8d27-25ad0c9052d7": "/entities/179",
+      "editorial:question:40261a2c-821b-518f-bac1-24cc93cb4664": "/entities/180",
+      "editorial:flashcard:e12bb856-53c1-5e54-a810-6ce997eabc27": "/entities/181",
+      "editorial:flashcard:4a788981-b499-565b-be4f-ed4818a41d0d": "/entities/182",
+      "editorial:flashcard:22a49b9a-dc26-5932-bf12-359dbd3b6087": "/entities/183",
+      "editorial:flashcard:9cbc2232-952f-5549-9bde-209daab61977": "/entities/184",
+      "editorial:practice:fe87e2f5-7fb5-5277-b056-56937397ed4c": "/entities/185",
+      "editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee": "/entities/496",
+      "editorial:reference:b5d7aa46-341e-5916-98a2-3a9e0feefd3f": "/entities/497"
+    },
+    "counts": {
+      "LearningObjective": 79,
+      "ContentBlock": 173,
+      "Question": 154,
+      "Flashcard": 98,
+      "PracticalExercise": 29,
+      "Lesson": 24,
+      "TechnicalReference": 43
+    },
+    "readChunks": [
+      {
+        "start": 1,
+        "end": 1000
+      },
+      {
+        "start": 1001,
+        "end": 1274
+      }
+    ]
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_COMPLETE_LIBRARY_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "e74474127930861fddd42b6b1ce9bd08ad8a790339b20168dfc4f0d0109cb3b3",
+  "entities": [
+    {
+      "id": "editorial:lesson:1a7261ba-35f9-5853-88fe-d3c4945636f8",
+      "kind": "Lesson",
+      "order": 10,
+      "title": "쿼리 실행 성능 측정",
+      "sourceTitle": "쿼리 실행 성능 측정",
+      "subtitle": "실행 조건·관측값·주장 범위를 함께 남기기",
+      "sourceLessonId": "editorial:20261024:query-execution-measurement:1",
+      "candidateTarget": {
+        "candidateId": "C09-B",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3",
+        "sourceAssetId": "editorial:20261024:query-execution-measurement:1",
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "objectiveIds": [
+        "editorial:objective:e7520a52-eed7-5dd1-a415-ce77fcf7ac6e",
+        "editorial:objective:b94197ea-9ff7-5e06-a193-5c6a3a03e649",
+        "editorial:objective:82a9ab36-72bd-5f33-8cc3-58175908551e"
+      ],
+      "contentBlockIds": [
+        "editorial:block:f2cb62cb-66b5-57ce-9cdc-6c16963f1bbe",
+        "editorial:block:eae24cbc-4b29-53c4-95f7-f456b7f6cbcb",
+        "editorial:block:39788e03-d2e3-50b5-9078-cdfe8e2f8e4c",
+        "editorial:block:da6f8d50-d418-59c7-9c57-6bb67dbf5b72",
+        "editorial:block:17acc505-a58a-5f67-841b-4c2e2fb2179e",
+        "editorial:block:2c0ba583-bada-557b-b868-b625f3cd9276",
+        "editorial:block:c75f48fe-ab0f-55ee-a7b1-5b4e21e13267",
+        "editorial:block:99fbc462-7e6c-5978-a0cc-d31339192cc8"
+      ],
+      "questionIds": [
+        "editorial:question:060e3abd-a7c9-57f2-a229-7a31f93d17c0",
+        "editorial:question:48c3bd10-0bc9-56a3-aa50-8e62d540cca7",
+        "editorial:question:e3f9958b-86f3-5ef6-ad99-57d1f0fc54e3",
+        "editorial:question:1732ca31-0e8b-54bc-a557-5d69080f321f",
+        "editorial:question:15f6049c-31f0-505b-8d27-25ad0c9052d7",
+        "editorial:question:40261a2c-821b-518f-bac1-24cc93cb4664"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:e12bb856-53c1-5e54-a810-6ce997eabc27",
+        "editorial:flashcard:4a788981-b499-565b-be4f-ed4818a41d0d",
+        "editorial:flashcard:22a49b9a-dc26-5932-bf12-359dbd3b6087",
+        "editorial:flashcard:9cbc2232-952f-5549-9bde-209daab61977"
+      ],
+      "practiceIds": [
+        "editorial:practice:fe87e2f5-7fb5-5277-b056-56937397ed4c"
+      ],
+      "referenceIds": [
+        "editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee",
+        "editorial:reference:b5d7aa46-341e-5916-98a2-3a9e0feefd3f"
+      ],
+      "misconceptions": [
+        "EXPLAIN ANALYZE가 실행 없이 추정만 한다고 보기.",
+        "actual rows와 loops의 관계를 놓치기.",
+        "노드 누적 시간을 전체 사용자 응답 시간과 동일시하기.",
+        "단일 측정의 차이를 최적화 성공 증명으로 기록하기."
+      ],
+      "scopeLimit": "처리량·부하 시험 방법 전체, 반복 측정의 통계 설계, 측정만으로 최적화 성공을 단정하는 범위는 제외한다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_APPROVED_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "ORIGINAL_AI_ASSISTED",
+        "lessonId": "editorial:20261024:query-execution-measurement:1",
+        "editorialSlotId": "editorial:query-execution-measurement",
+        "candidateId": "C09-B",
+        "title": "쿼리 실행 성능 측정",
+        "subtitle": "실행 조건·관측값·주장 범위를 함께 남기기",
+        "sourceRefs": [
+          "PG1",
+          "PG2"
+        ],
+        "objectives": [
+          "실측에 필요한 쿼리·자료·환경·도구 조건을 기록한다.",
+          "추정 행 수와 실제 행 수·반복 횟수를 구분한다.",
+          "한 노드의 통계를 전체 응답 시간·개선 성공과 구분한다."
+        ],
+        "sections": [
+          {
+            "heading": "실행 통계는 실제 실행을 동반한다",
+            "text": "PostgreSQL EXPLAIN의 ANALYZE 옵션은 문장을 실제로 실행한다. 이 단원의 독립 실습은 SELECT만 관찰하도록 구성했다. 로컬에 PostgreSQL이 없어 아래 SQL 실행과 시간 측정은 하지 않았다.",
+            "sourceRefs": [
+              "PG2"
+            ],
+            "kind": "VERSIONED_TECHNICAL_PARAPHRASE"
+          },
+          {
+            "heading": "조건을 빼면 숫자를 잘못 비교할 수 있다",
+            "text": "쿼리·인자·데이터 버전·DBMS 버전·설정과 캐시·동시 작업 등 관찰 조건을 함께 기록한다. 실제로 기록하지 않은 조건은 미확인으로 둔다. 아래 3행·4회·0.025ms는 해석 연습을 위한 자체 합성 값이며 측정 증거가 아니다.",
+            "sourceRefs": [],
+            "kind": "ORIGINAL_MEASUREMENT_TEMPLATE"
+          },
+          {
+            "heading": "반복 노드의 평균과 전체를 구분한다",
+            "text": "PostgreSQL의 반복 노드에서 actual rows와 노드 시간은 실행당 평균으로 표시된다. 합성 예의 rows=3, loops=4는 합계 12행에 해당한다. 평균 총시간 0.025ms에 4를 곱하면 그 노드의 누적 시간 0.100ms로 읽는다. 상하위 포함 시간이나 네트워크 전체 응답 시간으로 다시 합산하지 않는다.",
+            "sourceRefs": [
+              "PG1",
+              "PG2"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE_WITH_SYNTHETIC_ARITHMETIC"
+          },
+          {
+            "heading": "관찰과 최적화 판정을 구분한다",
+            "text": "추정 행 수와 실제 행 수가 다른지는 추가 조사 질문이 된다. 측정 도구 자체의 계측 비용과 클라이언트 전달 범위도 고려해야 한다. 한 번의 기록이 더 작다고 일반적인 속도 우월성·부하 처리량·통계적 개선 성공을 확정하지 않는다.",
+            "sourceRefs": [
+              "PG2"
+            ],
+            "kind": "EDITORIAL_LIMIT"
+          }
+        ],
+        "tables": [
+          {
+            "title": "자체 합성 하위 노드 자료 — 실측 아님",
+            "columns": [
+              "필드",
+              "연습 값",
+              "해석"
+            ],
+            "rows": [
+              [
+                "estimated rows",
+                2,
+                "실행당 예상 출력"
+              ],
+              [
+                "actual rows",
+                3,
+                "실행당 평균 실제 출력이라는 가정"
+              ],
+              [
+                "loops",
+                4,
+                "실행 횟수"
+              ],
+              [
+                "actual total time",
+                "0.025ms",
+                "실행당 평균 총시간이라는 가정"
+              ],
+              [
+                "합계 출력·누적 시간",
+                "12행 / 0.100ms",
+                "합성 자료의 산술 해석. 전체 쿼리 지연 아님"
+              ]
+            ]
+          },
+          {
+            "title": "실행 후 채울 관찰 대장",
+            "columns": [
+              "기록할 항목",
+              "이번 자료의 상태"
+            ],
+            "rows": [
+              [
+                "DBMS 버전·환경",
+                "PostgreSQL 18용 SQL 초안. 실제 서버 미실행"
+              ],
+              [
+                "쿼리·데이터",
+                "아래 독립 실습 SQL"
+              ],
+              [
+                "인자·설정·동시 작업·캐시 조건",
+                "실제 관찰 전이므로 미확인"
+              ],
+              [
+                "실제 계획·행 수·시간·반복 횟수",
+                "실행 로그 없음. 합성 수치와 구분"
+              ],
+              [
+                "해석·다음 질문",
+                "추정-실제 차이와 조건을 확인하되 개선 성공은 미판정"
+              ]
+            ]
+          }
+        ],
+        "code": {
+          "language": "sql",
+          "dialect": "PostgreSQL 18",
+          "title": "독립 실습 SQL — 실행 미검증",
+          "text": "-- PostgreSQL 18 / 독립 실습 DB용 초안\n-- 이번 환경에서는 실행하지 않았다. 계획·시간은 실행 후 직접 기록한다.\nBEGIN;\n\nCREATE TEMP TABLE sl_query_demo_20261024 (\n    item_id integer,\n    group_id integer\n);\nINSERT INTO sl_query_demo_20261024 VALUES\n    (1, 2), (2, 1), (3, 2), (4, 2), (5, 3);\n\nEXPLAIN\nSELECT item_id\n  FROM sl_query_demo_20261024\n WHERE group_id = 2\n ORDER BY item_id;\n\nEXPLAIN (ANALYZE, BUFFERS)\nSELECT item_id\n  FROM sl_query_demo_20261024\n WHERE group_id = 2\n ORDER BY item_id;\n\nROLLBACK;",
+          "status": "DOCUMENT_COMPARED_NOT_EXECUTED",
+          "notes": [
+            "임시 테이블 생성 권한이 있는 별도 실습 DB를 전제로 한다. 실제 서비스 DB에 연결하지 않았다.",
+            "입력 값의 group_id=2에 해당하는 item_id는 1·3·4다. 실제 계획의 비용·시간·노드 형태는 미리 고정하지 않는다.",
+            "이 SQL에는 데이터를 변경하는 문장에 대한 EXPLAIN ANALYZE를 넣지 않았다."
+          ]
+        },
+        "syntheticCalculation": {
+          "kind": "AUTHOR_SYNTHETIC_NOT_DB_OUTPUT",
+          "estimatedRows": 2,
+          "actualRowsPerLoop": 3,
+          "loops": 4,
+          "totalTimeMsPerLoop": "0.025",
+          "expectedTotalRows": 12,
+          "expectedAccumulatedTimeMs": "0.100",
+          "verification": {
+            "status": "PASSED",
+            "totalRows": 12,
+            "accumulatedTimeMs": "0.100",
+            "dbExecuted": false
+          }
+        },
+        "misconceptions": [
+          "EXPLAIN ANALYZE가 실행 없이 추정만 한다고 보기.",
+          "actual rows와 loops의 관계를 놓치기.",
+          "노드 누적 시간을 전체 사용자 응답 시간과 동일시하기.",
+          "단일 측정의 차이를 최적화 성공 증명으로 기록하기."
+        ],
+        "questions": [
+          {
+            "question": "EXPLAIN의 ANALYZE 옵션은 실제 문장을 실행하는가?",
+            "answer": "실행한다.",
+            "explanation": "이번 자료에서는 실제 DB 실행을 수행하지 않았다."
+          },
+          {
+            "question": "합성 자료의 추정 2행과 실제 평균 3행은 같은 종류의 값인가?",
+            "answer": "추정과 관측 통계라는 다른 종류다.",
+            "explanation": "수치가 다르다는 사실을 조사 질문으로 남긴다."
+          },
+          {
+            "question": "actual rows=3, loops=4의 합계 출력은?",
+            "answer": "12행.",
+            "explanation": "합성 예의 실행당 평균 3에 4를 곱한다."
+          },
+          {
+            "question": "평균 총시간 0.025ms, loops=4의 노드 누적 시간은?",
+            "answer": "0.100ms.",
+            "explanation": "이는 해당 노드 해석이며 전체 네트워크 응답 시간은 아니다."
+          },
+          {
+            "question": "이 문서의 0.025ms를 실제 DB 성능 증거로 쓸 수 있는가?",
+            "answer": "쓸 수 없다.",
+            "explanation": "자체 합성한 연습 값이라고 명시했다."
+          },
+          {
+            "question": "한 기록이 더 작으면 모든 부하에서 개선됐다고 판정하는가?",
+            "answer": "판정하지 않는다.",
+            "explanation": "조건·측정 범위·반복 설계 등을 별도로 검토해야 한다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "실측 숫자와 함께 남길 것?",
+            "back": "쿼리·자료·버전·환경·설정·관찰 조건."
+          },
+          {
+            "front": "반복 노드의 actual rows와 loops?",
+            "back": "실행당 평균과 실행 횟수를 나누어 읽는다."
+          },
+          {
+            "front": "계획 분석과 실행 측정의 차이?",
+            "back": "추정 처리 경로 해석과 실제 실행 통계 관찰의 차이."
+          },
+          {
+            "front": "합성 자료의 사용 범위?",
+            "back": "해석 연습이며 실제 DB 성능 증거가 아니다."
+          }
+        ],
+        "practice": {
+          "title": "실습: 합성 노드 해석과 실측 대장 구분",
+          "type": "SYNTHETIC_MEASUREMENT_INTERPRETATION",
+          "prompt": "합성 값으로 합계 행 수·노드 누적 시간을 계산한다. 다음으로 SQL을 실제 실행한다면 채워야 할 조건 세 가지를 적는다. 합성 값으로 실제 측정 칸을 채우지 않는다.",
+          "expectedColumns": [
+            "항목",
+            "답안 예시"
+          ],
+          "expectedRows": [
+            [
+              "합계 행 수",
+              "3 × 4 = 12행"
+            ],
+            [
+              "노드 누적 시간",
+              "0.025 × 4 = 0.100ms"
+            ],
+            [
+              "실제 기록할 조건",
+              "DBMS·설정, 데이터 버전, 인자·캐시·동시 작업 등의 조건"
+            ],
+            [
+              "미실행 상태",
+              "실제 계획·시간 칸은 미실행으로 유지"
+            ]
+          ],
+          "rubric": [
+            "두 산술 결과를 구한다.",
+            "실제 조건과 합성 값을 나눈다.",
+            "전체 응답 시간·최적화 성공으로 확장하지 않는다."
+          ],
+          "executionStatus": "SYNTHETIC_ARITHMETIC_PASSED_NOT_DB_MEASUREMENT"
+        },
+        "remaining": "처리량·부하 시험 방법 전체, 반복 측정의 통계 설계, 측정만으로 최적화 성공을 단정하는 범위는 제외한다."
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:e7520a52-eed7-5dd1-a415-ce77fcf7ac6e",
+      "kind": "LearningObjective",
+      "text": "실측에 필요한 쿼리·자료·환경·도구 조건을 기록한다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:b94197ea-9ff7-5e06-a193-5c6a3a03e649",
+      "kind": "LearningObjective",
+      "text": "추정 행 수와 실제 행 수·반복 횟수를 구분한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:82a9ab36-72bd-5f33-8cc3-58175908551e",
+      "kind": "LearningObjective",
+      "text": "한 노드의 통계를 전체 응답 시간·개선 성공과 구분한다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:f2cb62cb-66b5-57ce-9cdc-6c16963f1bbe",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "실행 통계는 실제 실행을 동반한다",
+        "paragraphs": [
+          "PostgreSQL EXPLAIN의 ANALYZE 옵션은 문장을 실제로 실행한다. 이 단원의 독립 실습은 SELECT만 관찰하도록 구성했다. 로컬에 PostgreSQL이 없어 아래 SQL 실행과 시간 측정은 하지 않았다."
+        ],
+        "epistemicKind": "VERSIONED_TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:b5d7aa46-341e-5916-98a2-3a9e0feefd3f"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:eae24cbc-4b29-53c4-95f7-f456b7f6cbcb",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "조건을 빼면 숫자를 잘못 비교할 수 있다",
+        "paragraphs": [
+          "쿼리·인자·데이터 버전·DBMS 버전·설정과 캐시·동시 작업 등 관찰 조건을 함께 기록한다. 실제로 기록하지 않은 조건은 미확인으로 둔다. 아래 3행·4회·0.025ms는 해석 연습을 위한 자체 합성 값이며 측정 증거가 아니다."
+        ],
+        "epistemicKind": "ORIGINAL_MEASUREMENT_TEMPLATE"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:39788e03-d2e3-50b5-9078-cdfe8e2f8e4c",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "반복 노드의 평균과 전체를 구분한다",
+        "paragraphs": [
+          "PostgreSQL의 반복 노드에서 actual rows와 노드 시간은 실행당 평균으로 표시된다. 합성 예의 rows=3, loops=4는 합계 12행에 해당한다. 평균 총시간 0.025ms에 4를 곱하면 그 노드의 누적 시간 0.100ms로 읽는다. 상하위 포함 시간이나 네트워크 전체 응답 시간으로 다시 합산하지 않는다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE_WITH_SYNTHETIC_ARITHMETIC"
+      },
+      "referenceIds": [
+        "editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee",
+        "editorial:reference:b5d7aa46-341e-5916-98a2-3a9e0feefd3f"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:da6f8d50-d418-59c7-9c57-6bb67dbf5b72",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "prose",
+        "title": "관찰과 최적화 판정을 구분한다",
+        "paragraphs": [
+          "추정 행 수와 실제 행 수가 다른지는 추가 조사 질문이 된다. 측정 도구 자체의 계측 비용과 클라이언트 전달 범위도 고려해야 한다. 한 번의 기록이 더 작다고 일반적인 속도 우월성·부하 처리량·통계적 개선 성공을 확정하지 않는다."
+        ],
+        "epistemicKind": "EDITORIAL_LIMIT"
+      },
+      "referenceIds": [
+        "editorial:reference:b5d7aa46-341e-5916-98a2-3a9e0feefd3f"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/sections/3",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:17acc505-a58a-5f67-841b-4c2e2fb2179e",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "table",
+        "title": "자체 합성 하위 노드 자료 — 실측 아님",
+        "columns": [
+          "필드",
+          "연습 값",
+          "해석"
+        ],
+        "rows": [
+          [
+            "estimated rows",
+            2,
+            "실행당 예상 출력"
+          ],
+          [
+            "actual rows",
+            3,
+            "실행당 평균 실제 출력이라는 가정"
+          ],
+          [
+            "loops",
+            4,
+            "실행 횟수"
+          ],
+          [
+            "actual total time",
+            "0.025ms",
+            "실행당 평균 총시간이라는 가정"
+          ],
+          [
+            "합계 출력·누적 시간",
+            "12행 / 0.100ms",
+            "합성 자료의 산술 해석. 전체 쿼리 지연 아님"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:2c0ba583-bada-557b-b868-b625f3cd9276",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "table",
+        "title": "실행 후 채울 관찰 대장",
+        "columns": [
+          "기록할 항목",
+          "이번 자료의 상태"
+        ],
+        "rows": [
+          [
+            "DBMS 버전·환경",
+            "PostgreSQL 18용 SQL 초안. 실제 서버 미실행"
+          ],
+          [
+            "쿼리·데이터",
+            "아래 독립 실습 SQL"
+          ],
+          [
+            "인자·설정·동시 작업·캐시 조건",
+            "실제 관찰 전이므로 미확인"
+          ],
+          [
+            "실제 계획·행 수·시간·반복 횟수",
+            "실행 로그 없음. 합성 수치와 구분"
+          ],
+          [
+            "해석·다음 질문",
+            "추정-실제 차이와 조건을 확인하되 개선 성공은 미판정"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/tables/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:c75f48fe-ab0f-55ee-a7b1-5b4e21e13267",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "code",
+        "language": "sql",
+        "dialect": "PostgreSQL 18",
+        "title": "독립 실습 SQL — 실행 미검증",
+        "text": "-- PostgreSQL 18 / 독립 실습 DB용 초안\n-- 이번 환경에서는 실행하지 않았다. 계획·시간은 실행 후 직접 기록한다.\nBEGIN;\n\nCREATE TEMP TABLE sl_query_demo_20261024 (\n    item_id integer,\n    group_id integer\n);\nINSERT INTO sl_query_demo_20261024 VALUES\n    (1, 2), (2, 1), (3, 2), (4, 2), (5, 3);\n\nEXPLAIN\nSELECT item_id\n  FROM sl_query_demo_20261024\n WHERE group_id = 2\n ORDER BY item_id;\n\nEXPLAIN (ANALYZE, BUFFERS)\nSELECT item_id\n  FROM sl_query_demo_20261024\n WHERE group_id = 2\n ORDER BY item_id;\n\nROLLBACK;",
+        "status": "DOCUMENT_COMPARED_NOT_EXECUTED",
+        "notes": [
+          "임시 테이블 생성 권한이 있는 별도 실습 DB를 전제로 한다. 실제 서비스 DB에 연결하지 않았다.",
+          "입력 값의 group_id=2에 해당하는 item_id는 1·3·4다. 실제 계획의 비용·시간·노드 형태는 미리 고정하지 않는다.",
+          "이 SQL에는 데이터를 변경하는 문장에 대한 EXPLAIN ANALYZE를 넣지 않았다."
+        ]
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/code",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:99fbc462-7e6c-5978-a0cc-d31339192cc8",
+      "kind": "ContentBlock",
+      "order": 8,
+      "content": {
+        "type": "synthetic-data",
+        "title": "합성 측정 자료",
+        "record": {
+          "kind": "AUTHOR_SYNTHETIC_NOT_DB_OUTPUT",
+          "estimatedRows": 2,
+          "actualRowsPerLoop": 3,
+          "loops": 4,
+          "totalTimeMsPerLoop": "0.025",
+          "expectedTotalRows": 12,
+          "expectedAccumulatedTimeMs": "0.100",
+          "verification": {
+            "status": "PASSED",
+            "totalRows": 12,
+            "accumulatedTimeMs": "0.100",
+            "dbExecuted": false
+          }
+        },
+        "isRealMeasurement": false
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/syntheticCalculation",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:060e3abd-a7c9-57f2-a229-7a31f93d17c0",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "EXPLAIN의 ANALYZE 옵션은 실제 문장을 실행하는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "실행한다.",
+      "explanation": "이번 자료에서는 실제 DB 실행을 수행하지 않았다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:e7520a52-eed7-5dd1-a415-ce77fcf7ac6e"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:48c3bd10-0bc9-56a3-aa50-8e62d540cca7",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "합성 자료의 추정 2행과 실제 평균 3행은 같은 종류의 값인가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "추정과 관측 통계라는 다른 종류다.",
+      "explanation": "수치가 다르다는 사실을 조사 질문으로 남긴다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:b94197ea-9ff7-5e06-a193-5c6a3a03e649"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:e3f9958b-86f3-5ef6-ad99-57d1f0fc54e3",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "actual rows=3, loops=4의 합계 출력은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "12행.",
+      "explanation": "합성 예의 실행당 평균 3에 4를 곱한다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:b94197ea-9ff7-5e06-a193-5c6a3a03e649"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:1732ca31-0e8b-54bc-a557-5d69080f321f",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "평균 총시간 0.025ms, loops=4의 노드 누적 시간은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "0.100ms.",
+      "explanation": "이는 해당 노드 해석이며 전체 네트워크 응답 시간은 아니다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:b94197ea-9ff7-5e06-a193-5c6a3a03e649"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:15f6049c-31f0-505b-8d27-25ad0c9052d7",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "이 문서의 0.025ms를 실제 DB 성능 증거로 쓸 수 있는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "쓸 수 없다.",
+      "explanation": "자체 합성한 연습 값이라고 명시했다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:82a9ab36-72bd-5f33-8cc3-58175908551e"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:40261a2c-821b-518f-bac1-24cc93cb4664",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "한 기록이 더 작으면 모든 부하에서 개선됐다고 판정하는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "판정하지 않는다.",
+      "explanation": "조건·측정 범위·반복 설계 등을 별도로 검토해야 한다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:82a9ab36-72bd-5f33-8cc3-58175908551e"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:e12bb856-53c1-5e54-a810-6ce997eabc27",
+      "kind": "Flashcard",
+      "front": "실측 숫자와 함께 남길 것?",
+      "back": "쿼리·자료·버전·환경·설정·관찰 조건.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:4a788981-b499-565b-be4f-ed4818a41d0d",
+      "kind": "Flashcard",
+      "front": "반복 노드의 actual rows와 loops?",
+      "back": "실행당 평균과 실행 횟수를 나누어 읽는다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:22a49b9a-dc26-5932-bf12-359dbd3b6087",
+      "kind": "Flashcard",
+      "front": "계획 분석과 실행 측정의 차이?",
+      "back": "추정 처리 경로 해석과 실제 실행 통계 관찰의 차이.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:9cbc2232-952f-5549-9bde-209daab61977",
+      "kind": "Flashcard",
+      "front": "합성 자료의 사용 범위?",
+      "back": "해석 연습이며 실제 DB 성능 증거가 아니다.",
+      "order": 4,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/cards/3",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:practice:fe87e2f5-7fb5-5277-b056-56937397ed4c",
+      "kind": "PracticalExercise",
+      "title": "실습: 합성 노드 해석과 실측 대장 구분",
+      "prompt": "합성 값으로 합계 행 수·노드 누적 시간을 계산한다. 다음으로 SQL을 실제 실행한다면 채워야 할 조건 세 가지를 적는다. 합성 값으로 실제 측정 칸을 채우지 않는다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "항목",
+        "답안 예시"
+      ],
+      "expectedRows": [
+        [
+          "합계 행 수",
+          "3 × 4 = 12행"
+        ],
+        [
+          "노드 누적 시간",
+          "0.025 × 4 = 0.100ms"
+        ],
+        [
+          "실제 기록할 조건",
+          "DBMS·설정, 데이터 버전, 인자·캐시·동시 작업 등의 조건"
+        ],
+        [
+          "미실행 상태",
+          "실제 계획·시간 칸은 미실행으로 유지"
+        ]
+      ],
+      "rubric": [
+        "두 산술 결과를 구한다.",
+        "실제 조건과 합성 값을 나눈다.",
+        "전체 응답 시간·최적화 성공으로 확장하지 않는다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "SYNTHETIC_ARITHMETIC_PASSED_NOT_DB_MEASUREMENT",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/3/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:e7520a52-eed7-5dd1-a415-ce77fcf7ac6e",
+        "editorial:objective:b94197ea-9ff7-5e06-a193-5c6a3a03e649",
+        "editorial:objective:82a9ab36-72bd-5f33-8cc3-58175908551e"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee",
+      "kind": "TechnicalReference",
+      "sourceCode": "PG1",
+      "sourceLibraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+      "originalReference": {
+        "sourceId": "PG1",
+        "title": "PostgreSQL 18 — Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/18/using-explain.html",
+        "pinpoint": "§14.1.1 estimated costs/rows; §14.1.2 actual time/rows/loops",
+        "inspection": "SELECTED_SECTIONS_READ",
+        "checkedOn": "2026-10-24",
+        "role": "VERSIONED_TECHNICAL_REFERENCE",
+        "limit": "아래 수치·노드는 자체 합성 예제이며 공식 문서의 실행 결과를 복제하지 않았다. PostgreSQL 실행은 미실시다."
+      },
+      "title": "PostgreSQL 18 — Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:b5d7aa46-341e-5916-98a2-3a9e0feefd3f",
+      "kind": "TechnicalReference",
+      "sourceCode": "PG2",
+      "sourceLibraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+      "originalReference": {
+        "sourceId": "PG2",
+        "title": "PostgreSQL 18 — EXPLAIN command",
+        "url": "https://www.postgresql.org/docs/18/sql-explain.html",
+        "pinpoint": "ANALYZE, TIMING, SUMMARY; execution and instrumentation caveats",
+        "inspection": "BODY_READ",
+        "checkedOn": "2026-10-24",
+        "role": "VERSIONED_TECHNICAL_REFERENCE",
+        "limit": "실제 실행 통계와 측정 도구의 범위를 구분한다. 네트워크 응답·처리량·통계적 우월성 전체를 증명하지 않는다."
+      },
+      "title": "PostgreSQL 18 — EXPLAIN command",
+      "url": "https://www.postgresql.org/docs/18/sql-explain.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected source entities only; not the whole 24-lesson bundle",
+    "No raw HTML or ZIP byte-hash verification",
+    "Source PASSED synthetic arithmetic is not a PostgreSQL execution or approval"
+  ]
+}
