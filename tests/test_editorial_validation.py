@@ -37,7 +37,7 @@ class EditorialValidationTests(unittest.TestCase):
              patch("subprocess.Popen", side_effect=AssertionError("no examples")):
             result = validation.validate_editorial(self.root)
         self.assertEqual(result["status"], "PASS", result)
-        self.assertEqual(set(result["gates"]), {"editorial", "fullSchema", "objectiveReview", "securityReview"})
+        self.assertEqual(set(result["gates"]), {"editorial", "fullSchema", "objectiveReview", "securityReview", "inputStability"})
         self.assertTrue(all(g["required"] and g["status"] == "PASS" for g in result["gates"].values()))
         self.assertEqual(result["gates"]["fullSchema"]["documents"], 71)
         self.assertEqual(result["gates"]["editorial"]["moduleAssets"], 843)

@@ -175,7 +175,12 @@ def check_packet(root=ROOT, packet_path=PACKET_PATH, markdown_path=MARKDOWN_PATH
         errors.append("REVIEW_PACKET_CONTENT_OR_INPUT_MISMATCH")
     if Path(markdown_path).read_text(encoding="utf-8") != render_markdown(expected):
         errors.append("REVIEW_MARKDOWN_MISMATCH")
-    return {"status": "FAIL" if errors else "PASS", "reviewEntries": len(expected["entries"]),
+    inputs = dict(expected["relevantInputSha256"])
+    for path in (Path(packet_path), Path(markdown_path)):
+        resolved = path.resolve()
+        key = str(resolved.relative_to(Path(root).resolve())) if resolved.is_relative_to(Path(root).resolve()) else str(resolved)
+        inputs[key] = sha256(path)
+    return {"status": "FAIL" if errors else "PASS", "reviewEntries": len(expected["entries"]), "inputSha256": inputs,
             "errors": errors, "humanDecisionsRecorded": 0, "expertReview": "HOLD",
             "rightsStatus": "UNKNOWN", "publishable": False, "remoteCI": "NOT_ASSESSED"}
 

@@ -1,0 +1,68 @@
+[
+  {
+    "probe": "after-last-gate-change",
+    "temporaryCopyOnly": true,
+    "status": "FAIL",
+    "contentGates": {
+      "editorial": "PASS",
+      "fullSchema": "PASS",
+      "objectiveReview": "PASS",
+      "securityReview": "PASS"
+    },
+    "inputStability": {
+      "required": true,
+      "status": "FAIL",
+      "errorCodes": [
+        "CONTENT_INPUT_CHANGED"
+      ],
+      "contentFiles": 233,
+      "validatorFiles": 14,
+      "observedFiles": 209,
+      "beforeContentFingerprintSha256": "36e50cdbc0881f9fb4cff4b98795c85ae1882b944d3816f7d0f611cf3d636430",
+      "afterContentFingerprintSha256": "034fdf4b71db540082b7ee702a412e062a7c0725ea76b5c8de3c0785cf17a158",
+      "beforeValidatorFingerprintSha256": "320d3030b1eb06baacc0c5433a95b4b87f30f9bdbe2b855af6bd08a94e13d947",
+      "afterValidatorFingerprintSha256": "320d3030b1eb06baacc0c5433a95b4b87f30f9bdbe2b855af6bd08a94e13d947",
+      "changedInputs": [
+        "content/drafts/info-process-engineer/c02/lesson.ko.md"
+      ],
+      "changedValidators": [],
+      "uncoveredInputs": [],
+      "observedHashMismatches": [],
+      "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+    },
+    "publishable": false
+  },
+  {
+    "probe": "uncovered-actual-input",
+    "temporaryCopyOnly": true,
+    "status": "FAIL",
+    "contentGates": {
+      "editorial": "PASS",
+      "fullSchema": "PASS",
+      "objectiveReview": "PASS",
+      "securityReview": "PASS"
+    },
+    "inputStability": {
+      "required": true,
+      "status": "FAIL",
+      "errorCodes": [
+        "INPUT_COVERAGE_GAP"
+      ],
+      "contentFiles": 233,
+      "validatorFiles": 14,
+      "observedFiles": 210,
+      "beforeContentFingerprintSha256": "87b94e6fe4c52e6ef4555baec37aa67023af2a2b0d9f0437809267a8bd04f71a",
+      "afterContentFingerprintSha256": "87b94e6fe4c52e6ef4555baec37aa67023af2a2b0d9f0437809267a8bd04f71a",
+      "beforeValidatorFingerprintSha256": "320d3030b1eb06baacc0c5433a95b4b87f30f9bdbe2b855af6bd08a94e13d947",
+      "afterValidatorFingerprintSha256": "320d3030b1eb06baacc0c5433a95b4b87f30f9bdbe2b855af6bd08a94e13d947",
+      "changedInputs": [],
+      "changedValidators": [],
+      "uncoveredInputs": [
+        "content/evidence/uncovered-input.json"
+      ],
+      "observedHashMismatches": [],
+      "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+    },
+    "publishable": false
+  }
+]

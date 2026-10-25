@@ -333,6 +333,7 @@ def check(root=ROOT):
         if checker.read(root / MARKDOWN) != render(expected):
             raise ValueError('review Markdown is stale or altered')
         return {'status': 'PASS', 'scope': 'SELECTED_EXISTING_EDITORIAL_PROPOSALS_ONLY', 'counts': expected['counts'],
+                'inputSha256': {**expected['inputSha256'], **checker.inputs},
                 'sourceExecutionReviewHolds': len(expected['sourceExecutionNotes']), 'existingModuleReviewHolds': 9,
                 'practiceEvidenceBindings': 4, 'uniqueHistoricalFunctionCalls': 38,
                 'humanDecisions': 0, 'newRuntimeExecutions': 0, 'remoteCI': 'NOT_ASSESSED',
