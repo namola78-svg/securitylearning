@@ -1,0 +1,510 @@
+{
+  "format": "securitylearning.scheduling-model-cases",
+  "version": 1,
+  "assumptions": {
+    "cpuCount": 1,
+    "ioIncluded": false,
+    "switchOverhead": 0,
+    "timeUnit": "ABSTRACT_INTEGER_UNIT_NOT_MEASURED_MS",
+    "sameArrivalOrder": "INPUT_ORDER",
+    "arrivalAtSliceEnd": "ADMIT_ARRIVALS_BEFORE_UNFINISHED_REQUEUE",
+    "knownPositiveCpuBursts": true,
+    "kernelSchedulerObserved": false
+  },
+  "cases": [
+    {
+      "id": "editorial:scenario-evidence:674ee392-3e58-5fd2-8e09-6f4903c23e8d",
+      "code": "M1F",
+      "workloadCode": "M1",
+      "policy": "FCFS",
+      "quantum": null,
+      "jobs": [
+        {
+          "job": "A",
+          "arrival": 0,
+          "burst": 4
+        },
+        {
+          "job": "B",
+          "arrival": 0,
+          "burst": 3
+        },
+        {
+          "job": "C",
+          "arrival": 0,
+          "burst": 1
+        }
+      ],
+      "expected": {
+        "timeline": [
+          {
+            "job": "A",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "job": "B",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "job": "C",
+            "start": 7,
+            "end": 8
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 0,
+            "burst": 4,
+            "firstStart": 0,
+            "completion": 4,
+            "turnaround": 4,
+            "waiting": 0,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 0,
+            "burst": 3,
+            "firstStart": 4,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 4,
+            "response": 4
+          },
+          {
+            "job": "C",
+            "arrival": 0,
+            "burst": 1,
+            "firstStart": 7,
+            "completion": 8,
+            "turnaround": 8,
+            "waiting": 7,
+            "response": 7
+          }
+        ],
+        "means": {
+          "turnaround": "19/3",
+          "waiting": "11/3",
+          "response": "11/3"
+        },
+        "horizon": 8,
+        "busyTime": 8,
+        "idleTime": 0
+      }
+    },
+    {
+      "id": "editorial:scenario-evidence:3e682aff-04a4-5e55-ab92-c2435fd3fe23",
+      "code": "M1R",
+      "workloadCode": "M1",
+      "policy": "RR",
+      "quantum": 2,
+      "jobs": [
+        {
+          "job": "A",
+          "arrival": 0,
+          "burst": 4
+        },
+        {
+          "job": "B",
+          "arrival": 0,
+          "burst": 3
+        },
+        {
+          "job": "C",
+          "arrival": 0,
+          "burst": 1
+        }
+      ],
+      "expected": {
+        "timeline": [
+          {
+            "job": "A",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "job": "B",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "job": "C",
+            "start": 4,
+            "end": 5
+          },
+          {
+            "job": "A",
+            "start": 5,
+            "end": 7
+          },
+          {
+            "job": "B",
+            "start": 7,
+            "end": 8
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 0,
+            "burst": 4,
+            "firstStart": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 3,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 0,
+            "burst": 3,
+            "firstStart": 2,
+            "completion": 8,
+            "turnaround": 8,
+            "waiting": 5,
+            "response": 2
+          },
+          {
+            "job": "C",
+            "arrival": 0,
+            "burst": 1,
+            "firstStart": 4,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 4,
+            "response": 4
+          }
+        ],
+        "means": {
+          "turnaround": "20/3",
+          "waiting": "4",
+          "response": "2"
+        },
+        "horizon": 8,
+        "busyTime": 8,
+        "idleTime": 0
+      }
+    },
+    {
+      "id": "editorial:scenario-evidence:b03d4194-3730-525c-aeea-5c10393df10f",
+      "code": "M2F",
+      "workloadCode": "M2",
+      "policy": "FCFS",
+      "quantum": null,
+      "jobs": [
+        {
+          "job": "A",
+          "arrival": 1,
+          "burst": 3
+        },
+        {
+          "job": "B",
+          "arrival": 2,
+          "burst": 2
+        },
+        {
+          "job": "C",
+          "arrival": 4,
+          "burst": 1
+        }
+      ],
+      "expected": {
+        "timeline": [
+          {
+            "job": null,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "job": "A",
+            "start": 1,
+            "end": 4
+          },
+          {
+            "job": "B",
+            "start": 4,
+            "end": 6
+          },
+          {
+            "job": "C",
+            "start": 6,
+            "end": 7
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 1,
+            "burst": 3,
+            "firstStart": 1,
+            "completion": 4,
+            "turnaround": 3,
+            "waiting": 0,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 2,
+            "burst": 2,
+            "firstStart": 4,
+            "completion": 6,
+            "turnaround": 4,
+            "waiting": 2,
+            "response": 2
+          },
+          {
+            "job": "C",
+            "arrival": 4,
+            "burst": 1,
+            "firstStart": 6,
+            "completion": 7,
+            "turnaround": 3,
+            "waiting": 2,
+            "response": 2
+          }
+        ],
+        "means": {
+          "turnaround": "10/3",
+          "waiting": "4/3",
+          "response": "4/3"
+        },
+        "horizon": 7,
+        "busyTime": 6,
+        "idleTime": 1
+      }
+    },
+    {
+      "id": "editorial:scenario-evidence:a942eab4-83e6-51a1-8d8e-2366a8ec762c",
+      "code": "M2R",
+      "workloadCode": "M2",
+      "policy": "RR",
+      "quantum": 2,
+      "jobs": [
+        {
+          "job": "A",
+          "arrival": 1,
+          "burst": 3
+        },
+        {
+          "job": "B",
+          "arrival": 2,
+          "burst": 2
+        },
+        {
+          "job": "C",
+          "arrival": 4,
+          "burst": 1
+        }
+      ],
+      "expected": {
+        "timeline": [
+          {
+            "job": null,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "job": "A",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "job": "B",
+            "start": 3,
+            "end": 5
+          },
+          {
+            "job": "A",
+            "start": 5,
+            "end": 6
+          },
+          {
+            "job": "C",
+            "start": 6,
+            "end": 7
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 1,
+            "burst": 3,
+            "firstStart": 1,
+            "completion": 6,
+            "turnaround": 5,
+            "waiting": 2,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 2,
+            "burst": 2,
+            "firstStart": 3,
+            "completion": 5,
+            "turnaround": 3,
+            "waiting": 1,
+            "response": 1
+          },
+          {
+            "job": "C",
+            "arrival": 4,
+            "burst": 1,
+            "firstStart": 6,
+            "completion": 7,
+            "turnaround": 3,
+            "waiting": 2,
+            "response": 2
+          }
+        ],
+        "means": {
+          "turnaround": "11/3",
+          "waiting": "5/3",
+          "response": "1"
+        },
+        "horizon": 7,
+        "busyTime": 6,
+        "idleTime": 1
+      }
+    },
+    {
+      "id": "editorial:scenario-evidence:6570da8f-f147-56a6-baff-178a37fa1ebd",
+      "code": "M3F",
+      "workloadCode": "M3",
+      "policy": "FCFS",
+      "quantum": null,
+      "jobs": [
+        {
+          "job": "A",
+          "arrival": 0,
+          "burst": 4
+        },
+        {
+          "job": "B",
+          "arrival": 2,
+          "burst": 1
+        }
+      ],
+      "expected": {
+        "timeline": [
+          {
+            "job": "A",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "job": "B",
+            "start": 4,
+            "end": 5
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 0,
+            "burst": 4,
+            "firstStart": 0,
+            "completion": 4,
+            "turnaround": 4,
+            "waiting": 0,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 2,
+            "burst": 1,
+            "firstStart": 4,
+            "completion": 5,
+            "turnaround": 3,
+            "waiting": 2,
+            "response": 2
+          }
+        ],
+        "means": {
+          "turnaround": "7/2",
+          "waiting": "1",
+          "response": "1"
+        },
+        "horizon": 5,
+        "busyTime": 5,
+        "idleTime": 0
+      }
+    },
+    {
+      "id": "editorial:scenario-evidence:51a093be-7438-5832-8f5f-c9581a95cd18",
+      "code": "M3R",
+      "workloadCode": "M3",
+      "policy": "RR",
+      "quantum": 2,
+      "jobs": [
+        {
+          "job": "A",
+          "arrival": 0,
+          "burst": 4
+        },
+        {
+          "job": "B",
+          "arrival": 2,
+          "burst": 1
+        }
+      ],
+      "expected": {
+        "timeline": [
+          {
+            "job": "A",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "job": "B",
+            "start": 2,
+            "end": 3
+          },
+          {
+            "job": "A",
+            "start": 3,
+            "end": 5
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 0,
+            "burst": 4,
+            "firstStart": 0,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 1,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 2,
+            "burst": 1,
+            "firstStart": 2,
+            "completion": 3,
+            "turnaround": 1,
+            "waiting": 0,
+            "response": 0
+          }
+        ],
+        "means": {
+          "turnaround": "3",
+          "waiting": "1/2",
+          "response": "0"
+        },
+        "horizon": 5,
+        "busyTime": 5,
+        "idleTime": 0
+      }
+    }
+  ],
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
