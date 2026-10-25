@@ -1,0 +1,174 @@
+{
+  "localReviewStatus": "PASS",
+  "directOverlayLegacy118": "INCOMPATIBLE_FIXED_INPUTS",
+  "remoteCI": "NOT_RUN",
+  "validationDecision": "VALIDATION_HOLD",
+  "profiles": {
+    "baseline118": [
+      {
+        "label": "baseline-extension",
+        "exitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "baseline-schema",
+        "exitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "baseline-test-five_package_schema_followup",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 10
+      },
+      {
+        "label": "baseline-test-four_package_schema_review",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 8
+      },
+      {
+        "label": "baseline-test-five_package_extension",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 18
+      },
+      {
+        "label": "baseline-test-four_package_review",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 47
+      },
+      {
+        "label": "baseline-test-handbook_programme_bridge_integrity",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 22
+      },
+      {
+        "label": "baseline-test-ontology_validation",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 19
+      }
+    ],
+    "requestedCombined": [
+      {
+        "label": "requested-legacy-extension",
+        "exitCode": 1,
+        "status": "EXPECTED_INCOMPATIBILITY",
+        "expectedError": "EXTENSION_INPUT_CHANGED:"
+      },
+      {
+        "label": "requested-legacy-schema",
+        "exitCode": 1,
+        "status": "EXPECTED_INCOMPATIBILITY",
+        "expectedError": "FOLLOWUP_INPUT_CHANGED:"
+      },
+      {
+        "label": "requested-combined",
+        "exitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "requested-four_package_ontology_review",
+        "exitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "requested-four_package_schema_review",
+        "exitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "requested-test-four_package_review",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 49
+      },
+      {
+        "label": "requested-test-four_package_schema_review",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 8
+      },
+      {
+        "label": "requested-test-ontology_validation",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 19
+      }
+    ],
+    "currentCombined": [
+      {
+        "label": "current-legacy-extension",
+        "exitCode": 1,
+        "status": "EXPECTED_INCOMPATIBILITY",
+        "expectedError": "EXTENSION_INPUT_CHANGED:"
+      },
+      {
+        "label": "current-legacy-schema",
+        "exitCode": 1,
+        "status": "EXPECTED_INCOMPATIBILITY",
+        "expectedError": "FOLLOWUP_INPUT_CHANGED:"
+      },
+      {
+        "label": "current-combined",
+        "exitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "current-four_package_ontology_review",
+        "exitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "current-four_package_schema_review",
+        "exitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "current-four_package_source_chain",
+        "exitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "current-test-four_package_review",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 49
+      },
+      {
+        "label": "current-test-four_package_schema_review",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 8
+      },
+      {
+        "label": "current-test-ontology_validation",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 19
+      },
+      {
+        "label": "current-test-four_package_source_chain",
+        "exitCode": 0,
+        "status": "PASS",
+        "tests": 22
+      }
+    ]
+  },
+  "rawSourceChecks": {
+    "handbook": "NOT_PROVIDED",
+    "catalogDrafts": "NOT_PROVIDED",
+    "catalogWorksheet": "NOT_PROVIDED"
+  },
+  "originalPinsRefreshed": 0,
+  "teachingExecutions": 0,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "rightsStatus": "UNKNOWN",
+  "expertApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

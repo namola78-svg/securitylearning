@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "remoteExecution": "NOT_RUN",
+  "workflows": [
+    {
+      "path": ".github/workflows/pr-ci.yml",
+      "jobs": [
+        "web",
+        "browser",
+        "flashcards"
+      ],
+      "status": "YAML_PARSED_STATIC_ONLY"
+    },
+    {
+      "path": ".github/workflows/pr10-evidence-archive.yml",
+      "jobs": [
+        "archive"
+      ],
+      "status": "YAML_PARSED_STATIC_ONLY"
+    },
+    {
+      "path": ".github/workflows/four-package-ontology-review.yml",
+      "jobs": [
+        "review"
+      ],
+      "status": "YAML_PARSED_STATIC_ONLY"
+    },
+    {
+      "path": ".github/workflows/five-package-extension.yml",
+      "jobs": [
+        "extension"
+      ],
+      "status": "YAML_PARSED_STATIC_ONLY"
+    },
+    {
+      "path": ".github/workflows/pr116-pr118-compatibility.yml",
+      "jobs": [
+        "compatibility"
+      ],
+      "status": "YAML_PARSED_STATIC_ONLY"
+    },
+    {
+      "path": ".github/workflows/content-integrity.yml",
+      "jobs": [
+        "handbook-bridge",
+        "editorial",
+        "full-schema"
+      ],
+      "status": "YAML_PARSED_STATIC_ONLY"
+    },
+    {
+      "path": ".github/workflows/five-package-schema-followup.yml",
+      "jobs": [
+        "schema-handoff"
+      ],
+      "status": "YAML_PARSED_STATIC_ONLY"
+    },
+    {
+      "path": "content/reviews/pr116-pr118-compatibility-20261025/upstream/requested/.github/workflows/four-package-ontology-review.yml",
+      "jobs": [
+        "review",
+        "schema"
+      ],
+      "status": "YAML_PARSED_STATIC_ONLY"
+    },
+    {
+      "path": "content/reviews/pr116-pr118-compatibility-20261025/upstream/current/.github/workflows/four-package-ontology-review.yml",
+      "jobs": [
+        "review",
+        "schema"
+      ],
+      "status": "YAML_PARSED_STATIC_ONLY"
+    }
+  ]
+}
