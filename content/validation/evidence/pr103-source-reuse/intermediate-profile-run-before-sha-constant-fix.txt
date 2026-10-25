@@ -1,0 +1,40 @@
+test_c04_historical_inspection_change_is_not_a_content_only_change (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_c04_historical_inspection_change_is_not_a_content_only_change) ... ok
+test_c04_official_source_change_also_requires_separate_review (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_c04_official_source_change_also_requires_separate_review) ... ok
+test_c04_sync_alias_mutation_reuses_strengthened_source_checker (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_c04_sync_alias_mutation_reuses_strengthened_source_checker) ... ok
+test_c04_sync_entity_hash_cannot_be_accepted_by_repin (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_c04_sync_entity_hash_cannot_be_accepted_by_repin) ... ok
+test_changed_checker_without_repin_still_fails (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_changed_checker_without_repin_still_fails) ... ok
+test_cli_requires_explicit_pr103_selection (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_cli_requires_explicit_pr103_selection) ... ok
+test_cli_unknown_profile_is_not_silently_coerced (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_cli_unknown_profile_is_not_silently_coerced) ... ok
+test_default_profile_never_falls_forward_to_pr103 (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_default_profile_never_falls_forward_to_pr103) ... ok
+test_even_harmless_c04_revision_cannot_be_reapproved_by_repin (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_even_harmless_c04_revision_cannot_be_reapproved_by_repin) ... ok
+test_legacy_command_remains_byte_preserved_and_rejects_both_changes (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_legacy_command_remains_byte_preserved_and_rejects_both_changes) ... FAIL
+test_missing_original_packet_does_not_fallback (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_missing_original_packet_does_not_fallback) ... ok
+test_non_string_profile_fails_closed (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_non_string_profile_fails_closed) ... ok
+test_old_c04_pin_is_rejected_by_explicit_pr103 (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_old_c04_pin_is_rejected_by_explicit_pr103) ... ok
+test_original_packet_change_during_read_is_observed (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_original_packet_change_during_read_is_observed) ... ok
+test_original_packet_is_required_byte_for_byte (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_original_packet_is_required_byte_for_byte) ... ok
+test_original_packet_symlink_is_rejected (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_original_packet_symlink_is_rejected) ... ok
+test_original_pairs_cannot_be_reinterpreted_by_new_notes (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_original_pairs_cannot_be_reinterpreted_by_new_notes) ... ok
+test_pr103_cannot_select_historical_packet (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_pr103_cannot_select_historical_packet) ... ok
+test_pr97_cannot_accept_pr103_packet (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_pr97_cannot_accept_pr103_packet) ... ok
+test_prior_binding_cannot_claim_a_new_original (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_prior_binding_cannot_claim_a_new_original) ... ok
+test_repinning_changed_checker_is_still_rejected (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_repinning_changed_checker_is_still_rejected) ... ok
+test_unknown_profile_fails_closed (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_unknown_profile_fails_closed) ... ok
+test_unknown_target_revision_is_rejected (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_unknown_target_revision_is_rejected) ... ok
+test_wrong_target_base_is_not_detected_or_repaired (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_wrong_target_base_is_not_detected_or_repaired) ... ok
+
+======================================================================
+FAIL: test_legacy_command_remains_byte_preserved_and_rejects_both_changes (test_technical_source_reuse_pr103_profiles.TechnicalSourceReuseProfileTests.test_legacy_command_remains_byte_preserved_and_rejects_both_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/eeafba96edd6/repo/tests/test_technical_source_reuse_pr103_profiles.py", line 187, in test_legacy_command_remains_byte_preserved_and_rejects_both_changes
+    self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(),
+AssertionError: 'e98ec3d6f5fd01aa006eeeb2b3184ab2214953fd96b737f37b150861e0f704e7' != '6fa69949d48b4d89f19b2575b550b7f47ebbb6122e799991d1aa1a0721c74d154'
+- e98ec3d6f5fd01aa006eeeb2b3184ab2214953fd96b737f37b150861e0f704e7
++ 6fa69949d48b4d89f19b2575b550b7f47ebbb6122e799991d1aa1a0721c74d154
+
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.092s
+
+FAILED (failures=1)

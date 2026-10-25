@@ -1,0 +1,165 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/technical_source_reuse_review.py"
+  ],
+  "exitCode": 1,
+  "seconds": 0.079,
+  "result": {
+    "status": "FAIL",
+    "scope": "EDITORIAL_LINK_CANDIDATE_CONSISTENCY_ONLY",
+    "baseCommit": "42ab9212a98aa315b3a24494c505946eabad9dc4",
+    "pairsChecked": 7,
+    "inputFilesChecked": 16,
+    "reviewSha256": "b359d91b9648ae5e9e0df78b113a0d6b396525c688ba461b84aceb5cfe340b98",
+    "existingTechnicalRecordsChecked": 14,
+    "existingLocalSnapshotReferences": 7,
+    "historicalCaptureHolds": [
+      {
+        "file": "content/drafts/info-process-engineer/c02/module.json",
+        "at": "/technicalSources/0",
+        "id": "N1",
+        "status": "HOLD",
+        "snapshotValidation": "NOT_RUN",
+        "historicalBaselineMatch": true,
+        "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"
+      },
+      {
+        "file": "content/drafts/info-process-engineer/c02/module.json",
+        "at": "/technicalSources/1",
+        "id": "N2",
+        "status": "HOLD",
+        "snapshotValidation": "NOT_RUN",
+        "historicalBaselineMatch": true,
+        "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"
+      },
+      {
+        "file": "content/drafts/info-process-engineer/c03/module.json",
+        "at": "/technicalSources/0",
+        "id": "N3",
+        "status": "HOLD",
+        "snapshotValidation": "NOT_RUN",
+        "historicalBaselineMatch": true,
+        "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"
+      },
+      {
+        "file": "content/drafts/info-process-engineer/c04/module.json",
+        "at": "/technicalSources/0",
+        "id": "T-NIST-1",
+        "status": "HOLD",
+        "snapshotValidation": "NOT_RUN",
+        "historicalBaselineMatch": true,
+        "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"
+      },
+      {
+        "file": "content/drafts/info-process-engineer/c05/module.json",
+        "at": "/technicalSources/0",
+        "id": "T-NIST-2",
+        "status": "HOLD",
+        "snapshotValidation": "NOT_RUN",
+        "historicalBaselineMatch": true,
+        "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"
+      },
+      {
+        "file": "content/drafts/info-process-engineer/c06/module.json",
+        "at": "/technicalSources/0",
+        "id": "T-NIST-3",
+        "status": "HOLD",
+        "snapshotValidation": "NOT_RUN",
+        "historicalBaselineMatch": true,
+        "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"
+      },
+      {
+        "file": "content/drafts/info-process-engineer/c07/module.json",
+        "at": "/technicalSources/0",
+        "id": "T-NIST-4",
+        "status": "HOLD",
+        "snapshotValidation": "NOT_RUN",
+        "historicalBaselineMatch": true,
+        "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"
+      }
+    ],
+    "pairs": [
+      {
+        "moduleId": "editorial:20261024:requirements-review:1",
+        "historicalLocalId": "N1",
+        "syncLocalId": "SYNC-N1",
+        "historicalSnapshotValidation": "NOT_RUN",
+        "primaryBodyIdentity": "UNPROVEN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "moduleId": "editorial:20261024:requirements-review:1",
+        "historicalLocalId": "N2",
+        "syncLocalId": "SYNC-N2",
+        "historicalSnapshotValidation": "NOT_RUN",
+        "primaryBodyIdentity": "UNPROVEN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "moduleId": "editorial:20261024:analysis-model-review:1",
+        "historicalLocalId": "N3",
+        "syncLocalId": "SYNC-N3",
+        "historicalSnapshotValidation": "NOT_RUN",
+        "primaryBodyIdentity": "UNPROVEN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "moduleId": "editorial:20261024:data-structure:1",
+        "historicalLocalId": "T-NIST-1",
+        "syncLocalId": "SYNC-T-NIST-1",
+        "historicalSnapshotValidation": "NOT_RUN",
+        "primaryBodyIdentity": "UNPROVEN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "moduleId": "editorial:20261024:stack:1",
+        "historicalLocalId": "T-NIST-2",
+        "syncLocalId": "SYNC-T-NIST-2",
+        "historicalSnapshotValidation": "NOT_RUN",
+        "primaryBodyIdentity": "UNPROVEN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "moduleId": "editorial:20261024:queue:1",
+        "historicalLocalId": "T-NIST-3",
+        "syncLocalId": "SYNC-T-NIST-3",
+        "historicalSnapshotValidation": "NOT_RUN",
+        "primaryBodyIdentity": "UNPROVEN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "moduleId": "editorial:20261024:list:1",
+        "historicalLocalId": "T-NIST-4",
+        "syncLocalId": "SYNC-T-NIST-4",
+        "historicalSnapshotValidation": "NOT_RUN",
+        "primaryBodyIdentity": "UNPROVEN",
+        "publicationDecision": "HOLD"
+      }
+    ],
+    "errors": [
+      {
+        "code": "REVIEW_INPUT_CHANGED",
+        "at": "content/drafts/info-process-engineer/c04/module.json"
+      },
+      {
+        "code": "REVIEW_INPUT_CHANGED",
+        "at": "scripts/content_integrity.py"
+      }
+    ],
+    "primarySourceFetches": 0,
+    "newSnapshots": 0,
+    "fullEditorialValidation": "NOT_RUN",
+    "fullSchemaEngine": "NOT_RUN",
+    "remoteCI": "NOT_RUN",
+    "productTests": "NOT_RUN",
+    "notesSemanticValidation": "NOT_ASSESSED",
+    "expertApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "officialMappingApproval": "HOLD",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "limits": "No atomic input snapshot, independent signature, primary-body equivalence, or publisher-version proof."
+  }
+}
