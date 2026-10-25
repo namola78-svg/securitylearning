@@ -182,3 +182,6 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 
 
 [본문 선언·정의 누락 검사](validation/LESSON_DEFINITION_COVERAGE_20261025.md) — 캡처된 본문 정의와 실제 소유 정의를 대조한다. C03 공유 실습의 별도 소유·점수와 기존 HOLD를 유지한다.
+
+
+[본문 정의·자산 대상 통합 검토](validation/PR99_PR100_INTEGRATION_20261025.md). #98의 기존 출처 재사용 핀은 별도 고정 검토로 보존하며 자동 갱신하지 않는다.
