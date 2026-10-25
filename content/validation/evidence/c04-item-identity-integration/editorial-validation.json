@@ -1,0 +1,69 @@
+{
+  "status": "FAIL",
+  "scope": "EDITORIAL_VALIDATION_ONLY_NOT_PUBLICATION_APPROVAL",
+  "gates": {
+    "editorial": {
+      "required": true,
+      "status": "PASS",
+      "modules": 17,
+      "moduleAssets": 845,
+      "moduleEditorialDefinitions": 619,
+      "technicalSources": 93,
+      "technicalSourcesWithLocalSnapshot": 86,
+      "technicalSourceCaptureHolds": 7,
+      "technicalSourceCoverageModules": 17,
+      "technicalSourceRequirementPairs": 69,
+      "definitionCoverageModules": 17,
+      "lessonDefinitionRequirements": 603,
+      "linkedSharedDefinitions": 1,
+      "sharedCases": 1,
+      "sharedAssets": 11,
+      "guides": 2,
+      "guideSourceRecords": 202,
+      "objectiveReviewHolds": 9
+    },
+    "fullSchema": {
+      "required": true,
+      "status": "NOT_RUN",
+      "errorCode": "SCHEMA_ENGINE_UNAVAILABLE"
+    },
+    "objectiveReview": {
+      "required": true,
+      "status": "PASS",
+      "reviewEntries": 9,
+      "humanDecisionsRecorded": 0
+    },
+    "securityReview": {
+      "required": true,
+      "status": "PASS",
+      "selectedSourceRecords": 107,
+      "practiceEvidenceBindings": 4,
+      "uniqueHistoricalFunctionCalls": 38,
+      "humanDecisionsRecorded": 0,
+      "newRuntimeExecutions": 0
+    },
+    "inputStability": {
+      "required": true,
+      "status": "PASS",
+      "errorCodes": [],
+      "contentFiles": 237,
+      "validatorFiles": 14,
+      "observedFiles": 211,
+      "beforeContentFingerprintSha256": "c41e3fbad2f8fdfa2f9ed620286bf0b3da62731ac1689572ade37a46c973dd74",
+      "afterContentFingerprintSha256": "c41e3fbad2f8fdfa2f9ed620286bf0b3da62731ac1689572ade37a46c973dd74",
+      "beforeValidatorFingerprintSha256": "8b69673d6644a13ef6ca3ad35ff2fb37c2b92bc857b0d920460e4c0219491f9a",
+      "afterValidatorFingerprintSha256": "8b69673d6644a13ef6ca3ad35ff2fb37c2b92bc857b0d920460e4c0219491f9a",
+      "changedInputs": [],
+      "changedValidators": [],
+      "uncoveredInputs": [],
+      "observedHashMismatches": [],
+      "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+    }
+  },
+  "remoteCI": "NOT_ASSESSED",
+  "productTests": "NOT_RUN",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
