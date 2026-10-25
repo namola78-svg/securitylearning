@@ -1,0 +1,255 @@
+test_actual_identity_still_binds_without_optional_alias (test_shared_guide_integrity.SharedGuideIntegrityTests.test_actual_identity_still_binds_without_optional_alias) ... FAIL
+test_both_card_metadata_variants_are_ambiguous (test_shared_guide_integrity.SharedGuideIntegrityTests.test_both_card_metadata_variants_are_ambiguous) ... FAIL
+test_captured_identity_alias_is_checked_if_present (test_shared_guide_integrity.SharedGuideIntegrityTests.test_captured_identity_alias_is_checked_if_present) ... FAIL
+test_card_rendering_cannot_be_marked_verified (test_shared_guide_integrity.SharedGuideIntegrityTests.test_card_rendering_cannot_be_marked_verified) ... ok
+test_execution_meaning_cannot_be_current_evidence (test_shared_guide_integrity.SharedGuideIntegrityTests.test_execution_meaning_cannot_be_current_evidence) ... ok
+test_execution_status_cannot_be_invented (test_shared_guide_integrity.SharedGuideIntegrityTests.test_execution_status_cannot_be_invented) ... FAIL
+test_held_annotation_keeps_source_and_local_goal_intersection (test_shared_guide_integrity.SharedGuideIntegrityTests.test_held_annotation_keeps_source_and_local_goal_intersection) ... FAIL
+test_held_variant_cannot_be_promoted_into_exact_route (test_shared_guide_integrity.SharedGuideIntegrityTests.test_held_variant_cannot_be_promoted_into_exact_route) ... FAIL
+test_historical_source_cannot_claim_rerun (test_shared_guide_integrity.SharedGuideIntegrityTests.test_historical_source_cannot_claim_rerun) ... FAIL
+test_local_activity_cannot_claim_shared_owner (test_shared_guide_integrity.SharedGuideIntegrityTests.test_local_activity_cannot_claim_shared_owner) ... FAIL
+test_missing_both_card_metadata_variants_is_rejected (test_shared_guide_integrity.SharedGuideIntegrityTests.test_missing_both_card_metadata_variants_is_rejected) ... FAIL
+test_outside_activity_block_cannot_be_invented (test_shared_guide_integrity.SharedGuideIntegrityTests.test_outside_activity_block_cannot_be_invented) ... FAIL
+test_outside_question_cannot_become_local_assessment (test_shared_guide_integrity.SharedGuideIntegrityTests.test_outside_question_cannot_become_local_assessment) ... FAIL
+test_outside_question_reference_cannot_disappear (test_shared_guide_integrity.SharedGuideIntegrityTests.test_outside_question_reference_cannot_disappear) ... FAIL
+test_outside_route_blocks_cannot_disappear (test_shared_guide_integrity.SharedGuideIntegrityTests.test_outside_route_blocks_cannot_disappear) ... FAIL
+test_reasoned_example_cannot_omit_all_input_forms (test_shared_guide_integrity.SharedGuideIntegrityTests.test_reasoned_example_cannot_omit_all_input_forms) ... FAIL
+test_reasoned_table_cannot_claim_new_execution (test_shared_guide_integrity.SharedGuideIntegrityTests.test_reasoned_table_cannot_claim_new_execution) ... ok
+test_shared_activity_cannot_be_counted_as_third_local_practice (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_activity_cannot_be_counted_as_third_local_practice) ... FAIL
+test_shared_activity_cannot_be_new_module_asset (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_activity_cannot_be_new_module_asset) ... ok
+test_shared_activity_cannot_redirect_to_local_exercise (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_activity_cannot_redirect_to_local_exercise) ... FAIL
+test_shared_activity_cannot_use_another_exercise_pointer (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_activity_cannot_use_another_exercise_pointer) ... FAIL
+test_shared_activity_count_cannot_be_omitted (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_activity_count_cannot_be_omitted) ... FAIL
+test_shared_owner_flag_cannot_be_cleared (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_owner_flag_cannot_be_cleared) ... FAIL
+test_shared_row_cannot_be_omitted (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_row_cannot_be_omitted) ... FAIL
+test_source_learner_completion_cannot_be_claimed (test_shared_guide_integrity.SharedGuideIntegrityTests.test_source_learner_completion_cannot_be_claimed) ... FAIL
+test_two_guides_202_captures_are_read_only_without_execution (test_shared_guide_integrity.SharedGuideIntegrityTests.test_two_guides_202_captures_are_read_only_without_execution) ... FAIL
+
+======================================================================
+FAIL: test_actual_identity_still_binds_without_optional_alias (test_shared_guide_integrity.SharedGuideIntegrityTests.test_actual_identity_still_binds_without_optional_alias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 132, in test_actual_identity_still_binds_without_optional_alias
+    self.reject("GUIDE_CAPTURE_REFERENCE_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_CAPTURE_REFERENCE_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_both_card_metadata_variants_are_ambiguous (test_shared_guide_integrity.SharedGuideIntegrityTests.test_both_card_metadata_variants_are_ambiguous)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 144, in test_both_card_metadata_variants_are_ambiguous
+    self.reject("GUIDE_CARD_PARSE_CLAIM_INVALID")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_CARD_PARSE_CLAIM_INVALID' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_captured_identity_alias_is_checked_if_present (test_shared_guide_integrity.SharedGuideIntegrityTests.test_captured_identity_alias_is_checked_if_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 128, in test_captured_identity_alias_is_checked_if_present
+    self.reject("GUIDE_CAPTURE_REFERENCE_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_CAPTURE_REFERENCE_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_execution_status_cannot_be_invented (test_shared_guide_integrity.SharedGuideIntegrityTests.test_execution_status_cannot_be_invented)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 94, in test_execution_status_cannot_be_invented
+    self.reject("GUIDE_EXECUTION_CLAIM_INVALID")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_EXECUTION_CLAIM_INVALID' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_held_annotation_keeps_source_and_local_goal_intersection (test_shared_guide_integrity.SharedGuideIntegrityTests.test_held_annotation_keeps_source_and_local_goal_intersection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 148, in test_held_annotation_keeps_source_and_local_goal_intersection
+    self.reject("GUIDE_OBJECTIVE_INTERSECTION_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_OBJECTIVE_INTERSECTION_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_held_variant_cannot_be_promoted_into_exact_route (test_shared_guide_integrity.SharedGuideIntegrityTests.test_held_variant_cannot_be_promoted_into_exact_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 152, in test_held_variant_cannot_be_promoted_into_exact_route
+    self.reject("GUIDE_ROUTE_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_ROUTE_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_historical_source_cannot_claim_rerun (test_shared_guide_integrity.SharedGuideIntegrityTests.test_historical_source_cannot_claim_rerun)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 101, in test_historical_source_cannot_claim_rerun
+    self.reject("GUIDE_AUTHORITY_ESCALATION")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_AUTHORITY_ESCALATION' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_local_activity_cannot_claim_shared_owner (test_shared_guide_integrity.SharedGuideIntegrityTests.test_local_activity_cannot_claim_shared_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 62, in test_local_activity_cannot_claim_shared_owner
+    self.reject("GUIDE_SHARED_OWNER_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_SHARED_OWNER_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_missing_both_card_metadata_variants_is_rejected (test_shared_guide_integrity.SharedGuideIntegrityTests.test_missing_both_card_metadata_variants_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 140, in test_missing_both_card_metadata_variants_is_rejected
+    self.reject("GUIDE_ACTIVITY_PROFILE_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_ACTIVITY_PROFILE_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_outside_activity_block_cannot_be_invented (test_shared_guide_integrity.SharedGuideIntegrityTests.test_outside_activity_block_cannot_be_invented)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 124, in test_outside_activity_block_cannot_be_invented
+    self.reject("GUIDE_ACTIVITY_BINDING_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_ACTIVITY_BINDING_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_outside_question_cannot_become_local_assessment (test_shared_guide_integrity.SharedGuideIntegrityTests.test_outside_question_cannot_become_local_assessment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 116, in test_outside_question_cannot_become_local_assessment
+    self.reject("GUIDE_ACTIVITY_BINDING_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_ACTIVITY_BINDING_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_outside_question_reference_cannot_disappear (test_shared_guide_integrity.SharedGuideIntegrityTests.test_outside_question_reference_cannot_disappear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 112, in test_outside_question_reference_cannot_disappear
+    self.reject("GUIDE_ACTIVITY_BINDING_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_ACTIVITY_BINDING_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_outside_route_blocks_cannot_disappear (test_shared_guide_integrity.SharedGuideIntegrityTests.test_outside_route_blocks_cannot_disappear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 120, in test_outside_route_blocks_cannot_disappear
+    self.reject("GUIDE_ROUTE_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_ROUTE_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_reasoned_example_cannot_omit_all_input_forms (test_shared_guide_integrity.SharedGuideIntegrityTests.test_reasoned_example_cannot_omit_all_input_forms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 162, in test_reasoned_example_cannot_omit_all_input_forms
+    self.reject("GUIDE_WORKED_EXAMPLE_INPUT_REQUIRED")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_WORKED_EXAMPLE_INPUT_REQUIRED' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_shared_activity_cannot_be_counted_as_third_local_practice (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_activity_cannot_be_counted_as_third_local_practice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 78, in test_shared_activity_cannot_be_counted_as_third_local_practice
+    self.reject("GUIDE_COUNTS_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_COUNTS_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_shared_activity_cannot_redirect_to_local_exercise (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_activity_cannot_redirect_to_local_exercise)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 66, in test_shared_activity_cannot_redirect_to_local_exercise
+    self.reject("GUIDE_SHARED_OWNER_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_SHARED_OWNER_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_shared_activity_cannot_use_another_exercise_pointer (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_activity_cannot_use_another_exercise_pointer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 70, in test_shared_activity_cannot_use_another_exercise_pointer
+    self.reject("LOCAL_REFERENCE_INVALID")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'LOCAL_REFERENCE_INVALID' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_shared_activity_count_cannot_be_omitted (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_activity_count_cannot_be_omitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 82, in test_shared_activity_count_cannot_be_omitted
+    self.reject("GUIDE_COUNTS_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_COUNTS_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_shared_owner_flag_cannot_be_cleared (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_owner_flag_cannot_be_cleared)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 58, in test_shared_owner_flag_cannot_be_cleared
+    self.reject("GUIDE_SHARED_OWNER_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_SHARED_OWNER_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_shared_row_cannot_be_omitted (test_shared_guide_integrity.SharedGuideIntegrityTests.test_shared_row_cannot_be_omitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 86, in test_shared_row_cannot_be_omitted
+    self.reject("GUIDE_ACTIVITY_COVERAGE_MISMATCH")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_ACTIVITY_COVERAGE_MISMATCH' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_source_learner_completion_cannot_be_claimed (test_shared_guide_integrity.SharedGuideIntegrityTests.test_source_learner_completion_cannot_be_claimed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 108, in test_source_learner_completion_cannot_be_claimed
+    self.reject("GUIDE_AUTHORITY_ESCALATION")
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 40, in reject
+    self.assertIn(code, {e["code"] for e in result["errors"]}, result["errors"])
+AssertionError: 'GUIDE_AUTHORITY_ESCALATION' not found in {'STRUCTURE_INVALID'} : [{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[1][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[2][0]:type', 'detail': ''}, {'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[3][0]:type', 'detail': ''}]
+
+======================================================================
+FAIL: test_two_guides_202_captures_are_read_only_without_execution (test_shared_guide_integrity.SharedGuideIntegrityTests.test_two_guides_202_captures_are_read_only_without_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/af7dee67ffef/c03-guide-validation/tests/test_shared_guide_integrity.py", line 47, in test_two_guides_202_captures_are_read_only_without_execution
+    self.assertEqual(result["errors"], [])
+AssertionError: Lists differ: [{'code': 'STRUCTURE_INVALID', 'file': 'co[637 chars] ''}] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+{'code': 'STRUCTURE_INVALID', 'file': 'content/drafts/info-process-engineer/c03/learning-guide.json', 'at': '$.objectiveRoutes[3].example.rows[0][0]:type', 'detail': ''}
+
+Diff is 749 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.044s
+
+FAILED (failures=22)

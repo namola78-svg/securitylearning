@@ -8,7 +8,6 @@
         "file",
         "jsonPointer",
         "sourcePointer",
-        "sourceRecordId",
         "valueSha256"
       ],
       "properties": {
@@ -183,7 +182,6 @@
                   "file",
                   "jsonPointer",
                   "sourcePointer",
-                  "sourceRecordId",
                   "valueSha256"
                 ],
                 "properties": {
@@ -290,7 +288,6 @@
                   "file",
                   "jsonPointer",
                   "sourcePointer",
-                  "sourceRecordId",
                   "valueSha256"
                 ],
                 "properties": {
@@ -322,7 +319,6 @@
                   "file",
                   "jsonPointer",
                   "sourcePointer",
-                  "sourceRecordId",
                   "valueSha256"
                 ],
                 "properties": {
@@ -444,7 +440,6 @@
                   "id",
                   "title",
                   "paragraphs",
-                  "given",
                   "reviewQuestion",
                   "reasonedAnswer",
                   "expectedReasoning",
@@ -511,8 +506,46 @@
                   "publicationDecision": {
                     "type": "string",
                     "const": "HOLD"
+                  },
+                  "columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "rows": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      }
+                    }
+                  },
+                  "executionStatus": {
+                    "type": "string",
+                    "const": "AUTHOR_REASONED_NOT_PRODUCT_TEST"
                   }
-                }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "given"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "columns",
+                      "rows",
+                      "executionStatus"
+                    ]
+                  }
+                ]
               },
               "state": {
                 "type": "string",
@@ -566,7 +599,6 @@
                   "file",
                   "jsonPointer",
                   "sourcePointer",
-                  "sourceRecordId",
                   "valueSha256"
                 ],
                 "properties": {
@@ -598,7 +630,6 @@
                   "file",
                   "jsonPointer",
                   "sourcePointer",
-                  "sourceRecordId",
                   "valueSha256"
                 ],
                 "properties": {
@@ -717,7 +748,6 @@
               "reviewBlocks",
               "comparisonQuestionIds",
               "comparisonQuestionMeaning",
-              "localCardTextIndependentlyParsed",
               "state",
               "publicationDecision"
             ],
@@ -742,7 +772,6 @@
                   "file",
                   "jsonPointer",
                   "sourcePointer",
-                  "sourceRecordId",
                   "valueSha256"
                 ],
                 "properties": {
@@ -774,7 +803,6 @@
                   "file",
                   "jsonPointer",
                   "sourcePointer",
-                  "sourceRecordId",
                   "valueSha256"
                 ],
                 "properties": {
@@ -884,8 +912,59 @@
               "publicationDecision": {
                 "type": "string",
                 "const": "HOLD"
+              },
+              "cardRenderedTextIndependentlyParsed": {
+                "type": "boolean",
+                "const": false
+              },
+              "sharedOwnership": {
+                "type": "boolean"
+              },
+              "countedAsNewModuleAsset": {
+                "type": "boolean",
+                "const": false
+              },
+              "sourceExecutionStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "executionMeaning": {
+                "type": "string",
+                "const": "CARRIED_FORWARD_SOURCE_METADATA_NOT_THIS_GUIDE_EXECUTION"
+              },
+              "outOfModuleReviewBlockIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "outOfModuleQuestionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               }
-            }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "localCardTextIndependentlyParsed"
+                ]
+              },
+              {
+                "required": [
+                  "cardRenderedTextIndependentlyParsed",
+                  "sharedOwnership",
+                  "countedAsNewModuleAsset",
+                  "sourceExecutionStatus",
+                  "executionMeaning",
+                  "outOfModuleReviewBlockIds",
+                  "outOfModuleQuestionIds"
+                ]
+              }
+            ]
           }
         },
         "scopeBoundaryQuestionIds": {
@@ -946,6 +1025,10 @@
               "const": 0
             },
             "contentBlockClassifications": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "linkedSharedPracticeAnnotations": {
               "type": "integer",
               "minimum": 0
             }

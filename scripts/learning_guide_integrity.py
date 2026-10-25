@@ -1,5 +1,4 @@
 """Read-only checks of proposed learning-guide sidecars and their captures."""
-from pathlib import Path
 import re
 
 from content_integrity import Checker, VALIDATION, pointer, semantic_hash, strict_json, walk
@@ -14,6 +13,8 @@ class GuideChecker(Checker):
         self.guide_count = self.record_count = 0
         self.guide_ids = set()
         self.context_holds = set()
+        self.external_links = []
+        self.historical_execution = []
 
     def capture(self, ref, base, file, prefix):
         target, data = self.local(base, ref["file"], file, fragment=ref["jsonPointer"])
@@ -26,7 +27,8 @@ class GuideChecker(Checker):
         self.require(record["sourcePointer"].startswith(prefix + "/")
                      and ref["sourcePointer"] == record["sourcePointer"]
                      and ref["valueSha256"] == record["valueSha256"] == semantic_hash(value)
-                     and ref["sourceRecordId"] == value.get("id", value.get("contentBlockId")),
+                     and ("sourceRecordId" not in ref or
+                          ref["sourceRecordId"] == value.get("id", value.get("contentBlockId"))),
                      "GUIDE_CAPTURE_REFERENCE_MISMATCH", file, ref["jsonPointer"])
         return value
 
@@ -39,7 +41,8 @@ class GuideChecker(Checker):
                                   "humanApprovalEvidence": None, "learnerDiagnosisPerformed": False,
                                   "competenceClaimAllowed": False, "automaticGrading": False,
                                   "learningExamplesRerun": False, "includedInQuestionBank": False,
-                                  "includedInExerciseCount": False, "learnerEvidenceUsed": False}.items():
+                                  "includedInExerciseCount": False, "learnerEvidenceUsed": False,
+                                  "exampleRerunInThisRevision": False, "learnerCompletionState": "NOT_OBSERVED"}.items():
                 if key in node:
                     self.require(type(node[key]) is type(expected) and node[key] == expected,
                                  "GUIDE_AUTHORITY_ESCALATION", file, at + "/" + key)
@@ -86,6 +89,20 @@ class GuideChecker(Checker):
         units = [e["id"] for e in module_capture["entities"] if e["kind"] == "Lesson"]
         self.require(len(units) == 1, "GUIDE_SOURCE_UNIT_MISMATCH", file)
         self.record_count += len(records)
+        shared_targets = {}
+        if module.get("sharedDocumentCase"):
+            owner_path, owner = self.local(base, module["sharedDocumentCase"]["metadata"], file)
+            if owner_path:
+                owned_path, owned = self.local(owner_path.parent, owner["files"]["PRACTICE"], file)
+                if owned_path:
+                    self.require(owner.get("format") == "securitylearning.editorial-shared-case-metadata"
+                                 and owned.get("format") == "securitylearning.editorial-shared-case-practice"
+                                 and owner["caseId"] == owned["caseId"] == module["sharedDocumentCase"]["caseId"],
+                                 "GUIDE_SHARED_OWNER_MISMATCH", file)
+                    for i, item in enumerate(owned["exercises"]):
+                        shared_targets[item["id"]] = {"path": owned_path, "fragment": "/exercises/" + str(i),
+                                                       "sourceEntityId": item["sourceEntityId"]}
+        shared_entity_ids = {item["sourceEntityId"] for item in shared_targets.values()}
         self.unique(records, "sourcePointer", self.source_path, "/records")
         self.require(g["sourceRecordsSha256"] == source["recordsSha256"] == semantic_hash(records),
                      "GUIDE_RECORDS_HASH_MISMATCH", self.source_path)
@@ -113,18 +130,23 @@ class GuideChecker(Checker):
         concepts = {e["id"]: e for e in groups["contentOntologyDraft/concepts"]}
         for values in groups.values():
             self.unique(values, "id" if "id" in values[0] else "contentBlockId", self.source_path, "captured collection")
-        for _, node in walk(source):
-            for key in ("primaryConceptId", "unitContextConceptId"):
-                if key in node:
-                    self.require(node[key] in concepts, "GUIDE_CONCEPT_REFERENCE_INVALID", self.source_path, key)
-            for key in ("supportingConceptIds",):
-                if key in node:
-                    self.require(all(x in concepts for x in node[key]), "GUIDE_CONCEPT_REFERENCE_INVALID", self.source_path, key)
-            for hint in node.get("conceptHintsFromObjectives", []):
-                self.require(isinstance(hint, str) and hint.startswith("editorial:concept:"),
-                             "GUIDE_CONCEPT_REFERENCE_INVALID", self.source_path, "conceptHintsFromObjectives")
-                if hint not in concepts:
-                    self.context_holds.add(hint)
+        for record in records:
+            value = record["value"]
+            shared_context = value.get("assetId") in shared_entity_ids or bool(shared_entity_ids.intersection(value.get("practiceIds", [])))
+            for _, node in walk(value):
+                for key in ("primaryConceptId", "unitContextConceptId"):
+                    if key in node:
+                        self.require(node[key] in concepts, "GUIDE_CONCEPT_REFERENCE_INVALID", self.source_path, key)
+                for hint in node.get("supportingConceptIds", []):
+                    self.require(hint in concepts or (shared_context and isinstance(hint, str) and hint.startswith("editorial:concept:")),
+                                 "GUIDE_CONCEPT_REFERENCE_INVALID", self.source_path, "supportingConceptIds")
+                    if hint not in concepts and shared_context:
+                        self.context_holds.add(hint)
+                for hint in node.get("conceptHintsFromObjectives", []):
+                    self.require(isinstance(hint, str) and hint.startswith("editorial:concept:"),
+                                 "GUIDE_CONCEPT_REFERENCE_INVALID", self.source_path, "conceptHintsFromObjectives")
+                    if hint not in concepts:
+                        self.context_holds.add(hint)
         practice_path, practice = self.local(base, declared["practice"], file)
         questions = {q["id"]: q for q in practice["questions"]}
         exercises = {e["id"]: e for e in practice["exercises"]}
@@ -139,6 +161,9 @@ class GuideChecker(Checker):
                      and {r["id"] for r in g["editorialConcepts"]} == set(concepts), "GUIDE_COVERAGE_MISMATCH", file)
         selections = {}
         boundary = []
+        extended_activity_profile = all("cardRenderedTextIndependentlyParsed" in row for row in g["activityAnnotations"])
+        self.require(extended_activity_profile or all("localCardTextIndependentlyParsed" in row for row in g["activityAnnotations"]),
+                     "GUIDE_ACTIVITY_PROFILE_MISMATCH", file)
         for row in g["questionAnnotations"]:
             local = questions[row["id"]]
             src = self.capture(row["sourceEntityReference"], base, file, "/entities")
@@ -154,7 +179,7 @@ class GuideChecker(Checker):
                          "GUIDE_QUESTION_TEXT_MISMATCH", file, row["id"])
             is_boundary = "/boundaryAnnotations/" in row["annotationReference"]["sourcePointer"]
             intersection = [aliases[x] for x in src["objectiveIds"] if aliases.get(x) in local["objectiveIds"]]
-            selected = [] if is_boundary else (intersection if same else local["objectiveIds"])
+            selected = [] if is_boundary else (intersection if same or extended_activity_profile else local["objectiveIds"])
             state = "SCOPE_BOUNDARY_NO_OBJECTIVE_FORCED" if is_boundary else (
                 "PROPOSED_TEXT_MATCH_NOT_VALIDITY_APPROVAL" if same else "LOCAL_VARIANT_APPLICATION_REVIEW_HOLD")
             self.require(row["localObjectiveIds"] == local["objectiveIds"] and row["sourceObjectiveIds"] == src["objectiveIds"]
@@ -185,6 +210,12 @@ class GuideChecker(Checker):
                                  "GUIDE_ANCHOR_PRECISION_MISMATCH", file)
 
         for row in g["objectiveRoutes"]:
+            example = row["example"]
+            self.require("given" in example or {"columns", "rows", "executionStatus"}.issubset(example),
+                         "GUIDE_WORKED_EXAMPLE_INPUT_REQUIRED", file, row["id"])
+            if "executionStatus" in example:
+                self.require(example["executionStatus"] == "AUTHOR_REASONED_NOT_PRODUCT_TEST",
+                             "GUIDE_EXECUTION_CLAIM_INVALID", file, row["id"])
             local = objectives[row["id"]]
             src = self.capture(row["sourceObjectiveReference"], base, file, "/entities")
             ann = self.capture(row["annotationReference"], base, file, "/objectiveContentLinks/annotations")
@@ -204,24 +235,64 @@ class GuideChecker(Checker):
             self.require(row["guideQuestionIds"] == expected_q and row["sourceQuestionIds"] == [q["questionId"] for q in ann["questionRefs"]]
                          and row["primaryEditorialConceptId"] == ann["primaryConceptId"]
                          and row["supportingEditorialConceptIds"] == ann["supportingConceptIds"]
-                         and [x["sourceEntityId"] for x in row["supportingBlocks"]] == ann["supportingContentBlockIds"]
+                         and [x["sourceEntityId"] for x in row["supportingBlocks"]] == [x for x in ann["supportingContentBlockIds"] if x in {b["sourceEntityId"] for b in blocks.values()}]
+                         and row.get("outOfModuleSupportingBlockIds", []) == [x for x in ann["supportingContentBlockIds"] if x not in {b["sourceEntityId"] for b in blocks.values()}]
                          and practice_ids == ann["practiceIds"],
                          "GUIDE_ROUTE_MISMATCH", file, row["id"])
             check_blocks(row["supportingBlocks"])
+            for eid in row.get("outOfModuleSupportingBlockIds", []):
+                self.external_links.append({"candidateId": g["candidateId"], "at": row["id"], "relation": "supportingBlock", "sourceEntityId": eid, "state": "HOLD"})
             if row["sharedPracticeRef"]:
                 self.local(base, row["sharedPracticeRef"], file)
         expected_activities = {k for k in assets if re.fullmatch(r"FC[0-9]+", k)} | set(exercises)
-        self.require({r["id"] for r in g["activityAnnotations"]} == expected_activities, "GUIDE_ACTIVITY_COVERAGE_MISMATCH", file)
+        expected_shared = {key for key, item in shared_targets.items() if any(v.get("assetId") == item["sourceEntityId"]
+                           for v in groups["activityConceptAnnotations/annotations"])}
+        self.require({r["id"] for r in g["activityAnnotations"]} == expected_activities | expected_shared, "GUIDE_ACTIVITY_COVERAGE_MISMATCH", file)
+        question_aliases = {q["sourceEntityId"]: key for key, q in questions.items()}
+        block_ids = {b["sourceEntityId"] for b in blocks.values()}
         for row in g["activityAnnotations"]:
             ann = self.capture(row["annotationReference"], base, file, "/activityConceptAnnotations/annotations")
             src = self.capture(row["sourceEntityReference"], base, file, "/entities")
-            asset = assets[row["id"]]
+            is_shared = row["id"] in expected_shared
+            if is_shared:
+                owned = shared_targets[row["id"]]
+                target, _ = self.local(base, row["localFile"], file, fragment=row["localFragment"])
+                asset = {"sourceEntityId": owned["sourceEntityId"], "file": row["localFile"], "fragment": owned["fragment"]}
+                self.require(target == owned["path"] and row["id"] not in assets
+                             and row.get("sharedOwnership") is True and row.get("countedAsNewModuleAsset") is False,
+                             "GUIDE_SHARED_OWNER_MISMATCH", file, row["id"])
+            else:
+                asset = assets[row["id"]]
+                self.require(row.get("sharedOwnership", False) is False, "GUIDE_SHARED_OWNER_MISMATCH", file, row["id"])
+            old_flag = "localCardTextIndependentlyParsed" in row
+            new_flag = "cardRenderedTextIndependentlyParsed" in row
+            self.require(not is_shared or new_flag, "GUIDE_EXECUTION_CLAIM_INVALID", file, row["id"])
+            self.require(old_flag != new_flag and (not old_flag or row["localCardTextIndependentlyParsed"] is False
+                                                  or row["localCardTextIndependentlyParsed"] is None),
+                         "GUIDE_CARD_PARSE_CLAIM_INVALID", file, row["id"])
+            if new_flag:
+                required = {"sharedOwnership", "countedAsNewModuleAsset", "sourceExecutionStatus", "executionMeaning",
+                            "outOfModuleReviewBlockIds", "outOfModuleQuestionIds"}
+                self.require(required.issubset(row) and row["cardRenderedTextIndependentlyParsed"] is False
+                             and row.get("countedAsNewModuleAsset") is False
+                             and row.get("sourceExecutionStatus") == ann.get("sourceExecutionStatus") == src.get("executionStatus")
+                             and row.get("executionMeaning") == "CARRIED_FORWARD_SOURCE_METADATA_NOT_THIS_GUIDE_EXECUTION",
+                             "GUIDE_EXECUTION_CLAIM_INVALID", file, row["id"])
+                if row.get("sourceExecutionStatus"):
+                    self.historical_execution.append({"candidateId": g["candidateId"], "id": row["id"],
+                        "sourceExecutionStatus": row["sourceExecutionStatus"], "newExecution": "NOT_RUN", "state": "HOLD"})
             self.require(row["sourceEntityId"] == asset["sourceEntityId"] == src["id"] == ann["assetId"]
                          and row["kind"] == src["kind"] == ann["assetKind"] and row["localFile"] == asset["file"]
                          and row["localFragment"] == asset.get("fragment", asset.get("jsonPointer"))
                          and row["learningFocus"] == ann["learningFocus"]
-                         and [x["sourceEntityId"] for x in row["reviewBlocks"]] == ann["reviewContentBlockIds"]
-                         and all(x in questions for x in row["comparisonQuestionIds"]), "GUIDE_ACTIVITY_BINDING_MISMATCH", file, row["id"])
+                         and [x["sourceEntityId"] for x in row["reviewBlocks"]] == [x for x in ann["reviewContentBlockIds"] if x in block_ids]
+                         and row.get("outOfModuleReviewBlockIds", []) == [x for x in ann["reviewContentBlockIds"] if x not in block_ids]
+                         and row["comparisonQuestionIds"] == [question_aliases[x] for x in ann["relatedQuestionIds"] if x in question_aliases]
+                         and row.get("outOfModuleQuestionIds", []) == [x for x in ann["relatedQuestionIds"] if x not in question_aliases],
+                         "GUIDE_ACTIVITY_BINDING_MISMATCH", file, row["id"])
+            for key, relation in (("outOfModuleReviewBlockIds", "reviewBlock"), ("outOfModuleQuestionIds", "comparisonQuestion")):
+                for eid in row.get(key, []):
+                    self.external_links.append({"candidateId": g["candidateId"], "at": row["id"], "relation": relation, "sourceEntityId": eid, "state": "HOLD"})
             self.local(base, row["localFile"], file, fragment=row["localFragment"])
             check_blocks(row["reviewBlocks"])
         for row in g["editorialConcepts"]:
@@ -239,6 +310,8 @@ class GuideChecker(Checker):
             "boundaryQuestionAnnotations": len(boundary), "cardAnnotations": len(expected_activities) - len(exercises),
             "localPracticeAnnotations": len(exercises), "originalWorkedExamples": len(g["objectiveRoutes"]),
             "newQuestionBankQuestions": 0, "newExercises": 0, "contentBlockClassifications": len(blocks)}
+        if expected_shared or "linkedSharedPracticeAnnotations" in g["counts"]:
+            expected_counts["linkedSharedPracticeAnnotations"] = len(expected_shared)
         self.require(g["counts"] == expected_counts, "GUIDE_COUNTS_MISMATCH", file)
 
     def run_guides(self):
@@ -256,7 +329,9 @@ class GuideChecker(Checker):
                 self.require(path.parent in owners, "GUIDE_ORPHAN_INPUT", path)
         return {"errors": self.errors, "inputSha256": self.inputs, "learningGuidesChecked": self.guide_count,
                 "guideSourceRecordsChecked": self.record_count,
-                "guideUncapturedContextConceptsOnHold": sorted(self.context_holds)}
+                "guideUncapturedContextConceptsOnHold": sorted(self.context_holds),
+                "guideExternalLinksOnHold": self.external_links,
+                "guideHistoricalExecutionReferences": self.historical_execution}
 
 
 def validate_guides(root):

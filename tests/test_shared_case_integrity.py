@@ -115,7 +115,7 @@ class SharedCaseIntegrityTests(unittest.TestCase):
         from content_schema_validation import validate_full
         result = validate_full(self.root)
         self.assertEqual(result["status"], "PASS")
-        self.assertEqual(result["schemaEngine"]["documentCount"], 69)
+        self.assertEqual(result["schemaEngine"]["documentCount"], 71)
         self.change("metadata.json", lambda d: d["assetReviewRecords"][0].pop("rights"))
         result = validate_full(self.root)
         self.assertEqual(result["fullSchemaEngine"], "FAIL")

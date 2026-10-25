@@ -165,3 +165,8 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 ## C02 목표별 학습 안내 — draft-5
 
 [학습 안내·독자 가상 사례4개](drafts/info-process-engineer/c02/learning-guide.ko.md) · [연결 메타데이터](drafts/info-process-engineer/c02/learning-guide.json) · [선택 원본·위치·해시](drafts/info-process-engineer/c02/learning-guide.source.json) · [검토 기록](C02_LEARNING_GUIDE_REVIEW.md). 기존 본문·11문항·7카드·2실습·배점과 목표 표현은 유지했다. 목표4개·문제11개(범위 확인1개 포함)·카드/실습9개의 편집 연결 제안을 제공하며 성취·오개념 진단·공식 매핑 승인이 아니다. 새 사례는 점수 없는 설명으로 문항/실습 합계에 더하지 않았다. 전문가·권리·정식 온톨로지·공개 HOLD.
+
+
+## C03 목표별 학습 안내 — draft-5
+
+[설명·독자 사례5개](drafts/info-process-engineer/c03/learning-guide.ko.md) · [연결 메타데이터](drafts/info-process-engineer/c03/learning-guide.json) · [선택 원본](drafts/info-process-engineer/c03/learning-guide.source.json) · [검토 기록](C03_LEARNING_GUIDE_REVIEW.md). 기존5목표·11문항·7카드·모듈 실습2개와 공유 CAP-EX1을 연결한다. 범위 확인 Q6과 표현 차이의 검토 HOLD를 유지하며 새 사례는 문항/실습 수에 합산하지 않는다. 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.

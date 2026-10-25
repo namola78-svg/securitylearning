@@ -52,7 +52,7 @@ class ContentSchemaEngineTests(unittest.TestCase):
         result = validate_full()
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["fullSchemaEngine"], "PASS")
-        self.assertEqual(result["schemaEngine"]["documentCount"], 69)
+        self.assertEqual(result["schemaEngine"]["documentCount"], 71)
         self.assertEqual({d["kind"] for d in result["schemaEngine"]["documents"]
                           if "learning-guide" in d["file"]}, {"learningGuide", "learningGuideSource"})
         self.assertEqual(result["sharedCasesChecked"], 1)
@@ -79,6 +79,25 @@ class ContentSchemaEngineTests(unittest.TestCase):
                 self.assertEqual(engine.errors(value, kind), [])
                 del value["rightsStatus"]
                 self.assertTrue(any(e["keyword"] == "required" for e in engine.errors(value, kind)))
+
+    def test_c03_extended_activity_profile_has_required_fields_and_no_ambiguity(self):
+        engine = FullEngine()
+        value = strict_json(ROOT / "content/drafts/info-process-engineer/c03/learning-guide.json")
+        self.assertEqual(engine.errors(value, "learningGuide"), [])
+        value["activityAnnotations"][0]["localCardTextIndependentlyParsed"] = False
+        self.assertTrue(any(e["keyword"] == "oneOf" for e in engine.errors(value, "learningGuide")))
+        del value["activityAnnotations"][0]["localCardTextIndependentlyParsed"]
+        del value["activityAnnotations"][0]["executionMeaning"]
+        self.assertTrue(any(e["keyword"] == "oneOf" for e in engine.errors(value, "learningGuide")))
+
+    def test_c03_table_example_cannot_omit_input_or_claim_execution(self):
+        engine = FullEngine()
+        value = strict_json(ROOT / "content/drafts/info-process-engineer/c03/learning-guide.json")
+        value["objectiveRoutes"][0]["example"]["executionStatus"] = "EXECUTED"
+        self.assertTrue(any(e["keyword"] == "const" for e in engine.errors(value, "learningGuide")))
+        value["objectiveRoutes"][0]["example"]["executionStatus"] = "AUTHOR_REASONED_NOT_PRODUCT_TEST"
+        del value["objectiveRoutes"][0]["example"]["rows"]
+        self.assertTrue(any(e["keyword"] == "anyOf" for e in engine.errors(value, "learningGuide")))
 
     def test_anyof_is_evaluated_by_real_engine(self):
         schema = self.custom_schema(lambda d: d["$defs"]["module"]["properties"].update(

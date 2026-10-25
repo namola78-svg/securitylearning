@@ -380,3 +380,8 @@ Python 3.12.14와 SQLite 3.53.1에서 요청 18회와 제약 거절 6건을 대�
 공식 출제기준의 원문·기출문제를 복제하지 않았다. 자체 가상 계약과 원천의 한정된 기술 원칙을 구분했다. conceptBinding·programme·mappingReferences·officialSourceRecords·권위 경계는 유지하며 공식 PDF 재판독·판 사이 동등성·출제 깊이를 승인하지 않았다.
 
 version 15의 별도 온톨로지 초안·문항/카드/실습 분류·목표별 링크·맥락 보충 컬렉션은 이번에 가져오거나 승인하지 않았다. 모든 매핑은 PROPOSED/UNRESOLVED, rights UNKNOWN, publishable=false, 전문가·저작권·정식 온톨로지/매핑·공개 HOLD다.
+
+
+## 목표별로 다시 읽기 — draft-5
+
+[학습 안내와 다섯 가지 독자 사례](learning-guide.ko.md)에서 기존 문제·해설·카드·실습으로 이어 읽는다. 점수 없는 설명이며 기존 배점과 목표 표현 차이는 보존한다. [연결 메타데이터](learning-guide.json)는 범위 확인과 검토 HOLD를 구분한다.
