@@ -1,0 +1,332 @@
+{
+  "format": "securitylearning.sjq04.scope-review-candidates",
+  "version": 1,
+  "basedOnPr": 125,
+  "baseHead": "c8fcd3ff4f49a6caca9be20e24c2b153cd5b2ddf",
+  "questionId": "editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712",
+  "originalConceptIds": [
+    "editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6",
+    "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+    "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+  ],
+  "action": "REVIEW_ONLY",
+  "applied": false,
+  "sourceEdits": [],
+  "state": "PROPOSED",
+  "reviewer": null,
+  "decision": null,
+  "semanticEquivalenceApproved": false,
+  "canonicalRelationId": null,
+  "officialMappings": [],
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "comparisonOptions": [
+    {
+      "key": "A",
+      "titleKo": "기존 개념과 문맥 주석으로 유지",
+      "newConcepts": [],
+      "referenceOverlay": [
+        {
+          "target": "editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6",
+          "role": "CONTRAST_CONTEXT_ONLY",
+          "state": "PROPOSED",
+          "reviewer": null,
+          "decision": null,
+          "semanticEquivalenceApproved": false,
+          "canonicalRelationId": null,
+          "officialMappings": [],
+          "expertApproval": "HOLD",
+          "officialMappingApproval": "HOLD",
+          "rightsApproval": "HOLD",
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD",
+          "publishable": false
+        },
+        {
+          "target": "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+          "role": "PARTIAL_NULL_CONTEXT",
+          "state": "PROPOSED",
+          "reviewer": null,
+          "decision": null,
+          "semanticEquivalenceApproved": false,
+          "canonicalRelationId": null,
+          "officialMappings": [],
+          "expertApproval": "HOLD",
+          "officialMappingApproval": "HOLD",
+          "rightsApproval": "HOLD",
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD",
+          "publishable": false
+        },
+        {
+          "target": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "role": "EVIDENCE_BOUNDARY_SUPPORT",
+          "state": "PROPOSED",
+          "reviewer": null,
+          "decision": null,
+          "semanticEquivalenceApproved": false,
+          "canonicalRelationId": null,
+          "officialMappings": [],
+          "expertApproval": "HOLD",
+          "officialMappingApproval": "HOLD",
+          "rightsApproval": "HOLD",
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD",
+          "publishable": false
+        }
+      ],
+      "fitKo": "본문을 함께 읽는 입문 활동에는 가능. 세 포인터만으로 COUNT 숙달을 독립 판정하는 경우에는 정의의 직접 지원 부족이 남는다.",
+      "state": "PROPOSED",
+      "reviewer": null,
+      "decision": null,
+      "semanticEquivalenceApproved": false,
+      "canonicalRelationId": null,
+      "officialMappings": [],
+      "expertApproval": "HOLD",
+      "officialMappingApproval": "HOLD",
+      "rightsApproval": "HOLD",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "key": "B",
+      "titleKo": "COUNT 전용 편집 개념을 별도로 검토",
+      "newConcepts": [
+        {
+          "candidateKey": "proposal:sjq04:count-aggregate",
+          "kind": "EDITORIAL_CONCEPT_CANDIDATE",
+          "labelKo": "COUNT 집계의 계수 대상과 NULL 제외",
+          "definitionKo": "지정된 집계 그룹에서 COUNT(*)가 입력 행의 수를, COUNT(식)이 그 식의 값이 NULL이 아닌 행의 수를 반환함을 구분하는 편집 학습 개념.",
+          "scopeKo": [
+            "LEFT JOIN이 만든 NULL 확장 행도 COUNT(*)의 그룹 입력 행이다.",
+            "COUNT(e.id)를 매칭 수로 읽으려면 원본 ID의 NOT NULL, ON 조건, 추가 결합에 의한 중복 여부를 확인한다.",
+            "COUNT(e.reviewer)는 NULL이 아닌 값의 발생 횟수이며 서로 다른 사람 수나 검토 완료 수를 보장하지 않는다.",
+            "GROUP BY 후 반환 행 수와 그룹 안에서 COUNT가 반환한 수를 나눈다."
+          ],
+          "excludedScope": [
+            "DML_AFFECTED_ROWS",
+            "PHYSICAL_EXECUTION_ROWS",
+            "AUTHORIZATION_SUCCESS",
+            "BUSINESS_COMPLETION",
+            "DISTINCT_ENTITY_COUNT",
+            "OFFICIAL_EQUIVALENCE"
+          ],
+          "state": "PROPOSED",
+          "reviewer": null,
+          "decision": null,
+          "semanticEquivalenceApproved": false,
+          "canonicalRelationId": null,
+          "officialMappings": [],
+          "expertApproval": "HOLD",
+          "officialMappingApproval": "HOLD",
+          "rightsApproval": "HOLD",
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD",
+          "publishable": false
+        }
+      ],
+      "referenceOverlay": [
+        {
+          "target": "proposal:sjq04:count-aggregate",
+          "role": "DIRECT_COUNT_RULE_CANDIDATE",
+          "state": "PROPOSED",
+          "reviewer": null,
+          "decision": null,
+          "semanticEquivalenceApproved": false,
+          "canonicalRelationId": null,
+          "officialMappings": [],
+          "expertApproval": "HOLD",
+          "officialMappingApproval": "HOLD",
+          "rightsApproval": "HOLD",
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD",
+          "publishable": false
+        },
+        {
+          "target": "editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6",
+          "role": "CONTRAST_CONTEXT_ONLY",
+          "state": "PROPOSED",
+          "reviewer": null,
+          "decision": null,
+          "semanticEquivalenceApproved": false,
+          "canonicalRelationId": null,
+          "officialMappings": [],
+          "expertApproval": "HOLD",
+          "officialMappingApproval": "HOLD",
+          "rightsApproval": "HOLD",
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD",
+          "publishable": false
+        },
+        {
+          "target": "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+          "role": "PARTIAL_NULL_CONTEXT",
+          "state": "PROPOSED",
+          "reviewer": null,
+          "decision": null,
+          "semanticEquivalenceApproved": false,
+          "canonicalRelationId": null,
+          "officialMappings": [],
+          "expertApproval": "HOLD",
+          "officialMappingApproval": "HOLD",
+          "rightsApproval": "HOLD",
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD",
+          "publishable": false
+        },
+        {
+          "target": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+          "role": "EVIDENCE_BOUNDARY_SUPPORT",
+          "state": "PROPOSED",
+          "reviewer": null,
+          "decision": null,
+          "semanticEquivalenceApproved": false,
+          "canonicalRelationId": null,
+          "officialMappings": [],
+          "expertApproval": "HOLD",
+          "officialMappingApproval": "HOLD",
+          "rightsApproval": "HOLD",
+          "rightsStatus": "UNKNOWN",
+          "publicationDecision": "HOLD",
+          "publishable": false
+        }
+      ],
+      "fitKo": "개념별 검색·진단·학습목표 추적이 필요하면 더 직접적이다. S-DB-ROWCOUNT의 승인 하위 개념으로 지정하지 않는다.",
+      "state": "PROPOSED",
+      "reviewer": null,
+      "decision": null,
+      "semanticEquivalenceApproved": false,
+      "canonicalRelationId": null,
+      "officialMappings": [],
+      "expertApproval": "HOLD",
+      "officialMappingApproval": "HOLD",
+      "rightsApproval": "HOLD",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    }
+  ],
+  "reviewNoteCandidate": {
+    "questionId": "editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712",
+    "placement": "SIDECAR_ONLY",
+    "textKo": "이 문항의 COUNT 값은 그룹의 입력 행 또는 NULL이 아닌 식 값의 발생 횟수다. SQL 명령의 처리/영향 행 수 메타데이터와 구별한다. 원본 S-DB-ROWCOUNT 참조는 경계를 비교하는 문맥으로 보존하며 의미 동등성을 승인하지 않는다.",
+    "state": "PROPOSED",
+    "reviewer": null,
+    "decision": null,
+    "semanticEquivalenceApproved": false,
+    "canonicalRelationId": null,
+    "officialMappings": [],
+    "expertApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "rightsApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
+  },
+  "clarificationCandidate": {
+    "placement": "SIDECAR_ONLY",
+    "promptAddendumKo": "COUNT(*)·COUNT(e.id)·COUNT(e.reviewer)가 세는 대상과 GROUP BY 후 반환 행 수를 구별해 설명한다.",
+    "explanationAddendumKo": "C1의 reviewer 집계 1은 비NULL 발생 1회이며, 서로 다른 검토자 수나 업무 완료 수가 아니다. 추가 JOIN의 증식이 있으면 NOT NULL 식별자 집계도 중복될 수 있다.",
+    "scoringConsiderationsKo": [
+      "COUNT(e.reviewer)의 NULL 제외 설명을 별도 확인할지 결정한다.",
+      "집계 전 JOIN 4행과 집계 후 반환 3행을 진단용 보충으로만 물을지 결정한다.",
+      "추가 요구를 기존 응답에 소급 채점하지 않는다."
+    ],
+    "appliedToScoring": false,
+    "state": "PROPOSED",
+    "reviewer": null,
+    "decision": null,
+    "semanticEquivalenceApproved": false,
+    "canonicalRelationId": null,
+    "officialMappings": [],
+    "expertApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "rightsApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
+  },
+  "objectiveCandidate": {
+    "candidateKey": "proposal:sjq04:count-objective",
+    "textKo": "LEFT JOIN의 그룹별 결과에서 COUNT(*)·COUNT(식)의 계수 대상을 구별하고 NOT NULL·매칭 조건·중복 전제로 해석 범위를 설명한다.",
+    "replacesObjectiveId": null,
+    "state": "PROPOSED",
+    "reviewer": null,
+    "decision": null,
+    "semanticEquivalenceApproved": false,
+    "canonicalRelationId": null,
+    "officialMappings": [],
+    "expertApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "rightsApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
+  },
+  "expertQuestions": [
+    {
+      "id": "E1",
+      "questionKo": "S-DB-ROWCOUNT를 문맥 대비용 참조로 유지할 수 있는가, 직접 학습목표 지원 관계로는 부적합한가?",
+      "evidencePointers": [
+        "/records/8/value/definition",
+        "/records/0/value/questions/3/conceptIds/0"
+      ],
+      "reviewer": null,
+      "decision": null
+    },
+    {
+      "id": "E2",
+      "questionKo": "기존 NULL 개념과 본문으로 충분한가, COUNT 전용 개념과 별도 목표가 필요한가?",
+      "evidencePointers": [
+        "/records/5/value/definition",
+        "/records/0/value/questions/3/objectiveIds"
+      ],
+      "reviewer": null,
+      "decision": null
+    },
+    {
+      "id": "E3",
+      "questionKo": "COUNT 집계 규칙과 LEFT JOIN NULL 확장을 하나의 응용 개념으로 다룰지 분리할지?",
+      "evidencePointers": [
+        "/records/0/value/sections/1",
+        "/records/0/value/sections/2"
+      ],
+      "reviewer": null,
+      "decision": null
+    },
+    {
+      "id": "E4",
+      "questionKo": "세 COUNT 설명을 모두 요구하는 질문과 현행 채점 기준의 범위가 충분히 일치하는가?",
+      "evidencePointers": [
+        "/records/0/value/questions/3/prompt",
+        "/records/0/value/questions/3/answerCriteria"
+      ],
+      "reviewer": null,
+      "decision": null
+    },
+    {
+      "id": "E5",
+      "questionKo": "보충 문구·배점·과정 귀속·공식 매핑·권리 판단은 각각 별도 검토로 남길 것인가?",
+      "evidencePointers": [
+        "/records/0/value/questions/3/sourceUnitId"
+      ],
+      "reviewer": null,
+      "decision": null
+    }
+  ],
+  "preservedJoinHolds": {
+    "sourceUnitDifferences": 6,
+    "originalFixtureBytesAvailable": false,
+    "originalQueryByteIdentityVerified": false,
+    "displayQueryHashesMatchingOriginalDeclarations": 0,
+    "decision": "HOLD_NO_SOURCE_REPAIR_OR_OWNERSHIP_INFERENCE"
+  },
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "globalReferenceClosureVerified": false
+}

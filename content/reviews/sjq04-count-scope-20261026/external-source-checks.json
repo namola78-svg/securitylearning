@@ -1,0 +1,30 @@
+{
+  "checkedOn": "2026-10-26",
+  "timezone": "Asia/Seoul",
+  "scope": "TECHNICAL_DEFINITIONS_ONLY_NOT_RIGHTS_OR_OFFICIAL_SYLLABUS_APPROVAL",
+  "sources": [
+    {
+      "url": "https://www.sqlite.org/lang_aggfunc.html#count",
+      "section": "3 count(X), count(*)",
+      "findingKo": "COUNT(X)는 그룹 내 비NULL 발생을, COUNT(*)는 그룹의 전체 행을 센다."
+    },
+    {
+      "url": "https://www.sqlite.org/lang_select.html",
+      "section": "2.1 LEFT JOIN, 2.4 GROUP BY result generation",
+      "findingKo": "LEFT JOIN은 미매칭 왼쪽 행의 오른쪽 열을 NULL로 확장하고 그룹별 결과를 생성한다."
+    },
+    {
+      "url": "https://www.sqlite.org/c3ref/changes.html",
+      "section": "Count The Number Of Rows Modified",
+      "findingKo": "직전 INSERT/UPDATE/DELETE의 직접 변경 행 수이며 SELECT는 이 값을 갱신하지 않는다."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/18/sql-update.html#SQL-UPDATE-OUTPUTS",
+      "section": "Outputs",
+      "findingKo": "UPDATE count에는 값이 달라지지 않은 매칭 행도 포함될 수 있다. PostgreSQL 실행은 NOT_RUN이다."
+    }
+  ],
+  "rightsApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "publishable": false
+}
