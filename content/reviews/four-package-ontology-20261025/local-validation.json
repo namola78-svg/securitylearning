@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "new-regressions",
+      "exitCode": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_four_package_review.py",
+        "-v"
+      ]
+    },
+    {
+      "name": "preserved-ontology-regressions",
+      "exitCode": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_ontology_validation.py",
+        "-v"
+      ]
+    },
+    {
+      "name": "review-check",
+      "exitCode": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/four_package_ontology_review.py"
+      ]
+    }
+  ],
+  "newTests": 47,
+  "preservedOntologyTests": 19,
+  "skipped": 0,
+  "formalSchemaEngine": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+  "fullLegacyContentRegression": "NOT_RUN",
+  "browserProductTests": "NOT_RUN",
+  "teachingExamples": "NOT_RUN",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
