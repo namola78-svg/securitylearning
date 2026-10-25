@@ -218,3 +218,8 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 ## CPPG 과정 집필 확장 — 목적·항목·보유기간
 
 [현재7개 과정 현황 V2](SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V2.md) · [CPPG 본문](drafts/cppg/purpose-retention/lesson.ko.md) · [검토 기록](CPPG_PURPOSE_RETENTION_REVIEW_20261025.md). 신규6문제·4카드·1실습·4목표와 편집 개념3개를 연결했다. ISMS-P 원고와 V1 검토는 고정 보존하고 새 CPPG/V2를 별도로 확인한다. 공식 출제범위·법률 적용·권리/전문가·공개 승인은 HOLD다.
+
+
+## 정보보안기사 집필 확장 — 로그 근거 분석
+
+[현재7개 과정 현황 V3](SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V3.md) · [신규 본문](drafts/info-sec-engineer/log-evidence/lesson.ko.md) · [검토 기록](SECURITY_LOG_EVIDENCE_REVIEW_20261025.md). 로그 의미·시각 품질·요청 연결·수집 공백을6문제·4카드·1실습과 연결했다. 기존 ISMS-P/V1·CPPG/V2 입력과 QA는 보존한다. 공식 매핑·전문가·권리·공개는 HOLD다.
