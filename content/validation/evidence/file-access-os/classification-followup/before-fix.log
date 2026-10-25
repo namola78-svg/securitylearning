@@ -1,0 +1,35 @@
+test_changed_model_assumptions_rejected (test_file_access_os_regression.ContractTests.test_changed_model_assumptions_rejected) ... ok
+test_child_mismatch_is_failure (test_file_access_os_regression.ContractTests.test_child_mismatch_is_failure) ... ok
+test_child_setup_failure_is_not_run (test_file_access_os_regression.ContractTests.test_child_setup_failure_is_not_run) ... ok
+test_eacces_recorded_as_denied (test_file_access_os_regression.ContractTests.test_eacces_recorded_as_denied) ... ok
+test_each_flipped_expectation_rejected (test_file_access_os_regression.ContractTests.test_each_flipped_expectation_rejected) ... ok
+test_id_map_boundaries (test_file_access_os_regression.ContractTests.test_id_map_boundaries) ... ok
+test_lesson_and_answer_tables_match (test_file_access_os_regression.ContractTests.test_lesson_and_answer_tables_match) ... ok
+test_missing_fixture_rejected (test_file_access_os_regression.ContractTests.test_missing_fixture_rejected) ... ok
+test_missing_supplementary_group_detected (test_file_access_os_regression.ContractTests.test_missing_supplementary_group_detected) ... ok
+test_no_sequential_fixture_state (test_file_access_os_regression.ContractTests.test_no_sequential_fixture_state) ... ok
+test_non_boolean_expectation_rejected (test_file_access_os_regression.ContractTests.test_non_boolean_expectation_rejected) ... ok
+test_only_eacces_is_model_denial (test_file_access_os_regression.ContractTests.test_only_eacces_is_model_denial) ... ok
+test_original_six_and_twelve (test_file_access_os_regression.ContractTests.test_original_six_and_twelve) ... ok
+test_owner_and_group_do_not_fall_through (test_file_access_os_regression.ContractTests.test_owner_and_group_do_not_fall_through) ... ok
+test_owner_mismatch_is_not_hidden_by_unavailable_write (test_file_access_os_regression.ContractTests.test_owner_mismatch_is_not_hidden_by_unavailable_write) ... FAIL
+test_real_owner_controls_keep_parent_identity_and_cleanup (test_file_access_os_regression.ContractTests.test_real_owner_controls_keep_parent_identity_and_cleanup) ... ok
+test_special_bits_rejected (test_file_access_os_regression.ContractTests.test_special_bits_rejected) ... ok
+test_unmapped_ids_never_call_os_backend (test_file_access_os_regression.ContractTests.test_unmapped_ids_never_call_os_backend) ... ok
+test_unsafe_path_rejected (test_file_access_os_regression.ContractTests.test_unsafe_path_rejected) ... ok
+
+======================================================================
+FAIL: test_owner_mismatch_is_not_hidden_by_unavailable_write (test_file_access_os_regression.ContractTests.test_owner_mismatch_is_not_hidden_by_unavailable_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3180de72d490/securitylearning/tests/test_file_access_os_regression.py", line 127, in test_owner_mismatch_is_not_hidden_by_unavailable_write
+    self.assertEqual(case['status'], 'FAIL')
+AssertionError: 'NOT_RUN' != 'FAIL'
+- NOT_RUN
++ FAIL
+
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.058s
+
+FAILED (failures=1)

@@ -112,6 +112,59 @@ class ContractTests(unittest.TestCase):
         with patch.object(dac.os, 'open', side_effect=PermissionError(dac.errno.EACCES, 'synthetic')):
             self.assertEqual(dac.observed('/synthetic-unused', 'read'), dict(allowed=False, errno='EACCES'))
 
+    def test_owner_mismatch_is_not_hidden_by_unavailable_write(self):
+        # Synthetic observations exercise classification, not kernel permission correctness.
+        def injected(path, operation):
+            if operation == 'write':
+                return dict(allowed=None, errno='EROFS', status='NOT_RUN')
+            return dict(allowed=operation == 'search', errno=None if operation == 'search' else 'EACCES')
+        fake_identity = dict(fsuid=os.geteuid(), fsgid=os.getegid())
+        with patch.object(dac, 'harden', return_value=fake_identity), \
+             patch.object(dac, 'observed', side_effect=injected), \
+             patch.object(dac, 'child_call', side_effect=lambda callback: callback()):
+            result = dac.owner_controls(None)
+        case = next(c for c in result['cases'] if c['ownerDigit'] == 4 and c['directorySearchExpected'])
+        self.assertEqual(case['status'], 'FAIL')
+        self.assertEqual(result['status'], 'FAIL')
+
+    def test_matching_read_is_preserved_when_write_is_not_run(self):
+        result = dac.assess_case(dict(allowed=True), dict(allowed=None, errno='EROFS'), [], True, False, [])
+        self.assertEqual(result['status'], 'NOT_RUN')
+        self.assertEqual(result['decisionComparisons']['read']['status'], 'PASS')
+        self.assertEqual(dac.decision_counts([result]), dict(PASS=1, FAIL=0, NOT_RUN=1))
+
+    def test_known_write_mismatch_overrides_unknown_read(self):
+        result = dac.assess_case(dict(allowed=None), dict(allowed=True), [], False, False, [])
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertEqual(dac.decision_counts([result]), dict(PASS=0, FAIL=1, NOT_RUN=1))
+
+    def test_directory_mismatch_overrides_unknown_file_accesses(self):
+        result = dac.assess_case(dict(allowed=None), dict(allowed=None), [dict(allowed=False)], True, True, [True])
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertEqual(result['directoryComparisons'][0]['status'], 'FAIL')
+        self.assertEqual(dac.decision_counts([result]), dict(PASS=0, FAIL=0, NOT_RUN=2))
+
+    def test_mixed_decision_counts_are_not_rounded_to_case_pairs(self):
+        failed = dac.assess_case(dict(allowed=True), dict(allowed=True), [], True, False, [])
+        partial = dac.assess_case(dict(allowed=False), dict(allowed=None), [], False, True, [])
+        self.assertEqual(dac.decision_counts([failed, dict(status='NOT_RUN'), partial]), dict(PASS=2, FAIL=1, NOT_RUN=3))
+
+    def test_unknown_observations_never_pass(self):
+        result = dac.assess_case(dict(allowed=None), dict(allowed=None), [], True, False, [])
+        self.assertEqual(result['status'], 'NOT_RUN')
+        self.assertEqual(dac.decision_counts([result]), dict(PASS=0, FAIL=0, NOT_RUN=2))
+
+    def test_non_boolean_observation_cannot_look_like_success(self):
+        with self.assertRaises(ValueError):
+            dac.compare_observation(dict(allowed=1), True)
+
+    def test_owner_child_error_remains_fail_without_access_claims(self):
+        with patch.object(dac, 'child_call', return_value=dict(status='FAIL', reason='synthetic-child-error')):
+            result = dac.owner_controls(None)
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertTrue(all(c['reason'] == 'synthetic-child-error' for c in result['cases']))
+        self.assertEqual((result['decisionsPassed'], result['decisionsFailed'], result['decisionsNotRun']), (0, 0, 32))
+
     @unittest.skipUnless(platform.system() == 'Linux', 'Linux fork required')
     def test_child_setup_failure_is_not_run(self):
         def unavailable():

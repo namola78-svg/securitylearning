@@ -5,7 +5,6 @@ No accounts, namespaces, mounts, network, sudo or existing file permissions chan
 Exact backend needs existing numeric ID mappings and chroot/chown/setid abilities.
 """
 import argparse
-import copy
 import ctypes
 import errno
 import hashlib
@@ -133,6 +132,40 @@ def observed(path, operation):
         if exc.errno == errno.EACCES:
             return dict(allowed=False, errno='EACCES')
         return dict(allowed=None, errno=errno.errorcode.get(exc.errno, str(exc.errno)), status='NOT_RUN')
+
+
+def compare_observation(observation, expected):
+    require(type(expected) is bool, 'boolean expected result required')
+    actual = observation['allowed']
+    require(actual is None or type(actual) is bool, 'boolean or unknown observation required')
+    status = 'NOT_RUN' if actual is None else ('PASS' if actual is expected else 'FAIL')
+    return dict(expected=expected, actual=actual, status=status, errno=observation.get('errno'))
+
+
+def assess_case(read, write, searches, expected_read, expected_write, expected_search):
+    require(len(searches) == len(expected_search), 'search comparison count mismatch')
+    decisions = dict(read=compare_observation(read, expected_read),
+                     write=compare_observation(write, expected_write))
+    directories = [compare_observation(actual, expected) for actual, expected in zip(searches, expected_search)]
+    statuses = [item['status'] for item in [*decisions.values(), *directories]]
+    # Known contradictions must survive unrelated missing observations.
+    status = 'FAIL' if 'FAIL' in statuses else ('NOT_RUN' if 'NOT_RUN' in statuses else 'PASS')
+    return dict(status=status, decisionComparisons=decisions, directoryComparisons=directories)
+
+
+def decision_counts(cases):
+    counts = dict(PASS=0, FAIL=0, NOT_RUN=0)
+    for case in cases:
+        comparisons = case.get('decisionComparisons')
+        if comparisons is None:
+            # Setup/identity/harness failures establish neither access outcome.
+            counts['NOT_RUN'] += 2
+        else:
+            require(set(comparisons) == {'read', 'write'}, 'read/write comparisons required')
+            for item in comparisons.values():
+                require(item['status'] in counts, 'invalid decision status')
+                counts[item['status']] += 1
+    return counts
 
 
 def child_call(callback, timeout=10):
@@ -266,17 +299,14 @@ def exact_fixture(fixture, env, libc):
                 for d in fixture['directories']:
                     traversable = traversable and bool(selected(actor, d)[1] & 1)
                     expected_search.append(traversable)
-                if any(v['allowed'] is None for v in [*searches, read, write]):
-                    status = 'NOT_RUN'
-                else:
-                    status = 'PASS' if ([s['allowed'] for s in searches] == expected_search and
-                        read['allowed'] is fixture['expectedReadInModel'] and write['allowed'] is fixture['expectedWriteContentInModel']) else 'FAIL'
-                return dict(status=status, identity=current, directorySearch=searches, read=read, write=write,
+                assessment = assess_case(read, write, searches, fixture['expectedReadInModel'],
+                                         fixture['expectedWriteContentInModel'], expected_search)
+                return dict(**assessment, identity=current, directorySearch=searches, read=read, write=write,
                             fileClassFromVerifiedMetadata=selected(actor, fixture['file'])[0])
             result = child_call(run)
             # Reading the final bytes is a parent cleanup check, after restoring access.
             restore_tree(root)
-            if result['status'] in ['PASS', 'FAIL']:
+            if result.get('write', {}).get('allowed') is not None:
                 expected = b'X'+PAYLOAD[1:] if result['write']['allowed'] else PAYLOAD
                 require(target.read_bytes() == expected, 'post-write bytes mismatch')
             return dict(code=fixture['code'], objectMetadata=info, **result)
@@ -305,14 +335,11 @@ def owner_controls(libc):
                         require(current['fsuid'] == os.geteuid() and current['fsgid'] == os.getegid(), 'fsid mismatch')
                         read, write = observed(str(target), 'read'), observed(str(target), 'write')
                         path_search = observed(str(target.parent), 'search')
-                        if any(r['allowed'] is None for r in [read, write, path_search]):
-                            status = 'NOT_RUN'
-                        else:
-                            status = 'PASS' if (read['allowed'] is expected_read and write['allowed'] is expected_write and path_search['allowed'] is search) else 'FAIL'
-                        return dict(status=status, identity=current, read=read, write=write, directorySearch=path_search)
+                        assessment = assess_case(read, write, [path_search], expected_read, expected_write, [search])
+                        return dict(**assessment, identity=current, read=read, write=write, directorySearch=path_search)
                     result = child_call(run)
                     restore_tree(root)
-                    if result['status'] in ['PASS', 'FAIL']:
+                    if result.get('write', {}).get('allowed') is not None:
                         require(target.read_bytes() == (b'X'+PAYLOAD[1:] if result['write']['allowed'] else PAYLOAD), 'control write bytes mismatch')
                     results.append(dict(ownerDigit=digit, directorySearchExpected=search, expectedRead=expected_read,
                                         expectedWrite=expected_write, metadata=info, **result))
@@ -320,9 +347,10 @@ def owner_controls(libc):
                     results.append(dict(status='NOT_RUN', reason=str(exc)))
                 finally:
                     restore_tree(root)
+    counts = decision_counts(results)
     return dict(scope='CURRENT_OWNER_REMAPPED_SUPPLEMENTAL_ONLY_NOT_T1_T6', cases=results,
                 status='FAIL' if any(r['status'] == 'FAIL' for r in results) else ('PASS' if all(r['status'] == 'PASS' for r in results) else 'NOT_RUN'),
-                decisionsPassed=sum(r['status'] == 'PASS' for r in results)*2)
+                decisionsPassed=counts['PASS'], decisionsFailed=counts['FAIL'], decisionsNotRun=counts['NOT_RUN'])
 
 
 def run(root):
@@ -339,7 +367,8 @@ def run(root):
                   exclusions=['ACL', 'special bits', 'privilege bypass', 'symlinks', 'extra security policy certification',
                               'races', 'create/delete/rename/execute/list', 'production safety', 'all filesystems'])
     if platform.system() != 'Linux' or not hasattr(os, 'fork'):
-        result.update(status='NOT_RUN', osFixtures=[dict(code=f['code'], status='NOT_RUN', reason='LINUX_FORK_REQUIRED') for f in package['permissionContract']['fixtures']])
+        result.update(status='NOT_RUN', exactDecisionsPassed=0, exactDecisionsFailed=0, exactDecisionsNotRun=12,
+                      osFixtures=[dict(code=f['code'], status='NOT_RUN', reason='LINUX_FORK_REQUIRED') for f in package['permissionContract']['fixtures']])
         return result
     libc = ctypes.CDLL(None, use_errno=True)
     env = dict(system=platform.system(), release=platform.release(), python=platform.python_version(),
@@ -351,8 +380,10 @@ def run(root):
     result['osFixtures'] = [exact_fixture(f, env, libc) for f in package['permissionContract']['fixtures']]
     result['supplementalOwnerControls'] = owner_controls(libc)
     statuses = [f['status'] for f in result['osFixtures']]
-    result['exactDecisionsPassed'] = statuses.count('PASS')*2
-    result['exactDecisionsNotRun'] = statuses.count('NOT_RUN')*2
+    counts = decision_counts(result['osFixtures'])
+    result['exactDecisionsPassed'] = counts['PASS']
+    result['exactDecisionsFailed'] = counts['FAIL']
+    result['exactDecisionsNotRun'] = counts['NOT_RUN']
     result['status'] = 'FAIL' if 'FAIL' in statuses or result['supplementalOwnerControls']['status'] == 'FAIL' else ('PASS' if all(s == 'PASS' for s in statuses) else 'PARTIAL')
     require((root / PACKAGE).read_bytes() == raw, 'input changed during execution')
     return result

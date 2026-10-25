@@ -1,5 +1,11 @@
 # 파일 권한 모델 — 독립 Linux 대조 회귀
 
+## 최신 후속 검증
+
+결과 분류의 `FAIL > NOT_RUN > PASS` 우선순위와 읽기/쓰기 개별 집계를 보강했다. 현재 회귀는 **26/26 PASS**, 원래12 OS 판정은 **0 PASS / 0 FAIL / 12 NOT_RUN**, 소유자 보조32판정은 **32 PASS / 0 FAIL / 0 NOT_RUN**다. 전체 PARTIAL/exit2 및 모든 HOLD는 유지한다. 최신 실행·입력 해시·수정 전 실패 재현은 [classification-followup/README.md](classification-followup/README.md)에 있다.
+
+아래는 최초 HEAD `406dd803cdbbe28fc6f396fd9af94cef0f72feee`의 설계·18테스트 실행 기록이다. 기존 local-result.json / unittest.log / input-manifest.json은 과거 코드 해시의 근거로 보존하며 최신 코드의 실행 근거로 전용하지 않는다.
+
 2026-10-25 KST. PR #113 HEAD `6f63abd7a9d3eb783f3e75e023a3b7549752b785` 위의 별도 Draft 후보. **현재 결론 PARTIAL / 정확한 T1–T6 OS 대조 NOT_RUN / 공개 HOLD**.
 
 기존 `file-access-basics/`의 산술 QA와 과거 NOT_RUN 기록은 수정하지 않는다. 새 검사는 별도 코드·결과다. 학습 모델의 제한된 대조이며 운영 권한 안전성·자격 역량·공식 출제기준·권리 승인이 아니다.
