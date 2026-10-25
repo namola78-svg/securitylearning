@@ -223,6 +223,9 @@ class Checker:
             if not isinstance(snap, dict):
                 continue
             try:
+                if "entityId" in r and "sourceEntityId" in r:
+                    self.require(r["entityId"] == r["sourceEntityId"],
+                                 "SOURCE_ID_ALIAS_MISMATCH", file, at)
                 eid = r.get("entityId", r.get("sourceEntityId"))
                 self.require(eid == entity_id or entity_id is None, "SOURCE_ID_MISMATCH", file, at)
                 entities = snap["entities"]
