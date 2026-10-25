@@ -1,0 +1,216 @@
+{
+  "format": "securitylearning.seven-package-companion-integration-validation",
+  "observedOn": "2026-10-26 Asia/Seoul",
+  "scope": "CURRENT_COMBINED_PR129_126_127_128_TREE",
+  "integration": {
+    "status": "PASS",
+    "scope": "READ_ONLY_COMPANION_NAVIGATION_SCHEMA_ID_AND_COUNT_GUARDS",
+    "sourceHeads": {
+      "pr129": "461b94a5bbb1d7aa52f1213f36d6a4e3971b8cb7",
+      "pr126": "f96de98b0b0a9d58f7ad41807ad890386089a5b6",
+      "pr127": "e5f66f17749bc5b220d89b4deb9d1fd0cfc9864e",
+      "pr128": "49647b4bc4be84bfb191983bd942d5b3ba967ce7"
+    },
+    "preservedSourceFiles": 1179,
+    "counts": {
+      "programmes": 7,
+      "credentials": 6,
+      "programs": 1,
+      "independentPackages": 7,
+      "programmesWithPackages": 6,
+      "completedProgrammes": 0,
+      "packageEntities": 250,
+      "packageInternalRelations": 816,
+      "packageObjectivePaths": 26,
+      "selectSupplementEntities": 37,
+      "selectInternalRelations": 111,
+      "selectObjectivePaths": 4,
+      "osSupplementEntities": 38,
+      "osInternalRelations": 120,
+      "osObjectivePaths": 4,
+      "joinReusedIds": 22,
+      "joinDeclaredReferences": 33,
+      "joinObjectiveReferencesOnly": 2,
+      "sqlBoundaryCandidateReferences": 10,
+      "osContextCandidateReferences": 4,
+      "workbookNewGraphEntityIds": 0,
+      "scopedUniqueEditorialIds": 346
+    },
+    "schemaDocuments": 1,
+    "dependencies": {
+      "attrs": "26.1.0",
+      "jsonschema": "4.25.1",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "typing_extensions": "4.16.0"
+    },
+    "localLinksChecked": 11,
+    "newTeachingExecutions": 0,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0,
+    "remoteCI": "NOT_RUN",
+    "productTests": "NOT_RUN",
+    "semanticApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
+  },
+  "currentRegressions": {
+    "scope": "SELECTED_CHANGED_AND_DEPENDENT_CONTENT_SUITES_ON_CURRENT_COMBINED_TREE",
+    "status": "PASS",
+    "patterns": [
+      "seven_package_companion_integration",
+      "six_package_sql_integration",
+      "sw_report_workbook",
+      "process_basics",
+      "sw_upload_metadata",
+      "six_package_navigation",
+      "sw_object_authorization",
+      "three_reading_concept_review",
+      "select_reading",
+      "reused_join_reader",
+      "ontology_validation"
+    ],
+    "testsRun": 193,
+    "uniqueTestIds": 193,
+    "newIntegrationTestsIncluded": 18,
+    "preservedTestsIncluded": 175,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "historical775FullRun": "NOT_REPEATED_THIS_TURN_NOT_COUNTED_AS_CURRENT_FULL_SUITE",
+    "remoteCI": "NOT_RUN",
+    "publishable": false
+  },
+  "standaloneChecks": [
+    {
+      "script": "seven_package_companion_integration",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "six_package_sql_integration",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "six_package_navigation",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "three_reading_concept_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "editorial_validation",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "five_package_schema_followup",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "five_package_extension",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "four_package_schema_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "handbook_programme_bridge",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "sw_object_authorization_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "select_reading_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "reused_join_reader",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "sw_report_workbook",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "process_basics_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "sw_upload_metadata_review",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "sourcePreservation": {
+    "preservedFiles": 1179,
+    "gitBlobAndSha256Mismatches": 0,
+    "originalPR129Files": 1118,
+    "workbookAdditions": 13,
+    "processAdditions": 22,
+    "td07Additions": 26,
+    "samePathConflicts": 0,
+    "originalBranchesModified": false
+  },
+  "schemaScopes": {
+    "newCompanionIndex": 1,
+    "workbook": 1,
+    "processSupplement": 3,
+    "TD07PackagePracticeCards": 3,
+    "preservedSixPackageNavigation": 15,
+    "preservedLegacyModules": 71,
+    "note": "Profiles checked in their original scopes; repeated validations are not additional documents"
+  },
+  "historicalFull775": "Preserved under PR129; NOT_RERUN in this follow-up and NOT counted as current full repository validation",
+  "newAuthoringInThisIntegration": {
+    "lessons": 0,
+    "questions": 0,
+    "conceptDefinitions": 0,
+    "semanticCandidates": 0,
+    "learnerEvidence": 0
+  },
+  "executionBoundary": "The new integration validator is read-only and executes no teaching code. Preserved validators/tests replay existing synthetic metadata/authorization/SQL cases and process children/state models; repeated runs do not add independent cases. No fixture receipts were overwritten.",
+  "remoteValidation": {
+    "status": "NOT_RUN",
+    "phase": "BEFORE_PR_SUBMISSION",
+    "afterSubmissionEvidence": "New Draft PR body"
+  },
+  "notRun": [
+    "full repository regression in this follow-up",
+    "product/browser/HTTP",
+    "operational DB",
+    "RDF/SHACL",
+    "actual upload/file safety/upload authorization",
+    "actual kernel state and scheduler performance",
+    "learner achievement"
+  ],
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "officialMappings": [],
+  "reviewer": null,
+  "decision": null,
+  "semanticEquivalenceApproved": false,
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
