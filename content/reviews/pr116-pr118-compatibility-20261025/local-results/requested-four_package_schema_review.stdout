@@ -1,0 +1,301 @@
+{
+  "status": "PASS",
+  "scope": "FOUR_FIXED_EDITORIAL_PACKAGES_NOT_RUNTIME_OR_OFFICIAL_APPROVAL",
+  "engine": "Draft202012Validator",
+  "dependencyLock": "content/validation/schema-engine-linux-cp312.lock",
+  "dependencyLockBlob": "42ebfa18705f14d60db9b45f10bcfefb39b11305",
+  "dependencies": {
+    "attrs": "26.1.0",
+    "jsonschema": "4.25.1",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "typing_extensions": "4.16.0"
+  },
+  "schemaDocuments": [
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "schemaPath": "content/drafts/isms-p-auditor/control-evidence/package.schema.json",
+      "definition": "package",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/practice.ko.json",
+      "schemaPath": "content/drafts/isms-p-auditor/control-evidence/package.schema.json",
+      "definition": "practice",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "schemaPath": "content/drafts/cppg/purpose-retention/package.schema.json",
+      "definition": "package",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/practice.ko.json",
+      "schemaPath": "content/drafts/cppg/purpose-retention/package.schema.json",
+      "definition": "practice",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "schemaPath": "content/drafts/info-sec-engineer/log-evidence/package.schema.json",
+      "definition": "package",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/practice.ko.json",
+      "schemaPath": "content/drafts/info-sec-engineer/log-evidence/package.schema.json",
+      "definition": "practice",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "schemaPath": "content/drafts/info-sec-industrial-engineer/file-access/package.schema.json",
+      "definition": "package",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json",
+      "schemaPath": "content/drafts/info-sec-industrial-engineer/file-access/package.schema.json",
+      "definition": "practice",
+      "status": "PASS"
+    }
+  ],
+  "mutationProbes": [
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "mutation": "invented-canonical-id",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "type"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "mutation": "invented-official-mapping",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/practice.ko.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/practice.ko.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "mutation": "invented-canonical-id",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "type"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "mutation": "invented-official-mapping",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/practice.ko.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/practice.ko.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "mutation": "invented-canonical-id",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "type"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "mutation": "invented-official-mapping",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/practice.ko.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/practice.ko.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "mutation": "invented-canonical-id",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "type"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "mutation": "invented-official-mapping",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    }
+  ],
+  "schemaDocumentCount": 8,
+  "rejectedMutationCount": 24,
+  "inputSha256": {
+    "content/drafts/isms-p-auditor/control-evidence/package.schema.json": "b0dfbff2f62a304f629ba82eb63215ae005c34d7c5265dea84a6e5a1b89d1ff0",
+    "content/drafts/isms-p-auditor/control-evidence/learning-package.json": "ed3a30fabe309abf31dce208379254293dd0837bc069d0ba5bf0a26744b1ff1f",
+    "content/drafts/isms-p-auditor/control-evidence/practice.ko.json": "a00e7f4fc1d54a4877e4d07087a7857da043bb1b1faf39d12e53f279e1ff4aae",
+    "content/drafts/cppg/purpose-retention/package.schema.json": "78936e5c3ad26f75a60c5b5cb8631cdfbc1ecfc53eb0a6ef253becc82a19ebaa",
+    "content/drafts/cppg/purpose-retention/learning-package.json": "c35693e31062e47dfdd2004d73e11d0759009c9417fadbe353a1411187ad8b34",
+    "content/drafts/cppg/purpose-retention/practice.ko.json": "8df3b1e04857fed3d20d84e83542ee1753962204d5a67a5294d8821b295a6a1e",
+    "content/drafts/info-sec-engineer/log-evidence/package.schema.json": "c479240fea5b51507d95305d3c8f5359b755a3b87df4af7401678acf499f4772",
+    "content/drafts/info-sec-engineer/log-evidence/learning-package.json": "741bb0268f9832f8d87cce625bfb8978e7cb58199563ae20153bf4e2b1d37c72",
+    "content/drafts/info-sec-engineer/log-evidence/practice.ko.json": "3d78ae81a9809d0a1b6c0db193a584773d2881bc2b4d4e6d1f265129c26dcee7",
+    "content/drafts/info-sec-industrial-engineer/file-access/package.schema.json": "f623821942ad3c936ec3ad00efe1e89bfa1cb60ded0fe7acfe2d25622d094a82",
+    "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json": "11519b74a89c34701559ea1222a66fa79b1a362bc407c97eccfeda8cf557235e",
+    "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json": "9b8f861b49f42a1bfbc7ae6fc3cb7e22d624019d039119b51b900fba01c20da0"
+  },
+  "structuralReview": {
+    "status": "PASS",
+    "scope": "EDITORIAL_STRUCTURE_AND_REVIEW_CANDIDATES_ONLY",
+    "packages": 4,
+    "entities": 152,
+    "relations": 465,
+    "packageConcepts": 12,
+    "existingDefinitionRecords": 37,
+    "crossProgrammePairs": 54,
+    "existingComparisons": 444,
+    "reviewCandidates": 29,
+    "inputFiles": 45,
+    "humanReviewHandoffRows": 29,
+    "semanticIdentityApprovals": 0,
+    "expertApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "canonicalWrites": 0,
+    "publishable": false
+  },
+  "rightsStatus": "UNKNOWN",
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "canonicalWrites": 0,
+  "publishable": false
+}

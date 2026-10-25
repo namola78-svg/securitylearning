@@ -1,0 +1,76 @@
+name: Four package ontology review
+
+on:
+  pull_request:
+    paths:
+      - 'content/drafts/isms-p-auditor/control-evidence/**'
+      - 'content/drafts/cppg/purpose-retention/**'
+      - 'content/drafts/info-sec-engineer/log-evidence/**'
+      - 'content/drafts/info-sec-industrial-engineer/file-access/**'
+      - 'content/bridges/handbook-v47/**'
+      - 'content/validation/ontology-catalog.json'
+      - 'content/validation/schema-engine-linux-cp312.lock'
+      - 'content/reviews/four-package-ontology-20261025/**'
+      - 'ontology/**'
+      - 'SEVEN_CREDENTIAL_ONTOLOGY.md'
+      - 'CANONICAL_DATA_MODEL.md'
+      - 'CONCEPT_MAPPING_SPEC.md'
+      - 'RELATION_TYPE_CONTRACT.md'
+      - 'SKOS_PROJECTION_SPEC.md'
+      - 'scripts/four_package_ontology_review.py'
+      - 'scripts/four_package_schema_review.py'
+      - 'tests/test_four_package_review.py'
+      - 'tests/test_four_package_schema_review.py'
+      - '.github/workflows/four-package-ontology-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout fixed PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Independent structural and semantic-boundary regressions
+        run: python3 -m unittest discover -s tests -p 'test_four_package_review.py' -v
+      - name: Fixed editorial graph and review candidate audit
+        run: python3 scripts/four_package_ontology_review.py > four-package-review-result.json
+      - name: Preserve result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: four-package-review-${{ github.event.pull_request.head.sha }}
+          path: four-package-review-result.json
+          if-no-files-found: warn
+
+  schema:
+    name: Four fixed editorial packages with locked schema engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout fixed PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: CPython 3.12 for the existing wheel hash lock
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned engine with wheel hashes
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: Schema engine and isolation regressions
+        run: python -m unittest discover -s tests -p 'test_four_package_schema_review.py' -v
+      - name: Validate eight documents and reject escalation mutations
+        run: python scripts/four_package_schema_review.py > four-package-schema-result.json
+      - name: Preserve schema result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: four-package-schema-${{ github.event.pull_request.head.sha }}
+          path: four-package-schema-result.json
+          if-no-files-found: warn
