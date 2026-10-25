@@ -26,6 +26,7 @@ on:
       - 'tests/test_lesson_definition_coverage_integrity.py'
       - 'tests/test_asset_target_integrity.py'
       - 'tests/test_markdown_fence_integrity.py'
+      - 'tests/test_c04_item_identity_integrity.py'
       - 'tests/test_learning_guide_integrity.py'
       - 'tests/test_shared_guide_integrity.py'
       - 'tests/test_security_annotation_review.py'
@@ -48,6 +49,10 @@ jobs:
           persist-credentials: false
       - name: Regressions (standard library only)
         run: python3 -m unittest discover -s tests -p 'test_*integrity.py' -v
+      - name: Existing C04 tables (37 steps and 4 native contrasts)
+        run: python3 content/drafts/info-process-engineer/c04/verify_structure_examples.py --output c04-legacy-structure-result.json
+      - name: New C04 identity tables (15 rows and separate branch)
+        run: python3 tests/test_c04_item_identity_integrity.py --receipt c04-item-identity-result.json
       - name: Validate current editorial files (read only)
         run: python3 scripts/content_integrity.py > content-integrity-result.json
       - name: Review handoff mutation regressions (standard library only)
@@ -67,6 +72,8 @@ jobs:
             content-integrity-result.json
             editorial-review-handoff-result.json
             security-review-result.json
+            c04-legacy-structure-result.json
+            c04-item-identity-result.json
           if-no-files-found: warn
 
   full-schema:
