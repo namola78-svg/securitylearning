@@ -1,0 +1,348 @@
+{
+  "format": "securitylearning.sw-ta07-report-workbook",
+  "formatRevision": 1,
+  "preparedOn": "2026-10-26",
+  "basePr": 123,
+  "baseHead": "2006a63a2619ac45f83af6939f87a984d869c620",
+  "programmeId": "prog:sw_weakness_diagnostician",
+  "programmeType": "program",
+  "exerciseId": "editorial:practice:6acd1b90-413b-5d36-8cff-543df67d402e",
+  "sourceReadingId": "editorial:seven-track:ca8392fd-1d3a-59ad-932d-f20268e32ff1",
+  "contentTreatment": "ADDITIONAL_REPORT_WRITING_AID_REUSING_EXISTING_EXERCISE_NOT_NEW_PACKAGE_OR_GRAPH",
+  "sourceCodeExcerpt": {
+    "language": "PSEUDOCODE_NOT_EXECUTABLE",
+    "text": "if session.user is None:\n    return DENY\ndoc = load_document(request.doc_id)\nreturn doc.content  # 이 발췌에는 문서별 권한 판단이 보이지 않음",
+    "executionState": "NOT_RUN"
+  },
+  "sourceWorksheetTasks": [
+    "표에서 확인된 사실을 두 문장으로 적는다.",
+    "규칙과 어긋나는 지점 또는 판본 차이를 설명한다.",
+    "다음 확인의 주체·대상·행위와 필요한 증거를 적는다."
+  ],
+  "sourceWorksheetCriteria": [
+    "사례 식별자를 유지한다.",
+    "기대값·관찰·계획을 나눈다.",
+    "없는 실행 결과를 쓰지 않는다."
+  ],
+  "sections": [
+    {
+      "objectiveId": "editorial:seven-track:e3a14ab9-fa71-53a4-b825-0aede70f0810",
+      "objectiveCode": "TA07-O1",
+      "objectiveText": "인증 확인과 객체 인가 확인의 차이를 코드에서 설명한다.",
+      "questionId": "editorial:seven-track:7ae2c1d3-fc87-54cf-867f-e3ac4f1b71e7",
+      "questionCode": "TA07-Q1",
+      "questionPrompt": "세션 사용자 존재 확인만으로 TA07 요구를 충족하는가?",
+      "questionPointer": "content/drafts/sw-weakness/object-authorization/practice.ko.json#/questions/0",
+      "sourceObjectivePointer": "content/bridges/handbook-v47/source-values.json#/records/0/value/lessons/6/learningObjectives/0",
+      "originalHandbookObjectivePointer": "/sevenTrackAccessContent/lessons/6/learningObjectives/0",
+      "bodyBlockIds": [
+        "editorial:block:78101385-44c6-583a-9096-b34f794d1df3"
+      ],
+      "explanationIds": [
+        "editorial:explanation:6ceb8b6e-3115-5e0c-965f-edc43bdcd575"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:cbce3343-a735-5982-94c7-4100dcd42e25"
+      ],
+      "exerciseId": "editorial:practice:6acd1b90-413b-5d36-8cff-543df67d402e",
+      "conceptIds": [
+        "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+        "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+        "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+      ],
+      "answerCriteria": [
+        "인증과 인가를 구분한다.",
+        "문서와 사용자 관계를 명시한다.",
+        "현재 배정 조건을 보존한다."
+      ],
+      "authorExampleAnswer": "충족하지 않는다. 현재 사용자가 요청 문서의 소유자 또는 현재 검토자인지 판단하는 객체 인가가 필요하다.",
+      "authorExampleExplanation": "인증된 사용자라는 조건은 특정 객체의 read 허용과 동일하지 않다.",
+      "exampleKind": "EDITORIAL_EXAMPLE_NOT_LEARNER_RESULT",
+      "learnerAnswer": null,
+      "learnerState": "NOT_OBSERVED",
+      "learnerCompletion": "NOT_OBSERVED",
+      "score": null
+    },
+    {
+      "objectiveId": "editorial:seven-track:364d97fb-eef0-5710-bb03-3a93d6b6d22f",
+      "objectiveCode": "TA07-O2",
+      "objectiveText": "정상·비인가·철회 사례의 기대 결과를 제시한다.",
+      "questionId": "editorial:seven-track:88599fb7-bc47-5b64-8c5e-0e64bd5e6e83",
+      "questionCode": "TA07-Q2",
+      "questionPrompt": "G3와 G4를 함께 설계하는 이유는?",
+      "questionPointer": "content/drafts/sw-weakness/object-authorization/practice.ko.json#/questions/1",
+      "sourceObjectivePointer": "content/bridges/handbook-v47/source-values.json#/records/0/value/lessons/6/learningObjectives/1",
+      "originalHandbookObjectivePointer": "/sevenTrackAccessContent/lessons/6/learningObjectives/1",
+      "bodyBlockIds": [
+        "editorial:block:03f235e2-2bff-57b1-8bff-d15764f45436",
+        "editorial:block:6a271b19-49ea-5cf5-a48d-605059294734"
+      ],
+      "explanationIds": [
+        "editorial:explanation:3525eee6-1ed7-5455-afd1-0960d8cdffa8"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:445956e8-158d-549f-9dd9-045b9c37db36",
+        "editorial:flashcard:a419328f-c0bf-53ba-b209-fc4f6bd3a700"
+      ],
+      "exerciseId": "editorial:practice:6acd1b90-413b-5d36-8cff-543df67d402e",
+      "conceptIds": [
+        "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+        "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+        "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+      ],
+      "answerCriteria": [
+        "문서 간 경계를 설명한다.",
+        "철회 후 경계를 설명한다.",
+        "기대 거절을 두 사례에 연결한다."
+      ],
+      "authorExampleAnswer": "G3는 다른 문서의 소유권을 혼동하는지, G4는 철회된 배정을 계속 허용하는지 확인하기 위해서다.",
+      "authorExampleExplanation": "객체 차이와 시간에 따른 배정 변화는 다른 인가 경계다.",
+      "exampleKind": "EDITORIAL_EXAMPLE_NOT_LEARNER_RESULT",
+      "learnerAnswer": null,
+      "learnerState": "NOT_OBSERVED",
+      "learnerCompletion": "NOT_OBSERVED",
+      "score": null
+    },
+    {
+      "objectiveId": "editorial:seven-track:3bad99d8-eb30-5896-bfb1-7929addb2ebb",
+      "objectiveCode": "TA07-O3",
+      "objectiveText": "코드 검토 소견과 재현 결과를 구분해 보고한다.",
+      "questionId": "editorial:seven-track:4b033f45-62f5-562f-9653-f3b95b075fc4",
+      "questionCode": "TA07-Q3",
+      "questionPrompt": "코드 검토만 끝난 보고서에 G3 재현 성공이라고 적어도 되는가?",
+      "questionPointer": "content/drafts/sw-weakness/object-authorization/practice.ko.json#/questions/2",
+      "sourceObjectivePointer": "content/bridges/handbook-v47/source-values.json#/records/0/value/lessons/6/learningObjectives/2",
+      "originalHandbookObjectivePointer": "/sevenTrackAccessContent/lessons/6/learningObjectives/2",
+      "bodyBlockIds": [
+        "editorial:block:03f235e2-2bff-57b1-8bff-d15764f45436",
+        "editorial:block:87d7b5cc-355c-550a-a9fa-0f35ab1c3f97"
+      ],
+      "explanationIds": [
+        "editorial:explanation:3a9c6632-fc84-5342-af36-032e2d134a0e"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:10acca21-827d-5e70-a284-746627e5ca21"
+      ],
+      "exerciseId": "editorial:practice:6acd1b90-413b-5d36-8cff-543df67d402e",
+      "conceptIds": [
+        "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+        "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+        "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+      ],
+      "answerCriteria": [
+        "실행 결과 부재를 명시한다.",
+        "소견과 재현을 구분한다.",
+        "추가 확인 계획을 남긴다."
+      ],
+      "authorExampleAnswer": "안 된다. 제공 자료에는 실행 결과가 없으므로 코드 검토 소견과 재현 계획으로 기록해야 한다.",
+      "authorExampleExplanation": "예상 취약 지점과 관찰된 결과는 다른 증거 수준이다.",
+      "exampleKind": "EDITORIAL_EXAMPLE_NOT_LEARNER_RESULT",
+      "learnerAnswer": null,
+      "learnerState": "NOT_OBSERVED",
+      "learnerCompletion": "NOT_OBSERVED",
+      "score": null
+    }
+  ],
+  "caseExamples": [
+    {
+      "caseId": "G1",
+      "conditionKo": "D7 소유자",
+      "sessionPrincipal": "owner7",
+      "documentId": "D7",
+      "originalExpectedKo": "허용",
+      "originalExecutionState": "NOT_RUN",
+      "recordedSyntheticObservation": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "receiptPointer": "content/drafts/sw-weakness/object-authorization/execution.receipt.json#/staticObservations/0",
+      "fixturePointer": "content/drafts/sw-weakness/object-authorization/lab-cases.json#/cases/0",
+      "observationScope": "PINNED_HISTORICAL_SYNTHETIC_MODEL_NOT_ORIGINAL_OR_PRODUCT_EXECUTION",
+      "learnerPrediction": null,
+      "learnerObservation": null
+    },
+    {
+      "caseId": "G2",
+      "conditionKo": "D7 현재 검토자",
+      "sessionPrincipal": "reviewer7",
+      "documentId": "D7",
+      "originalExpectedKo": "허용",
+      "originalExecutionState": "NOT_RUN",
+      "recordedSyntheticObservation": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "receiptPointer": "content/drafts/sw-weakness/object-authorization/execution.receipt.json#/staticObservations/1",
+      "fixturePointer": "content/drafts/sw-weakness/object-authorization/lab-cases.json#/cases/1",
+      "observationScope": "PINNED_HISTORICAL_SYNTHETIC_MODEL_NOT_ORIGINAL_OR_PRODUCT_EXECUTION",
+      "learnerPrediction": null,
+      "learnerObservation": null
+    },
+    {
+      "caseId": "G3",
+      "conditionKo": "D8 소유자",
+      "sessionPrincipal": "owner8",
+      "documentId": "D7",
+      "originalExpectedKo": "거절",
+      "originalExecutionState": "NOT_RUN",
+      "recordedSyntheticObservation": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "receiptPointer": "content/drafts/sw-weakness/object-authorization/execution.receipt.json#/staticObservations/2",
+      "fixturePointer": "content/drafts/sw-weakness/object-authorization/lab-cases.json#/cases/2",
+      "observationScope": "PINNED_HISTORICAL_SYNTHETIC_MODEL_NOT_ORIGINAL_OR_PRODUCT_EXECUTION",
+      "learnerPrediction": null,
+      "learnerObservation": null
+    },
+    {
+      "caseId": "G4",
+      "conditionKo": "D7 과거 검토자",
+      "sessionPrincipal": "former7",
+      "documentId": "D7",
+      "originalExpectedKo": "거절",
+      "originalExecutionState": "NOT_RUN",
+      "recordedSyntheticObservation": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "receiptPointer": "content/drafts/sw-weakness/object-authorization/execution.receipt.json#/staticObservations/3",
+      "fixturePointer": "content/drafts/sw-weakness/object-authorization/lab-cases.json#/cases/3",
+      "observationScope": "PINNED_HISTORICAL_SYNTHETIC_MODEL_NOT_ORIGINAL_OR_PRODUCT_EXECUTION",
+      "learnerPrediction": null,
+      "learnerObservation": null
+    }
+  ],
+  "recordedSequenceExamples": [
+    {
+      "nameKo": "검토자 배정 철회",
+      "principal": "reviewer7",
+      "documentId": "D7",
+      "recordedBefore": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "recordedAfter": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "receiptPointer": "content/drafts/sw-weakness/object-authorization/execution.receipt.json#/serialRevocation",
+      "scope": "SERIAL_REQUESTS_ONLY_NOT_CONCURRENCY_OR_CACHE_GUARANTEE",
+      "learnerExplanation": null
+    },
+    {
+      "nameKo": "검토자 배정 철회 후 소유권 유지",
+      "principal": "owner7",
+      "documentId": "D7",
+      "recordedBefore": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "recordedAfter": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "receiptPointer": "content/drafts/sw-weakness/object-authorization/execution.receipt.json#/dualRoleRevocation",
+      "scope": "SERIAL_REQUESTS_ONLY_NOT_CONCURRENCY_OR_CACHE_GUARANTEE",
+      "learnerExplanation": null
+    }
+  ],
+  "workedReport": {
+    "exampleKind": "EDITORIAL_WORKED_REPORT_FROM_PINNED_SOURCES_NOT_LEARNER_OR_EXPERT_RESULT",
+    "target": "TA07 고정 의사코드 발췌. 전체 제품 코드가 아니다.",
+    "requirement": "신뢰된 현재 주체가 D7의 소유자 또는 현재 검토자일 때만 read를 허용한다.",
+    "codeReviewFinding": "발췌에는 세션 사용자 존재 확인과 요청 문서 조회가 보이며, 현재 주체와 요청 문서의 소유·현재 배정을 연결한 판정은 보이지 않는다. 다른 계층의 통제 부재까지 단정하지 않는다.",
+    "expectedImpact": "다른 계층에도 대상별 통제가 없다면 미배정 주체의 문서 조회로 이어질 수 있다는 검토 가설이다. 실제 유출이나 재현 성공을 관찰한 진술이 아니다.",
+    "syntheticObservation": "고정 receipt의 별도 메모리 모델에서 G3는 DENY·bodyLoads=0이다. 인가를 의도적으로 생략한 대조군에서는 G3/G4가 본문을 받았으나 교육 모델의 결과이며 실제 서비스 재현이 아니다.",
+    "revocationInterpretation": "reviewer7/D7의 직렬 두 요청은 ALLOW→DENY다. owner7/D7은 검토자 배정을 철회해도 소유권이 남아 ALLOW→ALLOW다. G4 거절에는 현재 소유권도 배정도 없다는 전제가 필요하다.",
+    "unverified": "원본 코드 실행·실제 인증·HTTP·운영 DB·동시 철회·캐시·학습자 수행은 NOT_RUN 또는 NOT_OBSERVED다.",
+    "nextCheck": "허가된 별도 시험에서 실제 인가 경로·현재 정책 원천·회수 반영 시점·우회 경로·오류 시 본문 미노출을 확인할 계획으로 남긴다. 이번 자료에서 이를 수행했다고 기록하지 않는다."
+  },
+  "reportTemplate": {
+    "target": null,
+    "requirement": null,
+    "codeReviewFinding": null,
+    "expectedImpact": null,
+    "observedEvidence": null,
+    "unverified": null,
+    "nextCheck": null
+  },
+  "recordedExecutionEnvironment": {
+    "python": "3.12.14",
+    "scope": "SYNTHETIC_MEMORY_ONLY",
+    "receiptBasePr": 121
+  },
+  "counts": {
+    "reusedObjectives": 3,
+    "reusedQuestions": 3,
+    "caseExamples": 4,
+    "recordedSequenceExamples": 2,
+    "newIndependentPackages": 0,
+    "newEditorialGraphEntities": 0,
+    "newQuestionIds": 0,
+    "newTeachingExecutions": 0
+  },
+  "sourceReviewState": "NOT_REVIEWED",
+  "bindingReviewState": "PROPOSED",
+  "learnerState": "NOT_OBSERVED",
+  "learnerCompletion": "NOT_OBSERVED",
+  "score": null,
+  "scored": false,
+  "automaticGrading": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "officialMappings": [],
+  "canonicalId": null,
+  "reviewer": null,
+  "decision": null,
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "rightsApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
