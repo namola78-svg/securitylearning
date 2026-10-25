@@ -1,6 +1,6 @@
 {
   "format": "securitylearning.security-annotation-review",
-  "revision": 1,
+  "revision": 2,
   "source": {
     "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
     "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
@@ -5042,6 +5042,97 @@
       "currentRuntimeExecution": false
     }
   ],
+  "practiceEvidence": {
+    "bindings": [
+      {
+        "target": "C14/EX1",
+        "sourceEntityId": "editorial:practice:2874e00c-a80f-57ba-86a9-0d4eae39f715",
+        "declaredExecutionRef": "../c15/execution.receipt.json",
+        "declaredReferenceMeaning": "GENERAL_CONTEXT_ONLY_NOT_RUNTIME_EVIDENCE_FOR_DESIGN_EXERCISE",
+        "historicalRunGroup": null,
+        "historicalReceipt": null,
+        "currentRuntimeExecution": "NOT_RUN",
+        "humanCompletionObserved": false,
+        "expertReview": "HOLD",
+        "publicationDecision": "HOLD",
+        "publishable": false
+      },
+      {
+        "target": "C14/EX2",
+        "sourceEntityId": "editorial:practice:457e83a7-9a4c-5475-917d-674f22b34bab",
+        "declaredExecutionRef": "../c15/execution.receipt.json",
+        "declaredReferenceMeaning": "HISTORICAL_FUNCTION_RECORD_REFERENCE_ONLY",
+        "historicalRunGroup": "documentFlow",
+        "historicalReceipt": {
+          "file": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+          "jsonPointer": "/documentFlow",
+          "receiptSha256": "5392be5fb09477561c34217f37a101a645749b2a212ec78dda6dd1825fd4900e",
+          "recordStatus": "PASSED",
+          "executedAt": "2026-10-25T06:11:59.049568+09:00",
+          "scope": "LOCAL_PARSED_OBJECT_FUNCTIONS_WITH_SYNTHETIC_CALLBACKS_ONLY",
+          "scenarioCount": 20,
+          "functionCallCount": 22
+        },
+        "currentRuntimeExecution": "NOT_RUN",
+        "humanCompletionObserved": false,
+        "expertReview": "HOLD",
+        "publicationDecision": "HOLD",
+        "publishable": false
+      },
+      {
+        "target": "C15/EX1",
+        "sourceEntityId": "editorial:practice:02fdf17f-991d-5864-831d-599c2c95d8da",
+        "declaredExecutionRef": "execution.receipt.json",
+        "declaredReferenceMeaning": "HISTORICAL_FUNCTION_RECORD_REFERENCE_ONLY",
+        "historicalRunGroup": "booking",
+        "historicalReceipt": {
+          "file": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+          "jsonPointer": "/booking",
+          "receiptSha256": "5392be5fb09477561c34217f37a101a645749b2a212ec78dda6dd1825fd4900e",
+          "recordStatus": "PASSED",
+          "executedAt": "2026-10-25T06:11:59.049568+09:00",
+          "scope": "LOCAL_PARSED_OBJECT_FUNCTIONS_WITH_SYNTHETIC_CALLBACKS_ONLY",
+          "scenarioCount": 16,
+          "functionCallCount": 16
+        },
+        "currentRuntimeExecution": "NOT_RUN",
+        "humanCompletionObserved": false,
+        "expertReview": "HOLD",
+        "publicationDecision": "HOLD",
+        "publishable": false
+      },
+      {
+        "target": "C15/EX2",
+        "sourceEntityId": "editorial:practice:8ff6cdbc-9b60-51c1-b2a2-3d06350bda97",
+        "declaredExecutionRef": "execution.receipt.json",
+        "declaredReferenceMeaning": "HISTORICAL_FUNCTION_RECORD_REFERENCE_ONLY",
+        "historicalRunGroup": "documentFlow",
+        "historicalReceipt": {
+          "file": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+          "jsonPointer": "/documentFlow",
+          "receiptSha256": "5392be5fb09477561c34217f37a101a645749b2a212ec78dda6dd1825fd4900e",
+          "recordStatus": "PASSED",
+          "executedAt": "2026-10-25T06:11:59.049568+09:00",
+          "scope": "LOCAL_PARSED_OBJECT_FUNCTIONS_WITH_SYNTHETIC_CALLBACKS_ONLY",
+          "scenarioCount": 20,
+          "functionCallCount": 22
+        },
+        "currentRuntimeExecution": "NOT_RUN",
+        "humanCompletionObserved": false,
+        "expertReview": "HOLD",
+        "publicationDecision": "HOLD",
+        "publishable": false
+      }
+    ],
+    "uniqueHistoricalRunGroups": 2,
+    "uniqueHistoricalFunctionCalls": 38,
+    "countingMeaning": "BOOKING16_PLUS_SHARED_FLOW22_ONCE_NOT_SUM_OF_EXERCISE_BINDINGS",
+    "receiptVerification": "DECLARED_RECORD_FIXTURE_REFERENCES_AND_FILE_HASHES_ONLY_NOT_RUNTIME_REEXECUTION",
+    "originalHarnessRecovered": false,
+    "currentRuntimeExecutions": 0,
+    "productTests": "NOT_RUN",
+    "designVerificationPlansExecuted": false
+  },
   "existingModuleReviewWarnings": [
     {
       "code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",

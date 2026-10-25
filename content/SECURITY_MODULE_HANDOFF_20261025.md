@@ -82,3 +82,11 @@ PR79 고정 HEAD `7d58340596863c64f3a6cc88536b2816351f4c52`를 부모로 교재 
 등록된 고유 선택 엔티티89개의 값은 v18과 동일하다. 기존 module/source.snapshot.v13.json과 공식 후보 정의·매핑을 수정하지 않는다. 판이 다른 전체 HTML 바이트나 모든 후속 컬렉션의 동일성을 주장하지 않는다. 범위 경계 문항2개에 평가 개념·목표를 억지로 부여하지 않았고, 인가·입력 구문·업무 규칙·근거 범위 등 세부 편집 개념을 단원 소속 및 공식 후보와 구분했다.
 
 기존 실습2개에 남은 `NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT`는 원천의 검토 메모와 함께 보존했다. 이를 현재 실행 통과로 사용하지 않는다. 외부 참조8개 중 문항5개는 대상 모듈 밖의 원천 참조이며, 문항1개·과거 기록 블록1개·CAP-EX1은 기존 공유 snapshot으로 연결한다. 기존 실습·실행 수를 새로 합산하지 않는다. 사람 검토·권리·공식 매핑·공개 HOLD는 그대로다.
+
+## 네 실습의 실행 근거 해석 보완
+
+PR84 고정 HEAD `142ed38967df87ea7b99d629c002dcb261facf34`의 원고·영수증을 보존하고 [기존 대장의 실습 근거 표](validation/review/security-annotations.md)에 연결 의미를 보완했다. C14/EX1은 설계 판단·후속 확인 계획이다. 이 실습에도 있는 공통 영수증 경로는 맥락 참고이며 그 실습을 실행했다는 근거가 아니다. C15/EX1은 과거 예약16사례, C14/EX2와 C15/EX2는 같은 과거 문서 흐름20사례·22호출을 참조한다. 두 실습에 다시 더하지 않으므로 고유 과거 호출은38회다. 별도 공유 CAP의18요청/6제약 거절은 이 수에 포함하지 않는다.
+
+이번에는 함수를 재실행하지 않았다. 영수증에 결속된 입력/코드5개 해시, 기록과 fixture의 기대 결과·호출 수·원래 harness 미복구·설계 계획과 실제 인증/HTTP/DB/원자적 철회 미실행을 읽고 대조했다. 과거 PASSED를 현재 제품 통과나 학습자 완료로 바꾸지 않는다. 원천 실행 표기2건은 HOLD이며, 분류 원천107레코드·89개 엔티티·모든 원고194파일·문항/배점/권리를 유지한다.
+
+[현재 대장 검사](validation/evidence/practice-evidence-boundaries/review-result.json) · [정식 콘텐츠 검사](validation/evidence/practice-evidence-boundaries/full-schema-result.json) · [회귀 로그](validation/evidence/practice-evidence-boundaries/python-tests.txt) · [보존/검증 영수증](validation/evidence/practice-evidence-boundaries/verification-receipt.json). 별도 검토 대장 변경은 정식 콘텐츠 엔진67문서 수를 늘리지 않는다. 전문가·저작권/허가·정식 매핑·공개 HOLD 및 publishable=false는 그대로다.

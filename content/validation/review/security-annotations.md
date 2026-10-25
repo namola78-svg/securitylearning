@@ -68,6 +68,19 @@
 - C14/EX2: `NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT`. 원문의 공통 상태 문자열이 자료구조 기록을 가리킨다. 이 실습의 연결 근거와 범위로 구분하며 실행 완료로 사용하지 않는다.
 - C15/EX2: `NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT`. 원문의 공통 상태 문자열이 자료구조 기록을 가리킨다. 이 실습의 연결 근거와 범위로 구분하며 실행 완료로 사용하지 않는다.
 
+## 네 실습의 과거 근거와 현재 실행 구분
+
+| 실습 | 참조의 의미 | 과거 근거 | 이번 실행 |
+| --- | --- | --- | --- |
+| C14/EX1 | 설계 판단·확인 계획. 공통 영수증 경로는 맥락 참고이며 이 실습의 실행 증거가 아님 | 설계 검증 계획 미실행 | NOT_RUN |
+| C14/EX2 | 과거 함수 기록 참고·학습자 완료 관찰 없음 | [영수증 /documentFlow](../../drafts/info-process-engineer/c15/execution.receipt.json#/documentFlow) · 20사례/22호출 | NOT_RUN |
+| C15/EX1 | 과거 함수 기록 참고·학습자 완료 관찰 없음 | [영수증 /booking](../../drafts/info-process-engineer/c15/execution.receipt.json#/booking) · 16사례/16호출 | NOT_RUN |
+| C15/EX2 | 과거 함수 기록 참고·학습자 완료 관찰 없음 | [영수증 /documentFlow](../../drafts/info-process-engineer/c15/execution.receipt.json#/documentFlow) · 20사례/22호출 | NOT_RUN |
+
+C14/EX2와 C15/EX2는 같은 documentFlow 기록을 참조한다. 고유 과거 호출은 예약16 + 공유 흐름22 = 38회이며 두 실습에 합산하지 않는다. 공유 CAP의18요청/6제약 거절은 이 영수증과 별개다.
+
+기존 PASSED·실행 시각·기록·fixture·코드5개 해시를 읽고 대조한 것이며 함수를 재실행하지 않았다. 원래 harness 복구·실제 인증/HTTP/DB·동시 철회·학습자 수행·전문가 승인을 주장하지 않는다. 원천 실행 표기2건 HOLD는 그대로다.
+
 ## 외부 참조와 검증 범위
 
 C14/C15 밖의 참조8개 중 문항5개는 이 대상 모듈에서 정의하지 않은 원천 참조로 남긴다. 나머지 문항1개·과거 기록 블록1개·CAP-EX1은 기존 공유 snapshot으로 연결한다. 새 모듈 문항이나 실습으로 중복 합산하지 않는다.
