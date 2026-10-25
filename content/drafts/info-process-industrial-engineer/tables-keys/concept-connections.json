@@ -1,0 +1,78 @@
+{
+  "format": "securitylearning.editorial-concept-connections",
+  "programmeId": "cred:info_process_industrial_engineer",
+  "snapshot": "source-context.snapshot.json",
+  "connections": [
+    {
+      "source": "editorial:concept:f54886e0-8210-51f0-9b0d-ed1d894910a3",
+      "target": "editorial:concept:10fc35b0-76f0-5eec-9d12-dd65c42abacd",
+      "targetSnapshotPointer": "/selectedValues/25/value",
+      "targetValueSha256": "3f7a78c1543ff9fbb9789ac52f30c9e2aa3876847f09cd58fa66ceebec0619dd",
+      "predicate": "relatedEditorialContext",
+      "candidateKind": "SHARED_CORE_CANDIDATE",
+      "rationaleKo": "테이블·행·열의 공통 기초. 전체 단원/개념의 정확한 동등성은 미승인.",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:concept:e7f229f8-1a7c-55e8-aabb-74fb5489c681",
+      "target": "editorial:concept:9881808e-b1fc-5d37-b470-5ec75fae7a52",
+      "targetSnapshotPointer": "/selectedValues/26/value",
+      "targetValueSha256": "81237fad663b06d20784e1c1f6daf96715ad6be78b6a5c960cc39d7db1b2abd2",
+      "predicate": "relatedEditorialContext",
+      "candidateKind": "NARROWER_APPLICATION_CANDIDATE",
+      "rationaleKo": "무결성 제약 중 최소 식별과 키 선택에 한정. 상하위 정식 관계 미승인.",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:concept:71ec356f-5861-57b7-a0f9-5f44b18dbdeb",
+      "target": "editorial:concept:ddc62999-2699-5113-9f79-4b0a4f748aca",
+      "targetSnapshotPointer": "/selectedValues/24/value",
+      "targetValueSha256": "e4831f9fb4c57a489e7c8d0f5fc2ed125acb3a7dbdebaa2e15c943d7068551e5",
+      "predicate": "relatedEditorialContext",
+      "candidateKind": "DIFFERENT_COURSE_CONTEXT",
+      "rationaleKo": "업무 식별이라는 관점만 공유. 정규화 전체·공식 과정 범위·시험 동등성을 전용하지 않음.",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:concept:382279bb-9e33-515c-abc1-6aea5e7bc241",
+      "target": "editorial:concept:c9ebcfe4-a0c7-535d-af78-a170e0f7715b",
+      "targetSnapshotPointer": "/selectedValues/27/value",
+      "targetValueSha256": "ea33a9acb33bdff1812c6041c47cfc86b7429e964e1f2f1ac83ad5d20646860a",
+      "predicate": "relatedEditorialContext",
+      "candidateKind": "SHARED_CORE_CANDIDATE",
+      "rationaleKo": "참조 존재라는 공통 핵심. NOT NULL과 인가·의미 검증을 별도 유지.",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    }
+  ],
+  "distinctions": [
+    {
+      "targetCode": "C10",
+      "decision": "NOT_IDENTITY",
+      "rationaleKo": "수학적 관계의 튜플 집합과 SQL 테이블/키 입문을 구분한다."
+    },
+    {
+      "targetCode": "C11",
+      "decision": "NOT_OFFICIAL_EQUIVALENCE",
+      "rationaleKo": "한 행의 업무 의미는 공통 관점이나 정규화·설계 활동 전체와 동등하지 않다."
+    },
+    {
+      "targetCode": "TD06",
+      "decision": "DIFFERENT_NULLABILITY_ASSUMPTIONS",
+      "rationaleKo": "TD06은 nullable FK/UNIQUE NULL 비교. 신규 식별 열은 모두 NOT NULL이다."
+    }
+  ],
+  "officialCriterionVersion": null,
+  "officialMappings": [],
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

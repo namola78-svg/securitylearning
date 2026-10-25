@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "probes": [
+    {
+      "probe": "disconnected-relation",
+      "exitCode": 1,
+      "observedStatus": "FAIL",
+      "errorType": "AssertionError",
+      "semanticGuardReachedAfterHashRefresh": true,
+      "passed": true
+    },
+    {
+      "probe": "rights-promotion",
+      "exitCode": 1,
+      "observedStatus": "FAIL",
+      "errorType": "AssertionError",
+      "semanticGuardReachedAfterHashRefresh": true,
+      "passed": true
+    },
+    {
+      "probe": "programme-type",
+      "exitCode": 1,
+      "observedStatus": "FAIL",
+      "errorType": "AssertionError",
+      "semanticGuardReachedAfterHashRefresh": true,
+      "passed": true
+    },
+    {
+      "probe": "question-count",
+      "exitCode": 1,
+      "observedStatus": "FAIL",
+      "errorType": "IndexError",
+      "semanticGuardReachedAfterHashRefresh": true,
+      "passed": true
+    },
+    {
+      "probe": "incorrect-sql-expectation",
+      "exitCode": 1,
+      "observedStatus": "FAIL",
+      "errorType": "AssertionError",
+      "semanticGuardReachedAfterHashRefresh": true,
+      "passed": true
+    },
+    {
+      "probe": "context-target-change",
+      "exitCode": 1,
+      "observedStatus": "FAIL",
+      "errorType": "AssertionError",
+      "semanticGuardReachedAfterHashRefresh": true,
+      "passed": true
+    }
+  ],
+  "originalInputsChanged": [],
+  "scope": "TEMPORARY_MUTATIONS_ONLY",
+  "publishable": false
+}

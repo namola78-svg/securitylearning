@@ -1,0 +1,98 @@
+{
+  "format": "securitylearning.sqlite-educational-cases",
+  "caseIndependence": "FRESH_MEMORY_CONNECTION_PER_CASE",
+  "cases": [
+    {
+      "code": "K1",
+      "table": "device",
+      "values": [
+        "D10",
+        "SN-503",
+        "압력계"
+      ],
+      "expectedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_PRIMARYKEY"
+    },
+    {
+      "code": "K2",
+      "table": "device",
+      "values": [
+        "D30",
+        "SN-501",
+        "압력계"
+      ],
+      "expectedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_UNIQUE"
+    },
+    {
+      "code": "K3",
+      "table": "device",
+      "values": [
+        "D30",
+        null,
+        "압력계"
+      ],
+      "expectedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_NOTNULL"
+    },
+    {
+      "code": "K4",
+      "table": "device",
+      "values": [
+        "D30",
+        "SN-503",
+        "온도계"
+      ],
+      "expectedAccepted": true,
+      "expectedErrorName": null
+    },
+    {
+      "code": "K5",
+      "table": "inspection",
+      "values": [
+        "D10",
+        "2026-10",
+        "재점검"
+      ],
+      "expectedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_PRIMARYKEY"
+    },
+    {
+      "code": "K6",
+      "table": "inspection",
+      "values": [
+        "D99",
+        "2026-12",
+        "정상"
+      ],
+      "expectedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_FOREIGNKEY"
+    },
+    {
+      "code": "K7",
+      "table": "inspection",
+      "values": [
+        "D20",
+        null,
+        "정상"
+      ],
+      "expectedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_NOTNULL"
+    },
+    {
+      "code": "K8",
+      "table": "inspection",
+      "values": [
+        "D20",
+        "2026-11",
+        "정상"
+      ],
+      "expectedAccepted": true,
+      "expectedErrorName": null
+    }
+  ],
+  "productionDatabaseUsed": false,
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
