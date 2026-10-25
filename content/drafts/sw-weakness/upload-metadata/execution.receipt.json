@@ -1,0 +1,282 @@
+{
+  "format": "securitylearning.sw-td07-synthetic-execution",
+  "formatRevision": 1,
+  "status": "PASS",
+  "scope": "SYNTHETIC_METADATA_ONLY",
+  "python": "3.12.14",
+  "inputSha256": {
+    "model.py": "51b159a08df03dc90eb1f1181e46bcc01f23b5c15a9320f5ee50743d6ac1e000",
+    "verify_lab.py": "d9e97baacf4971c1eb40e048f50cd252d1bd91bdf92d51582aca8bad1563227b",
+    "lab-cases.json": "5c76c399492656fb869d324f8632cf4be696dab8876ea6f94f2b53ed08e0cdc1"
+  },
+  "originalCaseExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+  "originalLessonExecution": "NOT_RUN",
+  "newSyntheticExecution": "EXECUTED",
+  "originalContractCaseCount": 4,
+  "additionalCaseCount": 12,
+  "observations": [
+    {
+      "code": "P1",
+      "input": {
+        "extension": ".pdf",
+        "size": 1048576
+      },
+      "observed": {
+        "metadataDecision": "ALLOW",
+        "reason": "METADATA_ALLOW",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "P2",
+      "input": {
+        "extension": ".pdf",
+        "size": 1048577
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_RANGE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "P3",
+      "input": {
+        "extension": ".pdf",
+        "size": "100"
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_TYPE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "P4",
+      "input": {
+        "extension": ".pdf",
+        "size": true
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_TYPE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X1",
+      "input": {
+        "extension": ".pdf",
+        "size": 1
+      },
+      "observed": {
+        "metadataDecision": "ALLOW",
+        "reason": "METADATA_ALLOW",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X2",
+      "input": {
+        "extension": ".pdf",
+        "size": 0
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_RANGE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X3",
+      "input": {
+        "extension": ".pdf",
+        "size": -1
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_RANGE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X4",
+      "input": {
+        "extension": ".pdf",
+        "size": 100.0
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_TYPE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X5",
+      "input": {
+        "extension": ".pdf",
+        "size": false
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_TYPE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X6",
+      "input": {
+        "extension": ".pdf",
+        "size": null
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_TYPE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X7",
+      "input": {
+        "extension": ".PDF",
+        "size": 100
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "EXTENSION",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X8",
+      "input": {
+        "extension": ".pdf.exe",
+        "size": 100
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "EXTENSION",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X9",
+      "input": {
+        "extension": "pdf",
+        "size": 100
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "EXTENSION",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X10",
+      "input": {
+        "extension": "",
+        "size": 100
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "EXTENSION",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X11",
+      "input": {
+        "extension": null,
+        "size": 100
+      },
+      "observed": {
+        "metadataDecision": "REJECT",
+        "reason": "EXTENSION",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    },
+    {
+      "code": "X12",
+      "input": {
+        "extension": ".pdf",
+        "size": 100
+      },
+      "observed": {
+        "metadataDecision": "ALLOW",
+        "reason": "METADATA_ALLOW",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "status": "PASS"
+    }
+  ],
+  "negativeControls": [
+    {
+      "mutant": "isinstance_int_accepts_bool",
+      "mismatchCases": [
+        "P4"
+      ],
+      "status": "DETECTED"
+    },
+    {
+      "mutant": "coerces_string",
+      "mismatchCases": [
+        "P3",
+        "P4",
+        "X4"
+      ],
+      "status": "DETECTED"
+    },
+    {
+      "mutant": "excludes_upper_boundary",
+      "mismatchCases": [
+        "P1"
+      ],
+      "status": "DETECTED"
+    },
+    {
+      "mutant": "casefolds_extension",
+      "mismatchCases": [
+        "X7"
+      ],
+      "status": "DETECTED"
+    }
+  ],
+  "actualUpload": "NOT_RUN",
+  "actualFileContentSafety": "NOT_RUN",
+  "actualUploadAuthorization": "NOT_RUN",
+  "learnerState": "NOT_OBSERVED",
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "publishable": false
+}

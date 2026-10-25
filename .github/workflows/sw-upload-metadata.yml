@@ -1,0 +1,40 @@
+name: SW TD07 metadata editorial package
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'scripts/sw_upload_metadata_review.py'
+      - 'tests/test_sw_upload_metadata.py'
+      - '.github/workflows/sw-upload-metadata.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  sw-td07:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # preserved repository pin
+        with:
+          persist-credentials: false
+      - name: Use CPython 3.12 with existing lock
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # preserved repository pin
+        with:
+          python-version: '3.12'
+      - name: Install existing hash-locked engine
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: TD07 metadata contract and evidence regressions
+        run: python -m unittest discover -s tests -p 'test_sw_upload_metadata.py' -v
+      - name: Read-only schema and synthetic audit
+        run: python scripts/sw_upload_metadata_review.py > sw-td07-result.json
+      - name: Preserve actual result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # preserved repository pin
+        with:
+          name: sw-td07-${{ github.event.pull_request.head.sha }}
+          path: sw-td07-result.json
+          if-no-files-found: warn

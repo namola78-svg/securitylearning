@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "scope": "TWO_OWNED_PROCESS_IDENTITIES_AND_EXIT_CODES_PLUS_THREE_DECLARED_MODEL_CASES",
+  "environment": {
+    "pythonVersion": "3.12.14",
+    "system": "Linux",
+    "kernelRelease": "6.18.55"
+  },
+  "parentPid": 10,
+  "childProcessCount": 2,
+  "childrenAliveAtPreInputCheck": true,
+  "simultaneousCpuExecutionObserved": false,
+  "kernelStateTraceObserved": false,
+  "schedulerPolicyMeasured": false,
+  "modelCases": [
+    {
+      "code": "T1",
+      "scope": "DECLARED_MODEL_NOT_KERNEL_TRACE",
+      "observed": {
+        "accepted": true,
+        "states": [
+          "READY",
+          "RUNNING",
+          "WAITING",
+          "READY",
+          "RUNNING",
+          "TERMINATED"
+        ],
+        "rejectedEventIndex": null,
+        "error": null
+      }
+    },
+    {
+      "code": "T2",
+      "scope": "DECLARED_MODEL_NOT_KERNEL_TRACE",
+      "observed": {
+        "accepted": true,
+        "states": [
+          "READY",
+          "RUNNING",
+          "READY",
+          "RUNNING",
+          "TERMINATED"
+        ],
+        "rejectedEventIndex": null,
+        "error": null
+      }
+    },
+    {
+      "code": "T3",
+      "scope": "DECLARED_MODEL_NOT_KERNEL_TRACE",
+      "observed": {
+        "accepted": false,
+        "states": [
+          "WAITING"
+        ],
+        "rejectedEventIndex": 0,
+        "error": "NO_TRANSITION"
+      }
+    }
+  ],
+  "processCases": [
+    {
+      "code": "P1",
+      "childPid": 11,
+      "observed": {
+        "label": "alpha",
+        "parentPid": 10,
+        "pid": 11
+      },
+      "observedReturnCode": 0,
+      "expectedReturnCode": 0,
+      "matches": true
+    },
+    {
+      "code": "P2",
+      "childPid": 12,
+      "observed": {
+        "label": "beta",
+        "parentPid": 10,
+        "pid": 12
+      },
+      "observedReturnCode": 7,
+      "expectedReturnCode": 7,
+      "matches": true
+    }
+  ],
+  "allOwnedChildrenReaped": true,
+  "inputSha256": {
+    "lab-cases.json": "89a00c692e597d0752de9d4c3b3869627daf79ce236d976a257aa04a108cde18",
+    "child_program.py": "83ea3e0879b681a536edb909b7abf647ed918a7874706f7b475799596dc4dbcf",
+    "state_model.py": "ce59b7ede8dae54abdf08e1bb1b5784ee8f54aaa9e9cf96b6c7db1d1f618875f",
+    "verify_lab.py": "a6dbc60d981ac6b113ca28ff56c77824c090bb08df805052a7f5887b11ba9716"
+  },
+  "newRuntimeExecutions": 0,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
