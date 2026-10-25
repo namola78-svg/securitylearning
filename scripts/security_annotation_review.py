@@ -20,6 +20,94 @@ REF_KEYS = {'questionId', 'questionIds', 'otherQuestionsForSameDistinction', 'co
             'sourceUnitId', 'contentBlockId'}
 
 
+def practice_evidence(checker, root, exercises):
+    """Bind inherited records; do not import or execute the teaching harness."""
+    directory = root / 'content/drafts/info-process-engineer/c15'
+    receipt_path, receipt = checker.local(directory, 'execution.receipt.json', root / SOURCE)
+    if receipt_path is None:
+        raise ValueError('historical receipt missing')
+    if (receipt.get('format') != 'securitylearning.editorial-example-execution-receipt'
+            or receipt.get('status') != 'PASSED'
+            or receipt.get('scope') != 'LOCAL_PARSED_OBJECT_FUNCTIONS_WITH_SYNTHETIC_CALLBACKS_ONLY'
+            or receipt.get('sharedWithC14') is not True
+            or receipt.get('doubleCountAcrossModulesAllowed') is not False):
+        raise ValueError('historical receipt scope or sharing contract changed')
+    files = {'booking_example.py', 'booking-cases.json', 'secure_read_example.py',
+             'flow-scenarios.json', 'verify_security_examples.py'}
+    if set(receipt['inputFilesSha256']) != files:
+        raise ValueError('historical receipt input coverage changed')
+    for name, expected in receipt['inputFilesSha256'].items():
+        path, _ = checker.local(directory, name, receipt_path)
+        if path is None or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError('historical receipt input hash differs')
+    booking = checker.read(directory / 'booking-cases.json')['cases']
+    book_records = receipt['booking']['records']
+    if (len(booking) != 16 or len(book_records) != 16
+            or type(receipt['booking']['caseCount']) is not int or receipt['booking']['caseCount'] != 16):
+        raise ValueError('historical booking count differs')
+    for case, record in zip(booking, book_records):
+        if (case['caseId'] != record['caseId'] or record['expectedMatched'] is not True
+                or record['inputUnchanged'] is not True
+                or semantic_hash({k: record['result'].get(k) for k in ['ok', 'field', 'reason']}) != semantic_hash(case['expected'])):
+            raise ValueError('historical booking record does not match declared fixture')
+    fixture = checker.read(directory / 'flow-scenarios.json')
+    flow = receipt['documentFlow']
+    if (len(flow['records']) != 20 or type(flow['scenarioCount']) is not int or flow['scenarioCount'] != 20
+            or len(fixture['sourceExpectedRecords']) != 20
+            or sum(len(x['steps']) for x in flow['records']) != 22
+            or type(flow['requestCount']) is not int or flow['requestCount'] != 22
+            or type(receipt['functionCallCount']) is not int or receipt['functionCallCount'] != 38):
+        raise ValueError('historical flow or unique function-call count differs')
+    for expected, actual in zip(fixture['sourceExpectedRecords'], flow['records']):
+        if (expected['caseId'] != actual['caseId'] or actual['passed'] is not True
+                or len(expected['steps']) != len(actual['steps'])):
+            raise ValueError('historical flow scenario differs')
+        for want, got in zip(expected['steps'], actual['steps']):
+            if (got['expectedMatched'] is not True or got['inputUnchanged'] is not True
+                    or any(semantic_hash(got[k]) != semantic_hash(want[k]) for k in ['result', 'permissionCalls', 'contentCalls', 'inputUnchanged'])):
+                raise ValueError('historical flow record does not match declared fixture')
+    if flow['sourceHarnessRecovered'] is not False or flow['sourceHistoricalCaseHashReproduced'] is not False:
+        raise ValueError('unavailable original harness claimed as recovered')
+    required_limits = {'HTTP_OR_PARSER', 'AUTHENTICATION', 'REAL_PERMISSION_SOURCE', 'DATABASE', 'CACHE',
+        'ATOMIC_REVOCATION', 'CONCURRENCY', 'TIMING_SIDE_CHANNEL', 'PRODUCTION_LOGGING',
+        'PRODUCT_SECURITY', 'SIX_REQUIREMENTS_PLANS'}
+    if set(receipt['notExecuted']) != required_limits:
+        raise ValueError('historical receipt validation exclusions changed')
+    scope_path = root / 'content/drafts/info-process-engineer/c14/verification.scope.json'
+    scope = checker.read(scope_path)
+    if any(scope[k] is not False for k in ['originalDesignVerificationPlansExecuted', 'sixRequirementsPlansExecuted']):
+        raise ValueError('design plans promoted to executed')
+    if any(scope[k] != 'NOT_RUN' for k in ['authenticationTest', 'httpTest', 'databaseTest', 'atomicRevocationTest']):
+        raise ValueError('unexecuted product scope promoted')
+    shared_path, _ = checker.local(scope_path.parent, scope['sharedExecutionReceipt'], scope_path)
+    if shared_path != receipt_path or scope['executionCountPolicy'] != 'SAME_SHARED_FLOW_EXECUTION_DO_NOT_ADD_AGAIN_FOR_C14':
+        raise ValueError('shared execution reference/count policy changed')
+    binding_map = {'C14/EX1': None, 'C14/EX2': 'documentFlow', 'C15/EX1': 'booking', 'C15/EX2': 'documentFlow'}
+    bindings = []
+    for label, section in binding_map.items():
+        exercise = exercises[label]
+        target_dir = root / 'content/drafts/info-process-engineer' / label.split('/')[0].lower()
+        declared_path, _ = checker.local(target_dir, exercise['currentExecutionRef'], root / SOURCE)
+        if declared_path != receipt_path or exercise['sourceExecutionStatusUse'] != 'HISTORICAL_AUTHORING_RECORD_NOT_CURRENT_PRODUCT_TEST':
+            raise ValueError('exercise receipt reference or historical meaning changed')
+        bindings.append({'target': label, 'sourceEntityId': exercise['sourceEntityId'],
+            'declaredExecutionRef': exercise['currentExecutionRef'],
+            'declaredReferenceMeaning': 'GENERAL_CONTEXT_ONLY_NOT_RUNTIME_EVIDENCE_FOR_DESIGN_EXERCISE' if section is None else 'HISTORICAL_FUNCTION_RECORD_REFERENCE_ONLY',
+            'historicalRunGroup': section,
+            'historicalReceipt': None if section is None else {'file': str(receipt_path.relative_to(root)),
+                'jsonPointer': '/' + section, 'receiptSha256': hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
+                'recordStatus': receipt['status'], 'executedAt': receipt['executedAt'],
+                'scope': receipt['scope'], 'scenarioCount': 16 if section == 'booking' else 20,
+                'functionCallCount': 16 if section == 'booking' else 22},
+            'currentRuntimeExecution': 'NOT_RUN', 'humanCompletionObserved': False,
+            'expertReview': 'HOLD', 'publicationDecision': 'HOLD', 'publishable': False})
+    return {'bindings': bindings, 'uniqueHistoricalRunGroups': 2, 'uniqueHistoricalFunctionCalls': 38,
+        'countingMeaning': 'BOOKING16_PLUS_SHARED_FLOW22_ONCE_NOT_SUM_OF_EXERCISE_BINDINGS',
+        'receiptVerification': 'DECLARED_RECORD_FIXTURE_REFERENCES_AND_FILE_HASHES_ONLY_NOT_RUNTIME_REEXECUTION',
+        'originalHarnessRecovered': False, 'currentRuntimeExecutions': 0,
+        'productTests': 'NOT_RUN', 'designVerificationPlansExecuted': False}
+
+
 def referenced_ids(value):
     ids = set()
     for _, node in walk(value):
@@ -47,11 +135,12 @@ def build(root=ROOT):
             if key in node and node[key] != expected:
                 raise ValueError('source approval escalation: ' + at)
     entities, locations, owners = {}, {}, {}
-    module_records = []
+    module_records, exercises = [], {}
     for candidate, mappings in [('C14', ['M14', 'M24', 'M31', 'M37']), ('C15', ['M15', 'M25'])]:
         directory = root / 'content/drafts/info-process-engineer' / candidate.lower()
         module = checker.read(directory / 'module.json')
         practice = checker.read(directory / 'practice.ko.json')
+        exercises.update({candidate + '/' + x['id']: x for x in practice['exercises']})
         snapshot = checker.read(directory / 'source.snapshot.v13.json')
         unit_id = module['editorialEntityId']
         for i, entity in enumerate(snapshot['entities']):
@@ -174,15 +263,17 @@ def build(root=ROOT):
             'historicalReferenceBlockIds': value.get('historicalReferenceBlockIds', []),
             'references': refs, 'humanReview': {'decision': None, 'reviewer': None, 'evidence': None, 'reviewedOn': None},
             'state': 'PROPOSED', 'canonicalRelationId': None, 'publicationDecision': 'HOLD', 'publishable': False})
+    practice_bindings = practice_evidence(checker, root, exercises)
     if checker.errors:
         raise ValueError('shared checker rejected source or local references')
-    return {'format': 'securitylearning.security-annotation-review', 'revision': 1,
+    return {'format': 'securitylearning.security-annotation-review', 'revision': 2,
         'source': source['source'], 'sourceSnapshotSha256': SOURCE_SHA256,
         'modules': module_records, 'inputSha256': dict(sorted(checker.inputs.items())),
         'counts': {'assessmentQuestionAnnotations': 20, 'boundaryQuestionAnnotations': 2, 'activityAnnotations': 18,
                    'objectiveAnnotations': 8, 'blockIndexRecords': 32, 'editorialConcepts': 8, 'misconceptionDrafts': 19,
                    'selectedSourceRecords': 107, 'unchangedUniqueSourceEntities': 89},
         'annotations': rows, 'externalReferences': list(external.values()), 'sourceExecutionNotes': execution_notes,
+        'practiceEvidence': practice_bindings,
         'existingModuleReviewWarnings': common['warnings'], 'expertReview': 'HOLD', 'rightsStatus': 'UNKNOWN',
         'officialMappingApproval': 'HOLD', 'canonicalOntologyApproval': 'HOLD', 'publicationDecision': 'HOLD',
         'publishable': False, 'canonicalWrites': 0, 'officialMappingPromotions': 0, 'learnerEvidenceWrites': 0,
@@ -212,6 +303,15 @@ def render(data):
               '아래 원문 상태 문자열을 보존하며 이번 실행 증거로 사용하지 않는다. 실제 원고의 잘못된 표제를 자동으로 정정하거나 성공으로 승격하지 않았다.', '']
     for note in data['sourceExecutionNotes']:
         lines += [f"- {note['target']['label']}: `{note['sourceExecutionStatus']}`. {note['note']}"]
+    lines += ['', '## 네 실습의 과거 근거와 현재 실행 구분', '',
+        '| 실습 | 참조의 의미 | 과거 근거 | 이번 실행 |', '| --- | --- | --- | --- |']
+    for row in data['practiceEvidence']['bindings']:
+        record = row['historicalReceipt']
+        meaning = '설계 판단·확인 계획. 공통 영수증 경로는 맥락 참고이며 이 실습의 실행 증거가 아님' if record is None else '과거 함수 기록 참고·학습자 완료 관찰 없음'
+        evidence = '설계 검증 계획 미실행' if record is None else f"[영수증 {record['jsonPointer']}](../../drafts/info-process-engineer/c15/execution.receipt.json#{record['jsonPointer']}) · {record['scenarioCount']}사례/{record['functionCallCount']}호출"
+        lines.append(f"| {row['target']} | {meaning} | {evidence} | NOT_RUN |")
+    lines += ['', 'C14/EX2와 C15/EX2는 같은 documentFlow 기록을 참조한다. 고유 과거 호출은 예약16 + 공유 흐름22 = 38회이며 두 실습에 합산하지 않는다. 공유 CAP의18요청/6제약 거절은 이 영수증과 별개다.', '',
+        '기존 PASSED·실행 시각·기록·fixture·코드5개 해시를 읽고 대조한 것이며 함수를 재실행하지 않았다. 원래 harness 복구·실제 인증/HTTP/DB·동시 철회·학습자 수행·전문가 승인을 주장하지 않는다. 원천 실행 표기2건 HOLD는 그대로다.']
     lines += ['', '## 외부 참조와 검증 범위', '',
         'C14/C15 밖의 참조8개 중 문항5개는 이 대상 모듈에서 정의하지 않은 원천 참조로 남긴다. 나머지 문항1개·과거 기록 블록1개·CAP-EX1은 기존 공유 snapshot으로 연결한다. 새 모듈 문항이나 실습으로 중복 합산하지 않는다.', '',
         '오개념은 가능한 오해의 편집 초안이며 실제 학습자 진단이 아니다. 지원 본문·과거 기록·UNIT_CONTEXT_ONLY를 구분한다. 전역 collection counts와 baselineBundleSha256은 원천 이력이며 이번 선택 범위의 검증 수나 전체 HTML 바이트 해시가 아니다.', '',
@@ -234,6 +334,7 @@ def check(root=ROOT):
             raise ValueError('review Markdown is stale or altered')
         return {'status': 'PASS', 'scope': 'SELECTED_EXISTING_EDITORIAL_PROPOSALS_ONLY', 'counts': expected['counts'],
                 'sourceExecutionReviewHolds': len(expected['sourceExecutionNotes']), 'existingModuleReviewHolds': 9,
+                'practiceEvidenceBindings': 4, 'uniqueHistoricalFunctionCalls': 38,
                 'humanDecisions': 0, 'newRuntimeExecutions': 0, 'remoteCI': 'NOT_ASSESSED',
                 'productTests': 'NOT_RUN', 'rightsStatus': 'UNKNOWN', 'publicationDecision': 'HOLD', 'publishable': False}
     except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:

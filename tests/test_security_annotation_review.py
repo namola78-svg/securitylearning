@@ -151,6 +151,80 @@ class SecurityAnnotationReviewTests(unittest.TestCase):
         self.assertEqual(exit_code, 1)
         self.assertEqual(json.loads(output.getvalue())['status'], 'FAIL')
 
+    def test_practice_context_and_unique_historical_groups(self):
+        evidence = review.build(self.root)['practiceEvidence']
+        rows = {x['target']: x for x in evidence['bindings']}
+        self.assertEqual(len(rows), 4)
+        self.assertIsNone(rows['C14/EX1']['historicalReceipt'])
+        self.assertEqual(rows['C14/EX2']['historicalRunGroup'], rows['C15/EX2']['historicalRunGroup'])
+        self.assertEqual(evidence['uniqueHistoricalFunctionCalls'], 38)
+        self.assertEqual(evidence['currentRuntimeExecutions'], 0)
+        self.assertTrue(all(x['currentRuntimeExecution'] == 'NOT_RUN' for x in rows.values()))
+
+    def test_historical_code_hash_drift_fails(self):
+        path = self.root / 'content/drafts/info-process-engineer/c15/secure_read_example.py'
+        path.write_text(path.read_text() + '\n# changed after recorded execution\n')
+        with self.assertRaisesRegex(ValueError, 'historical receipt input hash differs'):
+            review.build(self.root)
+
+    def test_shared_call_count_double_count_fails(self):
+        rel = 'content/drafts/info-process-engineer/c15/execution.receipt.json'
+        value = self.load(rel)
+        value['functionCallCount'] = 60
+        self.save(rel, value)
+        with self.assertRaisesRegex(ValueError, 'unique function-call count differs'):
+            review.build(self.root)
+
+    def test_record_result_cannot_hide_behind_expected_matched_flag(self):
+        rel = 'content/drafts/info-process-engineer/c15/execution.receipt.json'
+        value = self.load(rel)
+        value['documentFlow']['records'][2]['steps'][0]['result'] = {'ok': True, 'code': 'CONTENT'}
+        self.save(rel, value)
+        with self.assertRaisesRegex(ValueError, 'flow record does not match declared fixture'):
+            review.build(self.root)
+
+    def test_fixture_change_with_receipt_file_hash_refreshed_fails(self):
+        fixture_rel = 'content/drafts/info-process-engineer/c15/flow-scenarios.json'
+        fixture = self.load(fixture_rel)
+        fixture['sourceExpectedRecords'][0]['steps'][0]['contentCalls'] = 0
+        self.save(fixture_rel, fixture)
+        receipt_rel = 'content/drafts/info-process-engineer/c15/execution.receipt.json'
+        receipt = self.load(receipt_rel)
+        receipt['inputFilesSha256']['flow-scenarios.json'] = hashlib.sha256((self.root / fixture_rel).read_bytes()).hexdigest()
+        self.save(receipt_rel, receipt)
+        with self.assertRaisesRegex(ValueError, 'flow record does not match declared fixture'):
+            review.build(self.root)
+
+    def test_design_plan_execution_promotion_fails(self):
+        rel = 'content/drafts/info-process-engineer/c14/verification.scope.json'
+        value = self.load(rel)
+        value['originalDesignVerificationPlansExecuted'] = True
+        self.save(rel, value)
+        with self.assertRaisesRegex(ValueError, 'design plans promoted'):
+            review.build(self.root)
+
+    def test_missing_original_harness_cannot_be_claimed_recovered(self):
+        rel = 'content/drafts/info-process-engineer/c15/execution.receipt.json'
+        value = self.load(rel)
+        value['documentFlow']['sourceHarnessRecovered'] = True
+        self.save(rel, value)
+        with self.assertRaisesRegex(ValueError, 'harness claimed as recovered'):
+            review.build(self.root)
+
+    def test_historical_record_cannot_be_promoted_to_current_run(self):
+        self.mutate_ledger(lambda x: x['practiceEvidence']['bindings'][1].update(currentRuntimeExecution='PASSED'))
+
+    def test_design_exercise_cannot_borrow_function_execution(self):
+        self.mutate_ledger(lambda x: x['practiceEvidence']['bindings'][0].update(historicalRunGroup='documentFlow'))
+
+    def test_swapping_an_exercise_to_other_valid_receipt_fails(self):
+        rel = 'content/drafts/info-process-engineer/c14/practice.ko.json'
+        value = self.load(rel)
+        value['exercises'][0]['currentExecutionRef'] = '../document-read-case/execution.receipt.json'
+        self.save(rel, value)
+        with self.assertRaisesRegex(ValueError, 'exercise receipt reference or historical meaning changed'):
+            review.build(self.root)
+
 
 if __name__ == '__main__':
     unittest.main()
