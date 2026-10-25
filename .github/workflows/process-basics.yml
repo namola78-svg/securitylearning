@@ -1,0 +1,42 @@
+name: Industrial process basics companion
+
+on:
+  pull_request:
+    paths:
+      - 'content/drafts/info-process-industrial-engineer/process-basics/**'
+      - 'content/INFO_PROCESS_INDUSTRIAL_STUDY_PATH_20261026.md'
+      - 'content/validation/schema-engine-linux-cp312.lock'
+      - 'scripts/process_basics_review.py'
+      - 'tests/test_process_basics.py'
+      - '.github/workflows/process-basics.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  process-basics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Existing locked schema engine
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: Graph, state model and owned child cleanup regressions
+        run: python -m unittest discover -s tests -p 'test_process_basics.py' -v
+      - name: Proposed companion and owned children
+        run: python scripts/process_basics_review.py > process-basics-result.json
+      - name: Preserve current result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: process-basics-${{ github.event.pull_request.head.sha }}
+          path: process-basics-result.json
+          if-no-files-found: warn

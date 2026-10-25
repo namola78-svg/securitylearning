@@ -1,0 +1,77 @@
+{
+  "format": "securitylearning.editorial-concept-connections",
+  "programmeId": "cred:info_process_industrial_engineer",
+  "snapshot": "source-review.json",
+  "connections": [
+    {
+      "source": "editorial:concept:17815796-f1a2-5972-a0e6-1046af90e227",
+      "target": "editorial:objective:8147790c-2dce-537a-a883-ea76eb9d672e",
+      "targetSnapshotPointer": "/selectedValues/0/value",
+      "targetValueSha256": "bf3303555ad1506b4674967ef26292cf70616693f102c802fcefad56e9200a7d",
+      "targetEntityIdField": "sourceEntityId",
+      "predicate": "relatedEditorialContext",
+      "candidateKind": "DIFFERENT_COURSE_CONTEXT",
+      "rationaleKo": "프로그램/실행의 구분과 셸 파일/해석기의 구분을 나란히 읽는다. 목표와 개념은 다른 종류이며 공식 동등성·소속을 추론하지 않는다.",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+      "target": "editorial:concept:e7f229f8-1a7c-55e8-aabb-74fb5489c681",
+      "targetSnapshotPointer": "/selectedValues/1/value",
+      "targetValueSha256": "140b13fc350b50bef395ad5192278fa2695c0a0cf8f730f675c097ef4f9030f3",
+      "targetEntityIdField": "id",
+      "predicate": "relatedEditorialContext",
+      "candidateKind": "DIFFERENT_DOMAIN_CONTEXT",
+      "rationaleKo": "PID 관찰과 장비 키는 식별의 시간·환경·업무 규칙이 다르다. 동일 개념으로 병합하지 않는다.",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+      "target": "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb",
+      "targetSnapshotPointer": "/selectedValues/2/value",
+      "targetValueSha256": "10475b1fdb17a8581aba4f04b24da086fcbca126939b18a3b1499f1a3478e8d0",
+      "targetEntityIdField": "sourceEntityId",
+      "predicate": "relatedEditorialContext",
+      "candidateKind": "DIFFERENT_DOMAIN_CONTEXT",
+      "rationaleKo": "READY 모형과 FIFO 자료구조 목표를 비교하되 실제 준비 큐나 스케줄러 정책의 근거로 삼지 않는다.",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf",
+      "target": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+      "targetSnapshotPointer": "/selectedValues/3/value",
+      "targetValueSha256": "fe373a19874b340076bd9f1d3d5fab942e083c2b3ca71d077ed2e5cb5e44dc83",
+      "targetEntityIdField": "id",
+      "predicate": "relatedEditorialContext",
+      "candidateKind": "SHARED_EVIDENCE_PRACTICE_CANDIDATE",
+      "rationaleKo": "검증 범위를 나누는 공통 관점 후보다. 현재 자식 관찰을 커널 추적·업무 승인으로 승격하지 않는다.",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    }
+  ],
+  "distinctions": [
+    {
+      "targetCode": "C12",
+      "decision": "DIFFERENT_SCOPE",
+      "rationaleKo": "셸 해석기/스크립트 구분을 원형으로 보존한다. 이 실습은 셸 권한 실험이 아니다."
+    },
+    {
+      "targetCode": "C06",
+      "decision": "NOT_SCHEDULER_POLICY",
+      "rationaleKo": "FIFO 큐 원고로 실제 OS 스케줄러 정책을 승인하지 않는다."
+    }
+  ],
+  "officialCriterionVersion": null,
+  "officialMappings": [],
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
