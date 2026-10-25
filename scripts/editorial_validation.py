@@ -52,6 +52,8 @@ def validate_editorial(root=ROOT):
         "technicalSources": r["technicalSourcesChecked"],
         "technicalSourcesWithLocalSnapshot": r["technicalSourcesWithLocalSnapshot"],
         "technicalSourceCaptureHolds": len(r["technicalSourceCaptureHolds"]),
+        "technicalSourceCoverageModules": r["technicalSourceCoverageModulesChecked"],
+        "technicalSourceRequirementPairs": r["technicalSourceRequirementPairsChecked"],
         "sharedCases": r["sharedCasesChecked"], "sharedAssets": r["sharedAssetRecordsChecked"],
         "guides": r["learningGuidesChecked"], "guideSourceRecords": r["guideSourceRecordsChecked"],
         "objectiveReviewHolds": len(r["warnings"])})

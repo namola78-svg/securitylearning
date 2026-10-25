@@ -105,6 +105,8 @@ class Checker:
         self.technical_source_count = 0
         self.technical_capture_count = 0
         self.technical_capture_holds = []
+        self.technical_coverage_count = 0
+        self.technical_requirement_pairs = 0
         self.schema = strict_json(VALIDATION / "editorial-integrity.schema.json")
         catalog_path = VALIDATION / "ontology-catalog.json"
         if hashlib.sha256(catalog_path.read_bytes()).hexdigest() != CATALOG_SHA256:
@@ -191,6 +193,7 @@ class Checker:
         self.require(sum(e["id"] == owner for e in lessons) == 1,
                      "LESSON_CAPTURE_IDENTITY_MISMATCH", file)
         self.define_editorial_id(owner, file, "/lessonIdentity")
+        return owner
 
     def protected(self, data, file):
         guards = {"publishable": False, "publicationDecision": "HOLD", "rightsStatus": "UNKNOWN",
@@ -287,6 +290,7 @@ class Checker:
 
     def technical_source(self, source, module, base, file, at):
         """Bind reference records without treating reused citations as definitions."""
+        before_errors = len(self.errors)
         self.technical_source_count += 1
         self.require(isinstance(source.get("id"), str) and bool(source["id"]),
                      "TECHNICAL_SOURCE_LOCAL_ID_REQUIRED", file, at)
@@ -308,7 +312,8 @@ class Checker:
             captured_ids = [ref[key] for key in ("entityId", "sourceEntityId") if key in ref]
             self.require(bool(captured_ids) and bool(ids) and all(eid == ids[0] for eid in ids + captured_ids),
                          "TECHNICAL_SOURCE_ID_MISMATCH", file, at)
-        if any("snapshotFile" in ref for ref in refs):
+        has_capture = any("snapshotFile" in ref for ref in refs)
+        if has_capture:
             self.technical_capture_count += 1
         else:
             baseline_match = semantic_hash(source) == UNCAPTURED_TECHNICAL_SOURCE_PINS.get((module["moduleId"], source.get("id")))
@@ -318,6 +323,35 @@ class Checker:
                 "historicalBaselineMatch": baseline_match,
                 "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"})
         self.source_ref(source, module, base, file, at, "TechnicalReference")
+        return set(ids) if has_capture and len(self.errors) == before_errors else set()
+
+    def technical_coverage(self, module, practice, snapshot, owner, captured_ids, file, practice_file):
+        """Check declared dependencies, without adopting every contextual capture."""
+        lessons = [e for e in snapshot.get("entities", []) if e.get("id") == owner and e.get("kind") == "Lesson"]
+        if len(lessons) != 1:
+            return  # Lesson identity errors are reported by the existing check.
+        self.technical_coverage_count += 1
+        required = set()
+
+        def include(values, origin, at):
+            valid = isinstance(values, list) and all(isinstance(eid, str) and
+                re.fullmatch(r"editorial:reference:[^:]+", eid) for eid in values)
+            self.require(valid, "TECHNICAL_REFERENCE_LIST_INVALID", origin, at)
+            if valid:
+                required.update(values)
+
+        include(lessons[0].get("referenceIds"), file, "/integratedSource/referenceIds")
+        for data, origin in ((module, file), (practice, practice_file)):
+            for at, node in walk(data):
+                if "referenceEntityIds" in node:
+                    include(node["referenceEntityIds"], origin, at + "/referenceEntityIds")
+        self.technical_requirement_pairs += len(required)
+        self.require(required.issubset(captured_ids), "TECHNICAL_SOURCE_COVERAGE_MISSING", file, "/technicalSources",
+                     ",".join(sorted(required - captured_ids)))
+        historical = {local_id for module_id, local_id in UNCAPTURED_TECHNICAL_SOURCE_PINS if module_id == module["moduleId"]}
+        listed_local_ids = {source.get("id") for source in module["technicalSources"]}
+        self.require(historical.issubset(listed_local_ids), "TECHNICAL_SOURCE_HISTORY_MISSING", file, "/technicalSources",
+                     ",".join(sorted(historical - listed_local_ids)))
 
     def ontology(self, m, file):
         binding = m["conceptBinding"]
@@ -402,12 +436,14 @@ class Checker:
                     self.local(base, item["file"], file, item["id"], item.get("fragment"))
         self.source_ref(m["integratedSource"], m, base, file, "/integratedSource", "Lesson")
         self.unique(m["technicalSources"], "id", file, "/technicalSources")
+        captured_technical_ids = set()
         for i, source in enumerate(m["technicalSources"]):
-            self.technical_source(source, m, base, file, "/technicalSources/" + str(i))
+            captured_technical_ids.update(self.technical_source(source, m, base, file, "/technicalSources/" + str(i)) or set())
         # Older integratedSource records are snapshot-level rather than entity-level.
         snap_path, snapshot = self.local(base, m["integratedSource"].get("snapshotFile"), file)
         if isinstance(snapshot, dict):
-            self.lesson_identity(m, snapshot, file)
+            owner = self.lesson_identity(m, snapshot, file)
+            self.technical_coverage(m, q, snapshot, owner, captured_technical_ids, file, practice_path)
             for key, source_key in {"libraryFileId": "libraryFileId", "versionId": "versionId",
                                     "libraryVersionId": "versionId", "modifiedAt": "modifiedAt",
                                     "libraryModifiedAt": "modifiedAt"}.items():
@@ -645,6 +681,8 @@ class Checker:
                 "technicalSourcesChecked": self.technical_source_count,
                 "technicalSourcesWithLocalSnapshot": self.technical_capture_count,
                 "technicalSourceCaptureHolds": self.technical_capture_holds,
+                "technicalSourceCoverageModulesChecked": self.technical_coverage_count,
+                "technicalSourceRequirementPairsChecked": self.technical_requirement_pairs,
                 **{k: v for k, v in shared.items() if k not in {"errors", "inputSha256"}},
                 **{k: v for k, v in guides.items() if k not in {"errors", "inputSha256"}},
                 "errors": sorted(self.errors, key=lambda x: (x["file"], x["at"], x["code"])),
