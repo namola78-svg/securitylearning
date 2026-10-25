@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "EDITORIAL_VALIDATION_ONLY_NOT_PUBLICATION_APPROVAL",
+  "gates": {
+    "editorial": {
+      "required": true,
+      "status": "PASS",
+      "modules": 17,
+      "moduleAssets": 843,
+      "moduleEditorialDefinitions": 619,
+      "sharedCases": 1,
+      "sharedAssets": 11,
+      "guides": 2,
+      "guideSourceRecords": 202,
+      "objectiveReviewHolds": 9
+    },
+    "fullSchema": {
+      "required": true,
+      "status": "PASS",
+      "fullSchemaEngine": "PASS",
+      "documents": 71,
+      "dependencies": {
+        "attrs": "26.1.0",
+        "jsonschema": "4.25.1",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.9.1",
+        "typing_extensions": "4.16.0"
+      }
+    },
+    "objectiveReview": {
+      "required": true,
+      "status": "PASS",
+      "reviewEntries": 9,
+      "humanDecisionsRecorded": 0
+    },
+    "securityReview": {
+      "required": true,
+      "status": "PASS",
+      "selectedSourceRecords": 107,
+      "practiceEvidenceBindings": 4,
+      "uniqueHistoricalFunctionCalls": 38,
+      "humanDecisionsRecorded": 0,
+      "newRuntimeExecutions": 0
+    },
+    "inputStability": {
+      "required": true,
+      "status": "PASS",
+      "errorCodes": [],
+      "contentFiles": 233,
+      "validatorFiles": 14,
+      "observedFiles": 209,
+      "beforeContentFingerprintSha256": "ed779ebcd036fe1da6d7e22c0fc3dff6fbcbd2d7d883a09b1f516b7a3a4b62b5",
+      "afterContentFingerprintSha256": "ed779ebcd036fe1da6d7e22c0fc3dff6fbcbd2d7d883a09b1f516b7a3a4b62b5",
+      "beforeValidatorFingerprintSha256": "b0c16728880d3f167a21b90031709662f3412529b0094f7df2e83eb34fd54ca0",
+      "afterValidatorFingerprintSha256": "b0c16728880d3f167a21b90031709662f3412529b0094f7df2e83eb34fd54ca0",
+      "changedInputs": [],
+      "changedValidators": [],
+      "uncoveredInputs": [],
+      "observedHashMismatches": [],
+      "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+    }
+  },
+  "remoteCI": "NOT_ASSESSED",
+  "productTests": "NOT_RUN",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

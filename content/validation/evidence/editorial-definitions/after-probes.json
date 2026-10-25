@@ -1,0 +1,208 @@
+[
+  {
+    "case": "same_module_card_identity",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "FAIL",
+        "modules": 17,
+        "moduleAssets": 843,
+        "moduleEditorialDefinitions": 618,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9,
+        "errorCount": 1,
+        "errorCodes": [
+          "DUPLICATE_EDITORIAL_ID"
+        ]
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "FAIL",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        },
+        "errorCount": 1,
+        "errorCodes": [
+          "DUPLICATE_EDITORIAL_ID"
+        ]
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorType": "ValueError"
+      },
+      "securityReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorCount": 1,
+        "errorType": "ValueError"
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 233,
+        "validatorFiles": 14,
+        "observedFiles": 204,
+        "beforeContentFingerprintSha256": "dbf47adb7cc21f03ef3518d9b7f7de84aade076050324dee33e94b6f79dcbb7f",
+        "afterContentFingerprintSha256": "dbf47adb7cc21f03ef3518d9b7f7de84aade076050324dee33e94b6f79dcbb7f",
+        "beforeValidatorFingerprintSha256": "b0c16728880d3f167a21b90031709662f3412529b0094f7df2e83eb34fd54ca0",
+        "afterValidatorFingerprintSha256": "b0c16728880d3f167a21b90031709662f3412529b0094f7df2e83eb34fd54ca0",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "cross_module_card_identity",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "FAIL",
+        "modules": 17,
+        "moduleAssets": 843,
+        "moduleEditorialDefinitions": 618,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9,
+        "errorCount": 1,
+        "errorCodes": [
+          "DUPLICATE_EDITORIAL_ID"
+        ]
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "FAIL",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        },
+        "errorCount": 1,
+        "errorCodes": [
+          "DUPLICATE_EDITORIAL_ID"
+        ]
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorType": "ValueError"
+      },
+      "securityReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorCount": 1,
+        "errorType": "ValueError"
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 233,
+        "validatorFiles": 14,
+        "observedFiles": 204,
+        "beforeContentFingerprintSha256": "1b6b35d20a4437eca9fd1e160617c63db2b105bbe92c91e326557061c7338602",
+        "afterContentFingerprintSha256": "1b6b35d20a4437eca9fd1e160617c63db2b105bbe92c91e326557061c7338602",
+        "beforeValidatorFingerprintSha256": "b0c16728880d3f167a21b90031709662f3412529b0094f7df2e83eb34fd54ca0",
+        "afterValidatorFingerprintSha256": "b0c16728880d3f167a21b90031709662f3412529b0094f7df2e83eb34fd54ca0",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "lesson_identity_mismatch",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "FAIL",
+        "modules": 17,
+        "moduleAssets": 843,
+        "moduleEditorialDefinitions": 619,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9,
+        "errorCount": 2,
+        "errorCodes": [
+          "LESSON_CAPTURE_IDENTITY_MISMATCH",
+          "LESSON_IDENTITY_MISMATCH"
+        ]
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "FAIL",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        },
+        "errorCount": 2,
+        "errorCodes": [
+          "LESSON_CAPTURE_IDENTITY_MISMATCH",
+          "LESSON_IDENTITY_MISMATCH"
+        ]
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorType": "ValueError"
+      },
+      "securityReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorCount": 1,
+        "errorType": "ValueError"
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 233,
+        "validatorFiles": 14,
+        "observedFiles": 204,
+        "beforeContentFingerprintSha256": "d1a7c1c4d5dceb1a12c52932a938f6d840777c34c3f2a19077b5cf2cd1bf83cd",
+        "afterContentFingerprintSha256": "d1a7c1c4d5dceb1a12c52932a938f6d840777c34c3f2a19077b5cf2cd1bf83cd",
+        "beforeValidatorFingerprintSha256": "b0c16728880d3f167a21b90031709662f3412529b0094f7df2e83eb34fd54ca0",
+        "afterValidatorFingerprintSha256": "b0c16728880d3f167a21b90031709662f3412529b0094f7df2e83eb34fd54ca0",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  }
+]

@@ -1,6 +1,6 @@
 # 학습 콘텐츠 편집 초안
 
-현재 편집 검증 진입점: [통합 필수 검사 안내](validation/COMBINED_EDITORIAL_GATES_20261025.md) · [후보 모듈 색인 정합성](validation/CANDIDATE_INDEX_INTEGRITY_20261025.md) · [입력 안정성·읽기 해시 대조](validation/INPUT_STABILITY_20261025.md). 기존 hash lock으로 설치한 Python 환경에서 `python scripts/editorial_validation.py`를 실행하면 기존 네 내용 검사와 입력 안정성을 확인한다. 기존 원고와 개별 QA를 재사용하며 전문가·권리·공개 HOLD, rights UNKNOWN·publishable=false를 유지한다.
+현재 편집 검증 진입점: [통합 필수 검사 안내](validation/COMBINED_EDITORIAL_GATES_20261025.md) · [후보 모듈 색인 정합성](validation/CANDIDATE_INDEX_INTEGRITY_20261025.md) · [편집 정의 ID 검사](validation/EDITORIAL_DEFINITION_IDS_20261025.md) · [입력 안정성·읽기 해시 대조](validation/INPUT_STABILITY_20261025.md). 기존 hash lock으로 설치한 Python 환경에서 `python scripts/editorial_validation.py`를 실행하면 기존 네 내용 검사와 입력 안정성을 확인한다. 기존 원고와 개별 QA를 재사용하며 전문가·권리·공개 HOLD, rights UNKNOWN·publishable=false를 유지한다.
 
 [C14/C15 기존 원고 검토 인계](SECURITY_MODULE_HANDOFF_20261025.md) · [목표 차이 대장](validation/review/OBJECTIVE_VARIANT_REVIEW_20261025.md) · [보안 분류/과거 실습 근거 대장](validation/review/security-annotations.md). 로컬 PASS와 원격 NOT_RUN은 구분한다.
 

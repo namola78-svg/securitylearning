@@ -148,6 +148,35 @@ class Checker:
         ids = [x.get(key) for x in items]
         self.require(len(ids) == len(set(ids)), "DUPLICATE_ID", file, at)
 
+    def define_editorial_id(self, eid, file, at=""):
+        self.require(eid not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", file, at)
+        self.editorial_ids.add(eid)
+
+    def lesson_identity(self, module, snapshot, file):
+        """Bind an owner once; snapshot copies and asset references are not owners."""
+        lessons = [e for e in snapshot.get("entities", []) if e.get("kind") == "Lesson"]
+        asset = next((a for a in module["assetReviewRecords"] if a["id"] == "LESSON"), {})
+        identities = [node[key] for node, key in ((module, "editorialEntityId"), (asset, "sourceEntityId"),
+                      (module["integratedSource"], "entityId"), (module["integratedSource"], "sourceEntityId")) if key in node]
+        for node in (asset, module["integratedSource"]):
+            refs = [node.get("sourceReference"), node.get("currentSourceReference")]
+            refs += node.get("sourceReferences", [])
+            for ref in refs:
+                if isinstance(ref, dict) and "snapshotFile" in ref:
+                    identities.extend(ref[key] for key in ("entityId", "sourceEntityId") if key in ref)
+        if identities:
+            owner = identities[0]
+            self.require(all(eid == owner for eid in identities), "LESSON_IDENTITY_MISMATCH", file)
+        elif len(lessons) == 1:
+            # C02/C03 use historical snapshot-level metadata; keep it unchanged.
+            owner = lessons[0]["id"]
+        else:
+            self.error("LESSON_OWNER_UNRESOLVED", file)
+            return
+        self.require(sum(e["id"] == owner for e in lessons) == 1,
+                     "LESSON_CAPTURE_IDENTITY_MISMATCH", file)
+        self.define_editorial_id(owner, file, "/lessonIdentity")
+
     def protected(self, data, file):
         guards = {"publishable": False, "publicationDecision": "HOLD", "rightsStatus": "UNKNOWN",
                   "canonicalConceptId": None, "officialExamItemId": None,
@@ -313,22 +342,19 @@ class Checker:
             self.unique(coll, "id", file, "local IDs")
             for item in coll:
                 eid = item["sourceEntityId"]
-                self.require(eid not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", file, item["id"])
-                self.editorial_ids.add(eid)
+                self.define_editorial_id(eid, file, item["id"])
                 self.source_ref(item, m, base, file, item["id"], source_kind)
                 if item.get("lessonAnchor"):
                     self.local(base, m["files"]["lesson"], file, item["id"], item["lessonAnchor"])
                 if item.get("file"):
                     self.local(base, item["file"], file, item["id"], item.get("fragment"))
-        if "editorialEntityId" in m:
-            self.require(m["editorialEntityId"] not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", file)
-            self.editorial_ids.add(m["editorialEntityId"])
         self.source_ref(m["integratedSource"], m, base, file, "/integratedSource", "Lesson")
         for i, source in enumerate(m["technicalSources"]):
             self.source_ref(source, m, base, file, "/technicalSources/" + str(i), "TechnicalReference")
         # Older integratedSource records are snapshot-level rather than entity-level.
         snap_path, snapshot = self.local(base, m["integratedSource"].get("snapshotFile"), file)
         if isinstance(snapshot, dict):
+            self.lesson_identity(m, snapshot, file)
             for key, source_key in {"libraryFileId": "libraryFileId", "versionId": "versionId",
                                     "libraryVersionId": "versionId", "modifiedAt": "modifiedAt",
                                     "libraryModifiedAt": "modifiedAt"}.items():
@@ -354,6 +380,8 @@ class Checker:
                 self.require(isinstance(a.get("sourceEntityId"), str)
                              and a["sourceEntityId"].startswith("editorial:flashcard:"),
                              "CARD_SOURCE_ID_REQUIRED", file, a["id"])
+                if isinstance(a.get("sourceEntityId"), str):
+                    self.define_editorial_id(a["sourceEntityId"], file, a["id"])
             practice_asset = a["kind"] in {"question", "practical_exercise"} and a["file"] == m["files"]["practice"]
             if practice_asset:
                 self.require("jsonPointer" in a or "fragment" in a, "ASSET_POINTER_REQUIRED", file, a["id"])
@@ -560,6 +588,7 @@ class Checker:
             self.require(eid not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", self.content / "drafts", eid)
         return {"status": "FAIL" if self.errors else "PASS", "scope": "EDITORIAL_INTEGRITY_ONLY",
                 "modulesChecked": self.module_count, "assetRecordsChecked": self.asset_count,
+                "moduleEditorialDefinitionIdsChecked": len(self.editorial_ids),
                 **{k: v for k, v in shared.items() if k not in {"errors", "inputSha256"}},
                 **{k: v for k, v in guides.items() if k not in {"errors", "inputSha256"}},
                 "errors": sorted(self.errors, key=lambda x: (x["file"], x["at"], x["code"])),
