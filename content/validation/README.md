@@ -86,3 +86,6 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 검증기 자체 출력의 `remoteCI=NOT_ASSESSED`는 이 로컬 파일 검사기가 GitHub 실행을 판정하지 않는다는 뜻이다. 원격 상태는 새 제출 HEAD의 Actions run/job/steps로 별도 기록한다. runner 미할당·steps 없음이면 원격 실제 검사는 **NOT_RUN**이며 로컬 통과를 원격 통과로 표시하지 않는다. 제출 시 관측은 PR 본문에 기록한다.
 
 원고·기존 편집 ID·main·선행 Draft를 보존한다. 전문가/권리/매핑 승인, 공개·배포·앱/API·운영 DB 연결, 학습 evidence 쓰기는 수행하지 않는다. UNKNOWN/HOLD·publishable=false 유지.
+
+
+[본문 선언·정의 누락 검사](LESSON_DEFINITION_COVERAGE_20261025.md) — 캡처된 본문 정의와 실제 소유 정의를 대조한다. C03 공유 실습의 별도 소유·점수와 기존 HOLD를 유지한다.

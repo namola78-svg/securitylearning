@@ -107,6 +107,9 @@ class Checker:
         self.technical_capture_holds = []
         self.technical_coverage_count = 0
         self.technical_requirement_pairs = 0
+        self.definition_coverage_count = 0
+        self.definition_requirements = 0
+        self.shared_definition_links = []
         self.schema = strict_json(VALIDATION / "editorial-integrity.schema.json")
         catalog_path = VALIDATION / "ontology-catalog.json"
         if hashlib.sha256(catalog_path.read_bytes()).hexdigest() != CATALOG_SHA256:
@@ -353,6 +356,87 @@ class Checker:
         self.require(historical.issubset(listed_local_ids), "TECHNICAL_SOURCE_HISTORY_MISSING", file, "/technicalSources",
                      ",".join(sorted(historical - listed_local_ids)))
 
+    def linked_shared_definitions(self, module, file):
+        """Resolve explicit shared links; they reference owners, never define them."""
+        links = module.get("linkedSharedExercises", [])
+        if not isinstance(links, list) or not all(isinstance(link, dict) for link in links):
+            self.error("SHARED_DEFINITION_LINK_INVALID", file, "/linkedSharedExercises")
+            return set()
+        ids = set()
+        for i, link in enumerate(links):
+            at = "/linkedSharedExercises/" + str(i)
+            eid = link.get("sourceEntityId")
+            valid = isinstance(eid, str) and bool(re.fullmatch(r"editorial:practice:[^:]+", eid))
+            self.require(valid and eid not in ids, "SHARED_DEFINITION_LINK_INVALID", file, at)
+            if not valid:
+                continue
+            before = len(self.errors)
+            self.source_ref(link, module, file.parent, file, at, "PracticalExercise")
+            target, practice = self.local(file.parent, link.get("file"), file, at)
+            owner_path, owner = self.local(file.parent, link.get("metadata"), file, at)
+            try:
+                locator = link.get("jsonPointer")
+                if not isinstance(locator, str) or not re.fullmatch(r"/exercises/(0|[1-9][0-9]*)", locator):
+                    raise ValueError("shared exercise pointer required")
+                exercise = pointer(practice, locator)
+                if not isinstance(owner, dict) or owner_path.name != "metadata.json":
+                    raise ValueError("shared metadata owner required")
+                declared, _ = self.local(owner_path.parent, owner.get("files", {}).get("PRACTICE"), file, at)
+                self.require(target is not None and target == declared
+                             and owner.get("format") == "securitylearning.editorial-shared-case-metadata"
+                             and practice.get("format") == "securitylearning.editorial-shared-case-practice"
+                             and owner.get("caseId") == practice.get("caseId")
+                             and exercise.get("sourceEntityId") == eid
+                             and exercise.get("id") == link.get("targetId")
+                             and link.get("includedInModuleExerciseCount") is False
+                             and link.get("includedInModulePoints") is False
+                             and link.get("countsAsSingleStandaloneSharedExercise") is True,
+                             "SHARED_DEFINITION_LINK_INVALID", file, at)
+            except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+                self.error("SHARED_DEFINITION_LINK_INVALID", file, at)
+            if len(self.errors) == before:
+                ids.add(eid)
+                self.shared_definition_links.append((eid, file, at))
+        return ids
+
+    def definition_coverage(self, module, practice, snapshot, owner, file):
+        """Compare only the selected lesson's declared definitions with owners."""
+        origins = {str(file.relative_to(self.root)),
+                   str((file.parent / module["files"]["practice"]).relative_to(self.root))}
+        if any(error["code"] == "SOURCE_ROLE_KIND_MISMATCH" and error["file"] in origins
+               for error in self.errors):
+            return  # Preserve the primary role failure; no coverage PASS is claimed.
+        lessons = [e for e in snapshot.get("entities", []) if e.get("id") == owner and e.get("kind") == "Lesson"]
+        if len(lessons) != 1:
+            return  # Existing lesson identity checks fail closed.
+        self.definition_coverage_count += 1
+        actual = {
+            "objectiveIds": {o["sourceEntityId"] for o in module["learningObjectives"]},
+            "contentBlockIds": {o["sourceEntityId"] for o in module.get("contentBlocks", [])},
+            "questionIds": {o["sourceEntityId"] for o in practice["questions"]},
+            "practiceIds": {o["sourceEntityId"] for o in practice["exercises"]},
+            "flashcardIds": {o.get("sourceEntityId") for o in module["assetReviewRecords"]
+                             if re.fullmatch(r"FC[0-9]+", o["id"])},
+        }
+        shared = self.linked_shared_definitions(module, file)
+        for field, role in (("objectiveIds", "objective"), ("contentBlockIds", "block"),
+                            ("questionIds", "question"), ("practiceIds", "practice"),
+                            ("flashcardIds", "flashcard")):
+            values = lessons[0].get(field)
+            valid = isinstance(values, list) and all(isinstance(eid, str) and
+                re.fullmatch(r"editorial:" + role + r":[^:]+", eid) for eid in values)
+            self.require(valid, "LESSON_DEFINITION_LIST_INVALID", file, "/integratedSource/" + field)
+            if not valid:
+                continue
+            expected = set(values)
+            self.require(len(expected) == len(values), "LESSON_DEFINITION_LIST_INVALID", file,
+                         "/integratedSource/" + field)
+            self.definition_requirements += len(expected)
+            owned = actual[field]
+            linked = shared if field == "practiceIds" else set()
+            self.require(expected == owned | linked and not owned.intersection(linked),
+                         "LESSON_DEFINITION_COVERAGE_MISMATCH", file, "/integratedSource/" + field)
+
     def ontology(self, m, file):
         binding = m["conceptBinding"]
         cid = binding["candidateId"]
@@ -444,6 +528,7 @@ class Checker:
         if isinstance(snapshot, dict):
             owner = self.lesson_identity(m, snapshot, file)
             self.technical_coverage(m, q, snapshot, owner, captured_technical_ids, file, practice_path)
+            self.definition_coverage(m, q, snapshot, owner, file)
             for key, source_key in {"libraryFileId": "libraryFileId", "versionId": "versionId",
                                     "libraryVersionId": "versionId", "modifiedAt": "modifiedAt",
                                     "libraryModifiedAt": "modifiedAt"}.items():
@@ -669,6 +754,9 @@ class Checker:
         shared = validate_shared_cases(self.root)
         self.errors.extend(shared["errors"])
         self.inputs.update(shared["inputSha256"])
+        shared_owned = set(shared["sharedEditorialDefinitionIds"])
+        for eid, file, at in self.shared_definition_links:
+            self.require(eid in shared_owned, "SHARED_DEFINITION_OWNER_MISSING", file, at)
         from learning_guide_integrity import validate_guides
         guides = validate_guides(self.root)
         self.errors.extend(guides["errors"])
@@ -683,6 +771,9 @@ class Checker:
                 "technicalSourceCaptureHolds": self.technical_capture_holds,
                 "technicalSourceCoverageModulesChecked": self.technical_coverage_count,
                 "technicalSourceRequirementPairsChecked": self.technical_requirement_pairs,
+                "definitionCoverageModulesChecked": self.definition_coverage_count,
+                "lessonDefinitionRequirementsChecked": self.definition_requirements,
+                "linkedSharedDefinitionsChecked": len(self.shared_definition_links),
                 **{k: v for k, v in shared.items() if k not in {"errors", "inputSha256"}},
                 **{k: v for k, v in guides.items() if k not in {"errors", "inputSha256"}},
                 "errors": sorted(self.errors, key=lambda x: (x["file"], x["at"], x["code"])),

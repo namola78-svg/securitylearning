@@ -179,3 +179,6 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 ## C01 현황 조사 사례 — draft-2
 
 [독자 사례·빈 조사표·5개 자율 확인과 해설](drafts/info-process-engineer/c01/investigation-case.ko.md) · [편집 연결/권리 메타데이터](drafts/info-process-engineer/c01/module.json#/investigationCase) · [검토 기록](C01_INVESTIGATION_CASE_REVIEW.md). 기존 원고·문항·실습·통계 실행 영수증을 보존한다. 가상 자료와 실제 확인을 구분하며 C01 근거 한계·M01/M27/M33 미승인·전문가/권리/공개 HOLD를 유지한다.
+
+
+[본문 선언·정의 누락 검사](validation/LESSON_DEFINITION_COVERAGE_20261025.md) — 캡처된 본문 정의와 실제 소유 정의를 대조한다. C03 공유 실습의 별도 소유·점수와 기존 HOLD를 유지한다.

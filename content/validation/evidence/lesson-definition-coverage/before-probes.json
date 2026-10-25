@@ -1,0 +1,416 @@
+[
+  {
+    "case": "card_removed",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 843,
+        "moduleEditorialDefinitions": 618,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "4ced016a078470f2ac6364807031caae9f7683cc85c850e76c45bb043bc91989",
+        "afterContentFingerprintSha256": "4ced016a078470f2ac6364807031caae9f7683cc85c850e76c45bb043bc91989",
+        "beforeValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "afterValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "all_cards_removed",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 838,
+        "moduleEditorialDefinitions": 613,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "306e2a3456b8394071a40f473b9332e44e9ae088efa0434667b0b94f791e04c8",
+        "afterContentFingerprintSha256": "306e2a3456b8394071a40f473b9332e44e9ae088efa0434667b0b94f791e04c8",
+        "beforeValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "afterValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "card_retagged",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 618,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "5793a72d2b835dc497b20bf8bcde63f23d2e1a573d331a85e2e414052579541c",
+        "afterContentFingerprintSha256": "5793a72d2b835dc497b20bf8bcde63f23d2e1a573d331a85e2e414052579541c",
+        "beforeValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "afterValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "block_removed",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 843,
+        "moduleEditorialDefinitions": 618,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "f67a0fbb70827d54a3729f16618abeaf5b8335384b9e3ed360a43ce5563a8b23",
+        "afterContentFingerprintSha256": "f67a0fbb70827d54a3729f16618abeaf5b8335384b9e3ed360a43ce5563a8b23",
+        "beforeValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "afterValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "question_removed",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 842,
+        "moduleEditorialDefinitions": 618,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "cbca3b4981595446e76c25bf24c8ec4b3ed0d30f6ac5bb595d6a94f9a3742c43",
+        "afterContentFingerprintSha256": "cbca3b4981595446e76c25bf24c8ec4b3ed0d30f6ac5bb595d6a94f9a3742c43",
+        "beforeValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "afterValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "exercise_removed",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 842,
+        "moduleEditorialDefinitions": 618,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "93029cfb607b85a1d5c1cf027f77ab69dc02ad8094b787a99ae0458ab34a5d9d",
+        "afterContentFingerprintSha256": "93029cfb607b85a1d5c1cf027f77ab69dc02ad8094b787a99ae0458ab34a5d9d",
+        "beforeValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "afterValidatorFingerprintSha256": "2fb48cfd5e8e86ae76ceac480e34cc338f77053fdf0c029c6938855f83f4e3e9",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  }
+]
