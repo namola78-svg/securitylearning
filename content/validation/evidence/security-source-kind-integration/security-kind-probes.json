@@ -1,0 +1,78 @@
+{
+  "format": "securitylearning.isolated-security-source-kind-probes",
+  "createdOn": "2026-10-25",
+  "timeZone": "Asia/Seoul",
+  "fixedBasePr": 83,
+  "baseHead": "06bc9164bcd6cc418e5e220404e65b8d092469c8",
+  "reusedCheckerPr": 82,
+  "reusedCheckerHead": "a8e7e68c7c7446b55c45fb7149e2406158b27cb0",
+  "probeCount": 4,
+  "temporaryInputsOnly": true,
+  "temporaryDirectoriesRemoved": true,
+  "draftInputFilesPreserved": 194,
+  "records": [
+    {
+      "candidateId": "C14",
+      "mode": "RETYPE_KIND_AND_REFRESH_HASHES",
+      "fullSchemaEngine": "PASS",
+      "fullSchemaDocuments": 67,
+      "combinedEditorialStatus": "FAIL",
+      "errorCodes": [
+        "SOURCE_ENTITY_KIND_MISMATCH",
+        "SOURCE_ROLE_KIND_MISMATCH"
+      ],
+      "hashMismatchErrors": 0,
+      "securityAnnotationReview": "FAIL",
+      "mutatedProductionFiles": false,
+      "newRuntimeExecutions": 0
+    },
+    {
+      "candidateId": "C14",
+      "mode": "RENAME_NAMESPACE_KIND_AND_REFRESH_HASHES",
+      "fullSchemaEngine": "PASS",
+      "fullSchemaDocuments": 67,
+      "combinedEditorialStatus": "FAIL",
+      "errorCodes": [
+        "SOURCE_ROLE_KIND_MISMATCH"
+      ],
+      "hashMismatchErrors": 0,
+      "securityAnnotationReview": "FAIL",
+      "mutatedProductionFiles": false,
+      "newRuntimeExecutions": 0
+    },
+    {
+      "candidateId": "C15",
+      "mode": "RETYPE_KIND_AND_REFRESH_HASHES",
+      "fullSchemaEngine": "PASS",
+      "fullSchemaDocuments": 67,
+      "combinedEditorialStatus": "FAIL",
+      "errorCodes": [
+        "SOURCE_ENTITY_KIND_MISMATCH",
+        "SOURCE_ROLE_KIND_MISMATCH"
+      ],
+      "hashMismatchErrors": 0,
+      "securityAnnotationReview": "FAIL",
+      "mutatedProductionFiles": false,
+      "newRuntimeExecutions": 0
+    },
+    {
+      "candidateId": "C15",
+      "mode": "RENAME_NAMESPACE_KIND_AND_REFRESH_HASHES",
+      "fullSchemaEngine": "PASS",
+      "fullSchemaDocuments": 67,
+      "combinedEditorialStatus": "FAIL",
+      "errorCodes": [
+        "SOURCE_ROLE_KIND_MISMATCH"
+      ],
+      "hashMismatchErrors": 0,
+      "securityAnnotationReview": "FAIL",
+      "mutatedProductionFiles": false,
+      "newRuntimeExecutions": 0
+    }
+  ],
+  "interpretation": "Formal structure PASS is distinct from editorial role validation; all coordinated type-confusion mutations rejected without stale hash errors.",
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "scope": "EDITORIAL_VALIDATION_ONLY_NOT_PUBLICATION_APPROVAL",
+  "gates": {
+    "editorial": {
+      "required": true,
+      "status": "PASS",
+      "modules": 17,
+      "moduleAssets": 843,
+      "sharedCases": 1,
+      "sharedAssets": 11,
+      "guides": 2,
+      "guideSourceRecords": 202,
+      "objectiveReviewHolds": 9
+    },
+    "fullSchema": {
+      "required": true,
+      "status": "PASS",
+      "fullSchemaEngine": "PASS",
+      "documents": 71
+    },
+    "objectiveReview": {
+      "required": true,
+      "status": "PASS",
+      "reviewEntries": 9,
+      "humanDecisionsRecorded": 0
+    },
+    "securityReview": {
+      "required": true,
+      "status": "PASS",
+      "selectedSourceRecords": 107,
+      "practiceEvidenceBindings": 4,
+      "uniqueHistoricalFunctionCalls": 38,
+      "humanDecisionsRecorded": 0,
+      "newRuntimeExecutions": 0
+    }
+  },
+  "remoteCI": "NOT_ASSESSED",
+  "productTests": "NOT_RUN",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

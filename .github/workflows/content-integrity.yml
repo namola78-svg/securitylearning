@@ -9,6 +9,8 @@ on:
       - 'scripts/shared_case_integrity.py'
       - 'scripts/editorial_review_handoff.py'
       - 'scripts/learning_guide_integrity.py'
+      - 'scripts/security_annotation_review.py'
+      - 'scripts/editorial_validation.py'
       - 'scripts/integration_contract_validation.py'
       - 'tests/test_content_integrity.py'
       - 'tests/test_content_schema_engine.py'
@@ -17,6 +19,8 @@ on:
       - 'tests/test_source_kind_integrity.py'
       - 'tests/test_learning_guide_integrity.py'
       - 'tests/test_shared_guide_integrity.py'
+      - 'tests/test_security_annotation_review.py'
+      - 'tests/test_editorial_validation.py'
       - '.github/workflows/content-integrity.yml'
 
 permissions:
@@ -40,6 +44,10 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_editorial_review_handoff.py' -v
       - name: Check pending review evidence and rendered handoff
         run: python3 scripts/editorial_review_handoff.py --check > editorial-review-handoff-result.json
+      - name: Security review and historical evidence regressions
+        run: python3 -m unittest discover -s tests -p 'test_security_annotation_review.py' -v
+      - name: Check security review ledger and historical evidence
+        run: python3 scripts/security_annotation_review.py --check > security-review-result.json
       - name: Preserve result even when content is invalid
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -48,6 +56,7 @@ jobs:
           path: |
             content-integrity-result.json
             editorial-review-handoff-result.json
+            security-review-result.json
           if-no-files-found: warn
 
   full-schema:
@@ -70,10 +79,14 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Full engine plus cross-file integrity
         run: python scripts/content_schema_validation.py > full-schema-result.json
+      - name: All required editorial gates
+        run: python scripts/editorial_validation.py > editorial-validation-result.json
       - name: Preserve full engine result
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: editorial-full-schema-${{ github.event.pull_request.head.sha }}
-          path: full-schema-result.json
+          path: |
+            full-schema-result.json
+            editorial-validation-result.json
           if-no-files-found: warn
