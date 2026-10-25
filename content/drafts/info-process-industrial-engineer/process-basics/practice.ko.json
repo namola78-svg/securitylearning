@@ -1,0 +1,205 @@
+{
+  "format": "securitylearning.programme-unscored-practice",
+  "formatRevision": 1,
+  "programmeId": "cred:info_process_industrial_engineer",
+  "questions": [
+    {
+      "id": "editorial:question:2ba68691-7be8-559e-a2b1-926455a6413d",
+      "code": "Q1",
+      "prompt": "같은 child_program.py를 P1과 P2로 두 번 실행했다. 관찰 대상 자식은 프로그램 파일 몇 개와 프로세스 몇 개인가? 부모 검증기도 세려면 어떻게 구분하는가?",
+      "modelAnswer": "대상 코드 파일은1개이고 자식 실행 인스턴스는2개다. 검증기 부모는 별도 프로세스이므로 이 실습의 부모·자식만 세면3개다. 시스템 전체 프로세스 수를 셌다는 뜻은 아니다.",
+      "explanation": "파일의 개수와 실행 인스턴스 수를 분리한다. PID는 이번 실행에서 실제 반환된 값을 사용한다.",
+      "answerCriteria": [
+        "코드 파일1개를 적는다.",
+        "대상 자식2개를 적는다.",
+        "부모를 포함한 범위와 시스템 전체를 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:d7f02d3e-fde9-567e-91d8-bbbfa9875d28"
+      ],
+      "conceptIds": [
+        "editorial:concept:17815796-f1a2-5972-a0e6-1046af90e227"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+        "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:f9222348-d051-5580-af1a-10614b6c74c7",
+      "code": "Q2",
+      "prompt": "READY와 WAITING은 둘 다 지금 CPU에서 실행하지 않는다는 점만 보면 비슷하다. 이 모형에서 다음 실행을 위해 각각 무엇이 필요한가?",
+      "modelAnswer": "READY는 실행 선택 dispatch를 기다린다. WAITING은 먼저 io_complete로 READY가 된 뒤 dispatch가 필요하다.",
+      "explanation": "입출력 조건을 기다리는 것과 실행 가능한 상태에서 선택을 기다리는 것을 구분한다.",
+      "answerCriteria": [
+        "READY의 실행 가능 조건을 적는다.",
+        "WAITING에는 입출력 완료가 필요함을 적는다.",
+        "완료와 실행 선택이 다른 사건임을 적는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27"
+      ],
+      "conceptIds": [
+        "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+        "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:7d7a0ce0-0c3d-55b5-b918-868ce8d25a36",
+      "code": "Q3",
+      "prompt": "T1의 사건 dispatch → start_io → io_complete → dispatch → finish를 따라 초기 상태까지6개 상태를 적어라. io_complete 직후를 RUNNING으로 적어도 되는가?",
+      "modelAnswer": "READY → RUNNING → WAITING → READY → RUNNING → TERMINATED다. 이 모형에서 io_complete 직후는 READY이며 다음 dispatch와 구분한다.",
+      "explanation": "모형에 선언한 전이만 적용한다. 실제 OS 상태를 측정한 목록으로 바꾸지 않는다.",
+      "answerCriteria": [
+        "초기 READY를 포함해6개 상태를 적는다.",
+        "입출력 완료 뒤 READY를 적는다.",
+        "선언 모형과 커널 관찰을 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27"
+      ],
+      "conceptIds": [
+        "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:ea201c02-e962-5e09-8ca9-bb56d03b9a9b",
+      "code": "Q4",
+      "prompt": "T2의 preempt 뒤 상태와 T1의 start_io 뒤 상태가 같은가? T3처럼 WAITING에서 dispatch를 바로 적용하면 어떻게 되는가?",
+      "modelAnswer": "preempt 뒤는 READY이고 start_io 뒤는 WAITING이다. T3는 전이가 없어 NO_TRANSITION으로 거부되고 WAITING이 유지된다.",
+      "explanation": "이 모형의 선점은 다시 선택될 준비 상태로 돌아가는 사건이다. 입출력 대기를 완료하지 않은 상태와 합치지 않는다.",
+      "answerCriteria": [
+        "선점 뒤 READY를 적는다.",
+        "입출력 시작 뒤 WAITING을 적는다.",
+        "T3 거부와 상태 불변을 적는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27"
+      ],
+      "conceptIds": [
+        "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+        "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+        "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+      "code": "Q5",
+      "prompt": "P2가 자신의 PID를 출력하고 종료 코드7을 반환했다. 프로세스 생성 자체가 실패했다는 뜻인가? P1의 종료0은 실제 장비 점검 완료를 뜻하는가?",
+      "modelAnswer": "P2는 만들어져 실행됐으며7은 이 실습이 의도해 넣은 종료 값이다. P1의0도 정한 실습 계약의 결과이고 실제 장비 점검 완료를 입증하지 않는다.",
+      "explanation": "생성·관찰·종료·현실 업무 판단은 다른 주장이다. 다른 프로그램의 코드7 의미를 이 계약에서 가져오지 않는다.",
+      "answerCriteria": [
+        "P2가 생성·실행됐음을 구분한다.",
+        "7이 이번 실습의 지정 값임을 적는다.",
+        "0과 실제 업무 완료를 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+        "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36"
+      ],
+      "conceptIds": [
+        "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+        "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+        "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+      "code": "Q6",
+      "prompt": "두 Popen.poll() 결과가 None이고 모형 T1/T2가 통과했다. 두 자식이 같은 순간 CPU에서 실행됐거나 실제 OS가 FIFO 스케줄링을 했다는 결론을 낼 수 있는가?",
+      "modelAnswer": "낼 수 없다. poll의 None은 그 확인 시점에 자식 종료가 확인되지 않았다는 정보다. 모형 전이 통과는 선언 규칙 대조이고 CPU 동시 실행·실제 상태 전이·스케줄러 정책 측정은 하지 않았다.",
+      "explanation": "학습용 상태 이름과 API 관찰을 분리한다. 이 결과는 공식 출제 매핑이나 학습자 성취 승인도 아니다.",
+      "answerCriteria": [
+        "poll과 CPU 실행 상태를 구분한다.",
+        "모형과 실제 스케줄러 관찰을 구분한다.",
+        "공식 매핑·성취 승인으로 확대하지 않는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+        "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36"
+      ],
+      "conceptIds": [
+        "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+        "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+        "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+        "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+        "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    }
+  ],
+  "exercise": {
+    "id": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+    "code": "EX1",
+    "titleKo": "두 자식 관찰과 세 상태 모형을 분리해 기록하기",
+    "prompt": "먼저 T1–T3의 상태·거부 지점을 예측하고 두 자식의 파일/PID/부모/종료 관찰을 별도 표에 기록한다. python verify_lab.py로 확인하되 실제 커널 상태·CPU 동시 실행을 보았다고 적지 않는다.",
+    "objectiveIds": [
+      "editorial:objective:d7f02d3e-fde9-567e-91d8-bbbfa9875d28",
+      "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27",
+      "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+      "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36"
+    ],
+    "conceptIds": [
+      "editorial:concept:17815796-f1a2-5972-a0e6-1046af90e227",
+      "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+      "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+      "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf"
+    ],
+    "scenarioEvidenceIds": [
+      "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+      "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+      "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+      "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+      "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16"
+    ],
+    "scored": false,
+    "automaticGrading": false,
+    "criteria": [
+      "프로그램 파일과 자식 인스턴스 수를 나눈다.",
+      "세 모형의 상태와 거부 지점을 예측한다.",
+      "동적 PID·부모 PID·종료 값을 기록한다.",
+      "모형/관찰/미검증 주장을 나눈다."
+    ]
+  },
+  "scoring": {
+    "scored": false,
+    "passThreshold": null,
+    "automaticGrading": false,
+    "learnerEvidenceWrites": 0
+  },
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

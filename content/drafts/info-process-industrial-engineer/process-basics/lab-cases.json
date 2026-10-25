@@ -1,0 +1,99 @@
+{
+  "format": "securitylearning.process-teaching-cases",
+  "version": 1,
+  "processCases": [
+    {
+      "id": "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+      "code": "P1",
+      "request": {
+        "label": "alpha",
+        "exitCode": 0
+      },
+      "expectedLabel": "alpha",
+      "expectedReturnCode": 0
+    },
+    {
+      "id": "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+      "code": "P2",
+      "request": {
+        "label": "beta",
+        "exitCode": 7
+      },
+      "expectedLabel": "beta",
+      "expectedReturnCode": 7
+    }
+  ],
+  "modelCases": [
+    {
+      "id": "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+      "code": "T1",
+      "initialState": "READY",
+      "events": [
+        "dispatch",
+        "start_io",
+        "io_complete",
+        "dispatch",
+        "finish"
+      ],
+      "expected": {
+        "accepted": true,
+        "states": [
+          "READY",
+          "RUNNING",
+          "WAITING",
+          "READY",
+          "RUNNING",
+          "TERMINATED"
+        ],
+        "rejectedEventIndex": null,
+        "error": null
+      }
+    },
+    {
+      "id": "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+      "code": "T2",
+      "initialState": "READY",
+      "events": [
+        "dispatch",
+        "preempt",
+        "dispatch",
+        "finish"
+      ],
+      "expected": {
+        "accepted": true,
+        "states": [
+          "READY",
+          "RUNNING",
+          "READY",
+          "RUNNING",
+          "TERMINATED"
+        ],
+        "rejectedEventIndex": null,
+        "error": null
+      }
+    },
+    {
+      "id": "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16",
+      "code": "T3",
+      "initialState": "WAITING",
+      "events": [
+        "dispatch"
+      ],
+      "expected": {
+        "accepted": false,
+        "states": [
+          "WAITING"
+        ],
+        "rejectedEventIndex": 0,
+        "error": "NO_TRANSITION"
+      }
+    }
+  ],
+  "kernelStateTraceObserved": false,
+  "schedulerPolicyMeasured": false,
+  "learnerEvidenceWrites": 0,
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
