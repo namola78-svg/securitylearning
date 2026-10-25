@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "basedOnHead": "6b812ebdbf06aae3fc9e3fce83417ef30d0893af",
+  "pythonVersion": "3.12.14",
+  "checks": [
+    {
+      "name": "review",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_four_package_review.py",
+        "-v"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "schema",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_four_package_schema_review.py",
+        "-v"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "source-chain",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_four_package_source_chain.py",
+        "-v"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "ontology",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_ontology_validation.py",
+        "-v"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "captured-source-result",
+      "exitCode": 0
+    },
+    {
+      "name": "raw-source-result",
+      "exitCode": 0
+    },
+    {
+      "name": "schema-result",
+      "exitCode": 0
+    }
+  ],
+  "reviewTests": 49,
+  "schemaTests": 8,
+  "sourceChainTests": 22,
+  "ontologyTests": 19,
+  "totalTests": 98,
+  "skipped": 0,
+  "schemaDocumentCount": 8,
+  "schemaMutationProbes": 24,
+  "handbookConcepts": 20,
+  "referencesResolved": 52,
+  "uniqueEvidenceEntities": 39,
+  "recoveredEntities": 11,
+  "rawHandbookValuesCompared": 235,
+  "catalogDefinitionsMatched": 17,
+  "subjectBindingsMatched": 17,
+  "fixedOriginalInputsUnchanged": 45,
+  "semanticCandidatesUnchanged": 29,
+  "semanticApprovals": 0,
+  "rightsStatus": "UNKNOWN",
+  "expertApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "workflowYaml": "PASS",
+  "documentLocalLinks": "PASS"
+}
