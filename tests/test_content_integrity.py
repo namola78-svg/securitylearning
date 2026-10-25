@@ -64,7 +64,7 @@ class ContentIntegrityTests(unittest.TestCase):
         result = validate_repository(self.root)
         self.assertEqual(result["errors"], [])
         self.assertEqual(result["modulesChecked"], 17)
-        self.assertEqual(result["assetRecordsChecked"], 843)
+        self.assertEqual(result["assetRecordsChecked"], 844)
         self.assertEqual(len(result["warnings"]), 9)
 
     def test_current_reference_is_a_valid_fallback_for_the_same_source_entity(self):
