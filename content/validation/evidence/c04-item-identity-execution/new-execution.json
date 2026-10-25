@@ -1,0 +1,3177 @@
+{
+  "format": "securitylearning.c04-item-identity-regression",
+  "formatRevision": 1,
+  "baseCommit": "64f909f440fe2659f18ad149f9bd56e058c648e5",
+  "startedAt": "2026-10-25T16:03:16.140528+09:00",
+  "completedAt": "2026-10-25T16:03:16.142835+09:00",
+  "pythonVersion": "3.12.14",
+  "status": "PASS",
+  "actualExecution": true,
+  "unittestCount": 15,
+  "skipped": 0,
+  "passedTestIds": [
+    "__main__.C04ItemIdentityTests.test_answer_1_same_value_different_item_and_survivor",
+    "__main__.C04ItemIdentityTests.test_answer_2_full_rejects_then_explicit_removal_allows_insert",
+    "__main__.C04ItemIdentityTests.test_answer_3_success_does_not_prove_selected_item_was_removed",
+    "__main__.C04ItemIdentityTests.test_answer_4_position_changes_while_explicit_tag_is_preserved",
+    "__main__.C04ItemIdentityTests.test_answer_5_length_is_insert_boundary_but_not_removal_index",
+    "__main__.C04ItemIdentityTests.test_answer_6_value_only_log_is_ambiguous_labelled_log_distinguishes",
+    "__main__.C04ItemIdentityTests.test_list_accepts_zero_last_and_end_insert_boundaries",
+    "__main__.C04ItemIdentityTests.test_list_rejects_negative_boolean_noninteger_and_out_of_range_indices",
+    "__main__.C04ItemIdentityTests.test_manuscript_covers_six_answers_and_retains_approval_limits",
+    "__main__.C04ItemIdentityTests.test_manuscript_has_fifteen_executed_rows",
+    "__main__.C04ItemIdentityTests.test_previous_state_drift_is_detected",
+    "__main__.C04ItemIdentityTests.test_separate_branch_starts_immediately_after_L2",
+    "__main__.C04ItemIdentityTests.test_tables_detect_queue_eviction_mutant",
+    "__main__.C04ItemIdentityTests.test_tables_detect_value_only_return_mutant",
+    "__main__.C04ItemIdentityTests.test_tables_detect_wrong_survivor_with_same_values_mutant"
+  ],
+  "failures": [],
+  "newManuscriptRowCount": 15,
+  "separateBranchCount": 1,
+  "additionalBoundaryRecordCount": 30,
+  "answerClaimTests": 6,
+  "records": [
+    {
+      "id": "S1",
+      "operation": "top",
+      "previousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "S2",
+      "operation": "pop",
+      "previousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "S3",
+      "operation": "push R19:L",
+      "previousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "S4",
+      "operation": "pop",
+      "previousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R19",
+        "value": "L"
+      },
+      "nextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R19",
+        "value": "L"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "Q1",
+      "operation": "front",
+      "previousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R17",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R17",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "Q2",
+      "operation": "enqueue R19:L",
+      "previousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "actualStatus": "FULL",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedStatus": "FULL",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "Q3",
+      "operation": "dequeue",
+      "previousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R17",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R17",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "Q4",
+      "operation": "enqueue R19:L",
+      "previousState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "Q5",
+      "operation": "dequeue",
+      "previousState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "L1",
+      "operation": "get(1)",
+      "previousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "L2",
+      "operation": "insert(0, R20:M)",
+      "previousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "L3",
+      "operation": "get(1)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R17",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R17",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "L4",
+      "operation": "removeAt(1)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R17",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R17",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "L5",
+      "operation": "get(1)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "L6",
+      "operation": "removeAt(3)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    }
+  ],
+  "branchRecords": [
+    {
+      "id": "B1",
+      "operation": "removeAt(2)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R18",
+        "value": "K"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    }
+  ],
+  "additionalBoundaryRecords": [
+    {
+      "id": "A5-insert",
+      "operation": "insert(3, R17:K)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "valid-get-0",
+      "operation": "get(0)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R20",
+        "value": "M"
+      },
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R20",
+        "value": "M"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "valid-get-2",
+      "operation": "get(2)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R19",
+        "value": "L"
+      },
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R19",
+        "value": "L"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "valid-removeAt-0",
+      "operation": "removeAt(0)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R20",
+        "value": "M"
+      },
+      "nextState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R20",
+        "value": "M"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "valid-removeAt-2",
+      "operation": "removeAt(2)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": {
+        "tag": "R19",
+        "value": "L"
+      },
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": {
+        "tag": "R19",
+        "value": "L"
+      },
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "valid-insert-0",
+      "operation": "insert(0, R17:K)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R17",
+          "value": "K"
+        },
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "valid-insert-3",
+      "operation": "insert(3, R17:K)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "OK",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "OK",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        },
+        {
+          "tag": "R17",
+          "value": "K"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-get-int--1",
+      "operation": "get(-1)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-get-bool-True",
+      "operation": "get(True)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-get-bool-False",
+      "operation": "get(False)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-get-float-1.0",
+      "operation": "get(1.0)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-get-str-'1'",
+      "operation": "get('1')",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-get-NoneType-None",
+      "operation": "get(None)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-get-int-4",
+      "operation": "get(4)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-get-int-3",
+      "operation": "get(3)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-removeAt-int--1",
+      "operation": "removeAt(-1)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-removeAt-bool-True",
+      "operation": "removeAt(True)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-removeAt-bool-False",
+      "operation": "removeAt(False)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-removeAt-float-1.0",
+      "operation": "removeAt(1.0)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-removeAt-str-'1'",
+      "operation": "removeAt('1')",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-removeAt-NoneType-None",
+      "operation": "removeAt(None)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-removeAt-int-4",
+      "operation": "removeAt(4)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-removeAt-int-3",
+      "operation": "removeAt(3)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-insert-int--1",
+      "operation": "insert(-1)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-insert-bool-True",
+      "operation": "insert(True)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-insert-bool-False",
+      "operation": "insert(False)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-insert-float-1.0",
+      "operation": "insert(1.0)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-insert-str-'1'",
+      "operation": "insert('1')",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-insert-NoneType-None",
+      "operation": "insert(None)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    },
+    {
+      "id": "boundary-insert-int-4",
+      "operation": "insert(4)",
+      "previousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "actualStatus": "INDEX_ERROR",
+      "actualReturnedItem": null,
+      "nextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedPreviousState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "expectedStatus": "INDEX_ERROR",
+      "expectedReturnedItem": null,
+      "expectedNextState": [
+        {
+          "tag": "R20",
+          "value": "M"
+        },
+        {
+          "tag": "R18",
+          "value": "K"
+        },
+        {
+          "tag": "R19",
+          "value": "L"
+        }
+      ],
+      "previousStateMatches": true,
+      "statusMatches": true,
+      "returnedItemMatches": true,
+      "nextStateMatches": true,
+      "passed": true
+    }
+  ],
+  "legacy37StepsIncluded": false,
+  "legacyFourNativeContrastsIncluded": false,
+  "filesSha256": {
+    "content/drafts/info-process-engineer/c04/item-identity-case.ko.md": "992c7ad0e352ea1fd83bc29ae808920ef7aa654e4747b0d6b81be5901734ef26",
+    "content/drafts/info-process-engineer/c04/structure_examples.py": "6472e0e8be117db59fb87ab13462c648f75edfa93d1168c3f569411dc9acfa45",
+    "tests/test_c04_item_identity_integrity.py": "a593d7bdc9b1233680351f37bd834626888ed80f7cc0513aafc5ebea090c08f5"
+  },
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Synthetic single-threaded teaching implementations only",
+    "Answer factual claims checked; pedagogy and unrestricted prose equivalence not certified",
+    "No product/browser/API/production DB execution, learner evidence or canonical writes",
+    "No performance, concurrency, durability, authenticity, rights or official mapping approval"
+  ]
+}
