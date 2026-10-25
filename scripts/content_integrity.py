@@ -413,8 +413,8 @@ class Checker:
         self.require(m["moduleId"] not in self.module_ids, "DUPLICATE_MODULE_ID", file)
         self.module_ids.add(m["moduleId"])
         self.protected(m, file)
-        for name, ref in m["files"].items():
-            self.local(base, ref, file, "/files/" + name)
+        file_targets = {name: self.local(base, ref, file, "/files/" + name)[0]
+                        for name, ref in m["files"].items()}
         practice_path, q = self.local(base, m["files"]["practice"], file)
         if not practice_path or not self.structure(q, "practice", practice_path):
             return
@@ -459,6 +459,20 @@ class Checker:
         self.asset_count += len(assets)
         self.unique(assets, "id", file, "/assetReviewRecords")
         asset_map = {a["id"]: a for a in assets}
+        # A valid local file and a valid source capture are separate checks:
+        # the reviewed asset must also point to its declared editorial role.
+        asset_targets = {"LESSON": (file_targets["lesson"], "learning_content")}
+        block_fragments = {}
+        for block in m.get("contentBlocks", []):
+            block_target = (self.local(base, block["file"], file, block["id"])[0]
+                            if block.get("file") else file_targets["lesson"])
+            asset_targets[block["id"]] = (block_target, "learning_content")
+            block_fragments[block["id"]] = (block.get("lessonAnchor") or block.get("fragment")
+                or unquote(urlsplit(block.get("file", "")).fragment))
+        for items, kind in ((q["questions"], "question"), (q["exercises"], "practical_exercise")):
+            for item in items:
+                asset_targets[item["id"]] = (practice_path, kind)
+                asset_targets[item["id"] + "-EXPLANATION"] = (file_targets["answers"], "explanation")
         self.require("LESSON" in asset_map, "LESSON_ASSET_REQUIRED", file)
         for block in m.get("contentBlocks", []):
             asset = asset_map.get(block["id"])
@@ -471,10 +485,24 @@ class Checker:
                              "CARD_SOURCE_ID_REQUIRED", file, a["id"])
                 if isinstance(a.get("sourceEntityId"), str):
                     self.define_editorial_id(a["sourceEntityId"], file, a["id"])
-            practice_asset = a["kind"] in {"question", "practical_exercise"} and a["file"] == m["files"]["practice"]
+            practice_asset = (a["id"] in asset_targets and asset_targets[a["id"]][1]
+                              in {"question", "practical_exercise"})
             if practice_asset:
                 self.require("jsonPointer" in a or "fragment" in a, "ASSET_POINTER_REQUIRED", file, a["id"])
             target, data = self.local(base, a["file"], file, a["id"], a.get("fragment"))
+            expected_target = asset_targets.get(a["id"])
+            if re.fullmatch(r"FC[0-9]+", a["id"]):
+                expected_target = (file_targets["lesson"], "learning_content")
+            if expected_target:
+                self.require(target is not None and target == expected_target[0]
+                             and a["kind"] == expected_target[1],
+                             "ASSET_ROLE_TARGET_MISMATCH", file, a["id"])
+            if a["id"] in block_fragments:
+                actual_fragment = a.get("fragment")
+                if actual_fragment is None:
+                    actual_fragment = unquote(urlsplit(a["file"]).fragment)
+                self.require((actual_fragment or "") == block_fragments[a["id"]],
+                             "CONTENT_BLOCK_ANCHOR_MISMATCH", file, a["id"])
             if target and ("jsonPointer" in a or (practice_asset and "fragment" in a)):
                 try:
                     value = pointer(data, a.get("jsonPointer", a.get("fragment")))
