@@ -1,0 +1,45 @@
+name: SW learning path integration
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'scripts/sw_learning_path.py'
+      - 'tests/test_sw_learning_path.py'
+      - '.github/workflows/sw-learning-path.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  sw-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout isolated candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # preserved repository pin
+        with:
+          persist-credentials: false
+      - name: Use existing CPython profile
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # preserved repository pin
+        with:
+          python-version: '3.12'
+      - name: Install existing hash-locked engine
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: Integration and preserved profile regressions
+        run: |
+          python -m unittest discover -s tests -p 'test_sw_learning_path.py' -v
+          python -m unittest discover -s tests -p 'test_sw_report_workbook.py' -v
+          python -m unittest discover -s tests -p 'test_sw_upload_metadata.py' -v
+          python -m unittest discover -s tests -p 'test_sw_object_authorization.py' -v
+          python -m unittest discover -s tests -p 'test_six_package_navigation.py' -v
+      - name: Read-only learning path audit
+        run: python scripts/sw_learning_path.py > sw-learning-path-result.json
+      - name: Preserve actual result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # preserved repository pin
+        with:
+          name: sw-learning-path-${{ github.event.pull_request.head.sha }}
+          path: sw-learning-path-result.json
+          if-no-files-found: warn

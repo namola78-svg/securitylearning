@@ -1,0 +1,980 @@
+{
+  "format": "securitylearning.sw-learning-path-inputs",
+  "formatRevision": 1,
+  "lineage": {
+    "format": "securitylearning.sw-learning-path-lineage",
+    "formatRevision": 1,
+    "commonHead": "2006a63a2619ac45f83af6939f87a984d869c620",
+    "commonBlobs": 1012,
+    "sources": [
+      {
+        "pr": 126,
+        "head": "f96de98b0b0a9d58f7ad41807ad890386089a5b6",
+        "addedFiles": [
+          {
+            "path": ".github/workflows/sw-report-workbook.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5f39ef7c97b0c41bb4f77b6d1510bb0e61e3ea06",
+            "size": 1810,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/5f39ef7c97b0c41bb4f77b6d1510bb0e61e3ea06"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/README.ko.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "41bdf35fb1e3233cd608f288d7f8e3c910f95074",
+            "size": 2868,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/41bdf35fb1e3233cd608f288d7f8e3c910f95074"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/local-checks.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "066550f51fb7b8226ddcc39e0899a59ea9125a4a",
+            "size": 670,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/066550f51fb7b8226ddcc39e0899a59ea9125a4a"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/preserved-navigation-validation.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3232abe21cc4f970fe25ea42d1b6ff8538f97ed3",
+            "size": 2523,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/3232abe21cc4f970fe25ea42d1b6ff8538f97ed3"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/preserved-navigation.log",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b96fb9db06f119f4b846208a8deebd0dd3c0b29e",
+            "size": 2163,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/b96fb9db06f119f4b846208a8deebd0dd3c0b29e"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/source-pins.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7b40dff7c48493e83029f0f70d5b0e1d7f0f5edb",
+            "size": 21113,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/7b40dff7c48493e83029f0f70d5b0e1d7f0f5edb"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/unittest.log",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f534deea1427042e04f6a61bea9fc60f7f115277",
+            "size": 2275,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/f534deea1427042e04f6a61bea9fc60f7f115277"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/validation.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "32236088c958148ee1ae6fb282117bd1495a3903",
+            "size": 1101,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/32236088c958148ee1ae6fb282117bd1495a3903"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/workbook.ko.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "65a781a85097555fa24ee36d64b7cfafee950c55",
+            "size": 8914,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/65a781a85097555fa24ee36d64b7cfafee950c55"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/worksheet.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "06f6cab8ea4b7675a7eceb47e10ffebc2619f137",
+            "size": 15239,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/06f6cab8ea4b7675a7eceb47e10ffebc2619f137"
+          },
+          {
+            "path": "content/drafts/sw-weakness/object-authorization/report-workbook/worksheet.schema.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f2a16864f2840c81695ada49d705de0b1ef477a2",
+            "size": 18984,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/f2a16864f2840c81695ada49d705de0b1ef477a2"
+          },
+          {
+            "path": "scripts/sw_report_workbook.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1a766dd83a961f6a2040ae2a0876c98f891abf02",
+            "size": 19862,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/1a766dd83a961f6a2040ae2a0876c98f891abf02"
+          },
+          {
+            "path": "tests/test_sw_report_workbook.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1a21bdd4d48055be70ebc5e53c86fba7e9477f03",
+            "size": 6159,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/1a21bdd4d48055be70ebc5e53c86fba7e9477f03"
+          }
+        ]
+      },
+      {
+        "pr": 128,
+        "head": "49647b4bc4be84bfb191983bd942d5b3ba967ce7",
+        "addedFiles": [
+          {
+            "path": ".github/workflows/sw-upload-metadata.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d3bc8025340234c20a6debdbdd50d58b452368a2",
+            "size": 1531,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/d3bc8025340234c20a6debdbdd50d58b452368a2"
+          },
+          {
+            "path": "content/bridges/handbook-v47/PACKAGES_V7.ko.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "876da111611bf6418dcb46ea00b27157a7d200d0",
+            "size": 3069,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/876da111611bf6418dcb46ea00b27157a7d200d0"
+          },
+          {
+            "path": "content/bridges/handbook-v47/package-extension-v7.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bb195ec97acbcd2f6cbc009b60c360fb07a7d44c",
+            "size": 48525,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/bb195ec97acbcd2f6cbc009b60c360fb07a7d44c"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/answers.ko.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5708a35bf618ad922ffe9c51945d6f34a1c058cb",
+            "size": 1237,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/5708a35bf618ad922ffe9c51945d6f34a1c058cb"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "93da545fefbfea8c9320676cb8cfafd010f4f4c5",
+            "size": 6654,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/93da545fefbfea8c9320676cb8cfafd010f4f4c5"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/flashcards.ko.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "67c2b16c3953a90dcb8ee541c9867df234fec0d2",
+            "size": 2438,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/67c2b16c3953a90dcb8ee541c9867df234fec0d2"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/lab-cases.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "603b419ace50d5ecec008df5e088dcf9e96f2741",
+            "size": 3320,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/603b419ace50d5ecec008df5e088dcf9e96f2741"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/lab.ko.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "060388cf501917131146db583fc6c2c9565102eb",
+            "size": 1445,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/060388cf501917131146db583fc6c2c9565102eb"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/learning-package.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "12a073da3062b7f73e9c19fd3c47f49ceef7359f",
+            "size": 61607,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/12a073da3062b7f73e9c19fd3c47f49ceef7359f"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/lesson.ko.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e1dcbfc44f57be5dfe3faf473bb7e8ac1ad31a25",
+            "size": 5540,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/e1dcbfc44f57be5dfe3faf473bb7e8ac1ad31a25"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/model.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "34592612b73a94fd9923248f25f641a92b4c8231",
+            "size": 697,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/34592612b73a94fd9923248f25f641a92b4c8231"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/ontology-candidates.ko.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b42af20a803f0694d306b5c23cd02ba8882be899",
+            "size": 1553,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/b42af20a803f0694d306b5c23cd02ba8882be899"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/package.schema.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7906b7862b8126695080c6e2e3dd7365f41c9aa8",
+            "size": 25867,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/7906b7862b8126695080c6e2e3dd7365f41c9aa8"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/practice.ko.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c4df4e4367639dc1b4fc4b720a863738c4770d22",
+            "size": 4786,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/c4df4e4367639dc1b4fc4b720a863738c4770d22"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/source-scope.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "baa35a6482633d6fc7e6c2af1c9de5c216969dfe",
+            "size": 19163,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/baa35a6482633d6fc7e6c2af1c9de5c216969dfe"
+          },
+          {
+            "path": "content/drafts/sw-weakness/upload-metadata/verify_lab.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8521a6e2954d37a7c82f4a57a84c9d91e567ea41",
+            "size": 3173,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/8521a6e2954d37a7c82f4a57a84c9d91e567ea41"
+          },
+          {
+            "path": "content/validation/evidence/sw-upload-metadata/README.ko.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6ade963531340e84e2d35b58d16089784664c251",
+            "size": 5008,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/6ade963531340e84e2d35b58d16089784664c251"
+          },
+          {
+            "path": "content/validation/evidence/sw-upload-metadata/local-checks.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d12c5148034fd59ae12bab143b2ad05af316e7f2",
+            "size": 630,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/d12c5148034fd59ae12bab143b2ad05af316e7f2"
+          },
+          {
+            "path": "content/validation/evidence/sw-upload-metadata/preserved-navigation-unittest.log",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f4e932d156a76428e7551df10bb8c983561ba98b",
+            "size": 2163,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/f4e932d156a76428e7551df10bb8c983561ba98b"
+          },
+          {
+            "path": "content/validation/evidence/sw-upload-metadata/preserved-navigation-validation.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3232abe21cc4f970fe25ea42d1b6ff8538f97ed3",
+            "size": 2523,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/3232abe21cc4f970fe25ea42d1b6ff8538f97ed3"
+          },
+          {
+            "path": "content/validation/evidence/sw-upload-metadata/preserved-ta07-unittest.log",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6f1154b090e22e8a0b0d8a2efc2db17447bf31e2",
+            "size": 2728,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/6f1154b090e22e8a0b0d8a2efc2db17447bf31e2"
+          },
+          {
+            "path": "content/validation/evidence/sw-upload-metadata/preserved-ta07-validation.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7668b91b888d750420402d4f85d3e328c6726ae5",
+            "size": 3599,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/7668b91b888d750420402d4f85d3e328c6726ae5"
+          },
+          {
+            "path": "content/validation/evidence/sw-upload-metadata/unittest.log",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "18f1491d78417f933f71920c0d913be6936a1207",
+            "size": 2871,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/18f1491d78417f933f71920c0d913be6936a1207"
+          },
+          {
+            "path": "content/validation/evidence/sw-upload-metadata/validation.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dae3233155180a4a55f74a45efb653a01ebbd263",
+            "size": 3548,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/dae3233155180a4a55f74a45efb653a01ebbd263"
+          },
+          {
+            "path": "scripts/sw_upload_metadata_review.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9125bc33957ac67d87f209a97d0af953106cd424",
+            "size": 14877,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/9125bc33957ac67d87f209a97d0af953106cd424"
+          },
+          {
+            "path": "tests/test_sw_upload_metadata.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "169c1dd0b3733db5fcdf207ba698a2f8e37b5cd8",
+            "size": 8719,
+            "url": "https://api.github.com/repos/namola78-svg/securitylearning/git/blobs/169c1dd0b3733db5fcdf207ba698a2f8e37b5cd8"
+          }
+        ]
+      }
+    ],
+    "modifiedParentFiles": 0,
+    "deletedParentFiles": 0,
+    "overlappingAddedPaths": 0,
+    "unionBlobs": 1051,
+    "originalRefsUpdated": false,
+    "publishable": false
+  },
+  "files": [
+    {
+      "path": ".github/workflows/six-package-navigation.yml",
+      "gitBlobSha": "5b38634f4c7a99762f8cd3d99658e439d7643da8",
+      "sha256": "d5f16103b9b6b863baa302c8c0a4ad943062c02a64ed803f98a6b9be16681b13"
+    },
+    {
+      "path": ".github/workflows/sw-object-authorization.yml",
+      "gitBlobSha": "94d03363095039398b7e6f5c66e48142e0e454ac",
+      "sha256": "0f4e83429b49fe7596b0dceae46804b708fb1c7ffe34680d009776e135bea575"
+    },
+    {
+      "path": ".github/workflows/sw-report-workbook.yml",
+      "gitBlobSha": "5f39ef7c97b0c41bb4f77b6d1510bb0e61e3ea06",
+      "sha256": "7d03f6cc7914ef7e2ece4cf488e377955761455fb4f556f2cbd4f9a80dcb39a5"
+    },
+    {
+      "path": ".github/workflows/sw-upload-metadata.yml",
+      "gitBlobSha": "d3bc8025340234c20a6debdbdd50d58b452368a2",
+      "sha256": "e1975708379f6b8e8847c989d0e8eb807ed67811fa3702b45f4bfb200e33e57b"
+    },
+    {
+      "path": "AGENTS.md",
+      "gitBlobSha": "bdb0f88874eb2630c223a03abdbb5df9c3072cfb",
+      "sha256": "edbf6544fb6a5d7b41f98a9e1612e6c14b65555e4893da6670c5e15e93df579f"
+    },
+    {
+      "path": "SEVEN_CREDENTIAL_ONTOLOGY.md",
+      "gitBlobSha": "829c4bdbc0468e11c099e0c40c0a56a9bc96f70a",
+      "sha256": "23f4ed0b095af1d757cc32898a9c016c09a8100b57094a820ffd715f0a3ca217"
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.json",
+      "gitBlobSha": "ae79a0d81a9e9d211fd17904e748575fc34726f1",
+      "sha256": "155f865652e8c8495512a06471385774036e5aff08b546b3400ca4bab0b584d6"
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.md",
+      "gitBlobSha": "d656db1384fdd744f4ff5743559b8761cfe70757",
+      "sha256": "ef9dd91a673a37c00c8286f95bcd3eb8034c71b4b97be76b5e715327671a9774"
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V6.json",
+      "gitBlobSha": "d4972f7a3e84abcdb502d1686946dc35567f4cff",
+      "sha256": "98cc1ce1bdd810247319e9ec83780fa646a8e5121863c819772546f968452c65"
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V6.md",
+      "gitBlobSha": "eba9bb27282e6bebdd4bfd9128286a02d4ead761",
+      "sha256": "cdfc27d7081b74a29b98c22cd6769b06e7807c06724c78c99505b1106cd86771"
+    },
+    {
+      "path": "content/SW_OBJECT_AUTHORIZATION_REVIEW_20261025.md",
+      "gitBlobSha": "4e3ec2f9b30e5fa774b8c2da94d0b45cfb20cdd8",
+      "sha256": "ca25247bae1b7aebf69b182739f7b468d709d7d480568fcf7bfcce572a0f64e9"
+    },
+    {
+      "path": "content/bridges/handbook-v47/PACKAGES_V5.ko.md",
+      "gitBlobSha": "bb495e3b2cea34a76e0401f806937f12782ced79",
+      "sha256": "5cbeae79b9ff1814a21c61f84f4980199608ac3196b0b6bdc089e17f8e94b423"
+    },
+    {
+      "path": "content/bridges/handbook-v47/PACKAGES_V6.ko.md",
+      "gitBlobSha": "0e7bbbf38964d80cd9b5edc1fd13600a23a68b53",
+      "sha256": "b45c78c6d7507fb9ad9100922b59bdd42d352f47cace407cbc17fd847db89e84"
+    },
+    {
+      "path": "content/bridges/handbook-v47/PACKAGES_V7.ko.md",
+      "gitBlobSha": "876da111611bf6418dcb46ea00b27157a7d200d0",
+      "sha256": "69641bda4ea747a2480a87fdb468603def2387af40a5b377c37de7101882f226"
+    },
+    {
+      "path": "content/bridges/handbook-v47/bridge.json",
+      "gitBlobSha": "716e42b8b2ecb8a9cddbf87220571c2bb2e89f9b",
+      "sha256": "3161def1c44a7c2c55a8f08855f670755b1a8211c5a130e829a3a5b95a5e6f59"
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/cppg.ko.md",
+      "gitBlobSha": "74417735bc4940d0ab6a97a912bef60ec211283c",
+      "sha256": "b5ef82f4ecef91dd3c463ed4e6809f74c5a1649758afd8e329e97913c4903e54"
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/information-engineer.ko.md",
+      "gitBlobSha": "056ca8a6df30d04178763d7f829db3e282183079",
+      "sha256": "aa905165d54398b0cd91b008baf3d937ef0cbd1c0cc17ac63c865433f09b9303"
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/information-industrial.ko.md",
+      "gitBlobSha": "7d6eb0ee31b7382fb9784fa09693ccd60b196e38",
+      "sha256": "956ca00751354f5a76e8981243036549196f788eed84ab661921461f2bf7a4ac"
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/isms-p.ko.md",
+      "gitBlobSha": "c28b4ef2e1dae90863ce4999718416445390a0ff",
+      "sha256": "1d5dea0fb4fe6938db2ca06b39830649fd621a625c178ea2eaac3870cec5ed49"
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/security-engineer.ko.md",
+      "gitBlobSha": "275b02252530a73d3588b1b621b8183546d44db1",
+      "sha256": "da457ace09933831cbe4d2c03dbf92ede9136dcf31f602be9a2341e55210bade"
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/security-industrial.ko.md",
+      "gitBlobSha": "b6e1c6aa9b33188f03cdd3599f8f798c2f2f6487",
+      "sha256": "aa3d42991a295f657095956f4bf6838e41e67986a77096182ae80be7b67c2aaf"
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/sw-weakness.ko.md",
+      "gitBlobSha": "657c741fc2d670e8387cb5b5f43c20e246e3f5ef",
+      "sha256": "db4e6d227bafe22861c5d3af7cd5c0ed1b491d6cbd1a47870dd9cff3952ebdd2"
+    },
+    {
+      "path": "content/bridges/handbook-v47/package-extension-v5.json",
+      "gitBlobSha": "c594ab7e8e85eddaba715976b3e836e72a665dbd",
+      "sha256": "ed7b5042ee1e8891c532b1135724e0f9bf7c1fb5c26486db61feac10a3e178a6"
+    },
+    {
+      "path": "content/bridges/handbook-v47/package-extension-v6.json",
+      "gitBlobSha": "24ea11bf7ff43b833f18ffb4bb6f94d51fb55cb8",
+      "sha256": "cae939db04540d4b359d6c4c631f0a0be6a28299e893f513a5b48d9914218966"
+    },
+    {
+      "path": "content/bridges/handbook-v47/package-extension-v7.json",
+      "gitBlobSha": "bb195ec97acbcd2f6cbc009b60c360fb07a7d44c",
+      "sha256": "974a3c1e552e63040bb96533f36d419ebf93a25d6457f8479ee9f45bad233b19"
+    },
+    {
+      "path": "content/bridges/handbook-v47/source-values.json",
+      "gitBlobSha": "150daa51683c74c2769bedc476815a78222b9ec8",
+      "sha256": "76fd8c5144e2307da315c0de510c1af2b10140d95425aa108a20f5e57fa7b421"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/answers.ko.md",
+      "gitBlobSha": "7ff04b811fbaa409856dfb5d3a77bc0f90779556",
+      "sha256": "820b11f3c10876c7960a12993814589daf0e91a8c62aa33882edc3cd2412a922"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "gitBlobSha": "bca3ab89c04f5b6de920cb43deff5b2163fd48b2",
+      "sha256": "c35693e31062e47dfdd2004d73e11d0759009c9417fadbe353a1411187ad8b34"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/lesson.ko.md",
+      "gitBlobSha": "c353c9f8a1d91883620ecb62c308a5435231751a",
+      "sha256": "cd97c793c74040b349a08a0448cd21c03359042e5dba76892c07327710bfca7a"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/package.schema.json",
+      "gitBlobSha": "f68aa0e1e638cf3411630192d24396f72cd79f2f",
+      "sha256": "78936e5c3ad26f75a60c5b5cb8631cdfbc1ecfc53eb0a6ef253becc82a19ebaa"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/practice.ko.json",
+      "gitBlobSha": "ffd5f4ff36b07768441ed0a14ca4d0f76d5ffeff",
+      "sha256": "8df3b1e04857fed3d20d84e83542ee1753962204d5a67a5294d8821b295a6a1e"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/answers.ko.md",
+      "gitBlobSha": "f8881549c9491ee94bfec57c1f18ed46046db976",
+      "sha256": "b9a7afe3bbc753aa03e796012b505f2b7237c429ca0adf51327a4360c5741b23"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/concept-connections.json",
+      "gitBlobSha": "0a08b3edc8f620e2de34fbd9e33ad7bbc9794661",
+      "sha256": "6b26c7c7da928a0f9a9a4facc787769fe5faf2dd26c0e5cb29ca315e66227401"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/execution.receipt.json",
+      "gitBlobSha": "b28f5421825f5452c814afbb8c5ba0608cb6232b",
+      "sha256": "08a5fca54f4e7e3ce58ab9793d6cf45595546db8e6c33252eb119f23054387bf"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/lab-cases.json",
+      "gitBlobSha": "ecbcfcdb4fc9956d5c840cfa2ac684f5538284c6",
+      "sha256": "c6689cb18140171cbb681bf2ac2e452233a93de387af0f4182971a3b2ecaca99"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/lab.sql",
+      "gitBlobSha": "a816dea78c6109540ff378c59f8e2df83c9a5fc3",
+      "sha256": "6824dc27038575ac66d01dd68d4790b27d9e44c340b7fb473ed91c449cf81f69"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+      "gitBlobSha": "c7c98e60859e4302d144e8001b2db5e87f27a3af",
+      "sha256": "e7aeb69ea0b8ddb01b16e89a13ceefb23e2faf9dfdb4a1237abf915629557177"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/lesson.ko.md",
+      "gitBlobSha": "0cb04c0bf7926d036397215e53619dc9bb5c09c1",
+      "sha256": "1906bf7881ad180901ff4bec4adcb81fdc492e204468b0988c00164d9ff7b38b"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/package.schema.json",
+      "gitBlobSha": "1ae46de9035a1381798813ddadd0e65b7fd16b4b",
+      "sha256": "9480f8fdfef8c8f189eb3e8201ccc4736511aab185989e58ec53a02b91680985"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/practice.ko.json",
+      "gitBlobSha": "2b2ab28b567b123e53d1ae980a39765fdafd21d2",
+      "sha256": "80b30caa0581b099ef1264cf147e72c431ed4205358c5ca5da4c9582d3e22e14"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/source-context.snapshot.json",
+      "gitBlobSha": "85671f8217b812b8a1ce4f29331fd1e7a7ab48e3",
+      "sha256": "58dd4949c5f1a84166935c5f26585c3245ee82dc151a968b06f24915c073959b"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/source-review.json",
+      "gitBlobSha": "7aa380ad97d702b02de1e836b7765284cd1ff61a",
+      "sha256": "5f31892817a986677eb637341f5fe3a505e0b463108f1f5347c7d178f4ca7e40"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/verify_lab.py",
+      "gitBlobSha": "b1b016ec35d035afaa23a9b29565e7a461ec9cf7",
+      "sha256": "a0cc43e3ae6e688b452b37d4e626ca084b0beeb4e4456f6113efa3e74cf1a662"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/answers.ko.md",
+      "gitBlobSha": "703b747981de6958fe5b4dd13f6e20a661e2ffef",
+      "sha256": "0b79496c594819cc30d9dddb0fa4987231591de1ad5f2e69e0a4c3b074d92e66"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "gitBlobSha": "9bea03a7610bfdeae81ef8e7daa9a1e9c67888c7",
+      "sha256": "741bb0268f9832f8d87cce625bfb8978e7cb58199563ae20153bf4e2b1d37c72"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/lesson.ko.md",
+      "gitBlobSha": "a1dc703e146eefd4c85f95750303744cecc59d23",
+      "sha256": "3445a1e971e7c978545eb3c944bfae07da755f8aefdc14881d795ba8f570f743"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/package.schema.json",
+      "gitBlobSha": "44ed14e4f9a1d08a652d16b3d7db734c04536d40",
+      "sha256": "c479240fea5b51507d95305d3c8f5359b755a3b87df4af7401678acf499f4772"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/practice.ko.json",
+      "gitBlobSha": "9d2df4f7f151d8d6eaffdc384d603858f1e481a2",
+      "sha256": "3d78ae81a9809d0a1b6c0db193a584773d2881bc2b4d4e6d1f265129c26dcee7"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/answers.ko.md",
+      "gitBlobSha": "726c172b822416d768a653d2c973c28cec4a24b1",
+      "sha256": "234e6fe1776116b06b70fd0eda076c425848c300fb98aefb33461b43337183d7"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "gitBlobSha": "681329256eb7e141fe3dde058b44948910004366",
+      "sha256": "11519b74a89c34701559ea1222a66fa79b1a362bc407c97eccfeda8cf557235e"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/lesson.ko.md",
+      "gitBlobSha": "9b9d3519c109609f11bb4a38322c5522f4208166",
+      "sha256": "5312966143a7e96ee320f54a2ddb61183f838f139f4cd33d1b22d76928982042"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/package.schema.json",
+      "gitBlobSha": "492de34510da377c740bf854a5d366cce8f13a5e",
+      "sha256": "f623821942ad3c936ec3ad00efe1e89bfa1cb60ded0fe7acfe2d25622d094a82"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json",
+      "gitBlobSha": "3d466e09724c1e47e3f7bbc40e39324e23e5d470",
+      "sha256": "9b8f861b49f42a1bfbc7ae6fc3cb7e22d624019d039119b51b900fba01c20da0"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/answers.ko.md",
+      "gitBlobSha": "960f3f571ca690ec94de1fd28dd25fb6961a371d",
+      "sha256": "34a5b2ca8f58c730ee8713b28b52f88541b2cce165712fb81f6802953ce1285c"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "gitBlobSha": "b529de059d464ee214a3e8969fd966d36f441b8a",
+      "sha256": "ed3a30fabe309abf31dce208379254293dd0837bc069d0ba5bf0a26744b1ff1f"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/lesson.ko.md",
+      "gitBlobSha": "4d4e615bdd60cb46e6f49bbdef81ff46e0d04e7f",
+      "sha256": "24ed5af41e73660d68dbbede4b2f930a3926f4173afe70565c024871591446af"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/package.schema.json",
+      "gitBlobSha": "2bc7d5ae9410189804f36bc69a59bbdbf33fda8f",
+      "sha256": "b0dfbff2f62a304f629ba82eb63215ae005c34d7c5265dea84a6e5a1b89d1ff0"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/practice.ko.json",
+      "gitBlobSha": "9189af9589bc8f67fff746d64d9390db8d5d8768",
+      "sha256": "a00e7f4fc1d54a4877e4d07087a7857da043bb1b1faf39d12e53f279e1ff4aae"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/answers.ko.md",
+      "gitBlobSha": "85025f7017e56632704fbde5bffd8e6ccbe88ba5",
+      "sha256": "f6cd99975ebd979e9e3745b34b89394893ea7b961cd86b6ddbd2d3a4eb172b88"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/execution.receipt.json",
+      "gitBlobSha": "59acc873ed1b1758d9ae0a2b157f4ca3ed00632a",
+      "sha256": "6bb2c714d5340113a738724d2f58acb88933ebb3f07706513ec6bc7739dac4c2"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/flashcards.ko.json",
+      "gitBlobSha": "4a82a4a0f95b71a4b05435581dc034c2ef77c743",
+      "sha256": "f6e28a2e36f984f4e950447e7520f2e7e56874a83c8ff862574e1ff10ceee26b"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/lab-cases.json",
+      "gitBlobSha": "5dde0233b24eea4bfbb608c32cd434b3aa77309b",
+      "sha256": "3dfae8c5e7c5c49569e427bf32aaa0f61fed3a9ef8af35b378d839cf015c0ca8"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/lab.ko.md",
+      "gitBlobSha": "ef676a046f0bbd195234097b3bfd32c3de574b8c",
+      "sha256": "dd269dde11b86129e44d389178dbb5277793c9dc055b1a52ddb7a59a784e2cde"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/learning-package.json",
+      "gitBlobSha": "5844794b7b5e81a2750a6d423a53ad060438aed1",
+      "sha256": "66ae22b815a5f1199e3aec133cfa8aba072b72e5293f6afc029775e686b41927"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/lesson.ko.md",
+      "gitBlobSha": "f3355bac0f180b432ce7870cd52a24137dfb24ec",
+      "sha256": "957ee240f66aa8fa959deffa1f9d8c2d0df1afcd9c5a36e5118fc454f65ccfd7"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/model.py",
+      "gitBlobSha": "48ca350c10531f4424bcb71de4b0e9437a9e8025",
+      "sha256": "eed37fb95a7a3e2f6735dda5cc25086be923edf00a70442a49ae2a28f516e272"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/ontology-candidates.ko.md",
+      "gitBlobSha": "00dccb447989e5976efa64aa863220fe4a90c39b",
+      "sha256": "3881e1da4f9be371dfc39b9eddd8186954283b012c3048b005557da90dd1af74"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/package.schema.json",
+      "gitBlobSha": "5d3fec10aa591e2921406e96f6b2472ad1e1cbae",
+      "sha256": "e0a722c5d0f6089fead461f0a683402f93cb191e44cd61943cfe504ba4ae35bd"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/practice.ko.json",
+      "gitBlobSha": "ecb2ee8a587882e93e2ad7acf1b930064f920d8c",
+      "sha256": "63af48d42a4482b2516f45f736fad8d85e47d27d079e5fbffc037979a6b97f6e"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/README.ko.md",
+      "gitBlobSha": "41bdf35fb1e3233cd608f288d7f8e3c910f95074",
+      "sha256": "7decf2c6a73019b376f9c6439225dcd1035b419e1b61a84d99b2578fa9637e0e"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/local-checks.json",
+      "gitBlobSha": "066550f51fb7b8226ddcc39e0899a59ea9125a4a",
+      "sha256": "9a691553967f0f2f35e9c3d017799db6ad077b037736ad74b4e808e98706cde6"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/preserved-navigation-validation.json",
+      "gitBlobSha": "3232abe21cc4f970fe25ea42d1b6ff8538f97ed3",
+      "sha256": "6ce5e0cca2692139648acad66bf4972aeb99bbc21993498d65e94ff8dfd9c925"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/preserved-navigation.log",
+      "gitBlobSha": "b96fb9db06f119f4b846208a8deebd0dd3c0b29e",
+      "sha256": "c51d9f36d749122b596db7be77f59d487500c9901af2487a311c12732cb9ecd9"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/source-pins.json",
+      "gitBlobSha": "7b40dff7c48493e83029f0f70d5b0e1d7f0f5edb",
+      "sha256": "5d999897ea078ef4b7ff8c698c406ffdeedb8885a1e49a2bc515932310c1bdad"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/unittest.log",
+      "gitBlobSha": "f534deea1427042e04f6a61bea9fc60f7f115277",
+      "sha256": "e931c65d667286c150b71bf2be8fc8f033138df81af33bf89e806bad0c978e7d"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/validation.json",
+      "gitBlobSha": "32236088c958148ee1ae6fb282117bd1495a3903",
+      "sha256": "3433c1ddbf4843a976a326840a83a47e06b19e42bc266058ac86cef4b22bda43"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/workbook.ko.md",
+      "gitBlobSha": "65a781a85097555fa24ee36d64b7cfafee950c55",
+      "sha256": "45f8a3510ec27af4a5418b41aa5c7bbbe1d879905d8d5b73a02e34b494bef395"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/worksheet.json",
+      "gitBlobSha": "06f6cab8ea4b7675a7eceb47e10ffebc2619f137",
+      "sha256": "1ba3c819a078651a296c4c87b64030170188457831028c5e8bea35d1dee40004"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/worksheet.schema.json",
+      "gitBlobSha": "f2a16864f2840c81695ada49d705de0b1ef477a2",
+      "sha256": "4aa772e4631f0dedbc3024384de5f14f82ddc0ca9dac254bd48238d9f0df9f9f"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/source-scope.json",
+      "gitBlobSha": "f5446675257308601a0654294fc8336a8c18b7e2",
+      "sha256": "36232bd8ecd83d6f9f944b9bae74cbcc9273be3aafc29632956029d2b5586c4a"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/verify_lab.py",
+      "gitBlobSha": "3d55646a0b6af915106a759be083c99725bcbf51",
+      "sha256": "5d0dbb17a9492167e6b60822ab227146aefbfb31172176417b78e267ba700cdf"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/answers.ko.md",
+      "gitBlobSha": "5708a35bf618ad922ffe9c51945d6f34a1c058cb",
+      "sha256": "0a450e5a0aae361706943f3d7586d1a4d4fad6e2bf1f56cc6cc642bc9bcc4961"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json",
+      "gitBlobSha": "93da545fefbfea8c9320676cb8cfafd010f4f4c5",
+      "sha256": "81218ac9e67e925175e1e27ec052e621cc3e2bda097b2ea5c0fc9868413a899d"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/flashcards.ko.json",
+      "gitBlobSha": "67c2b16c3953a90dcb8ee541c9867df234fec0d2",
+      "sha256": "16891f547e1f293ac4722203e62d64f3ee4223b7c7ed955871a2370c944d6b07"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/lab-cases.json",
+      "gitBlobSha": "603b419ace50d5ecec008df5e088dcf9e96f2741",
+      "sha256": "5c76c399492656fb869d324f8632cf4be696dab8876ea6f94f2b53ed08e0cdc1"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/lab.ko.md",
+      "gitBlobSha": "060388cf501917131146db583fc6c2c9565102eb",
+      "sha256": "50cd0cf3ccf6a2958e15b74e1e397359cd7d8664cd778c52d62a9dc536f01b27"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/learning-package.json",
+      "gitBlobSha": "12a073da3062b7f73e9c19fd3c47f49ceef7359f",
+      "sha256": "9ff8fdd32265769fc20f9e743fe0980306d47bd11d32ee110588bd0a3a5fee13"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/lesson.ko.md",
+      "gitBlobSha": "e1dcbfc44f57be5dfe3faf473bb7e8ac1ad31a25",
+      "sha256": "2e7afc2c4a4020a0a39a3ed5151f768a2288e4e8fbf2a7329e73e3b4aafb6abe"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/model.py",
+      "gitBlobSha": "34592612b73a94fd9923248f25f641a92b4c8231",
+      "sha256": "51b159a08df03dc90eb1f1181e46bcc01f23b5c15a9320f5ee50743d6ac1e000"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/ontology-candidates.ko.md",
+      "gitBlobSha": "b42af20a803f0694d306b5c23cd02ba8882be899",
+      "sha256": "f41af72f3ffc9b630ce7dbb2deee99256ef5ea9590e17cdf5785fb77800a3302"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/package.schema.json",
+      "gitBlobSha": "7906b7862b8126695080c6e2e3dd7365f41c9aa8",
+      "sha256": "a78e8541a0068cf1ec155f8495a98d63fac3081876bbd90dce0684a369955bc0"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/practice.ko.json",
+      "gitBlobSha": "c4df4e4367639dc1b4fc4b720a863738c4770d22",
+      "sha256": "16af341b840121f310ea09143682acdbd2aff1907d4fe05b0b9105aff4ca4103"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/source-scope.json",
+      "gitBlobSha": "baa35a6482633d6fc7e6c2af1c9de5c216969dfe",
+      "sha256": "8e52f126d06664a10449b574f9026a77dac302c0c52fae8d9b08d553ab0fc8fc"
+    },
+    {
+      "path": "content/drafts/sw-weakness/upload-metadata/verify_lab.py",
+      "gitBlobSha": "8521a6e2954d37a7c82f4a57a84c9d91e567ea41",
+      "sha256": "d9e97baacf4971c1eb40e048f50cd252d1bd91bdf92d51582aca8bad1563227b"
+    },
+    {
+      "path": "content/reviews/five-package-extension-20261025/HANDOFF_V5.ko.md",
+      "gitBlobSha": "fa91a94a143ca1f87e954acc114ea6cbb9138088",
+      "sha256": "9c2e5c6a46e3f6f4136c5a7e5e2ef97876a8df5a4de398ab28ec98ddfe432915"
+    },
+    {
+      "path": "content/reviews/four-package-ontology-20261025/handoff.ko.md",
+      "gitBlobSha": "0d2b46a0ffc8bf964c38f989d0909d4966a581d0",
+      "sha256": "50b0749079cfad1c373eb9392539906691da34221aacd8318a96000e4f45aced"
+    },
+    {
+      "path": "content/reviews/six-package-navigation-20261025/HANDOFF_V6.ko.md",
+      "gitBlobSha": "5959d139d6b3e350b20f1934543e28f34bd96d83",
+      "sha256": "7cd982adb3cd6d0978f1cb473878b5a4d750c4863c8319a57fa53da6c1556649"
+    },
+    {
+      "path": "content/reviews/six-package-navigation-20261025/README.ko.md",
+      "gitBlobSha": "42ab58d65baaac99ee96f49324c20c047c49aec8",
+      "sha256": "d97f04c67ef929d588a0adb35b1e40e831e299cfeaadd31458beeb22066fe534"
+    },
+    {
+      "path": "content/reviews/six-package-navigation-20261025/inputs.json",
+      "gitBlobSha": "4908215ed95b44ae4f382b5edefd1317cc06827f",
+      "sha256": "16772649e122b9a561465a243939eff0aa0cbb7057585fb73bd9162042536f43"
+    },
+    {
+      "path": "content/reviews/six-package-navigation-20261025/local-checks.json",
+      "gitBlobSha": "30e296e78ec2fa5562f6aa42386f70495ecf0729",
+      "sha256": "a7700589d77d00add8942972877c6db8a90f096a6e61bee625deec4ab52997c7"
+    },
+    {
+      "path": "content/reviews/six-package-navigation-20261025/unittest.log",
+      "gitBlobSha": "3568c1271cf6ad5cbcae967fda0af7f782cd1914",
+      "sha256": "b57a75eb3b0574ac0ac89d07230e660693e490a44d4d7eef167349e64e831868"
+    },
+    {
+      "path": "content/reviews/six-package-navigation-20261025/validation.json",
+      "gitBlobSha": "3232abe21cc4f970fe25ea42d1b6ff8538f97ed3",
+      "sha256": "6ce5e0cca2692139648acad66bf4972aeb99bbc21993498d65e94ff8dfd9c925"
+    },
+    {
+      "path": "content/validation/evidence/full-schema/dependency-wheels.json",
+      "gitBlobSha": "54366c97247e98350bf8e9c2acc22ef3118e11e6",
+      "sha256": "73a4cdf2d192b5a28715ae997e7a822e19d52027b0bdd4013d2c02096084a4d0"
+    },
+    {
+      "path": "content/validation/evidence/sw-object-authorization/README.md",
+      "gitBlobSha": "1eef54c17be6d50cdc51dd21537f8669c713f87e",
+      "sha256": "c20ddf7f1a939d06f16aea95245e613929edb7acefee2cfb1a4bea30a17afcc6"
+    },
+    {
+      "path": "content/validation/evidence/sw-object-authorization/local-checks.json",
+      "gitBlobSha": "c7a6cfcae437c7df67ca6a953fd8f37d5af18ce5",
+      "sha256": "fd6847afda2d7be855d6d5dcdfb649ba116839caf5909f74da6ce73973dd9b99"
+    },
+    {
+      "path": "content/validation/evidence/sw-object-authorization/unittest.log",
+      "gitBlobSha": "6bd845337dabdd28c6e9d94c31b7cfffd11d7415",
+      "sha256": "daf03339fea5419b7b75091eecc49e0863a621b27f3e7e95ed4a784b296926ad"
+    },
+    {
+      "path": "content/validation/evidence/sw-object-authorization/validation.json",
+      "gitBlobSha": "7668b91b888d750420402d4f85d3e328c6726ae5",
+      "sha256": "ec8bfaff2a05cef3824b3071563bb44e2852ca895ae86b1d3544e2acd17ca74e"
+    },
+    {
+      "path": "content/validation/evidence/sw-upload-metadata/README.ko.md",
+      "gitBlobSha": "6ade963531340e84e2d35b58d16089784664c251",
+      "sha256": "0aee1f849fa8ae022f6980d21d335fe8e80ec02f27904c13c5620c81f32e3ccb"
+    },
+    {
+      "path": "content/validation/evidence/sw-upload-metadata/local-checks.json",
+      "gitBlobSha": "d12c5148034fd59ae12bab143b2ad05af316e7f2",
+      "sha256": "fcabc9090afbaca3ce25c6ce987547fd227fe3b99f5bb5dbbb6f81b84eb6ed83"
+    },
+    {
+      "path": "content/validation/evidence/sw-upload-metadata/preserved-navigation-unittest.log",
+      "gitBlobSha": "f4e932d156a76428e7551df10bb8c983561ba98b",
+      "sha256": "8b97ff26dac77d8b26c96f4f4372362e696a43dfef2d8dce5a837a0c65f7cb89"
+    },
+    {
+      "path": "content/validation/evidence/sw-upload-metadata/preserved-navigation-validation.json",
+      "gitBlobSha": "3232abe21cc4f970fe25ea42d1b6ff8538f97ed3",
+      "sha256": "6ce5e0cca2692139648acad66bf4972aeb99bbc21993498d65e94ff8dfd9c925"
+    },
+    {
+      "path": "content/validation/evidence/sw-upload-metadata/preserved-ta07-unittest.log",
+      "gitBlobSha": "6f1154b090e22e8a0b0d8a2efc2db17447bf31e2",
+      "sha256": "4319f36bc21df35927dc65a83aa2ed0ad86bfd2604d439ac8ce81c62f8e57919"
+    },
+    {
+      "path": "content/validation/evidence/sw-upload-metadata/preserved-ta07-validation.json",
+      "gitBlobSha": "7668b91b888d750420402d4f85d3e328c6726ae5",
+      "sha256": "ec8bfaff2a05cef3824b3071563bb44e2852ca895ae86b1d3544e2acd17ca74e"
+    },
+    {
+      "path": "content/validation/evidence/sw-upload-metadata/unittest.log",
+      "gitBlobSha": "18f1491d78417f933f71920c0d913be6936a1207",
+      "sha256": "07c75c85a6003eda3007c70609110fa2b180e20734706ca319503a9609f85ddb"
+    },
+    {
+      "path": "content/validation/evidence/sw-upload-metadata/validation.json",
+      "gitBlobSha": "dae3233155180a4a55f74a45efb653a01ebbd263",
+      "sha256": "6fa2dd31f50e4b33919f2e037f5a30a723a0e181afb0aa038c12532da1f00728"
+    },
+    {
+      "path": "content/validation/schema-engine-linux-cp312.lock",
+      "gitBlobSha": "42ebfa18705f14d60db9b45f10bcfefb39b11305",
+      "sha256": "fa2f97f114c4a7d3d6d0bfb5a92813d404268d0c5d04538917155299a9318c59"
+    },
+    {
+      "path": "scripts/five_package_extension.py",
+      "gitBlobSha": "024f2e3376fd782f5df2c8eccbf4a3e9400366cf",
+      "sha256": "7a96c512cab3c8362bdfc43d2d6a1c125069162e94abaa3524d7e13a75017305"
+    },
+    {
+      "path": "scripts/five_package_schema_followup.py",
+      "gitBlobSha": "6b11156c3163d5bc56670e5f62e2195b6630fa46",
+      "sha256": "4b150cee0f4b116b636699a003d50aea78be0f68959ff4ecdbe50ede9bdd543a"
+    },
+    {
+      "path": "scripts/four_package_schema_review.py",
+      "gitBlobSha": "229f3774cf1d62282f0c37898b8a8c363da94795",
+      "sha256": "8ce11c640be22db8f062d03cc7f0c02460bb39cb35dbd4ef3c56ede2e325eb9a"
+    },
+    {
+      "path": "scripts/six_package_navigation.py",
+      "gitBlobSha": "a56e96de2b16315485c6965706a87ca723f8f218",
+      "sha256": "d2fb59f3096401c180c6e253734ce96d3c4175c8632574f7453a4e510b5a1312"
+    },
+    {
+      "path": "scripts/sw_object_authorization_review.py",
+      "gitBlobSha": "56c9617267d986ec6128a796a69277b197a439d6",
+      "sha256": "9896e91fb175ead799da04c0b43832bf599d5d0e72c9d2d1681517d4b7c77030"
+    },
+    {
+      "path": "scripts/sw_report_workbook.py",
+      "gitBlobSha": "1a766dd83a961f6a2040ae2a0876c98f891abf02",
+      "sha256": "818e407fb1b7ca67aac4ddae85cbe47a6ef3ae333c9d42889b26ea33786de113"
+    },
+    {
+      "path": "scripts/sw_upload_metadata_review.py",
+      "gitBlobSha": "9125bc33957ac67d87f209a97d0af953106cd424",
+      "sha256": "9fa2dac104d1e9d3420450e7c32b52921703a47f16dcf4755ef547e639d19020"
+    },
+    {
+      "path": "tests/test_six_package_navigation.py",
+      "gitBlobSha": "b536ffa32009222f71c162d3d75824f5a2e6f494",
+      "sha256": "c848c4dc34a57418bfd7e8a8e609c8a21c3473d30f1ab31196723f43efdedf01"
+    },
+    {
+      "path": "tests/test_sw_object_authorization.py",
+      "gitBlobSha": "1267c75804622a84d1b74a452370264b3ea51f18",
+      "sha256": "2dc9534b8a0bf93716fc5d7f920ac3f5d8ed83a5f3ae1fd1b8841d78d5bbe951"
+    },
+    {
+      "path": "tests/test_sw_report_workbook.py",
+      "gitBlobSha": "1a21bdd4d48055be70ebc5e53c86fba7e9477f03",
+      "sha256": "f2f52d8ba8d6cdc2e1a5a9a5879fe2e9a4a352d3ab0bd36bb5c078db74909c6d"
+    },
+    {
+      "path": "tests/test_sw_upload_metadata.py",
+      "gitBlobSha": "169c1dd0b3733db5fcdf207ba698a2f8e37b5cd8",
+      "sha256": "581344c11b6edecf9969aa13c3f91cff81750c4bbbbc98d271c99d4ef0f22872"
+    }
+  ],
+  "publishable": false
+}
