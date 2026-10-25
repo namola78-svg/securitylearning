@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Held three-reading editorial comparison profile, not runtime DTO",
+  "$defs": {
+    "review": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "securitylearning.three-reading-concept-review"
+        },
+        "version": {
+          "const": 1
+        },
+        "baseHead": {
+          "const": "f597607cddb3abc1a26780e09ae7664efb99e9d6"
+        },
+        "schemaStatus": {
+          "const": "PROPOSED_EDITORIAL_REVIEW_NOT_RUNTIME_DTO"
+        },
+        "programme": {
+          "const": {
+            "id": "cred:info_process_industrial_engineer",
+            "nameKo": "정보처리산업기사",
+            "type": "credential",
+            "bindingKind": "EDITORIAL_AUDIENCE_ONLY",
+            "officialCriterionVersion": null
+          }
+        },
+        "counts": {
+          "const": {
+            "sourceConcepts": 13,
+            "sourceObjectives": 1,
+            "reviewCandidates": 10,
+            "sharedCoreCandidates": 2,
+            "narrowerApplicationCandidates": 1,
+            "differentContextCandidates": 1,
+            "distinctionRequired": 5,
+            "crossCuttingEvidenceCandidates": 1,
+            "newCanonicalEntities": 0,
+            "newAuthoredQuestions": 0
+          }
+        },
+        "preservedJoinHolds": {
+          "const": {
+            "sourceUnitDifferences": 6,
+            "originalFixtureBytesAvailable": false,
+            "originalQueryByteIdentityVerified": false,
+            "displayQueryHashesMatchingOriginalDeclarations": 0,
+            "decision": "HOLD_NO_SOURCE_REPAIR_OR_OWNERSHIP_INFERENCE"
+          }
+        },
+        "officialMappings": {
+          "const": []
+        },
+        "canonicalWrites": {
+          "const": 0
+        },
+        "learnerEvidenceWrites": {
+          "const": 0
+        },
+        "reviewer": {
+          "const": null
+        },
+        "decision": {
+          "const": null
+        },
+        "expertApproval": {
+          "const": "HOLD"
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        },
+        "sourceRecords": {
+          "type": "array",
+          "minItems": 14,
+          "maxItems": 14,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^editorial:[a-z-]+:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "kind": {
+                "enum": [
+                  "concept",
+                  "objective"
+                ]
+              },
+              "sourcePath": {
+                "enum": [
+                  "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+                  "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/learning-supplement.json",
+                  "content/reused/handbook-v47/sql-join/source-values.json"
+                ]
+              },
+              "sourcePointer": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "sourceGitBlobSha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "valueSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "original": {
+                "type": "object"
+              },
+              "programmeId": {
+                "enum": [
+                  "cred:info_process_industrial_engineer",
+                  null
+                ]
+              },
+              "contextStatus": {
+                "const": "PRESERVED_SOURCE_CONTEXT_NOT_OFFICIAL_ASSIGNMENT"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "sourcePath",
+              "sourcePointer",
+              "sourceGitBlobSha",
+              "valueSha256",
+              "original",
+              "programmeId",
+              "contextStatus"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^editorial:comparison:[0-9a-f-]{36}$"
+              },
+              "code": {
+                "enum": [
+                  "R01",
+                  "R02",
+                  "R03",
+                  "R04",
+                  "R05",
+                  "R06",
+                  "R07",
+                  "R08",
+                  "R09",
+                  "R10"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^editorial:[a-z-]+:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "target": {
+                "type": "string",
+                "pattern": "^editorial:[a-z-]+:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "predicate": {
+                "const": "editorialComparisonCandidate"
+              },
+              "candidateKind": {
+                "enum": [
+                  "CROSS_CUTTING_EVIDENCE_CANDIDATE",
+                  "DIFFERENT_COURSE_CONTEXT",
+                  "DISTINCTION_REQUIRED",
+                  "NARROWER_APPLICATION_CANDIDATE",
+                  "SHARED_CORE_CANDIDATE"
+                ]
+              },
+              "titleKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rationaleKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "boundaryKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "readingEvidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "enum": [
+                        "content/INFO_PROCESS_INDUSTRIAL_READING_PATH_20261025_V2.md",
+                        "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+                        "content/drafts/info-process-industrial-engineer/tables-keys/lesson.ko.md",
+                        "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/learning-supplement.json",
+                        "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/lesson.ko.md",
+                        "content/reused/handbook-v47/sql-join/display-cases.json",
+                        "content/reused/handbook-v47/sql-join/reader.ko.md",
+                        "content/reused/handbook-v47/sql-join/reference-projection.json",
+                        "content/reused/handbook-v47/sql-join/source-values.json"
+                      ]
+                    },
+                    "fragment": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "fragment"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "state": {
+                "const": "PROPOSED"
+              },
+              "reviewer": {
+                "const": null
+              },
+              "decision": {
+                "const": null
+              },
+              "canonicalRelationId": {
+                "const": null
+              },
+              "semanticEquivalenceApproved": {
+                "const": false
+              },
+              "officialMappings": {
+                "const": []
+              },
+              "expertApproval": {
+                "const": "HOLD"
+              },
+              "rightsStatus": {
+                "const": "UNKNOWN"
+              },
+              "publicationDecision": {
+                "const": "HOLD"
+              },
+              "publishable": {
+                "const": false
+              },
+              "preservedReferenceEvidence": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "const": "content/reused/handbook-v47/sql-join/source-values.json"
+                  },
+                  "pointer": {
+                    "const": "/records/0/value/questions/3/conceptIds/0"
+                  },
+                  "value": {
+                    "type": "string",
+                    "pattern": "^editorial:[a-z-]+:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "questionId": {
+                    "type": "string",
+                    "pattern": "^editorial:[a-z-]+:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "decision": {
+                    "const": "HOLD_SCOPE_REVIEW_WITHOUT_SOURCE_REPAIR"
+                  }
+                },
+                "required": [
+                  "path",
+                  "pointer",
+                  "value",
+                  "questionId",
+                  "decision"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "code",
+              "source",
+              "target",
+              "predicate",
+              "candidateKind",
+              "titleKo",
+              "rationaleKo",
+              "boundaryKo",
+              "readingEvidence",
+              "state",
+              "reviewer",
+              "decision",
+              "canonicalRelationId",
+              "semanticEquivalenceApproved",
+              "officialMappings",
+              "expertApproval",
+              "rightsStatus",
+              "publicationDecision",
+              "publishable"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "baseHead",
+        "schemaStatus",
+        "programme",
+        "counts",
+        "preservedJoinHolds",
+        "officialMappings",
+        "canonicalWrites",
+        "learnerEvidenceWrites",
+        "reviewer",
+        "decision",
+        "expertApproval",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable",
+        "sourceRecords",
+        "candidates"
+      ],
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "securitylearning.three-reading-review-inputs"
+        },
+        "version": {
+          "const": 1
+        },
+        "baseHead": {
+          "const": "f597607cddb3abc1a26780e09ae7664efb99e9d6"
+        },
+        "baseTree": {
+          "const": "bc04ef2ec7033a873103d2050a68b78437b51f71"
+        },
+        "officialMappings": {
+          "const": []
+        },
+        "canonicalWrites": {
+          "const": 0
+        },
+        "learnerEvidenceWrites": {
+          "const": 0
+        },
+        "expertApproval": {
+          "const": "HOLD"
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        },
+        "files": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "enum": [
+                  "content/INFO_PROCESS_INDUSTRIAL_READING_PATH_20261025_V2.md",
+                  "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+                  "content/drafts/info-process-industrial-engineer/tables-keys/lesson.ko.md",
+                  "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/learning-supplement.json",
+                  "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/lesson.ko.md",
+                  "content/reused/handbook-v47/sql-join/display-cases.json",
+                  "content/reused/handbook-v47/sql-join/reader.ko.md",
+                  "content/reused/handbook-v47/sql-join/reference-projection.json",
+                  "content/reused/handbook-v47/sql-join/source-values.json"
+                ]
+              },
+              "gitBlobSha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "gitBlobSha",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "baseHead",
+        "baseTree",
+        "officialMappings",
+        "canonicalWrites",
+        "learnerEvidenceWrites",
+        "expertApproval",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

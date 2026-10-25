@@ -1,0 +1,45 @@
+name: Three reading concept boundaries
+
+on:
+  pull_request:
+    paths:
+      - 'content/reviews/industrial-three-reading-concepts-20261025/**'
+      - 'content/INFO_PROCESS_INDUSTRIAL_READING_PATH_20261025_V3.md'
+      - 'content/INFO_PROCESS_INDUSTRIAL_READING_PATH_20261025_V2.md'
+      - 'content/drafts/info-process-industrial-engineer/tables-keys/**'
+      - 'content/reused/handbook-v47/sql-join/**'
+      - 'content/validation/schema-engine-linux-cp312.lock'
+      - 'scripts/three_reading_concept_review.py'
+      - 'tests/test_three_reading_concept_review.py'
+      - '.github/workflows/three-reading-concepts.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  concept-boundaries:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Existing locked schema engine
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: Source and distinction boundary regressions
+        run: python -m unittest discover -s tests -p 'test_three_reading_concept_review.py' -v
+      - name: Source fidelity and held candidate structure
+        run: python scripts/three_reading_concept_review.py > three-reading-concepts-result.json
+      - name: Preserve current result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: three-reading-concepts-${{ github.event.pull_request.head.sha }}
+          path: three-reading-concepts-result.json
+          if-no-files-found: warn
