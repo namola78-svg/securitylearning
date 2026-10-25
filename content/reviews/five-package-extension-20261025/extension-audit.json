@@ -1,0 +1,331 @@
+{
+  "format": "securitylearning.five-package-extension-audit",
+  "formatRevision": 1,
+  "preservedFourPackageCounts": {
+    "entities": 152,
+    "relations": 465,
+    "semanticCandidates": 29
+  },
+  "newPackage": {
+    "packageId": "editorial:package:25ab841c-4ea3-54e6-82fa-faf15f46c0ef",
+    "programmeId": "cred:info_process_industrial_engineer",
+    "entityIds": [
+      "editorial:lesson:eb3cd65e-fa50-59ea-97da-7a118857d679",
+      "editorial:objective:49b9bbd4-4478-5215-a4f8-5e28a0d681c8",
+      "editorial:objective:f30996cf-618f-584a-a969-0efadf0e30ee",
+      "editorial:objective:bf67e8af-40c6-51c6-b2aa-4ea4ea6c5be9",
+      "editorial:objective:4e7980bf-f859-53fa-bd60-7c8f3873845a",
+      "editorial:objective:f2e61401-0338-516d-bc04-ceef52e46cd6",
+      "editorial:block:865121b4-7e12-51a3-8412-6a226f2ab31d",
+      "editorial:block:0653cdee-373c-52f0-b356-08aa37c2b9ed",
+      "editorial:block:21aa5bb6-d4e6-506d-ac0a-55f7744c6181",
+      "editorial:block:fd63197e-13d8-5741-9023-3a711dacae51",
+      "editorial:block:76bed649-6915-5fb6-9eb6-58ef6a57869e",
+      "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad",
+      "editorial:scenario-evidence:c6ec5ac4-31bd-5c88-bd17-83a917519cf8",
+      "editorial:scenario-evidence:31d8a7a5-5912-51c4-b4c0-1f5db20243dc",
+      "editorial:scenario-evidence:54b9dd8e-2f02-5167-9150-1700f5657ac8",
+      "editorial:question:fe75bdf5-0c39-5a5e-973a-d4f2d89d31ff",
+      "editorial:explanation:d976fa2a-2a8e-520b-8128-d1892d2a64f3",
+      "editorial:question:04c5e5f4-4af3-5908-913e-f3c2cb513cf8",
+      "editorial:explanation:40346570-4873-5b69-9bb1-bbe5c8ec415f",
+      "editorial:question:e9282df9-c327-5aa9-be4b-10e553ac332d",
+      "editorial:explanation:5586d453-35ca-59c2-8169-74aedb4555e1",
+      "editorial:question:11e48a6c-0b8c-5ee7-ba6d-2b9d3a5c74d5",
+      "editorial:explanation:e449f578-315f-5ad7-8895-b4ab4c8708bd",
+      "editorial:question:b21e1d96-9e7c-53d7-9a65-ca038867e23e",
+      "editorial:explanation:53b9dd7c-faf8-5ed2-8964-b0ef6875188a",
+      "editorial:question:78324850-c0ab-5e32-8225-7fa6598388a0",
+      "editorial:explanation:296f85bd-8eeb-54e7-909a-fc1cdd9757ae",
+      "editorial:question:e5187a04-0698-5fb1-8048-3b91504a423a",
+      "editorial:explanation:c64a52c2-4aae-593e-a78d-63342c75937b",
+      "editorial:question:51040eb1-ece8-5f31-a175-d290efacd27c",
+      "editorial:explanation:4e84e247-34cb-54db-b8dd-f261c95ae5e6",
+      "editorial:flashcard:4859d9b3-8e37-5396-8405-388363b4942f",
+      "editorial:flashcard:9e5c6c22-57b8-5950-a32b-35ebc321e84f",
+      "editorial:flashcard:3f2a3a0b-55ef-5e08-9c5e-3920abd21990",
+      "editorial:flashcard:73d723fa-03a5-5e81-b718-e503a706b07d",
+      "editorial:flashcard:11bb4ac1-1cd0-593a-a2e4-cc33f213774d",
+      "editorial:flashcard:823bba54-ffe3-5267-800e-bcfbfd273a78",
+      "editorial:practice:f31f60b5-4160-59fa-a247-9e1ccbf1cd5b",
+      "editorial:concept:f54886e0-8210-51f0-9b0d-ed1d894910a3",
+      "editorial:concept:e7f229f8-1a7c-55e8-aabb-74fb5489c681",
+      "editorial:concept:71ec356f-5861-57b7-a0f9-5f44b18dbdeb",
+      "editorial:concept:382279bb-9e33-515c-abc1-6aea5e7bc241",
+      "editorial:reference:81a1bbb5-9b07-56a5-846a-2fb9a1809763",
+      "editorial:reference:e6862909-4e37-564d-8429-81ad7125eb78"
+    ],
+    "predicateCounts": {
+      "citesPrimarySource": 2,
+      "contains": 43,
+      "hasExplanation": 8,
+      "targetsObjective": 28,
+      "usesConcept": 28,
+      "usesEvidence": 33
+    },
+    "conceptDefinitions": [
+      {
+        "id": "editorial:concept:f54886e0-8210-51f0-9b0d-ed1d894910a3",
+        "code": "C-TABLE",
+        "titleKo": "테이블과 한 행의 의미",
+        "definitionKo": "표의 한 행이 표현할 대상을 먼저 정하고 이름 있는 열로 그 속성을 구분하는 편집 학습 개념."
+      },
+      {
+        "id": "editorial:concept:e7f229f8-1a7c-55e8-aabb-74fb5489c681",
+        "code": "C-KEY",
+        "titleKo": "최소 식별자와 키의 선택",
+        "definitionKo": "허용되는 모든 상태의 유일성과 부분집합의 최소성을 구분하고 후보키 중 기본키를 선택하는 학습 개념."
+      },
+      {
+        "id": "editorial:concept:71ec356f-5861-57b7-a0f9-5f44b18dbdeb",
+        "code": "C-COMPOSITE",
+        "titleKo": "회차별 복합 식별",
+        "definitionKo": "한 장비의 여러 회차와 같은 회차의 여러 장비를 두 열 조합으로 구분하는 이 사례의 학습 관점."
+      },
+      {
+        "id": "editorial:concept:382279bb-9e33-515c-abc1-6aea5e7bc241",
+        "code": "C-REF",
+        "titleKo": "필수 값과 참조 제약",
+        "definitionKo": "값의 필수성·유일성·부모 키 존재를 서로 다른 제약의 책임으로 해석하는 학습 개념."
+      }
+    ],
+    "objectivePaths": [
+      {
+        "objectiveId": "editorial:objective:49b9bbd4-4478-5215-a4f8-5e28a0d681c8",
+        "block": [
+          "editorial:block:865121b4-7e12-51a3-8412-6a226f2ab31d"
+        ],
+        "question": [
+          "editorial:question:fe75bdf5-0c39-5a5e-973a-d4f2d89d31ff"
+        ],
+        "flashcard": [
+          "editorial:flashcard:4859d9b3-8e37-5396-8405-388363b4942f"
+        ],
+        "practice": [
+          "editorial:practice:f31f60b5-4160-59fa-a247-9e1ccbf1cd5b"
+        ]
+      },
+      {
+        "objectiveId": "editorial:objective:f30996cf-618f-584a-a969-0efadf0e30ee",
+        "block": [
+          "editorial:block:0653cdee-373c-52f0-b356-08aa37c2b9ed"
+        ],
+        "question": [
+          "editorial:question:04c5e5f4-4af3-5908-913e-f3c2cb513cf8",
+          "editorial:question:e5187a04-0698-5fb1-8048-3b91504a423a"
+        ],
+        "flashcard": [
+          "editorial:flashcard:9e5c6c22-57b8-5950-a32b-35ebc321e84f",
+          "editorial:flashcard:3f2a3a0b-55ef-5e08-9c5e-3920abd21990"
+        ],
+        "practice": [
+          "editorial:practice:f31f60b5-4160-59fa-a247-9e1ccbf1cd5b"
+        ]
+      },
+      {
+        "objectiveId": "editorial:objective:bf67e8af-40c6-51c6-b2aa-4ea4ea6c5be9",
+        "block": [
+          "editorial:block:21aa5bb6-d4e6-506d-ac0a-55f7744c6181"
+        ],
+        "question": [
+          "editorial:question:e9282df9-c327-5aa9-be4b-10e553ac332d",
+          "editorial:question:78324850-c0ab-5e32-8225-7fa6598388a0",
+          "editorial:question:e5187a04-0698-5fb1-8048-3b91504a423a"
+        ],
+        "flashcard": [
+          "editorial:flashcard:73d723fa-03a5-5e81-b718-e503a706b07d"
+        ],
+        "practice": [
+          "editorial:practice:f31f60b5-4160-59fa-a247-9e1ccbf1cd5b"
+        ]
+      },
+      {
+        "objectiveId": "editorial:objective:4e7980bf-f859-53fa-bd60-7c8f3873845a",
+        "block": [
+          "editorial:block:fd63197e-13d8-5741-9023-3a711dacae51"
+        ],
+        "question": [
+          "editorial:question:11e48a6c-0b8c-5ee7-ba6d-2b9d3a5c74d5",
+          "editorial:question:b21e1d96-9e7c-53d7-9a65-ca038867e23e",
+          "editorial:question:78324850-c0ab-5e32-8225-7fa6598388a0"
+        ],
+        "flashcard": [
+          "editorial:flashcard:11bb4ac1-1cd0-593a-a2e4-cc33f213774d"
+        ],
+        "practice": [
+          "editorial:practice:f31f60b5-4160-59fa-a247-9e1ccbf1cd5b"
+        ]
+      },
+      {
+        "objectiveId": "editorial:objective:f2e61401-0338-516d-bc04-ceef52e46cd6",
+        "block": [
+          "editorial:block:76bed649-6915-5fb6-9eb6-58ef6a57869e"
+        ],
+        "question": [
+          "editorial:question:b21e1d96-9e7c-53d7-9a65-ca038867e23e",
+          "editorial:question:78324850-c0ab-5e32-8225-7fa6598388a0",
+          "editorial:question:51040eb1-ece8-5f31-a175-d290efacd27c"
+        ],
+        "flashcard": [
+          "editorial:flashcard:823bba54-ffe3-5267-800e-bcfbfd273a78"
+        ],
+        "practice": [
+          "editorial:practice:f31f60b5-4160-59fa-a247-9e1ccbf1cd5b"
+        ]
+      }
+    ],
+    "contextReferences": [
+      {
+        "id": "editorial:reference:81a1bbb5-9b07-56a5-846a-2fb9a1809763",
+        "code": "REF-TABLE",
+        "titleKo": "SQLite CREATE TABLE",
+        "url": "https://www.sqlite.org/lang_createtable.html",
+        "version": "Unversioned live documentation, read 2026-10-25; not pinned engine documentation",
+        "locator": "§3.5 PRIMARY KEY / §3.6 UNIQUE / §3.8 NOT NULL",
+        "capturedOn": "2026-10-25",
+        "scopeUse": "SQL constraint behavior only. Original definitions/examples/questions are author-written; not exam criteria.",
+        "rawFileByteHashVerified": false
+      },
+      {
+        "id": "editorial:reference:e6862909-4e37-564d-8429-81ad7125eb78",
+        "code": "REF-FK",
+        "titleKo": "SQLite Foreign Key Support",
+        "url": "https://www.sqlite.org/foreignkeys.html",
+        "version": "Unversioned live documentation, read 2026-10-25; not pinned engine documentation",
+        "locator": "§1 referential constraints; §2 connection-level enabling",
+        "capturedOn": "2026-10-25",
+        "scopeUse": "Parent existence and explicit per-connection enforcement only; no production suitability approval.",
+        "rawFileByteHashVerified": false
+      }
+    ]
+  },
+  "newContextCandidates": [
+    {
+      "originalPointer": "/connections/0",
+      "original": {
+        "source": "editorial:concept:f54886e0-8210-51f0-9b0d-ed1d894910a3",
+        "target": "editorial:concept:10fc35b0-76f0-5eec-9d12-dd65c42abacd",
+        "targetSnapshotPointer": "/selectedValues/25/value",
+        "targetValueSha256": "3f7a78c1543ff9fbb9789ac52f30c9e2aa3876847f09cd58fa66ceebec0619dd",
+        "predicate": "relatedEditorialContext",
+        "candidateKind": "SHARED_CORE_CANDIDATE",
+        "rationaleKo": "테이블·행·열의 공통 기초. 전체 단원/개념의 정확한 동등성은 미승인.",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "officialMapping": false
+      },
+      "existingDefinitionKey": "handbook:editorial:concept:10fc35b0-76f0-5eec-9d12-dd65c42abacd",
+      "existingDefinitionPointer": "/contentOntologyDraft/concepts/23",
+      "reviewer": null,
+      "decision": null,
+      "semanticEquivalenceApproved": false,
+      "officialMappingApproved": false,
+      "state": "PROPOSED",
+      "publishable": false
+    },
+    {
+      "originalPointer": "/connections/1",
+      "original": {
+        "source": "editorial:concept:e7f229f8-1a7c-55e8-aabb-74fb5489c681",
+        "target": "editorial:concept:9881808e-b1fc-5d37-b470-5ec75fae7a52",
+        "targetSnapshotPointer": "/selectedValues/26/value",
+        "targetValueSha256": "81237fad663b06d20784e1c1f6daf96715ad6be78b6a5c960cc39d7db1b2abd2",
+        "predicate": "relatedEditorialContext",
+        "candidateKind": "NARROWER_APPLICATION_CANDIDATE",
+        "rationaleKo": "무결성 제약 중 최소 식별과 키 선택에 한정. 상하위 정식 관계 미승인.",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "officialMapping": false
+      },
+      "existingDefinitionKey": "handbook:editorial:concept:9881808e-b1fc-5d37-b470-5ec75fae7a52",
+      "existingDefinitionPointer": "/contentOntologyDraft/concepts/29",
+      "reviewer": null,
+      "decision": null,
+      "semanticEquivalenceApproved": false,
+      "officialMappingApproved": false,
+      "state": "PROPOSED",
+      "publishable": false
+    },
+    {
+      "originalPointer": "/connections/2",
+      "original": {
+        "source": "editorial:concept:71ec356f-5861-57b7-a0f9-5f44b18dbdeb",
+        "target": "editorial:concept:ddc62999-2699-5113-9f79-4b0a4f748aca",
+        "targetSnapshotPointer": "/selectedValues/24/value",
+        "targetValueSha256": "e4831f9fb4c57a489e7c8d0f5fc2ed125acb3a7dbdebaa2e15c943d7068551e5",
+        "predicate": "relatedEditorialContext",
+        "candidateKind": "DIFFERENT_COURSE_CONTEXT",
+        "rationaleKo": "업무 식별이라는 관점만 공유. 정규화 전체·공식 과정 범위·시험 동등성을 전용하지 않음.",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "officialMapping": false
+      },
+      "existingDefinitionKey": "handbook:editorial:concept:ddc62999-2699-5113-9f79-4b0a4f748aca",
+      "existingDefinitionPointer": "/contentOntologyDraft/concepts/11",
+      "reviewer": null,
+      "decision": null,
+      "semanticEquivalenceApproved": false,
+      "officialMappingApproved": false,
+      "state": "PROPOSED",
+      "publishable": false
+    },
+    {
+      "originalPointer": "/connections/3",
+      "original": {
+        "source": "editorial:concept:382279bb-9e33-515c-abc1-6aea5e7bc241",
+        "target": "editorial:concept:c9ebcfe4-a0c7-535d-af78-a170e0f7715b",
+        "targetSnapshotPointer": "/selectedValues/27/value",
+        "targetValueSha256": "ea33a9acb33bdff1812c6041c47cfc86b7429e964e1f2f1ac83ad5d20646860a",
+        "predicate": "relatedEditorialContext",
+        "candidateKind": "SHARED_CORE_CANDIDATE",
+        "rationaleKo": "참조 존재라는 공통 핵심. NOT NULL과 인가·의미 검증을 별도 유지.",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "officialMapping": false
+      },
+      "existingDefinitionKey": "handbook:editorial:concept:c9ebcfe4-a0c7-535d-af78-a170e0f7715b",
+      "existingDefinitionPointer": "/contentOntologyDraft/concepts/30",
+      "reviewer": null,
+      "decision": null,
+      "semanticEquivalenceApproved": false,
+      "officialMappingApproved": false,
+      "state": "PROPOSED",
+      "publishable": false
+    }
+  ],
+  "preservedDistinctions": [
+    {
+      "targetCode": "C10",
+      "decision": "NOT_IDENTITY",
+      "rationaleKo": "수학적 관계의 튜플 집합과 SQL 테이블/키 입문을 구분한다."
+    },
+    {
+      "targetCode": "C11",
+      "decision": "NOT_OFFICIAL_EQUIVALENCE",
+      "rationaleKo": "한 행의 업무 의미는 공통 관점이나 정규화·설계 활동 전체와 동등하지 않다."
+    },
+    {
+      "targetCode": "TD06",
+      "decision": "DIFFERENT_NULLABILITY_ASSUMPTIONS",
+      "rationaleKo": "TD06은 nullable FK/UNIQUE NULL 비교. 신규 식별 열은 모두 NOT NULL이다."
+    }
+  ],
+  "totals": {
+    "packages": 5,
+    "entities": 196,
+    "internalRelations": 607,
+    "packageConcepts": 16,
+    "preservedSemanticCandidates": 29,
+    "newContextCandidates": 4,
+    "semanticIdentityApprovals": 0
+  },
+  "officialMappings": [],
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "reviewer": null,
+  "decision": null,
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

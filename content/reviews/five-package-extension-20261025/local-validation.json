@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "sourceHeads": {
+    "review116": "afa02a548ebee6d64a773979d2fe3d50bec6061b",
+    "package117": "0d28a9d4dfdc30f32fccedfe0ef538c962eb6556"
+  },
+  "checks": [
+    {
+      "file": "extension-check.json",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "preserved-four-check.json",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "preserved-bridge-check.json",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "new-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "preserved-four-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "preserved-bridge-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "preserved-ontology-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "combined-gates.json",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "rerun-tables-package.json",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "rerun-isms-package.json",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "file": "rerun-cppg-package.json",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "file": "rerun-log-package.json",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "file": "rerun-file-package.json",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "regressions": {
+    "new": 18,
+    "preserved-four": 47,
+    "preserved-bridge": 22,
+    "preserved-ontology": 19
+  },
+  "localLinksChecked": 21,
+  "workflowYaml": "PASS_PYYAML_BASELOADER",
+  "fullSchemaDocuments": 71,
+  "requiredGates": {
+    "editorial": "PASS",
+    "fullSchema": "PASS",
+    "objectiveReview": "PASS",
+    "securityReview": "PASS",
+    "inputStability": "PASS"
+  },
+  "inputStability": {
+    "required": true,
+    "status": "PASS",
+    "errorCodes": [],
+    "contentFiles": 290,
+    "validatorFiles": 14,
+    "observedFiles": 214,
+    "beforeContentFingerprintSha256": "c224cd31c398ea36eac098012e0aab838f27839976e5c0efaaf8c6b954b1adc8",
+    "afterContentFingerprintSha256": "c224cd31c398ea36eac098012e0aab838f27839976e5c0efaaf8c6b954b1adc8",
+    "beforeValidatorFingerprintSha256": "8b69673d6644a13ef6ca3ad35ff2fb37c2b92bc857b0d920460e4c0219491f9a",
+    "afterValidatorFingerprintSha256": "8b69673d6644a13ef6ca3ad35ff2fb37c2b92bc857b0d920460e4c0219491f9a",
+    "changedInputs": [],
+    "changedValidators": [],
+    "uncoveredInputs": [],
+    "observedHashMismatches": [],
+    "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+  },
+  "newTeachingExecutionsInReadOnlyExtension": 0,
+  "separateTableQaRerunMemoryCases": 8,
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "remoteCI": "NOT_ASSESSED",
+  "productBrowserRdfShaclTests": "NOT_RUN"
+}

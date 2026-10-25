@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "scope": "PROPOSED_AUTHORING_PACKAGE_ONLY_NOT_OFFICIAL_MAPPING_OR_RUNTIME",
+  "schemaEngine": "Draft202012Validator",
+  "dependencies": {
+    "attrs": "26.1.0",
+    "jsonschema": "4.25.1",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "typing_extensions": "4.16.0"
+  },
+  "schemaDocuments": [
+    {
+      "file": "learning-package.json",
+      "kind": "package",
+      "status": "PASS"
+    },
+    {
+      "file": "practice.ko.json",
+      "kind": "practice",
+      "status": "PASS"
+    },
+    {
+      "file": "SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V3.json",
+      "kind": "programmeStatus",
+      "status": "PASS"
+    }
+  ],
+  "entities": 38,
+  "relations": 117,
+  "rightsRecords": 38,
+  "questions": 6,
+  "answerCriteria": 18,
+  "cards": 4,
+  "exercises": 1,
+  "objectives": 4,
+  "editorialConcepts": 3,
+  "authoringPackages": 3,
+  "crossPackageUniqueEntityIds": 114,
+  "programmeRows": 7,
+  "programmeTypes": {
+    "credential": 6,
+    "program": 1
+  },
+  "preservedCandidateModules": 17,
+  "timestampFixturesChecked": 5,
+  "clockIntervalsChecked": 2,
+  "uncertaintyOverlapVerified": true,
+  "localLinksChecked": 15,
+  "inputSha256": {
+    "SEVEN_CREDENTIAL_ONTOLOGY.md": "23f4ed0b095af1d757cc32898a9c016c09a8100b57094a820ffd715f0a3ca217",
+    "content/SECURITY_LOG_EVIDENCE_REVIEW_20261025.md": "227531229d0fef8809d20c4f14fde07a02bc4305fccc779980d7baa0f6ec8664",
+    "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V3.json": "9b52ab6d5d0ae78675a9a17a81fb75cc099f29a5bec5848482115e74b40a7880",
+    "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V3.md": "7bdfe06e8366aea26740568673750a838201224e941a552b98675921c23a6930",
+    "content/drafts/cppg/purpose-retention/learning-package.json": "c35693e31062e47dfdd2004d73e11d0759009c9417fadbe353a1411187ad8b34",
+    "content/drafts/info-process-engineer/c01/module.json": "1e9022d064b9a1622120bf7b59b331981246c02a321aa68a0bce6a92f9822fd4",
+    "content/drafts/info-process-engineer/c02/module.json": "4e2db75c84416dfd73f157fb8ddea02c7fdf188be1d0bffbbc0b6a09905a1877",
+    "content/drafts/info-process-engineer/c03/module.json": "747a3e4dc4db6c2bc88a3fa478e640c1d933e367d38d63f1a37f9d76d3fbefb2",
+    "content/drafts/info-process-engineer/c04/module.json": "94e84b8acf87b1e42514a600ed86d2ec25cbbde6442225dc73bfa2472e52f24f",
+    "content/drafts/info-process-engineer/c05/module.json": "0b3a0c8f7400698ad1320902896177a1df8a8fdd3a644bc0e82faa7e9b497f01",
+    "content/drafts/info-process-engineer/c06/module.json": "eceb62abf641fce71b2619a9abf68e33bd4077ec0bcdfe4c452f1700c210b604",
+    "content/drafts/info-process-engineer/c07/module.json": "ec06ad017a451838f998e9b6b0433a872ea19e3f473d79dc62eab4d8265424ee",
+    "content/drafts/info-process-engineer/c08/module.json": "b477f075aafd04cefefeb98aafc7561faf01d686ce0067aa0695bf23ec4fbcbe",
+    "content/drafts/info-process-engineer/c09-a/module.json": "20e8578105121ec6a3e39a3626ef2653642183f012fe566354a08ac686af9acd",
+    "content/drafts/info-process-engineer/c09-b/module.json": "f666bf3449b70fa761f131a23ec0e24f4eaf8bb85ec40b3c84880fcdffe04a53",
+    "content/drafts/info-process-engineer/c10/module.json": "ef9917f832a78ee431033e8085dbe4732c0fbe6489ff88225486aef8054c0664",
+    "content/drafts/info-process-engineer/c11/module.json": "95d38b60c6f5814ab4b7692e6a05ff58ee85247afcd3ca719e1419cdc5b6d722",
+    "content/drafts/info-process-engineer/c12/module.json": "28a2b421cfbb56f0e6b120f53768e2a457f7bf42279e36658e4fa881a2a4d028",
+    "content/drafts/info-process-engineer/c13/module.json": "5e7441b125592cbbdff9e01dc9939a67b733f4a3f1eb07b9b1700060eaf0518a",
+    "content/drafts/info-process-engineer/c14/module.json": "d752d9a080a58e5b60ea2f23528c74fcdf2d4709a910ab20246bf66646fa16c8",
+    "content/drafts/info-process-engineer/c15/module.json": "8bd5471b05ebb197a3ad0f9309587e231240dd92cd4c63d10f05334bd7cab25a",
+    "content/drafts/info-process-engineer/c16/module.json": "592212c5eaa26268ab12e847cc4f699dd8e9ca5fc7a668d09cc7f20d47c28a1d",
+    "content/drafts/info-sec-engineer/log-evidence/answers.ko.md": "0b79496c594819cc30d9dddb0fa4987231591de1ad5f2e69e0a4c3b074d92e66",
+    "content/drafts/info-sec-engineer/log-evidence/learning-package.json": "741bb0268f9832f8d87cce625bfb8978e7cb58199563ae20153bf4e2b1d37c72",
+    "content/drafts/info-sec-engineer/log-evidence/lesson.ko.md": "3445a1e971e7c978545eb3c944bfae07da755f8aefdc14881d795ba8f570f743",
+    "content/drafts/info-sec-engineer/log-evidence/package.schema.json": "c479240fea5b51507d95305d3c8f5359b755a3b87df4af7401678acf499f4772",
+    "content/drafts/info-sec-engineer/log-evidence/practice.ko.json": "3d78ae81a9809d0a1b6c0db193a584773d2881bc2b4d4e6d1f265129c26dcee7",
+    "content/drafts/isms-p-auditor/control-evidence/learning-package.json": "ed3a30fabe309abf31dce208379254293dd0837bc069d0ba5bf0a26744b1ff1f",
+    "web/lib/data.ts": "e5b8885b5c478fd44f6ffd797781eb4729a08aa45f259d7adbba824921cb856c"
+  },
+  "changedInputs": [],
+  "semanticExpertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "officialMappingApproval": "HOLD",
+  "newRuntimeExecutions": 0,
+  "publishable": false
+}

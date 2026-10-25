@@ -1,0 +1,609 @@
+{
+  "status": "PASS",
+  "pythonVersion": "3.12.14",
+  "sqliteVersion": "3.53.1",
+  "scope": "EIGHT_INDEPENDENT_SQLITE_MEMORY_INSERTS_AND_FULL_ROW_STATE_CHECKS",
+  "cases": [
+    {
+      "code": "K1",
+      "expectedAccepted": false,
+      "observedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_PRIMARYKEY",
+      "observedErrorName": "SQLITE_CONSTRAINT_PRIMARYKEY",
+      "foreignKeysEnabled": true,
+      "before": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "after": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "stateMatchesExpected": true,
+      "passed": true
+    },
+    {
+      "code": "K2",
+      "expectedAccepted": false,
+      "observedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_UNIQUE",
+      "observedErrorName": "SQLITE_CONSTRAINT_UNIQUE",
+      "foreignKeysEnabled": true,
+      "before": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "after": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "stateMatchesExpected": true,
+      "passed": true
+    },
+    {
+      "code": "K3",
+      "expectedAccepted": false,
+      "observedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_NOTNULL",
+      "observedErrorName": "SQLITE_CONSTRAINT_NOTNULL",
+      "foreignKeysEnabled": true,
+      "before": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "after": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "stateMatchesExpected": true,
+      "passed": true
+    },
+    {
+      "code": "K4",
+      "expectedAccepted": true,
+      "observedAccepted": true,
+      "expectedErrorName": null,
+      "observedErrorName": null,
+      "foreignKeysEnabled": true,
+      "before": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "after": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ],
+          [
+            "D30",
+            "SN-503",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "stateMatchesExpected": true,
+      "passed": true
+    },
+    {
+      "code": "K5",
+      "expectedAccepted": false,
+      "observedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_PRIMARYKEY",
+      "observedErrorName": "SQLITE_CONSTRAINT_PRIMARYKEY",
+      "foreignKeysEnabled": true,
+      "before": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "after": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "stateMatchesExpected": true,
+      "passed": true
+    },
+    {
+      "code": "K6",
+      "expectedAccepted": false,
+      "observedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_FOREIGNKEY",
+      "observedErrorName": "SQLITE_CONSTRAINT_FOREIGNKEY",
+      "foreignKeysEnabled": true,
+      "before": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "after": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "stateMatchesExpected": true,
+      "passed": true
+    },
+    {
+      "code": "K7",
+      "expectedAccepted": false,
+      "observedAccepted": false,
+      "expectedErrorName": "SQLITE_CONSTRAINT_NOTNULL",
+      "observedErrorName": "SQLITE_CONSTRAINT_NOTNULL",
+      "foreignKeysEnabled": true,
+      "before": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "after": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "stateMatchesExpected": true,
+      "passed": true
+    },
+    {
+      "code": "K8",
+      "expectedAccepted": true,
+      "observedAccepted": true,
+      "expectedErrorName": null,
+      "observedErrorName": null,
+      "foreignKeysEnabled": true,
+      "before": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ]
+        ]
+      },
+      "after": {
+        "device": [
+          [
+            "D10",
+            "SN-501",
+            "온도계"
+          ],
+          [
+            "D20",
+            "SN-502",
+            "온도계"
+          ]
+        ],
+        "inspection": [
+          [
+            "D10",
+            "2026-10",
+            "정상"
+          ],
+          [
+            "D10",
+            "2026-11",
+            "정상"
+          ],
+          [
+            "D20",
+            "2026-10",
+            "재점검"
+          ],
+          [
+            "D20",
+            "2026-11",
+            "정상"
+          ]
+        ]
+      },
+      "stateMatchesExpected": true,
+      "passed": true
+    }
+  ],
+  "accepted": 2,
+  "rejected": 6,
+  "inputSha256": {
+    "lab.sql": "6824dc27038575ac66d01dd68d4790b27d9e44c340b7fb473ed91c449cf81f69",
+    "lab-cases.json": "c6689cb18140171cbb681bf2ac2e452233a93de387af0f4182971a3b2ecaca99",
+    "verify_lab.py": "a0cc43e3ae6e688b452b37d4e626ca084b0beeb4e4456f6113efa3e74cf1a662"
+  },
+  "persistentDatabaseCreated": false,
+  "productionDataUsed": false,
+  "appRuntimeExecuted": false,
+  "learnerEvidenceWrites": 0,
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publishable": false
+}

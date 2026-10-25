@@ -1,0 +1,745 @@
+{
+  "format": "securitylearning.five-package-extension-inputs",
+  "reviewBaseHead": "afa02a548ebee6d64a773979d2fe3d50bec6061b",
+  "packageSourceHead": "0d28a9d4dfdc30f32fccedfe0ef538c962eb6556",
+  "importedPackageFiles": [
+    "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.json",
+    "content/TABLES_KEYS_BASICS_REVIEW_20261025.md",
+    "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.md",
+    "content/validation/evidence/tables-keys-basics/preserved-isms-review.json",
+    "content/validation/evidence/tables-keys-basics/package-review.json",
+    "content/validation/evidence/tables-keys-basics/review_package.py",
+    "content/validation/evidence/tables-keys-basics/preserved-log-review.json",
+    "content/validation/evidence/tables-keys-basics/full-schema.json",
+    "content/validation/evidence/tables-keys-basics/combined-gates.json",
+    "content/validation/evidence/tables-keys-basics/README.md",
+    "content/validation/evidence/tables-keys-basics/probe_package.py",
+    "content/validation/evidence/tables-keys-basics/gates.json",
+    "content/validation/evidence/tables-keys-basics/preserved-cppg-review.json",
+    "content/validation/evidence/tables-keys-basics/preserved-file-review.json",
+    "content/validation/evidence/tables-keys-basics/preservation.json",
+    "content/validation/evidence/tables-keys-basics/package-probes.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/lab-cases.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/package.schema.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/answers.ko.md",
+    "content/drafts/info-process-industrial-engineer/tables-keys/source-context.snapshot.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/practice.ko.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/execution.receipt.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/source-review.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/verify_lab.py",
+    "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/concept-connections.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/lesson.ko.md",
+    "content/drafts/info-process-industrial-engineer/tables-keys/lab.sql"
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/content-integrity.yml",
+      "sha256": "e10b09b1bacd8db40bb29a74a5875ab0f521c2af711524f699971cadc46c2e7c",
+      "gitBlobSha": "9e64798fd6c3270ab341f9224426cd9d4c811513",
+      "sizeBytes": 5575
+    },
+    {
+      "path": ".github/workflows/five-package-extension.yml",
+      "sha256": "5d37fd48bdbcdba48b2a3690e65e6b3da16b8cc48810adf3e113bc6b4489c12f",
+      "gitBlobSha": "4966b302dd67ed879e81673214c12f0cd04c9a60",
+      "sizeBytes": 1304
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "edbf6544fb6a5d7b41f98a9e1612e6c14b65555e4893da6670c5e15e93df579f",
+      "gitBlobSha": "bdb0f88874eb2630c223a03abdbb5df9c3072cfb",
+      "sizeBytes": 1459
+    },
+    {
+      "path": "CANONICAL_DATA_MODEL.md",
+      "sha256": "d2a31223f23097951c1a26104cf56d6387d9b1fdcc2a5552f445438bf15ca1cb",
+      "gitBlobSha": "3ece2e4ffe124a35bc5983f9c3d07883403dd8a3",
+      "sizeBytes": 4521
+    },
+    {
+      "path": "CONCEPT_MAPPING_SPEC.md",
+      "sha256": "fb4e7bf3b5e1bb309bf71953468ed56985d08dfc895ba91fb6c00d30c8b46ec1",
+      "gitBlobSha": "07fde8a295a895a3dc6f1eb347bef4dc04377f19",
+      "sizeBytes": 2589
+    },
+    {
+      "path": "RELATION_TYPE_CONTRACT.md",
+      "sha256": "1f54ae29c74e3a11801f6595495b568caaa5892de9aca476e9304ac9444e0768",
+      "gitBlobSha": "75441c22db1e877a8ec5d36dc5a9f16a6aea24af",
+      "sizeBytes": 2920
+    },
+    {
+      "path": "SEVEN_CREDENTIAL_ONTOLOGY.md",
+      "sha256": "23f4ed0b095af1d757cc32898a9c016c09a8100b57094a820ffd715f0a3ca217",
+      "gitBlobSha": "829c4bdbc0468e11c099e0c40c0a56a9bc96f70a",
+      "sizeBytes": 7791
+    },
+    {
+      "path": "SKOS_PROJECTION_SPEC.md",
+      "sha256": "833adca40e6302c94735007ea9c2822ff6a6cdd86561eb88007599954f6a5f96",
+      "gitBlobSha": "481f4843e3ab46740e6e1c14bca5c19d295e1bd1",
+      "sizeBytes": 1857
+    },
+    {
+      "path": "content/CANDIDATE_MODULE_INDEX.json",
+      "sha256": "2c98f321838aed23a158decf1046a68dfca03d8782ddf94ca56338f4348c84e5",
+      "gitBlobSha": "8898a2aa814831c11207e9fb26caa9256cfbc0ca",
+      "sizeBytes": 169092
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V4.json",
+      "sha256": "77d5771f4d718f09bee3055ce4cee5b02c18035dd520dc3cc17aead7c1bb0106",
+      "gitBlobSha": "7253ab28230ceb1112db84e733902b0758f69eac",
+      "sizeBytes": 6240
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.json",
+      "sha256": "155f865652e8c8495512a06471385774036e5aff08b546b3400ca4bab0b584d6",
+      "gitBlobSha": "ae79a0d81a9e9d211fd17904e748575fc34726f1",
+      "sizeBytes": 6522
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.md",
+      "sha256": "ef9dd91a673a37c00c8286f95bcd3eb8034c71b4b97be76b5e715327671a9774",
+      "gitBlobSha": "d656db1384fdd744f4ff5743559b8761cfe70757",
+      "sizeBytes": 2183
+    },
+    {
+      "path": "content/TABLES_KEYS_BASICS_REVIEW_20261025.md",
+      "sha256": "d4246d508dbe8732e378bd2ad75d2281c9b259b02d78afa68d0446fdcce46cb3",
+      "gitBlobSha": "8eebd68a34494841702a6eb9e326e549b61b99b9",
+      "sizeBytes": 7185
+    },
+    {
+      "path": "content/bridges/handbook-v47/LOCAL_VALIDATION.json",
+      "sha256": "169a9a1c45a774f9b070d49ba184a050e6cee5a19a9986af6776d74f7ff33635",
+      "gitBlobSha": "861fa7ea4d06e7bbfff7fd00808421e153546cf3",
+      "sizeBytes": 875
+    },
+    {
+      "path": "content/bridges/handbook-v47/QUESTION_VARIANTS.ko.md",
+      "sha256": "660cf1d8f821d4499e6b937c2d7f5f0195eb444fe51f3ac969742a4096f99bb8",
+      "gitBlobSha": "baab8b8bcfc25784b4659b53c10812afc410d8f7",
+      "sizeBytes": 9919
+    },
+    {
+      "path": "content/bridges/handbook-v47/README.md",
+      "sha256": "ee3be6f5c9af74708d29831c666d4e28ef9628a44e112b2a59c63c59e343dc01",
+      "gitBlobSha": "d575cc7e026aeb6408def1ee0d488113dbee19ff",
+      "sizeBytes": 4452
+    },
+    {
+      "path": "content/bridges/handbook-v47/bridge.json",
+      "sha256": "3161def1c44a7c2c55a8f08855f670755b1a8211c5a130e829a3a5b95a5e6f59",
+      "gitBlobSha": "716e42b8b2ecb8a9cddbf87220571c2bb2e89f9b",
+      "sizeBytes": 35878
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/cppg.ko.md",
+      "sha256": "b5ef82f4ecef91dd3c463ed4e6809f74c5a1649758afd8e329e97913c4903e54",
+      "gitBlobSha": "74417735bc4940d0ab6a97a912bef60ec211283c",
+      "sizeBytes": 12204
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/information-engineer.ko.md",
+      "sha256": "aa905165d54398b0cd91b008baf3d937ef0cbd1c0cc17ac63c865433f09b9303",
+      "gitBlobSha": "056ca8a6df30d04178763d7f829db3e282183079",
+      "sizeBytes": 11150
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/information-industrial.ko.md",
+      "sha256": "956ca00751354f5a76e8981243036549196f788eed84ab661921461f2bf7a4ac",
+      "gitBlobSha": "7d6eb0ee31b7382fb9784fa09693ccd60b196e38",
+      "sizeBytes": 11274
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/isms-p.ko.md",
+      "sha256": "1d5dea0fb4fe6938db2ca06b39830649fd621a625c178ea2eaac3870cec5ed49",
+      "gitBlobSha": "c28b4ef2e1dae90863ce4999718416445390a0ff",
+      "sizeBytes": 12419
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/security-engineer.ko.md",
+      "sha256": "da457ace09933831cbe4d2c03dbf92ede9136dcf31f602be9a2341e55210bade",
+      "gitBlobSha": "275b02252530a73d3588b1b621b8183546d44db1",
+      "sizeBytes": 11488
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/security-industrial.ko.md",
+      "sha256": "aa3d42991a295f657095956f4bf6838e41e67986a77096182ae80be7b67c2aaf",
+      "gitBlobSha": "b6e1c6aa9b33188f03cdd3599f8f798c2f2f6487",
+      "sizeBytes": 11604
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/sw-weakness.ko.md",
+      "sha256": "db4e6d227bafe22861c5d3af7cd5c0ed1b491d6cbd1a47870dd9cff3952ebdd2",
+      "gitBlobSha": "657c741fc2d670e8387cb5b5f43c20e246e3f5ef",
+      "sizeBytes": 11754
+    },
+    {
+      "path": "content/bridges/handbook-v47/domain-shell-execution-validation.json",
+      "sha256": "69b6f3432cb892efa6aaac83b8632a8bebfd994e1254c4a788cf497c57b3bc80",
+      "gitBlobSha": "380d2920cef7ea2e8f1f84683caf6856a27431d2",
+      "sizeBytes": 3086
+    },
+    {
+      "path": "content/bridges/handbook-v47/domain-shell-fixtures.json",
+      "sha256": "37ebd5be00b8f1027e59d5b1a4ec012f918c9c0e643cf48f6a458e1fb5c0106b",
+      "gitBlobSha": "345f91f0ddd8f4c717288c830419fc41666e4da6",
+      "sizeBytes": 449
+    },
+    {
+      "path": "content/bridges/handbook-v47/question-reconciliation.json",
+      "sha256": "984dc130a58fa7f0539243f0292432134cabad03955e3502c2f5d32cc5ba181d",
+      "gitBlobSha": "633d2f55c3d8b5d41a0754e5ce8541761a4666a1",
+      "sizeBytes": 122176
+    },
+    {
+      "path": "content/bridges/handbook-v47/seven-track-source-snapshot.json",
+      "sha256": "8a3f61d05bc0f74d79bb3c4d3e92dea645ff1a27afd47c96f07f55ddf790e82e",
+      "gitBlobSha": "ca8471867c58e29cee8711bde60e3607eabd86a4",
+      "sizeBytes": 6732
+    },
+    {
+      "path": "content/bridges/handbook-v47/source-values.json",
+      "sha256": "76fd8c5144e2307da315c0de510c1af2b10140d95425aa108a20f5e57fa7b421",
+      "gitBlobSha": "150daa51683c74c2769bedc476815a78222b9ec8",
+      "sizeBytes": 784578
+    },
+    {
+      "path": "content/bridges/handbook-v47/verify_domain_shell.py",
+      "sha256": "0ad71364367c5019f62c2769dcad234d0ac568ebff869bcd64313a0b30d8d06c",
+      "gitBlobSha": "5fd8f8937d3bd8196827052c5cd5fa4b2c733c2d",
+      "sizeBytes": 2157
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/answers.ko.md",
+      "sha256": "820b11f3c10876c7960a12993814589daf0e91a8c62aa33882edc3cd2412a922",
+      "gitBlobSha": "7ff04b811fbaa409856dfb5d3a77bc0f90779556",
+      "sizeBytes": 6858
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "sha256": "c35693e31062e47dfdd2004d73e11d0759009c9417fadbe353a1411187ad8b34",
+      "gitBlobSha": "bca3ab89c04f5b6de920cb43deff5b2163fd48b2",
+      "sizeBytes": 77274
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/lesson.ko.md",
+      "sha256": "cd97c793c74040b349a08a0448cd21c03359042e5dba76892c07327710bfca7a",
+      "gitBlobSha": "c353c9f8a1d91883620ecb62c308a5435231751a",
+      "sizeBytes": 11933
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/package.schema.json",
+      "sha256": "78936e5c3ad26f75a60c5b5cb8631cdfbc1ecfc53eb0a6ef253becc82a19ebaa",
+      "gitBlobSha": "f68aa0e1e638cf3411630192d24396f72cd79f2f",
+      "sizeBytes": 24253
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/practice.ko.json",
+      "sha256": "8df3b1e04857fed3d20d84e83542ee1753962204d5a67a5294d8821b295a6a1e",
+      "gitBlobSha": "ffd5f4ff36b07768441ed0a14ca4d0f76d5ffeff",
+      "sizeBytes": 11258
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/practice.ko.json",
+      "sha256": "b7a8fa53d9d039ba0c182944c96ef648dc8ccb8739b92571a2b3830172017c39",
+      "gitBlobSha": "968e06388b7659589ce24e63fcafbcb65ba806db",
+      "sizeBytes": 33103
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/practice.ko.json",
+      "sha256": "812c17b67821b31b18ca1f8b8b4ab49c03098fcca4267c069914979f6a1e502a",
+      "gitBlobSha": "786ba8e965adfb86af854a763b20cff9af5ad150",
+      "sizeBytes": 40257
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/practice.ko.json",
+      "sha256": "c1d1bdebcb1364ecde3da9e570f7d68bfb1faf666e791216d97b5656f3953816",
+      "gitBlobSha": "82d94e18c432c99b337c1f6897fcd66caa4b3a2a",
+      "sizeBytes": 43207
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/practice.ko.json",
+      "sha256": "279916a616459dca57c73d2070d7ebe82af31c50eed7108953f77bfbf39e6a3f",
+      "gitBlobSha": "476335481dd0fa21d5a90132d5b117f9b532a363",
+      "sizeBytes": 18105
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c05/practice.ko.json",
+      "sha256": "a0dcd3816eddccb814fec8be66040cc633f1855a634d1fab56aca3d58432e585",
+      "gitBlobSha": "d6e4fd1891fa444702d5b22209d7847a60104923",
+      "sizeBytes": 30261
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c06/practice.ko.json",
+      "sha256": "26f85ded4a9584a454bf7be9f9d65062add6e17ec9e6d178c39bbadace3f5363",
+      "gitBlobSha": "8bb2d537aeaebd3836e9ca65c53e428752baec0f",
+      "sizeBytes": 29765
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c07/practice.ko.json",
+      "sha256": "19e94f5f7900366a6ed512a71c26e331320fe71667caeb66ad3162953c614d0b",
+      "gitBlobSha": "5c43f755bb01b260d69905cba0037672ce071f23",
+      "sizeBytes": 29705
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/practice.ko.json",
+      "sha256": "ddbc7ca5a75497473e00f41c18e58c23f64c2ad3f20bd50f39450bfb4945d247",
+      "gitBlobSha": "3c92462acba40a569ea9883c2e0c2c236108d8bb",
+      "sizeBytes": 37651
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/practice.ko.json",
+      "sha256": "eb99c75556490dfa40bfb6cc1ad0add91ecab4a6f783f744d22b00c09abdde4a",
+      "gitBlobSha": "02e6b65dfeafcef446f48ebcc44252eb02fce0d8",
+      "sizeBytes": 40284
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/practice.ko.json",
+      "sha256": "0b52cb640d6252d3fac4ba70fc2c38599c8cb86f50b66e101386fb2e841e8df7",
+      "gitBlobSha": "3c5bf5bcaa6f8442a0f683b39ccb9f38a6119862",
+      "sizeBytes": 37204
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/practice.ko.json",
+      "sha256": "2cbf14185fb64b0c0f6616445c2b70b442e733daf84e7bbf6a9994fdf90d01a2",
+      "gitBlobSha": "934b4b59b51ad8f46c70d805f711f8ded646d75a",
+      "sizeBytes": 50446
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/practice.ko.json",
+      "sha256": "5ea9b0c5c9adaf56a59e5803cf37aa87262820746f9652bcd051050cab7ea8f3",
+      "gitBlobSha": "5bf77fb2641f960307c780fa6e3ca4dc067dcd4f",
+      "sizeBytes": 44560
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/practice.ko.json",
+      "sha256": "fbfadad2128548bb20b2eb78ff60f3b6b2002f3e8391c54e28ef80310bc6170d",
+      "gitBlobSha": "438b87547056d6ab6fef7b4fd4c14197a8aa9058",
+      "sizeBytes": 36595
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/practice.ko.json",
+      "sha256": "8625da9dc682853b4f01ccef92227df9734261531a7cc3144d858c6d84c6ccc9",
+      "gitBlobSha": "4273bc427314c8196eeed3fedcbb09b659aa7a88",
+      "sizeBytes": 36300
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/practice.ko.json",
+      "sha256": "0033f9366e200a94c35cf64c4dfb3f19eccf86cc56774fd50a1f432c741daf6b",
+      "gitBlobSha": "e498ca495bdc8a21a06eeb68db987e39a690f49e",
+      "sizeBytes": 45212
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/practice.ko.json",
+      "sha256": "785d6e12e204a4f601977475d515bc2586f1a17a9ae5a2e1ab73c29d2bcf41a9",
+      "gitBlobSha": "fd884fa12ff33a07a4ceed35d96ebf5af732572b",
+      "sizeBytes": 45191
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/practice.ko.json",
+      "sha256": "4bb439f02f4a520be5b7c60db48d2e9f550f088d02c4cc654bad59a88a51fa85",
+      "gitBlobSha": "273bf9e9b7e6cd8ce98dd039dba710d735754d65",
+      "sizeBytes": 37365
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/answers.ko.md",
+      "sha256": "b9a7afe3bbc753aa03e796012b505f2b7237c429ca0adf51327a4360c5741b23",
+      "gitBlobSha": "f8881549c9491ee94bfec57c1f18ed46046db976",
+      "sizeBytes": 6304
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/concept-connections.json",
+      "sha256": "6b26c7c7da928a0f9a9a4facc787769fe5faf2dd26c0e5cb29ca315e66227401",
+      "gitBlobSha": "0a08b3edc8f620e2de34fbd9e33ad7bbc9794661",
+      "sizeBytes": 3500
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/execution.receipt.json",
+      "sha256": "08a5fca54f4e7e3ce58ab9793d6cf45595546db8e6c33252eb119f23054387bf",
+      "gitBlobSha": "b28f5421825f5452c814afbb8c5ba0608cb6232b",
+      "sizeBytes": 11844
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/lab-cases.json",
+      "sha256": "c6689cb18140171cbb681bf2ac2e452233a93de387af0f4182971a3b2ecaca99",
+      "gitBlobSha": "ecbcfcdb4fc9956d5c840cfa2ac684f5538284c6",
+      "sizeBytes": 2026
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/lab.sql",
+      "sha256": "6824dc27038575ac66d01dd68d4790b27d9e44c340b7fb473ed91c449cf81f69",
+      "gitBlobSha": "a816dea78c6109540ff378c59f8e2df83c9a5fc3",
+      "sizeBytes": 599
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+      "sha256": "e7aeb69ea0b8ddb01b16e89a13ceefb23e2faf9dfdb4a1237abf915629557177",
+      "gitBlobSha": "c7c98e60859e4302d144e8001b2db5e87f27a3af",
+      "sizeBytes": 94976
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/lesson.ko.md",
+      "sha256": "1906bf7881ad180901ff4bec4adcb81fdc492e204468b0988c00164d9ff7b38b",
+      "gitBlobSha": "0cb04c0bf7926d036397215e53619dc9bb5c09c1",
+      "sizeBytes": 16275
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/package.schema.json",
+      "sha256": "9480f8fdfef8c8f189eb3e8201ccc4736511aab185989e58ec53a02b91680985",
+      "gitBlobSha": "1ae46de9035a1381798813ddadd0e65b7fd16b4b",
+      "sizeBytes": 23745
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/practice.ko.json",
+      "sha256": "80b30caa0581b099ef1264cf147e72c431ed4205358c5ca5da4c9582d3e22e14",
+      "gitBlobSha": "2b2ab28b567b123e53d1ae980a39765fdafd21d2",
+      "sizeBytes": 13805
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/source-context.snapshot.json",
+      "sha256": "58dd4949c5f1a84166935c5f26585c3245ee82dc151a968b06f24915c073959b",
+      "gitBlobSha": "85671f8217b812b8a1ce4f29331fd1e7a7ab48e3",
+      "sizeBytes": 96185
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/source-review.json",
+      "sha256": "5f31892817a986677eb637341f5fe3a505e0b463108f1f5347c7d178f4ca7e40",
+      "gitBlobSha": "7aa380ad97d702b02de1e836b7765284cd1ff61a",
+      "sizeBytes": 20548
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/verify_lab.py",
+      "sha256": "a0cc43e3ae6e688b452b37d4e626ca084b0beeb4e4456f6113efa3e74cf1a662",
+      "gitBlobSha": "b1b016ec35d035afaa23a9b29565e7a461ec9cf7",
+      "sizeBytes": 3406
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/answers.ko.md",
+      "sha256": "0b79496c594819cc30d9dddb0fa4987231591de1ad5f2e69e0a4c3b074d92e66",
+      "gitBlobSha": "703b747981de6958fe5b4dd13f6e20a661e2ffef",
+      "sizeBytes": 6626
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "sha256": "741bb0268f9832f8d87cce625bfb8978e7cb58199563ae20153bf4e2b1d37c72",
+      "gitBlobSha": "9bea03a7610bfdeae81ef8e7daa9a1e9c67888c7",
+      "sizeBytes": 81321
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/lesson.ko.md",
+      "sha256": "3445a1e971e7c978545eb3c944bfae07da755f8aefdc14881d795ba8f570f743",
+      "gitBlobSha": "a1dc703e146eefd4c85f95750303744cecc59d23",
+      "sizeBytes": 11798
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/package.schema.json",
+      "sha256": "c479240fea5b51507d95305d3c8f5359b755a3b87df4af7401678acf499f4772",
+      "gitBlobSha": "44ed14e4f9a1d08a652d16b3d7db734c04536d40",
+      "sizeBytes": 25497
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/practice.ko.json",
+      "sha256": "3d78ae81a9809d0a1b6c0db193a584773d2881bc2b4d4e6d1f265129c26dcee7",
+      "gitBlobSha": "9d2df4f7f151d8d6eaffdc384d603858f1e481a2",
+      "sizeBytes": 11617
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/answers.ko.md",
+      "sha256": "234e6fe1776116b06b70fd0eda076c425848c300fb98aefb33461b43337183d7",
+      "gitBlobSha": "726c172b822416d768a653d2c973c28cec4a24b1",
+      "sizeBytes": 5767
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "sha256": "11519b74a89c34701559ea1222a66fa79b1a362bc407c97eccfeda8cf557235e",
+      "gitBlobSha": "681329256eb7e141fe3dde058b44948910004366",
+      "sizeBytes": 87501
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/lesson.ko.md",
+      "sha256": "5312966143a7e96ee320f54a2ddb61183f838f139f4cd33d1b22d76928982042",
+      "gitBlobSha": "9b9d3519c109609f11bb4a38322c5522f4208166",
+      "sizeBytes": 10899
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/package.schema.json",
+      "sha256": "f623821942ad3c936ec3ad00efe1e89bfa1cb60ded0fe7acfe2d25622d094a82",
+      "gitBlobSha": "492de34510da377c740bf854a5d366cce8f13a5e",
+      "sizeBytes": 31628
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json",
+      "sha256": "9b8f861b49f42a1bfbc7ae6fc3cb7e22d624019d039119b51b900fba01c20da0",
+      "gitBlobSha": "3d466e09724c1e47e3f7bbc40e39324e23e5d470",
+      "sizeBytes": 11732
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/answers.ko.md",
+      "sha256": "34a5b2ca8f58c730ee8713b28b52f88541b2cce165712fb81f6802953ce1285c",
+      "gitBlobSha": "960f3f571ca690ec94de1fd28dd25fb6961a371d",
+      "sizeBytes": 6747
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "sha256": "ed3a30fabe309abf31dce208379254293dd0837bc069d0ba5bf0a26744b1ff1f",
+      "gitBlobSha": "b529de059d464ee214a3e8969fd966d36f441b8a",
+      "sizeBytes": 81261
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/lesson.ko.md",
+      "sha256": "24ed5af41e73660d68dbbede4b2f930a3926f4173afe70565c024871591446af",
+      "gitBlobSha": "4d4e615bdd60cb46e6f49bbdef81ff46e0d04e7f",
+      "sizeBytes": 10836
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/package.schema.json",
+      "sha256": "b0dfbff2f62a304f629ba82eb63215ae005c34d7c5265dea84a6e5a1b89d1ff0",
+      "gitBlobSha": "2bc7d5ae9410189804f36bc69a59bbdbf33fda8f",
+      "sizeBytes": 22375
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/practice.ko.json",
+      "sha256": "a00e7f4fc1d54a4877e4d07087a7857da043bb1b1faf39d12e53f279e1ff4aae",
+      "gitBlobSha": "9189af9589bc8f67fff746d64d9390db8d5d8768",
+      "sizeBytes": 12285
+    },
+    {
+      "path": "content/reviews/four-package-ontology-20261025/README.ko.md",
+      "sha256": "a92e8b2874038bdfc0f871bbddae41ecbcec64484ab495ac2ccb1086766fef78",
+      "gitBlobSha": "9d2b70325bc988d1ebc45eb4412e6eabca5cc30a",
+      "sizeBytes": 30601
+    },
+    {
+      "path": "content/reviews/four-package-ontology-20261025/graph-audit.json",
+      "sha256": "aa77f6fe44e8d5fb4b8c34c5aac1d10a1121320dadd144f65df10aa0c8d22b9b",
+      "gitBlobSha": "092cb9fb9aa0c7fddfbae678be02293ac1018d34",
+      "sizeBytes": 309599
+    },
+    {
+      "path": "content/reviews/four-package-ontology-20261025/inputs.json",
+      "sha256": "afe82cf47e2789531bc69f272cc76dc30a096c2fc1a4f69963a98fa3c2f23c8b",
+      "gitBlobSha": "da1e25b9003add238f67b31a3481680174ed5834",
+      "sizeBytes": 11749
+    },
+    {
+      "path": "content/reviews/four-package-ontology-20261025/local-validation.json",
+      "sha256": "f7638b77e7c1b5864674a1106c954f6bd8d2c4b8e81f74dccb5faef939ee89a8",
+      "gitBlobSha": "5bb18fe03ceb027df38f6d1c99907e3a851bd377",
+      "sizeBytes": 1295
+    },
+    {
+      "path": "content/reviews/four-package-ontology-20261025/new-regressions.txt",
+      "sha256": "40fdd251d1979d1d4c14ba6fc8dde82864a5ee778e84019e59b363704e3752ab",
+      "gitBlobSha": "118e46068f781886ea659fb705ed1a02589c3b00",
+      "sizeBytes": 5518
+    },
+    {
+      "path": "content/reviews/four-package-ontology-20261025/preserved-ontology-regressions.txt",
+      "sha256": "fbbcc6a1d59420ae60424fd5c1756ccbc1b3b84c8382c9f7ed7c9e08f0096d65",
+      "gitBlobSha": "4ca8dddf3fa1eb45d0a0b4ca57f5434fc93cf69c",
+      "sizeBytes": 3213
+    },
+    {
+      "path": "content/reviews/four-package-ontology-20261025/review-check.txt",
+      "sha256": "cb0e8854cddf8dce66b3e943a233e0e58bae9ab98888a6544b397fabdf24bca9",
+      "gitBlobSha": "c135c6a346401af30500cd4fb8abd396bba0a8a9",
+      "sizeBytes": 477
+    },
+    {
+      "path": "content/reviews/four-package-ontology-20261025/semantic-review.json",
+      "sha256": "dc66304eb0bfc31fffefab9bb4132daad78d2ea079903cbf31f0593817d8abe1",
+      "gitBlobSha": "c726ab92b7d57cf93006ea1bbebd4eda825483c6",
+      "sizeBytes": 372054
+    },
+    {
+      "path": "content/validation/evidence/cppg-purpose-retention/review_package.py",
+      "sha256": "dcd9744ea713fac23153cfa2a78fb528bc1d41ee2ed0290a91fbf75c53ff4fcf",
+      "gitBlobSha": "291312b85174f93eb18423cd158f8e0a2e31dac6",
+      "sizeBytes": 10261
+    },
+    {
+      "path": "content/validation/evidence/file-access-basics/review_package.py",
+      "sha256": "e8cb0aaef1c6d7ff6a30deb5ed33208722cbfe266ec586daa8fd660426968fbd",
+      "gitBlobSha": "e173fab21c293d8bfd77a2915915b2365192ab77",
+      "sizeBytes": 12634
+    },
+    {
+      "path": "content/validation/evidence/isms-p-control-evidence/review_package.py",
+      "sha256": "fdfb694cdf083b0082e08a831988694b531e1148e56d169f341b70a4e647cf80",
+      "gitBlobSha": "65951edea98c27341c59f6abf6a466f761a91fcd",
+      "sizeBytes": 9347
+    },
+    {
+      "path": "content/validation/evidence/security-log-analysis/review_package.py",
+      "sha256": "bad930db3f853e51b9262869252972436a1cc6d574c491a2cebd87f955a2953b",
+      "gitBlobSha": "fc58ab78c6fd13edc9ea63e822a98fe7006f3306",
+      "sizeBytes": 12024
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/README.md",
+      "sha256": "d7c80861040f3dfe0067f56d22efcb311e0a16476edc3af4494cdc30528c869b",
+      "gitBlobSha": "b450008cf7db426d72b482c1f83af3ecd659c955",
+      "sizeBytes": 2493
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/combined-gates.json",
+      "sha256": "a6a6361ab0401fd7f385fc2430204dc57a07d626b6df66b6737215bba8c3bbca",
+      "gitBlobSha": "d7e4ef67dbb5ba3133c5949e8de167e26deefb4e",
+      "sizeBytes": 2518
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/full-schema.json",
+      "sha256": "fa2d12ea93e85eced686d78c311a27e6415782d8437aff276589c339b1fb3ba6",
+      "gitBlobSha": "8d412c25da109109e04d37efc23d1b10606b3092",
+      "sizeBytes": 53128
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/gates.json",
+      "sha256": "ebab672bd3f86bef7d94ed1cf4295ce69ce834a4d73bda83b082718f2a54a4e1",
+      "gitBlobSha": "08bcba5b8b3e2070a02103e901321d1b82ad3730",
+      "sizeBytes": 35528
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/package-probes.json",
+      "sha256": "88e25be462db10a05d422353c96a048d6e2c857dcfc7c8056908839e323bab0a",
+      "gitBlobSha": "aa9acdea8fe2a1cedf44fae7c3fb5751531f0a92",
+      "sizeBytes": 1412
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/package-review.json",
+      "sha256": "7ed08d7ea669d2aea82b5782643072ed5bee02564cfa6df63b25f8ef820f00e5",
+      "gitBlobSha": "1ea6ed89bd4a4d77d6127951413b3dd359a70a09",
+      "sizeBytes": 13066
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/preservation.json",
+      "sha256": "667c1ddd679ffb9c4330d3fb7713d0beaf55d6e6b448a04fa73988ddd0c31ec9",
+      "gitBlobSha": "d579cd1b2ac4b5f676d9031e2551b90d327c5eac",
+      "sizeBytes": 578
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/preserved-cppg-review.json",
+      "sha256": "0d217a1f47002a5c5f891519dcde4264ecedb23823e721a9d6bc60a045d0b0c2",
+      "gitBlobSha": "628374c9b4d8114fd1d509ff79dd9abd36825122",
+      "sizeBytes": 4857
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/preserved-file-review.json",
+      "sha256": "e5a9e94d94967336dcaf15370d82c5e13085da6f9d02c12f644c392fde0900e4",
+      "gitBlobSha": "d3c4965d02db5cf22dd473953abae5d8863d4494",
+      "sizeBytes": 6267
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/preserved-isms-review.json",
+      "sha256": "e6d87a358dc80537a52b66a5c778a775887da69e3267875a114d5722cbeb7962",
+      "gitBlobSha": "4f86d56a7cf3e61c6103dad42b4460f86dd523f4",
+      "sizeBytes": 4686
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/preserved-log-review.json",
+      "sha256": "d9210bffb8d9968b5fa74f2fc8f39119cc4dd945abcb00b688752d95afe503a3",
+      "gitBlobSha": "050adb10c7d68fe1d8abcac02fbc7cdfb377e960",
+      "sizeBytes": 5133
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/probe_package.py",
+      "sha256": "d16535126989b28d15e6ad1a0f4a5d6e8803dd18fc351c4795e41658a093015a",
+      "gitBlobSha": "661003608efd13570701e9d98087c2b7341a75cd",
+      "sizeBytes": 3542
+    },
+    {
+      "path": "content/validation/evidence/tables-keys-basics/review_package.py",
+      "sha256": "9f527e33d86040a83bb48812cda14b3069df29395b7f3b7051844b0af165bee3",
+      "gitBlobSha": "eff493a2449992b4a7bc3f17b16f5c8911749b10",
+      "sizeBytes": 12780
+    },
+    {
+      "path": "content/validation/ontology-catalog.json",
+      "sha256": "f3176948554a07dd5323f19a6444e3532541aa953d5a9842aaf2d4c9d0e8f6a9",
+      "gitBlobSha": "00efe589f84bada3ec66eec123cc0dbd4ab12304",
+      "sizeBytes": 63119
+    },
+    {
+      "path": "ontology/INTEGRATION_CONTRACT_V1.md",
+      "sha256": "47c72e731a0b6818076b2ef22ddeb898d6f032844215a76b1e4355a482a73776",
+      "gitBlobSha": "e43da9c0b3bf10e24d59de537810c66238f3a5bc",
+      "sizeBytes": 7669
+    },
+    {
+      "path": "ontology/fixtures/integration-contract-v1.json",
+      "sha256": "11deecf8673d6d051fcbf28d3798864d733bb3e80ba82f72bbc5b238f83f7a03",
+      "gitBlobSha": "cc387ea64a7800119cd619e4193c09b9265dd85b",
+      "sizeBytes": 13803
+    },
+    {
+      "path": "ontology/fixtures/synthetic-concepts.json",
+      "sha256": "edd44ec3b5f3d1ec73d2111585cc0e00bfcc23fd092d129b5eaa6e342a4d5617",
+      "gitBlobSha": "ed7928db66b317ddbec278e100bfaa46a9fb544f",
+      "sizeBytes": 2011
+    },
+    {
+      "path": "ontology/integration-contract-v1.schema.json",
+      "sha256": "0ddc8356e065d7b913ac83c40c0cd1491baa8e5ae1799c5c56f154e4a8f882ef",
+      "gitBlobSha": "cdd509be2c69b61bb4a2a01be61ba66d26c8e2f3",
+      "sizeBytes": 18587
+    },
+    {
+      "path": "ontology/official-source-registry.md",
+      "sha256": "be0d42d983a94bbcb38b81e07b5569215bf56b97fe6dae8a9fc4af2a555f1fea",
+      "gitBlobSha": "33768cbb379dccdffc8751c8b687851f76270ef6",
+      "sizeBytes": 6401
+    },
+    {
+      "path": "ontology/validation-review.md",
+      "sha256": "bdbd2723c5fd4477a919c84479bcc95b378a504b913b3ecd08f585736652459f",
+      "gitBlobSha": "1e0e34330d20861102979485e2eba669b29aa1dc",
+      "sizeBytes": 10629
+    },
+    {
+      "path": "scripts/five_package_extension.py",
+      "sha256": "7a96c512cab3c8362bdfc43d2d6a1c125069162e94abaa3524d7e13a75017305",
+      "gitBlobSha": "024f2e3376fd782f5df2c8eccbf4a3e9400366cf",
+      "sizeBytes": 15952
+    },
+    {
+      "path": "scripts/four_package_ontology_review.py",
+      "sha256": "d80d32e209b7ff2d7af514324b53bf58bd6378596331ef30544d5406d9465c55",
+      "gitBlobSha": "ac1557857a7a3a72ae26d895d1ba51abbd00e305",
+      "sizeBytes": 20231
+    },
+    {
+      "path": "scripts/handbook_programme_bridge.py",
+      "sha256": "a63546953859e60426d73652a7a8e20ac6aab93cacfa5c3b6099906d9c49fbc2",
+      "gitBlobSha": "e49fbb37908f7b53d48b9e1ca5d7b410f56d39c3",
+      "sizeBytes": 21443
+    },
+    {
+      "path": "scripts/integration_contract_validation.py",
+      "sha256": "07eeac7d0ee64ae163e4c6a580ad816678ac31c5bb55957dfe9e2196ef837439",
+      "gitBlobSha": "42cffb0c5267ffc346da14ea60f4c7cadcc631c8",
+      "sizeBytes": 19161
+    },
+    {
+      "path": "scripts/ontology_validation.py",
+      "sha256": "d1873242d309030b9e9f9e5cfedb083bf3b12edd2dd069b52fce5dd9f24e7ba3",
+      "gitBlobSha": "6cf60a052fc47bc15e049f1013a5308f108e80db",
+      "sizeBytes": 8838
+    },
+    {
+      "path": "tests/test_five_package_extension.py",
+      "sha256": "09872d450951f34a54c94b089b81a0bf9ae81ed0230274bb86a56d02024b6ca8",
+      "gitBlobSha": "799c14c5ba4ee9a282c89de996878aa438f945a0",
+      "sizeBytes": 7461
+    },
+    {
+      "path": "tests/test_ontology_validation.py",
+      "sha256": "42f02d0f78b7a472cf7e3cc50b09aba272dae565e71e18c4909990c9f49c6b7d",
+      "gitBlobSha": "262a9056cc480b9912458e696d62781da264c84d",
+      "sizeBytes": 8196
+    }
+  ]
+}

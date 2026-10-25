@@ -1,0 +1,261 @@
+{
+  "format": "securitylearning.programme-unscored-practice",
+  "formatRevision": 1,
+  "programmeId": "cred:info_process_industrial_engineer",
+  "questions": [
+    {
+      "id": "editorial:question:fe75bdf5-0c39-5a5e-973a-d4f2d89d31ff",
+      "code": "Q1",
+      "prompt": "D01의 두 이름이 모두 온도계다. 두 행을 합쳐도 되는가? I01의 한 행은 무엇인가?",
+      "modelAnswer": "합치면 안 된다. D10/SN-501과 D20/SN-502는 서로 다른 장비다. 점검 한 행은 특정 장비 하나의 특정 회차 한 건이며 장비 자체 한 행과 다르다.",
+      "explanation": "표시 이름이 같다는 사실과 행이 나타내는 대상의 동일성을 나눈다.",
+      "answerCriteria": [
+        "서로 다른 장비 코드/일련번호를 적는다.",
+        "이름 중복이 허용됨을 적는다.",
+        "점검의 장비·회차 단위를 적는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:49b9bbd4-4478-5215-a4f8-5e28a0d681c8"
+      ],
+      "conceptIds": [
+        "editorial:concept:f54886e0-8210-51f0-9b0d-ed1d894910a3"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad",
+        "editorial:scenario-evidence:c6ec5ac4-31bd-5c88-bd17-83a917519cf8",
+        "editorial:scenario-evidence:31d8a7a5-5912-51c4-b4c0-1f5db20243dc"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:04c5e5f4-4af3-5908-913e-f3c2cb513cf8",
+      "code": "Q2",
+      "prompt": "장비 표에서 asset_code, serial_no, (asset_code,serial_no), label을 각각 키 후보로 판단하라.",
+      "modelAnswer": "asset_code와 serial_no는 각각 단일 후보키다. 둘을 합친 조합은 유일하지만 어느 하나를 빼도 식별되므로 최소가 아닌 슈퍼키다. label은 중복 허용이므로 키가 아니다. 여기서는 asset_code를 기본키, serial_no를 대체키로 선택한다.",
+      "explanation": "현재 두 행의 모양이 아니라 R01의 모든 허용 상태에 적용하는 유일성 규칙을 근거로 삼는다.",
+      "answerCriteria": [
+        "두 단일 후보키와 선택한 기본키를 구분한다.",
+        "조합의 유일성과 최소성 부재를 나눈다.",
+        "label 중복 규칙을 근거로 든다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:f30996cf-618f-584a-a969-0efadf0e30ee"
+      ],
+      "conceptIds": [
+        "editorial:concept:e7f229f8-1a7c-55e8-aabb-74fb5489c681"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad",
+        "editorial:scenario-evidence:c6ec5ac4-31bd-5c88-bd17-83a917519cf8"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:e9282df9-c327-5aa9-be4b-10e553ac332d",
+      "code": "Q3",
+      "prompt": "점검 표에서 asset_code 또는 cycle 하나만 기본키로 정하면 어떤 정상 행을 잃는가?",
+      "modelAnswer": "asset_code만 쓰면 D10의 2026-10과 2026-11을 함께 담을 수 없다. cycle만 쓰면 2026-10의 D10과 D20을 함께 담을 수 없다. R01에서는 (asset_code,cycle)가 유일하고 두 열 모두 필요하다.",
+      "explanation": "복합키는 각 열이 각각 유일하다는 뜻이 아니다. 조합의 반복만 금지한다.",
+      "answerCriteria": [
+        "D10 두 회차를 반례로 쓴다.",
+        "같은 회차의 D10/D20을 반례로 쓴다.",
+        "조합의 유일성과 두 열 필요성을 설명한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:bf67e8af-40c6-51c6-b2aa-4ea4ea6c5be9"
+      ],
+      "conceptIds": [
+        "editorial:concept:71ec356f-5861-57b7-a0f9-5f44b18dbdeb",
+        "editorial:concept:e7f229f8-1a7c-55e8-aabb-74fb5489c681"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad",
+        "editorial:scenario-evidence:31d8a7a5-5912-51c4-b4c0-1f5db20243dc"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:11e48a6c-0b8c-5ee7-ba6d-2b9d3a5c74d5",
+      "code": "Q4",
+      "prompt": "T01의 K2와 K6은 모두 거절 후보다. 같은 이유인가?",
+      "modelAnswer": "아니다. K2는 새 장비 코드 D30이지만 일련번호 SN-501이 D10과 겹쳐 serial_no UNIQUE에 어긋난다. K6은 점검의 장비 코드 D99에 해당하는 부모 장비가 없어 외래 키에 어긋난다.",
+      "explanation": "자식의 새 복합키가 유일해도 참조 대상이 없을 수 있다. 거절 원인을 한 단어 중복으로 합치지 않는다.",
+      "answerCriteria": [
+        "K2의 일련번호 중복을 특정한다.",
+        "K6의 부모 D99 부재를 특정한다.",
+        "UNIQUE와 외래 키의 책임을 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:4e7980bf-f859-53fa-bd60-7c8f3873845a"
+      ],
+      "conceptIds": [
+        "editorial:concept:382279bb-9e33-515c-abc1-6aea5e7bc241"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad",
+        "editorial:scenario-evidence:c6ec5ac4-31bd-5c88-bd17-83a917519cf8",
+        "editorial:scenario-evidence:54b9dd8e-2f02-5167-9150-1700f5657ac8"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:b21e1d96-9e7c-53d7-9a65-ca038867e23e",
+      "code": "Q5",
+      "prompt": "K3와 K7에서 NOT NULL의 역할은? NULL을 빈 문자열과 같다고 설명해도 되는가?",
+      "modelAnswer": "K3의 serial_no와 K7의 cycle은 필수 열인데 NULL이므로 NOT NULL 위반이다. SQL NULL과 빈 문자열은 다르다. NOT NULL만으로 빈 문자열이나 잘못된 회차 형식을 모두 금지한 것은 아니다.",
+      "explanation": "이 실습은 식별·참조 제약을 확인한다. 값 형식·범위 검증은 별도 규칙이 필요하다.",
+      "answerCriteria": [
+        "두 필수 열을 특정한다.",
+        "NULL과 빈 문자열을 구분한다.",
+        "형식 검증의 미구현 범위를 적는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:4e7980bf-f859-53fa-bd60-7c8f3873845a",
+        "editorial:objective:f2e61401-0338-516d-bc04-ceef52e46cd6"
+      ],
+      "conceptIds": [
+        "editorial:concept:382279bb-9e33-515c-abc1-6aea5e7bc241"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad",
+        "editorial:scenario-evidence:54b9dd8e-2f02-5167-9150-1700f5657ac8"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:78324850-c0ab-5e32-8225-7fa6598388a0",
+      "code": "Q6",
+      "prompt": "K4와 K8이 구조 제약상 허용되는 이유는? 실제 점검 완료의 증거인가?",
+      "modelAnswer": "K4는 D30과 SN-503이 각각 새 값이고 label 중복은 허용된다. K8의 D20은 존재하며 (D20,2026-11)은 새 조합이다. 자료 삽입 허용은 실제 장비를 점검했거나 담당자에게 변경 권한이 있다는 증거가 아니다.",
+      "explanation": "허용된 자료 모양, 실제 행위 관찰, 업무 승인·인가를 각각 구분한다.",
+      "answerCriteria": [
+        "K4의 두 고유값과 이름 중복 허용을 적는다.",
+        "K8의 참조와 새 조합을 적는다.",
+        "실제 점검/인가와 분리한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:bf67e8af-40c6-51c6-b2aa-4ea4ea6c5be9",
+        "editorial:objective:4e7980bf-f859-53fa-bd60-7c8f3873845a",
+        "editorial:objective:f2e61401-0338-516d-bc04-ceef52e46cd6"
+      ],
+      "conceptIds": [
+        "editorial:concept:71ec356f-5861-57b7-a0f9-5f44b18dbdeb",
+        "editorial:concept:382279bb-9e33-515c-abc1-6aea5e7bc241"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad",
+        "editorial:scenario-evidence:c6ec5ac4-31bd-5c88-bd17-83a917519cf8",
+        "editorial:scenario-evidence:31d8a7a5-5912-51c4-b4c0-1f5db20243dc",
+        "editorial:scenario-evidence:54b9dd8e-2f02-5167-9150-1700f5657ac8"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:e5187a04-0698-5fb1-8048-3b91504a423a",
+      "code": "Q7",
+      "prompt": "점검에 새 inspection_id 기본키만 추가하면 같은 장비·회차의 중복 방지가 자동 유지되는가? 같은 회차에 재점검을 허용하면?",
+      "modelAnswer": "새 ID만 고유하게 하면 서로 다른 ID로 같은 장비·회차를 중복 저장할 수 있다. R01을 유지하려면 (asset_code,cycle)의 UNIQUE와 두 열의 NOT NULL도 유지해야 한다. 같은 회차의 여러 점검을 허용하는 새 정책이라면 시도 번호 등 한 건의 의미와 키·참조를 다시 정해야 한다.",
+      "explanation": "대리 식별자를 고르는 일과 업무상 중복 금지 규칙을 보존하는 일은 별개다. 정책 변경을 기존 규칙 위반 자료로 조용히 받아들이지 않는다.",
+      "answerCriteria": [
+        "새 ID 단독의 반례를 설명한다.",
+        "기존 조합 UNIQUE/NOT NULL을 유지한다.",
+        "재점검 정책에서 한 행·식별 규칙 재검토를 적는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:f30996cf-618f-584a-a969-0efadf0e30ee",
+        "editorial:objective:bf67e8af-40c6-51c6-b2aa-4ea4ea6c5be9"
+      ],
+      "conceptIds": [
+        "editorial:concept:e7f229f8-1a7c-55e8-aabb-74fb5489c681",
+        "editorial:concept:71ec356f-5861-57b7-a0f9-5f44b18dbdeb"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad",
+        "editorial:scenario-evidence:31d8a7a5-5912-51c4-b4c0-1f5db20243dc"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:51040eb1-ece8-5f31-a175-d290efacd27c",
+      "code": "Q8",
+      "prompt": "SQLite 실습과 편집 그래프가 PASS이면 정보처리산업기사 공식 출제 연결과 두 과정의 개념 동일성도 승인된 것인가?",
+      "modelAnswer": "아니다. PASS는 고정 입력의 제약 동작과 편집 참조 검사를 뜻한다. 정보처리산업기사의 공식 기준 판·세부 항목은 미확정이며 기존 정보처리기사 매핑을 가져오지 않았다. 공통 개념 연결은 PROPOSED 후보이고 공식 매핑·전문가·권리·공개는 HOLD다.",
+      "explanation": "테이블의 참조가 성립한다는 사실도 온톨로지 관계 의미·방향·범위의 승인을 대신하지 않는다.",
+      "answerCriteria": [
+        "실행/편집 QA 범위를 한정한다.",
+        "공식 판·세부 항목 미확정을 적는다.",
+        "의미·전문가·권리·공개 HOLD를 보존한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:f2e61401-0338-516d-bc04-ceef52e46cd6"
+      ],
+      "conceptIds": [
+        "editorial:concept:f54886e0-8210-51f0-9b0d-ed1d894910a3",
+        "editorial:concept:382279bb-9e33-515c-abc1-6aea5e7bc241"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    }
+  ],
+  "exercise": {
+    "id": "editorial:practice:f31f60b5-4160-59fa-a247-9e1ccbf1cd5b",
+    "code": "EX1",
+    "titleKo": "장비·회차 키 검토표와 메모리 SQL 비교",
+    "prompt": "R01의 키를 먼저 선택하고 K1–K8 기대값을 적는다. lab.sql·lab-cases.json을 읽고 verify_lab.py로 :memory: DB에서 비교한다. 예측·관찰·제약 근거·미확인 업무 조건을 따로 기록한다.",
+    "objectiveIds": [
+      "editorial:objective:49b9bbd4-4478-5215-a4f8-5e28a0d681c8",
+      "editorial:objective:f30996cf-618f-584a-a969-0efadf0e30ee",
+      "editorial:objective:bf67e8af-40c6-51c6-b2aa-4ea4ea6c5be9",
+      "editorial:objective:4e7980bf-f859-53fa-bd60-7c8f3873845a",
+      "editorial:objective:f2e61401-0338-516d-bc04-ceef52e46cd6"
+    ],
+    "conceptIds": [
+      "editorial:concept:f54886e0-8210-51f0-9b0d-ed1d894910a3",
+      "editorial:concept:e7f229f8-1a7c-55e8-aabb-74fb5489c681",
+      "editorial:concept:71ec356f-5861-57b7-a0f9-5f44b18dbdeb",
+      "editorial:concept:382279bb-9e33-515c-abc1-6aea5e7bc241"
+    ],
+    "scenarioEvidenceIds": [
+      "editorial:scenario-evidence:9f80b596-f6ba-5fd5-af72-899f5c2880ad",
+      "editorial:scenario-evidence:c6ec5ac4-31bd-5c88-bd17-83a917519cf8",
+      "editorial:scenario-evidence:31d8a7a5-5912-51c4-b4c0-1f5db20243dc",
+      "editorial:scenario-evidence:54b9dd8e-2f02-5167-9150-1700f5657ac8"
+    ],
+    "scored": false,
+    "automaticGrading": false,
+    "criteria": [
+      "한 행의 의미와 키 선택 근거를 기록한다.",
+      "K1–K8의 허용/제약 종류를 예측과 관찰로 나눈다.",
+      "연결별 외래 키 설정과 실패 후 상태 보존을 확인한다.",
+      "대리키/재점검 변경 시 재검토 항목을 적는다.",
+      "실제 장비·인가·공식 범위 검증으로 확대하지 않는다."
+    ]
+  },
+  "scoring": {
+    "scored": false,
+    "passThreshold": null,
+    "automaticGrading": false,
+    "learnerEvidenceWrites": 0
+  },
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
