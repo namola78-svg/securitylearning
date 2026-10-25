@@ -1,0 +1,205 @@
+{
+  "format": "securitylearning.programme-unscored-practice",
+  "formatRevision": 1,
+  "programmeId": "cred:info_process_industrial_engineer",
+  "questions": [
+    {
+      "id": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+      "code": "Q1",
+      "prompt": "S1에서 원본 inspection은3열인데 결과는 몇 열·몇 행인가? 원본 reading 열이 삭제되는가?",
+      "modelAnswer": "결과는 asset_code,cycle 두 열과4행이다. SELECT 목록에서 reading을 빼도 원본 열이나 값은 삭제되지 않는다.",
+      "explanation": "출력 열 선택과 저장 구조 변경을 구분한다. 네 장비·회차 조합은 각각 다른 점검 행이다.",
+      "answerCriteria": [
+        "결과 두 열의 순서를 적는다.",
+        "4행임을 적는다.",
+        "원본 열 삭제와 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc"
+      ],
+      "conceptIds": [
+        "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "code": "Q2",
+      "prompt": "S2의 반환 행 두 개와 제외되는 두 개의 장비·회차를 적어라.",
+      "modelAnswer": "반환은 D10/2026-10/정상과 D20/2026-10/재점검이다. D10/2026-11과 D20/2026-11은 제외된다.",
+      "explanation": "WHERE는 선택된 행을 결과에 포함하는 조건이다. 제외된 행을 원본에서 지우는 DELETE가 아니다.",
+      "answerCriteria": [
+        "반환 두 행을 맞춘다.",
+        "11월 두 행의 제외를 설명한다.",
+        "조회 제외와 삭제를 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+        "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835"
+      ],
+      "conceptIds": [
+        "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+        "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+      "code": "Q3",
+      "prompt": "“10월이며 상태가 정상 또는 재점검”을 의도할 때 S3와 S4 중 어느 쪽이 맞으며, 다른 쪽이 더 가져오는 행은?",
+      "modelAnswer": "S3가 의도에 맞는다. S4는 AND가 OR보다 먼저 묶여 “10월이고 정상” 또는 “재점검”으로 읽히므로 D20/2026-11/재점검도 반환한다.",
+      "explanation": "괄호는 출력 모양만 꾸미는 기호가 아니라 조건의 포함 범위를 명시한다. 두 조건을 모두10월로 제한하려면 상태 OR를 묶는다.",
+      "answerCriteria": [
+        "S3를 선택한다.",
+        "AND/OR 묶음 차이를 설명한다.",
+        "추가11월 행을 특정한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835"
+      ],
+      "conceptIds": [
+        "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+        "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+      "code": "Q4",
+      "prompt": "S5의 첫 두 행을 적고, ORDER BY cycle DESC만 있으면 두 행의 상대 순서까지 보장되는지 설명하라.",
+      "modelAnswer": "첫 두 행은 D10/2026-11/정상, D20/2026-11/재점검이다. cycle DESC만으로는 같은 회차의 두 행 중 어느 것이 먼저인지 정하지 못한다. asset_code ASC가 동률을 해소한다.",
+      "explanation": "이번 자료의 회차는 같은 길이의2026-10/2026-11 문자열이다. 이 정렬을 모든 날짜 표기의 시간순 정렬 보장으로 일반화하지 않는다.",
+      "answerCriteria": [
+        "첫 두 행을 순서대로 적는다.",
+        "같은 cycle의 동률을 적는다.",
+        "두 번째 정렬 기준의 역할과 표기 전제를 적는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401"
+      ],
+      "conceptIds": [
+        "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "code": "Q5",
+      "prompt": "S6에서 결과가0행이면 SQL 오류인가? 모든 점검 데이터가 없다는 뜻인가?",
+      "modelAnswer": "둘 다 아니다. 쿼리는 지정한 두 결과 열을 가지며 조건에 맞는 행이 없어0행을 반환한다. 다른 회차의4행은 그대로 있다.",
+      "explanation": "문장 오류·실행 예외와 정상 실행의 빈 결과를 구분한다. WHERE가 특정한 범위보다 큰 부재 주장을 하지 않는다.",
+      "answerCriteria": [
+        "0행 정상 결과와 오류를 구분한다.",
+        "결과 열은 유지됨을 적는다.",
+        "다른 회차 자료의 부재로 확대하지 않는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+        "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0"
+      ],
+      "conceptIds": [
+        "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+        "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "code": "Q6",
+      "prompt": "읽기 예제의 반환값과 원본 불변 검사가 PASS이면 실제 장비 점검·조회 권한·공식 출제 연결도 확인된 것인가?",
+      "modelAnswer": "아니다. 명시한 합성 입력의 SELECT 결과와 원본 자료 불변만 확인했다. 실제 장비 점검, 요청자 인증·인가, 공식 출제기준 연결은 다른 근거가 필요하며 승인 HOLD다.",
+      "explanation": "메모리 실행·업무 관찰·사람 승인·학습자 성취를 구분한다. 관계는 PROPOSED이고 canonical/학습 evidence를 쓰지 않는다.",
+      "answerCriteria": [
+        "합성 SELECT/자료 불변 범위를 적는다.",
+        "실제 행위·인가와 구분한다.",
+        "공식 매핑·전문가·권리·공개 HOLD를 유지한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0"
+      ],
+      "conceptIds": [
+        "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+        "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+        "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+        "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+        "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+        "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+        "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+        "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    }
+  ],
+  "exercise": {
+    "id": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+    "code": "EX1",
+    "titleKo": "여섯 SELECT의 열·행·순서 예상표",
+    "prompt": "S1–S6의 결과 열 이름·순서 있는 행 목록·필터 조건을 먼저 쓰고 메모리 실행과 비교한다. 예측·실제 반환·부족한 업무 근거를 분리한다.",
+    "objectiveIds": [
+      "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+      "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0"
+    ],
+    "conceptIds": [
+      "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd"
+    ],
+    "scenarioEvidenceIds": [
+      "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96"
+    ],
+    "scored": false,
+    "automaticGrading": false,
+    "criteria": [
+      "결과 열/행/순서를 각각 기록한다.",
+      "S3/S4의 포함 범위 반례를 설명한다.",
+      "S5 동률과 S6 빈 결과를 구분한다.",
+      "전체 원본 자료 불변과 미확인 업무/인가를 기록한다."
+    ]
+  },
+  "scoring": {
+    "scored": false,
+    "passThreshold": null,
+    "automaticGrading": false,
+    "learnerEvidenceWrites": 0
+  },
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
