@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "schemaDocuments": 11,
+  "rejectedMutationCount": 32,
+  "followupTests": 18,
+  "preservedTests": 106,
+  "checks": [
+    {
+      "file": "schema-result.json",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "new-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 10
+    },
+    {
+      "file": "upstream-schema-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 8
+    },
+    {
+      "file": "preserved-extension.json",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "file": "preserved-new-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 18
+    },
+    {
+      "file": "preserved-four-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 47
+    },
+    {
+      "file": "preserved-bridge-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 22
+    },
+    {
+      "file": "preserved-ontology-regressions.txt",
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 19
+    },
+    {
+      "file": "combined-gates.json",
+      "exitCode": 0,
+      "status": "PASS"
+    }
+  ],
+  "requiredGates": {
+    "editorial": "PASS",
+    "fullSchema": "PASS",
+    "objectiveReview": "PASS",
+    "securityReview": "PASS",
+    "inputStability": "PASS"
+  },
+  "legacyFullSchemaDocuments": 71,
+  "newTeachingExecutions": 0,
+  "semanticIdentityApprovals": 0,
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "remoteCI": "NOT_ASSESSED",
+  "localLinksChecked": 5,
+  "workflowYaml": "PASS_PYYAML_BASELOADER"
+}
