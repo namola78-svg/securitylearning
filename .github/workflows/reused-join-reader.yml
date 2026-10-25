@@ -1,0 +1,42 @@
+name: Fixed handbook JOIN reuse
+
+on:
+  pull_request:
+    paths:
+      - 'content/reused/handbook-v47/sql-join/**'
+      - 'content/INFO_PROCESS_INDUSTRIAL_READING_PATH_20261025_V2.md'
+      - 'content/validation/schema-engine-linux-cp312.lock'
+      - 'scripts/reused_join_reader.py'
+      - 'tests/test_reused_join_reader.py'
+      - '.github/workflows/reused-join-reader.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reused-join-reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Existing locked schema engine
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: Reuse and semantic boundary regressions
+        run: python -m unittest discover -s tests -p 'test_reused_join_reader.py' -v
+      - name: Source fidelity, schemas, references and memory SQL
+        run: python scripts/reused_join_reader.py > reused-join-result.json
+      - name: Preserve current reconstruction
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: reused-join-${{ github.event.pull_request.head.sha }}
+          path: reused-join-result.json
+          if-no-files-found: warn

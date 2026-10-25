@@ -1,0 +1,504 @@
+{
+  "status": "PASS",
+  "scope": "ADDITIVE_FIVE_PACKAGE_SCHEMA_AND_REVIEW_HANDOFF_NOT_APPROVAL",
+  "engine": "Draft202012Validator",
+  "dependencies": {
+    "attrs": "26.1.0",
+    "jsonschema": "4.25.1",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "typing_extensions": "4.16.0"
+  },
+  "schemaDocumentCount": 11,
+  "rejectedMutationCount": 32,
+  "schemaDocuments": [
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "schemaPath": "content/drafts/isms-p-auditor/control-evidence/package.schema.json",
+      "definition": "package",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/practice.ko.json",
+      "schemaPath": "content/drafts/isms-p-auditor/control-evidence/package.schema.json",
+      "definition": "practice",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "schemaPath": "content/drafts/cppg/purpose-retention/package.schema.json",
+      "definition": "package",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/practice.ko.json",
+      "schemaPath": "content/drafts/cppg/purpose-retention/package.schema.json",
+      "definition": "practice",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "schemaPath": "content/drafts/info-sec-engineer/log-evidence/package.schema.json",
+      "definition": "package",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/practice.ko.json",
+      "schemaPath": "content/drafts/info-sec-engineer/log-evidence/package.schema.json",
+      "definition": "practice",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "schemaPath": "content/drafts/info-sec-industrial-engineer/file-access/package.schema.json",
+      "definition": "package",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json",
+      "schemaPath": "content/drafts/info-sec-industrial-engineer/file-access/package.schema.json",
+      "definition": "practice",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+      "schemaPath": "content/drafts/info-process-industrial-engineer/tables-keys/package.schema.json",
+      "definition": "package",
+      "status": "PASS"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/practice.ko.json",
+      "schemaPath": "content/drafts/info-process-industrial-engineer/tables-keys/package.schema.json",
+      "definition": "practice",
+      "status": "PASS"
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.json",
+      "schemaPath": "content/drafts/info-process-industrial-engineer/tables-keys/package.schema.json",
+      "definition": "programmeStatus",
+      "status": "PASS"
+    }
+  ],
+  "mutationProbes": [
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "mutation": "invented-canonical-id",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "type"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "mutation": "invented-official-mapping",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/practice.ko.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/practice.ko.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "mutation": "invented-canonical-id",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "type"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "mutation": "invented-official-mapping",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/practice.ko.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/practice.ko.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "mutation": "invented-canonical-id",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "type"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "mutation": "invented-official-mapping",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/practice.ko.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/practice.ko.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "mutation": "invented-canonical-id",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "type"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "mutation": "invented-official-mapping",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+      "mutation": "invented-canonical-id",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "type"
+      ]
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+      "mutation": "copied-official-mapping",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/practice.ko.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/practice.ko.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.json",
+      "mutation": "missing-rights",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "required"
+      ]
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.json",
+      "mutation": "publication-escalation",
+      "status": "REJECTED_AS_EXPECTED",
+      "validators": [
+        "const"
+      ]
+    }
+  ],
+  "fourCandidateHandoff": 29,
+  "newContextHandoff": 4,
+  "verbatimUpstreamFiles": 3,
+  "structuralReview": {
+    "status": "PASS",
+    "scope": "FIVE_PACKAGE_EDITORIAL_NAVIGATION_AND_CONTEXT_EXTENSION_ONLY",
+    "packages": 5,
+    "entities": 196,
+    "internalRelations": 607,
+    "packageConcepts": 16,
+    "newObjectivePaths": 5,
+    "preservedSemanticCandidates": 29,
+    "newContextCandidates": 4,
+    "sourceFiles": 118,
+    "importedFilesPreserved": 28,
+    "programmeRows": 7,
+    "reusedReadings": 14,
+    "semanticIdentityApprovals": 0,
+    "newTeachingExecutions": 0,
+    "officialMappingApprovals": 0,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0,
+    "expertApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
+  },
+  "inputSha256": {
+    ".github/workflows/content-integrity.yml": "e10b09b1bacd8db40bb29a74a5875ab0f521c2af711524f699971cadc46c2e7c",
+    ".github/workflows/five-package-extension.yml": "5d37fd48bdbcdba48b2a3690e65e6b3da16b8cc48810adf3e113bc6b4489c12f",
+    ".github/workflows/five-package-schema-followup.yml": "6e8da51e8a84be7e3736a38628638a2e8c547bc0b00f0b9cd8176af9a191dffd",
+    "AGENTS.md": "edbf6544fb6a5d7b41f98a9e1612e6c14b65555e4893da6670c5e15e93df579f",
+    "CANONICAL_DATA_MODEL.md": "d2a31223f23097951c1a26104cf56d6387d9b1fdcc2a5552f445438bf15ca1cb",
+    "CONCEPT_MAPPING_SPEC.md": "fb4e7bf3b5e1bb309bf71953468ed56985d08dfc895ba91fb6c00d30c8b46ec1",
+    "RELATION_TYPE_CONTRACT.md": "1f54ae29c74e3a11801f6595495b568caaa5892de9aca476e9304ac9444e0768",
+    "SEVEN_CREDENTIAL_ONTOLOGY.md": "23f4ed0b095af1d757cc32898a9c016c09a8100b57094a820ffd715f0a3ca217",
+    "SKOS_PROJECTION_SPEC.md": "833adca40e6302c94735007ea9c2822ff6a6cdd86561eb88007599954f6a5f96",
+    "content/CANDIDATE_MODULE_INDEX.json": "2c98f321838aed23a158decf1046a68dfca03d8782ddf94ca56338f4348c84e5",
+    "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V4.json": "77d5771f4d718f09bee3055ce4cee5b02c18035dd520dc3cc17aead7c1bb0106",
+    "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.json": "155f865652e8c8495512a06471385774036e5aff08b546b3400ca4bab0b584d6",
+    "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.md": "ef9dd91a673a37c00c8286f95bcd3eb8034c71b4b97be76b5e715327671a9774",
+    "content/TABLES_KEYS_BASICS_REVIEW_20261025.md": "d4246d508dbe8732e378bd2ad75d2281c9b259b02d78afa68d0446fdcce46cb3",
+    "content/bridges/handbook-v47/LOCAL_VALIDATION.json": "169a9a1c45a774f9b070d49ba184a050e6cee5a19a9986af6776d74f7ff33635",
+    "content/bridges/handbook-v47/QUESTION_VARIANTS.ko.md": "660cf1d8f821d4499e6b937c2d7f5f0195eb444fe51f3ac969742a4096f99bb8",
+    "content/bridges/handbook-v47/README.md": "ee3be6f5c9af74708d29831c666d4e28ef9628a44e112b2a59c63c59e343dc01",
+    "content/bridges/handbook-v47/bridge.json": "3161def1c44a7c2c55a8f08855f670755b1a8211c5a130e829a3a5b95a5e6f59",
+    "content/bridges/handbook-v47/courses/cppg.ko.md": "b5ef82f4ecef91dd3c463ed4e6809f74c5a1649758afd8e329e97913c4903e54",
+    "content/bridges/handbook-v47/courses/information-engineer.ko.md": "aa905165d54398b0cd91b008baf3d937ef0cbd1c0cc17ac63c865433f09b9303",
+    "content/bridges/handbook-v47/courses/information-industrial.ko.md": "956ca00751354f5a76e8981243036549196f788eed84ab661921461f2bf7a4ac",
+    "content/bridges/handbook-v47/courses/isms-p.ko.md": "1d5dea0fb4fe6938db2ca06b39830649fd621a625c178ea2eaac3870cec5ed49",
+    "content/bridges/handbook-v47/courses/security-engineer.ko.md": "da457ace09933831cbe4d2c03dbf92ede9136dcf31f602be9a2341e55210bade",
+    "content/bridges/handbook-v47/courses/security-industrial.ko.md": "aa3d42991a295f657095956f4bf6838e41e67986a77096182ae80be7b67c2aaf",
+    "content/bridges/handbook-v47/courses/sw-weakness.ko.md": "db4e6d227bafe22861c5d3af7cd5c0ed1b491d6cbd1a47870dd9cff3952ebdd2",
+    "content/bridges/handbook-v47/domain-shell-execution-validation.json": "69b6f3432cb892efa6aaac83b8632a8bebfd994e1254c4a788cf497c57b3bc80",
+    "content/bridges/handbook-v47/domain-shell-fixtures.json": "37ebd5be00b8f1027e59d5b1a4ec012f918c9c0e643cf48f6a458e1fb5c0106b",
+    "content/bridges/handbook-v47/question-reconciliation.json": "984dc130a58fa7f0539243f0292432134cabad03955e3502c2f5d32cc5ba181d",
+    "content/bridges/handbook-v47/seven-track-source-snapshot.json": "8a3f61d05bc0f74d79bb3c4d3e92dea645ff1a27afd47c96f07f55ddf790e82e",
+    "content/bridges/handbook-v47/source-values.json": "76fd8c5144e2307da315c0de510c1af2b10140d95425aa108a20f5e57fa7b421",
+    "content/bridges/handbook-v47/verify_domain_shell.py": "0ad71364367c5019f62c2769dcad234d0ac568ebff869bcd64313a0b30d8d06c",
+    "content/drafts/cppg/purpose-retention/answers.ko.md": "820b11f3c10876c7960a12993814589daf0e91a8c62aa33882edc3cd2412a922",
+    "content/drafts/cppg/purpose-retention/learning-package.json": "c35693e31062e47dfdd2004d73e11d0759009c9417fadbe353a1411187ad8b34",
+    "content/drafts/cppg/purpose-retention/lesson.ko.md": "cd97c793c74040b349a08a0448cd21c03359042e5dba76892c07327710bfca7a",
+    "content/drafts/cppg/purpose-retention/package.schema.json": "78936e5c3ad26f75a60c5b5cb8631cdfbc1ecfc53eb0a6ef253becc82a19ebaa",
+    "content/drafts/cppg/purpose-retention/practice.ko.json": "8df3b1e04857fed3d20d84e83542ee1753962204d5a67a5294d8821b295a6a1e",
+    "content/drafts/info-process-engineer/c01/practice.ko.json": "b7a8fa53d9d039ba0c182944c96ef648dc8ccb8739b92571a2b3830172017c39",
+    "content/drafts/info-process-engineer/c02/practice.ko.json": "812c17b67821b31b18ca1f8b8b4ab49c03098fcca4267c069914979f6a1e502a",
+    "content/drafts/info-process-engineer/c03/practice.ko.json": "c1d1bdebcb1364ecde3da9e570f7d68bfb1faf666e791216d97b5656f3953816",
+    "content/drafts/info-process-engineer/c04/practice.ko.json": "279916a616459dca57c73d2070d7ebe82af31c50eed7108953f77bfbf39e6a3f",
+    "content/drafts/info-process-engineer/c05/practice.ko.json": "a0dcd3816eddccb814fec8be66040cc633f1855a634d1fab56aca3d58432e585",
+    "content/drafts/info-process-engineer/c06/practice.ko.json": "26f85ded4a9584a454bf7be9f9d65062add6e17ec9e6d178c39bbadace3f5363",
+    "content/drafts/info-process-engineer/c07/practice.ko.json": "19e94f5f7900366a6ed512a71c26e331320fe71667caeb66ad3162953c614d0b",
+    "content/drafts/info-process-engineer/c08/practice.ko.json": "ddbc7ca5a75497473e00f41c18e58c23f64c2ad3f20bd50f39450bfb4945d247",
+    "content/drafts/info-process-engineer/c09-a/practice.ko.json": "eb99c75556490dfa40bfb6cc1ad0add91ecab4a6f783f744d22b00c09abdde4a",
+    "content/drafts/info-process-engineer/c09-b/practice.ko.json": "0b52cb640d6252d3fac4ba70fc2c38599c8cb86f50b66e101386fb2e841e8df7",
+    "content/drafts/info-process-engineer/c10/practice.ko.json": "2cbf14185fb64b0c0f6616445c2b70b442e733daf84e7bbf6a9994fdf90d01a2",
+    "content/drafts/info-process-engineer/c11/practice.ko.json": "5ea9b0c5c9adaf56a59e5803cf37aa87262820746f9652bcd051050cab7ea8f3",
+    "content/drafts/info-process-engineer/c12/practice.ko.json": "fbfadad2128548bb20b2eb78ff60f3b6b2002f3e8391c54e28ef80310bc6170d",
+    "content/drafts/info-process-engineer/c13/practice.ko.json": "8625da9dc682853b4f01ccef92227df9734261531a7cc3144d858c6d84c6ccc9",
+    "content/drafts/info-process-engineer/c14/practice.ko.json": "0033f9366e200a94c35cf64c4dfb3f19eccf86cc56774fd50a1f432c741daf6b",
+    "content/drafts/info-process-engineer/c15/practice.ko.json": "785d6e12e204a4f601977475d515bc2586f1a17a9ae5a2e1ab73c29d2bcf41a9",
+    "content/drafts/info-process-engineer/c16/practice.ko.json": "4bb439f02f4a520be5b7c60db48d2e9f550f088d02c4cc654bad59a88a51fa85",
+    "content/drafts/info-process-industrial-engineer/tables-keys/answers.ko.md": "b9a7afe3bbc753aa03e796012b505f2b7237c429ca0adf51327a4360c5741b23",
+    "content/drafts/info-process-industrial-engineer/tables-keys/concept-connections.json": "6b26c7c7da928a0f9a9a4facc787769fe5faf2dd26c0e5cb29ca315e66227401",
+    "content/drafts/info-process-industrial-engineer/tables-keys/execution.receipt.json": "08a5fca54f4e7e3ce58ab9793d6cf45595546db8e6c33252eb119f23054387bf",
+    "content/drafts/info-process-industrial-engineer/tables-keys/lab-cases.json": "c6689cb18140171cbb681bf2ac2e452233a93de387af0f4182971a3b2ecaca99",
+    "content/drafts/info-process-industrial-engineer/tables-keys/lab.sql": "6824dc27038575ac66d01dd68d4790b27d9e44c340b7fb473ed91c449cf81f69",
+    "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json": "e7aeb69ea0b8ddb01b16e89a13ceefb23e2faf9dfdb4a1237abf915629557177",
+    "content/drafts/info-process-industrial-engineer/tables-keys/lesson.ko.md": "1906bf7881ad180901ff4bec4adcb81fdc492e204468b0988c00164d9ff7b38b",
+    "content/drafts/info-process-industrial-engineer/tables-keys/package.schema.json": "9480f8fdfef8c8f189eb3e8201ccc4736511aab185989e58ec53a02b91680985",
+    "content/drafts/info-process-industrial-engineer/tables-keys/practice.ko.json": "80b30caa0581b099ef1264cf147e72c431ed4205358c5ca5da4c9582d3e22e14",
+    "content/drafts/info-process-industrial-engineer/tables-keys/source-context.snapshot.json": "58dd4949c5f1a84166935c5f26585c3245ee82dc151a968b06f24915c073959b",
+    "content/drafts/info-process-industrial-engineer/tables-keys/source-review.json": "5f31892817a986677eb637341f5fe3a505e0b463108f1f5347c7d178f4ca7e40",
+    "content/drafts/info-process-industrial-engineer/tables-keys/verify_lab.py": "a0cc43e3ae6e688b452b37d4e626ca084b0beeb4e4456f6113efa3e74cf1a662",
+    "content/drafts/info-sec-engineer/log-evidence/answers.ko.md": "0b79496c594819cc30d9dddb0fa4987231591de1ad5f2e69e0a4c3b074d92e66",
+    "content/drafts/info-sec-engineer/log-evidence/learning-package.json": "741bb0268f9832f8d87cce625bfb8978e7cb58199563ae20153bf4e2b1d37c72",
+    "content/drafts/info-sec-engineer/log-evidence/lesson.ko.md": "3445a1e971e7c978545eb3c944bfae07da755f8aefdc14881d795ba8f570f743",
+    "content/drafts/info-sec-engineer/log-evidence/package.schema.json": "c479240fea5b51507d95305d3c8f5359b755a3b87df4af7401678acf499f4772",
+    "content/drafts/info-sec-engineer/log-evidence/practice.ko.json": "3d78ae81a9809d0a1b6c0db193a584773d2881bc2b4d4e6d1f265129c26dcee7",
+    "content/drafts/info-sec-industrial-engineer/file-access/answers.ko.md": "234e6fe1776116b06b70fd0eda076c425848c300fb98aefb33461b43337183d7",
+    "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json": "11519b74a89c34701559ea1222a66fa79b1a362bc407c97eccfeda8cf557235e",
+    "content/drafts/info-sec-industrial-engineer/file-access/lesson.ko.md": "5312966143a7e96ee320f54a2ddb61183f838f139f4cd33d1b22d76928982042",
+    "content/drafts/info-sec-industrial-engineer/file-access/package.schema.json": "f623821942ad3c936ec3ad00efe1e89bfa1cb60ded0fe7acfe2d25622d094a82",
+    "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json": "9b8f861b49f42a1bfbc7ae6fc3cb7e22d624019d039119b51b900fba01c20da0",
+    "content/drafts/isms-p-auditor/control-evidence/answers.ko.md": "34a5b2ca8f58c730ee8713b28b52f88541b2cce165712fb81f6802953ce1285c",
+    "content/drafts/isms-p-auditor/control-evidence/learning-package.json": "ed3a30fabe309abf31dce208379254293dd0837bc069d0ba5bf0a26744b1ff1f",
+    "content/drafts/isms-p-auditor/control-evidence/lesson.ko.md": "24ed5af41e73660d68dbbede4b2f930a3926f4173afe70565c024871591446af",
+    "content/drafts/isms-p-auditor/control-evidence/package.schema.json": "b0dfbff2f62a304f629ba82eb63215ae005c34d7c5265dea84a6e5a1b89d1ff0",
+    "content/drafts/isms-p-auditor/control-evidence/practice.ko.json": "a00e7f4fc1d54a4877e4d07087a7857da043bb1b1faf39d12e53f279e1ff4aae",
+    "content/reviews/four-package-ontology-20261025/README.ko.md": "a92e8b2874038bdfc0f871bbddae41ecbcec64484ab495ac2ccb1086766fef78",
+    "content/reviews/four-package-ontology-20261025/graph-audit.json": "aa77f6fe44e8d5fb4b8c34c5aac1d10a1121320dadd144f65df10aa0c8d22b9b",
+    "content/reviews/four-package-ontology-20261025/handoff.ko.md": "50b0749079cfad1c373eb9392539906691da34221aacd8318a96000e4f45aced",
+    "content/reviews/four-package-ontology-20261025/inputs.json": "afe82cf47e2789531bc69f272cc76dc30a096c2fc1a4f69963a98fa3c2f23c8b",
+    "content/reviews/four-package-ontology-20261025/local-validation.json": "f7638b77e7c1b5864674a1106c954f6bd8d2c4b8e81f74dccb5faef939ee89a8",
+    "content/reviews/four-package-ontology-20261025/new-regressions.txt": "40fdd251d1979d1d4c14ba6fc8dde82864a5ee778e84019e59b363704e3752ab",
+    "content/reviews/four-package-ontology-20261025/preserved-ontology-regressions.txt": "fbbcc6a1d59420ae60424fd5c1756ccbc1b3b84c8382c9f7ed7c9e08f0096d65",
+    "content/reviews/four-package-ontology-20261025/review-check.txt": "cb0e8854cddf8dce66b3e943a233e0e58bae9ab98888a6544b397fabdf24bca9",
+    "content/reviews/four-package-ontology-20261025/semantic-review.json": "dc66304eb0bfc31fffefab9bb4132daad78d2ea079903cbf31f0593817d8abe1",
+    "content/validation/evidence/cppg-purpose-retention/review_package.py": "dcd9744ea713fac23153cfa2a78fb528bc1d41ee2ed0290a91fbf75c53ff4fcf",
+    "content/validation/evidence/file-access-basics/review_package.py": "e8cb0aaef1c6d7ff6a30deb5ed33208722cbfe266ec586daa8fd660426968fbd",
+    "content/validation/evidence/isms-p-control-evidence/review_package.py": "fdfb694cdf083b0082e08a831988694b531e1148e56d169f341b70a4e647cf80",
+    "content/validation/evidence/security-log-analysis/review_package.py": "bad930db3f853e51b9262869252972436a1cc6d574c491a2cebd87f955a2953b",
+    "content/validation/evidence/tables-keys-basics/README.md": "d7c80861040f3dfe0067f56d22efcb311e0a16476edc3af4494cdc30528c869b",
+    "content/validation/evidence/tables-keys-basics/combined-gates.json": "a6a6361ab0401fd7f385fc2430204dc57a07d626b6df66b6737215bba8c3bbca",
+    "content/validation/evidence/tables-keys-basics/full-schema.json": "fa2d12ea93e85eced686d78c311a27e6415782d8437aff276589c339b1fb3ba6",
+    "content/validation/evidence/tables-keys-basics/gates.json": "ebab672bd3f86bef7d94ed1cf4295ce69ce834a4d73bda83b082718f2a54a4e1",
+    "content/validation/evidence/tables-keys-basics/package-probes.json": "88e25be462db10a05d422353c96a048d6e2c857dcfc7c8056908839e323bab0a",
+    "content/validation/evidence/tables-keys-basics/package-review.json": "7ed08d7ea669d2aea82b5782643072ed5bee02564cfa6df63b25f8ef820f00e5",
+    "content/validation/evidence/tables-keys-basics/preservation.json": "667c1ddd679ffb9c4330d3fb7713d0beaf55d6e6b448a04fa73988ddd0c31ec9",
+    "content/validation/evidence/tables-keys-basics/preserved-cppg-review.json": "0d217a1f47002a5c5f891519dcde4264ecedb23823e721a9d6bc60a045d0b0c2",
+    "content/validation/evidence/tables-keys-basics/preserved-file-review.json": "e5a9e94d94967336dcaf15370d82c5e13085da6f9d02c12f644c392fde0900e4",
+    "content/validation/evidence/tables-keys-basics/preserved-isms-review.json": "e6d87a358dc80537a52b66a5c778a775887da69e3267875a114d5722cbeb7962",
+    "content/validation/evidence/tables-keys-basics/preserved-log-review.json": "d9210bffb8d9968b5fa74f2fc8f39119cc4dd945abcb00b688752d95afe503a3",
+    "content/validation/evidence/tables-keys-basics/probe_package.py": "d16535126989b28d15e6ad1a0f4a5d6e8803dd18fc351c4795e41658a093015a",
+    "content/validation/evidence/tables-keys-basics/review_package.py": "9f527e33d86040a83bb48812cda14b3069df29395b7f3b7051844b0af165bee3",
+    "content/validation/ontology-catalog.json": "f3176948554a07dd5323f19a6444e3532541aa953d5a9842aaf2d4c9d0e8f6a9",
+    "content/validation/schema-engine-linux-cp312.lock": "fa2f97f114c4a7d3d6d0bfb5a92813d404268d0c5d04538917155299a9318c59",
+    "ontology/INTEGRATION_CONTRACT_V1.md": "47c72e731a0b6818076b2ef22ddeb898d6f032844215a76b1e4355a482a73776",
+    "ontology/fixtures/integration-contract-v1.json": "11deecf8673d6d051fcbf28d3798864d733bb3e80ba82f72bbc5b238f83f7a03",
+    "ontology/fixtures/synthetic-concepts.json": "edd44ec3b5f3d1ec73d2111585cc0e00bfcc23fd092d129b5eaa6e342a4d5617",
+    "ontology/integration-contract-v1.schema.json": "0ddc8356e065d7b913ac83c40c0cd1491baa8e5ae1799c5c56f154e4a8f882ef",
+    "ontology/official-source-registry.md": "be0d42d983a94bbcb38b81e07b5569215bf56b97fe6dae8a9fc4af2a555f1fea",
+    "ontology/validation-review.md": "bdbd2723c5fd4477a919c84479bcc95b378a504b913b3ecd08f585736652459f",
+    "scripts/five_package_extension.py": "7a96c512cab3c8362bdfc43d2d6a1c125069162e94abaa3524d7e13a75017305",
+    "scripts/five_package_schema_followup.py": "4b150cee0f4b116b636699a003d50aea78be0f68959ff4ecdbe50ede9bdd543a",
+    "scripts/four_package_handoff_render.py": "56768510484467c786fb4fa6ab4e50dc95798e9eb09e16f4a8b0bdba4afbb14e",
+    "scripts/four_package_ontology_review.py": "d80d32e209b7ff2d7af514324b53bf58bd6378596331ef30544d5406d9465c55",
+    "scripts/four_package_schema_review.py": "8ce11c640be22db8f062d03cc7f0c02460bb39cb35dbd4ef3c56ede2e325eb9a",
+    "scripts/handbook_programme_bridge.py": "a63546953859e60426d73652a7a8e20ac6aab93cacfa5c3b6099906d9c49fbc2",
+    "scripts/integration_contract_validation.py": "07eeac7d0ee64ae163e4c6a580ad816678ac31c5bb55957dfe9e2196ef837439",
+    "scripts/ontology_validation.py": "d1873242d309030b9e9f9e5cfedb083bf3b12edd2dd069b52fce5dd9f24e7ba3",
+    "tests/test_five_package_extension.py": "09872d450951f34a54c94b089b81a0bf9ae81ed0230274bb86a56d02024b6ca8",
+    "tests/test_five_package_schema_followup.py": "ba2f86a25b132ac267a0d6eb50298bf7f0704e6c0305a4a46f84be71c33376c1",
+    "tests/test_four_package_schema_review.py": "f849c2e1b9d2a955f6061e981803cfad3b511aeb62c38ddc943ee9d3f6a933a9",
+    "tests/test_ontology_validation.py": "42f02d0f78b7a472cf7e3cc50b09aba272dae565e71e18c4909990c9f49c6b7d"
+  },
+  "newTeachingExecutions": 0,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
