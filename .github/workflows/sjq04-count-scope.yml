@@ -1,0 +1,47 @@
+name: SJQ04 COUNT scope review
+
+on:
+  pull_request:
+    paths:
+      - 'content/reviews/sjq04-count-scope-20261026/**'
+      - 'content/reviews/industrial-three-reading-concepts-20261025/**'
+      - 'content/reused/handbook-v47/sql-join/**'
+      - 'content/validation/schema-engine-linux-cp312.lock'
+      - 'scripts/sjq04_count_scope_review.py'
+      - 'scripts/content_integrity.py'
+      - 'scripts/content_schema_validation.py'
+      - 'scripts/integration_contract_validation.py'
+      - 'tests/test_sjq04_count_scope_review.py'
+      - 'AGENTS.md'
+      - '.github/workflows/sjq04-count-scope.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  held-count-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Existing locked schema engine
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: SJQ04 preservation and held-candidate regressions
+        run: python -m unittest discover -s tests -p 'test_sjq04_count_scope_review.py' -v
+      - name: Current source, schema, reference and SQL review
+        run: python scripts/sjq04_count_scope_review.py > sjq04-count-scope-result.json
+      - name: Preserve current result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: sjq04-count-scope-${{ github.event.pull_request.head.sha }}
+          path: sjq04-count-scope-result.json
+          if-no-files-found: warn

@@ -1,0 +1,854 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independent SJQ04 held review profile; not canonical ontology schema",
+  "$defs": {
+    "candidates": {
+      "type": "object",
+      "required": [
+        "format",
+        "version",
+        "basedOnPr",
+        "baseHead",
+        "questionId",
+        "originalConceptIds",
+        "action",
+        "applied",
+        "sourceEdits",
+        "state",
+        "reviewer",
+        "decision",
+        "semanticEquivalenceApproved",
+        "canonicalRelationId",
+        "officialMappings",
+        "expertApproval",
+        "officialMappingApproval",
+        "rightsApproval",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable",
+        "comparisonOptions",
+        "reviewNoteCandidate",
+        "clarificationCandidate",
+        "objectiveCandidate",
+        "expertQuestions",
+        "preservedJoinHolds",
+        "canonicalWrites",
+        "learnerEvidenceWrites",
+        "globalReferenceClosureVerified"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer"
+        },
+        "basedOnPr": {
+          "type": "integer"
+        },
+        "baseHead": {
+          "type": "string",
+          "minLength": 1
+        },
+        "questionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "originalConceptIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "action": {
+          "const": "REVIEW_ONLY"
+        },
+        "applied": {
+          "const": false
+        },
+        "sourceEdits": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "state": {
+          "const": "PROPOSED"
+        },
+        "reviewer": {
+          "const": null
+        },
+        "decision": {
+          "const": null
+        },
+        "semanticEquivalenceApproved": {
+          "const": false
+        },
+        "canonicalRelationId": {
+          "const": null
+        },
+        "officialMappings": {
+          "const": []
+        },
+        "expertApproval": {
+          "const": "HOLD"
+        },
+        "officialMappingApproval": {
+          "const": "HOLD"
+        },
+        "rightsApproval": {
+          "const": "HOLD"
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        },
+        "comparisonOptions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "key",
+                  "titleKo",
+                  "newConcepts",
+                  "referenceOverlay",
+                  "fitKo",
+                  "state",
+                  "reviewer",
+                  "decision",
+                  "semanticEquivalenceApproved",
+                  "canonicalRelationId",
+                  "officialMappings",
+                  "expertApproval",
+                  "officialMappingApproval",
+                  "rightsApproval",
+                  "rightsStatus",
+                  "publicationDecision",
+                  "publishable"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "titleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "newConcepts": {
+                    "type": "array",
+                    "maxItems": 0
+                  },
+                  "referenceOverlay": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "target",
+                        "role",
+                        "state",
+                        "reviewer",
+                        "decision",
+                        "semanticEquivalenceApproved",
+                        "canonicalRelationId",
+                        "officialMappings",
+                        "expertApproval",
+                        "officialMappingApproval",
+                        "rightsApproval",
+                        "rightsStatus",
+                        "publicationDecision",
+                        "publishable"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "target": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "role": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "state": {
+                          "const": "PROPOSED"
+                        },
+                        "reviewer": {
+                          "const": null
+                        },
+                        "decision": {
+                          "const": null
+                        },
+                        "semanticEquivalenceApproved": {
+                          "const": false
+                        },
+                        "canonicalRelationId": {
+                          "const": null
+                        },
+                        "officialMappings": {
+                          "const": []
+                        },
+                        "expertApproval": {
+                          "const": "HOLD"
+                        },
+                        "officialMappingApproval": {
+                          "const": "HOLD"
+                        },
+                        "rightsApproval": {
+                          "const": "HOLD"
+                        },
+                        "rightsStatus": {
+                          "const": "UNKNOWN"
+                        },
+                        "publicationDecision": {
+                          "const": "HOLD"
+                        },
+                        "publishable": {
+                          "const": false
+                        }
+                      }
+                    }
+                  },
+                  "fitKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "state": {
+                    "const": "PROPOSED"
+                  },
+                  "reviewer": {
+                    "const": null
+                  },
+                  "decision": {
+                    "const": null
+                  },
+                  "semanticEquivalenceApproved": {
+                    "const": false
+                  },
+                  "canonicalRelationId": {
+                    "const": null
+                  },
+                  "officialMappings": {
+                    "const": []
+                  },
+                  "expertApproval": {
+                    "const": "HOLD"
+                  },
+                  "officialMappingApproval": {
+                    "const": "HOLD"
+                  },
+                  "rightsApproval": {
+                    "const": "HOLD"
+                  },
+                  "rightsStatus": {
+                    "const": "UNKNOWN"
+                  },
+                  "publicationDecision": {
+                    "const": "HOLD"
+                  },
+                  "publishable": {
+                    "const": false
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "key",
+                  "titleKo",
+                  "newConcepts",
+                  "referenceOverlay",
+                  "fitKo",
+                  "state",
+                  "reviewer",
+                  "decision",
+                  "semanticEquivalenceApproved",
+                  "canonicalRelationId",
+                  "officialMappings",
+                  "expertApproval",
+                  "officialMappingApproval",
+                  "rightsApproval",
+                  "rightsStatus",
+                  "publicationDecision",
+                  "publishable"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "titleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "newConcepts": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "candidateKey",
+                        "kind",
+                        "labelKo",
+                        "definitionKo",
+                        "scopeKo",
+                        "excludedScope",
+                        "state",
+                        "reviewer",
+                        "decision",
+                        "semanticEquivalenceApproved",
+                        "canonicalRelationId",
+                        "officialMappings",
+                        "expertApproval",
+                        "officialMappingApproval",
+                        "rightsApproval",
+                        "rightsStatus",
+                        "publicationDecision",
+                        "publishable"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "candidateKey": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "kind": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "labelKo": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "definitionKo": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "scopeKo": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "excludedScope": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "state": {
+                          "const": "PROPOSED"
+                        },
+                        "reviewer": {
+                          "const": null
+                        },
+                        "decision": {
+                          "const": null
+                        },
+                        "semanticEquivalenceApproved": {
+                          "const": false
+                        },
+                        "canonicalRelationId": {
+                          "const": null
+                        },
+                        "officialMappings": {
+                          "const": []
+                        },
+                        "expertApproval": {
+                          "const": "HOLD"
+                        },
+                        "officialMappingApproval": {
+                          "const": "HOLD"
+                        },
+                        "rightsApproval": {
+                          "const": "HOLD"
+                        },
+                        "rightsStatus": {
+                          "const": "UNKNOWN"
+                        },
+                        "publicationDecision": {
+                          "const": "HOLD"
+                        },
+                        "publishable": {
+                          "const": false
+                        }
+                      }
+                    }
+                  },
+                  "referenceOverlay": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "target",
+                        "role",
+                        "state",
+                        "reviewer",
+                        "decision",
+                        "semanticEquivalenceApproved",
+                        "canonicalRelationId",
+                        "officialMappings",
+                        "expertApproval",
+                        "officialMappingApproval",
+                        "rightsApproval",
+                        "rightsStatus",
+                        "publicationDecision",
+                        "publishable"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "target": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "role": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "state": {
+                          "const": "PROPOSED"
+                        },
+                        "reviewer": {
+                          "const": null
+                        },
+                        "decision": {
+                          "const": null
+                        },
+                        "semanticEquivalenceApproved": {
+                          "const": false
+                        },
+                        "canonicalRelationId": {
+                          "const": null
+                        },
+                        "officialMappings": {
+                          "const": []
+                        },
+                        "expertApproval": {
+                          "const": "HOLD"
+                        },
+                        "officialMappingApproval": {
+                          "const": "HOLD"
+                        },
+                        "rightsApproval": {
+                          "const": "HOLD"
+                        },
+                        "rightsStatus": {
+                          "const": "UNKNOWN"
+                        },
+                        "publicationDecision": {
+                          "const": "HOLD"
+                        },
+                        "publishable": {
+                          "const": false
+                        }
+                      }
+                    }
+                  },
+                  "fitKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "state": {
+                    "const": "PROPOSED"
+                  },
+                  "reviewer": {
+                    "const": null
+                  },
+                  "decision": {
+                    "const": null
+                  },
+                  "semanticEquivalenceApproved": {
+                    "const": false
+                  },
+                  "canonicalRelationId": {
+                    "const": null
+                  },
+                  "officialMappings": {
+                    "const": []
+                  },
+                  "expertApproval": {
+                    "const": "HOLD"
+                  },
+                  "officialMappingApproval": {
+                    "const": "HOLD"
+                  },
+                  "rightsApproval": {
+                    "const": "HOLD"
+                  },
+                  "rightsStatus": {
+                    "const": "UNKNOWN"
+                  },
+                  "publicationDecision": {
+                    "const": "HOLD"
+                  },
+                  "publishable": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "reviewNoteCandidate": {
+          "type": "object",
+          "required": [
+            "questionId",
+            "placement",
+            "textKo",
+            "state",
+            "reviewer",
+            "decision",
+            "semanticEquivalenceApproved",
+            "canonicalRelationId",
+            "officialMappings",
+            "expertApproval",
+            "officialMappingApproval",
+            "rightsApproval",
+            "rightsStatus",
+            "publicationDecision",
+            "publishable"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "questionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "placement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "textKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "state": {
+              "const": "PROPOSED"
+            },
+            "reviewer": {
+              "const": null
+            },
+            "decision": {
+              "const": null
+            },
+            "semanticEquivalenceApproved": {
+              "const": false
+            },
+            "canonicalRelationId": {
+              "const": null
+            },
+            "officialMappings": {
+              "const": []
+            },
+            "expertApproval": {
+              "const": "HOLD"
+            },
+            "officialMappingApproval": {
+              "const": "HOLD"
+            },
+            "rightsApproval": {
+              "const": "HOLD"
+            },
+            "rightsStatus": {
+              "const": "UNKNOWN"
+            },
+            "publicationDecision": {
+              "const": "HOLD"
+            },
+            "publishable": {
+              "const": false
+            }
+          }
+        },
+        "clarificationCandidate": {
+          "type": "object",
+          "required": [
+            "placement",
+            "promptAddendumKo",
+            "explanationAddendumKo",
+            "scoringConsiderationsKo",
+            "appliedToScoring",
+            "state",
+            "reviewer",
+            "decision",
+            "semanticEquivalenceApproved",
+            "canonicalRelationId",
+            "officialMappings",
+            "expertApproval",
+            "officialMappingApproval",
+            "rightsApproval",
+            "rightsStatus",
+            "publicationDecision",
+            "publishable"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "placement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "promptAddendumKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "explanationAddendumKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scoringConsiderationsKo": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "appliedToScoring": {
+              "const": false
+            },
+            "state": {
+              "const": "PROPOSED"
+            },
+            "reviewer": {
+              "const": null
+            },
+            "decision": {
+              "const": null
+            },
+            "semanticEquivalenceApproved": {
+              "const": false
+            },
+            "canonicalRelationId": {
+              "const": null
+            },
+            "officialMappings": {
+              "const": []
+            },
+            "expertApproval": {
+              "const": "HOLD"
+            },
+            "officialMappingApproval": {
+              "const": "HOLD"
+            },
+            "rightsApproval": {
+              "const": "HOLD"
+            },
+            "rightsStatus": {
+              "const": "UNKNOWN"
+            },
+            "publicationDecision": {
+              "const": "HOLD"
+            },
+            "publishable": {
+              "const": false
+            }
+          }
+        },
+        "objectiveCandidate": {
+          "type": "object",
+          "required": [
+            "candidateKey",
+            "textKo",
+            "replacesObjectiveId",
+            "state",
+            "reviewer",
+            "decision",
+            "semanticEquivalenceApproved",
+            "canonicalRelationId",
+            "officialMappings",
+            "expertApproval",
+            "officialMappingApproval",
+            "rightsApproval",
+            "rightsStatus",
+            "publicationDecision",
+            "publishable"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "candidateKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "textKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "replacesObjectiveId": {
+              "type": "null"
+            },
+            "state": {
+              "const": "PROPOSED"
+            },
+            "reviewer": {
+              "const": null
+            },
+            "decision": {
+              "const": null
+            },
+            "semanticEquivalenceApproved": {
+              "const": false
+            },
+            "canonicalRelationId": {
+              "const": null
+            },
+            "officialMappings": {
+              "const": []
+            },
+            "expertApproval": {
+              "const": "HOLD"
+            },
+            "officialMappingApproval": {
+              "const": "HOLD"
+            },
+            "rightsApproval": {
+              "const": "HOLD"
+            },
+            "rightsStatus": {
+              "const": "UNKNOWN"
+            },
+            "publicationDecision": {
+              "const": "HOLD"
+            },
+            "publishable": {
+              "const": false
+            }
+          }
+        },
+        "expertQuestions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "questionKo",
+              "evidencePointers",
+              "reviewer",
+              "decision"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "questionKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidencePointers": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "reviewer": {
+                "const": null
+              },
+              "decision": {
+                "const": null
+              }
+            }
+          }
+        },
+        "preservedJoinHolds": {
+          "type": "object",
+          "required": [
+            "sourceUnitDifferences",
+            "originalFixtureBytesAvailable",
+            "originalQueryByteIdentityVerified",
+            "displayQueryHashesMatchingOriginalDeclarations",
+            "decision"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sourceUnitDifferences": {
+              "type": "integer"
+            },
+            "originalFixtureBytesAvailable": {
+              "type": "boolean"
+            },
+            "originalQueryByteIdentityVerified": {
+              "type": "boolean"
+            },
+            "displayQueryHashesMatchingOriginalDeclarations": {
+              "type": "integer"
+            },
+            "decision": {
+              "const": "HOLD_NO_SOURCE_REPAIR_OR_OWNERSHIP_INFERENCE"
+            }
+          }
+        },
+        "canonicalWrites": {
+          "const": 0
+        },
+        "learnerEvidenceWrites": {
+          "const": 0
+        },
+        "globalReferenceClosureVerified": {
+          "const": false
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "local",
+          "path",
+          "gitBlobSha",
+          "ref",
+          "sha256",
+          "sizeBytes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "local": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gitBlobSha": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sizeBytes": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}
