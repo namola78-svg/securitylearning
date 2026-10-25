@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "scope": "FOLLOWUP_OF_PR116_FIRST_SUBMISSION",
+  "priorHead": "afa02a548ebee6d64a773979d2fe3d50bec6061b",
+  "pythonVersion": "3.12.14",
+  "checks": [
+    {
+      "name": "review-regressions",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_four_package_review.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "resultPath": "content/reviews/four-package-ontology-20261025/followup-schema/review-regressions.txt"
+    },
+    {
+      "name": "schema-regressions",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_four_package_schema_review.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "resultPath": "content/reviews/four-package-ontology-20261025/followup-schema/schema-regressions.txt"
+    },
+    {
+      "name": "ontology-regressions",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_ontology_validation.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "resultPath": "content/reviews/four-package-ontology-20261025/followup-schema/ontology-regressions.txt"
+    },
+    {
+      "name": "schema-result",
+      "command": [
+        "python",
+        "scripts/four_package_schema_review.py"
+      ],
+      "exitCode": 0,
+      "resultPath": "content/reviews/four-package-ontology-20261025/followup-schema/schema-result.json"
+    }
+  ],
+  "reviewTests": 49,
+  "schemaTests": 8,
+  "preservedOntologyTests": 19,
+  "totalTests": 76,
+  "skip": 0,
+  "schemaDocumentCount": 8,
+  "rejectedSchemaMutationCount": 24,
+  "humanReviewHandoffRows": 29,
+  "unchangedPinnedInputs": 45,
+  "fullLegacyContentRegression": "NOT_RUN",
+  "browserProductTests": "NOT_RUN",
+  "shaclRdfTests": "NOT_RUN",
+  "canonicalWrites": 0,
+  "rightsStatus": "UNKNOWN",
+  "expertApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "workflowParse": "PASS",
+  "documentLocalLinks": "PASS"
+}

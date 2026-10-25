@@ -22,6 +22,7 @@ class FourPackageReviewTests(unittest.TestCase):
         manifest = json.loads((ROOT / review.REVIEW / 'inputs.json').read_text())
         paths = [x['path'] for x in manifest['files']]
         paths += [str(p.relative_to(ROOT)) for p in (ROOT / review.REVIEW).glob('*.json')]
+        paths += [str(review.REVIEW / 'handoff.ko.md')]
         for name in paths:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -223,6 +224,15 @@ class FourPackageReviewTests(unittest.TestCase):
         self.change(review.REVIEW/'graph-audit.json',lambda d:d['packages'][0]['relations'].pop())
         with self.assertRaisesRegex(ValueError,'GRAPH_AUDIT_DRIFT'):
             review.run(self.root)
+
+    def test_handoff_cannot_invent_definition(self):
+        path=self.root/review.REVIEW/'handoff.ko.md'
+        path.write_text(path.read_text().replace('자료가 가리키는 대상', '변경된 정의', 1))
+        with self.assertRaisesRegex(ValueError, 'HANDOFF_RENDER_DRIFT'):
+            review.run(self.root)
+
+    def test_changed_candidate_reason_requires_matching_handoff(self):
+        self.semantic(lambda d:d['candidates'][0].update(rationaleKo='새 근거 미반영'), 'HANDOFF_RENDER_DRIFT')
 
     def test_cli_fails_closed(self):
         (self.root/review.REVIEW/'semantic-review.json').unlink()

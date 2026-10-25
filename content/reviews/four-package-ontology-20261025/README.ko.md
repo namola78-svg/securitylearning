@@ -4,7 +4,24 @@
 
 152개 편집 엔티티와 465개 관계를 전수 대조했다. 참조·방향·과정 소유권은 로컬 검사 PASS다. **의미 동일성, 공식 출제기준 매핑, canonical ID 및 운영 공개는 승인하지 않았다.** 네 패키지 바이트와 기존 편집 ID·관계는 모두 보존한다.
 
-## 검토 결과와 읽는 순서
+
+## 후속 검증 — 정식 스키마 엔진 및 사람 검토표
+
+2026-10-25 후속 실행에서 기존 hash lock의6개 wheel SHA-256을 검증해 격리 환경에 설치했다. **정식 Draft202012 엔진8문서 PASS, 승인/권리/canonical/공식 매핑 변형24건 모두 거부**했다. 새 검사49개·스키마 회귀8개·보존 온톨로지 회귀19개, 총76개 테스트가 통과했다. 아래의47개/19개 및 스키마 NOT_RUN은 최초 제출 시점의 기록이며 덮어쓰지 않는다.
+
+[양쪽 정의·범위·근거 위치를 담은29건 검토표](handoff.ko.md)를 추가했다. 원래29개 분류·이유·질문은 변경하지 않았다. 검토표는 semantic-review.json의 두 endpoint 정의/판/과정 소속과 지원 본문·문항·문맥 출처를 기계적으로 재현하며, 원형과 렌더링이 달라지면 검사에 실패한다. 실제 사람의 검토·판정은 여전히 null이다.
+
+[정식 엔진 결과](followup-schema/schema-result.json) · [후속 회귀 및 보존 검증](followup-schema/validation.json). 기존 dependency lock과4개 schema, 패키지/문항/본문/해설, 152개ID·465관계 및 의미 후보29건은 변경0이다. 기존 workflow는 보존하고 이번 PR에서 만든 독립 workflow에만 schema job을 추가했다. 별도 전체 콘텐츠/브라우저/SHACL/RDF·운영 검증으로 확대 해석하지 않는다.
+
+재현(기존 lock에 맞는 CPython3.12 환경):
+
+```bash
+python -m pip install --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+python scripts/four_package_schema_review.py
+python -m unittest discover -s tests -p 'test_four_package_schema_review.py' -v
+```
+
+## 최초 제출의 검토 결과와 읽는 순서
 
 - [graph-audit.json](graph-audit.json): 152개 엔티티의 원래 ID/locator/소유 과정, 465개 관계의 원래 배열 위치·방향·타입, 24문항/4실습의 목표·개념·가상 근거·해설 연결을 보존한 대조표.
 - [semantic-review.json](semantic-review.json): 새 패키지 개념 12개, 기존 정의 레코드 37개, 과정 간 54쌍 및 기존 정의와의 444개 비교 기록, 근거·차이·질문을 갖춘 검토 후보 29건.
