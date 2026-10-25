@@ -1,0 +1,364 @@
+{
+  "format": "securitylearning.sw-learning-path-integration",
+  "formatRevision": 1,
+  "preparedOn": "2026-10-26",
+  "sourceHeads": {
+    "ta07WorkbookPr126": "f96de98b0b0a9d58f7ad41807ad890386089a5b6",
+    "td07PackagePr128": "49647b4bc4be84bfb191983bd942d5b3ba967ce7",
+    "commonPr123": "2006a63a2619ac45f83af6939f87a984d869c620"
+  },
+  "programmeId": "prog:sw_weakness_diagnostician",
+  "programmeType": "program",
+  "steps": [
+    {
+      "order": 1,
+      "titleKo": "현재 주체와 D7 read 권한 구분",
+      "path": "content/drafts/sw-weakness/object-authorization/lesson.ko.md",
+      "packageId": "editorial:package:0031fc94-efe7-5b76-a6e8-ff8de2bb5d5a"
+    },
+    {
+      "order": 2,
+      "titleKo": "원본·합성 관찰·미실행을 나눈 보고서 작성",
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/workbook.ko.md",
+      "exerciseId": "editorial:practice:6acd1b90-413b-5d36-8cff-543df67d402e"
+    },
+    {
+      "order": 3,
+      "titleKo": "업로드 메타데이터의 정확한 자료형·경계 구분",
+      "path": "content/drafts/sw-weakness/upload-metadata/lesson.ko.md",
+      "packageId": "editorial:package:3675a903-aa50-5ba4-9df7-1bc3398332d6"
+    },
+    {
+      "order": 4,
+      "titleKo": "두 단원의 판정 범위를 아래 비교표로 점검",
+      "path": "content/integrations/sw-learning-path-20261026/STUDY_PATH.ko.md"
+    }
+  ],
+  "readingOrderKind": "EDITORIAL_SUGGESTION_NOT_OFFICIAL_PREREQUISITE",
+  "conceptDefinitions": [
+    {
+      "editorialId": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+      "labelKo": "소프트웨어 보안 설계",
+      "definitionKo": "자산·보안 요구·위험에 대응하는 구성과 데이터 흐름의 보호 방식을 결정하는 활동.",
+      "packageId": "editorial:package:0031fc94-efe7-5b76-a6e8-ff8de2bb5d5a",
+      "sourceFile": "content/drafts/sw-weakness/object-authorization/learning-package.json",
+      "sourcePointer": "/concepts/0",
+      "treatment": "PRESERVED_DEFINITION_NOT_NEW_EQUIVALENCE_OR_PREREQUISITE",
+      "reviewer": null,
+      "decision": null,
+      "canonicalId": null,
+      "semanticEquivalenceApproved": false
+    },
+    {
+      "editorialId": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+      "labelKo": "대상별 인가",
+      "definitionKo": "신뢰된 주체가 특정 대상에 특정 행위를 할 수 있는지 현재 조건으로 판단하는 과정.",
+      "packageId": "editorial:package:0031fc94-efe7-5b76-a6e8-ff8de2bb5d5a",
+      "sourceFile": "content/drafts/sw-weakness/object-authorization/learning-package.json",
+      "sourcePointer": "/concepts/1",
+      "treatment": "PRESERVED_DEFINITION_NOT_NEW_EQUIVALENCE_OR_PREREQUISITE",
+      "reviewer": null,
+      "decision": null,
+      "canonicalId": null,
+      "semanticEquivalenceApproved": false
+    },
+    {
+      "editorialId": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+      "labelKo": "검증 근거의 범위",
+      "definitionKo": "실행·관찰·계획의 상태와 적용 환경을 구분해 확인한 주장과 미검증 주장을 나누는 개념.",
+      "packageId": "editorial:package:0031fc94-efe7-5b76-a6e8-ff8de2bb5d5a",
+      "sourceFile": "content/drafts/sw-weakness/object-authorization/learning-package.json",
+      "sourcePointer": "/concepts/2",
+      "treatment": "PRESERVED_DEFINITION_NOT_NEW_EQUIVALENCE_OR_PREREQUISITE",
+      "reviewer": null,
+      "decision": null,
+      "canonicalId": null,
+      "semanticEquivalenceApproved": false
+    },
+    {
+      "editorialId": "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+      "labelKo": "입력값 검증",
+      "definitionKo": "데이터를 사용하기 전에 형식·자료형 및 업무 의미의 조건을 확인하는 통제.",
+      "packageId": "editorial:package:3675a903-aa50-5ba4-9df7-1bc3398332d6",
+      "sourceFile": "content/drafts/sw-weakness/upload-metadata/learning-package.json",
+      "sourcePointer": "/concepts/0",
+      "treatment": "PRESERVED_DEFINITION_NOT_NEW_EQUIVALENCE_OR_PREREQUISITE",
+      "reviewer": null,
+      "decision": null,
+      "canonicalId": null,
+      "semanticEquivalenceApproved": false
+    },
+    {
+      "editorialId": "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+      "labelKo": "입력 구문 검증",
+      "definitionKo": "필드·형식·자료형 등 입력의 구문 조건을 확인하는 검증.",
+      "packageId": "editorial:package:3675a903-aa50-5ba4-9df7-1bc3398332d6",
+      "sourceFile": "content/drafts/sw-weakness/upload-metadata/learning-package.json",
+      "sourcePointer": "/concepts/1",
+      "treatment": "PRESERVED_DEFINITION_NOT_NEW_EQUIVALENCE_OR_PREREQUISITE",
+      "reviewer": null,
+      "decision": null,
+      "canonicalId": null,
+      "semanticEquivalenceApproved": false
+    },
+    {
+      "editorialId": "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393",
+      "labelKo": "입력 업무 규칙 검증",
+      "definitionKo": "구문을 통과한 입력이 정해진 업무 의미·범위·상호 조건에 맞는지 확인하는 검증.",
+      "packageId": "editorial:package:3675a903-aa50-5ba4-9df7-1bc3398332d6",
+      "sourceFile": "content/drafts/sw-weakness/upload-metadata/learning-package.json",
+      "sourcePointer": "/concepts/2",
+      "treatment": "PRESERVED_DEFINITION_NOT_NEW_EQUIVALENCE_OR_PREREQUISITE",
+      "reviewer": null,
+      "decision": null,
+      "canonicalId": null,
+      "semanticEquivalenceApproved": false
+    }
+  ],
+  "caseComparisons": [
+    {
+      "code": "G1",
+      "kind": "OBJECT_READ_AUTHORIZATION_MODEL",
+      "recordedObserved": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "sourceFile": "content/drafts/sw-weakness/object-authorization/execution.receipt.json",
+      "sourcePointer": "/staticObservations/0",
+      "originalExecutionState": "NOT_RUN",
+      "uploadAuthorization": "NOT_EVALUATED",
+      "fileContentSafety": "NOT_EVALUATED",
+      "unsupportedInference": "D7 read 판정을 업로드 허가나 파일 내용 안전성으로 전용하지 않는다."
+    },
+    {
+      "code": "G2",
+      "kind": "OBJECT_READ_AUTHORIZATION_MODEL",
+      "recordedObserved": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "sourceFile": "content/drafts/sw-weakness/object-authorization/execution.receipt.json",
+      "sourcePointer": "/staticObservations/1",
+      "originalExecutionState": "NOT_RUN",
+      "uploadAuthorization": "NOT_EVALUATED",
+      "fileContentSafety": "NOT_EVALUATED",
+      "unsupportedInference": "D7 read 판정을 업로드 허가나 파일 내용 안전성으로 전용하지 않는다."
+    },
+    {
+      "code": "G3",
+      "kind": "OBJECT_READ_AUTHORIZATION_MODEL",
+      "recordedObserved": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "sourceFile": "content/drafts/sw-weakness/object-authorization/execution.receipt.json",
+      "sourcePointer": "/staticObservations/2",
+      "originalExecutionState": "NOT_RUN",
+      "uploadAuthorization": "NOT_EVALUATED",
+      "fileContentSafety": "NOT_EVALUATED",
+      "unsupportedInference": "D7 read 판정을 업로드 허가나 파일 내용 안전성으로 전용하지 않는다."
+    },
+    {
+      "code": "G4",
+      "kind": "OBJECT_READ_AUTHORIZATION_MODEL",
+      "recordedObserved": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "sourceFile": "content/drafts/sw-weakness/object-authorization/execution.receipt.json",
+      "sourcePointer": "/staticObservations/3",
+      "originalExecutionState": "NOT_RUN",
+      "uploadAuthorization": "NOT_EVALUATED",
+      "fileContentSafety": "NOT_EVALUATED",
+      "unsupportedInference": "D7 read 판정을 업로드 허가나 파일 내용 안전성으로 전용하지 않는다."
+    },
+    {
+      "code": "P1",
+      "kind": "UPLOAD_METADATA_CONTRACT_MODEL",
+      "input": {
+        "extension": ".pdf",
+        "size": 1048576
+      },
+      "recordedObserved": {
+        "metadataDecision": "ALLOW",
+        "reason": "METADATA_ALLOW",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "sourceFile": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json",
+      "sourcePointer": "/observations/0",
+      "originalExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+      "uploadAuthorization": "NOT_EVALUATED",
+      "fileContentSafety": "NOT_EVALUATED",
+      "unsupportedInference": "메타데이터 ALLOW/REJECT를 파일 내용 안전·악성·업로드 인가 판정으로 전용하지 않는다."
+    },
+    {
+      "code": "P2",
+      "kind": "UPLOAD_METADATA_CONTRACT_MODEL",
+      "input": {
+        "extension": ".pdf",
+        "size": 1048577
+      },
+      "recordedObserved": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_RANGE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "sourceFile": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json",
+      "sourcePointer": "/observations/1",
+      "originalExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+      "uploadAuthorization": "NOT_EVALUATED",
+      "fileContentSafety": "NOT_EVALUATED",
+      "unsupportedInference": "메타데이터 ALLOW/REJECT를 파일 내용 안전·악성·업로드 인가 판정으로 전용하지 않는다."
+    },
+    {
+      "code": "P3",
+      "kind": "UPLOAD_METADATA_CONTRACT_MODEL",
+      "input": {
+        "extension": ".pdf",
+        "size": "100"
+      },
+      "recordedObserved": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_TYPE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "sourceFile": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json",
+      "sourcePointer": "/observations/2",
+      "originalExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+      "uploadAuthorization": "NOT_EVALUATED",
+      "fileContentSafety": "NOT_EVALUATED",
+      "unsupportedInference": "메타데이터 ALLOW/REJECT를 파일 내용 안전·악성·업로드 인가 판정으로 전용하지 않는다."
+    },
+    {
+      "code": "P4",
+      "kind": "UPLOAD_METADATA_CONTRACT_MODEL",
+      "input": {
+        "extension": ".pdf",
+        "size": true
+      },
+      "recordedObserved": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_TYPE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "sourceFile": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json",
+      "sourcePointer": "/observations/3",
+      "originalExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+      "uploadAuthorization": "NOT_EVALUATED",
+      "fileContentSafety": "NOT_EVALUATED",
+      "unsupportedInference": "메타데이터 ALLOW/REJECT를 파일 내용 안전·악성·업로드 인가 판정으로 전용하지 않는다."
+    }
+  ],
+  "revocationExamples": {
+    "serial": {
+      "samePrincipal": "reviewer7",
+      "sameDocument": "D7",
+      "before": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "after": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "status": "PASS",
+      "requestCount": 2
+    },
+    "ownerGrantSurvives": {
+      "samePrincipal": "owner7",
+      "sameDocument": "D7",
+      "before": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "after": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "status": "PASS",
+      "requestCount": 2
+    },
+    "scope": "PRESERVED_SERIAL_MODEL_OBSERVATIONS_NOT_UPLOAD_AUTHORIZATION_OR_CONCURRENCY_PROOF"
+  },
+  "counts": {
+    "programmes": 7,
+    "independentPackages": 7,
+    "programmesWithPackages": 6,
+    "completedProgrammes": 0,
+    "allPackageEntities": 250,
+    "allPackageInternalRelations": 816,
+    "allPackageObjectivePaths": 26,
+    "swPackages": 2,
+    "swEntities": 54,
+    "swInternalRelations": 209,
+    "swObjectives": 5,
+    "workbookAddedPackages": 0,
+    "newGraphEntitiesInThisIntegration": 0,
+    "newSemanticCandidates": 0
+  },
+  "learnerState": "NOT_OBSERVED",
+  "score": null,
+  "newTeachingExecutionsByThisValidator": 0,
+  "actualApplicationExploit": "NOT_RUN",
+  "actualUpload": "NOT_RUN",
+  "actualFileContentSafety": "NOT_RUN",
+  "actualUploadAuthorization": "NOT_RUN",
+  "concurrencyAndCache": "NOT_RUN",
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "officialMappings": [],
+  "expertApproval": "HOLD",
+  "rightsApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
