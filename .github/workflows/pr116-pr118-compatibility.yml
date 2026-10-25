@@ -33,6 +33,8 @@ jobs:
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
       - name: Compatibility provenance mutation regressions
         run: python -m unittest discover -s tests -p 'test_pr116_pr118_compatibility.py' -v
+      - name: Raw replay input and evidence preservation regressions
+        run: python -m unittest discover -s tests -p 'test_pr116_pr118_raw_source_review.py' -v
       - name: Preserve baseline and audit both isolated combined inputs
         run: python scripts/pr116_pr118_compatibility.py --output compatibility-results
       - name: Preserve new observations separately
