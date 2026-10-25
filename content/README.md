@@ -208,3 +208,8 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 ## C07 연속 삭제·위치 보충 사례 — draft-4
 
 [독자 사례·세 방법10단계·자율 확인6개와 해설](drafts/info-process-engineer/c07/multi-delete-case.ko.md) · [검토·보존 범위](C07_MULTI_DELETE_CASE_REVIEW.md). 오래된 위치 재사용의 오삭제와 두 대안을 비교하고 남은 순서·정렬·중복·구현을 구분한다. 기존 문항·배점·코드·실행 영수증·온톨로지/매핑을 보존하며 새 원고1개·UNKNOWN/HOLD 자산1개를 추가한다. 새 실행·성취·공식 매핑 승인은 없다.
+
+
+## 7개 과정 집필 확장 — ISMS-P 통제 근거 검토
+
+[7개 과정의 현재 범위와 다음 집필](SEVEN_PROGRAMME_CONTENT_STATUS_20261025.md) · [ISMS-P 본문](drafts/isms-p-auditor/control-evidence/lesson.ko.md) · [검토 기록](ISMSP_CONTROL_EVIDENCE_REVIEW_20261025.md). 신규6문제·4카드·1실습·4목표와 편집 개념3개를 기존 정보처리기사17모듈과 별도 패키지로 연결했다. 공식 출제범위·canonical/전문가/권리·공개 승인 없이 합계를 섞지 않는다.
