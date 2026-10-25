@@ -4,7 +4,7 @@
   "schemaStatus": "PROPOSED_EDITORIAL_METADATA_NOT_RUNTIME_DTO",
   "moduleId": "editorial:20261024:queue:1",
   "editorialEntityId": "editorial:lesson:acdd1701-bbc7-546c-88ac-b6c2d7fa606a",
-  "revision": "draft-3",
+  "revision": "draft-4",
   "titleKo": "큐: 먼저 넣은 값부터 꺼내기",
   "locale": "ko-KR",
   "createdOn": "2026-10-24",
@@ -370,7 +370,8 @@
     "structureExamples": "../c04/structure_examples.py",
     "traceCases": "../c04/trace-cases.json",
     "verifier": "../c04/verify_structure_examples.py",
-    "executionReceipt": "../c04/execution.receipt.json"
+    "executionReceipt": "../c04/execution.receipt.json",
+    "workCompletionCase": "work-completion-case.ko.md"
   },
   "assetReviewRecords": [
     {
@@ -2365,6 +2366,50 @@
       "publicationDecision": "HOLD",
       "publishable": false,
       "fragment": null
+    },
+    {
+      "id": "WORK-COMPLETION-CASE",
+      "kind": "learning_content",
+      "file": "work-completion-case.ko.md",
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-25",
+      "sourceProvenance": "ORIGINAL_AI_ASSISTED_SYNTHETIC_CASE_NOT_A_CAPTURED_LIBRARY_ENTITY",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C06 대기·처리 중·완료 구분 사례 draft-1 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": null,
+      "createdOn": "2026-10-25"
     }
   ],
   "authorityBoundary": {
@@ -2390,7 +2435,10 @@
     "No new Q-net PDF/body verification",
     "Current source snapshot covers selected entities only; prior manuscript fields and rubrics preserved",
     "Shared runtime checks cover new source traces only, not prior EX1 or product behavior",
-    "Historical source executionRecord is not evidence of execution in this repository change"
+    "Historical source executionRecord is not evidence of execution in this repository change",
+    "Work completion case contains thirteen hand-authored fictional events, not observed task or queue executions",
+    "Waiting, in-progress and completed ledgers are scenario rules outside TeachingQueue; no completion API is implemented",
+    "No real workers, scheduling, timing, duplicate delivery, retry, failure recovery, durability or priority queue implementation is validated"
   ],
   "parentPr": 63,
   "parentCommit": "0b39a0cc573ecc1eb6ac44dd4da0d42388f7eb3a",
@@ -2605,5 +2653,48 @@
   "priorModuleParent": {
     "pr": 55,
     "commit": "823f0adcc71f40f57e09c6a04e02f513f22ba719"
+  },
+  "workCompletionCase": {
+    "id": "editorial:20261024:queue:1:work-completion-case:1",
+    "revision": "draft-1",
+    "kind": "ORIGINAL_UNSCORED_READING_AND_SELF_PRACTICE",
+    "file": "work-completion-case.ko.md",
+    "candidateId": "C06",
+    "conceptBindingRef": "#/conceptBinding",
+    "programmeRef": "#/programme",
+    "mappingReferencesRef": "#/mappingReferences",
+    "objectiveIds": [
+      "LO1",
+      "LO2",
+      "LO3",
+      "LO4"
+    ],
+    "relationship": "EDITORIAL_PRACTICE_PROPOSAL_NOT_ASSESSMENT_VALIDITY_OR_CANONICAL_RELATION",
+    "caseTopics": [
+      "DEQUEUE_ORDER_VERSUS_COMPLETION_ORDER",
+      "EMPTY_WAITING_QUEUE_VERSUS_UNFINISHED_WORK",
+      "WAITING_CAPACITY_AND_ACCEPTED_ITEM_ACCOUNTING",
+      "FIFO_VERSUS_PRIORITY_REQUIREMENTS"
+    ],
+    "traceRows": {
+      "events": 13
+    },
+    "countCheckRows": 4,
+    "selfCheckPrompts": 6,
+    "traceBasis": "NEW_HAND_AUTHORED_PAPER_EVENTS_NOT_RUNTIME_OBSERVATIONS",
+    "waitingCapacity": 2,
+    "uniqueFictionalTasks": 3,
+    "enqueueAttempts": 4,
+    "successfulEnqueues": 3,
+    "includedInQuestionBank": false,
+    "includedInModuleExerciseCount": false,
+    "automaticGrading": false,
+    "newRuntimeExecutions": 0,
+    "learnerEvidenceWrites": 0,
+    "canonicalWrites": 0,
+    "expertReview": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
   }
 }

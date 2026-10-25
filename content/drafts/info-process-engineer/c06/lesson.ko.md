@@ -208,3 +208,8 @@ class TeachingQueue:
 - `editorial:reference:336fa3f1-3d1b-576b-94bd-48f134e40fb5` / DS-PY-DEQUE: [Python 3.12 — collections.deque](https://docs.python.org/3.12/library/collections.html#collections.deque) — deque maxlen 설명, append, popleft. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
 
 출제기준 참조는 module.json의 programme·conceptBinding·mappingReferences에 연결했다. 이전 고정 기록의 버전·PDF 위치를 승계했으며 이번에 공식 PDF를 재판독하지 않았다. PROPOSED/UNRESOLVED를 확정 출제범위로 승격하지 않는다. 전문가·저작권·정식 온톨로지/매핑·운영 공개는 HOLD다.
+
+
+## draft-4 보충 읽기 — 큐의 제거 순서와 작업 완료 구분
+
+[가상13사건·집계표·자율 확인6개와 해설](work-completion-case.ko.md)에서 FIFO 제거 순서와 완료 사건, 대기 용량과 전체 항목 수를 구분한다. 기존7문항·4카드·2실습·30점에 합산하지 않는 종이 사례다. 기존 코드·실행 영수증을 보존하며 완료 기능 구현이나 새 예제 실행은 없다.

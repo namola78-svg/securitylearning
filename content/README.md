@@ -198,3 +198,8 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 ## C05 괄호 중첩 보충 사례 — draft-4
 
 [독자 사례·15행 종이 추적·자율 확인6개와 해설](drafts/info-process-engineer/c05/bracket-nesting-case.ko.md) · [검토·보존 범위](C05_BRACKET_NESTING_CASE_REVIEW.md). LIFO로 미완료 중첩을 추적하고 top 확인·pop·첫 오류·입력 끝 검사를 구분한다. 기존 문항·배점·실행 영수증·온톨로지/매핑을 보존하며 새 원고1개·UNKNOWN/HOLD 자산1개를 추가한다. 새 실행·성취·공식 매핑 승인은 없다.
+
+
+## C06 대기·처리 중·완료 보충 사례 — draft-4
+
+[독자 사례·가상13사건·집계표·자율 확인6개와 해설](drafts/info-process-engineer/c06/work-completion-case.ko.md) · [검토·보존 범위](C06_WORK_COMPLETION_CASE_REVIEW.md). FIFO로 꺼낸 순서와 완료 순서, 빈 대기열과 남은 처리, 대기 용량과 전체 항목 수를 구분한다. 기존 문항·배점·코드·실행 영수증·온톨로지/매핑을 보존하며 새 원고1개·UNKNOWN/HOLD 자산1개를 추가한다. 새 실행·성취·공식 매핑 승인은 없다.
