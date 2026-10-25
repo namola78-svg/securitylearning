@@ -205,3 +205,8 @@ class TeachingList:
 - `editorial:reference:fe7fcf8f-b807-5002-8e7d-39a53fcdd2ca` / DS-PY-TUTORIAL: [Python 3.12 — Data Structures](https://docs.python.org/3.12/tutorial/datastructures.html) — §5.1, §5.1.1, §5.1.2. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
 
 출제기준 참조는 module.json의 programme·conceptBinding·mappingReferences에 연결했다. 이전 고정 기록의 버전·PDF 위치를 승계했으며 이번에 공식 PDF를 재판독하지 않았다. PROPOSED/UNRESOLVED를 확정 출제범위로 승격하지 않는다. 전문가·저작권·정식 온톨로지/매핑·운영 공개는 HOLD다.
+
+
+## draft-4 보충 읽기 — 연속 삭제 뒤의 다음 위치
+
+[세 방법·10단계 종이 추적·자율 확인6개와 해설](multi-delete-case.ko.md)에서 원래 위치의 재사용, 뒤쪽부터 삭제, 삭제 뒤 현재 위치 재확인을 비교한다. 남은 항목의 상대 순서와 정렬·중복 제거·구현 비용을 구분한다. 기존7문항·4카드·2실습·30점에 합산하지 않는 설명이며 기존 코드·실행 영수증을 보존한다. 새 예제 실행은 없다.

@@ -44,7 +44,7 @@ class CandidateIndexIntegrityTests(unittest.TestCase):
         result = validate_repository(self.root, require_index=True)
         self.assertEqual(result['status'], 'PASS', result['errors'])
         self.assertEqual(result['modulesChecked'], 17)
-        self.assertEqual(result['assetRecordsChecked'], 847)
+        self.assertEqual(result['assetRecordsChecked'], 848)
         self.assertFalse(result['publishable'])
         self.assertEqual(before, {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in before})
 

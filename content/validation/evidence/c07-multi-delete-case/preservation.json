@@ -1,0 +1,2474 @@
+{
+  "status": "PASS",
+  "parentHead": "551f78c298f7b9881f296bade27fd753f36cfc53",
+  "parentTree": "ce33d042b082456ad23828b458dc30926fd0cfbc",
+  "parentRemoteBlobs": 791,
+  "localParentFilesVerifiedBeforeEditing": 611,
+  "locallyPreservedParentFiles": 599,
+  "modifiedPaths": [
+    "content/CANDIDATE_MODULE_INDEX.json",
+    "content/README.md",
+    "content/drafts/info-process-engineer/c07/lesson.ko.md",
+    "content/drafts/info-process-engineer/c07/module.json",
+    "content/drafts/info-process-engineer/c07/practice.ko.json",
+    "tests/test_asset_target_integrity.py",
+    "tests/test_candidate_index_integrity.py",
+    "tests/test_content_integrity.py",
+    "tests/test_editorial_definition_integrity.py",
+    "tests/test_editorial_validation.py",
+    "tests/test_lesson_definition_coverage_integrity.py",
+    "tests/test_source_alias_integrity.py"
+  ],
+  "preservedLocalBlobs": [
+    {
+      "path": ".github/workflows/content-integrity.yml",
+      "gitBlob": "75380b4b3c2a455f5443ac37aa6227b100c8ba7c"
+    },
+    {
+      "path": ".github/workflows/pr-ci.yml",
+      "gitBlob": "6144fadaf740de3023934b8da5ca1399b8e5b41a"
+    },
+    {
+      "path": ".github/workflows/pr10-evidence-archive.yml",
+      "gitBlob": "369678497b9883d554b95a190c800c1a1c427d08"
+    },
+    {
+      "path": "AGENTS.md",
+      "gitBlob": "bdb0f88874eb2630c223a03abdbb5df9c3072cfb"
+    },
+    {
+      "path": "content/AS_IS_ANALYSIS_AUTHORING_REVIEW.md",
+      "gitBlob": "873b7f7dcf3f3196bf19e99cc7aa54861cf19db3"
+    },
+    {
+      "path": "content/C01_INVESTIGATION_CASE_REVIEW.md",
+      "gitBlob": "e18270da94b4917c9ee40f603c59372849dddca5"
+    },
+    {
+      "path": "content/C02_LEARNING_GUIDE_INTEGRITY.json",
+      "gitBlob": "6e14a45992acc49b379f31040dee6d2dade64ef9"
+    },
+    {
+      "path": "content/C02_LEARNING_GUIDE_REVIEW.md",
+      "gitBlob": "becd3ed6132229f72c8b7f1e83b187b42cd88a3f"
+    },
+    {
+      "path": "content/C03_LEARNING_GUIDE_INTEGRITY.json",
+      "gitBlob": "588853ebd36986443fe359a3a0ae1a25a62c3e3b"
+    },
+    {
+      "path": "content/C03_LEARNING_GUIDE_REVIEW.md",
+      "gitBlob": "1ef8f8fcc03d6c68ac606f8528e54b80d5233128"
+    },
+    {
+      "path": "content/C04_ITEM_IDENTITY_CASE_REVIEW.md",
+      "gitBlob": "5edbcbf67aa9870240b59e2024515bef20dde896"
+    },
+    {
+      "path": "content/C05_BRACKET_NESTING_CASE_REVIEW.md",
+      "gitBlob": "322ce6aab9e5b873f98dd40fd3e4849b1002a868"
+    },
+    {
+      "path": "content/C06_WORK_COMPLETION_CASE_REVIEW.md",
+      "gitBlob": "01668236f9aead04c25ee53812eb1c9061adddd5"
+    },
+    {
+      "path": "content/CANDIDATE_MODULE_INDEX.md",
+      "gitBlob": "f8dd723c82b45aabadad17ac422ed5d60cce1a5b"
+    },
+    {
+      "path": "content/CONTENT_SYNC_INTEGRATION_INTEGRITY.json",
+      "gitBlob": "376aa1faf950ca461fbd62211f0a159c51592db2"
+    },
+    {
+      "path": "content/CONTENT_SYNC_INTEGRATION_REVIEW.md",
+      "gitBlob": "c701909264834c604c3b345426a3892d78bd84cc"
+    },
+    {
+      "path": "content/DATA_STRUCTURES_AUTHORING_REVIEW.md",
+      "gitBlob": "041e00561706d25588b800638f2db5ca06d43dc8"
+    },
+    {
+      "path": "content/DATA_STRUCTURES_SOURCE_SYNC_REVIEW.md",
+      "gitBlob": "9c3280854acf92ec5ec6209032f9a125210ec966"
+    },
+    {
+      "path": "content/DB_ROUTINES_AUTHORING_REVIEW.md",
+      "gitBlob": "5fe92a39e63af3da1a92a0219fdbd47cffa63237"
+    },
+    {
+      "path": "content/DB_ROUTINES_SOURCE_SYNC_REVIEW.md",
+      "gitBlob": "180f16ec58cfb3176f3a144214dae0a6a204bbea"
+    },
+    {
+      "path": "content/QUERY_ANALYSIS_AUTHORING_REVIEW.md",
+      "gitBlob": "0b685a98f751620c03ecb6ffa2ec60116913b90d"
+    },
+    {
+      "path": "content/QUERY_SOURCE_SYNC_REVIEW.md",
+      "gitBlob": "3d37feb36c4ae251d48cbe7da41953edb19461da"
+    },
+    {
+      "path": "content/RELATIONAL_MODELING_AUTHORING_REVIEW.md",
+      "gitBlob": "1c5849ce745fd3592cbf0564c2cdf2b037807326"
+    },
+    {
+      "path": "content/RELATIONAL_SOURCE_SYNC_REVIEW.md",
+      "gitBlob": "30db247f7a69aa1c9cf8402ec6ad1e9a23f245ec"
+    },
+    {
+      "path": "content/REQUIREMENTS_CAPSTONE_INTEGRITY.json",
+      "gitBlob": "a46d95250e644e142b68e2db44232d449629f55a"
+    },
+    {
+      "path": "content/REQUIREMENTS_CAPSTONE_REVIEW.md",
+      "gitBlob": "630a0a67d30fe361b1f91399a28856272d4fd121"
+    },
+    {
+      "path": "content/REQUIREMENTS_MODEL_SYNC_AUTHORING_REVIEW.md",
+      "gitBlob": "6b0fc8b1348fad7f82bb5f75bc33a67ebfc0a8e8"
+    },
+    {
+      "path": "content/SECURITY_DESIGN_VALIDATION_AUTHORING_REVIEW.md",
+      "gitBlob": "4964dcf64245e3188a5c3845b7aa4f05c95a9035"
+    },
+    {
+      "path": "content/SECURITY_MODULE_HANDOFF_20261025.md",
+      "gitBlob": "608f528be891b706ea33d3a75ee9737e70197db4"
+    },
+    {
+      "path": "content/SECURITY_SOURCE_SYNC_REVIEW.md",
+      "gitBlob": "9e016c4b8b4501372f4528a7948d11b0036c7f4e"
+    },
+    {
+      "path": "content/SHELL_OSI_AUTHORING_REVIEW.md",
+      "gitBlob": "7c5baa3508768e416de7c7a77c5935ae91b227b9"
+    },
+    {
+      "path": "content/SHELL_OSI_SOURCE_SYNC_INTEGRITY.json",
+      "gitBlob": "ef6e25d4f9166e5ba962364f71f4f1881e10f619"
+    },
+    {
+      "path": "content/SHELL_OSI_SOURCE_SYNC_REVIEW.md",
+      "gitBlob": "114bf4ce663d0d7ad4354839a61d985f5fbb612f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/AUTHORING_REVIEW.md",
+      "gitBlob": "7b3f04e6e52bb0b84941a8349d3a19e2fcacf7d0"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/answers.ko.md",
+      "gitBlob": "30889a3618a32e771a05d861fffb8bbcf2064c0c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/execution.receipt.json",
+      "gitBlob": "eec466c4e56c7da7c2b60299748abc681816763a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/investigation-case.ko.md",
+      "gitBlob": "7601c2079c26ce8b8983f09448d07fb55d3bf5cb"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/lesson.ko.md",
+      "gitBlob": "bbac4cb289f3cf688f3f7377d92067e7e732587c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/module.json",
+      "gitBlob": "97080c6996af023aba6a9c38ff20ec79316c9b4d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/practice.ko.json",
+      "gitBlob": "968e06388b7659589ce24e63fcafbcb65ba806db"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/source.snapshot.json",
+      "gitBlob": "7459cd40ec233327be1fb9c32965ba7163c768f7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/synthetic-data.json",
+      "gitBlob": "5fa2edbaf02987386b5854b890b92426fed05498"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c01/verify_synthetic_statistics.py",
+      "gitBlob": "4d82d78c6b9781db57720dc32fdcda1ce24bcf57"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/AUTHORING_REVIEW.md",
+      "gitBlob": "8d29b1df61afa410d28746f88472c51dd4cf9611"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/answers.ko.md",
+      "gitBlob": "6cce6410522f998163e5568b1edee5e0c4d7692a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/learning-guide.json",
+      "gitBlob": "75add79f0941cf5c64308c44355041dd3936820d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/learning-guide.ko.md",
+      "gitBlob": "936a6fcb63c52e167336e5054f00dc9c4c6910de"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/learning-guide.source.json",
+      "gitBlob": "8cd6cc78cad4e2dce74a7420a96a5113c8b50851"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/lesson.ko.md",
+      "gitBlob": "a783e884ba1c19f87fa4d52bd30450650292bf80"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/module.json",
+      "gitBlob": "1fabf33383363103d4cbc30d96238e22536980b7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/practice.ko.json",
+      "gitBlob": "786ba8e965adfb86af854a763b20cff9af5ad150"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/source.capstone-reconciliation.json",
+      "gitBlob": "942319860da6e443ee2fd846d523c6998d8834a3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/source.reconciliation.json",
+      "gitBlob": "934f38d54cd1052b92d1167da86f2f4f64119f38"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/source.snapshot.json",
+      "gitBlob": "c4b4397510048d2893c0e4d1155635d0394f79b2"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/source.snapshot.v15.json",
+      "gitBlob": "d1f053a9fb34e08ad179de9ab56a68b5e210c108"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/AUTHORING_REVIEW.md",
+      "gitBlob": "825ff9c70c1d857372742bf757a7bb7e0d20458b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/answers.ko.md",
+      "gitBlob": "7500906ee6c290be1d6fd34b5c9d7547d7534f76"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/learning-guide.json",
+      "gitBlob": "10c2084930c671a10d5fc39838902e1c6fbaaa3f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/learning-guide.ko.md",
+      "gitBlob": "a3b7f589b747dac209017d269b983a02183bcf61"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/learning-guide.source.json",
+      "gitBlob": "fa86901865f178e3ce6dbdbda6820b86f9a6c4c9"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/lesson.ko.md",
+      "gitBlob": "9987b6b119dd6790edc40e9ac426c1e25804db53"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/module.json",
+      "gitBlob": "a08672e00ebbdf2e91e0671e9d83e259ed43d61d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/practice.ko.json",
+      "gitBlob": "82d94e18c432c99b337c1f6897fcd66caa4b3a2a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/source.capstone-reconciliation.json",
+      "gitBlob": "815f53dd3e0681bc61e8c260ee4447d77791e314"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/source.reconciliation.json",
+      "gitBlob": "5b48842a89232c6aac189245133a44ea78a515a3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/source.snapshot.json",
+      "gitBlob": "42ec502515d2a40fd4933e0c5fcafc291c45ea29"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c03/source.snapshot.v15.json",
+      "gitBlob": "155b6d6cd94b8594d2715220ccf441f580a11ea4"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/AUTHORING_REVIEW.md",
+      "gitBlob": "829bda373aedb16ae79168968fd0623409eedf56"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/answers.ko.md",
+      "gitBlob": "3affe8b4af89ab7259dd4a891560d478074c4e7f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/execution.receipt.json",
+      "gitBlob": "689e8ed44eb185da42050d859118336d53f0cf5e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/item-identity-case.ko.md",
+      "gitBlob": "86619060710265c9bdb770f0e6881a5c0c7274c8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/lesson.ko.md",
+      "gitBlob": "867ff5973919bda902edfd86f80e361772ae2ef0"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/module.json",
+      "gitBlob": "bf8d9f3a975d4de08f5d516f68062e2292975d2c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/practice.ko.json",
+      "gitBlob": "476335481dd0fa21d5a90132d5b117f9b532a363"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/source.reconciliation.json",
+      "gitBlob": "ad0d888bdaaa65ade746c7b708d30785f0db826c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/source.snapshot.json",
+      "gitBlob": "d8c4bd2bbc8883a54ad218a49753c4e29e474707"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/structure_examples.py",
+      "gitBlob": "fe36788a0426f964910e4025783eb6f54fbfdc7b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/trace-cases.json",
+      "gitBlob": "76b7e560bcbbc5169e648c847ac35d5028c8d0ee"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c04/verify_structure_examples.py",
+      "gitBlob": "c6105149f4e721485545b3e7e2f2803b69b61358"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c05/AUTHORING_REVIEW.md",
+      "gitBlob": "450d4abe207dd8c90224633658c2a7532de0bda6"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c05/answers.ko.md",
+      "gitBlob": "eafefcf2f474e9a98c899ad7ad53e246c502dfd4"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c05/bracket-nesting-case.ko.md",
+      "gitBlob": "2552cd83734b71831d9069594a0456d884b75f60"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c05/lesson.ko.md",
+      "gitBlob": "78ed578522e4099850ac01c66fa46fcab9743290"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c05/module.json",
+      "gitBlob": "57d4502174980c025853320a3cc0d7aa9a9d61bd"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c05/practice.ko.json",
+      "gitBlob": "d6e4fd1891fa444702d5b22209d7847a60104923"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c05/source.reconciliation.json",
+      "gitBlob": "7c80c72d7167e0e182c74bd5e64705807644422e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c05/source.snapshot.json",
+      "gitBlob": "60e80fff6eea59885a47f22fe5911d96d488b9d3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c06/AUTHORING_REVIEW.md",
+      "gitBlob": "62dca92b3a21f72950dd4f5dc369c15014142f16"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c06/answers.ko.md",
+      "gitBlob": "c2287fb1f476d75f2b3a3471e23de78a76a80a95"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c06/lesson.ko.md",
+      "gitBlob": "f306c5f312724cd8e3b864f3b2f43d59f286f36a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c06/module.json",
+      "gitBlob": "c58419b25f74e4df74321065523f700f8a2398c3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c06/practice.ko.json",
+      "gitBlob": "8bb2d537aeaebd3836e9ca65c53e428752baec0f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c06/source.reconciliation.json",
+      "gitBlob": "1cf8446c3db2591032410b7135330e4c8f50d7ba"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c06/source.snapshot.json",
+      "gitBlob": "f2564c12c1500facb2f666c433addbb4a0c1daee"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c06/work-completion-case.ko.md",
+      "gitBlob": "b4e66c8921ea41b5d9134f53db6332775847f506"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c07/AUTHORING_REVIEW.md",
+      "gitBlob": "8a4950444ebae2a0f51e9fa98f5a45318fbe5520"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c07/answers.ko.md",
+      "gitBlob": "00046b20ce1ac1429cfe5cd8b021a78b03372b48"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c07/source.reconciliation.json",
+      "gitBlob": "86bd003065ddc80e511a04bc983f7fbc7755c680"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c07/source.snapshot.json",
+      "gitBlob": "7a48dffbdb55101f9f6a0e49f563bbab98630e72"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/AUTHORING_REVIEW.md",
+      "gitBlob": "5614c6df2942cf8e839398d557346ef98ab72964"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/answers.ko.md",
+      "gitBlob": "b4052fa26d3387d2c4481aac8d752bff1cbef028"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/example.sql",
+      "gitBlob": "a17be48e0a52e24f1fb1c9f73f78eb94769a4276"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/lesson.ko.md",
+      "gitBlob": "156dfc71cb31e3bc8809938cbf0215e7999d812b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/module.json",
+      "gitBlob": "3dabe3f2ede59c24042918e636b340bb9cc6e9a6"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/observation-plan.json",
+      "gitBlob": "d643b42453f935433c5ae93a5aa357b1abf7d0eb"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/practice.ko.json",
+      "gitBlob": "3c92462acba40a569ea9883c2e0c2c236108d8bb"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/routine-comparison-lab.sql",
+      "gitBlob": "1e5f6c11de8504efe33d0f9aee937591715e80a4"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/source.reconciliation.json",
+      "gitBlob": "a2d50671369bff06dec1a89060930e1ec7fe670a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/source.snapshot.json",
+      "gitBlob": "88a4a0bf5e050a21d41c42f9acae754a027b82a1"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/source.snapshot.v10.json",
+      "gitBlob": "672b8230840f9cfb613491f6bbf2d6931c443156"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c08/verification.scope.json",
+      "gitBlob": "0924aebaeb88dee1c1d8249cc85ef3c62032669c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/AUTHORING_REVIEW.md",
+      "gitBlob": "4c9d394ba1236f24b8b6bd28b4bc18fd5a8f81ef"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/answers.ko.md",
+      "gitBlob": "117bc7af8c2265160816255d7f50d3735e1dc827"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/lesson.ko.md",
+      "gitBlob": "012ba8e5f3067bf5bb8e6be0483b299474ed304b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/module.json",
+      "gitBlob": "385b8b9ab97b9e7349d097a4b39b42a14b6987e9"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/practice.ko.json",
+      "gitBlob": "02e6b65dfeafcef446f48ebcc44252eb02fce0d8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/source.reconciliation.json",
+      "gitBlob": "27f6cf7504d7aea3e910abbf892fc2e2f596b03c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/source.snapshot.json",
+      "gitBlob": "9e805da88aebb77c554544af6537471230e0750b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/source.snapshot.v11.json",
+      "gitBlob": "fdbb46f9a5ecf4e57d646fc2302e596b5faf6c2b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-a/synthetic-plan.txt",
+      "gitBlob": "3d0d2621a77042e4ae5e2c5c7af67ec4e7f82972"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/AUTHORING_REVIEW.md",
+      "gitBlob": "8bf1d3bc4ec589bc1119f59cd3d675727170e8af"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/answers.ko.md",
+      "gitBlob": "fb218deb6171021cb7ac3b5ca3e7f4abfeebd455"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/comparison-observations.json",
+      "gitBlob": "e11fd1337c2407d4b11088bb480d1027b3310d01"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/example.sql",
+      "gitBlob": "abd01d11f5fdce3acd345d917498586fc9102f65"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/execution.receipt.json",
+      "gitBlob": "da3b980ebf27725eff278c9c0ab711ecf4d7290b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/lesson.ko.md",
+      "gitBlob": "9af15d0d28a37e63985a2c692858bdd315c5f037"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/module.json",
+      "gitBlob": "079c2104af49a0c54d4a95ef41f8302e28ab90df"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/observation-template.json",
+      "gitBlob": "8ac3e398dd52cb631dbb7df488cf2d71df1be0d5"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/practice.ko.json",
+      "gitBlob": "3c5bf5bcaa6f8442a0f683b39ccb9f38a6119862"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/source.reconciliation.json",
+      "gitBlob": "7954dee40a5f3015568e8ea4844a80f3758a470a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/source.snapshot.json",
+      "gitBlob": "9f9f36cb84c45786f3afefc33ea50b04c31099db"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/source.snapshot.v11.json",
+      "gitBlob": "7c2df44fad23a16492f85012a3cdfe1d51c45c79"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/synthetic-nodes.json",
+      "gitBlob": "fd01161c027fc7fbfef3b3f4ccd5d7ca0e64506c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/verification.scope.json",
+      "gitBlob": "7f8c90a5ef9337760626ddbacaf9daf5f5da0535"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c09-b/verify_synthetic_query.py",
+      "gitBlob": "f8ae086b7552441376cfba5efc4379f68fd44d67"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/AUTHORING_REVIEW.md",
+      "gitBlob": "b005816405f59c7f0ce1d11a7d9ec4707ee44271"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/answers.ko.md",
+      "gitBlob": "ba8f33ad21e963818a7e17c02da388ca78827f8e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/execution.receipt.json",
+      "gitBlob": "a9ba0b291e552faff46152cb6351114441234667"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/lesson.ko.md",
+      "gitBlob": "ab6c24013486050bf52993866f59a8d833e7d622"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/module.json",
+      "gitBlob": "6cab3336e02eb39255ed1910e14ec7bd0bddb3aa"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/practice.ko.json",
+      "gitBlob": "934b4b59b51ad8f46c70d805f711f8ded646d75a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/relation-comparison.sql",
+      "gitBlob": "3b54f34c8692fa1c3ff4852d8d476730128042d3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/relation-sql-cases.json",
+      "gitBlob": "b9c139591fe28f4950fc077223aad32a25bf7b3f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/relation-sql.receipt.json",
+      "gitBlob": "883f4e4bab602be90b0fb82f2c5317bd577bbd8d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/relation_example.py",
+      "gitBlob": "00f7bc7c8efbf0d09399f440a2571a29fd690104"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/source.reconciliation.json",
+      "gitBlob": "f22d758de0c202104db288efa2037f73c926b4f4"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/source.snapshot.json",
+      "gitBlob": "086db09bad3dff4c7cda5eac713cd44d6eafe660"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/source.snapshot.v12.json",
+      "gitBlob": "0467a967ab0fe7765a692df928e8aae87cbd743c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c10/verify_relation_cases.py",
+      "gitBlob": "37e2769ff86f78855d49df2ac1d31f921bc4069d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/AUTHORING_REVIEW.md",
+      "gitBlob": "117ddab90f15914852df221fa24b105fcc9cdf9d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/answers.ko.md",
+      "gitBlob": "fc1e6fb80b31c010d040dad748d09b06e159af83"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/execution.receipt.json",
+      "gitBlob": "4ebcf032f0511675ba4d358fbe7f28a4859298e1"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/lesson.ko.md",
+      "gitBlob": "20df4d5856b0dc3338210d11c3cfaf2f85fbf55e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/module.json",
+      "gitBlob": "650e9a844e1adb6ec4da6c16fb14952f98ea3fab"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/practice.ko.json",
+      "gitBlob": "5bf77fb2641f960307c780fa6e3ca4dc067dcd4f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/sample-data.json",
+      "gitBlob": "0a2e044c1ecda0d0bbe8f2fd864f1ac2efb12bc1"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/schema.fragment.sql",
+      "gitBlob": "32735270d396d48e661f3f284905c5c9655e2086"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/source.reconciliation.json",
+      "gitBlob": "47c1d35e693e13d45d66366f1ad320d44e5f636f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/source.snapshot.json",
+      "gitBlob": "376f69e2cd024b27cba9b5f4a9c68038f40d1b51"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/source.snapshot.v12.json",
+      "gitBlob": "0cb009f73814e3d4d8b12624d910389d49753bf2"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c11/verify_worked_examples.py",
+      "gitBlob": "def9c0f362d85b6833bc19cfed7c4b7986d45a8f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/AUTHORING_REVIEW.md",
+      "gitBlob": "0edfb41dcb5777a8a98ed82a434a836d7f9502a8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/answers.ko.md",
+      "gitBlob": "841f0b984aca0babcd45a6b4596f1d0a17fd00b0"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/execution.receipt.json",
+      "gitBlob": "a15b7a2ed06859311a0e50da6952ccd594ff89e3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/file-read-cases.json",
+      "gitBlob": "3cdbad6d0ca0eae76b118b265f4a24a65830e30a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/file-read.receipt.json",
+      "gitBlob": "6c77f1c5670076b6ac1c2323e9cd32c26af5b07a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/lesson.ko.md",
+      "gitBlob": "e805b112e946edde137a9d3d66fe684e3718346d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/lesson.sh",
+      "gitBlob": "2ce77bc81238ed814c5bcdaae5e5dac131d23859"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/module.json",
+      "gitBlob": "79e2ab3fe949697a87bc60402fe48ee291381dad"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/practice.ko.json",
+      "gitBlob": "438b87547056d6ab6fef7b4fd4c14197a8aa9058"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/read_one_file.sh",
+      "gitBlob": "241302afa84bfc23316a9d54f7123b62edccefc3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/shell-cases.json",
+      "gitBlob": "e1232b9f7f92e0a04b9d545d64590b1d916f2f70"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/source.reconciliation.json",
+      "gitBlob": "96d52f0c72224d4c512f928630d4dd870833c38d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/source.snapshot.json",
+      "gitBlob": "5c36bfe04ffbafc22d199b9e571b1f2bfaea1f06"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/source.snapshot.v13.json",
+      "gitBlob": "2b0b6a3af252a227e1449410ec3a3be7ae1cd8fa"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/verify_file_read.py",
+      "gitBlob": "b6c3827a18fd5aa87d28589720bba9ec772fab0b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/verify_shell_example.py",
+      "gitBlob": "3458ff3387584ddf06f885d9ac0930f67fc62c70"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/AUTHORING_REVIEW.md",
+      "gitBlob": "98556706a6c48ef2494ed9f18e7c1288987140e9"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/answers.ko.md",
+      "gitBlob": "c95c470abe812af86728fe7c2e4aa5215db36af1"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/diagram.svg",
+      "gitBlob": "712f169d2371c98e6481934fb89478325ce700f1"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/lesson.ko.md",
+      "gitBlob": "6aee8e0d5e3b4e3486fc1563414ffdb96de43631"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/module.json",
+      "gitBlob": "48fd8f6ad8081f1103fa09f4bbc687b6985b59a9"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/network-observations.json",
+      "gitBlob": "f6a9b87a0d2c5306e8c9fc99eed4fb1ac47d6dab"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/network-verification.scope.json",
+      "gitBlob": "aa6e6cfa5d8a417420ebfe04245c5980f6db1d59"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/practice.ko.json",
+      "gitBlob": "4273bc427314c8196eeed3fedcbb09b659aa7a88"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/source.reconciliation.json",
+      "gitBlob": "d493a779f66557b3aa28961502affd13d96d1fb7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/source.snapshot.json",
+      "gitBlob": "0b90a427f42673c180edae9446e78c4b37ea3534"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/source.snapshot.v13.json",
+      "gitBlob": "83c69f294aab523d86b0a765b981501cbba6a362"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/verification.scope.json",
+      "gitBlob": "53a1479e3a77746fd496a924041ae81ca6029dd9"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/AUTHORING_REVIEW.md",
+      "gitBlob": "35fd0a482ed58ed67f1751cc39885e9464bcad63"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/answers.ko.md",
+      "gitBlob": "6924d8d91fa05b451ad9052829746b123fb913e4"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+      "gitBlob": "9d39402bdd341cef6fc9c1430d83ed9007dfead3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/module.json",
+      "gitBlob": "7dcff28ddc33c8f19e617f78ce9c4ffe9f0dabc7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/practice.ko.json",
+      "gitBlob": "e498ca495bdc8a21a06eeb68db987e39a690f49e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.reconciliation.json",
+      "gitBlob": "e4dc30c9f76083d5de67e8aefc95ed4ac10f2a3c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.snapshot.json",
+      "gitBlob": "40539f441076b6dab7392f8420b4aa77fe806f63"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.snapshot.v13.json",
+      "gitBlob": "e51f1108b59d6ebce551490afd28bf05eca59ab8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/verification.scope.json",
+      "gitBlob": "988b5e7b378506884636e71f1cc8833548a9f9b6"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/AUTHORING_REVIEW.md",
+      "gitBlob": "256ba507b1dca8d7f3ced7fd7a4a5b255deade5d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/answers.ko.md",
+      "gitBlob": "83b77ef18b48a64f2b9292a4c66e3285465316e3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/booking-cases.json",
+      "gitBlob": "eacecc8e9ce7311f28e1b5e6dd7dae69cafadb9f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/booking_example.py",
+      "gitBlob": "cce8d71ccbcc527d974c6ca52943c6bbc73b677f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+      "gitBlob": "64f0d3fbec51adde3bb7ee80ffe5d9bddcb4dd36"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/flow-scenarios.json",
+      "gitBlob": "c8e075d15409f1fa13e788b1dc5b71adefdd2f4b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+      "gitBlob": "2f7904f82b265312c1b89bc0abe9432af8533b0a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/module.json",
+      "gitBlob": "aa07ca75d220597bf13c4cac9dcb8bb15e5f4fec"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/practice.ko.json",
+      "gitBlob": "fd884fa12ff33a07a4ceed35d96ebf5af732572b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/secure_read_example.py",
+      "gitBlob": "dd2d1740383755846715e276a07c64c2d29a202f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.reconciliation.json",
+      "gitBlob": "e33fb0b2913ee3a50bf05a90cde46cd7aca59c3f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.snapshot.json",
+      "gitBlob": "628f6afb0ed919c7e1d21fe4992c080bf5b0003f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.snapshot.v13.json",
+      "gitBlob": "11539e9c6212b9d61b1e97a6b8d37401091dc43d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/verify_security_examples.py",
+      "gitBlob": "ed71a86bdc02542101d6f56d94bed0aed6d164a8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/AUTHORING_REVIEW.md",
+      "gitBlob": "3483ad425b077cfa140acfe427263c5afe70d336"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/answers.ko.md",
+      "gitBlob": "54d5a77910a3dac53900fc2c064f5f0e010e2556"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/example.sql",
+      "gitBlob": "2076b18ab399777a970183c948cc6972091d94bc"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/lesson.ko.md",
+      "gitBlob": "05c91643b8e4031b6f582ae7a43c2bb0245f9e1b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/module.json",
+      "gitBlob": "d029c126bb8b98b546fda5998dd358627dd8034a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/practice.ko.json",
+      "gitBlob": "273bf9e9b7e6cd8ce98dd039dba710d735754d65"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/source.reconciliation.json",
+      "gitBlob": "2a46fd350bdc1f1a0448824f610d8497a10c1eb1"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/source.snapshot.json",
+      "gitBlob": "45280863d02885cbbd6d13e77ca12268a666bf1c"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c16/source.snapshot.v10.json",
+      "gitBlob": "02bd33227cfcd5fffc2253d17c79d84d140b930a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/AUTHORING_REVIEW.md",
+      "gitBlob": "89b32b733c5f7d74fc2eac079214283fae5869e6"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/answers.ko.md",
+      "gitBlob": "76a20aee5f4ce492a619933f174379fb073d9d8b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/capstone-cases.json",
+      "gitBlob": "cb033a75301480802933fe22dc9f7b1fd3cb37a7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/capstone-schema.sql",
+      "gitBlob": "a9a62c2568bf2028b9dedb58117e96c0a7af613e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/capstone_reader.py",
+      "gitBlob": "b4edebb3c6b1c5b313542a93bbfa43b94c7943fd"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/case.json",
+      "gitBlob": "15cc963c0ec2ba6eaf0db41d96e9c69bc3cb96f8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/execution.receipt.json",
+      "gitBlob": "0c5515233c1cc2cc3cf4dcbc3c619bc8a30c438a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/lesson.ko.md",
+      "gitBlob": "75b476db5a4bdb8ac63b3bc11f94834c621e03b7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/metadata.json",
+      "gitBlob": "83642cdc1956bfe6a81f8ab74f99e1e86aebf683"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/practice.ko.json",
+      "gitBlob": "34a57946edbe234da14ce7acebf663801f0d7c04"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+      "gitBlob": "d0a680e1f7c669497e9469b43ecd5d0238a39751"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/verify_capstone.py",
+      "gitBlob": "7d92af4da81efbcb9f486428886d19b850183e43"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/review-case-enrollment-v1.json",
+      "gitBlob": "b73ba1f55ad141b0217156932ca45e40e26e764e"
+    },
+    {
+      "path": "content/evidence/c02-learning-guide-tests.txt",
+      "gitBlob": "d16d3bed1d0d3d9dcede150bfc06c58ed9c39c6c"
+    },
+    {
+      "path": "content/evidence/c02-learning-guide-verification.json",
+      "gitBlob": "bca91d1809bb7c0f946b20279128172a1a361a16"
+    },
+    {
+      "path": "content/evidence/c03-learning-guide-tests.txt",
+      "gitBlob": "caa52bc8f816c299e224f3429ecdf282f11ec412"
+    },
+    {
+      "path": "content/evidence/c03-learning-guide-verification.json",
+      "gitBlob": "633a1dc4c2a39ee544f29abfd66479eee2865ebd"
+    },
+    {
+      "path": "content/evidence/c14-c15-sync-integrity.json",
+      "gitBlob": "2d9a9b648eee6ee41d86ff2d7df6aabfb9192184"
+    },
+    {
+      "path": "content/evidence/c14-c15-sync-verification.json",
+      "gitBlob": "1e6f4bbf0eea71dab1da0103b457eb5a8d268010"
+    },
+    {
+      "path": "content/evidence/pr71-pr72-content-integration.json",
+      "gitBlob": "fdd9ecad60ba08977f5dd70ca43dc326c1e39f2c"
+    },
+    {
+      "path": "content/evidence/requirements-capstone-tests.txt",
+      "gitBlob": "d2d54bb630f95efdd2cbb0c097501b153b3944af"
+    },
+    {
+      "path": "content/evidence/requirements-capstone-verification.json",
+      "gitBlob": "5e1db061028a3b47f8aefccbce40acf03c14b712"
+    },
+    {
+      "path": "content/evidence/security-handoff/current-result.json",
+      "gitBlob": "a5f3770c2f423bc4707055a8e01c9ec32deb95e4"
+    },
+    {
+      "path": "content/evidence/security-handoff/python-tests.txt",
+      "gitBlob": "2c98a49295d911bf8a40ed835f2e85cb312da91f"
+    },
+    {
+      "path": "content/evidence/security-handoff/verification-receipt.json",
+      "gitBlob": "f5dfa7df50c3031b60a93a62d57cc6d05eae1621"
+    },
+    {
+      "path": "content/validation/ASSET_ROLE_TARGETS_20261025.md",
+      "gitBlob": "eca6e561c8c2edaf2a900cc949600b7928f397f5"
+    },
+    {
+      "path": "content/validation/C01_TECHNICAL_COVERAGE_INTEGRATION_20261025.md",
+      "gitBlob": "e84605c1b60e972349cc5da745e3200606a64f4f"
+    },
+    {
+      "path": "content/validation/C03_SHARED_GUIDE_VALIDATION_20261025.md",
+      "gitBlob": "4f533fdf9e6c385a691030758e387b7c024821dd"
+    },
+    {
+      "path": "content/validation/C14_C15_INTEGRATION_20261025.md",
+      "gitBlob": "6f5bbf698296c4dfaa80fe11395dd93fd42019ca"
+    },
+    {
+      "path": "content/validation/C14_C15_SOURCE_KIND_INTEGRATION_20261025.md",
+      "gitBlob": "a1b408af36921a5f973d738a492ebb4c3c9d325c"
+    },
+    {
+      "path": "content/validation/CANDIDATE_INDEX_INTEGRITY_20261025.md",
+      "gitBlob": "0a5ee1b19e055e992953568cd0ea65bbfc5898c2"
+    },
+    {
+      "path": "content/validation/COMBINED_EDITORIAL_GATES_20261025.md",
+      "gitBlob": "12c415970b2bef16126e7b91f3b90fe6b13ff995"
+    },
+    {
+      "path": "content/validation/EDITORIAL_DEFINITION_IDS_20261025.md",
+      "gitBlob": "6a7cfa141d12c2c5048f21d9ecd0d686e566fe44"
+    },
+    {
+      "path": "content/validation/FULL_SCHEMA_ENGINE_20261025.md",
+      "gitBlob": "6513da7f030ece1699e2090a8c5819feccca4966"
+    },
+    {
+      "path": "content/validation/INPUT_STABILITY_20261025.md",
+      "gitBlob": "f4635ca168e4ce609655a5858f9fc47c68064ef2"
+    },
+    {
+      "path": "content/validation/LEARNING_GUIDE_VALIDATION_20261025.md",
+      "gitBlob": "8b262314346479460965d64ddcef3a5d96c613cb"
+    },
+    {
+      "path": "content/validation/LESSON_DEFINITION_COVERAGE_20261025.md",
+      "gitBlob": "0b9c3fbef0bd32db4e95b126ee7b3666882c59ea"
+    },
+    {
+      "path": "content/validation/MARKDOWN_FENCE_STRUCTURE_20261025.md",
+      "gitBlob": "4379d5b3c3a8eb0d01d061176442089a19bb89af"
+    },
+    {
+      "path": "content/validation/POINTER_REPAIR_20261025.md",
+      "gitBlob": "3c21602d8276999896e7eef74428ad6aef328298"
+    },
+    {
+      "path": "content/validation/PR94_PR95_INTEGRATION_20261025.md",
+      "gitBlob": "8c4da7d86fcd82a397888791da9d7b1066398137"
+    },
+    {
+      "path": "content/validation/PR99_PR100_INTEGRATION_20261025.md",
+      "gitBlob": "4948ad4cee1d3e73c63e4f96960d94114ff8a8be"
+    },
+    {
+      "path": "content/validation/README.md",
+      "gitBlob": "2be696c93d9f5b0761cf062603d8881ca11d9e39"
+    },
+    {
+      "path": "content/validation/SHARED_CASE_INTEGRATION_20261025.md",
+      "gitBlob": "4a5b49c267a6e1c33c90c01279f98477d3719665"
+    },
+    {
+      "path": "content/validation/SOURCE_ID_ALIASES_20261025.md",
+      "gitBlob": "ed71f7b978d1ba4a735e1b9b8ad132e5e33af6e8"
+    },
+    {
+      "path": "content/validation/SOURCE_KIND_VALIDATION_20261025.md",
+      "gitBlob": "2e2edd1accf6f87ccbdb4206485863de3b77a21b"
+    },
+    {
+      "path": "content/validation/TECHNICAL_SOURCE_BINDINGS_20261025.md",
+      "gitBlob": "a565074c23b6a75d9548b62d1eb71b3965cd2256"
+    },
+    {
+      "path": "content/validation/TECHNICAL_SOURCE_COVERAGE_20261025.md",
+      "gitBlob": "57fb9fcc9bf36f076cec914615544b391ac9a1b5"
+    },
+    {
+      "path": "content/validation/editorial-integrity.schema.json",
+      "gitBlob": "f3537b3085f2528697b5debc7a83314249bed364"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/README.md",
+      "gitBlob": "ee425230808b1e651045e4b63720599132803346"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/after-probes.json",
+      "gitBlob": "6cc6306d2b78d71a25005b539b73cedfe723ac9c"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/before-probes.json",
+      "gitBlob": "3e3829e7c766e69b5a5e3349f799616becf9ab81"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/combined.json",
+      "gitBlob": "08c1bd2c1ff66c22d0f4e1107735e492f6c5c374"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/full-regressions.txt",
+      "gitBlob": "ed77d6ae2d8d5c7e8ca7bdce6eaab07b50599c84"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/full-schema.json",
+      "gitBlob": "d9dd05b63194ac70dbfc1e000c02de9d3b7d0ce3"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/preliminary-final-code-full-regressions.txt",
+      "gitBlob": "574a1243e11492798a46f431cbd80de5cd9e509d"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/preliminary-final-code-regression-summary.json",
+      "gitBlob": "3c38d4268705915b2fd34d9f2cceb225b26a7ccb"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/preliminary-full-regressions.txt",
+      "gitBlob": "c2b8ffe3493de3f06efa563310beb6b2f04bc3da"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/preliminary-regression-summary.json",
+      "gitBlob": "b4ba34d3eea367723087934b40038d5ff0002b39"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/preservation.json",
+      "gitBlob": "05743a765f04e19bf418c75abbbfc660f2aa1a68"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/probe_asset_targets.py",
+      "gitBlob": "ecf6305a21bc95ac423abffd6599247410abc0ae"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/regression-summary.json",
+      "gitBlob": "7b18472b70faef4ffda955a417486cd682acd7e3"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/run_regressions.py",
+      "gitBlob": "c8dab05674fb60380048c05833617cf4f86f0c1a"
+    },
+    {
+      "path": "content/validation/evidence/asset-target-bindings/test-id-comparison.json",
+      "gitBlob": "20f4c3fc07bf5c4f38f23de7f21a8a201c42cd0c"
+    },
+    {
+      "path": "content/validation/evidence/c01-investigation-case/combined.json",
+      "gitBlob": "972bce0883aa0edffaded77cbd4507eb7db3f28a"
+    },
+    {
+      "path": "content/validation/evidence/c01-investigation-case/full-regressions.txt",
+      "gitBlob": "a3a18da0bbd054f53f64afe13ca505163b5ac919"
+    },
+    {
+      "path": "content/validation/evidence/c01-investigation-case/full-schema.json",
+      "gitBlob": "22ba0b49bfd79e800b5e7ec88b58010dc87709e5"
+    },
+    {
+      "path": "content/validation/evidence/c01-investigation-case/preservation.json",
+      "gitBlob": "01362f10af32923e6d157d0d59d0d4b6acd8be3f"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/after-probes.json",
+      "gitBlob": "ab4d44184b49f04ae852819cd791908db376ef5a"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/batch-0.json",
+      "gitBlob": "ea91970c2590248ff4962ee895b90fdcb92b31b6"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/batch-0.log",
+      "gitBlob": "09553ab68331fb1e876bee4bd47245b3000e87ed"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/batch-1.json",
+      "gitBlob": "2af2d9111e6386793de5acdbda758ea83da26749"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/batch-1.log",
+      "gitBlob": "505a918975cf5e9c67aea4c873f4e9809fbcf96a"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/batch-2.json",
+      "gitBlob": "1408989ffe6fd79030e9faa30ad499e06a9a1860"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/batch-2.log",
+      "gitBlob": "be8d16b7a56c68a32be33e3118234d8f6ae8e40c"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/batch-3.json",
+      "gitBlob": "959073755266ea5e4f977b3ca7345eaeb90d67bc"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/batch-3.log",
+      "gitBlob": "22925a9d63e7bfff0591fd74f77731e163899e73"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/before-probes.json",
+      "gitBlob": "2cc275220cbd0b0fc83a90dd2b7b73a97933c7f1"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/combined.json",
+      "gitBlob": "8f5c81f5edf3123114bc689a876d304c6a1fbe30"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/content-integrity.json",
+      "gitBlob": "3c1a40900a2999ea1ab49648177954af3e80cdbd"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/full-schema.json",
+      "gitBlob": "d9dd05b63194ac70dbfc1e000c02de9d3b7d0ce3"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/incomplete-first-run.txt",
+      "gitBlob": "98b8c96829b887b3e4bb33d36991f1b6aab4d576"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/preservation.json",
+      "gitBlob": "c14b71c3bf48254cf1799230cee95b8f1bc8ee54"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/probe_technical_coverage.py",
+      "gitBlob": "cbc2a35bc1dc6b1e837d86b0bd6211ee4da69d54"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/regression-summary.json",
+      "gitBlob": "7f613031f7049cc49439c46e3e4ce43c9417ff71"
+    },
+    {
+      "path": "content/validation/evidence/c01-technical-coverage-integration/run_regression_batch.py",
+      "gitBlob": "10fe3409800422a283495049e21ee9fb330e1080"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/README.md",
+      "gitBlob": "6f59280f754d1a91cbb5458bbd93d3a0d85c8a62"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/before-integration-shape-errors.json",
+      "gitBlob": "0493b4db6834b561cca07a831989935010d3f458"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/editorial-result.json",
+      "gitBlob": "d130c2d1a9b282245ad5910cf05c5f236898a391"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/full-regressions.txt",
+      "gitBlob": "2cdecaff1402e67e9edbdf16b53602850dc1c527"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/full-schema-result.json",
+      "gitBlob": "c7ae2602aaa8c7936a65dd69f7f8706b2234d3d0"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/initial-table-cell-type-failures.txt",
+      "gitBlob": "3a9bb0242d93c2332681168692729d6a26bfca0b"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/intermediate-regressions.txt",
+      "gitBlob": "d3b2e5ef2cce0ae4b27dae51802f62993efcccda"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/pending-review-result.json",
+      "gitBlob": "752786f7c0529f744f3bf7f179ba499f946eb4bb"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/shared-guide-regressions.txt",
+      "gitBlob": "635892215068658a23a50eaffda1aae648744712"
+    },
+    {
+      "path": "content/validation/evidence/c03-guide/source-preservation.json",
+      "gitBlob": "3b8b46012e25525993f2421170101cf0171dbc1a"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/README.md",
+      "gitBlob": "3229f954cc03d45dddcc2b0ccab2a10dedc1a7e1"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/batch-0.json",
+      "gitBlob": "139df9a3c810574b1d5a0fe4ad379973bf507526"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/batch-0.log",
+      "gitBlob": "e8b2ee090fc832edcc75e05edde4f44961cd9ed4"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/batch-1.json",
+      "gitBlob": "b4f066205ca3b4ec31daffba250672102eff19ff"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/batch-1.log",
+      "gitBlob": "608b988f59c8f5356c7465174b3e95de1ed0cc64"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/batch-2.json",
+      "gitBlob": "52314b9508291fe070da550829f9068e71fa0b0a"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/batch-2.log",
+      "gitBlob": "ddec22238d397b797d6aa9cbf9019d983a99b4ae"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/batch-3.json",
+      "gitBlob": "bb9e6f0efb8d8cdfad1963263221b82294551332"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/batch-3.log",
+      "gitBlob": "170df0f8d09b1e2d8d574234bd04086304c26ee3"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/full-schema.json",
+      "gitBlob": "1b1b28fda70a23a9381024aa9334fc3e90894f31"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/gates.json",
+      "gitBlob": "1e2b5c63fdfb186538af16b3c767574d6b5ce813"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/integrity.json",
+      "gitBlob": "30815bab0c56105c5ca1269ca1f2af18779326d6"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/preservation.json",
+      "gitBlob": "d0509112583395ed929acc79395562cd699d265b"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/run_definition_regressions.py",
+      "gitBlob": "eb1bf6e200f87b499e5f6e289b3cd83e90d50c1b"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/run_integration_batch.py",
+      "gitBlob": "f9707f644438d97987e0394d7de4310f5780da5a"
+    },
+    {
+      "path": "content/validation/evidence/c04-item-identity-case/verification-summary.json",
+      "gitBlob": "cc0165669a20978f09c9cddabf48a34fd8573075"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/README.md",
+      "gitBlob": "3b25876161a3e23534d5b9983be0c5f126c7ab11"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/batch-0.json",
+      "gitBlob": "3b0dc3b97edaab5d909c71721af1aed1c43ecd99"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/batch-0.log",
+      "gitBlob": "da9ce43c7d9e84be95896856cb5a13a0c9959f4d"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/batch-1.json",
+      "gitBlob": "8864267fdae8fec9a0308505615a9f517cabd921"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/batch-1.log",
+      "gitBlob": "e41b66f79f38296d9da6480814b51a1d26a3dbdb"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/batch-2.json",
+      "gitBlob": "aa4e9bbb1ed8720d2d5d5730c7443a83cc074b8b"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/batch-2.log",
+      "gitBlob": "2fb8e19e1a2ef62c00c290cb56e873ac58c86f69"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/batch-3.json",
+      "gitBlob": "bc3379bdf2ee861f169fa52e157b9acc4e26caa2"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/batch-3.log",
+      "gitBlob": "4d608a25a5916013ef82183eafe68f0cdb4991c1"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/full-schema.json",
+      "gitBlob": "dbf21dab80fd49822bec36a7b7f0709def64d4a1"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/gates.json",
+      "gitBlob": "97235bdb410d7df20c5dc0d427d2a1a407b72b49"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/integrity.json",
+      "gitBlob": "370bf18dc41ae5567db9d50db52febb2688e42b5"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/preservation.json",
+      "gitBlob": "37c4ba70186ab357d84c8fbb4de9f962aab06ddb"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/run_definition_regressions.py",
+      "gitBlob": "eb1bf6e200f87b499e5f6e289b3cd83e90d50c1b"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/run_integration_batch.py",
+      "gitBlob": "f9707f644438d97987e0394d7de4310f5780da5a"
+    },
+    {
+      "path": "content/validation/evidence/c05-bracket-nesting-case/verification-summary.json",
+      "gitBlob": "fb36940d47b802dd674c3d854fe1b10cd7c60b8d"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/README.md",
+      "gitBlob": "7163ca9b6f97b642ec2e13b39708279857984e88"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/batch-0.json",
+      "gitBlob": "0ef325ef9b1d012cac27cc8793962c6c70c3cb43"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/batch-0.log",
+      "gitBlob": "2f0deeb371f1ba2cfbda30d6cd8721962b24ce53"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/batch-1.json",
+      "gitBlob": "431175139709d91d6899946fc1231f841d591f03"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/batch-1.log",
+      "gitBlob": "01854cbb972be03383a9749261bb3a80e313a505"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/batch-2.json",
+      "gitBlob": "cc56a9914fce37ce2f1c3b5e368feead13cbbdd3"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/batch-2.log",
+      "gitBlob": "4f58c112739c3e26c8f315829f5433c4ac44b3f8"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/batch-3.json",
+      "gitBlob": "69f7496fdb8998351f0cc8c350a2e97e31b0bfaf"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/batch-3.log",
+      "gitBlob": "708f8f6f1ae6b4c00258dd3894f6bfaac89a97c9"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/full-schema.json",
+      "gitBlob": "f6dfd0e2392021da70de6a325bd337f26905ca5c"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/gates.json",
+      "gitBlob": "cfeb22c9095b1440c9fa6f7e61dac56adc26d433"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/integrity.json",
+      "gitBlob": "35a953602024d77d7d4ad14d7e078cd3b81c2c1b"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/preservation.json",
+      "gitBlob": "bafa2b5e3c7f03d05bebc9dff8d829ec5e47781d"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/run_definition_regressions.py",
+      "gitBlob": "eb1bf6e200f87b499e5f6e289b3cd83e90d50c1b"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/run_integration_batch.py",
+      "gitBlob": "f9707f644438d97987e0394d7de4310f5780da5a"
+    },
+    {
+      "path": "content/validation/evidence/c06-work-completion-case/verification-summary.json",
+      "gitBlob": "b3965ad4542ffaccfda1acb3bcd868289144dc5b"
+    },
+    {
+      "path": "content/validation/evidence/c14-c15-integration-before.json",
+      "gitBlob": "1bc473f0c2ed147bb8edbd9cea9802cad97e30a7"
+    },
+    {
+      "path": "content/validation/evidence/c14-c15-integration-current.json",
+      "gitBlob": "0bb27ebf11fdb4edb9d4204b202b5e665c7d5f19"
+    },
+    {
+      "path": "content/validation/evidence/c14-c15-integration-initial-test-failure.txt",
+      "gitBlob": "645cd837997fdb8d2fb59e8cc83b282e36c47f7a"
+    },
+    {
+      "path": "content/validation/evidence/c14-c15-integration-python-tests.txt",
+      "gitBlob": "b653f2a6f14d3d86418b55427f5e27e009a8a944"
+    },
+    {
+      "path": "content/validation/evidence/c14-c15-integration-receipt.json",
+      "gitBlob": "2028781bad3ad707ca8a695c8baf638ab103c898"
+    },
+    {
+      "path": "content/validation/evidence/candidate-index/README.md",
+      "gitBlob": "b48dad67110c9a0516f5a72827716f8a28ba146a"
+    },
+    {
+      "path": "content/validation/evidence/candidate-index/after-probes.json",
+      "gitBlob": "4bf6d0b61b89640769dbb25027de13d9955b047f"
+    },
+    {
+      "path": "content/validation/evidence/candidate-index/aggregate-result.json",
+      "gitBlob": "b7d98f1ba5f8f7fc4bdd474eefa99f6da147d675"
+    },
+    {
+      "path": "content/validation/evidence/candidate-index/before-probes.json",
+      "gitBlob": "7767cebcd9501b48a9530d279f88c4b69d44ca38"
+    },
+    {
+      "path": "content/validation/evidence/candidate-index/full-regressions.txt",
+      "gitBlob": "f9d45b465f1b2152213a8048804ccbf96bf9c437"
+    },
+    {
+      "path": "content/validation/evidence/candidate-index/full-schema-result.json",
+      "gitBlob": "c7ae2602aaa8c7936a65dd69f7f8706b2234d3d0"
+    },
+    {
+      "path": "content/validation/evidence/candidate-index/source-preservation.json",
+      "gitBlob": "46fa291f3f380ceb65a9512fb9c5472c4c899a03"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/README.md",
+      "gitBlob": "ca20688f13e193710f265222c0815dbe028ecdb3"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/aggregate-regressions.txt",
+      "gitBlob": "2ab95f13fb8a76864740de3d9a8f68a3c21f9e69"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/aggregate-result.json",
+      "gitBlob": "1d0aae20c5d79b1af3f3d5c70ffabd8eba054731"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/document-links.json",
+      "gitBlob": "ad21c91f70c6439e4895a04e373ac5596ea1a47e"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/editorial-result.json",
+      "gitBlob": "d130c2d1a9b282245ad5910cf05c5f236898a391"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/full-regressions.txt",
+      "gitBlob": "f4ff4a72d1e6355b7d2e1d818628905cd074dee5"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/full-schema-result.json",
+      "gitBlob": "c7ae2602aaa8c7936a65dd69f7f8706b2234d3d0"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/objective-review-result.json",
+      "gitBlob": "752786f7c0529f744f3bf7f179ba499f946eb4bb"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/security-regressions.txt",
+      "gitBlob": "184a93aa2eadb35ee4e124d698e7566c9d476237"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/security-review-result.json",
+      "gitBlob": "fe08def657d14a28f4499edcfd3b7fcf4b0727d2"
+    },
+    {
+      "path": "content/validation/evidence/combined-gates/source-preservation.json",
+      "gitBlob": "7c6d9634737891c5db5a85763f543704cae69b10"
+    },
+    {
+      "path": "content/validation/evidence/editorial-definitions/README.md",
+      "gitBlob": "bf411f2d500f2b122bd24b549df9425179211a35"
+    },
+    {
+      "path": "content/validation/evidence/editorial-definitions/after-probes.json",
+      "gitBlob": "6c2ea6458c58d6ad54bccfb489a8c143d5fa4271"
+    },
+    {
+      "path": "content/validation/evidence/editorial-definitions/aggregate-result.json",
+      "gitBlob": "eb573d7b76ed5f657a3654a28323f11b29cd8dbb"
+    },
+    {
+      "path": "content/validation/evidence/editorial-definitions/before-probes.json",
+      "gitBlob": "6ef1d2795925d339e53656aef2b01dc715654d6a"
+    },
+    {
+      "path": "content/validation/evidence/editorial-definitions/definition-inventory.json",
+      "gitBlob": "0774df61fd017fe2a1f141954610265c63e629d6"
+    },
+    {
+      "path": "content/validation/evidence/editorial-definitions/full-regressions.txt",
+      "gitBlob": "6cb4f15dc17251f8bc5a2cbfe0ad403ea9e5fd29"
+    },
+    {
+      "path": "content/validation/evidence/editorial-definitions/full-schema-result.json",
+      "gitBlob": "7f501d10df42b43a41cec6eb5c7aed856ecc6061"
+    },
+    {
+      "path": "content/validation/evidence/editorial-definitions/source-preservation.json",
+      "gitBlob": "f6879cf6d60a411bff30390f55f01ac7d80dc9e7"
+    },
+    {
+      "path": "content/validation/evidence/editorial-definitions/targeted-regressions.txt",
+      "gitBlob": "9933d21002d6f4744c695f746036baf35fd266dd"
+    },
+    {
+      "path": "content/validation/evidence/full-schema/dependency-wheels.json",
+      "gitBlob": "54366c97247e98350bf8e9c2acc22ef3118e11e6"
+    },
+    {
+      "path": "content/validation/evidence/full-schema/local-full-schema-result.json",
+      "gitBlob": "cff8de12bc00ef24f5f3eb4adb2ed0aed9cb0d4c"
+    },
+    {
+      "path": "content/validation/evidence/full-schema/local-python-tests.txt",
+      "gitBlob": "1c59f78d95cb59f258fe4d2a6a1a751429b87dd0"
+    },
+    {
+      "path": "content/validation/evidence/full-schema/pr71-readonly-probe.json",
+      "gitBlob": "fb8ef9af8cece5bb1c4764eb002ec016c46a4eb1"
+    },
+    {
+      "path": "content/validation/evidence/full-schema/stdlib-tests-with-not-run.txt",
+      "gitBlob": "d1abca149a3c8a782f62b4107bdbad5ee00f97f9"
+    },
+    {
+      "path": "content/validation/evidence/full-schema/verification-receipt.json",
+      "gitBlob": "766b8d7d1aecc77ac492115ee8572e4be9563aff"
+    },
+    {
+      "path": "content/validation/evidence/full-schema/workflow-syntax-and-initial-failure.json",
+      "gitBlob": "cad95cedd848acbab6e4a102e397f641665ff817"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/README.md",
+      "gitBlob": "2c9203df92e0ab16ba0f8af3ed7000b162c2f541"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/after-gap-probes.json",
+      "gitBlob": "608fb484b694812ab9be533ed5ecf2c38c36d32d"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/aggregate-result.json",
+      "gitBlob": "e492c7828b172137ca098c89a4b7a9e34c9b1e10"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/before-gap-probe.json",
+      "gitBlob": "8b84e5959da90f96e24e29149292a8b80874b4a7"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/full-regressions.txt",
+      "gitBlob": "8835874a0ccc7a2b03bd8193a28c34e40273426f"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/full-schema-result.json",
+      "gitBlob": "c7ae2602aaa8c7936a65dd69f7f8706b2234d3d0"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/objective-review-result.json",
+      "gitBlob": "74c7571e30f4718d99d5f4f52fe3e54c5c98f681"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/security-review-result.json",
+      "gitBlob": "e34dd1e5c3399458df5b6b73b17bd521736f3b41"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/source-preservation.json",
+      "gitBlob": "e40d58c24e4bb823823eb40f7a9c452f1bb1c0c3"
+    },
+    {
+      "path": "content/validation/evidence/input-stability/targeted-regressions.txt",
+      "gitBlob": "b273c52383d734761ba70a8b6654919babe62701"
+    },
+    {
+      "path": "content/validation/evidence/learning-guide/README.md",
+      "gitBlob": "e090e9f6593c3506f816a3a4f785f0a8f83cdf62"
+    },
+    {
+      "path": "content/validation/evidence/learning-guide/editorial-result.json",
+      "gitBlob": "e79756a63b1b3bce3e7c0c0d03272fb3c7cde703"
+    },
+    {
+      "path": "content/validation/evidence/learning-guide/full-regressions.txt",
+      "gitBlob": "053cee42685f68338e34d959cedf1561a003625c"
+    },
+    {
+      "path": "content/validation/evidence/learning-guide/full-schema-result.json",
+      "gitBlob": "475bde37271850791e33258acaa203b0043ebfd3"
+    },
+    {
+      "path": "content/validation/evidence/learning-guide/guide-regressions.txt",
+      "gitBlob": "62b029f7803e39fa9fb9af61762b54bb4de38f24"
+    },
+    {
+      "path": "content/validation/evidence/learning-guide/initial-document-count-failures.txt",
+      "gitBlob": "656864c4a3475257903b3179903c97de4b1c869a"
+    },
+    {
+      "path": "content/validation/evidence/learning-guide/intermediate-237-tests.txt",
+      "gitBlob": "bc9765cd41bccb152e07b6140f53b09b9a4b9380"
+    },
+    {
+      "path": "content/validation/evidence/learning-guide/pending-review-result.json",
+      "gitBlob": "752786f7c0529f744f3bf7f179ba499f946eb4bb"
+    },
+    {
+      "path": "content/validation/evidence/learning-guide/source-preservation.json",
+      "gitBlob": "e5133e5e48d9f86dc1a0b93d3081d522e21a2693"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/after-probes.json",
+      "gitBlob": "3b8c7b80c0a9f40c6d9dc250ff7a867c2b2e9e18"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/batch-0.json",
+      "gitBlob": "fad90bd9d56a907300e6bcce7568a00f77c1a118"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/batch-0.log",
+      "gitBlob": "ddad6cc9d2584373937b15182b5e2251772338fb"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/batch-1.json",
+      "gitBlob": "a2a5025d82f73a1a0d8e1a434b7661485bcf341e"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/batch-1.log",
+      "gitBlob": "ccf7b51476fff250527100a19d1583b9ab0375d3"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/batch-2.json",
+      "gitBlob": "75dd246512dd0c874f427a06851b73239b417501"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/batch-2.log",
+      "gitBlob": "6639b309d7e6522e726ed0d9c8d7ef62b96490e6"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/batch-3.json",
+      "gitBlob": "619054805d5509a45f43d8a48c5d2d5a2c3a61ba"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/batch-3.log",
+      "gitBlob": "5cdd231c07dbb1be10e67bd64abbab68f58997dd"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/before-probes.json",
+      "gitBlob": "95e5024ad828a8416e9a6790fc99046a988656f8"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/combined.json",
+      "gitBlob": "e5434cfb8c11f285f7e2f6821749f5f5a80563fd"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/content-integrity.json",
+      "gitBlob": "0ffc2bab3bb48e9b3ef9b8aa74f16a31f47cf85e"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/diagnostic-failed-batch-0.json",
+      "gitBlob": "5f75999886ef97c556814272baae9da7bcc918fe"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/full-schema.json",
+      "gitBlob": "86a746ac0e5f5751f56739e39283d75f902b3ec6"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/initial-failed-batch-0.json",
+      "gitBlob": "5567cde64cd9691b29b6253e214b4a8003c0e1bd"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/new-regressions-initial.txt",
+      "gitBlob": "4e8cb8f7c6c9dae15028ad1f4145478819bd6f2e"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/preservation.json",
+      "gitBlob": "f03bfe6c7bafd10100773ba412b2918bee768c44"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/probe_definition_coverage.py",
+      "gitBlob": "52cbe2f572c08a811a6ec194788f733dae6c74c4"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/regression-summary.json",
+      "gitBlob": "1c3094559d4404e6e425cfdf1e640e8dcfe8a709"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/role-diagnosis-after.txt",
+      "gitBlob": "11e07b8a6b63608fadbb564fc11ddc64ac6054d6"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/role-diagnosis-before.txt",
+      "gitBlob": "025e97bd7297d42f1399a801bdbb069969f9ce6a"
+    },
+    {
+      "path": "content/validation/evidence/lesson-definition-coverage/run_definition_regressions.py",
+      "gitBlob": "eb1bf6e200f87b499e5f6e289b3cd83e90d50c1b"
+    },
+    {
+      "path": "content/validation/evidence/local-content-result.json",
+      "gitBlob": "f3a321603eb911e93226f22fb7f7ab52177a61dd"
+    },
+    {
+      "path": "content/validation/evidence/local-python-tests.txt",
+      "gitBlob": "42a5d7a1c0c8a9c373cfce6b46c33b2a23f16e59"
+    },
+    {
+      "path": "content/validation/evidence/local-verification-receipt.json",
+      "gitBlob": "c3831b129edc44a34b2248f9acb5542377b1966b"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/after-probes.json",
+      "gitBlob": "66b668b7cc0e407422fc146dc822e0c5a090bee2"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/batch-0.json",
+      "gitBlob": "df789d5a091b86dec9b34570a503a75de203dc03"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/batch-0.log",
+      "gitBlob": "5b1fd356e2db395b8929bf018c5693d8e5f136b0"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/batch-1.json",
+      "gitBlob": "535caf2c27088a7f26df2ac6a8b9deac48668709"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/batch-1.log",
+      "gitBlob": "8f88e8cadeb3be005aed7875d209d5dd0d7cc6e4"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/batch-2.json",
+      "gitBlob": "0f6ad6d4849d4c9a026dcc78d3c45086ea0e9b6d"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/batch-2.log",
+      "gitBlob": "aa2bb34c0846c176667c6ad8ba18dc620bd74953"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/batch-3.json",
+      "gitBlob": "c88788f8c1b7563171b0e57a22cba16214ceae32"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/batch-3.log",
+      "gitBlob": "f735d0f0b02355113866c1840a962317ab9ad852"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/before-probes.json",
+      "gitBlob": "e43fc2e25bf4fad3590d96c5452fcc33d8f64b06"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/combined.json",
+      "gitBlob": "52a49a37fbe722a390cee95ec2027e83d75f9af7"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/content-integrity.json",
+      "gitBlob": "0ffc2bab3bb48e9b3ef9b8aa74f16a31f47cf85e"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/full-schema.json",
+      "gitBlob": "86a746ac0e5f5751f56739e39283d75f902b3ec6"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/new-regressions.txt",
+      "gitBlob": "8c6e328bc879d413864019ab1039091a295ca083"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/preservation.json",
+      "gitBlob": "cb69b632f35e85a702c93cc9732ff00b0319e676"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/probe_markdown_fences.py",
+      "gitBlob": "33d76b0a038daa11178f884ecb64409bc37d83f6"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/regression-summary.json",
+      "gitBlob": "a6708ccf5ba371a5986903f706d4187fe8c3548e"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/run_definition_regressions.py",
+      "gitBlob": "eb1bf6e200f87b499e5f6e289b3cd83e90d50c1b"
+    },
+    {
+      "path": "content/validation/evidence/markdown-fence-structure/run_regression_batch_capture.py",
+      "gitBlob": "f9707f644438d97987e0394d7de4310f5780da5a"
+    },
+    {
+      "path": "content/validation/evidence/objective-review-handoff/README.md",
+      "gitBlob": "722324b13e4e9b08ba28c092232d468f48b536a7"
+    },
+    {
+      "path": "content/validation/evidence/objective-review-handoff/editorial-result.json",
+      "gitBlob": "6e9fe18a5f0c2302c38e65ed342e11e1b6da8f29"
+    },
+    {
+      "path": "content/validation/evidence/objective-review-handoff/full-regression-tests.txt",
+      "gitBlob": "4a80b4d13f4a6872506215822fe729e01cc81c2b"
+    },
+    {
+      "path": "content/validation/evidence/objective-review-handoff/full-schema-result.json",
+      "gitBlob": "a5f3770c2f423bc4707055a8e01c9ec32deb95e4"
+    },
+    {
+      "path": "content/validation/evidence/objective-review-handoff/handoff-check.json",
+      "gitBlob": "752786f7c0529f744f3bf7f179ba499f946eb4bb"
+    },
+    {
+      "path": "content/validation/evidence/objective-review-handoff/handoff-regression-tests.txt",
+      "gitBlob": "45452a839a5795b35dd9f83117b751eb82bcf645"
+    },
+    {
+      "path": "content/validation/evidence/objective-review-handoff/source-preservation.json",
+      "gitBlob": "52203c4d14d34a2a6ed8bfa74104508f44d413f1"
+    },
+    {
+      "path": "content/validation/evidence/pointer-repair/local-content-result.json",
+      "gitBlob": "f04f87967b16bb5ae227cdf77d48cac7a21e2a9a"
+    },
+    {
+      "path": "content/validation/evidence/pointer-repair/local-python-tests.txt",
+      "gitBlob": "aa618e9b42070a721c0c92249cd4b27ff63ac60c"
+    },
+    {
+      "path": "content/validation/evidence/pointer-repair/preservation-and-verification.json",
+      "gitBlob": "f005ae37869f24666708ccf44a007ef3b62e8689"
+    },
+    {
+      "path": "content/validation/evidence/pr94-pr95-integration/combined.json",
+      "gitBlob": "eb23170176fbafa7312d7ae14e57384cf26dfbb7"
+    },
+    {
+      "path": "content/validation/evidence/pr94-pr95-integration/full-regressions.txt",
+      "gitBlob": "9077d503f58c1b92c9dff7be8190d0d14f88bfc8"
+    },
+    {
+      "path": "content/validation/evidence/pr94-pr95-integration/full-schema.json",
+      "gitBlob": "04c2654b81f4b2db5e362e5664f5193945101e88"
+    },
+    {
+      "path": "content/validation/evidence/pr94-pr95-integration/preservation.json",
+      "gitBlob": "570c23c69cf8cbdf8d95972b720fabe896f572b2"
+    },
+    {
+      "path": "content/validation/evidence/pr94-pr95-integration/test-expectations.json",
+      "gitBlob": "2540d0c798d9636004352f5891472b2e3889b382"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/asset-probes.json",
+      "gitBlob": "c5fdc168802ca07cd5910778eef4e88c671cfac3"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/batch-0.json",
+      "gitBlob": "8bf83bf620c9a5e16a1aab506a7aa2a5f9b908ac"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/batch-0.log",
+      "gitBlob": "f5ae2e46688c9d0bc366eb06a838403ec34b91f7"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/batch-1.json",
+      "gitBlob": "df1218c4d270ff9cb8fb2d8fcf61edeac745cf3a"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/batch-1.log",
+      "gitBlob": "26c34fb0e599a47a08f456270d22f1449289a26d"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/batch-2.json",
+      "gitBlob": "c0bb28e94a7fd1a2a63eb9a54ed4ff17fcc85e8d"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/batch-2.log",
+      "gitBlob": "78d10369f330b91d9517e66f9f87e0ccb089f018"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/batch-3.json",
+      "gitBlob": "56337fb29daae6cc2908e2d13c053a205b082b08"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/batch-3.log",
+      "gitBlob": "63b18587f580944dcaa678b8ec3e6994cb5587df"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/combined.json",
+      "gitBlob": "7277cf21d850fd21d6765b99f1509ef10f259d30"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/content-integrity.json",
+      "gitBlob": "0ffc2bab3bb48e9b3ef9b8aa74f16a31f47cf85e"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/definition-probes.json",
+      "gitBlob": "a03ff720922707398090ee8fd8c66d0b05bc3bd9"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/full-schema.json",
+      "gitBlob": "86a746ac0e5f5751f56739e39283d75f902b3ec6"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/preservation.json",
+      "gitBlob": "b9e599b9d1236f254f71a4f0986d02076bc24c9d"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/regression-summary.json",
+      "gitBlob": "7a7dbf5120a9ac43d18b4e946c0c465e567b61d6"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/reuse98-combined-checker-pin-rejection.json",
+      "gitBlob": "e99649b39ffe7a4fb9a50b9c6f6d87301a1ec210"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/reuse98-original-checker.json",
+      "gitBlob": "44ec9e7c51a939b3bd167819b9eee7a2d72ef40b"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/run_definition_regressions.py",
+      "gitBlob": "eb1bf6e200f87b499e5f6e289b3cd83e90d50c1b"
+    },
+    {
+      "path": "content/validation/evidence/pr99-pr100-integration/run_integration_batch.py",
+      "gitBlob": "f9707f644438d97987e0394d7de4310f5780da5a"
+    },
+    {
+      "path": "content/validation/evidence/practice-evidence-boundaries/full-schema-result.json",
+      "gitBlob": "a5f3770c2f423bc4707055a8e01c9ec32deb95e4"
+    },
+    {
+      "path": "content/validation/evidence/practice-evidence-boundaries/python-tests.txt",
+      "gitBlob": "5528aca420dd3d90ffb41546e167fecb51d67886"
+    },
+    {
+      "path": "content/validation/evidence/practice-evidence-boundaries/review-result.json",
+      "gitBlob": "fe08def657d14a28f4499edcfd3b7fcf4b0727d2"
+    },
+    {
+      "path": "content/validation/evidence/practice-evidence-boundaries/verification-receipt.json",
+      "gitBlob": "2dc2a9311f4c4703f4f81d5f9de30e8aaf9f460e"
+    },
+    {
+      "path": "content/validation/evidence/security-annotations/full-schema-result.json",
+      "gitBlob": "a5f3770c2f423bc4707055a8e01c9ec32deb95e4"
+    },
+    {
+      "path": "content/validation/evidence/security-annotations/python-tests.txt",
+      "gitBlob": "d56d8b04500f06501df49337ea076fa553776f2d"
+    },
+    {
+      "path": "content/validation/evidence/security-annotations/review-result.json",
+      "gitBlob": "aa4fc657aaec845833308cee25da4a562dada07e"
+    },
+    {
+      "path": "content/validation/evidence/security-annotations/verification-receipt.json",
+      "gitBlob": "410e97a3be97c974e102794b75d9686adc04cfe3"
+    },
+    {
+      "path": "content/validation/evidence/security-source-kind-integration/full-schema-result.json",
+      "gitBlob": "a5f3770c2f423bc4707055a8e01c9ec32deb95e4"
+    },
+    {
+      "path": "content/validation/evidence/security-source-kind-integration/python-tests.txt",
+      "gitBlob": "b02a152c14322a143c3f3473610009c82157bd78"
+    },
+    {
+      "path": "content/validation/evidence/security-source-kind-integration/review-result.json",
+      "gitBlob": "aa4fc657aaec845833308cee25da4a562dada07e"
+    },
+    {
+      "path": "content/validation/evidence/security-source-kind-integration/security-kind-probes.json",
+      "gitBlob": "966809052ee6e14c5964598dd89b54678f926df5"
+    },
+    {
+      "path": "content/validation/evidence/security-source-kind-integration/verification-receipt.json",
+      "gitBlob": "f1f68348362a14f74287a08df6374a5b7928b447"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/current-full-engine.json",
+      "gitBlob": "a5f3770c2f423bc4707055a8e01c9ec32deb95e4"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/current-integrity.json",
+      "gitBlob": "6e9fe18a5f0c2302c38e65ed342e11e1b6da8f29"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/initial-test-environment-failure.txt",
+      "gitBlob": "51a3251f87ee12514d3f63ecabecbb74c22c0e83"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/preflight-pr75-current-full-engine.json",
+      "gitBlob": "cfc267ed2f52b7ddeda822c505aaf60c4c17dfc6"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/preflight-pr75-current-integrity.json",
+      "gitBlob": "7bc99c685ecd5839ceb10fae087cae328c7f34f5"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/preflight-pr75-python-tests.txt",
+      "gitBlob": "5ba5dc3227f942b68663b1945fde9cbecf62bcf8"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/preflight-pr75-stdlib-tests-with-not-run.txt",
+      "gitBlob": "e721adc6c0a6727c201702340d45783dd27c18c3"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/preflight-pr75-verification-receipt.json",
+      "gitBlob": "cd2468a078261d491fb867d094cf2a29fa9292d3"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/python-tests.txt",
+      "gitBlob": "0dcedf448ff3718bce17012ef834edc590db93ce"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/stdlib-tests-with-not-run.txt",
+      "gitBlob": "51a188075d8aefb7359eeb9ba01a2b744447625e"
+    },
+    {
+      "path": "content/validation/evidence/shared-case-integration/verification-receipt.json",
+      "gitBlob": "9f2c180204df6070add29a21ccf08fc7c05d3b71"
+    },
+    {
+      "path": "content/validation/evidence/source-aliases/README.md",
+      "gitBlob": "0db6412dc625ef14d591b9bad99c17c30b55e1c2"
+    },
+    {
+      "path": "content/validation/evidence/source-aliases/after-probes.json",
+      "gitBlob": "be0a96aed0f98a0dcf29674e389b9728d78f1f1c"
+    },
+    {
+      "path": "content/validation/evidence/source-aliases/aggregate-result.json",
+      "gitBlob": "bcb6c4d44e4acde2869e21df415d79370bb445c3"
+    },
+    {
+      "path": "content/validation/evidence/source-aliases/before-probes.json",
+      "gitBlob": "fa8cfdd735dbbf57c5dbe537623e7b890a3166cb"
+    },
+    {
+      "path": "content/validation/evidence/source-aliases/full-regressions.txt",
+      "gitBlob": "fb9d311e8a6c9cb2b351b8ff4d4e97d9f932e5ab"
+    },
+    {
+      "path": "content/validation/evidence/source-aliases/full-schema-result.json",
+      "gitBlob": "7f501d10df42b43a41cec6eb5c7aed856ecc6061"
+    },
+    {
+      "path": "content/validation/evidence/source-aliases/source-preservation.json",
+      "gitBlob": "124c34f138f9ff9ed62e57a7f7b89dffb119c5b2"
+    },
+    {
+      "path": "content/validation/evidence/source-aliases/targeted-regressions.txt",
+      "gitBlob": "5193b9afd7dd9401af80fe2d2b35b18e323cc61c"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/README.md",
+      "gitBlob": "58a61040f87de1a43eccb3f6a13c3fa4aafe13fa"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/after-gap-probes.json",
+      "gitBlob": "511f2e5f2979106ace90b3b88af365fcbeb4bb5e"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/before-gap-probe.json",
+      "gitBlob": "caa94eb04fc1b8b9d7d5907fa7d4d43bd218ff73"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/editorial-result.json",
+      "gitBlob": "6e9fe18a5f0c2302c38e65ed342e11e1b6da8f29"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/full-regressions.txt",
+      "gitBlob": "e0dda755eb50c5f3143c20226eb1181dae98531d"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/full-schema-result.json",
+      "gitBlob": "a5f3770c2f423bc4707055a8e01c9ec32deb95e4"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/handoff-result.json",
+      "gitBlob": "752786f7c0529f744f3bf7f179ba499f946eb4bb"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/initial-regression-fixture-failure.txt",
+      "gitBlob": "357343089ce7c3f3ddff799519dbb4fd2939c966"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/pr81-compatibility-probe.json",
+      "gitBlob": "b263b70a7c0c231dc25f8bc4ab885f9df83d7ba0"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/pr81-input-blobs.json",
+      "gitBlob": "c317d9b6ecc7abbac6b15715058ecd10ee7a523a"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/source-preservation.json",
+      "gitBlob": "0db3b0db2e0afd0af34b4504c5d3e61083683389"
+    },
+    {
+      "path": "content/validation/evidence/source-kind/targeted-regressions.txt",
+      "gitBlob": "9815b48446a669eec0f42e1159f22d3855b05746"
+    },
+    {
+      "path": "content/validation/evidence/technical-sources/README.md",
+      "gitBlob": "df412f90cb6932bc09f2eadc16b286a306633420"
+    },
+    {
+      "path": "content/validation/evidence/technical-sources/after-probes.json",
+      "gitBlob": "27b9af902905abff73ba7d20d066b5116740a712"
+    },
+    {
+      "path": "content/validation/evidence/technical-sources/aggregate-result.json",
+      "gitBlob": "622a636ee9dada3b1e9da03f4bbe372470dcfb42"
+    },
+    {
+      "path": "content/validation/evidence/technical-sources/before-probes.json",
+      "gitBlob": "eb524277f86c5cc628169fd8a4c39f9a4409f80a"
+    },
+    {
+      "path": "content/validation/evidence/technical-sources/full-regressions.txt",
+      "gitBlob": "807bb1e3f4d2785903746d367e6aaa90855acdfc"
+    },
+    {
+      "path": "content/validation/evidence/technical-sources/full-schema-result.json",
+      "gitBlob": "1c20c82bbbf4aaf8655461c52d7acf1836028fd9"
+    },
+    {
+      "path": "content/validation/evidence/technical-sources/source-preservation.json",
+      "gitBlob": "dddab0f26141f2b5e022aa32aa5a5eea1239e333"
+    },
+    {
+      "path": "content/validation/evidence/technical-sources/targeted-regressions.txt",
+      "gitBlob": "41ad8a95676cfddc98e2f3fe3533c680ddb86d72"
+    },
+    {
+      "path": "content/validation/learning-guide.schema.json",
+      "gitBlob": "cb8a85de96b3a056520f3b2d130fb95a160c1014"
+    },
+    {
+      "path": "content/validation/ontology-catalog.json",
+      "gitBlob": "00efe589f84bada3ec66eec123cc0dbd4ab12304"
+    },
+    {
+      "path": "content/validation/review/OBJECTIVE_VARIANT_REVIEW_20261025.md",
+      "gitBlob": "59c933bb4f374ff07fb67effcacce0db87cb26c4"
+    },
+    {
+      "path": "content/validation/review/README.md",
+      "gitBlob": "0471842b584fab6fb76c520e7299f83872f0dbec"
+    },
+    {
+      "path": "content/validation/review/objective-variants.json",
+      "gitBlob": "5e37982ca00f9d6a4b5f9d57a3170c269ad51418"
+    },
+    {
+      "path": "content/validation/review/security-annotations.json",
+      "gitBlob": "a1506de10266ba8a313b665900300d63b6c355b4"
+    },
+    {
+      "path": "content/validation/review/security-annotations.md",
+      "gitBlob": "6a857dea551a15a1c2a0a75776f58268dca5ba4b"
+    },
+    {
+      "path": "content/validation/review/security-annotations.source.v18.json",
+      "gitBlob": "edff2816e09b0e6103efd6539583fe0fc086ad9f"
+    },
+    {
+      "path": "content/validation/schema-engine-linux-cp312.lock",
+      "gitBlob": "42ebfa18705f14d60db9b45f10bcfefb39b11305"
+    },
+    {
+      "path": "content/validation/shared-case.schema.json",
+      "gitBlob": "2c122ca7bc049317275f8ba96bbeb1d015b9c76b"
+    },
+    {
+      "path": "ontology/DTO_FIELD_MAPPING.md",
+      "gitBlob": "f2545d028b12d1386092a8a166c9185b472b5215"
+    },
+    {
+      "path": "ontology/EVIDENCE_RECOMPUTATION_CONTRACT.md",
+      "gitBlob": "ed7bc16a01283343c26d3960a7d86467301820aa"
+    },
+    {
+      "path": "ontology/INTEGRATION_CONTRACT_V1.md",
+      "gitBlob": "e43da9c0b3bf10e24d59de537810c66238f3a5bc"
+    },
+    {
+      "path": "ontology/POSTGRES_HARDENING_PROPOSAL.sql",
+      "gitBlob": "f80289850e827f6e1f36dcafd6a3483dd2f3e6f9"
+    },
+    {
+      "path": "ontology/PUBLICATION_RESPONSE_POLICY.md",
+      "gitBlob": "f398a206efaf1af84f9feea0100774b94c41f942"
+    },
+    {
+      "path": "ontology/PUBLISHABILITY_STATE_MACHINE.md",
+      "gitBlob": "4378c9cb4dfbdf165de17fdba7448f0da1d6eaeb"
+    },
+    {
+      "path": "ontology/SQL_ENFORCEMENT_GAP_MATRIX.md",
+      "gitBlob": "c7a752eff3e8a42163aa0accdce7fe37a7ca9d71"
+    },
+    {
+      "path": "ontology/UI_ADAPTER_HANDOFF.md",
+      "gitBlob": "0923c482ee8d371a5de68cb73c0076425d8b9822"
+    },
+    {
+      "path": "ontology/fixtures/integration-contract-v1.json",
+      "gitBlob": "cc387ea64a7800119cd619e4193c09b9265dd85b"
+    },
+    {
+      "path": "ontology/fixtures/synthetic-concepts.json",
+      "gitBlob": "ed7928db66b317ddbec278e100bfaa46a9fb544f"
+    },
+    {
+      "path": "ontology/integration-contract-v1.schema.json",
+      "gitBlob": "cdd509be2c69b61bb4a2a01be61ba66d26c8e2f3"
+    },
+    {
+      "path": "ontology/official-source-registry.md",
+      "gitBlob": "33768cbb379dccdffc8751c8b687851f76270ef6"
+    },
+    {
+      "path": "ontology/validation-review.md",
+      "gitBlob": "1e0e34330d20861102979485e2eba669b29aa1dc"
+    },
+    {
+      "path": "scripts/archive-pr10-ci-evidence.py",
+      "gitBlob": "33c9e76ccd590267d03b311fb740493c5c89de7b"
+    },
+    {
+      "path": "scripts/content_integrity.py",
+      "gitBlob": "87448a89ddd3fd8516a4629d3c531e59f8599647"
+    },
+    {
+      "path": "scripts/content_schema_validation.py",
+      "gitBlob": "50c5241a07e1b3d5817a7d6b8867c62ec834f365"
+    },
+    {
+      "path": "scripts/editorial_input_stability.py",
+      "gitBlob": "ff4d1d043b61c0c9ef233ace7fb16cf4c58067cf"
+    },
+    {
+      "path": "scripts/editorial_review_handoff.py",
+      "gitBlob": "11b363e3dfe4f236ff77cce621ccb3e076ec0cd0"
+    },
+    {
+      "path": "scripts/editorial_validation.py",
+      "gitBlob": "02ba5b987c40ac0cbb0fe1b29a67756acf2ef8ea"
+    },
+    {
+      "path": "scripts/integration_contract_validation.py",
+      "gitBlob": "42cffb0c5267ffc346da14ea60f4c7cadcc631c8"
+    },
+    {
+      "path": "scripts/learning_guide_integrity.py",
+      "gitBlob": "123e58a4270825e8a1fc690b0f2917a80d93213b"
+    },
+    {
+      "path": "scripts/ontology_validation.py",
+      "gitBlob": "6cf60a052fc47bc15e049f1013a5308f108e80db"
+    },
+    {
+      "path": "scripts/security_annotation_review.py",
+      "gitBlob": "be0427d785450348537d7fc1b08fd07ceee9f8a3"
+    },
+    {
+      "path": "scripts/shared_case_integrity.py",
+      "gitBlob": "d5858a4d8acc47bd5d8c87d14079fb5107a17f63"
+    },
+    {
+      "path": "tests/test_content_schema_engine.py",
+      "gitBlob": "57bfa892698c91b6e0a80482eb6e1e423011e342"
+    },
+    {
+      "path": "tests/test_editorial_input_stability.py",
+      "gitBlob": "f8221ef187fed0b0f46c9fee447c54828728a3cd"
+    },
+    {
+      "path": "tests/test_editorial_review_handoff.py",
+      "gitBlob": "d58570b4d2ffd1c716269e8e7d8d39ce7c4020fe"
+    },
+    {
+      "path": "tests/test_integration_contract_v1.py",
+      "gitBlob": "e980d06eb1fdf8e2c62091fc504098c3db3b3191"
+    },
+    {
+      "path": "tests/test_learning_guide_integrity.py",
+      "gitBlob": "7d6c91db6c7464cd6e12bdc98db80d74ba2336df"
+    },
+    {
+      "path": "tests/test_markdown_fence_integrity.py",
+      "gitBlob": "e54f2ca3e9c43e5925929d02b1c2ba45f2ee27e5"
+    },
+    {
+      "path": "tests/test_ontology_validation.py",
+      "gitBlob": "262a9056cc480b9912458e696d62781da264c84d"
+    },
+    {
+      "path": "tests/test_security_annotation_review.py",
+      "gitBlob": "c1b3486a6b33a0f2fd1cd49391878bacd673569e"
+    },
+    {
+      "path": "tests/test_shared_case_integrity.py",
+      "gitBlob": "eb85126e009c2a014ba250164528750dafbb7eb5"
+    },
+    {
+      "path": "tests/test_shared_guide_integrity.py",
+      "gitBlob": "7a4f4087f423325f19a552f5e7b8be247e5550f6"
+    },
+    {
+      "path": "tests/test_source_kind_integrity.py",
+      "gitBlob": "d333fe00028e2f96b02a8b3ee914f73ee2c5117a"
+    },
+    {
+      "path": "tests/test_technical_source_coverage_integrity.py",
+      "gitBlob": "33b2fd7833fac06eaa6ca3c488e40534ee090c4a"
+    },
+    {
+      "path": "tests/test_technical_source_integrity.py",
+      "gitBlob": "d74b50eb2517917a5c5d5a69fa9902fb1a649ab6"
+    }
+  ],
+  "lessonBytePrefixPreserved": true,
+  "practiceOnlyModuleRevisionChanged": true,
+  "existingModuleFieldsAndAssetRecordsPreserved": true,
+  "otherSixteenModuleIndexRowsAndEarlierSupplementHistoryPreserved": true,
+  "testEdits": {
+    "newTests": 0,
+    "onlyCurrentAssetCountAssertions": [
+      "tests/test_asset_target_integrity.py",
+      "tests/test_candidate_index_integrity.py",
+      "tests/test_content_integrity.py",
+      "tests/test_editorial_definition_integrity.py",
+      "tests/test_editorial_validation.py",
+      "tests/test_lesson_definition_coverage_integrity.py",
+      "tests/test_source_alias_integrity.py"
+    ]
+  },
+  "newDocumentLocalLinksChecked": 10,
+  "newPaperTraceRows": {
+    "P": 2,
+    "R": 2,
+    "W": 6
+  },
+  "traceReviewKind": "AI_EDITORIAL_HAND_REVIEW_NOT_RUNTIME_OR_EXPERT_APPROVAL",
+  "manualConclusions": [
+    "P removes B then D with valid current positions, leaving A,C,E and failing the intended deletion of B,C",
+    "R restarts from the original input, removes C then B, and leaves A,D,E",
+    "W keeps cursor1 after deleting B and C, then reads D at1 and E at2, and terminates at cursor3/current length3 without get3",
+    "R requires duplicate-free valid original positions and no intervening mutation; the logical argument is not a concurrency guarantee",
+    "Survivor values8,5,8 preserve A,D,E order without sorting or deduplication; empty W input performs no get/remove calls"
+  ],
+  "currentHandbookConsultation": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "versionId": "43",
+    "modifiedAt": "2026-10-25T07:21:52.841904Z",
+    "literalFind": [
+      "삭제하면서",
+      "id=\"structure-workflow-lab\""
+    ],
+    "lineWindowsRead": [
+      [
+        3045,
+        3045
+      ]
+    ],
+    "fullFileByteHashVerified": false,
+    "wholeCollectionSynchronized": false
+  },
+  "newRuntimeExecutions": 0,
+  "learnerEvidenceWrites": 0,
+  "canonicalWrites": 0,
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

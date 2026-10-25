@@ -55,7 +55,7 @@ class SourceAliasIntegrityTests(unittest.TestCase):
             result = validate_repository(self.root,require_index=True)
         self.assertEqual(result['status'],'PASS',result['errors'])
         self.assertEqual(result['moduleEditorialDefinitionIdsChecked'],619)
-        self.assertEqual(result['assetRecordsChecked'],847)
+        self.assertEqual(result['assetRecordsChecked'],848)
         self.assertFalse(result['publishable'])
         self.assertEqual(before,{p:p.read_bytes() for p in before})
 

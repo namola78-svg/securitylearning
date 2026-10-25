@@ -4,7 +4,7 @@
   "schemaStatus": "PROPOSED_EDITORIAL_METADATA_NOT_RUNTIME_DTO",
   "moduleId": "editorial:20261024:list:1",
   "editorialEntityId": "editorial:lesson:c5f1206d-1432-5050-b1fe-911ff5d2dad7",
-  "revision": "draft-3",
+  "revision": "draft-4",
   "titleKo": "리스트: 위치와 순서를 유지하는 항목 모음",
   "locale": "ko-KR",
   "createdOn": "2026-10-24",
@@ -398,7 +398,8 @@
     "structureExamples": "../c04/structure_examples.py",
     "traceCases": "../c04/trace-cases.json",
     "verifier": "../c04/verify_structure_examples.py",
-    "executionReceipt": "../c04/execution.receipt.json"
+    "executionReceipt": "../c04/execution.receipt.json",
+    "multiDeleteCase": "multi-delete-case.ko.md"
   },
   "assetReviewRecords": [
     {
@@ -2393,6 +2394,50 @@
       "publicationDecision": "HOLD",
       "publishable": false,
       "fragment": null
+    },
+    {
+      "id": "MULTI-DELETE-CASE",
+      "kind": "learning_content",
+      "file": "multi-delete-case.ko.md",
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-25",
+      "sourceProvenance": "ORIGINAL_AI_ASSISTED_SYNTHETIC_CASE_NOT_A_CAPTURED_LIBRARY_ENTITY",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C07 연속 삭제·위치 추적 사례 draft-1 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": null,
+      "createdOn": "2026-10-25"
     }
   ],
   "authorityBoundary": {
@@ -2418,7 +2463,11 @@
     "No new Q-net PDF/body verification",
     "Current source snapshot covers selected entities only; prior manuscript fields and rubrics preserved",
     "Shared runtime checks cover new source traces only, not prior EX1 or product behavior",
-    "Historical source executionRecord is not evidence of execution in this repository change"
+    "Historical source executionRecord is not evidence of execution in this repository change",
+    "Multi-delete case contains ten hand-authored procedure steps, including a termination check, not runtime observations",
+    "Descending positions assume a valid duplicate-free original index set and no intervening mutation",
+    "Cursor walkthrough uses current length and rechecks the same position after deletion; no language iterator or atomicity contract is supplied",
+    "Logical survivor order does not establish array/linked implementation, memory behavior or equal runtime costs"
   ],
   "parentPr": 63,
   "parentCommit": "0b39a0cc573ecc1eb6ac44dd4da0d42388f7eb3a",
@@ -2633,5 +2682,47 @@
   "priorModuleParent": {
     "pr": 55,
     "commit": "823f0adcc71f40f57e09c6a04e02f513f22ba719"
+  },
+  "multiDeleteCase": {
+    "id": "editorial:20261024:list:1:multi-delete-case:1",
+    "revision": "draft-1",
+    "kind": "ORIGINAL_UNSCORED_READING_AND_SELF_PRACTICE",
+    "file": "multi-delete-case.ko.md",
+    "candidateId": "C07",
+    "conceptBindingRef": "#/conceptBinding",
+    "programmeRef": "#/programme",
+    "mappingReferencesRef": "#/mappingReferences",
+    "objectiveIds": [
+      "LO1",
+      "LO2",
+      "LO3",
+      "LO4"
+    ],
+    "relationship": "EDITORIAL_PRACTICE_PROPOSAL_NOT_ASSESSMENT_VALIDITY_OR_CANONICAL_RELATION",
+    "caseTopics": [
+      "STALE_POSITIONS_IN_BATCH_DELETION",
+      "DESCENDING_ORIGINAL_POSITIONS",
+      "CURRENT_CURSOR_AND_LENGTH",
+      "SURVIVOR_ORDER_VERSUS_SORTING_AND_IMPLEMENTATION"
+    ],
+    "traceRows": {
+      "ascendingOriginalPositions": 2,
+      "descendingOriginalPositions": 2,
+      "currentCursor": 6
+    },
+    "traceBasis": "NEW_HAND_AUTHORED_PAPER_TRACE_NOT_RUNTIME_OBSERVATIONS",
+    "initialFictionalItems": 5,
+    "intendedDeletions": 2,
+    "selfCheckPrompts": 6,
+    "includedInQuestionBank": false,
+    "includedInModuleExerciseCount": false,
+    "automaticGrading": false,
+    "newRuntimeExecutions": 0,
+    "learnerEvidenceWrites": 0,
+    "canonicalWrites": 0,
+    "expertReview": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
   }
 }
