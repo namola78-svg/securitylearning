@@ -49,6 +49,9 @@ def validate_editorial(root=ROOT):
     run("editorial", lambda: validate_repository(root, require_index=True), lambda r: {
         "modules": r["modulesChecked"], "moduleAssets": r["assetRecordsChecked"],
         "moduleEditorialDefinitions": r["moduleEditorialDefinitionIdsChecked"],
+        "technicalSources": r["technicalSourcesChecked"],
+        "technicalSourcesWithLocalSnapshot": r["technicalSourcesWithLocalSnapshot"],
+        "technicalSourceCaptureHolds": len(r["technicalSourceCaptureHolds"]),
         "sharedCases": r["sharedCasesChecked"], "sharedAssets": r["sharedAssetRecordsChecked"],
         "guides": r["learningGuidesChecked"], "guideSourceRecords": r["guideSourceRecordsChecked"],
         "objectiveReviewHolds": len(r["warnings"])})

@@ -28,6 +28,18 @@ SOURCE_KINDS = {"lesson": "Lesson", "objective": "LearningObjective", "block": "
                 "reference": "TechnicalReference"}
 
 
+# Exact #93 historical records without local snapshots remain HOLD, never approval.
+UNCAPTURED_TECHNICAL_SOURCE_PINS = {
+    ('editorial:20261024:requirements-review:1', 'N1'): '53f668fb86976f11bf0cfd95e8b3a733ddd75ea829869f82cdee620f37c38272',
+    ('editorial:20261024:requirements-review:1', 'N2'): '1819a165763dbe2828ea333fd1f2df9d509e2268d4120ccb74898834c8a448e2',
+    ('editorial:20261024:analysis-model-review:1', 'N3'): 'ff8667cdb00a186af969eeaad82a1b4e1bd3afc8d45ffbc2afecb8950fa1fe44',
+    ('editorial:20261024:data-structure:1', 'T-NIST-1'): 'a029e115e2f8efbf8dbad46f79bbffd95589d89e7f5b31b9520a98ca812e9383',
+    ('editorial:20261024:stack:1', 'T-NIST-2'): 'dae5babb876ff7371a43324bd5a0ae36cd14eab42dbe66fc558cd7c73815db05',
+    ('editorial:20261024:queue:1', 'T-NIST-3'): '91ebe6dd7ef04d37cfbc61a099128a89562d0748917de9ffb40a55a8a83a1dda',
+    ('editorial:20261024:list:1', 'T-NIST-4'): '7e85990da58ac8fb3b3e501f7d302c0bca0163bc4e037b90799c311b971b22f3',
+}
+
+
 def semantic_hash(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
                                      separators=(",", ":"), allow_nan=False).encode()).hexdigest()
@@ -90,6 +102,9 @@ class Checker:
         self.editorial_ids = set()
         self.module_count = 0
         self.asset_count = 0
+        self.technical_source_count = 0
+        self.technical_capture_count = 0
+        self.technical_capture_holds = []
         self.schema = strict_json(VALIDATION / "editorial-integrity.schema.json")
         catalog_path = VALIDATION / "ontology-catalog.json"
         if hashlib.sha256(catalog_path.read_bytes()).hexdigest() != CATALOG_SHA256:
@@ -270,6 +285,40 @@ class Checker:
             self.require(ref["subjectBindingSha256"] == row["subjectBindingSha256"],
                          "REVIEW_HASH_MISMATCH", file, at)
 
+    def technical_source(self, source, module, base, file, at):
+        """Bind reference records without treating reused citations as definitions."""
+        self.technical_source_count += 1
+        self.require(isinstance(source.get("id"), str) and bool(source["id"]),
+                     "TECHNICAL_SOURCE_LOCAL_ID_REQUIRED", file, at)
+        refs = [source[key] for key in ("sourceReference", "currentSourceReference") if key in source]
+        extra = source.get("sourceReferences", [])
+        if not isinstance(extra, list) or not all(isinstance(r, dict) for r in refs + extra):
+            self.error("TECHNICAL_SOURCE_REFERENCE_INVALID", file, at)
+            return
+        refs += extra
+        if "snapshotFile" in source:
+            refs.append(source)
+        ids = [source[key] for key in ("editorialEntityId", "sourceEntityId") if key in source]
+        if "snapshotFile" in source and "entityId" in source:
+            ids.append(source["entityId"])
+        self.require(all(isinstance(eid, str) and re.fullmatch(r"editorial:reference:[^:]+", eid) for eid in ids),
+                     "TECHNICAL_SOURCE_ID_INVALID", file, at)
+        self.require(bool(ids) == bool(refs), "TECHNICAL_SOURCE_REFERENCE_REQUIRED", file, at)
+        for ref in refs:
+            captured_ids = [ref[key] for key in ("entityId", "sourceEntityId") if key in ref]
+            self.require(bool(captured_ids) and bool(ids) and all(eid == ids[0] for eid in ids + captured_ids),
+                         "TECHNICAL_SOURCE_ID_MISMATCH", file, at)
+        if any("snapshotFile" in ref for ref in refs):
+            self.technical_capture_count += 1
+        else:
+            baseline_match = semantic_hash(source) == UNCAPTURED_TECHNICAL_SOURCE_PINS.get((module["moduleId"], source.get("id")))
+            self.require(baseline_match, "TECHNICAL_SOURCE_CAPTURE_REQUIRED", file, at)
+            self.technical_capture_holds.append({"file": str(file.relative_to(self.root)), "at": at,
+                "id": source.get("id"), "status": "HOLD", "snapshotValidation": "NOT_RUN",
+                "historicalBaselineMatch": baseline_match,
+                "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"})
+        self.source_ref(source, module, base, file, at, "TechnicalReference")
+
     def ontology(self, m, file):
         binding = m["conceptBinding"]
         cid = binding["candidateId"]
@@ -352,8 +401,9 @@ class Checker:
                 if item.get("file"):
                     self.local(base, item["file"], file, item["id"], item.get("fragment"))
         self.source_ref(m["integratedSource"], m, base, file, "/integratedSource", "Lesson")
+        self.unique(m["technicalSources"], "id", file, "/technicalSources")
         for i, source in enumerate(m["technicalSources"]):
-            self.source_ref(source, m, base, file, "/technicalSources/" + str(i), "TechnicalReference")
+            self.technical_source(source, m, base, file, "/technicalSources/" + str(i))
         # Older integratedSource records are snapshot-level rather than entity-level.
         snap_path, snapshot = self.local(base, m["integratedSource"].get("snapshotFile"), file)
         if isinstance(snapshot, dict):
@@ -592,6 +642,9 @@ class Checker:
         return {"status": "FAIL" if self.errors else "PASS", "scope": "EDITORIAL_INTEGRITY_ONLY",
                 "modulesChecked": self.module_count, "assetRecordsChecked": self.asset_count,
                 "moduleEditorialDefinitionIdsChecked": len(self.editorial_ids),
+                "technicalSourcesChecked": self.technical_source_count,
+                "technicalSourcesWithLocalSnapshot": self.technical_capture_count,
+                "technicalSourceCaptureHolds": self.technical_capture_holds,
                 **{k: v for k, v in shared.items() if k not in {"errors", "inputSha256"}},
                 **{k: v for k, v in guides.items() if k not in {"errors", "inputSha256"}},
                 "errors": sorted(self.errors, key=lambda x: (x["file"], x["at"], x["code"])),
