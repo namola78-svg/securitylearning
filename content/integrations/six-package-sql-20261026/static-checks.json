@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "pythonSyntaxFiles": 2,
+  "workflowYaml": "PASS",
+  "permissions": {
+    "contents": "read"
+  },
+  "timeoutMinutes": 10,
+  "actionPins": [
+    "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+    "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+    "actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f"
+  ],
+  "manualDispatch": false,
+  "trigger": "ALL_PULL_REQUEST_CHANGES_TO_MATCH_FULL_SOURCE_PIN_COVERAGE",
+  "newWorkflowOnly": true
+}

@@ -1,0 +1,79 @@
+{
+  "executionEnvironment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
+    "sqlite": "3.53.1"
+  },
+  "scope": "CURRENT_COMBINED_TREE_SEPARATE_FROM_HISTORICAL_RECEIPTS",
+  "checks": [
+    {
+      "script": "scripts/six_package_sql_integration.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "six_package_sql_integration.result.json"
+    },
+    {
+      "script": "scripts/six_package_navigation.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "six_package_navigation.result.json"
+    },
+    {
+      "script": "scripts/three_reading_concept_review.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "three_reading_concept_review.result.json"
+    },
+    {
+      "script": "scripts/editorial_validation.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "editorial_validation.result.json"
+    },
+    {
+      "script": "scripts/five_package_schema_followup.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "five_package_schema_followup.result.json"
+    },
+    {
+      "script": "scripts/five_package_extension.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "five_package_extension.result.json"
+    },
+    {
+      "script": "scripts/four_package_schema_review.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "four_package_schema_review.result.json"
+    },
+    {
+      "script": "scripts/handbook_programme_bridge.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "handbook_programme_bridge.result.json"
+    },
+    {
+      "script": "scripts/sw_object_authorization_review.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "sw_object_authorization_review.result.json"
+    },
+    {
+      "script": "scripts/select_reading_review.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "select_reading_review.result.json"
+    },
+    {
+      "script": "scripts/reused_join_reader.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "reused_join_reader.result.json"
+    }
+  ],
+  "remoteCI": "NOT_RUN",
+  "productTests": "NOT_RUN",
+  "publishable": false
+}

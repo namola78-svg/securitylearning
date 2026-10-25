@@ -1,0 +1,181 @@
+{
+  "format": "securitylearning.integration-validation",
+  "observedOn": "2026-10-26 Asia/Seoul",
+  "scope": "CURRENT_ISOLATED_COMBINED_TREE_NOT_INDIVIDUAL_PR_RECEIPT_REUSE",
+  "sourceHeads": {
+    "pr123": "2006a63a2619ac45f83af6939f87a984d869c620",
+    "pr125": "c8fcd3ff4f49a6caca9be20e24c2b153cd5b2ddf"
+  },
+  "integrationLocal": {
+    "status": "PASS",
+    "scope": "PINNED_COMBINED_TREE_NAVIGATION_SCHEMA_AND_ID_GUARDS_ONLY",
+    "sourceHeads": {
+      "pr123": "2006a63a2619ac45f83af6939f87a984d869c620",
+      "pr125": "c8fcd3ff4f49a6caca9be20e24c2b153cd5b2ddf"
+    },
+    "preservedSourceFiles": 1080,
+    "preservedPackageObjectivePaths": 24,
+    "separateSelectObjectivePaths": 4,
+    "joinObjectiveReferencesOnly": 2,
+    "boundaryCandidateReferences": 10,
+    "scopedUniqueDefinitionIds": 284,
+    "knownReusedIds": 1,
+    "schemaDocuments": 1,
+    "localLinksChecked": 9,
+    "dependencies": {
+      "attrs": "26.1.0",
+      "jsonschema": "4.25.1",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "typing_extensions": "4.16.0"
+    },
+    "newTeachingExecutions": 0,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0,
+    "remoteCI": "NOT_RUN",
+    "productTests": "NOT_RUN",
+    "officialMappingApproval": "HOLD",
+    "semanticApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
+  },
+  "regressions": {
+    "allContent": {
+      "status": "PASS",
+      "testsRun": 775,
+      "uniqueTestIds": 775,
+      "newIntegrationCasesIncluded": 21,
+      "preservedCasesIncluded": 754,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "durationSeconds": 528.507,
+      "log": "all-content-regressions.log"
+    },
+    "newIntegration": {
+      "status": "PASS",
+      "testsRun": 21,
+      "skipped": 0,
+      "log": "new-integration-regressions.log",
+      "counting": "SUBSET_OF_775_NOT_ADDITIONAL_CASES"
+    },
+    "selectedPreserved": {
+      "status": "PASS",
+      "testsRun": 200,
+      "skipped": 0,
+      "details": "preserved-regressions.json",
+      "counting": "SUBSET_OF_754_PRESERVED_CASES_NOT_ADDITIONAL_CASES"
+    }
+  },
+  "standaloneChecks": [
+    {
+      "script": "scripts/six_package_sql_integration.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "six_package_sql_integration.result.json"
+    },
+    {
+      "script": "scripts/six_package_navigation.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "six_package_navigation.result.json"
+    },
+    {
+      "script": "scripts/three_reading_concept_review.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "three_reading_concept_review.result.json"
+    },
+    {
+      "script": "scripts/editorial_validation.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "editorial_validation.result.json"
+    },
+    {
+      "script": "scripts/five_package_schema_followup.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "five_package_schema_followup.result.json"
+    },
+    {
+      "script": "scripts/five_package_extension.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "five_package_extension.result.json"
+    },
+    {
+      "script": "scripts/four_package_schema_review.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "four_package_schema_review.result.json"
+    },
+    {
+      "script": "scripts/handbook_programme_bridge.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "handbook_programme_bridge.result.json"
+    },
+    {
+      "script": "scripts/sw_object_authorization_review.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "sw_object_authorization_review.result.json"
+    },
+    {
+      "script": "scripts/select_reading_review.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "select_reading_review.result.json"
+    },
+    {
+      "script": "scripts/reused_join_reader.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "resultFile": "reused_join_reader.result.json"
+    }
+  ],
+  "schemas": {
+    "newIntegrationDocuments": 1,
+    "preservedSixPackageDocuments": 15,
+    "threeReadingReviewDocuments": 2,
+    "selectSupplementDocuments": 3,
+    "joinProjectionDocuments": 3,
+    "legacyModuleDocuments": 71,
+    "counting": "INDIVIDUAL_SCOPE_COUNTS; repeated validation of the same document is not an extra document"
+  },
+  "sourcePreservation": {
+    "sourceFiles": 1080,
+    "gitBlobOrSha256Mismatches": 0,
+    "sourceSchemasValidatorsCataloguesLocksAndHistoricalReceipts": "UNCHANGED",
+    "sourceUnionVerification": "source-union-verification.json"
+  },
+  "historicalIndividualPrResults": "PRESERVED_AS_HISTORY_NOT_CLAIMED_AS_CURRENT_RUNS",
+  "syntheticExecutionBoundary": "Existing SW/SELECT/display-JOIN verifiers were reexecuted in memory by preserved checks/regressions. Repeated runs do not add distinct cases. New integration validator executes no teaching models and preserves all receipts. Original JOIN fixture identity, actual authentication/service and concurrency remain unverified.",
+  "remoteValidation": {
+    "status": "NOT_RUN",
+    "scope": "BEFORE_PR_SUBMISSION",
+    "afterSubmissionEvidenceLocation": "New Draft PR body; do not infer remote PASS from this local record"
+  },
+  "notRun": [
+    "product/browser/HTTP",
+    "operational database",
+    "RDF/SHACL",
+    "learner achievement",
+    "original JOIN fixture exact-byte execution",
+    "TA07 real service/authentication/concurrency/cache"
+  ],
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "officialMappings": [],
+  "reviewer": null,
+  "decision": null,
+  "semanticEquivalenceApproved": false,
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

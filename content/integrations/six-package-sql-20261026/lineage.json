@@ -1,0 +1,724 @@
+{
+  "format": "securitylearning.integration-lineage-review",
+  "ancestor": "6d436e3ad66e4688994bd555a11539530c5c7296",
+  "sourcePrs": [
+    {
+      "number": 121,
+      "head": "0362674832d2189e08aecb40d8e2d415d77b1c20",
+      "base": "6d436e3ad66e4688994bd555a11539530c5c7296",
+      "headRef": "content/sw-object-authorization-draft-20261025",
+      "baseRef": "content/sw-ta07-base-6d436e3-20261025",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "number": 122,
+      "head": "f597607cddb3abc1a26780e09ae7664efb99e9d6",
+      "base": "ea63e9f1adf39dced93f9b7aa5364652b6c21fa6",
+      "headRef": "content/handbook-v47-join-reuse-20261025",
+      "baseRef": "content/info-process-industrial-select-reading-20261025",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "number": 123,
+      "head": "2006a63a2619ac45f83af6939f87a984d869c620",
+      "base": "0362674832d2189e08aecb40d8e2d415d77b1c20",
+      "headRef": "review/six-package-navigation-draft-20261025",
+      "baseRef": "review/six-package-0362674-fixed-20261025",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "number": 125,
+      "head": "c8fcd3ff4f49a6caca9be20e24c2b153cd5b2ddf",
+      "base": "f597607cddb3abc1a26780e09ae7664efb99e9d6",
+      "headRef": "content/industrial-three-reading-concepts-20261025",
+      "baseRef": "content/handbook-v47-join-reuse-20261025",
+      "draft": true,
+      "merged": false
+    }
+  ],
+  "branches": {
+    "pr123": {
+      "commits": [
+        {
+          "sha": "0362674832d2189e08aecb40d8e2d415d77b1c20",
+          "parents": [
+            "6d436e3ad66e4688994bd555a11539530c5c7296"
+          ],
+          "message": "docs(content): reuse TA07 in first SW object-authorization package"
+        },
+        {
+          "sha": "2006a63a2619ac45f83af6939f87a984d869c620",
+          "parents": [
+            "0362674832d2189e08aecb40d8e2d415d77b1c20"
+          ],
+          "message": "review(content): connect six packages and preserve TA07 identity reuse"
+        }
+      ],
+      "changedFiles": [
+        {
+          "filename": ".github/workflows/six-package-navigation.yml",
+          "status": "added",
+          "additions": 40,
+          "deletions": 0
+        },
+        {
+          "filename": ".github/workflows/sw-object-authorization.yml",
+          "status": "added",
+          "additions": 40,
+          "deletions": 0
+        },
+        {
+          "filename": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V6.json",
+          "status": "added",
+          "additions": 176,
+          "deletions": 0
+        },
+        {
+          "filename": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V6.md",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0
+        },
+        {
+          "filename": "content/SW_OBJECT_AUTHORIZATION_REVIEW_20261025.md",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0
+        },
+        {
+          "filename": "content/bridges/handbook-v47/PACKAGES_V6.ko.md",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0
+        },
+        {
+          "filename": "content/bridges/handbook-v47/package-extension-v6.json",
+          "status": "added",
+          "additions": 1138,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/answers.ko.md",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/execution.receipt.json",
+          "status": "added",
+          "additions": 293,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/flashcards.ko.json",
+          "status": "added",
+          "additions": 62,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/lab-cases.json",
+          "status": "added",
+          "additions": 125,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/lab.ko.md",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/learning-package.json",
+          "status": "added",
+          "additions": 2213,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/lesson.ko.md",
+          "status": "added",
+          "additions": 65,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/model.py",
+          "status": "added",
+          "additions": 41,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/ontology-candidates.ko.md",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/package.schema.json",
+          "status": "added",
+          "additions": 1113,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/practice.ko.json",
+          "status": "added",
+          "additions": 156,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/source-scope.json",
+          "status": "added",
+          "additions": 458,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/sw-weakness/object-authorization/verify_lab.py",
+          "status": "added",
+          "additions": 100,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/six-package-navigation-20261025/HANDOFF_V6.ko.md",
+          "status": "added",
+          "additions": 51,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/six-package-navigation-20261025/README.ko.md",
+          "status": "added",
+          "additions": 20,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/six-package-navigation-20261025/inputs.json",
+          "status": "added",
+          "additions": 395,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/six-package-navigation-20261025/local-checks.json",
+          "status": "added",
+          "additions": 20,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/six-package-navigation-20261025/unittest.log",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/six-package-navigation-20261025/validation.json",
+          "status": "added",
+          "additions": 63,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/sw-object-authorization/README.md",
+          "status": "added",
+          "additions": 24,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/sw-object-authorization/local-checks.json",
+          "status": "added",
+          "additions": 20,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/sw-object-authorization/unittest.log",
+          "status": "added",
+          "additions": 27,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/sw-object-authorization/validation.json",
+          "status": "added",
+          "additions": 126,
+          "deletions": 0
+        },
+        {
+          "filename": "scripts/six_package_navigation.py",
+          "status": "added",
+          "additions": 233,
+          "deletions": 0
+        },
+        {
+          "filename": "scripts/sw_object_authorization_review.py",
+          "status": "added",
+          "additions": 274,
+          "deletions": 0
+        },
+        {
+          "filename": "tests/test_six_package_navigation.py",
+          "status": "added",
+          "additions": 73,
+          "deletions": 0
+        },
+        {
+          "filename": "tests/test_sw_object_authorization.py",
+          "status": "added",
+          "additions": 155,
+          "deletions": 0
+        }
+      ]
+    },
+    "pr125": {
+      "commits": [
+        {
+          "sha": "ea63e9f1adf39dced93f9b7aa5364652b6c21fa6",
+          "parents": [
+            "6d436e3ad66e4688994bd555a11539530c5c7296"
+          ],
+          "message": "docs(content): add industrial SELECT companion reading\n\nTeach column selection, row predicates, AND/OR grouping, ordering ties and empty results with six original memory queries. Add 37 proposed editorial entities and preserve all prior package counts, source files and approval holds."
+        },
+        {
+          "sha": "f597607cddb3abc1a26780e09ae7664efb99e9d6",
+          "parents": [
+            "ea63e9f1adf39dced93f9b7aa5364652b6c21fa6"
+          ],
+          "message": "docs(content): reuse fixed handbook JOIN reading without duplicate authorship\n\nPreserve 22 editorial IDs and six source-unit discrepancies on hold. Project 33 declared references, reconstruct six displayed memory queries, and distinguish unavailable original fixture bytes from current validation. Keep all prior 1007 blobs and all approval holds."
+        },
+        {
+          "sha": "c8fcd3ff4f49a6caca9be20e24c2b153cd5b2ddf",
+          "parents": [
+            "f597607cddb3abc1a26780e09ae7664efb99e9d6"
+          ],
+          "message": "docs(content): connect three industrial readings with held concept comparisons\n\nPreserve 13 concept definitions and one objective, propose 10 separately counted review candidates, and explain five required distinctions in reading path V3. Guard source fidelity and approval boundaries without changing prior content, metadata or validation records."
+        }
+      ],
+      "changedFiles": [
+        {
+          "filename": ".github/workflows/reused-join-reader.yml",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0
+        },
+        {
+          "filename": ".github/workflows/select-reading.yml",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0
+        },
+        {
+          "filename": ".github/workflows/three-reading-concepts.yml",
+          "status": "added",
+          "additions": 45,
+          "deletions": 0
+        },
+        {
+          "filename": "content/INFO_PROCESS_INDUSTRIAL_READING_PATH_20261025.md",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0
+        },
+        {
+          "filename": "content/INFO_PROCESS_INDUSTRIAL_READING_PATH_20261025_V2.md",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0
+        },
+        {
+          "filename": "content/INFO_PROCESS_INDUSTRIAL_READING_PATH_20261025_V3.md",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/README.ko.md",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/answers.ko.md",
+          "status": "added",
+          "additions": 95,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/execution.receipt.json",
+          "status": "added",
+          "additions": 347,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/extra-fixture.sql",
+          "status": "added",
+          "additions": 2,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/learning-supplement.json",
+          "status": "added",
+          "additions": 2406,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/lesson.ko.md",
+          "status": "added",
+          "additions": 188,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/practice.ko.json",
+          "status": "added",
+          "additions": 205,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/queries.json",
+          "status": "added",
+          "additions": 156,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/source-scope.json",
+          "status": "added",
+          "additions": 36,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/supplement.schema.json",
+          "status": "added",
+          "additions": 1127,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/validation.json",
+          "status": "added",
+          "additions": 71,
+          "deletions": 0
+        },
+        {
+          "filename": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/verify_queries.py",
+          "status": "added",
+          "additions": 38,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/README.ko.md",
+          "status": "added",
+          "additions": 33,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/display-cases.json",
+          "status": "added",
+          "additions": 219,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/execution.receipt.json",
+          "status": "added",
+          "additions": 290,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/manifest.json",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/projection.schema.json",
+          "status": "added",
+          "additions": 317,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/reader.ko.md",
+          "status": "added",
+          "additions": 280,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/reconstructed-inputs.json",
+          "status": "added",
+          "additions": 52,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/reconstructed-schema.sql",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/reference-projection.json",
+          "status": "added",
+          "additions": 396,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/source-values.json",
+          "status": "added",
+          "additions": 709,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/source.fragment.html",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/validation.json",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reused/handbook-v47/sql-join/verify_reconstructed.py",
+          "status": "added",
+          "additions": 41,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/industrial-three-reading-concepts-20261025/README.ko.md",
+          "status": "added",
+          "additions": 45,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/industrial-three-reading-concepts-20261025/concept-review.json",
+          "status": "added",
+          "additions": 754,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/industrial-three-reading-concepts-20261025/handoff.ko.md",
+          "status": "added",
+          "additions": 361,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/industrial-three-reading-concepts-20261025/inputs.json",
+          "status": "added",
+          "additions": 60,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/industrial-three-reading-concepts-20261025/review.schema.json",
+          "status": "added",
+          "additions": 429,
+          "deletions": 0
+        },
+        {
+          "filename": "content/reviews/industrial-three-reading-concepts-20261025/validation.json",
+          "status": "added",
+          "additions": 45,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/join-reuse/combined-gates.json",
+          "status": "added",
+          "additions": 78,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/join-reuse/fixed-source-comparison.json",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/join-reuse/new-unit-tests.txt",
+          "status": "added",
+          "additions": 19,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/join-reuse/preserved-unit-tests.txt",
+          "status": "added",
+          "additions": 138,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/join-reuse/schema-followup.json",
+          "status": "added",
+          "additions": 504,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/join-reuse/select-reading.json",
+          "status": "added",
+          "additions": 71,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/join-reuse/validation-summary.json",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/README.md",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/combined-gates.json",
+          "status": "added",
+          "additions": 78,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/input-preservation.json",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/new-regressions.txt",
+          "status": "added",
+          "additions": 14,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/preserved-bridge-regressions.txt",
+          "status": "added",
+          "additions": 27,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/preserved-extension-regressions.txt",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/preserved-followup-regressions.txt",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/preserved-four-regressions.txt",
+          "status": "added",
+          "additions": 52,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/preserved-four-schema-regressions.txt",
+          "status": "added",
+          "additions": 13,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/preserved-ontology-regressions.txt",
+          "status": "added",
+          "additions": 24,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/preserved-schema-handoff.json",
+          "status": "added",
+          "additions": 504,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/run-summary.json",
+          "status": "added",
+          "additions": 54,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/select-reading/validation-summary.json",
+          "status": "added",
+          "additions": 27,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/three-reading-concepts/combined-gates.json",
+          "status": "added",
+          "additions": 78,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/three-reading-concepts/join-reuse.json",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/three-reading-concepts/new-unit-tests.txt",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/three-reading-concepts/preserved-unit-tests.txt",
+          "status": "added",
+          "additions": 152,
+          "deletions": 0
+        },
+        {
+          "filename": "content/validation/evidence/three-reading-concepts/validation-summary.json",
+          "status": "added",
+          "additions": 51,
+          "deletions": 0
+        },
+        {
+          "filename": "scripts/reused_join_reader.py",
+          "status": "added",
+          "additions": 164,
+          "deletions": 0
+        },
+        {
+          "filename": "scripts/select_reading_review.py",
+          "status": "added",
+          "additions": 89,
+          "deletions": 0
+        },
+        {
+          "filename": "scripts/three_reading_concept_review.py",
+          "status": "added",
+          "additions": 105,
+          "deletions": 0
+        },
+        {
+          "filename": "tests/test_reused_join_reader.py",
+          "status": "added",
+          "additions": 64,
+          "deletions": 0
+        },
+        {
+          "filename": "tests/test_select_reading.py",
+          "status": "added",
+          "additions": 60,
+          "deletions": 0
+        },
+        {
+          "filename": "tests/test_three_reading_concept_review.py",
+          "status": "added",
+          "additions": 46,
+          "deletions": 0
+        }
+      ]
+    }
+  },
+  "counts": {
+    "ancestorBlobs": 978,
+    "pr123Blobs": 1012,
+    "pr125Blobs": 1046,
+    "pr123AddedFromAncestor": 34,
+    "pr125AddedFromAncestor": 68,
+    "unionBlobs": 1080,
+    "overlappingDeltaPaths": 0,
+    "differentSamePathBlobs": 0
+  },
+  "structuralAssessment": "ADDITIVE_UNION_NO_TEXT_RESOLUTION_REQUIRED",
+  "schemaAndValidatorAssessment": "UNCHANGED_BYTES; retain separate schema profiles, catalogs, hash lock, pinned input manifests and historical validations; rerun in combined tree separately",
+  "officialAndSemanticAssessment": "HOLD_NOT_INFERRED_FROM_STRUCTURE",
+  "remoteCI": "NOT_RUN",
+  "publishable": false,
+  "candidateConstruction": {
+    "isolatedUnionCommit": "8400b286e790584882b922d54538196d2c96d3d7",
+    "isolatedUnionTree": "816ef3adb29d40f2214b0ada0511d8b231f4743d",
+    "construction": "Two-parent merge only on new candidate branch, followed by an integration commit; original Draft refs unchanged",
+    "prTarget": "New fixed common-ancestor branch, not main"
+  }
+}
