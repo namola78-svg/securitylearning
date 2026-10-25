@@ -1,0 +1,56 @@
+{
+  "format": "securitylearning.programme-flashcards",
+  "formatRevision": 1,
+  "programmeId": "prog:sw_weakness_diagnostician",
+  "cards": [
+    {
+      "id": "editorial:flashcard:c55aa102-b8a9-505e-935a-aecda0f18ecf",
+      "code": "TD07-F1",
+      "front": "확장자 .pdf와 size의 정확한 계약은?",
+      "back": "확장자 문자열 .pdf, bool을 제외한 정확한 정수, 포함 범위 1~1048576바이트. 문자열·bool·실수를 자동 변환하지 않는다.",
+      "objectiveIds": [
+        "editorial:seven-domain:23e0f673-b9d0-5ff8-b401-b09fa4c68f54"
+      ],
+      "conceptIds": [
+        "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+        "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+        "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393"
+      ],
+      "scored": false
+    },
+    {
+      "id": "editorial:flashcard:541f9a83-14b8-5a2c-b19f-2d4b20d77df4",
+      "code": "TD07-F2",
+      "front": "P1의 상한 통과와 P2의 초과 거절이 뜻하는 것은?",
+      "back": "메타데이터 크기 계약의 결과다. P1의 실제 PDF 안전성·업로드 권한은 미검증이고 P2도 악성 판정이 아니다.",
+      "objectiveIds": [
+        "editorial:seven-domain:23e0f673-b9d0-5ff8-b401-b09fa4c68f54",
+        "editorial:seven-domain:5a56492b-da08-5b97-9453-2aace420c0dd"
+      ],
+      "conceptIds": [
+        "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+        "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393"
+      ],
+      "scored": false
+    },
+    {
+      "id": "editorial:flashcard:5f2ae2ff-2cd3-5bec-abca-6a1949ee2ed2",
+      "code": "TD07-F3",
+      "front": "P3 문자열과 P4 true를 정수로 보정해도 되는가?",
+      "back": "이 계약에서는 안 된다. Python의 bool이 int 하위형이라는 사실과 정확한 정수 계약을 구분한다. 파일 내용·권한 판정은 별도다.",
+      "objectiveIds": [
+        "editorial:seven-domain:23e0f673-b9d0-5ff8-b401-b09fa4c68f54",
+        "editorial:seven-domain:5a56492b-da08-5b97-9453-2aace420c0dd"
+      ],
+      "conceptIds": [
+        "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+        "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+        "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393"
+      ],
+      "scored": false
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
