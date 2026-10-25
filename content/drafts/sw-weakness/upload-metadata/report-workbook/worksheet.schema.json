@@ -1,0 +1,1415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:securitylearning:sw-td07-report-workbook:1",
+  "title": "Proposed TD07 editorial workbook, not runtime or achievement DTO",
+  "type": "object",
+  "required": [
+    "format",
+    "formatRevision",
+    "preparedOn",
+    "basePr",
+    "baseHead",
+    "programmeId",
+    "programmeType",
+    "exerciseId",
+    "sourceReadingId",
+    "contentTreatment",
+    "inputContract",
+    "sourceWorksheetTasks",
+    "sourceWorksheetCriteria",
+    "sections",
+    "questionPractice",
+    "caseExamples",
+    "reportTemplate",
+    "workedReport",
+    "nextChecks",
+    "selfCheck",
+    "recordedExecutionEnvironment",
+    "counts",
+    "sourceReviewState",
+    "bindingReviewState",
+    "learnerState",
+    "learnerCompletion",
+    "score",
+    "scored",
+    "automaticGrading",
+    "canonicalWrites",
+    "learnerEvidenceWrites",
+    "officialMappings",
+    "canonicalId",
+    "reviewer",
+    "decision",
+    "officialMappingApproval",
+    "canonicalApproval",
+    "expertApproval",
+    "rightsStatus",
+    "rightsApproval",
+    "publicationDecision",
+    "publishable"
+  ],
+  "properties": {
+    "format": {
+      "const": "securitylearning.sw-td07-report-workbook"
+    },
+    "formatRevision": {
+      "const": 1
+    },
+    "preparedOn": {
+      "const": "2026-10-26"
+    },
+    "basePr": {
+      "const": 128
+    },
+    "baseHead": {
+      "const": "49647b4bc4be84bfb191983bd942d5b3ba967ce7"
+    },
+    "programmeId": {
+      "const": "prog:sw_weakness_diagnostician"
+    },
+    "programmeType": {
+      "const": "program"
+    },
+    "exerciseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceReadingId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contentTreatment": {
+      "const": "ADDITIONAL_REPORT_WRITING_AID_REUSING_EXISTING_EXERCISE_NOT_NEW_PACKAGE_OR_GRAPH"
+    },
+    "inputContract": {
+      "type": "object",
+      "required": [
+        "extension",
+        "sizeType",
+        "minimumBytes",
+        "maximumBytes",
+        "automaticNormalization"
+      ],
+      "properties": {
+        "extension": {
+          "const": ".pdf"
+        },
+        "sizeType": {
+          "const": "EXACT_INT_EXCLUDING_BOOL"
+        },
+        "minimumBytes": {
+          "const": 1
+        },
+        "maximumBytes": {
+          "const": 1048576
+        },
+        "automaticNormalization": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceWorksheetTasks": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ],
+      "items": false
+    },
+    "sourceWorksheetCriteria": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ],
+      "items": false
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "object",
+          "required": [
+            "objectiveId",
+            "objectiveCode",
+            "objectiveText",
+            "sourceObjectivePointer",
+            "originalHandbookObjectivePointer",
+            "questionIds",
+            "bodyBlockIds",
+            "explanationIds",
+            "flashcardIds",
+            "exerciseId",
+            "conceptIds",
+            "learnerExplanation"
+          ],
+          "properties": {
+            "objectiveId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objectiveCode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objectiveText": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceObjectivePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalHandbookObjectivePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "questionIds": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "bodyBlockIds": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "explanationIds": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "flashcardIds": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "exerciseId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conceptIds": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "learnerExplanation": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "objectiveId",
+            "objectiveCode",
+            "objectiveText",
+            "sourceObjectivePointer",
+            "originalHandbookObjectivePointer",
+            "questionIds",
+            "bodyBlockIds",
+            "explanationIds",
+            "flashcardIds",
+            "exerciseId",
+            "conceptIds",
+            "learnerExplanation"
+          ],
+          "properties": {
+            "objectiveId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objectiveCode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objectiveText": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceObjectivePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalHandbookObjectivePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "questionIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "bodyBlockIds": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "explanationIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "flashcardIds": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "exerciseId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conceptIds": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "learnerExplanation": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "items": false
+    },
+    "questionPractice": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "object",
+          "required": [
+            "questionId",
+            "questionCode",
+            "questionPrompt",
+            "questionPointer",
+            "sourceQuestionPointer",
+            "objectiveIds",
+            "answerCriteria",
+            "authorExampleAnswer",
+            "authorExampleExplanation",
+            "exampleKind",
+            "learnerAnswer"
+          ],
+          "properties": {
+            "questionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "questionCode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "questionPrompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "questionPointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceQuestionPointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objectiveIds": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "answerCriteria": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "authorExampleAnswer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authorExampleExplanation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "exampleKind": {
+              "const": "EDITORIAL_EXAMPLE_NOT_LEARNER_RESULT"
+            },
+            "learnerAnswer": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "questionId",
+            "questionCode",
+            "questionPrompt",
+            "questionPointer",
+            "sourceQuestionPointer",
+            "objectiveIds",
+            "answerCriteria",
+            "authorExampleAnswer",
+            "authorExampleExplanation",
+            "exampleKind",
+            "learnerAnswer"
+          ],
+          "properties": {
+            "questionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "questionCode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "questionPrompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "questionPointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceQuestionPointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objectiveIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "answerCriteria": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false
+            },
+            "authorExampleAnswer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authorExampleExplanation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "exampleKind": {
+              "const": "EDITORIAL_EXAMPLE_NOT_LEARNER_RESULT"
+            },
+            "learnerAnswer": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "items": false
+    },
+    "caseExamples": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "type": "object",
+          "required": [
+            "caseId",
+            "input",
+            "originalInputKo",
+            "originalExpectedKo",
+            "originalSafetyNoteKo",
+            "originalExecutionState",
+            "recordedSyntheticObservation",
+            "observationScope",
+            "sourceCasePointer",
+            "fixturePointer",
+            "receiptPointer",
+            "learnerPrediction",
+            "learnerObservation"
+          ],
+          "properties": {
+            "caseId": {
+              "const": "P1"
+            },
+            "input": {
+              "type": "object",
+              "required": [
+                "extension",
+                "size"
+              ],
+              "properties": {
+                "extension": {
+                  "const": ".pdf"
+                },
+                "size": {
+                  "const": 1048576
+                }
+              },
+              "additionalProperties": false
+            },
+            "originalInputKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalExpectedKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalSafetyNoteKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalExecutionState": {
+              "const": "AUTHOR_EXPECTATION_NOT_EXECUTED"
+            },
+            "recordedSyntheticObservation": {
+              "type": "object",
+              "required": [
+                "metadataDecision",
+                "reason",
+                "fileContentSafety",
+                "uploadAuthorization"
+              ],
+              "properties": {
+                "metadataDecision": {
+                  "const": "ALLOW"
+                },
+                "reason": {
+                  "const": "METADATA_ALLOW"
+                },
+                "fileContentSafety": {
+                  "const": "NOT_EVALUATED"
+                },
+                "uploadAuthorization": {
+                  "const": "NOT_EVALUATED"
+                }
+              },
+              "additionalProperties": false
+            },
+            "observationScope": {
+              "const": "PINNED_HISTORICAL_SYNTHETIC_METADATA_NOT_ORIGINAL_OR_UPLOAD_EXECUTION"
+            },
+            "sourceCasePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fixturePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "receiptPointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerPrediction": {
+              "type": "null"
+            },
+            "learnerObservation": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "caseId",
+            "input",
+            "originalInputKo",
+            "originalExpectedKo",
+            "originalSafetyNoteKo",
+            "originalExecutionState",
+            "recordedSyntheticObservation",
+            "observationScope",
+            "sourceCasePointer",
+            "fixturePointer",
+            "receiptPointer",
+            "learnerPrediction",
+            "learnerObservation"
+          ],
+          "properties": {
+            "caseId": {
+              "const": "P2"
+            },
+            "input": {
+              "type": "object",
+              "required": [
+                "extension",
+                "size"
+              ],
+              "properties": {
+                "extension": {
+                  "const": ".pdf"
+                },
+                "size": {
+                  "const": 1048577
+                }
+              },
+              "additionalProperties": false
+            },
+            "originalInputKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalExpectedKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalSafetyNoteKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalExecutionState": {
+              "const": "AUTHOR_EXPECTATION_NOT_EXECUTED"
+            },
+            "recordedSyntheticObservation": {
+              "type": "object",
+              "required": [
+                "metadataDecision",
+                "reason",
+                "fileContentSafety",
+                "uploadAuthorization"
+              ],
+              "properties": {
+                "metadataDecision": {
+                  "const": "REJECT"
+                },
+                "reason": {
+                  "const": "SIZE_RANGE"
+                },
+                "fileContentSafety": {
+                  "const": "NOT_EVALUATED"
+                },
+                "uploadAuthorization": {
+                  "const": "NOT_EVALUATED"
+                }
+              },
+              "additionalProperties": false
+            },
+            "observationScope": {
+              "const": "PINNED_HISTORICAL_SYNTHETIC_METADATA_NOT_ORIGINAL_OR_UPLOAD_EXECUTION"
+            },
+            "sourceCasePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fixturePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "receiptPointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerPrediction": {
+              "type": "null"
+            },
+            "learnerObservation": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "caseId",
+            "input",
+            "originalInputKo",
+            "originalExpectedKo",
+            "originalSafetyNoteKo",
+            "originalExecutionState",
+            "recordedSyntheticObservation",
+            "observationScope",
+            "sourceCasePointer",
+            "fixturePointer",
+            "receiptPointer",
+            "learnerPrediction",
+            "learnerObservation"
+          ],
+          "properties": {
+            "caseId": {
+              "const": "P3"
+            },
+            "input": {
+              "type": "object",
+              "required": [
+                "extension",
+                "size"
+              ],
+              "properties": {
+                "extension": {
+                  "const": ".pdf"
+                },
+                "size": {
+                  "const": "100"
+                }
+              },
+              "additionalProperties": false
+            },
+            "originalInputKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalExpectedKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalSafetyNoteKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalExecutionState": {
+              "const": "AUTHOR_EXPECTATION_NOT_EXECUTED"
+            },
+            "recordedSyntheticObservation": {
+              "type": "object",
+              "required": [
+                "metadataDecision",
+                "reason",
+                "fileContentSafety",
+                "uploadAuthorization"
+              ],
+              "properties": {
+                "metadataDecision": {
+                  "const": "REJECT"
+                },
+                "reason": {
+                  "const": "SIZE_TYPE"
+                },
+                "fileContentSafety": {
+                  "const": "NOT_EVALUATED"
+                },
+                "uploadAuthorization": {
+                  "const": "NOT_EVALUATED"
+                }
+              },
+              "additionalProperties": false
+            },
+            "observationScope": {
+              "const": "PINNED_HISTORICAL_SYNTHETIC_METADATA_NOT_ORIGINAL_OR_UPLOAD_EXECUTION"
+            },
+            "sourceCasePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fixturePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "receiptPointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerPrediction": {
+              "type": "null"
+            },
+            "learnerObservation": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "caseId",
+            "input",
+            "originalInputKo",
+            "originalExpectedKo",
+            "originalSafetyNoteKo",
+            "originalExecutionState",
+            "recordedSyntheticObservation",
+            "observationScope",
+            "sourceCasePointer",
+            "fixturePointer",
+            "receiptPointer",
+            "learnerPrediction",
+            "learnerObservation"
+          ],
+          "properties": {
+            "caseId": {
+              "const": "P4"
+            },
+            "input": {
+              "type": "object",
+              "required": [
+                "extension",
+                "size"
+              ],
+              "properties": {
+                "extension": {
+                  "const": ".pdf"
+                },
+                "size": {
+                  "const": true
+                }
+              },
+              "additionalProperties": false
+            },
+            "originalInputKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalExpectedKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalSafetyNoteKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalExecutionState": {
+              "const": "AUTHOR_EXPECTATION_NOT_EXECUTED"
+            },
+            "recordedSyntheticObservation": {
+              "type": "object",
+              "required": [
+                "metadataDecision",
+                "reason",
+                "fileContentSafety",
+                "uploadAuthorization"
+              ],
+              "properties": {
+                "metadataDecision": {
+                  "const": "REJECT"
+                },
+                "reason": {
+                  "const": "SIZE_TYPE"
+                },
+                "fileContentSafety": {
+                  "const": "NOT_EVALUATED"
+                },
+                "uploadAuthorization": {
+                  "const": "NOT_EVALUATED"
+                }
+              },
+              "additionalProperties": false
+            },
+            "observationScope": {
+              "const": "PINNED_HISTORICAL_SYNTHETIC_METADATA_NOT_ORIGINAL_OR_UPLOAD_EXECUTION"
+            },
+            "sourceCasePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fixturePointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "receiptPointer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerPrediction": {
+              "type": "null"
+            },
+            "learnerObservation": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "items": false
+    },
+    "reportTemplate": {
+      "type": "object",
+      "required": [
+        "targetAndVersion",
+        "inputContract",
+        "reviewFinding",
+        "riskAndAssumptions",
+        "observationsAndEvidence",
+        "unverifiedScope",
+        "nextVerificationPlan"
+      ],
+      "properties": {
+        "targetAndVersion": {
+          "type": "null"
+        },
+        "inputContract": {
+          "type": "null"
+        },
+        "reviewFinding": {
+          "type": "null"
+        },
+        "riskAndAssumptions": {
+          "type": "null"
+        },
+        "observationsAndEvidence": {
+          "type": "null"
+        },
+        "unverifiedScope": {
+          "type": "null"
+        },
+        "nextVerificationPlan": {
+          "type": "null"
+        }
+      },
+      "additionalProperties": false
+    },
+    "workedReport": {
+      "type": "object",
+      "required": [
+        "exampleKind",
+        "targetAndVersion",
+        "inputContract",
+        "reviewFinding",
+        "riskAndAssumptions",
+        "observationsAndEvidence",
+        "unverifiedScope",
+        "nextVerificationPlan"
+      ],
+      "properties": {
+        "exampleKind": {
+          "const": "EDITORIAL_EXAMPLE_NOT_LEARNER_RESULT"
+        },
+        "targetAndVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputContract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewFinding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "riskAndAssumptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observationsAndEvidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unverifiedScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nextVerificationPlan": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "nextChecks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "object",
+          "required": [
+            "topic",
+            "plan",
+            "executionState"
+          ],
+          "properties": {
+            "topic": {
+              "type": "string",
+              "minLength": 1
+            },
+            "plan": {
+              "type": "string",
+              "minLength": 1
+            },
+            "executionState": {
+              "const": "NOT_RUN"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "topic",
+            "plan",
+            "executionState"
+          ],
+          "properties": {
+            "topic": {
+              "type": "string",
+              "minLength": 1
+            },
+            "plan": {
+              "type": "string",
+              "minLength": 1
+            },
+            "executionState": {
+              "const": "NOT_RUN"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "topic",
+            "plan",
+            "executionState"
+          ],
+          "properties": {
+            "topic": {
+              "type": "string",
+              "minLength": 1
+            },
+            "plan": {
+              "type": "string",
+              "minLength": 1
+            },
+            "executionState": {
+              "const": "NOT_RUN"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "items": false
+    },
+    "selfCheck": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {
+          "type": "object",
+          "required": [
+            "prompt",
+            "learnerAnswer"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerAnswer": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "prompt",
+            "learnerAnswer"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerAnswer": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "prompt",
+            "learnerAnswer"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerAnswer": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "prompt",
+            "learnerAnswer"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerAnswer": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "prompt",
+            "learnerAnswer"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerAnswer": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "prompt",
+            "learnerAnswer"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerAnswer": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "items": false
+    },
+    "recordedExecutionEnvironment": {
+      "type": "object",
+      "required": [
+        "python",
+        "scope",
+        "receiptPointer",
+        "receiptSha256",
+        "teachingModelReexecutedByWorkbookValidator"
+      ],
+      "properties": {
+        "python": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receiptPointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receiptSha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "teachingModelReexecutedByWorkbookValidator": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "objectives",
+        "reusedUniqueQuestions",
+        "originalCases",
+        "workedReports",
+        "newPackages",
+        "newQuestionIds",
+        "newGraphEntities"
+      ],
+      "properties": {
+        "objectives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reusedUniqueQuestions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "originalCases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "workedReports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "newPackages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "newQuestionIds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "newGraphEntities": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceReviewState": {
+      "const": "NOT_REVIEWED"
+    },
+    "bindingReviewState": {
+      "const": "PROPOSED"
+    },
+    "learnerState": {
+      "const": "NOT_OBSERVED"
+    },
+    "learnerCompletion": {
+      "const": "NOT_OBSERVED"
+    },
+    "score": {
+      "type": "null"
+    },
+    "scored": {
+      "const": false
+    },
+    "automaticGrading": {
+      "const": false
+    },
+    "canonicalWrites": {
+      "const": 0
+    },
+    "learnerEvidenceWrites": {
+      "const": 0
+    },
+    "officialMappings": {
+      "const": []
+    },
+    "canonicalId": {
+      "type": "null"
+    },
+    "reviewer": {
+      "type": "null"
+    },
+    "decision": {
+      "type": "null"
+    },
+    "officialMappingApproval": {
+      "const": "HOLD"
+    },
+    "canonicalApproval": {
+      "const": "HOLD"
+    },
+    "expertApproval": {
+      "const": "HOLD"
+    },
+    "rightsStatus": {
+      "const": "UNKNOWN"
+    },
+    "rightsApproval": {
+      "const": "HOLD"
+    },
+    "publicationDecision": {
+      "const": "HOLD"
+    },
+    "publishable": {
+      "const": false
+    }
+  },
+  "additionalProperties": false
+}

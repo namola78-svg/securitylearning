@@ -1,0 +1,324 @@
+{
+  "format": "securitylearning.sw-td07-report-workbook",
+  "formatRevision": 1,
+  "preparedOn": "2026-10-26",
+  "basePr": 128,
+  "baseHead": "49647b4bc4be84bfb191983bd942d5b3ba967ce7",
+  "programmeId": "prog:sw_weakness_diagnostician",
+  "programmeType": "program",
+  "exerciseId": "editorial:practice:4dcf04ba-04d4-515a-a778-ff1e1a2972ed",
+  "sourceReadingId": "editorial:seven-domain:b5df7a62-1ef1-5f06-a9f8-b6c84aaba858",
+  "contentTreatment": "ADDITIONAL_REPORT_WRITING_AID_REUSING_EXISTING_EXERCISE_NOT_NEW_PACKAGE_OR_GRAPH",
+  "inputContract": {
+    "extension": ".pdf",
+    "sizeType": "EXACT_INT_EXCLUDING_BOOL",
+    "minimumBytes": 1,
+    "maximumBytes": 1048576,
+    "automaticNormalization": false
+  },
+  "sourceWorksheetTasks": [
+    "사례 두 행의 차이를 규칙·전제로 설명한다.",
+    "관찰·기대값·미실행 계획을 구분한 짧은 보고서를 쓴다."
+  ],
+  "sourceWorksheetCriteria": [
+    "식별자·자료형·대상 범위를 보존한다.",
+    "제공되지 않은 결과를 단정하지 않는다."
+  ],
+  "sections": [
+    {
+      "objectiveId": "editorial:seven-domain:23e0f673-b9d0-5ff8-b401-b09fa4c68f54",
+      "objectiveCode": "TD07-O1",
+      "objectiveText": "자료형·허용 값·경계 크기의 검사 조건을 구분한다.",
+      "sourceObjectivePointer": "content/bridges/handbook-v47/source-values.json#/records/1/value/lessons/6/learningObjectives/0",
+      "originalHandbookObjectivePointer": "/sevenTrackDomainContent/lessons/6/learningObjectives/0",
+      "questionIds": [
+        "editorial:seven-domain:30454228-c6c3-5533-bb52-05ffd09d8cf2",
+        "editorial:seven-domain:407caebb-6e14-5c8f-b88e-d9ee60a3e2f1"
+      ],
+      "bodyBlockIds": [
+        "editorial:block:bc5a43dc-93a0-539e-8a0f-e483809fdc19",
+        "editorial:block:509878bc-444b-542c-8028-6c11d8a1b22e",
+        "editorial:block:38ae20f5-e961-5c39-a1c6-c26c0f1037dc"
+      ],
+      "explanationIds": [
+        "editorial:explanation:53a868d2-0f80-5885-8454-ed6642615e12",
+        "editorial:explanation:31bbe9f0-e5c9-520a-8713-dbebe66b03a2"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:c55aa102-b8a9-505e-935a-aecda0f18ecf",
+        "editorial:flashcard:541f9a83-14b8-5a2c-b19f-2d4b20d77df4",
+        "editorial:flashcard:5f2ae2ff-2cd3-5bec-abca-6a1949ee2ed2"
+      ],
+      "exerciseId": "editorial:practice:4dcf04ba-04d4-515a-a778-ff1e1a2972ed",
+      "conceptIds": [
+        "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+        "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+        "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393"
+      ],
+      "learnerExplanation": null
+    },
+    {
+      "objectiveId": "editorial:seven-domain:5a56492b-da08-5b97-9453-2aace420c0dd",
+      "objectiveCode": "TD07-O2",
+      "objectiveText": "메타데이터 검사와 실제 파일 내용·인가 검사를 구분한다.",
+      "sourceObjectivePointer": "content/bridges/handbook-v47/source-values.json#/records/1/value/lessons/6/learningObjectives/1",
+      "originalHandbookObjectivePointer": "/sevenTrackDomainContent/lessons/6/learningObjectives/1",
+      "questionIds": [
+        "editorial:seven-domain:30454228-c6c3-5533-bb52-05ffd09d8cf2"
+      ],
+      "bodyBlockIds": [
+        "editorial:block:bc5a43dc-93a0-539e-8a0f-e483809fdc19",
+        "editorial:block:509878bc-444b-542c-8028-6c11d8a1b22e",
+        "editorial:block:e21c4678-fc3d-50e7-b8ec-dc3da80cec51",
+        "editorial:block:38ae20f5-e961-5c39-a1c6-c26c0f1037dc"
+      ],
+      "explanationIds": [
+        "editorial:explanation:53a868d2-0f80-5885-8454-ed6642615e12"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:541f9a83-14b8-5a2c-b19f-2d4b20d77df4",
+        "editorial:flashcard:5f2ae2ff-2cd3-5bec-abca-6a1949ee2ed2"
+      ],
+      "exerciseId": "editorial:practice:4dcf04ba-04d4-515a-a778-ff1e1a2972ed",
+      "conceptIds": [
+        "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+        "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+        "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393"
+      ],
+      "learnerExplanation": null
+    }
+  ],
+  "questionPractice": [
+    {
+      "questionId": "editorial:seven-domain:30454228-c6c3-5533-bb52-05ffd09d8cf2",
+      "questionCode": "TD07-Q1",
+      "questionPrompt": "P1과 P2의 결과가 다른 이유와 P1 통과의 한계를 쓰라.",
+      "questionPointer": "content/drafts/sw-weakness/upload-metadata/practice.ko.json#/questions/0",
+      "sourceQuestionPointer": "content/bridges/handbook-v47/source-values.json#/records/1/value/lessons/6/questions/0",
+      "objectiveIds": [
+        "editorial:seven-domain:23e0f673-b9d0-5ff8-b401-b09fa4c68f54",
+        "editorial:seven-domain:5a56492b-da08-5b97-9453-2aace420c0dd"
+      ],
+      "answerCriteria": [
+        "포함 상한을 정확히 적는다.",
+        "초과를 구분한다.",
+        "파일 내용·인가 검사가 별도임을 명시한다."
+      ],
+      "authorExampleAnswer": "상한 1048576은 포함되지만 1048577은 초과하기 때문이다. P1은 메타데이터만 통과했으며 실제 PDF의 안전성이나 업로드 주체의 권한을 확인한 것은 아니다.",
+      "authorExampleExplanation": "크기 경계 검사와 파일 내용·권한 검증을 구별한다.",
+      "exampleKind": "EDITORIAL_EXAMPLE_NOT_LEARNER_RESULT",
+      "learnerAnswer": null
+    },
+    {
+      "questionId": "editorial:seven-domain:407caebb-6e14-5c8f-b88e-d9ee60a3e2f1",
+      "questionCode": "TD07-Q2",
+      "questionPrompt": "P3와 P4를 숫자 100과 1로 보정해 허용하면 원래 계약을 지키는가?",
+      "questionPointer": "content/drafts/sw-weakness/upload-metadata/practice.ko.json#/questions/1",
+      "sourceQuestionPointer": "content/bridges/handbook-v47/source-values.json#/records/1/value/lessons/6/questions/1",
+      "objectiveIds": [
+        "editorial:seven-domain:23e0f673-b9d0-5ff8-b401-b09fa4c68f54"
+      ],
+      "answerCriteria": [
+        "문자열과 bool을 구분한다.",
+        "정확한 정수 조건을 보존한다.",
+        "보정이 계약 변경임을 말한다."
+      ],
+      "authorExampleAnswer": "아니다. 계약은 bool을 제외한 정확한 정수만 허용하고 자동 변환을 하지 않는다. 문자열·bool 보정은 계약 변경이다.",
+      "authorExampleExplanation": "개별 언어의 변환 가능성과 입력 계약의 허용 조건은 다르다.",
+      "exampleKind": "EDITORIAL_EXAMPLE_NOT_LEARNER_RESULT",
+      "learnerAnswer": null
+    }
+  ],
+  "caseExamples": [
+    {
+      "caseId": "P1",
+      "input": {
+        "extension": ".pdf",
+        "size": 1048576
+      },
+      "originalInputKo": ".pdf / 정수 1048576",
+      "originalExpectedKo": "허용",
+      "originalSafetyNoteKo": "파일 내용 미검토",
+      "originalExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+      "recordedSyntheticObservation": {
+        "metadataDecision": "ALLOW",
+        "reason": "METADATA_ALLOW",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "observationScope": "PINNED_HISTORICAL_SYNTHETIC_METADATA_NOT_ORIGINAL_OR_UPLOAD_EXECUTION",
+      "sourceCasePointer": "content/bridges/handbook-v47/source-values.json#/records/1/value/lessons/6/caseTable/rows/0",
+      "fixturePointer": "content/drafts/sw-weakness/upload-metadata/lab-cases.json#/cases/0",
+      "receiptPointer": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json#/observations/0",
+      "learnerPrediction": null,
+      "learnerObservation": null
+    },
+    {
+      "caseId": "P2",
+      "input": {
+        "extension": ".pdf",
+        "size": 1048577
+      },
+      "originalInputKo": ".pdf / 정수 1048577",
+      "originalExpectedKo": "크기 거절",
+      "originalSafetyNoteKo": "악성 여부 미판정",
+      "originalExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+      "recordedSyntheticObservation": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_RANGE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "observationScope": "PINNED_HISTORICAL_SYNTHETIC_METADATA_NOT_ORIGINAL_OR_UPLOAD_EXECUTION",
+      "sourceCasePointer": "content/bridges/handbook-v47/source-values.json#/records/1/value/lessons/6/caseTable/rows/1",
+      "fixturePointer": "content/drafts/sw-weakness/upload-metadata/lab-cases.json#/cases/1",
+      "receiptPointer": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json#/observations/1",
+      "learnerPrediction": null,
+      "learnerObservation": null
+    },
+    {
+      "caseId": "P3",
+      "input": {
+        "extension": ".pdf",
+        "size": "100"
+      },
+      "originalInputKo": ".pdf / 문자열 \"100\"",
+      "originalExpectedKo": "자료형 거절",
+      "originalSafetyNoteKo": "자동 변환 없음",
+      "originalExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+      "recordedSyntheticObservation": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_TYPE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "observationScope": "PINNED_HISTORICAL_SYNTHETIC_METADATA_NOT_ORIGINAL_OR_UPLOAD_EXECUTION",
+      "sourceCasePointer": "content/bridges/handbook-v47/source-values.json#/records/1/value/lessons/6/caseTable/rows/2",
+      "fixturePointer": "content/drafts/sw-weakness/upload-metadata/lab-cases.json#/cases/2",
+      "receiptPointer": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json#/observations/2",
+      "learnerPrediction": null,
+      "learnerObservation": null
+    },
+    {
+      "caseId": "P4",
+      "input": {
+        "extension": ".pdf",
+        "size": true
+      },
+      "originalInputKo": ".pdf / bool true",
+      "originalExpectedKo": "자료형 거절",
+      "originalSafetyNoteKo": "정확한 정수 계약",
+      "originalExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+      "recordedSyntheticObservation": {
+        "metadataDecision": "REJECT",
+        "reason": "SIZE_TYPE",
+        "fileContentSafety": "NOT_EVALUATED",
+        "uploadAuthorization": "NOT_EVALUATED"
+      },
+      "observationScope": "PINNED_HISTORICAL_SYNTHETIC_METADATA_NOT_ORIGINAL_OR_UPLOAD_EXECUTION",
+      "sourceCasePointer": "content/bridges/handbook-v47/source-values.json#/records/1/value/lessons/6/caseTable/rows/3",
+      "fixturePointer": "content/drafts/sw-weakness/upload-metadata/lab-cases.json#/cases/3",
+      "receiptPointer": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json#/observations/3",
+      "learnerPrediction": null,
+      "learnerObservation": null
+    }
+  ],
+  "reportTemplate": {
+    "targetAndVersion": null,
+    "inputContract": null,
+    "reviewFinding": null,
+    "riskAndAssumptions": null,
+    "observationsAndEvidence": null,
+    "unverifiedScope": null,
+    "nextVerificationPlan": null
+  },
+  "workedReport": {
+    "exampleKind": "EDITORIAL_EXAMPLE_NOT_LEARNER_RESULT",
+    "targetAndVersion": "PR #128의 TD07 고정 원고와 별도 메타데이터 모델 receipt를 대조한 편집 보고서다. 실제 업로드 서비스나 파일 바이트를 조사한 보고서가 아니다.",
+    "inputContract": "확장자는 문자열 .pdf이고 size는 bool을 제외한 정확한 정수, 포함 범위 1~1048576바이트다. 문자열 숫자·bool·실수의 정수 보정과 확장자 대소문자 보정은 하지 않는다.",
+    "reviewFinding": "P1은 포함 상한의 메타데이터 허용이고 P2는 크기 초과 거절이다. P3 문자열과 P4 true는 자료형 거절이다. 이 결과는 파일 내용의 안전성이나 업로드 권한을 판단하지 않는다.",
+    "riskAndAssumptions": "메타데이터 허용을 전체 안전·업로드 허가로 취급하면 미검증된 파일 내용과 주체 권한을 건너뛸 수 있다는 검토상 위험이 있다. 실제 악성 파일·무단 업로드·제품 취약점 재현은 관찰하지 않았다.",
+    "observationsAndEvidence": "원본 P1~P4는 AUTHOR_EXPECTATION_NOT_EXECUTED로 보존한다. 기존 execution.receipt.json /observations/0~3의 별도 합성 모델은 P1 ALLOW/METADATA_ALLOW, P2 REJECT/SIZE_RANGE, P3·P4 REJECT/SIZE_TYPE을 기록한다. 이 워크북의 읽기 검증기는 모델을 재실행하지 않고 고정 receipt를 읽는다.",
+    "unverifiedScope": "모든 사례의 fileContentSafety와 uploadAuthorization은 NOT_EVALUATED다. 실제 업로드·수신 바이트 크기/형식·파일 내용/악성 분석·신뢰된 업로드 주체 인가·저장·다운로드·HTTP·운영 DB는 NOT_RUN이고 학습자 수행은 NOT_OBSERVED다. P2 거절을 악성 판정으로 쓰지 않는다.",
+    "nextVerificationPlan": "허가된 별도 시험 환경에서 실제 수신 바이트와 메타데이터의 크기 일치·형식/내용 처리 경로, 신뢰된 주체·대상 저장 위치·upload 행위의 인가, 저장 이름/위치와 다운로드 통제를 각각 확인할 계획이다. 이번 자료에서 실행 완료로 표시하지 않는다."
+  },
+  "nextChecks": [
+    {
+      "topic": "실제 바이트와 파일 내용",
+      "plan": "실제 수신 바이트 크기와 선언 크기를 대조하고 허용 형식·내용 처리 경로를 별도 시험한다.",
+      "executionState": "NOT_RUN"
+    },
+    {
+      "topic": "업로드 권한",
+      "plan": "신뢰된 현재 주체·대상 저장 위치·upload 행위를 연결해 허용/거절을 확인한다. TA07의 문서 read 인가 결과를 대체 근거로 쓰지 않는다.",
+      "executionState": "NOT_RUN"
+    },
+    {
+      "topic": "저장과 다운로드",
+      "plan": "생성 파일명·저장 위치·접근 경로와 다운로드 통제를 별도 확인한다.",
+      "executionState": "NOT_RUN"
+    }
+  ],
+  "selfCheck": [
+    {
+      "prompt": "정확한 정수 조건에서 true·문자열·실수를 제외했는가?",
+      "learnerAnswer": null
+    },
+    {
+      "prompt": "포함 상한 1048576과 초과 1048577을 구분했는가?",
+      "learnerAnswer": null
+    },
+    {
+      "prompt": "P1 메타데이터 허용을 PDF 안전·업로드 허가로 바꾸지 않았는가?",
+      "learnerAnswer": null
+    },
+    {
+      "prompt": "P2 크기 거절을 악성 판정으로 바꾸지 않았는가?",
+      "learnerAnswer": null
+    },
+    {
+      "prompt": "원형 미실행·기존 합성 관찰·내 실행/답안·후속 계획을 구분했는가?",
+      "learnerAnswer": null
+    },
+    {
+      "prompt": "TA07 read 인가나 C15/CAP 실행을 업로드 인가 증거로 쓰지 않았는가?",
+      "learnerAnswer": null
+    }
+  ],
+  "recordedExecutionEnvironment": {
+    "python": "3.12.14",
+    "scope": "SYNTHETIC_METADATA_ONLY",
+    "receiptPointer": "content/drafts/sw-weakness/upload-metadata/execution.receipt.json",
+    "receiptSha256": "81218ac9e67e925175e1e27ec052e621cc3e2bda097b2ea5c0fc9868413a899d",
+    "teachingModelReexecutedByWorkbookValidator": false
+  },
+  "counts": {
+    "objectives": 2,
+    "reusedUniqueQuestions": 2,
+    "originalCases": 4,
+    "workedReports": 1,
+    "newPackages": 0,
+    "newQuestionIds": 0,
+    "newGraphEntities": 0
+  },
+  "sourceReviewState": "NOT_REVIEWED",
+  "bindingReviewState": "PROPOSED",
+  "learnerState": "NOT_OBSERVED",
+  "learnerCompletion": "NOT_OBSERVED",
+  "score": null,
+  "scored": false,
+  "automaticGrading": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "officialMappings": [],
+  "canonicalId": null,
+  "reviewer": null,
+  "decision": null,
+  "officialMappingApproval": "HOLD",
+  "canonicalApproval": "HOLD",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "rightsApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
