@@ -1,0 +1,130 @@
+[
+  {
+    "case": "duplicate_row",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "status": "FAIL",
+        "errorCodes": [
+          "DUPLICATE_ID",
+          "INDEX_DUPLICATE_MAPPING_ID",
+          "INDEX_DUPLICATE_MODULE_PATH",
+          "INDEX_TOTAL_MISMATCH"
+        ]
+      },
+      "fullSchema": {
+        "status": "FAIL",
+        "errorCodes": [
+          "DUPLICATE_ID",
+          "INDEX_DUPLICATE_MAPPING_ID",
+          "INDEX_DUPLICATE_MODULE_PATH",
+          "INDEX_TOTAL_MISMATCH"
+        ]
+      },
+      "objectiveReview": {
+        "status": "FAIL",
+        "errorCodes": []
+      },
+      "securityReview": {
+        "status": "FAIL",
+        "errorCodes": []
+      },
+      "inputStability": {
+        "status": "PASS",
+        "errorCodes": []
+      }
+    }
+  },
+  {
+    "case": "missing_index",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "status": "FAIL",
+        "errorCodes": [
+          "INDEX_REQUIRED"
+        ]
+      },
+      "fullSchema": {
+        "status": "FAIL",
+        "errorCodes": [
+          "INDEX_REQUIRED"
+        ]
+      },
+      "objectiveReview": {
+        "status": "PASS",
+        "errorCodes": []
+      },
+      "securityReview": {
+        "status": "PASS",
+        "errorCodes": []
+      },
+      "inputStability": {
+        "status": "PASS",
+        "errorCodes": []
+      }
+    }
+  },
+  {
+    "case": "rights_approval",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "status": "FAIL",
+        "errorCodes": [
+          "AUTHORITY_ESCALATION",
+          "INDEX_AUTHORITY_INVALID"
+        ]
+      },
+      "fullSchema": {
+        "status": "FAIL",
+        "errorCodes": [
+          "AUTHORITY_ESCALATION",
+          "INDEX_AUTHORITY_INVALID"
+        ]
+      },
+      "objectiveReview": {
+        "status": "FAIL",
+        "errorCodes": []
+      },
+      "securityReview": {
+        "status": "FAIL",
+        "errorCodes": []
+      },
+      "inputStability": {
+        "status": "PASS",
+        "errorCodes": []
+      }
+    }
+  },
+  {
+    "case": "wrong_total",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "status": "FAIL",
+        "errorCodes": [
+          "INDEX_TOTAL_MISMATCH"
+        ]
+      },
+      "fullSchema": {
+        "status": "FAIL",
+        "errorCodes": [
+          "INDEX_TOTAL_MISMATCH"
+        ]
+      },
+      "objectiveReview": {
+        "status": "FAIL",
+        "errorCodes": []
+      },
+      "securityReview": {
+        "status": "FAIL",
+        "errorCodes": []
+      },
+      "inputStability": {
+        "status": "PASS",
+        "errorCodes": []
+      }
+    }
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "scope": "EDITORIAL_VALIDATION_ONLY_NOT_PUBLICATION_APPROVAL",
+  "gates": {
+    "editorial": {
+      "required": true,
+      "status": "PASS",
+      "modules": 17,
+      "moduleAssets": 843,
+      "sharedCases": 1,
+      "sharedAssets": 11,
+      "guides": 2,
+      "guideSourceRecords": 202,
+      "objectiveReviewHolds": 9
+    },
+    "fullSchema": {
+      "required": true,
+      "status": "PASS",
+      "fullSchemaEngine": "PASS",
+      "documents": 71,
+      "dependencies": {
+        "attrs": "26.1.0",
+        "jsonschema": "4.25.1",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.9.1",
+        "typing_extensions": "4.16.0"
+      }
+    },
+    "objectiveReview": {
+      "required": true,
+      "status": "PASS",
+      "reviewEntries": 9,
+      "humanDecisionsRecorded": 0
+    },
+    "securityReview": {
+      "required": true,
+      "status": "PASS",
+      "selectedSourceRecords": 107,
+      "practiceEvidenceBindings": 4,
+      "uniqueHistoricalFunctionCalls": 38,
+      "humanDecisionsRecorded": 0,
+      "newRuntimeExecutions": 0
+    },
+    "inputStability": {
+      "required": true,
+      "status": "PASS",
+      "errorCodes": [],
+      "contentFiles": 233,
+      "validatorFiles": 14,
+      "observedFiles": 209,
+      "beforeContentFingerprintSha256": "a4a5e393e8de1c2d54d2ec36f7b13db9fe9ccc1da5866d9c529b9a5fb7d981e2",
+      "afterContentFingerprintSha256": "a4a5e393e8de1c2d54d2ec36f7b13db9fe9ccc1da5866d9c529b9a5fb7d981e2",
+      "beforeValidatorFingerprintSha256": "18bd7ad60f8cb66b6214f064e299b3eadc69ca02d5bea886a3c276d39d2e9e7d",
+      "afterValidatorFingerprintSha256": "18bd7ad60f8cb66b6214f064e299b3eadc69ca02d5bea886a3c276d39d2e9e7d",
+      "changedInputs": [],
+      "changedValidators": [],
+      "uncoveredInputs": [],
+      "observedHashMismatches": [],
+      "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+    }
+  },
+  "remoteCI": "NOT_ASSESSED",
+  "productTests": "NOT_RUN",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

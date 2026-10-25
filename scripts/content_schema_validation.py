@@ -136,11 +136,11 @@ def scheduled_documents(content):
             yield kind, declared_path(metadata.parent, files.get(key))
 
 
-def validate_full(root=ROOT, schema_path=SCHEMA):
+def validate_full(root=ROOT, schema_path=SCHEMA, require_index=False):
     engine = FullEngine(schema_path)
     root = Path(root).resolve()
     content = (root / "content").resolve()
-    result = validate_repository(root)
+    result = validate_repository(root, require_index=require_index)
     documents = []
     seen = set()
     for kind, path in scheduled_documents(content):
@@ -184,7 +184,7 @@ def main():
     parser.add_argument("--schema", type=Path, default=SCHEMA)
     args = parser.parse_args()
     try:
-        result = validate_full(args.root, args.schema)
+        result = validate_full(args.root, args.schema, require_index=True)
         exit_code = 0 if result["status"] == "PASS" else 1
     except EngineUnavailable as exc:
         result = {"status": "FAIL", "fullSchemaEngine": "NOT_RUN",

@@ -1,6 +1,7 @@
 """Pending review evidence remains complete, current and explicitly unapproved."""
 
 import copy
+import hashlib
 import json
 import shutil
 import subprocess
@@ -106,6 +107,13 @@ class EditorialReviewHandoffTests(unittest.TestCase):
     def test_rubric_text_change_stales_handoff(self):
         path = self.root / self.packet["entries"][0]["practiceFile"]
         self.change_json(path, lambda d: d["questions"][0]["rubric"]["criteria"][0].update({"text": "changed criterion"}))
+        # Keep index bytes valid so this still exercises handoff freshness.
+        index_path = self.root / "content/CANDIDATE_MODULE_INDEX.json"
+        index = strict_json(index_path)
+        row = next(r for r in index["modules"] if self.root / "content" / r["files"]["practice"]["path"] == path)
+        raw = path.read_bytes()
+        row["files"]["practice"]["blobSha"] = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
         self.assertEqual(self.check()["status"], "FAIL")
 
     def test_alignment_change_cannot_silently_remove_pending_row(self):

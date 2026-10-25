@@ -46,12 +46,12 @@ def validate_editorial(root=ROOT):
         except Exception as exc:
             gates[name] = {"required": True, "status": "FAIL", "errorType": type(exc).__name__}
 
-    run("editorial", lambda: validate_repository(root), lambda r: {
+    run("editorial", lambda: validate_repository(root, require_index=True), lambda r: {
         "modules": r["modulesChecked"], "moduleAssets": r["assetRecordsChecked"],
         "sharedCases": r["sharedCasesChecked"], "sharedAssets": r["sharedAssetRecordsChecked"],
         "guides": r["learningGuidesChecked"], "guideSourceRecords": r["guideSourceRecordsChecked"],
         "objectiveReviewHolds": len(r["warnings"])})
-    run("fullSchema", lambda: validate_full(root), lambda r: {
+    run("fullSchema", lambda: validate_full(root, require_index=True), lambda r: {
         "fullSchemaEngine": r["fullSchemaEngine"], "documents": r["schemaEngine"]["documentCount"],
         "dependencies": r["schemaEngine"]["dependencies"]})
     directory = root / "content/validation/review"

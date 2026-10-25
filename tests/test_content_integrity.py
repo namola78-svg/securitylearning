@@ -92,6 +92,14 @@ class ContentIntegrityTests(unittest.TestCase):
                     asset["jsonPointer"] = "/questions/-1"
                     expected.add((str(path.relative_to(self.root)), asset["id"]))
             write_json(path, data)
+        # Isolate pointer semantics from the independently enforced index bytes.
+        index_path = self.root / "content/CANDIDATE_MODULE_INDEX.json"
+        index = strict_json(index_path)
+        for row in index["modules"]:
+            if row["candidateId"] in {"C02", "C03"}:
+                raw = (self.root / "content" / row["files"]["metadata"]["path"]).read_bytes()
+                row["files"]["metadata"]["blobSha"] = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        write_json(index_path, index)
         result = validate_repository(self.root)
         self.assertEqual(result["status"], "FAIL")
         self.assertEqual(len(result["errors"]), 12)

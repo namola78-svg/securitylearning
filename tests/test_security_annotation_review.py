@@ -222,6 +222,13 @@ class SecurityAnnotationReviewTests(unittest.TestCase):
         value = self.load(rel)
         value['exercises'][0]['currentExecutionRef'] = '../document-read-case/execution.receipt.json'
         self.save(rel, value)
+        # Preserve the independent index binding while targeting receipt meaning.
+        index_rel = 'content/CANDIDATE_MODULE_INDEX.json'
+        index = self.load(index_rel)
+        row = next(r for r in index['modules'] if r['candidateId'] == 'C14')
+        raw = (self.root / rel).read_bytes()
+        row['files']['practice']['blobSha'] = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+        self.save(index_rel, index)
         with self.assertRaisesRegex(ValueError, 'exercise receipt reference or historical meaning changed'):
             review.build(self.root)
 

@@ -463,7 +463,83 @@ class Checker:
                              for x in snap["source"]["entityPointers"].values()),
                          "SNAPSHOT_ORIGIN_POINTER_INVALID", snapfile)
 
-    def run(self):
+    def candidate_index(self, modules, required):
+        """Bind the existing editorial index to current modules, without approval."""
+        file = self.content / "CANDIDATE_MODULE_INDEX.json"
+        if not file.exists() and not file.is_symlink():
+            self.require(not required, "INDEX_REQUIRED", file)
+            return
+        try:
+            index = self.read(file)
+            self.require(index["format"] == "securitylearning.editorial-candidate-module-index"
+                         and type(index["formatRevision"]) is int and index["formatRevision"] == 1,
+                         "INDEX_FORMAT_INVALID", file)
+            guards = {"rightsStatus": "UNKNOWN", "publicationDecision": "HOLD", "publishable": False,
+                      **{k: 0 for k in ("canonicalWrites", "officialMappingApprovals", "expertApprovals", "rightsApprovals")},
+                      **{k: False for k in ("wholeExamCoverageClaim", "otherSixTracksCovered", "mergedToMain", "operationalPublication")}}
+            for key, expected in guards.items():
+                self.require(key in index and type(index[key]) is type(expected) and index[key] == expected,
+                             "INDEX_AUTHORITY_INVALID", file, "/" + key)
+            self.protected(index, file)
+            baseline = index["ontologyBaseline"]
+            self.require(baseline["commit"] == PIN and baseline["bundleBlob"] == BUNDLE_BLOB,
+                         "INDEX_ONTOLOGY_PIN_MISMATCH", file, "/ontologyBaseline")
+            rows = index["modules"]
+            if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+                raise ValueError("module index rows must be objects")
+            for key in ("candidateId", "moduleId"):
+                self.unique(rows, key, file, "/modules/" + key)
+            expected_paths, mapping_ids = set(), []
+            totals = {"candidateModules": len(rows), "unresolvedMappingCandidates": 0,
+                      "repositoryQuestions": 0, "repositoryCards": 0, "repositoryExercises": 0,
+                      "repositoryObjectives": 0, "assetHoldRecords": 0}
+            for i, row in enumerate(rows):
+                at = "/modules/" + str(i)
+                for key, expected in (("publicationDecision", "HOLD"), ("publishable", False)):
+                    self.require(key in row and type(row[key]) is type(expected) and row[key] == expected,
+                                 "INDEX_AUTHORITY_INVALID", file, at + "/" + key)
+                target, data = self.local(self.content, row["files"]["metadata"]["path"], file, at)
+                if target is None:
+                    continue
+                self.require(target not in expected_paths, "INDEX_DUPLICATE_MODULE_PATH", file, at)
+                expected_paths.add(target)
+                for key, actual in (("moduleId", data["moduleId"]), ("candidateId", data["conceptBinding"]["candidateId"]),
+                                    ("definitionRevision", data["conceptBinding"]["definitionRevision"]),
+                                    ("moduleRevision", data["revision"]), ("programmeId", data["programme"]["id"])):
+                    self.require(row[key] == actual, "INDEX_ID_MISMATCH", file, at + "/" + key)
+                for role in ("metadata", "lesson", "practice", "answers"):
+                    declaration = row["files"][role]
+                    actual_path, _ = self.local(self.content, declaration["path"], file, at + "/files/" + role)
+                    intended = target if role == "metadata" else (target.parent / data["files"][role]).resolve()
+                    self.require(actual_path == intended, "INDEX_FILE_TARGET_MISMATCH", file, at + "/files/" + role)
+                    if actual_path is not None:
+                        raw = actual_path.read_bytes()
+                        blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+                        self.require(declaration["blobSha"] == blob, "INDEX_BLOB_HASH_MISMATCH", file, at + "/files/" + role)
+                _, practice = self.local(target.parent, data["files"]["practice"], file, at)
+                counts = {"objectives": len(data["learningObjectives"]), "questions": len(practice["questions"]),
+                          "exercises": len(practice["exercises"]),
+                          "cards": sum(1 for a in data["assetReviewRecords"] if re.fullmatch(r"FC[0-9]+", a["id"]))}
+                self.require(row["repositoryCounts"] == counts and row["assetHoldRecords"] == len(data["assetReviewRecords"]),
+                             "INDEX_COUNTS_MISMATCH", file, at)
+                for key, field in (("repositoryObjectives", "objectives"), ("repositoryQuestions", "questions"),
+                                   ("repositoryExercises", "exercises"), ("repositoryCards", "cards")):
+                    totals[key] += counts[field]
+                totals["assetHoldRecords"] += len(data["assetReviewRecords"])
+                mappings = [{"id": m["mappingCandidateId"], **{k: m[k] for k in
+                            ("sourceId", "sourceLocator", "mappingStage", "matchKind")}} for m in data["mappingReferences"]]
+                self.require(row["mappingCandidates"] == mappings, "INDEX_MAPPING_MISMATCH", file, at + "/mappingCandidates")
+                mapping_ids.extend(m["id"] for m in row["mappingCandidates"])
+                totals["unresolvedMappingCandidates"] += len(mappings)
+            self.require(len(mapping_ids) == len(set(mapping_ids)), "INDEX_DUPLICATE_MAPPING_ID", file, "/modules")
+            self.require(expected_paths == {p.resolve() for p in modules}, "INDEX_MODULE_SET_MISMATCH", file)
+            for key, value in totals.items():
+                self.require(type(index["counts"][key]) is int and index["counts"][key] == value,
+                             "INDEX_TOTAL_MISMATCH", file, "/counts/" + key)
+        except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
+            self.error("INDEX_INVALID", file, detail=str(exc))
+
+    def run(self, require_index=False):
         modules = sorted((self.content / "drafts").rglob("module.json"))
         self.require(bool(modules), "NO_MODULES", self.content / "drafts")
         for file in modules:
@@ -471,29 +547,7 @@ class Checker:
                 self.module(file)
             except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
                 self.error("MALFORMED_INPUT", file, detail=str(exc))
-        index_path = self.content / "CANDIDATE_MODULE_INDEX.json"
-        if index_path.exists():
-            try:
-                index = self.read(index_path)
-                expected = set()
-                for row in index["modules"]:
-                    target, data = self.local(self.content, row["files"]["metadata"]["path"], index_path)
-                    if target:
-                        expected.add(target)
-                        self.require(data.get("moduleId") == row["moduleId"]
-                                     and data.get("conceptBinding", {}).get("candidateId") == row["candidateId"],
-                                     "INDEX_ID_MISMATCH", index_path, row["candidateId"])
-                        _, practice = self.local(target.parent, data["files"]["practice"], index_path)
-                        if isinstance(practice, dict):
-                            counts = {"objectives": len(data["learningObjectives"]),
-                                      "questions": len(practice["questions"]), "exercises": len(practice["exercises"]),
-                                      "cards": sum(1 for a in data["assetReviewRecords"] if re.fullmatch(r"FC[0-9]+", a["id"]))}
-                            self.require(row["repositoryCounts"] == counts
-                                         and row["assetHoldRecords"] == len(data["assetReviewRecords"]),
-                                         "INDEX_COUNTS_MISMATCH", index_path, row["candidateId"])
-                self.require(expected == set(modules), "INDEX_MODULE_SET_MISMATCH", index_path)
-            except (ValueError, KeyError, TypeError, OSError) as exc:
-                self.error("INDEX_INVALID", index_path, detail=str(exc))
+        self.candidate_index(modules, require_index)
         from shared_case_integrity import validate_shared_cases
         shared = validate_shared_cases(self.root)
         self.errors.extend(shared["errors"])
@@ -544,8 +598,9 @@ def markdown_links(text):
     return re.findall(r"!?\[[^\]]*\]\(([^\s)]+)\)", text)
 
 
-def validate_repository(root=ROOT):
-    return Checker(root).run()
+def validate_repository(root=ROOT, require_index=False):
+    """Partial fixtures may omit an index; repository CLI/aggregate require it."""
+    return Checker(root).run(require_index=require_index)
 
 
 def main():
@@ -553,7 +608,7 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     try:
-        result = validate_repository(args.root)
+        result = validate_repository(args.root, require_index=True)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         result = {"status": "FAIL", "errors": [{"code": "VALIDATOR_CONFIGURATION_INVALID", "detail": str(exc)}],
                   "remoteCI": "NOT_ASSESSED", "publishable": False}

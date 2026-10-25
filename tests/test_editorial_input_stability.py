@@ -1,5 +1,6 @@
 """Bind all observed reads to a stable, bounded content/validator inventory."""
 import importlib.util
+import hashlib
 import json
 import shutil
 import subprocess
@@ -175,6 +176,13 @@ class EditorialInputStabilityTests(unittest.TestCase):
         value = json.loads(module_path.read_text())
         value["files"]["uncoveredInput"] = "../../../evidence/uncovered-input.json"
         module_path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+        # Keep this an otherwise valid edit under the index's new byte binding.
+        index_path = self.root / "content/CANDIDATE_MODULE_INDEX.json"
+        index = json.loads(index_path.read_text())
+        row = next(r for r in index["modules"] if r["candidateId"] == "C12")
+        raw = module_path.read_bytes()
+        row["files"]["metadata"]["blobSha"] = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
         result = validation.validate_editorial(self.root)
         self.assertEqual(result["gates"]["editorial"]["status"], "PASS", result)
         self.assertEqual(result["status"], "FAIL")
