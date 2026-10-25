@@ -1,0 +1,293 @@
+{
+  "status": "PASS",
+  "scope": "SYNTHETIC_MEMORY_ONLY",
+  "python": "3.12.14",
+  "inputSha256": {
+    "model.py": "eed37fb95a7a3e2f6735dda5cc25086be923edf00a70442a49ae2a28f516e272",
+    "verify_lab.py": "5d0dbb17a9492167e6b60822ab227146aefbfb31172176417b78e267ba700cdf",
+    "lab-cases.json": "3dfae8c5e7c5c49569e427bf32aaa0f61fed3a9ef8af35b378d839cf015c0ca8"
+  },
+  "staticCaseCount": 10,
+  "staticObservations": [
+    {
+      "case": "G1",
+      "expectedCode": "ALLOW",
+      "observed": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_RUN"
+    },
+    {
+      "case": "G2",
+      "expectedCode": "ALLOW",
+      "observed": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_RUN"
+    },
+    {
+      "case": "G3",
+      "expectedCode": "DENY",
+      "observed": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_RUN"
+    },
+    {
+      "case": "G4",
+      "expectedCode": "DENY",
+      "observed": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_RUN"
+    },
+    {
+      "case": "A0",
+      "expectedCode": "UNAUTHENTICATED",
+      "observed": {
+        "response": {
+          "code": "UNAUTHENTICATED"
+        },
+        "trace": {
+          "policyLookups": 0,
+          "bodyLoads": 0
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_APPLICABLE"
+    },
+    {
+      "case": "A1",
+      "expectedCode": "DENY",
+      "observed": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_APPLICABLE"
+    },
+    {
+      "case": "A2",
+      "expectedCode": "DENY",
+      "observed": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_APPLICABLE"
+    },
+    {
+      "case": "A3",
+      "expectedCode": "POLICY_ERROR",
+      "observed": {
+        "response": {
+          "code": "POLICY_ERROR"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_APPLICABLE"
+    },
+    {
+      "case": "A4",
+      "expectedCode": "DENY",
+      "observed": {
+        "response": {
+          "code": "DENY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 0
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_APPLICABLE"
+    },
+    {
+      "case": "A5",
+      "expectedCode": "ALLOW",
+      "observed": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "policyLookups": 1,
+          "bodyLoads": 1
+        }
+      },
+      "status": "PASS",
+      "scope": "NEW_SYNTHETIC_MODEL_ONLY",
+      "originalExecutionState": "NOT_APPLICABLE"
+    }
+  ],
+  "serialRevocation": {
+    "samePrincipal": "reviewer7",
+    "sameDocument": "D7",
+    "before": {
+      "response": {
+        "code": "ALLOW",
+        "content": "SYNTHETIC_D7_BODY"
+      },
+      "trace": {
+        "policyLookups": 1,
+        "bodyLoads": 1
+      }
+    },
+    "after": {
+      "response": {
+        "code": "DENY"
+      },
+      "trace": {
+        "policyLookups": 1,
+        "bodyLoads": 0
+      }
+    },
+    "status": "PASS",
+    "requestCount": 2
+  },
+  "dualRoleRevocation": {
+    "samePrincipal": "owner7",
+    "sameDocument": "D7",
+    "before": {
+      "response": {
+        "code": "ALLOW",
+        "content": "SYNTHETIC_D7_BODY"
+      },
+      "trace": {
+        "policyLookups": 1,
+        "bodyLoads": 1
+      }
+    },
+    "after": {
+      "response": {
+        "code": "ALLOW",
+        "content": "SYNTHETIC_D7_BODY"
+      },
+      "trace": {
+        "policyLookups": 1,
+        "bodyLoads": 1
+      }
+    },
+    "status": "PASS",
+    "requestCount": 2
+  },
+  "negativeControl": [
+    {
+      "case": "G1",
+      "observed": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "bodyLoads": 1
+        }
+      },
+      "violatesObjectPolicy": false,
+      "scope": "INTENTIONALLY_FAULTY_TEACHING_MODEL_NOT_PRODUCT"
+    },
+    {
+      "case": "G2",
+      "observed": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "bodyLoads": 1
+        }
+      },
+      "violatesObjectPolicy": false,
+      "scope": "INTENTIONALLY_FAULTY_TEACHING_MODEL_NOT_PRODUCT"
+    },
+    {
+      "case": "G3",
+      "observed": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "bodyLoads": 1
+        }
+      },
+      "violatesObjectPolicy": true,
+      "scope": "INTENTIONALLY_FAULTY_TEACHING_MODEL_NOT_PRODUCT"
+    },
+    {
+      "case": "G4",
+      "observed": {
+        "response": {
+          "code": "ALLOW",
+          "content": "SYNTHETIC_D7_BODY"
+        },
+        "trace": {
+          "bodyLoads": 1
+        }
+      },
+      "violatesObjectPolicy": true,
+      "scope": "INTENTIONALLY_FAULTY_TEACHING_MODEL_NOT_PRODUCT"
+    }
+  ],
+  "originalTA07ExecutionState": "NOT_RUN",
+  "actualApplicationExploit": "NOT_RUN",
+  "actualAuthentication": "NOT_RUN",
+  "concurrencyAndCache": "NOT_RUN",
+  "learnerState": "NOT_OBSERVED",
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "publishable": false
+}

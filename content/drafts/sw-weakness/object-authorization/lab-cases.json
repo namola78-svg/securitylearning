@@ -1,0 +1,125 @@
+{
+  "format": "securitylearning.sw-ta07-synthetic-fixtures",
+  "formatRevision": 1,
+  "scope": "SYNTHETIC_MEMORY_ONLY",
+  "owners": {
+    "D7": "owner7",
+    "D8": "owner8"
+  },
+  "reviewers": {
+    "D7": [
+      "reviewer7"
+    ],
+    "D8": []
+  },
+  "bodies": {
+    "D7": "SYNTHETIC_D7_BODY",
+    "D8": "SYNTHETIC_D8_BODY"
+  },
+  "cases": [
+    {
+      "case": "G1",
+      "sessionUser": "owner7",
+      "docId": "D7",
+      "expectedCode": "ALLOW",
+      "expectedPolicyLookups": 1,
+      "expectedBodyLoads": 1,
+      "originalExecutionState": "NOT_RUN"
+    },
+    {
+      "case": "G2",
+      "sessionUser": "reviewer7",
+      "docId": "D7",
+      "expectedCode": "ALLOW",
+      "expectedPolicyLookups": 1,
+      "expectedBodyLoads": 1,
+      "originalExecutionState": "NOT_RUN"
+    },
+    {
+      "case": "G3",
+      "sessionUser": "owner8",
+      "docId": "D7",
+      "expectedCode": "DENY",
+      "expectedPolicyLookups": 1,
+      "expectedBodyLoads": 0,
+      "originalExecutionState": "NOT_RUN"
+    },
+    {
+      "case": "G4",
+      "sessionUser": "former7",
+      "docId": "D7",
+      "expectedCode": "DENY",
+      "expectedPolicyLookups": 1,
+      "expectedBodyLoads": 0,
+      "originalExecutionState": "NOT_RUN"
+    },
+    {
+      "case": "A0",
+      "sessionUser": null,
+      "docId": "D7",
+      "expectedCode": "UNAUTHENTICATED",
+      "expectedPolicyLookups": 0,
+      "expectedBodyLoads": 0,
+      "originalExecutionState": "NOT_APPLICABLE"
+    },
+    {
+      "case": "A1",
+      "sessionUser": "owner8",
+      "docId": "D7",
+      "expectedCode": "DENY",
+      "expectedPolicyLookups": 1,
+      "expectedBodyLoads": 0,
+      "originalExecutionState": "NOT_APPLICABLE",
+      "claims": {
+        "is_owner": true,
+        "user_id": "owner7"
+      }
+    },
+    {
+      "case": "A2",
+      "sessionUser": "owner7",
+      "docId": "MISSING",
+      "expectedCode": "DENY",
+      "expectedPolicyLookups": 1,
+      "expectedBodyLoads": 0,
+      "originalExecutionState": "NOT_APPLICABLE"
+    },
+    {
+      "case": "A3",
+      "sessionUser": "owner7",
+      "docId": "D7",
+      "expectedCode": "POLICY_ERROR",
+      "expectedPolicyLookups": 1,
+      "expectedBodyLoads": 0,
+      "originalExecutionState": "NOT_APPLICABLE",
+      "policyUnavailable": true
+    },
+    {
+      "case": "A4",
+      "sessionUser": "unassigned",
+      "docId": "D7",
+      "expectedCode": "DENY",
+      "expectedPolicyLookups": 1,
+      "expectedBodyLoads": 0,
+      "originalExecutionState": "NOT_APPLICABLE"
+    },
+    {
+      "case": "A5",
+      "sessionUser": "owner7",
+      "docId": "D7",
+      "expectedCode": "ALLOW",
+      "expectedPolicyLookups": 1,
+      "expectedBodyLoads": 1,
+      "originalExecutionState": "NOT_APPLICABLE"
+    }
+  ],
+  "assumptions": [
+    "Session principal is trusted fixture, not client input.",
+    "G4 former7 has neither D7 ownership nor current assignment.",
+    "A5 owner7 retains ownership despite no current reviewer assignment.",
+    "Policy snapshots and calls are serial; no atomicity or cache guarantee."
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

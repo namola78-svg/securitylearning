@@ -1,0 +1,458 @@
+{
+  "format": "securitylearning.sw-ta07-reuse-provenance",
+  "formatRevision": 1,
+  "baseHead": "6d436e3ad66e4688994bd555a11539530c5c7296",
+  "handbookSource": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "versionId": 47,
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "fileSha256": "dee7c40b6e467103de6152ad33a4e63eeb55e21eb625fb0199dddf990bc79c47",
+    "contentRevision": "1.47-seven-track-domain-content-draft",
+    "valueDigestAlgorithm": "SHA-256 of UTF-8 JSON; sort_keys=True; ensure_ascii=False; separators=comma/colon",
+    "rawHtmlIncluded": false,
+    "selectedPayloadOnly": true
+  },
+  "sourceFilePins": [
+    {
+      "path": "content/bridges/handbook-v47/source-values.json",
+      "blobSha": "150daa51683c74c2769bedc476815a78222b9ec8",
+      "sha256": "76fd8c5144e2307da315c0de510c1af2b10140d95425aa108a20f5e57fa7b421"
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/sw-weakness.ko.md",
+      "blobSha": "657c741fc2d670e8387cb5b5f43c20e246e3f5ef",
+      "sha256": "db4e6d227bafe22861c5d3af7cd5c0ed1b491d6cbd1a47870dd9cff3952ebdd2"
+    },
+    {
+      "path": "content/bridges/handbook-v47/bridge.json",
+      "blobSha": "716e42b8b2ecb8a9cddbf87220571c2bb2e89f9b",
+      "sha256": "3161def1c44a7c2c55a8f08855f670755b1a8211c5a130e829a3a5b95a5e6f59"
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.json",
+      "blobSha": "ae79a0d81a9e9d211fd17904e748575fc34726f1",
+      "sha256": "155f865652e8c8495512a06471385774036e5aff08b546b3400ca4bab0b584d6"
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.md",
+      "blobSha": "d656db1384fdd744f4ff5743559b8761cfe70757",
+      "sha256": "ef9dd91a673a37c00c8286f95bcd3eb8034c71b4b97be76b5e715327671a9774"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/package.schema.json",
+      "blobSha": "1ae46de9035a1381798813ddadd0e65b7fd16b4b",
+      "sha256": "9480f8fdfef8c8f189eb3e8201ccc4736511aab185989e58ec53a02b91680985"
+    },
+    {
+      "path": "SEVEN_CREDENTIAL_ONTOLOGY.md",
+      "blobSha": "829c4bdbc0468e11c099e0c40c0a56a9bc96f70a",
+      "sha256": "23f4ed0b095af1d757cc32898a9c016c09a8100b57094a820ffd715f0a3ca217"
+    },
+    {
+      "path": "content/validation/schema-engine-linux-cp312.lock",
+      "blobSha": "42ebfa18705f14d60db9b45f10bcfefb39b11305",
+      "sha256": "fa2f97f114c4a7d3d6d0bfb5a92813d404268d0c5d04538917155299a9318c59"
+    }
+  ],
+  "selectedValuePins": [
+    {
+      "pointer": "/sevenTrackAccessContent/lessons/6",
+      "id": "editorial:seven-track:ca8392fd-1d3a-59ad-932d-f20268e32ff1",
+      "valueSha256": "0295600bb60d2d3f5c4c62adbfa84659d3ca330335a19bad4772c6832f34f6e2",
+      "sourceReviewState": "NOT_REVIEWED"
+    },
+    {
+      "pointer": "/sevenTrackDomainContent/lessons/6",
+      "id": "editorial:seven-domain:b5df7a62-1ef1-5f06-a9f8-b6c84aaba858",
+      "valueSha256": "49de56387aa1a60953d6240bc8782dbd68af7d02021a6c5cb47215f7d1b1aac2",
+      "sourceReviewState": "NOT_REVIEWED",
+      "use": "CONTEXT_ONLY_NOT_SECOND_PACKAGE"
+    },
+    {
+      "pointer": "/contentOntologyDraft/concepts/14",
+      "id": "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+      "valueSha256": "6b3f2a39a80d17f92b66a5e6c261e9b1a0c96a37275c78ba2c7c6ba37ccaba63",
+      "sourceReviewState": "NOT_REVIEWED"
+    },
+    {
+      "pointer": "/contentOntologyDraft/concepts/26",
+      "id": "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+      "valueSha256": "f5df09a7ed83df7ee6832542c3821984468a6c0e99ff6354d2148e4fef145ea5",
+      "sourceReviewState": "NOT_REVIEWED"
+    },
+    {
+      "pointer": "/contentOntologyDraft/concepts/34",
+      "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+      "valueSha256": "fe373a19874b340076bd9f1d3d5fab942e083c2b3ca71d077ed2e5cb5e44dc83",
+      "sourceReviewState": "NOT_REVIEWED"
+    }
+  ],
+  "sourceCaseTable": {
+    "columns": [
+      "사례",
+      "D7 요청자의 조건",
+      "요구 기대값",
+      "실제 실행"
+    ],
+    "rows": [
+      [
+        "G1",
+        "D7 소유자",
+        "허용",
+        "NOT_RUN"
+      ],
+      [
+        "G2",
+        "D7 현재 검토자",
+        "허용",
+        "NOT_RUN"
+      ],
+      [
+        "G3",
+        "D8 소유자",
+        "거절",
+        "NOT_RUN"
+      ],
+      [
+        "G4",
+        "D7 과거 검토자",
+        "거절",
+        "NOT_RUN"
+      ]
+    ],
+    "executionState": "AUTHOR_EXPECTATION_NOT_EXECUTED"
+  },
+  "sourceCodeExcerpt": {
+    "language": "PSEUDOCODE_NOT_EXECUTABLE",
+    "text": "if session.user is None:\n    return DENY\ndoc = load_document(request.doc_id)\nreturn doc.content  # 이 발췌에는 문서별 권한 판단이 보이지 않음",
+    "executionState": "NOT_RUN"
+  },
+  "sourcePinsPreserved": [
+    {
+      "assetId": "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543",
+      "sourcePointer": "/entities/298",
+      "sourceValueSha256": "a6f04cc86e5ed85b50c6f409490e963dc9442bf51307949f0f369848e422f60f",
+      "htmlAnchor": "e-00bffd1d-378e-5013-925a-1ef8136c3543"
+    },
+    {
+      "assetId": "editorial:block:db94eb55-c284-5b82-8ba5-9e21a09bcdee",
+      "sourcePointer": "/entities/281",
+      "sourceValueSha256": "91a632d05ded1840a7cedb64667c850dfeb93fe50b6b662355968fb36429efc8",
+      "htmlAnchor": "e-db94eb55-c284-5b82-8ba5-9e21a09bcdee"
+    },
+    {
+      "assetId": "editorial:block:042a2cae-5c18-5a76-9961-9a0d53d8bc39",
+      "sourcePointer": "/entities/282",
+      "sourceValueSha256": "5a90387ab5f823b35f277855529dff66635c41a7006047410ef8c79962aa0527",
+      "htmlAnchor": "e-042a2cae-5c18-5a76-9961-9a0d53d8bc39"
+    }
+  ],
+  "sourceWorksheet": {
+    "title": "TA07 사례 판독 기록",
+    "tasks": [
+      "표에서 확인된 사실을 두 문장으로 적는다.",
+      "규칙과 어긋나는 지점 또는 판본 차이를 설명한다.",
+      "다음 확인의 주체·대상·행위와 필요한 증거를 적는다."
+    ],
+    "criteria": [
+      "사례 식별자를 유지한다.",
+      "기대값·관찰·계획을 나눈다.",
+      "없는 실행 결과를 쓰지 않는다."
+    ],
+    "learnerState": "NOT_OBSERVED",
+    "learnerAnswer": null,
+    "learnerCompletion": "NOT_OBSERVED",
+    "score": null
+  },
+  "sourceReviewState": "NOT_REVIEWED",
+  "packageBindingReviewState": "PROPOSED",
+  "reusedEditorialIds": [
+    "editorial:seven-track:ca8392fd-1d3a-59ad-932d-f20268e32ff1",
+    "editorial:seven-track:e3a14ab9-fa71-53a4-b825-0aede70f0810",
+    "editorial:seven-track:364d97fb-eef0-5710-bb03-3a93d6b6d22f",
+    "editorial:seven-track:3bad99d8-eb30-5896-bfb1-7929addb2ebb",
+    "editorial:seven-track:7ae2c1d3-fc87-54cf-867f-e3ac4f1b71e7",
+    "editorial:seven-track:88599fb7-bc47-5b64-8c5e-0e64bd5e6e83",
+    "editorial:seven-track:4b033f45-62f5-562f-9653-f3b95b075fc4",
+    "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+    "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+    "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+  ],
+  "newEditorialIds": [
+    "editorial:block:78101385-44c6-583a-9096-b34f794d1df3",
+    "editorial:block:6a271b19-49ea-5cf5-a48d-605059294734",
+    "editorial:block:87d7b5cc-355c-550a-a9fa-0f35ab1c3f97",
+    "editorial:block:03f235e2-2bff-57b1-8bff-d15764f45436",
+    "editorial:scenario-evidence:d965dd58-d38f-5016-ade2-b2be88759d04",
+    "editorial:scenario-evidence:c79dbf71-099f-540b-8e8e-05e062734279",
+    "editorial:scenario-evidence:56058b5a-6859-5a03-aa88-f5fc175e8004",
+    "editorial:scenario-evidence:7a00ed18-6d4d-5082-8631-f93d9cf86c48",
+    "editorial:explanation:6ceb8b6e-3115-5e0c-965f-edc43bdcd575",
+    "editorial:explanation:3525eee6-1ed7-5455-afd1-0960d8cdffa8",
+    "editorial:explanation:3a9c6632-fc84-5342-af36-032e2d134a0e",
+    "editorial:question:85ec480d-338c-5b00-a25f-df6d38b4c6b8",
+    "editorial:explanation:186a2493-70a1-5775-9563-abe314ddad18",
+    "editorial:flashcard:cbce3343-a735-5982-94c7-4100dcd42e25",
+    "editorial:flashcard:445956e8-158d-549f-9dd9-045b9c37db36",
+    "editorial:flashcard:a419328f-c0bf-53ba-b209-fc4f6bd3a700",
+    "editorial:flashcard:10acca21-827d-5e70-a284-746627e5ca21",
+    "editorial:practice:6acd1b90-413b-5d36-8cff-543df67d402e",
+    "editorial:reference:017016d8-a870-5af3-9d0d-bf46d987e9bb",
+    "editorial:reference:34f45eae-4366-5484-829d-f871c51fbd72"
+  ],
+  "counts": {
+    "newIndependentPackages": 1,
+    "reusedReadings": 1,
+    "newPrimaryReadings": 0,
+    "reusedObjectives": 3,
+    "newObjectives": 0,
+    "reusedQuestions": 3,
+    "newSupplementQuestions": 1,
+    "reusedExplanationTexts": 3,
+    "newExplanationTexts": 1,
+    "newFlashcards": 4,
+    "adaptedWorksheetExercises": 1,
+    "reusedConcepts": 3,
+    "newConceptDefinitions": 0,
+    "reusedEditorialIds": 10,
+    "newEditorialEntityIds": 20
+  },
+  "treatment": "NEW_EDITORIAL_PACKAGE_REUSING_EXISTING_CONTENT_NOT_DUPLICATE_AUTHORING",
+  "officialCriterionVersion": null,
+  "officialMappings": [],
+  "reviewer": null,
+  "decision": null,
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "rightsApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Pinned repository selection, not a fresh read of complete/current Library handbook.",
+    "Original TA07 NOT_RUN stays immutable; CAP historical execution is not TA07 or this model execution.",
+    "Schema wrappers and explanation IDs do not imply newly authored original explanation text.",
+    "TD07 remains context-only and is not repackaged, executed, or safety approved."
+  ],
+  "compatibilityInputPins": [
+    {
+      "path": "AGENTS.md",
+      "blobSha": "bdb0f88874eb2630c223a03abdbb5df9c3072cfb",
+      "sha256": "edbf6544fb6a5d7b41f98a9e1612e6c14b65555e4893da6670c5e15e93df579f"
+    },
+    {
+      "path": "SEVEN_CREDENTIAL_ONTOLOGY.md",
+      "blobSha": "829c4bdbc0468e11c099e0c40c0a56a9bc96f70a",
+      "sha256": "23f4ed0b095af1d757cc32898a9c016c09a8100b57094a820ffd715f0a3ca217"
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.json",
+      "blobSha": "ae79a0d81a9e9d211fd17904e748575fc34726f1",
+      "sha256": "155f865652e8c8495512a06471385774036e5aff08b546b3400ca4bab0b584d6"
+    },
+    {
+      "path": "content/SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V5.md",
+      "blobSha": "d656db1384fdd744f4ff5743559b8761cfe70757",
+      "sha256": "ef9dd91a673a37c00c8286f95bcd3eb8034c71b4b97be76b5e715327671a9774"
+    },
+    {
+      "path": "content/bridges/handbook-v47/bridge.json",
+      "blobSha": "716e42b8b2ecb8a9cddbf87220571c2bb2e89f9b",
+      "sha256": "3161def1c44a7c2c55a8f08855f670755b1a8211c5a130e829a3a5b95a5e6f59"
+    },
+    {
+      "path": "content/bridges/handbook-v47/courses/sw-weakness.ko.md",
+      "blobSha": "657c741fc2d670e8387cb5b5f43c20e246e3f5ef",
+      "sha256": "db4e6d227bafe22861c5d3af7cd5c0ed1b491d6cbd1a47870dd9cff3952ebdd2"
+    },
+    {
+      "path": "content/bridges/handbook-v47/source-values.json",
+      "blobSha": "150daa51683c74c2769bedc476815a78222b9ec8",
+      "sha256": "76fd8c5144e2307da315c0de510c1af2b10140d95425aa108a20f5e57fa7b421"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/answers.ko.md",
+      "blobSha": "7ff04b811fbaa409856dfb5d3a77bc0f90779556",
+      "sha256": "820b11f3c10876c7960a12993814589daf0e91a8c62aa33882edc3cd2412a922"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+      "blobSha": "bca3ab89c04f5b6de920cb43deff5b2163fd48b2",
+      "sha256": "c35693e31062e47dfdd2004d73e11d0759009c9417fadbe353a1411187ad8b34"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/lesson.ko.md",
+      "blobSha": "c353c9f8a1d91883620ecb62c308a5435231751a",
+      "sha256": "cd97c793c74040b349a08a0448cd21c03359042e5dba76892c07327710bfca7a"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/package.schema.json",
+      "blobSha": "f68aa0e1e638cf3411630192d24396f72cd79f2f",
+      "sha256": "78936e5c3ad26f75a60c5b5cb8631cdfbc1ecfc53eb0a6ef253becc82a19ebaa"
+    },
+    {
+      "path": "content/drafts/cppg/purpose-retention/practice.ko.json",
+      "blobSha": "ffd5f4ff36b07768441ed0a14ca4d0f76d5ffeff",
+      "sha256": "8df3b1e04857fed3d20d84e83542ee1753962204d5a67a5294d8821b295a6a1e"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/answers.ko.md",
+      "blobSha": "f8881549c9491ee94bfec57c1f18ed46046db976",
+      "sha256": "b9a7afe3bbc753aa03e796012b505f2b7237c429ca0adf51327a4360c5741b23"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/concept-connections.json",
+      "blobSha": "0a08b3edc8f620e2de34fbd9e33ad7bbc9794661",
+      "sha256": "6b26c7c7da928a0f9a9a4facc787769fe5faf2dd26c0e5cb29ca315e66227401"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/execution.receipt.json",
+      "blobSha": "b28f5421825f5452c814afbb8c5ba0608cb6232b",
+      "sha256": "08a5fca54f4e7e3ce58ab9793d6cf45595546db8e6c33252eb119f23054387bf"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/lab-cases.json",
+      "blobSha": "ecbcfcdb4fc9956d5c840cfa2ac684f5538284c6",
+      "sha256": "c6689cb18140171cbb681bf2ac2e452233a93de387af0f4182971a3b2ecaca99"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/lab.sql",
+      "blobSha": "a816dea78c6109540ff378c59f8e2df83c9a5fc3",
+      "sha256": "6824dc27038575ac66d01dd68d4790b27d9e44c340b7fb473ed91c449cf81f69"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+      "blobSha": "c7c98e60859e4302d144e8001b2db5e87f27a3af",
+      "sha256": "e7aeb69ea0b8ddb01b16e89a13ceefb23e2faf9dfdb4a1237abf915629557177"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/lesson.ko.md",
+      "blobSha": "0cb04c0bf7926d036397215e53619dc9bb5c09c1",
+      "sha256": "1906bf7881ad180901ff4bec4adcb81fdc492e204468b0988c00164d9ff7b38b"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/package.schema.json",
+      "blobSha": "1ae46de9035a1381798813ddadd0e65b7fd16b4b",
+      "sha256": "9480f8fdfef8c8f189eb3e8201ccc4736511aab185989e58ec53a02b91680985"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/practice.ko.json",
+      "blobSha": "2b2ab28b567b123e53d1ae980a39765fdafd21d2",
+      "sha256": "80b30caa0581b099ef1264cf147e72c431ed4205358c5ca5da4c9582d3e22e14"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/source-context.snapshot.json",
+      "blobSha": "85671f8217b812b8a1ce4f29331fd1e7a7ab48e3",
+      "sha256": "58dd4949c5f1a84166935c5f26585c3245ee82dc151a968b06f24915c073959b"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/source-review.json",
+      "blobSha": "7aa380ad97d702b02de1e836b7765284cd1ff61a",
+      "sha256": "5f31892817a986677eb637341f5fe3a505e0b463108f1f5347c7d178f4ca7e40"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/verify_lab.py",
+      "blobSha": "b1b016ec35d035afaa23a9b29565e7a461ec9cf7",
+      "sha256": "a0cc43e3ae6e688b452b37d4e626ca084b0beeb4e4456f6113efa3e74cf1a662"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/answers.ko.md",
+      "blobSha": "703b747981de6958fe5b4dd13f6e20a661e2ffef",
+      "sha256": "0b79496c594819cc30d9dddb0fa4987231591de1ad5f2e69e0a4c3b074d92e66"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+      "blobSha": "9bea03a7610bfdeae81ef8e7daa9a1e9c67888c7",
+      "sha256": "741bb0268f9832f8d87cce625bfb8978e7cb58199563ae20153bf4e2b1d37c72"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/lesson.ko.md",
+      "blobSha": "a1dc703e146eefd4c85f95750303744cecc59d23",
+      "sha256": "3445a1e971e7c978545eb3c944bfae07da755f8aefdc14881d795ba8f570f743"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/package.schema.json",
+      "blobSha": "44ed14e4f9a1d08a652d16b3d7db734c04536d40",
+      "sha256": "c479240fea5b51507d95305d3c8f5359b755a3b87df4af7401678acf499f4772"
+    },
+    {
+      "path": "content/drafts/info-sec-engineer/log-evidence/practice.ko.json",
+      "blobSha": "9d2df4f7f151d8d6eaffdc384d603858f1e481a2",
+      "sha256": "3d78ae81a9809d0a1b6c0db193a584773d2881bc2b4d4e6d1f265129c26dcee7"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/answers.ko.md",
+      "blobSha": "726c172b822416d768a653d2c973c28cec4a24b1",
+      "sha256": "234e6fe1776116b06b70fd0eda076c425848c300fb98aefb33461b43337183d7"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+      "blobSha": "681329256eb7e141fe3dde058b44948910004366",
+      "sha256": "11519b74a89c34701559ea1222a66fa79b1a362bc407c97eccfeda8cf557235e"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/lesson.ko.md",
+      "blobSha": "9b9d3519c109609f11bb4a38322c5522f4208166",
+      "sha256": "5312966143a7e96ee320f54a2ddb61183f838f139f4cd33d1b22d76928982042"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/package.schema.json",
+      "blobSha": "492de34510da377c740bf854a5d366cce8f13a5e",
+      "sha256": "f623821942ad3c936ec3ad00efe1e89bfa1cb60ded0fe7acfe2d25622d094a82"
+    },
+    {
+      "path": "content/drafts/info-sec-industrial-engineer/file-access/practice.ko.json",
+      "blobSha": "3d466e09724c1e47e3f7bbc40e39324e23e5d470",
+      "sha256": "9b8f861b49f42a1bfbc7ae6fc3cb7e22d624019d039119b51b900fba01c20da0"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/answers.ko.md",
+      "blobSha": "960f3f571ca690ec94de1fd28dd25fb6961a371d",
+      "sha256": "34a5b2ca8f58c730ee8713b28b52f88541b2cce165712fb81f6802953ce1285c"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+      "blobSha": "b529de059d464ee214a3e8969fd966d36f441b8a",
+      "sha256": "ed3a30fabe309abf31dce208379254293dd0837bc069d0ba5bf0a26744b1ff1f"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/lesson.ko.md",
+      "blobSha": "4d4e615bdd60cb46e6f49bbdef81ff46e0d04e7f",
+      "sha256": "24ed5af41e73660d68dbbede4b2f930a3926f4173afe70565c024871591446af"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/package.schema.json",
+      "blobSha": "2bc7d5ae9410189804f36bc69a59bbdbf33fda8f",
+      "sha256": "b0dfbff2f62a304f629ba82eb63215ae005c34d7c5265dea84a6e5a1b89d1ff0"
+    },
+    {
+      "path": "content/drafts/isms-p-auditor/control-evidence/practice.ko.json",
+      "blobSha": "9189af9589bc8f67fff746d64d9390db8d5d8768",
+      "sha256": "a00e7f4fc1d54a4877e4d07087a7857da043bb1b1faf39d12e53f279e1ff4aae"
+    },
+    {
+      "path": "content/validation/evidence/full-schema/dependency-wheels.json",
+      "blobSha": "54366c97247e98350bf8e9c2acc22ef3118e11e6",
+      "sha256": "73a4cdf2d192b5a28715ae997e7a822e19d52027b0bdd4013d2c02096084a4d0"
+    },
+    {
+      "path": "content/validation/schema-engine-linux-cp312.lock",
+      "blobSha": "42ebfa18705f14d60db9b45f10bcfefb39b11305",
+      "sha256": "fa2f97f114c4a7d3d6d0bfb5a92813d404268d0c5d04538917155299a9318c59"
+    },
+    {
+      "path": "scripts/five_package_extension.py",
+      "blobSha": "024f2e3376fd782f5df2c8eccbf4a3e9400366cf",
+      "sha256": "7a96c512cab3c8362bdfc43d2d6a1c125069162e94abaa3524d7e13a75017305"
+    },
+    {
+      "path": "scripts/five_package_schema_followup.py",
+      "blobSha": "6b11156c3163d5bc56670e5f62e2195b6630fa46",
+      "sha256": "4b150cee0f4b116b636699a003d50aea78be0f68959ff4ecdbe50ede9bdd543a"
+    },
+    {
+      "path": "scripts/four_package_schema_review.py",
+      "blobSha": "229f3774cf1d62282f0c37898b8a8c363da94795",
+      "sha256": "8ce11c640be22db8f062d03cc7f0c02460bb39cb35dbd4ef3c56ede2e325eb9a"
+    }
+  ]
+}
