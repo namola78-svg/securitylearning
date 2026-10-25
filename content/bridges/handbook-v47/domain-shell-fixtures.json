@@ -1,0 +1,10 @@
+{
+  "format": "SecurityLearning.DomainShellExitFixtures",
+  "scope": "TWO_EXIT_ONLY_COMMANDS_NO_FILES_OR_NETWORK",
+  "cases": [
+    {"code":"L1","left":2,"right":0,"expectedDefault":0,"expectedPipefail":2},
+    {"code":"L2","left":0,"right":0,"expectedDefault":0,"expectedPipefail":0},
+    {"code":"L3","left":0,"right":3,"expectedDefault":3,"expectedPipefail":3},
+    {"code":"L4","left":2,"right":3,"expectedDefault":3,"expectedPipefail":3}
+  ]
+}

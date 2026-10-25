@@ -1,0 +1,118 @@
+{
+  "status": "PASSED",
+  "scope": "EIGHT_EXIT_ONLY_BASH_PIPELINES_NO_FILE_INPUT_OUTPUT_OR_NETWORK",
+  "bashVersion": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+  "bashExecutable": "/usr/bin/bash",
+  "pythonVersion": "3.12.14",
+  "learningPipelinesExecuted": 8,
+  "versionInspectionCommandsExecuted": 1,
+  "records": [
+    {
+      "caseCode": "L1",
+      "policy": "DEFAULT",
+      "script": "set +e; set +o pipefail; (exit 2) | (exit 0)",
+      "leftExit": 2,
+      "rightExit": 0,
+      "returncode": 0,
+      "expectedReturncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "caseCode": "L1",
+      "policy": "PIPEFAIL",
+      "script": "set +e; set -o pipefail; (exit 2) | (exit 0)",
+      "leftExit": 2,
+      "rightExit": 0,
+      "returncode": 2,
+      "expectedReturncode": 2,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "caseCode": "L2",
+      "policy": "DEFAULT",
+      "script": "set +e; set +o pipefail; (exit 0) | (exit 0)",
+      "leftExit": 0,
+      "rightExit": 0,
+      "returncode": 0,
+      "expectedReturncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "caseCode": "L2",
+      "policy": "PIPEFAIL",
+      "script": "set +e; set -o pipefail; (exit 0) | (exit 0)",
+      "leftExit": 0,
+      "rightExit": 0,
+      "returncode": 0,
+      "expectedReturncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "caseCode": "L3",
+      "policy": "DEFAULT",
+      "script": "set +e; set +o pipefail; (exit 0) | (exit 3)",
+      "leftExit": 0,
+      "rightExit": 3,
+      "returncode": 3,
+      "expectedReturncode": 3,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "caseCode": "L3",
+      "policy": "PIPEFAIL",
+      "script": "set +e; set -o pipefail; (exit 0) | (exit 3)",
+      "leftExit": 0,
+      "rightExit": 3,
+      "returncode": 3,
+      "expectedReturncode": 3,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "caseCode": "L4",
+      "policy": "DEFAULT",
+      "script": "set +e; set +o pipefail; (exit 2) | (exit 3)",
+      "leftExit": 2,
+      "rightExit": 3,
+      "returncode": 3,
+      "expectedReturncode": 3,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "caseCode": "L4",
+      "policy": "PIPEFAIL",
+      "script": "set +e; set -o pipefail; (exit 2) | (exit 3)",
+      "leftExit": 2,
+      "rightExit": 3,
+      "returncode": 3,
+      "expectedReturncode": 3,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "fileIOExampleExecuted": false,
+  "networkExecuted": false,
+  "databaseExecuted": false,
+  "actualDataCollectionExecuted": false,
+  "performanceMeasured": false,
+  "otherShellsExecuted": false,
+  "previousExamplesRerun": false,
+  "fileHashes": {
+    "domain-shell-fixtures.json": "37ebd5be00b8f1027e59d5b1a4ec012f918c9c0e643cf48f6a458e1fb5c0106b",
+    "verify_domain_shell.py": "0ad71364367c5019f62c2769dcad234d0ac568ebff869bcd64313a0b30d8d06c"
+  }
+}

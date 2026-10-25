@@ -13,6 +13,8 @@ on:
       - 'scripts/editorial_validation.py'
       - 'scripts/editorial_input_stability.py'
       - 'scripts/integration_contract_validation.py'
+      - 'scripts/handbook_programme_bridge.py'
+      - 'tests/test_handbook_programme_bridge_integrity.py'
       - 'tests/test_content_integrity.py'
       - 'tests/test_candidate_index_integrity.py'
       - 'tests/test_editorial_definition_integrity.py'
@@ -37,6 +39,27 @@ permissions:
   contents: read
 
 jobs:
+  handbook-bridge:
+    name: Handbook programme links and preserved question variants
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Reused content and scope mutation regressions
+        run: python3 -m unittest discover -s tests -p 'test_handbook_programme_bridge_integrity.py' -v
+      - name: Check exact source values and programme links
+        run: python3 scripts/handbook_programme_bridge.py > handbook-bridge-result.json
+      - name: Preserve bridge result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: handbook-bridge-${{ github.event.pull_request.head.sha }}
+          path: handbook-bridge-result.json
+          if-no-files-found: warn
+
   editorial:
     name: Editorial integrity and mutation regressions
     runs-on: ubuntu-latest
