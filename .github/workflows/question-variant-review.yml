@@ -1,0 +1,39 @@
+name: Question variant editorial review
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'scripts/question_variant_review.py'
+      - 'scripts/handbook_programme_bridge.py'
+      - 'tests/test_question_variant_review.py'
+      - '.github/workflows/question-variant-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  question-variant-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # existing repository pin
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # existing repository pin
+        with:
+          python-version: '3.12'
+      - name: Read actual checkout without refreshing inputs
+        run: python scripts/question_variant_review.py > question-variant-result.json
+      - name: Editorial mutation and boundary regressions
+        if: success() || failure()
+        run: python -m unittest discover -s tests -p 'test_question_variant_review.py' -v
+      - name: Preserve drift result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # existing repository pin
+        with:
+          name: question-variant-${{ github.event.pull_request.head.sha }}
+          path: question-variant-result.json
+          if-no-files-found: warn

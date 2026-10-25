@@ -1,0 +1,38 @@
+{
+  "format": "securitylearning.question-variant-review-integration-inputs",
+  "basePr": 118,
+  "baseHead": "6d436e3ad66e4688994bd555a11539530c5c7296",
+  "latestObservedSiblingPr": 122,
+  "latestObservedSiblingHead": "f597607cddb3abc1a26780e09ae7664efb99e9d6",
+  "baselineInputPinsUnchangedOnSibling": 29,
+  "parentBlobCount": 978,
+  "originalReviewFilesUnchanged": [
+    "analysis.json",
+    "evidence.json",
+    "baseline.json",
+    "provenance.json",
+    "review-sheet.json",
+    "sources/handbook-v47-extract.json"
+  ],
+  "adaptations": [
+    {
+      "originalStandalonePath": "scripts/check_regression.py",
+      "standaloneSha256": "2530247f800319479097c05d9e3bf0693908da03857dce7c4210db2deb3c73e5",
+      "repositoryPath": "scripts/question_variant_review.py",
+      "integratedSha256": "0dda0eb40c32d48efa99a43da42dc9abe3c1bf24c861a1cf2fb97f31ca228a92"
+    },
+    {
+      "originalStandalonePath": "tests/test_regression.py",
+      "standaloneSha256": "1439585b4eed49907a0bb5e977c07281bfe8b2db39edf91d890b4f1ff6e6bf42",
+      "repositoryPath": "tests/test_question_variant_review.py",
+      "integratedSha256": "9b9096cb21124cd51b66be3b2458b979243c2410f92c576f52f6dc583dee3523"
+    }
+  ],
+  "changes": [
+    "Default checker repository is actual checkout root; review metadata is a separate content/reviews directory.",
+    "Tests copy the 29 actual checked inputs into temporary fixtures instead of bundling duplicate manuscripts.",
+    "Reject unverified reviewer/decision mutations and incomplete review sheets; inherited23 plus new2 regressions."
+  ],
+  "baselineRefreshAllowed": false,
+  "approvalsWritten": 0
+}
