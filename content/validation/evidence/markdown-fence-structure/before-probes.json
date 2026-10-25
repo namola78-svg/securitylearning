@@ -1,0 +1,671 @@
+[
+  {
+    "case": "unclosed_backticks",
+    "expected": "FAIL",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 619,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "definitionCoverageModules": 17,
+        "lessonDefinitionRequirements": 603,
+        "linkedSharedDefinitions": 1,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "6b339bb64eb61b34161ee1594a0cf5d0e0cb96e49e07528356f96a5a8fc5923d",
+        "afterContentFingerprintSha256": "6b339bb64eb61b34161ee1594a0cf5d0e0cb96e49e07528356f96a5a8fc5923d",
+        "beforeValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "afterValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "unclosed_tildes",
+    "expected": "FAIL",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 619,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "definitionCoverageModules": 17,
+        "lessonDefinitionRequirements": 603,
+        "linkedSharedDefinitions": 1,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "f099750262b53bf0efb6b4e2bff2a0a15ae5865d9a57cf92e73f670954ec19a6",
+        "afterContentFingerprintSha256": "f099750262b53bf0efb6b4e2bff2a0a15ae5865d9a57cf92e73f670954ec19a6",
+        "beforeValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "afterValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "indented_backticks",
+    "expected": "FAIL",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 619,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "definitionCoverageModules": 17,
+        "lessonDefinitionRequirements": 603,
+        "linkedSharedDefinitions": 1,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "28dd0a884960e1e0742fa180b2088f239ac0137cb4d3d6da8136c6e32f2a7e37",
+        "afterContentFingerprintSha256": "28dd0a884960e1e0742fa180b2088f239ac0137cb4d3d6da8136c6e32f2a7e37",
+        "beforeValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "afterValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "indented_tildes",
+    "expected": "FAIL",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 619,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "definitionCoverageModules": 17,
+        "lessonDefinitionRequirements": 603,
+        "linkedSharedDefinitions": 1,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "0d2c84e98cbaf2b7e3b92923f7400dfd7c2723003e33bdbeec74f19643a163f6",
+        "afterContentFingerprintSha256": "0d2c84e98cbaf2b7e3b92923f7400dfd7c2723003e33bdbeec74f19643a163f6",
+        "beforeValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "afterValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "mismatched_closer",
+    "expected": "FAIL",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 619,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "definitionCoverageModules": 17,
+        "lessonDefinitionRequirements": 603,
+        "linkedSharedDefinitions": 1,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "70105901e5b304026ac4433c6c143ac0fdfff360aed48f2c081bb0fdc60f5a22",
+        "afterContentFingerprintSha256": "70105901e5b304026ac4433c6c143ac0fdfff360aed48f2c081bb0fdc60f5a22",
+        "beforeValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "afterValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "text_after_closer",
+    "expected": "FAIL",
+    "status": "PASS",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "PASS",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 619,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "definitionCoverageModules": 17,
+        "lessonDefinitionRequirements": 603,
+        "linkedSharedDefinitions": 1,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "PASS",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "PASS",
+        "reviewEntries": 9,
+        "humanDecisionsRecorded": 0
+      },
+      "securityReview": {
+        "required": true,
+        "status": "PASS",
+        "selectedSourceRecords": 107,
+        "practiceEvidenceBindings": 4,
+        "uniqueHistoricalFunctionCalls": 38,
+        "humanDecisionsRecorded": 0,
+        "newRuntimeExecutions": 0
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 210,
+        "beforeContentFingerprintSha256": "f80682c58f200888bd30ad235b9150c950c791ad498f144cb4fae0272df96325",
+        "afterContentFingerprintSha256": "f80682c58f200888bd30ad235b9150c950c791ad498f144cb4fae0272df96325",
+        "beforeValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "afterValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "literal_boundary_in_answer",
+    "expected": "PASS",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "FAIL",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 619,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "definitionCoverageModules": 17,
+        "lessonDefinitionRequirements": 603,
+        "linkedSharedDefinitions": 1,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9,
+        "errorCount": 2,
+        "errorCodes": [
+          "ANSWER_TEXT_MISMATCH"
+        ]
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "FAIL",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        },
+        "errorCount": 2,
+        "errorCodes": [
+          "ANSWER_TEXT_MISMATCH"
+        ]
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorType": "ValueError"
+      },
+      "securityReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorCount": 1,
+        "errorType": "ValueError"
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 205,
+        "beforeContentFingerprintSha256": "a64827fcfa02867485683175e63f89d43f28129832ee2fb49cf4c68b60440408",
+        "afterContentFingerprintSha256": "a64827fcfa02867485683175e63f89d43f28129832ee2fb49cf4c68b60440408",
+        "beforeValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "afterValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "literal_duplicate_anchor",
+    "expected": "PASS",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "FAIL",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 619,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "definitionCoverageModules": 17,
+        "lessonDefinitionRequirements": 603,
+        "linkedSharedDefinitions": 1,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9,
+        "errorCount": 1,
+        "errorCodes": [
+          "DUPLICATE_ANCHOR"
+        ]
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "FAIL",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        },
+        "errorCount": 1,
+        "errorCodes": [
+          "DUPLICATE_ANCHOR"
+        ]
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorType": "ValueError"
+      },
+      "securityReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorCount": 1,
+        "errorType": "ValueError"
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 205,
+        "beforeContentFingerprintSha256": "8d64ee9ab393945d35c602a21c13517b2acadda51b371ad0434d1409c591ffcf",
+        "afterContentFingerprintSha256": "8d64ee9ab393945d35c602a21c13517b2acadda51b371ad0434d1409c591ffcf",
+        "beforeValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "afterValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  },
+  {
+    "case": "literal_missing_link",
+    "expected": "PASS",
+    "status": "FAIL",
+    "gates": {
+      "editorial": {
+        "required": true,
+        "status": "FAIL",
+        "modules": 17,
+        "moduleAssets": 844,
+        "moduleEditorialDefinitions": 619,
+        "technicalSources": 93,
+        "technicalSourcesWithLocalSnapshot": 86,
+        "technicalSourceCaptureHolds": 7,
+        "technicalSourceCoverageModules": 17,
+        "technicalSourceRequirementPairs": 69,
+        "definitionCoverageModules": 17,
+        "lessonDefinitionRequirements": 603,
+        "linkedSharedDefinitions": 1,
+        "sharedCases": 1,
+        "sharedAssets": 11,
+        "guides": 2,
+        "guideSourceRecords": 202,
+        "objectiveReviewHolds": 9,
+        "errorCount": 1,
+        "errorCodes": [
+          "LOCAL_REFERENCE_INVALID"
+        ]
+      },
+      "fullSchema": {
+        "required": true,
+        "status": "FAIL",
+        "fullSchemaEngine": "PASS",
+        "documents": 71,
+        "dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.25.1",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing_extensions": "4.16.0"
+        },
+        "errorCount": 1,
+        "errorCodes": [
+          "LOCAL_REFERENCE_INVALID"
+        ]
+      },
+      "objectiveReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorType": "ValueError"
+      },
+      "securityReview": {
+        "required": true,
+        "status": "FAIL",
+        "errorCount": 1,
+        "errorType": "ValueError"
+      },
+      "inputStability": {
+        "required": true,
+        "status": "PASS",
+        "errorCodes": [],
+        "contentFiles": 235,
+        "validatorFiles": 14,
+        "observedFiles": 205,
+        "beforeContentFingerprintSha256": "b07e8371380b65308b5f77f364eece0b5cab7f69a9b4bf9a4c70a788c50f8517",
+        "afterContentFingerprintSha256": "b07e8371380b65308b5f77f364eece0b5cab7f69a9b4bf9a4c70a788c50f8517",
+        "beforeValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "afterValidatorFingerprintSha256": "bbb8f2523fe1b2c83a39e7a46503803be3bbf4bf0536573cb8af68efb1eb302e",
+        "changedInputs": [],
+        "changedValidators": [],
+        "uncoveredInputs": [],
+        "observedHashMismatches": [],
+        "limits": "BEFORE_AFTER_AND_OBSERVED_HASH_CHECK_NOT_ATOMIC_SNAPSHOT_OR_INDEPENDENT_SIGNATURE"
+      }
+    }
+  }
+]

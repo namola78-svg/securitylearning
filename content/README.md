@@ -185,3 +185,6 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 
 
 [본문 정의·자산 대상 통합 검토](validation/PR99_PR100_INTEGRATION_20261025.md). #98의 기존 출처 재사용 핀은 별도 고정 검토로 보존하며 자동 갱신하지 않는다.
+
+
+[코드 예시와 문서 구조 구분](validation/MARKDOWN_FENCE_STRUCTURE_20261025.md) — 실제 앵커·답안 경계와 fenced code 예시를 구분한다. 원고·권리·기존 HOLD를 유지한다.

@@ -669,7 +669,7 @@ class Checker:
             self.require(q["scoring"][key] == expected, "SCORING_TOTAL_MISMATCH", practice_path, key)
         for md in base.glob("*.md"):
             text = self.read(md)
-            explicit = re.findall(r"\b(?:id|name)=[\"']([^\"']+)[\"']", text)
+            explicit = re.findall(r"\b(?:id|name)=[\"']([^\"']+)[\"']", mask_fenced_code(text))
             self.require(len(explicit) == len(set(explicit)), "DUPLICATE_ANCHOR", md)
             for ref in markdown_links(text):
                 if not urlsplit(ref).scheme and not ref.startswith("//"):
@@ -815,9 +815,38 @@ def normalize(text):
     return re.sub(r"\s+", "", re.sub(r"[*_`]", "", text))
 
 
+def mask_fenced_code(text):
+    """Mask root-level fenced blocks, preserving character offsets and newlines.
+
+    This is a structural helper, not a full Markdown/container/HTML parser.
+    Code remains available in the original text for answer-content checks.
+    """
+    result = []
+    marker = None
+    width = 0
+    for match in re.finditer(r"[^\r\n]*(?:\r\n|\r|\n|$)", text):
+        line = match.group()
+        if not line:
+            continue
+        body = line.rstrip("\r\n")
+        if marker is not None:
+            closing = re.fullmatch(r" {0,3}" + re.escape(marker) + "{" + str(width) + r",}[ \t]*", body)
+            result.append(re.sub(r"[^\r\n]", " ", line))
+            if closing:
+                marker = None
+            continue
+        opening = re.fullmatch(r" {0,3}(`{3,}|~{3,})(.*)", body)
+        if opening and not (opening[1][0] == "`" and "`" in opening[2]):
+            marker, width = opening[1][0], len(opening[1])
+            result.append(re.sub(r"[^\r\n]", " ", line))
+        else:
+            result.append(line)
+    return "".join(result)
+
+
 def anchors(text):
     # Code examples cannot provide fake anchors for a document reference.
-    text = re.sub(r"(?ms)^(`{3,}|~{3,}).*?^\1[^\n]*$", "", text)
+    text = mask_fenced_code(text)
     result = re.findall(r"\b(?:id|name)=[\"']([^\"']+)[\"']", text)
     counts = Counter()
     for heading in re.findall(r"(?m)^#{1,6}\s+(.+?)\s*#*\s*$", text):
@@ -828,15 +857,17 @@ def anchors(text):
 
 
 def anchor_section(text, anchor):
-    match = re.search(r"<(?:a|span)\b[^>]*(?:id|name)=[\"']" + re.escape(anchor) + r"[\"'][^>]*>", text)
+    structure = mask_fenced_code(text)
+    match = re.search(r"<(?:a|span)\b[^>]*(?:id|name)=[\"']" + re.escape(anchor) + r"[\"'][^>]*>", structure)
     if not match:
         return ""
-    tail = text[match.end():]
-    return re.split(r"<(?:a|span)\b[^>]*(?:id|name)=[\"']", tail, maxsplit=1)[0]
+    following = re.search(r"<(?:a|span)\b[^>]*(?:id|name)=[\"']", structure[match.end():])
+    end = match.end() + following.start() if following else len(text)
+    return text[match.end():end]
 
 
 def markdown_links(text):
-    text = re.sub(r"(?ms)^(`{3,}|~{3,}).*?^\1[^\n]*$", "", text)
+    text = mask_fenced_code(text)
     return re.findall(r"!?\[[^\]]*\]\(([^\s)]+)\)", text)
 
 

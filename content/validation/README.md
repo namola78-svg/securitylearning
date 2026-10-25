@@ -89,3 +89,6 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 
 [본문 선언·정의 누락 검사](LESSON_DEFINITION_COVERAGE_20261025.md) — 캡처된 본문 정의와 실제 소유 정의를 대조한다. C03 공유 실습의 별도 소유·점수와 기존 HOLD를 유지한다.
+
+
+[코드 예시와 문서 구조 구분](MARKDOWN_FENCE_STRUCTURE_20261025.md) — 실제 앵커·답안 경계와 fenced code 예시를 구분한다. 원고·권리·기존 HOLD를 유지한다.
