@@ -1,0 +1,48 @@
+{
+  "environment": {
+    "linux": "6.18.55",
+    "python": "3.12.14",
+    "identity": {
+      "uid": [
+        0,
+        0,
+        0
+      ],
+      "gid": [
+        0,
+        0,
+        0
+      ],
+      "groups": [],
+      "fsuid": 0,
+      "fsgid": 0,
+      "capabilities": {
+        "effective": 0,
+        "permitted": 0,
+        "inheritable": 0
+      },
+      "noNewPrivileges": 1
+    },
+    "uidMap": "         0          0          1\n",
+    "gidMap": "         0          0          1\n"
+  },
+  "observedEarlierPreflight": {
+    "ownedTemporaryChownTo1110Gid2300": {
+      "status": "NOT_RUN",
+      "errno": "EINVAL"
+    },
+    "forkedTemporaryChrootAndDrop": {
+      "status": "NOT_RUN",
+      "reason": "PermissionError",
+      "errno": 1,
+      "detail": "[Errno 1] Operation not permitted: '/tmp/sl-permission-preflight-lxmsc38p'"
+    },
+    "unshareUserNamespace": {
+      "command": "unshare --user --map-root-user --mount-proc true",
+      "exit": 1,
+      "stderr": "unshare: write failed /proc/self/uid_map: Operation not permitted\n"
+    }
+  },
+  "scope": "PREFLIGHT_ONLY_NOT_T1_T6",
+  "publicationDecision": "HOLD"
+}

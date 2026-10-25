@@ -1,0 +1,1762 @@
+{
+  "format": "securitylearning.file-access-os-regression.v1",
+  "pinnedHead": "6f63abd7a9d3eb783f3e75e023a3b7549752b785",
+  "packageBlob": "681329256eb7e141fe3dde058b44948910004366",
+  "packageSha256": "11519b74a89c34701559ea1222a66fa79b1a362bc407c97eccfeda8cf557235e",
+  "scriptSha256": "7828f0d8234b0d2ab68d828f9801bcb4f319f85c91fa5ed80b1a1985ae98c864",
+  "arithmetic": {
+    "status": "PASS",
+    "decisions": 12,
+    "fixtures": [
+      {
+        "code": "T1",
+        "fileClass": "group",
+        "pathSearchInModel": true,
+        "read": true,
+        "write": false
+      },
+      {
+        "code": "T2",
+        "fileClass": "group",
+        "pathSearchInModel": false,
+        "read": false,
+        "write": false
+      },
+      {
+        "code": "T3",
+        "fileClass": "group",
+        "pathSearchInModel": true,
+        "read": true,
+        "write": true
+      },
+      {
+        "code": "T4",
+        "fileClass": "group",
+        "pathSearchInModel": true,
+        "read": false,
+        "write": false
+      },
+      {
+        "code": "T5",
+        "fileClass": "owner",
+        "pathSearchInModel": true,
+        "read": false,
+        "write": false
+      },
+      {
+        "code": "T6",
+        "fileClass": "other",
+        "pathSearchInModel": true,
+        "read": true,
+        "write": false
+      }
+    ]
+  },
+  "operationalDecision": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "officialMappingApproval": "HOLD",
+  "publishable": false,
+  "exclusions": [
+    "ACL",
+    "special bits",
+    "privilege bypass",
+    "symlinks",
+    "extra security policy certification",
+    "races",
+    "create/delete/rename/execute/list",
+    "production safety",
+    "all filesystems"
+  ],
+  "environment": {
+    "system": "Linux",
+    "release": "6.18.55",
+    "python": "3.12.14",
+    "parentIdentity": {
+      "uid": [
+        0,
+        0,
+        0
+      ],
+      "gid": [
+        0,
+        0,
+        0
+      ],
+      "groups": [],
+      "fsuid": 0,
+      "fsgid": 0,
+      "capabilities": {
+        "effective": 0,
+        "permitted": 0,
+        "inheritable": 0
+      },
+      "noNewPrivileges": 1
+    },
+    "uidMap": [
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "gidMap": [
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "additionalSecurityPolicies": "NOT_CERTIFIED; denials other than EACCES => NOT_RUN; mismatch => FAIL"
+  },
+  "osFixtures": [
+    {
+      "code": "T1",
+      "status": "NOT_RUN",
+      "decisionsNotRun": 2,
+      "reason": "REQUIRED_UID_GID_UNMAPPED"
+    },
+    {
+      "code": "T2",
+      "status": "NOT_RUN",
+      "decisionsNotRun": 2,
+      "reason": "REQUIRED_UID_GID_UNMAPPED"
+    },
+    {
+      "code": "T3",
+      "status": "NOT_RUN",
+      "decisionsNotRun": 2,
+      "reason": "REQUIRED_UID_GID_UNMAPPED"
+    },
+    {
+      "code": "T4",
+      "status": "NOT_RUN",
+      "decisionsNotRun": 2,
+      "reason": "REQUIRED_UID_GID_UNMAPPED"
+    },
+    {
+      "code": "T5",
+      "status": "NOT_RUN",
+      "decisionsNotRun": 2,
+      "reason": "REQUIRED_UID_GID_UNMAPPED"
+    },
+    {
+      "code": "T6",
+      "status": "NOT_RUN",
+      "decisionsNotRun": 2,
+      "reason": "REQUIRED_UID_GID_UNMAPPED"
+    }
+  ],
+  "supplementalOwnerControls": {
+    "scope": "CURRENT_OWNER_REMAPPED_SUPPLEMENTAL_ONLY_NOT_T1_T6",
+    "cases": [
+      {
+        "ownerDigit": 0,
+        "directorySearchExpected": false,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0066",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0400",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": false,
+          "errno": "EACCES"
+        }
+      },
+      {
+        "ownerDigit": 0,
+        "directorySearchExpected": true,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0066",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0100",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": true,
+          "errno": null
+        }
+      },
+      {
+        "ownerDigit": 1,
+        "directorySearchExpected": false,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0166",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0400",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": false,
+          "errno": "EACCES"
+        }
+      },
+      {
+        "ownerDigit": 1,
+        "directorySearchExpected": true,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0166",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0100",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": true,
+          "errno": null
+        }
+      },
+      {
+        "ownerDigit": 2,
+        "directorySearchExpected": false,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0266",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0400",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": false,
+          "errno": "EACCES"
+        }
+      },
+      {
+        "ownerDigit": 2,
+        "directorySearchExpected": true,
+        "expectedRead": false,
+        "expectedWrite": true,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0266",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0100",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": true,
+          "errno": null
+        },
+        "directorySearch": {
+          "allowed": true,
+          "errno": null
+        }
+      },
+      {
+        "ownerDigit": 3,
+        "directorySearchExpected": false,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0366",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0400",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": false,
+          "errno": "EACCES"
+        }
+      },
+      {
+        "ownerDigit": 3,
+        "directorySearchExpected": true,
+        "expectedRead": false,
+        "expectedWrite": true,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0366",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0100",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": true,
+          "errno": null
+        },
+        "directorySearch": {
+          "allowed": true,
+          "errno": null
+        }
+      },
+      {
+        "ownerDigit": 4,
+        "directorySearchExpected": false,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0466",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0400",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": false,
+          "errno": "EACCES"
+        }
+      },
+      {
+        "ownerDigit": 4,
+        "directorySearchExpected": true,
+        "expectedRead": true,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0466",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0100",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": true,
+          "errno": null
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": true,
+          "errno": null
+        }
+      },
+      {
+        "ownerDigit": 5,
+        "directorySearchExpected": false,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0566",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0400",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": false,
+          "errno": "EACCES"
+        }
+      },
+      {
+        "ownerDigit": 5,
+        "directorySearchExpected": true,
+        "expectedRead": true,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0566",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0100",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": true,
+          "errno": null
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": true,
+          "errno": null
+        }
+      },
+      {
+        "ownerDigit": 6,
+        "directorySearchExpected": false,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0666",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0400",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": false,
+          "errno": "EACCES"
+        }
+      },
+      {
+        "ownerDigit": 6,
+        "directorySearchExpected": true,
+        "expectedRead": true,
+        "expectedWrite": true,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0666",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0100",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          },
+          "write": {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": true,
+          "errno": null
+        },
+        "write": {
+          "allowed": true,
+          "errno": null
+        },
+        "directorySearch": {
+          "allowed": true,
+          "errno": null
+        }
+      },
+      {
+        "ownerDigit": 7,
+        "directorySearchExpected": false,
+        "expectedRead": false,
+        "expectedWrite": false,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0766",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0400",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          },
+          "write": {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": false,
+            "actual": false,
+            "status": "PASS",
+            "errno": "EACCES"
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "write": {
+          "allowed": false,
+          "errno": "EACCES"
+        },
+        "directorySearch": {
+          "allowed": false,
+          "errno": "EACCES"
+        }
+      },
+      {
+        "ownerDigit": 7,
+        "directorySearchExpected": true,
+        "expectedRead": true,
+        "expectedWrite": true,
+        "metadata": [
+          {
+            "path": "/training-room/reports/summary.txt",
+            "owner": 0,
+            "group": 0,
+            "mode": "0766",
+            "type": "regular",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room/reports",
+            "owner": 0,
+            "group": 0,
+            "mode": "0100",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/training-room",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          },
+          {
+            "path": "/",
+            "owner": 0,
+            "group": 0,
+            "mode": "0700",
+            "type": "directory",
+            "xattrNames": [],
+            "device": 27
+          }
+        ],
+        "status": "PASS",
+        "decisionComparisons": {
+          "read": {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          },
+          "write": {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        },
+        "directoryComparisons": [
+          {
+            "expected": true,
+            "actual": true,
+            "status": "PASS",
+            "errno": null
+          }
+        ],
+        "identity": {
+          "uid": [
+            0,
+            0,
+            0
+          ],
+          "gid": [
+            0,
+            0,
+            0
+          ],
+          "groups": [],
+          "fsuid": 0,
+          "fsgid": 0,
+          "capabilities": {
+            "effective": 0,
+            "permitted": 0,
+            "inheritable": 0
+          },
+          "noNewPrivileges": 1
+        },
+        "read": {
+          "allowed": true,
+          "errno": null
+        },
+        "write": {
+          "allowed": true,
+          "errno": null
+        },
+        "directorySearch": {
+          "allowed": true,
+          "errno": null
+        }
+      }
+    ],
+    "status": "PASS",
+    "decisionsPassed": 32,
+    "decisionsFailed": 0,
+    "decisionsNotRun": 0
+  },
+  "exactDecisionsPassed": 0,
+  "exactDecisionsFailed": 0,
+  "exactDecisionsNotRun": 12,
+  "status": "PARTIAL"
+}
