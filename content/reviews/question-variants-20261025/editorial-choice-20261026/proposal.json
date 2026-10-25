@@ -1,0 +1,121 @@
+{
+  "format": "securitylearning.c03-q5-editorial-purpose-draft",
+  "revision": 1,
+  "dateKst": "2026-10-26",
+  "sourceHead": "8430fa28a6429d06868ff241c5af48668ee2c755",
+  "sourceEntityId": "editorial:question:65426e06-aae4-522a-9da4-28b9e50382e5",
+  "sourcePracticePath": "content/drafts/info-process-engineer/c03/practice.ko.json",
+  "sourcePracticePointer": "/questions/4",
+  "sourcePracticeSha256": "c1d1bdebcb1364ecde3da9e570f7d68bfb1faf666e791216d97b5656f3953816",
+  "handbookPointer": "/entities/57",
+  "userEditorialChoice": {
+    "question": "C03 Q5에서 학습자가 수행해야 할 행동을 무엇으로 둘까요?",
+    "answer": "보완할 대상을 찾아 설명하기",
+    "scope": "EDITORIAL_PURPOSE_ONLY",
+    "isExpertAdjudication": false
+  },
+  "source": {
+    "handbookText": {
+      "prompt": "명확한 W-R2와 다른 M-T2를 찾았다. 주된 보완 대상은?",
+      "answer": "모델의 행위자 조건과 이를 구현하는 항목이다.",
+      "explanation": "이 사례는 요구 자체의 모호성보다 요구-모델 불일치다."
+    },
+    "repositoryText": {
+      "prompt": "명확한 W-R2와 다른 M-T2를 찾았다. 보완 의견에는 무엇을 연결해야 하는가?",
+      "answer": "W-R2와 M-T2, 행위자 범위의 차이, 검토자로 제한하는 제안, 승인 API·역할별 확인 사례 등의 영향 후보를 연결한다.",
+      "explanation": "이 경우 주된 문제는 요구의 모호성보다 요구-모델 불일치다. 모델 보완 기록을 실제 구현 수정·실행 성공으로 바꾸어 보고하지 않는다."
+    },
+    "repositoryRubric": {
+      "maxPoints": 2,
+      "criteria": [
+        {
+          "id": "Q5-R1",
+          "points": 1,
+          "text": "요구/모델 ID와 차이·수정 방향"
+        },
+        {
+          "id": "Q5-R2",
+          "points": 1,
+          "text": "구체 개발/시험 영향 또는 실행 증거와의 구분"
+        }
+      ],
+      "equivalentWordingAccepted": true
+    },
+    "repositoryObjectiveIds": [
+      "LO1",
+      "LO3"
+    ]
+  },
+  "proposal": {
+    "editorialVariantKey": "C03-Q5-IDENTIFY-EXPLAIN-EDITORIAL-20261026",
+    "parentQuestionId": "Q5",
+    "kind": "UNAPPLIED_EDITORIAL_DRAFT",
+    "context": [
+      {
+        "id": "W-R2",
+        "text": "검토중 문서는 검토자만 승인하여 완료로 바꿀 수 있다."
+      },
+      {
+        "id": "M-T2",
+        "text": "검토중 문서에서 모든 사용자가 승인하여 완료 상태로 바꿀 수 있게 표현되어 있다."
+      }
+    ],
+    "prompt": "W-R2는 검토자만 승인을 허용하지만 M-T2는 모든 사용자의 승인을 허용한다. 주된 보완 대상은 무엇이며, 왜 그 대상을 보완해야 하는지 설명하라.",
+    "modelAnswer": "주된 보완 대상은 M-T2의 승인 행위자 조건이다. W-R2는 검토자만 승인을 허용하는데 M-T2는 모든 사용자를 허용하므로, 요구에 맞게 검토자 역할 조건으로 제한하도록 보완해야 한다.",
+    "rationale": "주어진 W-R2는 명확하지만 모델 M-T2가 행위자 범위를 다르게 표현하고 있다. 따라서 주된 보완 대상은 요구 문장 자체가 아니라 모델의 행위자 조건이다. 이 답은 모델 보완 대상과 이유의 설명이며 실제 구현 수정이나 실행 성공을 뜻하지 않는다.",
+    "rubricProposal": {
+      "maxPoints": 2,
+      "status": "PROPOSED_NOT_APPROVED",
+      "criteria": [
+        {
+          "editorialCriterionKey": "TARGET",
+          "points": 1,
+          "text": "보완 대상으로 M-T2의 승인 행위자 조건을 지목한다."
+        },
+        {
+          "editorialCriterionKey": "REASON",
+          "points": 1,
+          "text": "W-R2의 검토자 제한과 M-T2의 모든 사용자 허용 차이가 보완 이유임을 설명한다."
+        }
+      ],
+      "requiresApiOrTestImpactExamples": false,
+      "requiresExecutionEvidenceDisclaimerInAnswer": false,
+      "exactIdSpellingRequired": false,
+      "notes": [
+        "원래 총2점은 초안에서도 유지했지만 점수 배분의 타당성은 미승인이다.",
+        "ID 문자열 암기보다 대상과 차이의 명확한 지칭을 인정하는 편집 제안이다.",
+        "API·시험 예시 또는 미실행 경계 문구의 생략만으로 감점하지 않는 안이다. 실제 점수는 부여하지 않았다."
+      ]
+    },
+    "objectiveLinkProposal": {
+      "main": [
+        "LO1",
+        "LO2"
+      ],
+      "optionalExtension": [
+        "LO3"
+      ],
+      "state": "PROPOSED",
+      "applied": false
+    },
+    "optionalExtension": {
+      "editorialActivityKey": "C03-Q5-OPTIONAL-TRACE-WORKSHEET-20261026",
+      "prompt": "보완 대상과 이유를 설명한 뒤, 추가 연습으로 W-R2·M-T2, 수정 방향, 영향받을 승인 API나 역할별 확인 사례를 검토 기록에 연결해 보라.",
+      "requiredForMainQuestion": false,
+      "score": null,
+      "countAsNewQuestion": false,
+      "state": "UNAPPLIED_EDITORIAL_DRAFT"
+    }
+  },
+  "reviewer": null,
+  "decision": null,
+  "rubricApproved": false,
+  "semanticEquivalenceApproved": false,
+  "officialMappings": [],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "appliedToSource": false,
+  "countsUpdated": false,
+  "learnerEvidenceWrites": 0
+}
