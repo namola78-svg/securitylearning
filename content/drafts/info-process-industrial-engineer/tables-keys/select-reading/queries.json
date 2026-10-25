@@ -1,0 +1,156 @@
+{
+  "format": "securitylearning.select-reading-cases",
+  "formatRevision": 1,
+  "datasetKind": "SYNTHETIC_NOT_PRODUCTION",
+  "queries": [
+    {
+      "id": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "code": "S1",
+      "titleKo": "모든 점검에서 두 열만 보기",
+      "sql": "SELECT asset_code, cycle FROM inspection ORDER BY asset_code, cycle;",
+      "expectedColumns": [
+        "asset_code",
+        "cycle"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-10"
+        ],
+        [
+          "D10",
+          "2026-11"
+        ],
+        [
+          "D20",
+          "2026-10"
+        ],
+        [
+          "D20",
+          "2026-11"
+        ]
+      ]
+    },
+    {
+      "id": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "code": "S2",
+      "titleKo": "10월 행만 고르기",
+      "sql": "SELECT asset_code, cycle, reading FROM inspection WHERE cycle = '2026-10' ORDER BY asset_code, cycle;",
+      "expectedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ]
+      ]
+    },
+    {
+      "id": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "code": "S3",
+      "titleKo": "10월과 두 상태의 묶음",
+      "sql": "SELECT asset_code, cycle, reading FROM inspection WHERE cycle = '2026-10' AND (reading = '정상' OR reading = '재점검') ORDER BY asset_code, cycle;",
+      "expectedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ]
+      ]
+    },
+    {
+      "id": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "code": "S4",
+      "titleKo": "괄호를 뺐을 때의 다른 포함 범위",
+      "sql": "SELECT asset_code, cycle, reading FROM inspection WHERE cycle = '2026-10' AND reading = '정상' OR reading = '재점검' ORDER BY asset_code, cycle;",
+      "expectedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ],
+        [
+          "D20",
+          "2026-11",
+          "재점검"
+        ]
+      ]
+    },
+    {
+      "id": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "code": "S5",
+      "titleKo": "회차는 내림차순, 같은 회차는 코드 오름차순",
+      "sql": "SELECT asset_code, cycle, reading FROM inspection ORDER BY cycle DESC, asset_code ASC;",
+      "expectedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-11",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-11",
+          "재점검"
+        ],
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ]
+      ]
+    },
+    {
+      "id": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+      "code": "S6",
+      "titleKo": "조건을 만족하는 행이 없는 결과",
+      "sql": "SELECT asset_code, cycle FROM inspection WHERE cycle = '2099-01' ORDER BY asset_code, cycle;",
+      "expectedColumns": [
+        "asset_code",
+        "cycle"
+      ],
+      "expectedRows": []
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

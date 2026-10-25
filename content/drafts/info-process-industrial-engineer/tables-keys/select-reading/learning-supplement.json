@@ -1,0 +1,2406 @@
+{
+  "format": "securitylearning.programme-authoring-supplement",
+  "formatRevision": 1,
+  "revision": "draft-1",
+  "schemaStatus": "PROPOSED_EDITORIAL_AUTHORING_NOT_RUNTIME_DTO",
+  "packageId": "editorial:package:e68c5679-3db0-5cb1-859a-305623ef370c",
+  "programme": {
+    "id": "cred:info_process_industrial_engineer",
+    "nameKo": "정보처리산업기사",
+    "type": "credential",
+    "bindingKind": "EDITORIAL_AUDIENCE_ONLY",
+    "officialCriterionVersion": null
+  },
+  "titleKo": "SELECT 읽기 — 열·행·순서를 나누어 보기",
+  "objectives": [
+    {
+      "id": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "code": "LO1",
+      "text": "SELECT의 출력 열과 FROM의 입력 테이블을 구분해 결과 열·행을 예측한다."
+    },
+    {
+      "id": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "code": "LO2",
+      "text": "WHERE의 행 조건과 AND/OR 괄호가 바꾸는 포함 범위를 설명한다."
+    },
+    {
+      "id": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+      "code": "LO3",
+      "text": "복수 ORDER BY 기준과 동률 해소를 읽고 반환 순서를 예측한다."
+    },
+    {
+      "id": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+      "code": "LO4",
+      "text": "0행 결과·조회 성공·자료 불변과 실제 업무/인가/공식 승인을 구분한다."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "code": "C-COLUMNS",
+      "titleKo": "조회 열과 입력 표",
+      "definitionKo": "SELECT의 결과 열 목록과 FROM이 지정하는 원본 표를 구분하는 입문 편집 개념."
+    },
+    {
+      "id": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "code": "C-PREDICATE",
+      "titleKo": "행 선택과 조건 묶음",
+      "definitionKo": "WHERE 조건이 참인 행의 선택과 AND/OR 괄호의 포함 범위를 읽는 편집 개념."
+    },
+    {
+      "id": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+      "code": "C-ORDER",
+      "titleKo": "결과 순서와 동률",
+      "definitionKo": "ORDER BY 기준의 우선순위와 같은 값의 동률 해소를 읽는 편집 개념."
+    }
+  ],
+  "scenarioEvidence": [
+    {
+      "id": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "code": "S1",
+      "kind": "SYNTHETIC_NOT_OBSERVED",
+      "titleKo": "모든 점검에서 두 열만 보기"
+    },
+    {
+      "id": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "code": "S2",
+      "kind": "SYNTHETIC_NOT_OBSERVED",
+      "titleKo": "10월 행만 고르기"
+    },
+    {
+      "id": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "code": "S3",
+      "kind": "SYNTHETIC_NOT_OBSERVED",
+      "titleKo": "10월과 두 상태의 묶음"
+    },
+    {
+      "id": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "code": "S4",
+      "kind": "SYNTHETIC_NOT_OBSERVED",
+      "titleKo": "괄호를 뺐을 때의 다른 포함 범위"
+    },
+    {
+      "id": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "code": "S5",
+      "kind": "SYNTHETIC_NOT_OBSERVED",
+      "titleKo": "회차는 내림차순, 같은 회차는 코드 오름차순"
+    },
+    {
+      "id": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+      "code": "S6",
+      "kind": "SYNTHETIC_NOT_OBSERVED",
+      "titleKo": "조건을 만족하는 행이 없는 결과"
+    }
+  ],
+  "references": [
+    {
+      "id": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+      "code": "REF-SELECT",
+      "titleKo": "SQLite SELECT",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "version": "Live unversioned documentation, read 2026-10-25; engine version recorded separately",
+      "locator": "§1 SELECT result, §2.3 WHERE, §2.4 result columns, §4 ORDER BY",
+      "capturedOn": "2026-10-25",
+      "scopeUse": "Row/column selection and ordering only; no exam mapping or redistribution approval.",
+      "rawFileByteHashVerified": false
+    },
+    {
+      "id": "editorial:reference:08922215-8555-5a28-b56b-07a900e56a78",
+      "code": "REF-EXPR",
+      "titleKo": "SQLite SQL Language Expressions",
+      "url": "https://www.sqlite.org/lang_expr.html",
+      "version": "Live unversioned documentation, read 2026-10-25; engine version recorded separately",
+      "locator": "§2 operator precedence: AND before OR",
+      "capturedOn": "2026-10-25",
+      "scopeUse": "AND/OR grouping only; not full SQL expressions syllabus.",
+      "rawFileByteHashVerified": false
+    }
+  ],
+  "files": [
+    {
+      "path": "lesson.ko.md",
+      "sha256": "faf8b4d88375dc08a59e8e72248d5845c8e7b23479db7b1ddbefa9addc2173ea"
+    },
+    {
+      "path": "practice.ko.json",
+      "sha256": "6f20b3254c8ef93a778bf4ddf0c3525e9e39e5d5c7c2575b038040e5d2f8c9de"
+    },
+    {
+      "path": "answers.ko.md",
+      "sha256": "5d8e4c11562fb3a323c89306829da728f813cde641ac43c7595f1e1367f252aa"
+    },
+    {
+      "path": "queries.json",
+      "sha256": "64c4ffe05c7ddf73acb17d74849639670a239693aa9aedf19c9da66ef69b3046"
+    },
+    {
+      "path": "extra-fixture.sql",
+      "sha256": "015bf656e7813462794995784b8f8b70391e918f355de53164d306ed597b20ef"
+    },
+    {
+      "path": "source-scope.json",
+      "sha256": "f1e23f089d8aa31e37964ea8aca3142e01963d5fed340030e3e4361dcee4137d"
+    },
+    {
+      "path": "verify_queries.py",
+      "sha256": "874884df0215cc8d70a28ebd4f899f27f3fe3934ed46b1c3cfdb6432096563fe"
+    }
+  ],
+  "officialMappings": [],
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "newRuntimeExecutions": 0,
+  "reviewer": null,
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "validationBoundary": "Companion reading only; not a new programme package or official prerequisite. Existing V5 counts remain frozen.",
+  "entities": [
+    {
+      "id": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "kind": "lesson",
+      "code": "L1",
+      "labelKo": "SELECT 읽기 — 열·행·순서를 나누어 보기",
+      "locator": {
+        "file": "lesson.ko.md",
+        "fragment": "lesson"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "kind": "objective",
+      "code": "LO1",
+      "labelKo": "SELECT의 출력 열과 FROM의 입력 테이블을 구분해 결과 열·행을 예측한다.",
+      "locator": {
+        "file": "learning-supplement.json",
+        "jsonPointer": "/objectives/0"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "kind": "objective",
+      "code": "LO2",
+      "labelKo": "WHERE의 행 조건과 AND/OR 괄호가 바꾸는 포함 범위를 설명한다.",
+      "locator": {
+        "file": "learning-supplement.json",
+        "jsonPointer": "/objectives/1"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+      "kind": "objective",
+      "code": "LO3",
+      "labelKo": "복수 ORDER BY 기준과 동률 해소를 읽고 반환 순서를 예측한다.",
+      "locator": {
+        "file": "learning-supplement.json",
+        "jsonPointer": "/objectives/2"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+      "kind": "objective",
+      "code": "LO4",
+      "labelKo": "0행 결과·조회 성공·자료 불변과 실제 업무/인가/공식 승인을 구분한다.",
+      "locator": {
+        "file": "learning-supplement.json",
+        "jsonPointer": "/objectives/3"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+      "kind": "block",
+      "code": "B1",
+      "labelKo": "원본과 결과 열",
+      "locator": {
+        "file": "lesson.ko.md",
+        "fragment": "b1"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "kind": "block",
+      "code": "B2",
+      "labelKo": "WHERE와 조건 묶음",
+      "locator": {
+        "file": "lesson.ko.md",
+        "fragment": "b2"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+      "kind": "block",
+      "code": "B3",
+      "labelKo": "순서와 동률",
+      "locator": {
+        "file": "lesson.ko.md",
+        "fragment": "b3"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+      "kind": "block",
+      "code": "B4",
+      "labelKo": "빈 결과와 검증 범위",
+      "locator": {
+        "file": "lesson.ko.md",
+        "fragment": "b4"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "kind": "scenario-evidence",
+      "code": "S1",
+      "labelKo": "모든 점검에서 두 열만 보기",
+      "locator": {
+        "file": "queries.json",
+        "jsonPointer": "/queries/0"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "kind": "scenario-evidence",
+      "code": "S2",
+      "labelKo": "10월 행만 고르기",
+      "locator": {
+        "file": "queries.json",
+        "jsonPointer": "/queries/1"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "kind": "scenario-evidence",
+      "code": "S3",
+      "labelKo": "10월과 두 상태의 묶음",
+      "locator": {
+        "file": "queries.json",
+        "jsonPointer": "/queries/2"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "kind": "scenario-evidence",
+      "code": "S4",
+      "labelKo": "괄호를 뺐을 때의 다른 포함 범위",
+      "locator": {
+        "file": "queries.json",
+        "jsonPointer": "/queries/3"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "kind": "scenario-evidence",
+      "code": "S5",
+      "labelKo": "회차는 내림차순, 같은 회차는 코드 오름차순",
+      "locator": {
+        "file": "queries.json",
+        "jsonPointer": "/queries/4"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+      "kind": "scenario-evidence",
+      "code": "S6",
+      "labelKo": "조건을 만족하는 행이 없는 결과",
+      "locator": {
+        "file": "queries.json",
+        "jsonPointer": "/queries/5"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+      "kind": "question",
+      "code": "Q1",
+      "labelKo": "S1에서 원본 inspection은3열인데 결과는 몇 열·몇 행인가? 원본 reading 열이 삭제되는가?",
+      "locator": {
+        "file": "practice.ko.json",
+        "jsonPointer": "/questions/0"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:explanation:2a76d833-8005-5201-9cf4-4dc68f6716a4",
+      "kind": "explanation",
+      "code": "Q1",
+      "labelKo": "Q1 해설",
+      "locator": {
+        "file": "answers.ko.md",
+        "fragment": "q1"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "kind": "question",
+      "code": "Q2",
+      "labelKo": "S2의 반환 행 두 개와 제외되는 두 개의 장비·회차를 적어라.",
+      "locator": {
+        "file": "practice.ko.json",
+        "jsonPointer": "/questions/1"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:explanation:68664d98-a8f3-5a82-bc7b-5289cbe20534",
+      "kind": "explanation",
+      "code": "Q2",
+      "labelKo": "Q2 해설",
+      "locator": {
+        "file": "answers.ko.md",
+        "fragment": "q2"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+      "kind": "question",
+      "code": "Q3",
+      "labelKo": "“10월이며 상태가 정상 또는 재점검”을 의도할 때 S3와 S4 중 어느 쪽이 맞으며, 다른 쪽이 더 가져오는 행은?",
+      "locator": {
+        "file": "practice.ko.json",
+        "jsonPointer": "/questions/2"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:explanation:58b557a4-53bd-52fd-9654-08e6dd28e235",
+      "kind": "explanation",
+      "code": "Q3",
+      "labelKo": "Q3 해설",
+      "locator": {
+        "file": "answers.ko.md",
+        "fragment": "q3"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+      "kind": "question",
+      "code": "Q4",
+      "labelKo": "S5의 첫 두 행을 적고, ORDER BY cycle DESC만 있으면 두 행의 상대 순서까지 보장되는지 설명하라.",
+      "locator": {
+        "file": "practice.ko.json",
+        "jsonPointer": "/questions/3"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:explanation:baf7047a-a5a0-571e-b0d2-421d7aa83b07",
+      "kind": "explanation",
+      "code": "Q4",
+      "labelKo": "Q4 해설",
+      "locator": {
+        "file": "answers.ko.md",
+        "fragment": "q4"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "kind": "question",
+      "code": "Q5",
+      "labelKo": "S6에서 결과가0행이면 SQL 오류인가? 모든 점검 데이터가 없다는 뜻인가?",
+      "locator": {
+        "file": "practice.ko.json",
+        "jsonPointer": "/questions/4"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:explanation:21f05c2a-859a-5e4c-a353-cc1873a4e1a8",
+      "kind": "explanation",
+      "code": "Q5",
+      "labelKo": "Q5 해설",
+      "locator": {
+        "file": "answers.ko.md",
+        "fragment": "q5"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "kind": "question",
+      "code": "Q6",
+      "labelKo": "읽기 예제의 반환값과 원본 불변 검사가 PASS이면 실제 장비 점검·조회 권한·공식 출제 연결도 확인된 것인가?",
+      "locator": {
+        "file": "practice.ko.json",
+        "jsonPointer": "/questions/5"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:explanation:0c5f72f1-150b-55f3-9459-0fd841c30003",
+      "kind": "explanation",
+      "code": "Q6",
+      "labelKo": "Q6 해설",
+      "locator": {
+        "file": "answers.ko.md",
+        "fragment": "q6"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:flashcard:8e5ff31d-eca0-5b59-b2d4-7260eb11a846",
+      "kind": "flashcard",
+      "code": "FC1",
+      "labelKo": "SELECT 목록과 FROM은 무엇이 다른가?",
+      "locator": {
+        "file": "lesson.ko.md",
+        "fragment": "fc1"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:flashcard:90c12a1f-0b24-52b0-84fe-3eda2ed25876",
+      "kind": "flashcard",
+      "code": "FC2",
+      "labelKo": "AND와 OR가 섞이면?",
+      "locator": {
+        "file": "lesson.ko.md",
+        "fragment": "fc2"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:flashcard:4bd720ee-485f-5486-8766-892c839cc7e0",
+      "kind": "flashcard",
+      "code": "FC3",
+      "labelKo": "정렬 기준 하나가 동률이면?",
+      "locator": {
+        "file": "lesson.ko.md",
+        "fragment": "fc3"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:flashcard:f3367a91-2e88-5039-834c-7c6613f73ecd",
+      "kind": "flashcard",
+      "code": "FC4",
+      "labelKo": "0행 결과와 SQL 오류는 같은가?",
+      "locator": {
+        "file": "lesson.ko.md",
+        "fragment": "fc4"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "kind": "practice",
+      "code": "EX1",
+      "labelKo": "여섯 SELECT의 열·행·순서 예상표",
+      "locator": {
+        "file": "practice.ko.json",
+        "jsonPointer": "/exercise"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "kind": "concept",
+      "code": "C-COLUMNS",
+      "labelKo": "조회 열과 입력 표",
+      "locator": {
+        "file": "learning-supplement.json",
+        "jsonPointer": "/concepts/0"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "kind": "concept",
+      "code": "C-PREDICATE",
+      "labelKo": "행 선택과 조건 묶음",
+      "locator": {
+        "file": "learning-supplement.json",
+        "jsonPointer": "/concepts/1"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+      "kind": "concept",
+      "code": "C-ORDER",
+      "labelKo": "결과 순서와 동률",
+      "locator": {
+        "file": "learning-supplement.json",
+        "jsonPointer": "/concepts/2"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+      "kind": "reference",
+      "code": "REF-SELECT",
+      "labelKo": "SQLite SELECT",
+      "locator": {
+        "file": "learning-supplement.json",
+        "jsonPointer": "/references/0"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "editorial:reference:08922215-8555-5a28-b56b-07a900e56a78",
+      "kind": "reference",
+      "code": "REF-EXPR",
+      "labelKo": "SQLite SQL Language Expressions",
+      "locator": {
+        "file": "learning-supplement.json",
+        "jsonPointer": "/references/1"
+      },
+      "canonicalId": null,
+      "reviewState": "PROPOSED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "publishable": false
+    }
+  ],
+  "relations": [
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:explanation:2a76d833-8005-5201-9cf4-4dc68f6716a4",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:explanation:68664d98-a8f3-5a82-bc7b-5289cbe20534",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:explanation:58b557a4-53bd-52fd-9654-08e6dd28e235",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:explanation:baf7047a-a5a0-571e-b0d2-421d7aa83b07",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:explanation:21f05c2a-859a-5e4c-a353-cc1873a4e1a8",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:explanation:0c5f72f1-150b-55f3-9459-0fd841c30003",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:flashcard:8e5ff31d-eca0-5b59-b2d4-7260eb11a846",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:flashcard:90c12a1f-0b24-52b0-84fe-3eda2ed25876",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:flashcard:4bd720ee-485f-5486-8766-892c839cc7e0",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:flashcard:f3367a91-2e88-5039-834c-7c6613f73ecd",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "predicate": "contains",
+      "target": "editorial:reference:08922215-8555-5a28-b56b-07a900e56a78",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:flashcard:8e5ff31d-eca0-5b59-b2d4-7260eb11a846",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:flashcard:8e5ff31d-eca0-5b59-b2d4-7260eb11a846",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:flashcard:90c12a1f-0b24-52b0-84fe-3eda2ed25876",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:flashcard:90c12a1f-0b24-52b0-84fe-3eda2ed25876",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:flashcard:4bd720ee-485f-5486-8766-892c839cc7e0",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:flashcard:4bd720ee-485f-5486-8766-892c839cc7e0",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:flashcard:f3367a91-2e88-5039-834c-7c6613f73ecd",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:flashcard:f3367a91-2e88-5039-834c-7c6613f73ecd",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "targetsObjective",
+      "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "usesConcept",
+      "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "predicate": "usesEvidence",
+      "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+      "predicate": "hasExplanation",
+      "target": "editorial:explanation:2a76d833-8005-5201-9cf4-4dc68f6716a4",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "predicate": "hasExplanation",
+      "target": "editorial:explanation:68664d98-a8f3-5a82-bc7b-5289cbe20534",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+      "predicate": "hasExplanation",
+      "target": "editorial:explanation:58b557a4-53bd-52fd-9654-08e6dd28e235",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+      "predicate": "hasExplanation",
+      "target": "editorial:explanation:baf7047a-a5a0-571e-b0d2-421d7aa83b07",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "predicate": "hasExplanation",
+      "target": "editorial:explanation:21f05c2a-859a-5e4c-a353-cc1873a4e1a8",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "predicate": "hasExplanation",
+      "target": "editorial:explanation:0c5f72f1-150b-55f3-9459-0fd841c30003",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+      "predicate": "citesPrimarySource",
+      "target": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "predicate": "citesPrimarySource",
+      "target": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+      "predicate": "citesPrimarySource",
+      "target": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    },
+    {
+      "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "predicate": "citesPrimarySource",
+      "target": "editorial:reference:08922215-8555-5a28-b56b-07a900e56a78",
+      "state": "PROPOSED",
+      "canonicalRelationId": null,
+      "officialMapping": false
+    }
+  ],
+  "assetReviewRecords": [
+    {
+      "entityId": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:explanation:2a76d833-8005-5201-9cf4-4dc68f6716a4",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:explanation:68664d98-a8f3-5a82-bc7b-5289cbe20534",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:explanation:58b557a4-53bd-52fd-9654-08e6dd28e235",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:explanation:baf7047a-a5a0-571e-b0d2-421d7aa83b07",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:explanation:21f05c2a-859a-5e4c-a353-cc1873a4e1a8",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:explanation:0c5f72f1-150b-55f3-9459-0fd841c30003",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:flashcard:8e5ff31d-eca0-5b59-b2d4-7260eb11a846",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:flashcard:90c12a1f-0b24-52b0-84fe-3eda2ed25876",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:flashcard:4bd720ee-485f-5486-8766-892c839cc7e0",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:flashcard:f3367a91-2e88-5039-834c-7c6613f73ecd",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "entityId": "editorial:reference:08922215-8555-5a28-b56b-07a900e56a78",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "createdOn": "2026-10-25",
+      "status": "UNKNOWN",
+      "verificationDecision": "HOLD",
+      "licenseOrPermissionBasis": null,
+      "allowedActions": {
+        "store": null,
+        "transform": null,
+        "display": null,
+        "redistribute": null,
+        "commercialUse": null
+      },
+      "reviewer": null,
+      "decision": null,
+      "publicationDecision": "HOLD",
+      "publishable": false
+    }
+  ],
+  "counts": {
+    "entities": 37,
+    "relations": 111,
+    "objectives": 4,
+    "blocks": 4,
+    "scenarioEvidence": 6,
+    "questions": 6,
+    "explanations": 6,
+    "cards": 4,
+    "exercises": 1,
+    "concepts": 3,
+    "references": 2
+  },
+  "parentBinding": {
+    "kind": "COMPANION_READING_NOT_OFFICIAL_PREREQUISITE",
+    "parentPackageId": "editorial:package:25ab841c-4ea3-54e6-82fa-faf15f46c0ef",
+    "parentCommit": "6d436e3ad66e4688994bd555a11539530c5c7296",
+    "parentPackageSha256": "e7aeb69ea0b8ddb01b16e89a13ceefb23e2faf9dfdb4a1237abf915629557177",
+    "parentLabSha256": "6824dc27038575ac66d01dd68d4790b27d9e44c340b7fb473ed91c449cf81f69",
+    "counting": "SUPPLEMENT_SEPARATE_FROM_FIVE_PROGRAMME_PACKAGES"
+  }
+}

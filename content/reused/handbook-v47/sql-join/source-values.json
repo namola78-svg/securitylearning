@@ -1,0 +1,709 @@
+{
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "47",
+    "contentRevision": "1.47-seven-track-domain-content-draft",
+    "fixedRawFileSha256": "dee7c40b6e467103de6152ad33a4e63eeb55e21eb625fb0199dddf990bc79c47",
+    "capture": "PREVIOUSLY_MATERIALIZED_FIXED_V47_NOT_CURRENT_LATEST_CLAIM"
+  },
+  "records": [
+    {
+      "pointer": "/sqlJoinLab",
+      "value": {
+        "format": "SecurityLearning.SQLJoinLab",
+        "version": "0.1-draft",
+        "id": "editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3",
+        "kind": "SQLJoinLab",
+        "title": "LEFT JOIN의 조건 위치와 집계 단위 읽기",
+        "htmlAnchor": "sql-join-lab",
+        "createdOn": "2026-10-25",
+        "baselineFile": "baseline-1.28.json",
+        "baselineBundleSha256": "4f45f0981e01b83833435d21efa0a41a6394367ed670f6344437300defa6a299",
+        "sourceUnitId": "editorial:lesson:566cb9e6-9a71-5d5f-9ae6-a28390175b5c",
+        "primaryConceptId": "editorial:concept:10fc35b0-76f0-5eec-9d12-dd65c42abacd",
+        "supportingConceptIds": [
+          "editorial:concept:ab4ea2a7-8a11-53d6-874d-cc67c95c7512",
+          "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+          "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+          "editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6",
+          "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+        ],
+        "objectiveIds": [
+          "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+          "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547"
+        ],
+        "supportingContentBlockIds": [
+          "editorial:block:b53d1603-ead7-5bae-bca5-dc8f12766635",
+          "editorial:block:7bf2a83b-4308-500d-a94b-2680928f5226",
+          "editorial:block:ef9c3857-f891-5185-af95-444483383eb9"
+        ],
+        "sections": [
+          {
+            "title": "원본 행과 결합 결과의 행을 나누어 읽기",
+            "paragraphs": [
+              "자체 가상 데이터는 과정 3행과 수강 4행이다. C1에는 ACTIVE 2건·CANCELLED 1건, C2에는 CANCELLED 1건, C3에는 수강이 없다. reviewer의 R1·R2는 가상 표식이며 실제 사람이나 검토 완료 증거가 아니다.",
+              "과정 ID가 기본 키여도 수강과 결합한 결과에는 같은 과정 ID가 여러 번 나온다. J01은 과정 3개를 결과 5행으로 나타낸다. 결과의 반복을 원본 기본 키 중복이나 데이터 오류로 곧바로 해석하지 않는다."
+            ]
+          },
+          {
+            "title": "매칭 조건과 결과 필터의 위치를 비교하기",
+            "paragraphs": [
+              "LEFT JOIN의 ON은 오른쪽 행과의 매칭 조건이다. 매칭되지 않은 왼쪽 행에는 오른쪽 열이 NULL인 결과 행이 붙는다. WHERE는 이 결과에서 조건이 참인 행만 남긴다. 이 설명은 SQL의 의미를 읽는 순서이며 물리 실행계획의 관찰이 아니다.",
+              "활성 수강만 ON에서 매칭하는 J02는 모든 과정을 남긴다. 같은 조건을 WHERE에 둔 J03은 C2·C3을 제외한다. OR e.id IS NULL을 더한 J04도 C2를 되살리지 못한다. C2는 E4와 이미 매칭됐고 E4가 필터에서 제외되었기 때문이다."
+            ]
+          },
+          {
+            "title": "집계 함수가 무엇을 세는지 열 이름까지 적기",
+            "paragraphs": [
+              "J05의 COUNT(*)는 결합 결과 행을 세고 COUNT(e.id)는 NULL이 아닌 수강 식별자를 센다. e.id는 원본에서 NOT NULL이다. 따라서 C2·C3의 1·0은 각각 보존된 결과 행 1개와 활성 수강 매칭 0개라는 다른 수량이다.",
+              "C1의 COUNT(e.reviewer)=1은 reviewer 값이 기록된 활성 수강 행이 1개라는 뜻이다. 활성 수강 매칭은 2개다. 값의 존재를 실제 검토 완료·권한 승인·학습 성취로 바꾸어 읽지 않는다. 이 데이터의 NULL은 미기록으로 설정했지만 업무 의미를 다른 표에 자동 적용하지 않는다."
+            ]
+          },
+          {
+            "title": "원하는 출력 단위와 실행한 범위를 명시하기",
+            "paragraphs": [
+              "활성 수강이 있는 과정만 필요하면 J06처럼 EXISTS로 존재를 판정할 수 있다. 바깥 courses의 각 행이 한 번씩 평가되고 원본 ID는 기본 키다. 활성 수강 2건을 가진 C1도 결과에는 한 번 나온다. 수강별 상세가 필요하면 그와 다른 출력 단위를 선택해야 한다.",
+              "이번 실습은 새 SQLite 메모리 DB의 자체 데이터와 SELECT 6개를 대조한다. PostgreSQL·실서비스·동시성·권한 검사·실행계획·성능을 실행하거나 측정한 결과가 아니다. 기존 예제의 실행 기록과 공개 보류 상태도 그대로 유지한다."
+            ]
+          }
+        ],
+        "officialDocumentationReferences": [
+          {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "title": "SQLite SELECT",
+            "sections": [
+              "2.1 FROM clause processing",
+              "2.3 WHERE clause filtering"
+            ],
+            "checkedOn": "2026-10-25",
+            "reviewScope": "LEFT JOIN NULL extension and ON/WHERE semantics only",
+            "reusePermissionVerified": false
+          },
+          {
+            "url": "https://www.sqlite.org/lang_aggfunc.html",
+            "title": "SQLite Built-in Aggregate Functions",
+            "sections": [
+              "3 count(X), count(*)"
+            ],
+            "checkedOn": "2026-10-25",
+            "reviewScope": "Aggregate count definitions only",
+            "reusePermissionVerified": false
+          },
+          {
+            "url": "https://www.sqlite.org/lang_expr.html",
+            "title": "SQLite SQL Language Expressions",
+            "sections": [
+              "10 EXISTS operator"
+            ],
+            "checkedOn": "2026-10-25",
+            "reviewScope": "EXISTS truth value and row existence only",
+            "reusePermissionVerified": false
+          }
+        ],
+        "queryCases": [
+          {
+            "id": "editorial:sql-join-query:21cc66ea-4f97-54e6-855f-05fcb6905c8b",
+            "kind": "SQLJoinQueryCase",
+            "code": "J01",
+            "title": "조건 없는 수강 결합",
+            "htmlAnchor": "sql-join-j01",
+            "fixturePointer": "/queries/0",
+            "querySha256": "e5be2ecfc30046b279afdac6c41d188550087e42992fc0022041a8a76954dbd1",
+            "executionScope": "SYNTHETIC_SQLITE_MEMORY_ONLY"
+          },
+          {
+            "id": "editorial:sql-join-query:8b537189-d396-5adc-a82a-c4ad9854a556",
+            "kind": "SQLJoinQueryCase",
+            "code": "J02",
+            "title": "ON에서 활성 수강만 매칭",
+            "htmlAnchor": "sql-join-j02",
+            "fixturePointer": "/queries/1",
+            "querySha256": "ebd5344568a0729792af493e90774228baa05917731bff51646a603007bf5b63",
+            "executionScope": "SYNTHETIC_SQLITE_MEMORY_ONLY"
+          },
+          {
+            "id": "editorial:sql-join-query:c846b1ae-9ee5-57c7-be02-0ae40c15f56d",
+            "kind": "SQLJoinQueryCase",
+            "code": "J03",
+            "title": "WHERE에서 활성 행만 통과",
+            "htmlAnchor": "sql-join-j03",
+            "fixturePointer": "/queries/2",
+            "querySha256": "316bccf5169ba836ced7c702ae7867934ee853ec2ed68ea8dfa8a356c44faf87",
+            "executionScope": "SYNTHETIC_SQLITE_MEMORY_ONLY"
+          },
+          {
+            "id": "editorial:sql-join-query:60ef9a39-f8cd-5b11-a232-32092d50051d",
+            "kind": "SQLJoinQueryCase",
+            "code": "J04",
+            "title": "WHERE에 OR IS NULL을 덧붙인 반례",
+            "htmlAnchor": "sql-join-j04",
+            "fixturePointer": "/queries/3",
+            "querySha256": "dacddfc1fad7d5f77e17cae966414457ec3758670b674154ae183c0c0976258b",
+            "executionScope": "SYNTHETIC_SQLITE_MEMORY_ONLY"
+          },
+          {
+            "id": "editorial:sql-join-query:d5a37ed9-53aa-5518-8394-ac0954410428",
+            "kind": "SQLJoinQueryCase",
+            "code": "J05",
+            "title": "행·수강 식별자·알려진 검토자 집계",
+            "htmlAnchor": "sql-join-j05",
+            "fixturePointer": "/queries/4",
+            "querySha256": "38c72bb864d8c756532de116082ce4b04f6a1d30813713de8ace21998c42de3a",
+            "executionScope": "SYNTHETIC_SQLITE_MEMORY_ONLY"
+          },
+          {
+            "id": "editorial:sql-join-query:4c19fa13-b5a9-5115-a184-2f0ddb7bb745",
+            "kind": "SQLJoinQueryCase",
+            "code": "J06",
+            "title": "활성 수강이 존재하는 과정만 한 번 반환",
+            "htmlAnchor": "sql-join-j06",
+            "fixturePointer": "/queries/5",
+            "querySha256": "0d8b12d41eb5efe4acf5ee770ecf862a4bf182c89926432ae858e113785cfd0e",
+            "executionScope": "SYNTHETIC_SQLITE_MEMORY_ONLY"
+          }
+        ],
+        "questions": [
+          {
+            "id": "editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d",
+            "kind": "Question",
+            "code": "SJQ01",
+            "htmlAnchor": "sjq01",
+            "prompt": "J01은 몇 행을 반환하며 과정 C1은 몇 번 나타나는가? 결과 행 5개를 과정 5개로 읽는 풀이를 수강 식별자와 매칭 관계로 교정하라.",
+            "answer": "J01은 5행이고 C1은 3번 나타난다. C1에는 E1·E2·E3이 각각 매칭되고 C2에는 E4가 매칭된다. C3은 오른쪽 열이 NULL인 보존 행 1개다. 과정은 C1·C2·C3의 3개이며 결과 행 수와 다르다.",
+            "explanation": "과정 ID가 반복돼도 원본 courses의 기본 키 중복을 뜻하지 않는다. 일대다 매칭으로 같은 왼쪽 행이 여러 결과 행에 기여했다. 실제 수강 행 4개와 미매칭 보존 행 1개를 분리한다.",
+            "answerCriteria": [
+              "결과 5행·C1 3회·과정 3개를 구분한다.",
+              "E1~E3의 일대다 매칭을 설명한다.",
+              "C3의 NULL 보존 행을 실제 수강으로 세지 않는다."
+            ],
+            "questionType": "SHORT_ANSWER",
+            "sourceUnitId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+            "objectiveIds": [
+              "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe"
+            ],
+            "conceptIds": [
+              "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+              "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+              "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+            ],
+            "parentReadingId": "editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3",
+            "reviewContentBlockIds": [
+              "editorial:block:b53d1603-ead7-5bae-bca5-dc8f12766635",
+              "editorial:block:7bf2a83b-4308-500d-a94b-2680928f5226"
+            ],
+            "queryReferences": [
+              "J01"
+            ],
+            "assessmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+            "learnerState": "NOT_OBSERVED",
+            "relationState": "PROPOSED",
+            "canonicalId": null,
+            "reviewState": "NOT_REVIEWED",
+            "rightsStatus": "UNKNOWN",
+            "publicationDecision": "HOLD"
+          },
+          {
+            "id": "editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411",
+            "kind": "Question",
+            "code": "SJQ02",
+            "htmlAnchor": "sjq02",
+            "prompt": "모든 과정을 남기면서 ACTIVE 수강만 연결하려고 한다. J02와 J03의 결과 행 수와 남는 과정 ID를 적고, 조건을 ON에서 WHERE로 옮겼을 때 C2·C3이 사라지는 이유를 설명하라.",
+            "answer": "J02는 4행으로 C1·C2·C3을 남기고 J03은 2행으로 C1만 남긴다. J02는 활성 수강과 매칭되지 않는 C2·C3을 NULL 확장 행으로 보존한다. J03의 WHERE는 C2의 CANCELLED 행과 C3의 NULL 확장 행을 모두 통과시키지 않는다.",
+            "explanation": "읽기 순서는 개념적인 결합·NULL 확장·WHERE 필터다. 실행계획의 물리 수행 순서를 측정했다는 뜻은 아니다. 오른쪽 조건의 위치는 이 외부 결합에서 결과 의미를 바꾼다.",
+            "answerCriteria": [
+              "J02 4행·과정 3개, J03 2행·C1만을 적는다.",
+              "ON의 매칭 조건과 WHERE의 결과 필터를 구분한다.",
+              "CANCELLED와 NULL 비교가 각각 통과하지 않음을 설명한다."
+            ],
+            "questionType": "SHORT_ANSWER",
+            "sourceUnitId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+            "objectiveIds": [
+              "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547"
+            ],
+            "conceptIds": [
+              "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+              "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+              "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+            ],
+            "parentReadingId": "editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3",
+            "reviewContentBlockIds": [
+              "editorial:block:7bf2a83b-4308-500d-a94b-2680928f5226",
+              "editorial:block:ef9c3857-f891-5185-af95-444483383eb9"
+            ],
+            "queryReferences": [
+              "J02",
+              "J03"
+            ],
+            "assessmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+            "learnerState": "NOT_OBSERVED",
+            "relationState": "PROPOSED",
+            "canonicalId": null,
+            "reviewState": "NOT_REVIEWED",
+            "rightsStatus": "UNKNOWN",
+            "publicationDecision": "HOLD"
+          },
+          {
+            "id": "editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7",
+            "kind": "Question",
+            "code": "SJQ03",
+            "htmlAnchor": "sjq03",
+            "prompt": "J04처럼 WHERE에 OR e.id IS NULL을 추가하면 J02와 같은 결과가 된다는 주장이 있다. C2와 C3의 차이를 반례로 들어 이 주장을 검토하라.",
+            "answer": "같지 않다. J04는 C1의 활성 2행과 C3의 NULL 확장 1행, 총 3행이다. C2는 E4와 이미 매칭되어 e.id가 NULL이 아니다. E4는 CANCELLED라 두 조건을 모두 만족하지 못해 제외된다. J02는 ACTIVE를 ON에 두어 C2도 NULL 확장 행으로 남긴다.",
+            "explanation": "오른쪽에 어떤 매칭 행도 없었던 C3과, 매칭 행이 있지만 원하는 상태가 아닌 C2는 다르다. 나중의 WHERE가 제거한 행을 LEFT JOIN이 다시 NULL 확장해 주지는 않는다.",
+            "answerCriteria": [
+              "J04 3행과 C2 누락을 찾는다.",
+              "C2의 E4 실제 매칭과 C3의 미매칭을 구분한다.",
+              "OR IS NULL이 ON 필터 이동의 일반 대체가 아님을 설명한다."
+            ],
+            "questionType": "SHORT_ANSWER",
+            "sourceUnitId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+            "objectiveIds": [
+              "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547"
+            ],
+            "conceptIds": [
+              "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+              "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+              "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+            ],
+            "parentReadingId": "editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3",
+            "reviewContentBlockIds": [
+              "editorial:block:7bf2a83b-4308-500d-a94b-2680928f5226",
+              "editorial:block:ef9c3857-f891-5185-af95-444483383eb9"
+            ],
+            "queryReferences": [
+              "J02",
+              "J04"
+            ],
+            "assessmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+            "learnerState": "NOT_OBSERVED",
+            "relationState": "PROPOSED",
+            "canonicalId": null,
+            "reviewState": "NOT_REVIEWED",
+            "rightsStatus": "UNKNOWN",
+            "publicationDecision": "HOLD"
+          },
+          {
+            "id": "editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712",
+            "kind": "Question",
+            "code": "SJQ04",
+            "htmlAnchor": "sjq04",
+            "prompt": "J05의 C2·C3에서 join_rows=1인데 active_enrollments=0이다. 각 COUNT가 무엇을 세는지 설명하고, 실제 활성 수강이 1개 있다는 보고를 교정하라.",
+            "answer": "C2와 C3의 값은 각각 COUNT(*)=1, COUNT(e.id)=0, COUNT(e.reviewer)=0이다. COUNT(*)는 NULL 확장 결과 행도 센다. COUNT(e.id)는 NULL을 세지 않으며 이 데이터의 수강 ID는 원본에서 NOT NULL이므로 0은 활성 수강 매칭이 없다는 뜻이다.",
+            "explanation": "오른쪽의 존재를 셀 때에는 원본에서 NULL이 허용되지 않는 매칭 식별자를 선택했는지 확인한다. NULL 허용 열을 세어 0이 나왔다고 매칭 자체가 없다고 일반화하면 J05의 C1처럼 다른 의미를 놓칠 수 있다.",
+            "answerCriteria": [
+              "C2·C3의 1·0·0을 정확히 적는다.",
+              "보존 행 수와 실제 오른쪽 매칭 수를 구분한다.",
+              "e.id의 NOT NULL 전제를 명시한다."
+            ],
+            "questionType": "SHORT_ANSWER",
+            "sourceUnitId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+            "objectiveIds": [
+              "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547"
+            ],
+            "conceptIds": [
+              "editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6",
+              "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+              "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+            ],
+            "parentReadingId": "editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3",
+            "reviewContentBlockIds": [
+              "editorial:block:7bf2a83b-4308-500d-a94b-2680928f5226",
+              "editorial:block:ef9c3857-f891-5185-af95-444483383eb9"
+            ],
+            "queryReferences": [
+              "J05"
+            ],
+            "assessmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+            "learnerState": "NOT_OBSERVED",
+            "relationState": "PROPOSED",
+            "canonicalId": null,
+            "reviewState": "NOT_REVIEWED",
+            "rightsStatus": "UNKNOWN",
+            "publicationDecision": "HOLD"
+          },
+          {
+            "id": "editorial:sql-join-question:5222d786-25c0-504d-b643-0806cbfc1816",
+            "kind": "Question",
+            "code": "SJQ05",
+            "htmlAnchor": "sjq05",
+            "prompt": "J05의 C1에서 active_enrollments=2이고 known_reviewers=1이다. 누락된 것은 수강 매칭인가, reviewer 값인가? 이 집계만으로 실제 검토 완료 수를 확정할 수 있는지도 설명하라.",
+            "answer": "C1은 활성 수강 E1·E2가 매칭되어 COUNT(e.id)=2다. E1의 reviewer는 NULL이고 E2는 R1이므로 COUNT(e.reviewer)=1이다. 적어도 이 표에서는 수강 매칭과 reviewer 값의 존재를 다르게 세고 있다. 검토 완료 상태·완료 시각·결과 증거는 없어 완료 수를 확정할 수 없다.",
+            "explanation": "known_reviewers는 NULL이 아닌 reviewer 값의 개수라는 SQL 별칭이다. 업무적으로 승인된 검토 완료 지표가 아니다. 이 예제에서는 NULL이 미기록을 나타내도록 설정했지만, 실서비스에서 NULL의 업무 의미는 따로 정의해야 한다.",
+            "answerCriteria": [
+              "활성 매칭 2개·NULL 아닌 reviewer 1개를 구분한다.",
+              "E1의 reviewer NULL을 근거로 제시한다.",
+              "값 존재와 실제 검토 완료를 같은 것으로 단정하지 않는다."
+            ],
+            "questionType": "SHORT_ANSWER",
+            "sourceUnitId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+            "objectiveIds": [
+              "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547"
+            ],
+            "conceptIds": [
+              "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+              "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+              "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+            ],
+            "parentReadingId": "editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3",
+            "reviewContentBlockIds": [
+              "editorial:block:7bf2a83b-4308-500d-a94b-2680928f5226",
+              "editorial:block:ef9c3857-f891-5185-af95-444483383eb9"
+            ],
+            "queryReferences": [
+              "J05"
+            ],
+            "assessmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+            "learnerState": "NOT_OBSERVED",
+            "relationState": "PROPOSED",
+            "canonicalId": null,
+            "reviewState": "NOT_REVIEWED",
+            "rightsStatus": "UNKNOWN",
+            "publicationDecision": "HOLD"
+          },
+          {
+            "id": "editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d",
+            "kind": "Question",
+            "code": "SJQ06",
+            "htmlAnchor": "sjq06",
+            "prompt": "활성 수강이 하나 이상 있는 과정 ID만 한 번씩 필요하다. J03의 과정 ID를 그대로 나열한 결과와 J06을 비교하고, EXISTS 결과가 더 적은 이유 및 성능에 대해 말할 수 있는 범위를 설명하라.",
+            "answer": "J03의 과정 ID는 C1·C1로 2행이고 J06은 C1 1행이다. J06은 courses의 각 행에 대해 활성 수강의 존재 여부로 포함을 결정한다. 원본 courses.id가 기본 키이므로 여기서는 과정별 한 행이다. 반환 행 수 차이만으로 J06이 더 빠르다고 결론 내릴 수는 없다.",
+            "explanation": "EXISTS의 역할은 일치하는 하위 행의 존재를 판정하는 것이다. 이 사례는 결과 의미를 대조했으며 실행계획·지연시간·데이터 규모별 성능을 측정하지 않았다. 업무가 원하는 출력 단위를 먼저 정한다.",
+            "answerCriteria": [
+              "J03 C1 2행과 J06 C1 1행을 비교한다.",
+              "EXISTS와 바깥 courses 기본 키의 역할을 설명한다.",
+              "실행계획·성능 우위를 측정 없이 주장하지 않는다."
+            ],
+            "questionType": "SHORT_ANSWER",
+            "sourceUnitId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+            "objectiveIds": [
+              "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe"
+            ],
+            "conceptIds": [
+              "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+              "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+              "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2"
+            ],
+            "parentReadingId": "editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3",
+            "reviewContentBlockIds": [
+              "editorial:block:b53d1603-ead7-5bae-bca5-dc8f12766635",
+              "editorial:block:7bf2a83b-4308-500d-a94b-2680928f5226"
+            ],
+            "queryReferences": [
+              "J03",
+              "J06"
+            ],
+            "assessmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+            "learnerState": "NOT_OBSERVED",
+            "relationState": "PROPOSED",
+            "canonicalId": null,
+            "reviewState": "NOT_REVIEWED",
+            "rightsStatus": "UNKNOWN",
+            "publicationDecision": "HOLD"
+          }
+        ],
+        "worksheet": {
+          "id": "editorial:sql-join-worksheet:c6f145f7-be60-5c30-b6a9-ad9d16d036c9",
+          "title": "매칭·보존·필터·집계의 근거를 채우기",
+          "tasks": [
+            "과정별 원본 수강과 J01 결과의 매칭을 적는다.",
+            "J02·J03·J04의 C2·C3 포함 여부를 서로 대조한다.",
+            "J05의 세 COUNT가 세는 대상을 분리한다.",
+            "J06의 출력 단위와 이 실험이 입증하지 않은 성능·업무 완료를 기록한다."
+          ],
+          "criteria": [
+            "SQL·원본 데이터·결과 행을 같은 사례 코드로 연결한다.",
+            "실제 오른쪽 매칭과 NULL 확장 보존 행을 구분한다.",
+            "표본 결과를 실제 검토 완료·공식 범위 승인으로 확대하지 않는다."
+          ],
+          "learnerState": "NOT_OBSERVED"
+        },
+        "fixtureFile": "sql-join-fixtures.json",
+        "fixtureSha256": "2a4bbf5de269a84fb4562519a874625ee528829162ee0cda5a92c9c12e2d42b3",
+        "executionReceiptFile": "sql-join-example-validation.json",
+        "executionReceiptSha256": "3040a691a58332f016dfb5cee681d5484d3f30aa59bd7e444c82bb10b68a7706",
+        "counts": {
+          "readings": 1,
+          "sections": 4,
+          "queryCases": 6,
+          "questions": 6,
+          "answerCriteria": 18,
+          "nestedWorksheetsNotObserved": 1
+        },
+        "previousDisplayedQuestionCount": 274,
+        "newQuestionCount": 6,
+        "totalDisplayedQuestionCount": 280,
+        "learnerEvidenceUsed": false,
+        "achievementInferred": false,
+        "canonicalWrites": 0,
+        "officialMappingPromotions": 0,
+        "limits": [
+          "자체 SQLite 메모리 SELECT 6개만 새로 실행하며 원본 표 생성 2개와 가상 입력 7행을 준비한다.",
+          "중복·NULL·매칭의 이 데이터에 대한 결과를 보이며 다른 DB 제품이나 실서비스의 업무 의미를 검증하지 않는다.",
+          "문항의 목표·개념 연결은 편집 제안이며 전문가 검토 전·권리 UNKNOWN·공개 HOLD다."
+        ],
+        "relationState": "PROPOSED",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      "valueSha256": "9284ad6f5c8224511af5335635c5903f2b1cb76b4143d0c65ea72cc71c6824fb"
+    },
+    {
+      "pointer": "/entities/189",
+      "value": {
+        "id": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "kind": "LearningObjective",
+        "text": "SQL의 중복·정렬 동작과 수학적 관계를 자동 동일시하지 않는다.",
+        "order": 3,
+        "provenance": {
+          "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+          "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+          "sourceJsonPointer": "/lessons/2/objectives/2",
+          "sourceAssetId": null,
+          "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+        },
+        "sourceLocalId": null,
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      "valueSha256": "9ad0a28e33e6f74c09d200c87bec3beb7962b87a4fe90007db1d25f619e0ae5c"
+    },
+    {
+      "pointer": "/entities/771",
+      "value": {
+        "id": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "kind": "LearningObjective",
+        "text": "일반 비교·IS NULL·WHERE·DISTINCT의 NULL 처리 문맥을 구분하고 표본 유일성을 키 제약으로 단정하지 않는다.",
+        "order": 5,
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "additionKind": "RELATION_SQL_EXPANSION",
+        "provenance": {
+          "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+          "createdOn": "2026-10-25",
+          "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+          "parentBundleSha256": "e5ba7ccaacb78b43f7897ffc3ffe6aa4b5c0666d4cdfe686c0f6ddb3967f2ee9",
+          "expansionKey": "C10/null-goal",
+          "existingSourceFileModified": false
+        }
+      },
+      "valueSha256": "cbd02122e412f812fbe4eecc33902857d667ad8f532524839343654590c5623f"
+    },
+    {
+      "pointer": "/contentOntologyDraft/concepts/10",
+      "value": {
+        "id": "editorial:concept:ab4ea2a7-8a11-53d6-874d-cc67c95c7512",
+        "code": "C10",
+        "prefLabel": {
+          "language": "ko",
+          "value": "수학적 관계형 데이터 모델"
+        },
+        "altLabels": [
+          {
+            "language": "ko",
+            "value": "튜플 집합 모델"
+          }
+        ],
+        "definition": "정해진 정의역의 값으로 만든 튜플들의 집합으로 관계를 다루는 모델.",
+        "scopeNote": "수학적 관계와 SQL 중복·NULL·키의 이전 집합 8건·SQLite 12문장 기록을 유지했다. CAP에서는 활성 수강·문서 배정의 결합 결과를 열람 함수에 연결해 실행했다. 전체 관계대수·일반 자료형·PostgreSQL·운영 인가는 검증하지 않았다.",
+        "entryKind": "UNIT_CONTEXT_TOPIC",
+        "sourceUnitIds": [
+          "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f"
+        ],
+        "definitionEvidenceIds": [
+          "editorial:block:e5e67902-c9b5-58ea-a4e1-b8dce0f776a1"
+        ],
+        "candidateRef": "C10",
+        "candidateLinkKind": "EDITORIAL_TARGET_REFERENCE_ONLY",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      "valueSha256": "d73efab1223c9f531c43d4272087199516332516d8f267d31de5bbd88d1e3cf6"
+    },
+    {
+      "pointer": "/contentOntologyDraft/concepts/23",
+      "value": {
+        "id": "editorial:concept:10fc35b0-76f0-5eec-9d12-dd65c42abacd",
+        "code": "U-relational-data-model",
+        "prefLabel": {
+          "language": "ko",
+          "value": "SQL 테이블과 키"
+        },
+        "altLabels": [
+          {
+            "language": "ko",
+            "value": "SQL 키 입문"
+          }
+        ],
+        "definition": "SQL 테이블·행·열 및 키·참조 제약을 구분하는 입문 학습 주제.",
+        "scopeNote": "기존 원고의 범위와 검토 한계를 유지한다.",
+        "entryKind": "UNIT_CONTEXT_TOPIC",
+        "sourceUnitIds": [
+          "editorial:lesson:566cb9e6-9a71-5d5f-9ae6-a28390175b5c"
+        ],
+        "definitionEvidenceIds": [
+          "editorial:block:4dd3a4d6-bc04-53e8-acdb-f1ab58b5042d"
+        ],
+        "candidateRef": null,
+        "candidateLinkKind": null,
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      "valueSha256": "3f7a78c1543ff9fbb9789ac52f30c9e2aa3876847f09cd58fa66ceebec0619dd"
+    },
+    {
+      "pointer": "/contentOntologyDraft/concepts/31",
+      "value": {
+        "id": "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+        "code": "S-NULL-COMPARISON",
+        "prefLabel": {
+          "language": "ko",
+          "value": "SQL NULL 비교"
+        },
+        "altLabels": [
+          {
+            "language": "ko",
+            "value": "NULL 조건식"
+          }
+        ],
+        "definition": "일반 비교의 미확정 결과와 NULL 검사·중복 제거의 문맥을 구분하는 학습 개념.",
+        "scopeNote": "현재 교재의 설명·자체 교육 계약에서 추출한 개념 초안이다. 정식 용어·출제기준과의 동등성을 뜻하지 않는다.",
+        "entryKind": "FOCUSED_CONTENT_CONCEPT",
+        "sourceUnitIds": [
+          "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f"
+        ],
+        "definitionEvidenceIds": [
+          "editorial:block:ef9c3857-f891-5185-af95-444483383eb9",
+          "editorial:question:f5ec44c2-b599-5bac-ae12-ba40118cac00",
+          "editorial:question:f2f9f2a2-c6a3-5b2f-922f-1e463b4cf368"
+        ],
+        "candidateRef": null,
+        "candidateLinkKind": null,
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      "valueSha256": "fe1816067d9e54be1c50f9ff21d625e9a02088a07c0ebf559837542e8014e405"
+    },
+    {
+      "pointer": "/contentOntologyDraft/concepts/32",
+      "value": {
+        "id": "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+        "code": "S-SQL-DUPLICATES",
+        "prefLabel": {
+          "language": "ko",
+          "value": "SQL 결과 중복"
+        },
+        "altLabels": [
+          {
+            "language": "ko",
+            "value": "SELECT 중복"
+          }
+        ],
+        "definition": "일반 SELECT의 중복 유지와 DISTINCT의 출력 열 기준 중복 제거를 구분하는 학습 개념.",
+        "scopeNote": "현재 교재의 설명·자체 교육 계약에서 추출한 개념 초안이다. 정식 용어·출제기준과의 동등성을 뜻하지 않는다.",
+        "entryKind": "FOCUSED_CONTENT_CONCEPT",
+        "sourceUnitIds": [
+          "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f"
+        ],
+        "definitionEvidenceIds": [
+          "editorial:block:b53d1603-ead7-5bae-bca5-dc8f12766635",
+          "editorial:question:9a62cb6c-0856-52cc-a994-6a2242b7c94b"
+        ],
+        "candidateRef": null,
+        "candidateLinkKind": null,
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      "valueSha256": "342498a6e5d83190a028619548c8c92f433dd3ba955ff931012e26bafaeef3e3"
+    },
+    {
+      "pointer": "/contentOntologyDraft/concepts/34",
+      "value": {
+        "id": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+        "code": "S-EVIDENCE-SCOPE",
+        "prefLabel": {
+          "language": "ko",
+          "value": "검증 근거의 범위"
+        },
+        "altLabels": [
+          {
+            "language": "ko",
+            "value": "실행 근거 범위"
+          }
+        ],
+        "definition": "실행·관찰·계획의 상태와 적용 환경을 구분해 확인한 주장과 미검증 주장을 나누는 개념.",
+        "scopeNote": "현재 교재의 설명·자체 교육 계약에서 추출한 개념 초안이다. 정식 용어·출제기준과의 동등성을 뜻하지 않는다.",
+        "entryKind": "FOCUSED_CONTENT_CONCEPT",
+        "sourceUnitIds": [
+          "editorial:lesson:4543ab72-a02b-5178-9829-7d0c240e5343",
+          "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543"
+        ],
+        "definitionEvidenceIds": [
+          "editorial:question:9834717a-a762-5f72-8556-8de84531523b",
+          "editorial:block:68a9e794-1ef6-5caf-9e11-619c536f88c6",
+          "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c"
+        ],
+        "candidateRef": null,
+        "candidateLinkKind": null,
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      "valueSha256": "fe373a19874b340076bd9f1d3d5fab942e083c2b3ca71d077ed2e5cb5e44dc83"
+    },
+    {
+      "pointer": "/contentOntologyDraft/concepts/35",
+      "value": {
+        "id": "editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6",
+        "code": "S-DB-ROWCOUNT",
+        "prefLabel": {
+          "language": "ko",
+          "value": "SQL 처리 행 수"
+        },
+        "altLabels": [
+          {
+            "language": "ko",
+            "value": "영향 행 수"
+          },
+          {
+            "language": "en",
+            "value": "ROW_COUNT"
+          }
+        ],
+        "definition": "SQL 명령이 처리한 행의 수를 값이 달라진 개수·업무 성공·인가 완료와 구분해 읽는 개념.",
+        "scopeNote": "현재 교재의 설명·자체 교육 계약에서 추출한 개념 초안이다. 정식 용어·출제기준과의 동등성을 뜻하지 않는다.",
+        "entryKind": "FOCUSED_CONTENT_CONCEPT",
+        "sourceUnitIds": [
+          "editorial:lesson:d8a2193f-d16e-5a2a-a941-4791e60e232d"
+        ],
+        "definitionEvidenceIds": [
+          "editorial:block:069967fd-2a15-5f2f-9bf9-98ebbf75f235",
+          "editorial:question:eb5d67b1-ebfd-5056-807d-7f8d53122128"
+        ],
+        "candidateRef": null,
+        "candidateLinkKind": null,
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      "valueSha256": "64a4e285db1d0f29f6d81b73507d69d708415171ed390ca4d95e0492093cda2b"
+    }
+  ],
+  "selectionOnly": true
+}

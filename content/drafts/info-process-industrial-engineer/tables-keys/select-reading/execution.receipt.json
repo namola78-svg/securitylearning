@@ -1,0 +1,347 @@
+{
+  "status": "PASS",
+  "scope": "SIX_SYNTHETIC_MEMORY_SELECTS_NOT_PRODUCT_AUTHORIZATION_OR_LEARNER_GRADING",
+  "pythonVersion": "3.12.14",
+  "sqliteVersion": "3.53.1",
+  "queryCount": 6,
+  "queryOnly": true,
+  "authorizerSelectReadOnly": true,
+  "before": {
+    "device": [
+      [
+        "D10",
+        "SN-501",
+        "온도계"
+      ],
+      [
+        "D20",
+        "SN-502",
+        "온도계"
+      ]
+    ],
+    "inspection": [
+      [
+        "D10",
+        "2026-10",
+        "정상"
+      ],
+      [
+        "D10",
+        "2026-11",
+        "정상"
+      ],
+      [
+        "D20",
+        "2026-10",
+        "재점검"
+      ],
+      [
+        "D20",
+        "2026-11",
+        "재점검"
+      ]
+    ]
+  },
+  "after": {
+    "device": [
+      [
+        "D10",
+        "SN-501",
+        "온도계"
+      ],
+      [
+        "D20",
+        "SN-502",
+        "온도계"
+      ]
+    ],
+    "inspection": [
+      [
+        "D10",
+        "2026-10",
+        "정상"
+      ],
+      [
+        "D10",
+        "2026-11",
+        "정상"
+      ],
+      [
+        "D20",
+        "2026-10",
+        "재점검"
+      ],
+      [
+        "D20",
+        "2026-11",
+        "재점검"
+      ]
+    ]
+  },
+  "results": [
+    {
+      "code": "S1",
+      "expectedColumns": [
+        "asset_code",
+        "cycle"
+      ],
+      "observedColumns": [
+        "asset_code",
+        "cycle"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-10"
+        ],
+        [
+          "D10",
+          "2026-11"
+        ],
+        [
+          "D20",
+          "2026-10"
+        ],
+        [
+          "D20",
+          "2026-11"
+        ]
+      ],
+      "observedRows": [
+        [
+          "D10",
+          "2026-10"
+        ],
+        [
+          "D10",
+          "2026-11"
+        ],
+        [
+          "D20",
+          "2026-10"
+        ],
+        [
+          "D20",
+          "2026-11"
+        ]
+      ],
+      "sourceDataUnchanged": true,
+      "passed": true
+    },
+    {
+      "code": "S2",
+      "expectedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "observedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ]
+      ],
+      "observedRows": [
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ]
+      ],
+      "sourceDataUnchanged": true,
+      "passed": true
+    },
+    {
+      "code": "S3",
+      "expectedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "observedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ]
+      ],
+      "observedRows": [
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ]
+      ],
+      "sourceDataUnchanged": true,
+      "passed": true
+    },
+    {
+      "code": "S4",
+      "expectedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "observedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ],
+        [
+          "D20",
+          "2026-11",
+          "재점검"
+        ]
+      ],
+      "observedRows": [
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ],
+        [
+          "D20",
+          "2026-11",
+          "재점검"
+        ]
+      ],
+      "sourceDataUnchanged": true,
+      "passed": true
+    },
+    {
+      "code": "S5",
+      "expectedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "observedColumns": [
+        "asset_code",
+        "cycle",
+        "reading"
+      ],
+      "expectedRows": [
+        [
+          "D10",
+          "2026-11",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-11",
+          "재점검"
+        ],
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ]
+      ],
+      "observedRows": [
+        [
+          "D10",
+          "2026-11",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-11",
+          "재점검"
+        ],
+        [
+          "D10",
+          "2026-10",
+          "정상"
+        ],
+        [
+          "D20",
+          "2026-10",
+          "재점검"
+        ]
+      ],
+      "sourceDataUnchanged": true,
+      "passed": true
+    },
+    {
+      "code": "S6",
+      "expectedColumns": [
+        "asset_code",
+        "cycle"
+      ],
+      "observedColumns": [
+        "asset_code",
+        "cycle"
+      ],
+      "expectedRows": [],
+      "observedRows": [],
+      "sourceDataUnchanged": true,
+      "passed": true
+    }
+  ],
+  "inputSha256": {
+    "queries.json": "64c4ffe05c7ddf73acb17d74849639670a239693aa9aedf19c9da66ef69b3046",
+    "extra-fixture.sql": "015bf656e7813462794995784b8f8b70391e918f355de53164d306ed597b20ef",
+    "verify_queries.py": "874884df0215cc8d70a28ebd4f899f27f3fe3934ed46b1c3cfdb6432096563fe",
+    "../lab.sql": "6824dc27038575ac66d01dd68d4790b27d9e44c340b7fb473ed91c449cf81f69"
+  },
+  "productionDatabaseUsed": false,
+  "persistentDatabaseCreated": false,
+  "learnerEvidenceWrites": 0,
+  "officialMappingApproval": "HOLD",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fixed reused reading containers; source fidelity checked independently",
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "securitylearning.fixed-reading-reuse-manifest"
+        },
+        "version": {
+          "const": 1
+        },
+        "baseHead": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "libraryFileId": {
+              "const": "libfile_338e64b2139c8191918a1ccc58525ba9"
+            },
+            "filename": {
+              "type": "string"
+            },
+            "versionId": {
+              "const": "47"
+            },
+            "contentRevision": {
+              "type": "string"
+            },
+            "fixedRawFileSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "capture": {
+              "const": "PREVIOUSLY_MATERIALIZED_FIXED_V47_NOT_CURRENT_LATEST_CLAIM"
+            }
+          },
+          "required": [
+            "libraryFileId",
+            "filename",
+            "versionId",
+            "contentRevision",
+            "fixedRawFileSha256",
+            "capture"
+          ],
+          "additionalProperties": false
+        },
+        "originalFixtureFile": {
+          "type": "string"
+        },
+        "declaredOriginalFixtureSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "originalFixtureBytesAvailable": {
+          "const": false
+        },
+        "historicalReceiptFile": {
+          "type": "string"
+        },
+        "declaredHistoricalReceiptSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "historicalExecutionReusedAsCurrent": {
+          "const": false
+        },
+        "scope": {
+          "const": "FAITHFUL_READING_PROJECTION_AND_NEW_DISPLAY_RECONSTRUCTION"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "officialMappings": {
+          "const": []
+        },
+        "expertApproval": {
+          "const": "HOLD"
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "baseHead",
+        "source",
+        "originalFixtureFile",
+        "declaredOriginalFixtureSha256",
+        "originalFixtureBytesAvailable",
+        "historicalReceiptFile",
+        "declaredHistoricalReceiptSha256",
+        "historicalExecutionReusedAsCurrent",
+        "scope",
+        "files",
+        "officialMappings",
+        "expertApproval",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable"
+      ],
+      "additionalProperties": false
+    },
+    "cases": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "securitylearning.reused-join-display-cases"
+        },
+        "version": {
+          "const": 1
+        },
+        "queries": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "code": {
+                "enum": [
+                  "J01",
+                  "J02",
+                  "J03",
+                  "J04",
+                  "J05",
+                  "J06"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "displaySql": {
+                "type": "string",
+                "minLength": 1
+              },
+              "displaySqlSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "declaredOriginalQuerySha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "originalQueryByteIdentityVerified": {
+                "const": false
+              },
+              "displaySqlMatchesDeclaredQuerySha256": {
+                "type": "boolean"
+              },
+              "expectedColumns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "expectedRows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "integer",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "code",
+              "title",
+              "displaySql",
+              "displaySqlSha256",
+              "declaredOriginalQuerySha256",
+              "originalQueryByteIdentityVerified",
+              "displaySqlMatchesDeclaredQuerySha256",
+              "expectedColumns",
+              "expectedRows"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "queries",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable"
+      ],
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "securitylearning.reconstructed-join-inputs"
+        },
+        "version": {
+          "const": 1
+        },
+        "scope": {
+          "const": "RECONSTRUCTED_FROM_DISPLAYED_TABLES_NOT_ORIGINAL_FIXTURE_BYTES"
+        },
+        "tables": {
+          "type": "object",
+          "properties": {
+            "courses": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "enrollments": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "courses",
+            "enrollments"
+          ],
+          "additionalProperties": false
+        },
+        "originalFixtureBytesAvailable": {
+          "const": false
+        },
+        "originalFixtureByteIdentityVerified": {
+          "const": false
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "scope",
+        "tables",
+        "originalFixtureBytesAvailable",
+        "originalFixtureByteIdentityVerified",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

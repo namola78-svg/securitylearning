@@ -1,0 +1,290 @@
+{
+  "status": "PASS",
+  "scope": "CURRENT_RECONSTRUCTED_DISPLAY_INPUTS_NOT_ORIGINAL_FIXTURE_BYTE_REEXECUTION",
+  "queries": 6,
+  "pythonVersion": "3.12.14",
+  "sqliteVersion": "3.53.1",
+  "before": {
+    "courses": [
+      [
+        "C1",
+        "기초"
+      ],
+      [
+        "C2",
+        "심화"
+      ],
+      [
+        "C3",
+        "선택"
+      ]
+    ],
+    "enrollments": [
+      [
+        "E1",
+        "C1",
+        "ACTIVE",
+        null
+      ],
+      [
+        "E2",
+        "C1",
+        "ACTIVE",
+        "R1"
+      ],
+      [
+        "E3",
+        "C1",
+        "CANCELLED",
+        "R2"
+      ],
+      [
+        "E4",
+        "C2",
+        "CANCELLED",
+        null
+      ]
+    ]
+  },
+  "after": {
+    "courses": [
+      [
+        "C1",
+        "기초"
+      ],
+      [
+        "C2",
+        "심화"
+      ],
+      [
+        "C3",
+        "선택"
+      ]
+    ],
+    "enrollments": [
+      [
+        "E1",
+        "C1",
+        "ACTIVE",
+        null
+      ],
+      [
+        "E2",
+        "C1",
+        "ACTIVE",
+        "R1"
+      ],
+      [
+        "E3",
+        "C1",
+        "CANCELLED",
+        "R2"
+      ],
+      [
+        "E4",
+        "C2",
+        "CANCELLED",
+        null
+      ]
+    ]
+  },
+  "results": [
+    {
+      "code": "J01",
+      "columns": [
+        "course_id",
+        "enrollment_id",
+        "status",
+        "reviewer"
+      ],
+      "observedRows": [
+        [
+          "C1",
+          "E1",
+          "ACTIVE",
+          null
+        ],
+        [
+          "C1",
+          "E2",
+          "ACTIVE",
+          "R1"
+        ],
+        [
+          "C1",
+          "E3",
+          "CANCELLED",
+          "R2"
+        ],
+        [
+          "C2",
+          "E4",
+          "CANCELLED",
+          null
+        ],
+        [
+          "C3",
+          null,
+          null,
+          null
+        ]
+      ],
+      "displayedRowsMatched": true,
+      "sourceDataUnchanged": true
+    },
+    {
+      "code": "J02",
+      "columns": [
+        "course_id",
+        "enrollment_id",
+        "status",
+        "reviewer"
+      ],
+      "observedRows": [
+        [
+          "C1",
+          "E1",
+          "ACTIVE",
+          null
+        ],
+        [
+          "C1",
+          "E2",
+          "ACTIVE",
+          "R1"
+        ],
+        [
+          "C2",
+          null,
+          null,
+          null
+        ],
+        [
+          "C3",
+          null,
+          null,
+          null
+        ]
+      ],
+      "displayedRowsMatched": true,
+      "sourceDataUnchanged": true
+    },
+    {
+      "code": "J03",
+      "columns": [
+        "course_id",
+        "enrollment_id",
+        "status",
+        "reviewer"
+      ],
+      "observedRows": [
+        [
+          "C1",
+          "E1",
+          "ACTIVE",
+          null
+        ],
+        [
+          "C1",
+          "E2",
+          "ACTIVE",
+          "R1"
+        ]
+      ],
+      "displayedRowsMatched": true,
+      "sourceDataUnchanged": true
+    },
+    {
+      "code": "J04",
+      "columns": [
+        "course_id",
+        "enrollment_id",
+        "status",
+        "reviewer"
+      ],
+      "observedRows": [
+        [
+          "C1",
+          "E1",
+          "ACTIVE",
+          null
+        ],
+        [
+          "C1",
+          "E2",
+          "ACTIVE",
+          "R1"
+        ],
+        [
+          "C3",
+          null,
+          null,
+          null
+        ]
+      ],
+      "displayedRowsMatched": true,
+      "sourceDataUnchanged": true
+    },
+    {
+      "code": "J05",
+      "columns": [
+        "course_id",
+        "join_rows",
+        "active_enrollments",
+        "known_reviewers"
+      ],
+      "observedRows": [
+        [
+          "C1",
+          2,
+          2,
+          1
+        ],
+        [
+          "C2",
+          1,
+          0,
+          0
+        ],
+        [
+          "C3",
+          1,
+          0,
+          0
+        ]
+      ],
+      "displayedRowsMatched": true,
+      "sourceDataUnchanged": true
+    },
+    {
+      "code": "J06",
+      "columns": [
+        "course_id"
+      ],
+      "observedRows": [
+        [
+          "C1"
+        ]
+      ],
+      "displayedRowsMatched": true,
+      "sourceDataUnchanged": true
+    }
+  ],
+  "inputSha256": {
+    "display-cases.json": "f8a2113c61a4f17f29c06e29f7772351ce07fd28a6879dfa6162013cf7fed208",
+    "reconstructed-inputs.json": "a032654c1304c4730a132f8621416fd2600c7d2c14f066ae0d5e971faf74e681",
+    "reconstructed-schema.sql": "ddb6ba7897c67a1da0ffae34ab56421fa1287962465b87f917617af80f1aa544",
+    "verify_reconstructed.py": "320e297ceef3ed4fc3ba8947f052dea6288b75d477ae6fcb11c2f3a9b2874308"
+  },
+  "originalFixtureByteIdentityVerified": false,
+  "originalQueryByteIdentityVerified": false,
+  "productionDatabaseUsed": false,
+  "persistentDatabaseCreated": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

@@ -1,0 +1,42 @@
+name: Industrial SELECT companion
+
+on:
+  pull_request:
+    paths:
+      - 'content/drafts/info-process-industrial-engineer/tables-keys/**'
+      - 'content/INFO_PROCESS_INDUSTRIAL_READING_PATH_20261025.md'
+      - 'content/validation/schema-engine-linux-cp312.lock'
+      - 'scripts/select_reading_review.py'
+      - 'tests/test_select_reading.py'
+      - '.github/workflows/select-reading.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  select-reading:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # existing repository v6 pin
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # existing repository v6 pin
+        with:
+          python-version: '3.12'
+      - name: Existing locked schema engine
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: SELECT companion regressions
+        run: python -m unittest discover -s tests -p 'test_select_reading.py' -v
+      - name: Schema, graph and six memory queries
+        run: python scripts/select_reading_review.py > select-reading-result.json
+      - name: Preserve result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # existing repository v6 pin
+        with:
+          name: select-reading-${{ github.event.pull_request.head.sha }}
+          path: select-reading-result.json
+          if-no-files-found: warn
