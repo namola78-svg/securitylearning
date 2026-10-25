@@ -181,3 +181,8 @@
 | [EXP-QAW](https://www.sei.cmu.edu/documents/716/2003_005_001_14249.pdf) | §3.8, 인쇄 p.11 / PDF p.23: scenario refinement | 제한된 기술 참고 / 공식 매핑 승인 아님 |
 
 단원·내용 블록·문제·카드·실습별 원본 편집 ID·snapshot 포인터·해시는 [module.json](module.json)과 [source.snapshot.json](source.snapshot.json)에 연결했다. 학습목표 연결은 AI 편집 제안이다.
+
+
+## 현황 조사 사례로 이어 읽기
+
+[서로 다른 자료로 조사 범위 정하기](investigation-case.ko.md)는 문서·가상 관찰·담당자 의견·제약 후보·목표 제안을 나누는 독자 사례다. 조사표와 다섯 확인 질문·해설은 점수 없는 자율연습이며 기존 문항·실습·배점에 추가하지 않는다.
