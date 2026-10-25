@@ -5,7 +5,28 @@
 152개 편집 엔티티와 465개 관계를 전수 대조했다. 참조·방향·과정 소유권은 로컬 검사 PASS다. **의미 동일성, 공식 출제기준 매핑, canonical ID 및 운영 공개는 승인하지 않았다.** 네 패키지 바이트와 기존 편집 ID·관계는 모두 보존한다.
 
 
-## 후속 검증 — 정식 스키마 엔진 및 사람 검토표
+## 최신 후속 검증 — 원문 근거 연결 복구
+
+고정 교재 version47의 전체 HTML SHA-256을 다시 확인하고, 기존 선택 스냅샷에서 빠진 근거 엔티티11개를 원래 ID/값으로 별도 캡처했다. 교재20개 개념의 원고/정의 근거 참조52개가 고유39개 원형에 연결된다. 기존224개 선택 값과 추가11개, 총235개 선택 값을 같은 원본의 JSON pointer에서 직접 대조했다. 원본을 동적으로 실행하지 않았다.
+
+[정의 원문 근거 연결 대장](source-chain.ko.md) · [별도 추가 캡처/검토표 연결](source-chain.json) · [원본 바이트를 제공한 검증 결과](followup-source-chain/raw-source-result.json) · [이번 회귀 결과](followup-source-chain/validation.json).
+
+catalogue의 과거 sourceFiles 두 Git blob도 원래 SHA로 읽었다. 17개 정의의 판·정의·포함/제외 범위가 현재 catalogue와 같고, 과거 검토표17개 subjectBindingSha256 및 정의 recordSha256이 모두 일치한다. 개인의 직접 심사가 아닌 과거 AI 위임 편집 기록과 OPEN/null 판정을 그대로 보존한다. 과거 전체 파일을 현재 ontology 경로로 복원하거나 새 승인으로 사용하지 않는다.
+
+추가 캡처는 source-chain.json에만 저장했다. source-values.json·ontology-catalog.json·semantic-review.json·29개 후보 분류/이유/질문과 원래152개ID·465개관계는 변경0이다. 원문 근거 연결의 존재/동일성 확인과 의미 동일성·출제범위·권리 승인은 별도다. 전체 교재36개 정의 중 기존20개 대조 범위도 그대로이며 추가11개는 새 정의가 아니라 그20개의 근거 엔티티다.
+
+기본 CI는 저장된 선택 값/참조와 과거 subject binding을 검사한다. 전체 원본 바이트를 새로 제공하지 않은 실행은 rawSourceChecks=NOT_PROVIDED로 표시한다. 이번 로컬 실행은 고정 HTML과 두 원래 Git blob을 제공해 원본 대조까지 통과했다. 이전 NOT_RUN/76개 결과를 덮어쓰지 않고 이번 결과를 별도 기록했다. 이번에는 기존76개와 새 원문 근거 회귀22개, 총98개 테스트가 통과했다.
+
+재현:
+
+```bash
+python3 scripts/four_package_source_chain.py
+python3 -m unittest discover -s tests -p 'test_four_package_source_chain.py' -v
+# 원본 전체 바이트의 새 대조가 필요한 경우에만 고정 원형 파일을 제공
+python3 scripts/four_package_source_chain.py --handbook /path/to/version47.html --catalog-drafts /path/to/original-drafts.json --catalog-worksheet /path/to/original-worksheet.json
+```
+
+## 이전 후속 검증 — 정식 스키마 엔진 및 사람 검토표
 
 2026-10-25 후속 실행에서 기존 hash lock의6개 wheel SHA-256을 검증해 격리 환경에 설치했다. **정식 Draft202012 엔진8문서 PASS, 승인/권리/canonical/공식 매핑 변형24건 모두 거부**했다. 새 검사49개·스키마 회귀8개·보존 온톨로지 회귀19개, 총76개 테스트가 통과했다. 아래의47개/19개 및 스키마 NOT_RUN은 최초 제출 시점의 기록이며 덮어쓰지 않는다.
 

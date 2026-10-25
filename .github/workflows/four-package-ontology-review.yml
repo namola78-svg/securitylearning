@@ -19,8 +19,10 @@ on:
       - 'SKOS_PROJECTION_SPEC.md'
       - 'scripts/four_package_ontology_review.py'
       - 'scripts/four_package_schema_review.py'
+      - 'scripts/four_package_source_chain.py'
       - 'tests/test_four_package_review.py'
       - 'tests/test_four_package_schema_review.py'
+      - 'tests/test_four_package_source_chain.py'
       - '.github/workflows/four-package-ontology-review.yml'
 
 permissions:
@@ -39,12 +41,18 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_four_package_review.py' -v
       - name: Fixed editorial graph and review candidate audit
         run: python3 scripts/four_package_ontology_review.py > four-package-review-result.json
+      - name: Source-chain mutation regressions
+        run: python3 -m unittest discover -s tests -p 'test_four_package_source_chain.py' -v
+      - name: Captured definition evidence and historical subject bindings
+        run: python3 scripts/four_package_source_chain.py > four-package-source-chain-result.json
       - name: Preserve result
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: four-package-review-${{ github.event.pull_request.head.sha }}
-          path: four-package-review-result.json
+          path: |
+            four-package-review-result.json
+            four-package-source-chain-result.json
           if-no-files-found: warn
 
   schema:
