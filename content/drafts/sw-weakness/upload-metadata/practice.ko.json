@@ -1,0 +1,100 @@
+{
+  "format": "securitylearning.programme-unscored-practice",
+  "formatRevision": 1,
+  "programmeId": "prog:sw_weakness_diagnostician",
+  "questions": [
+    {
+      "id": "editorial:seven-domain:30454228-c6c3-5533-bb52-05ffd09d8cf2",
+      "code": "TD07-Q1",
+      "prompt": "P1과 P2의 결과가 다른 이유와 P1 통과의 한계를 쓰라.",
+      "modelAnswer": "상한 1048576은 포함되지만 1048577은 초과하기 때문이다. P1은 메타데이터만 통과했으며 실제 PDF의 안전성이나 업로드 주체의 권한을 확인한 것은 아니다.",
+      "explanation": "크기 경계 검사와 파일 내용·권한 검증을 구별한다.",
+      "answerCriteria": [
+        "포함 상한을 정확히 적는다.",
+        "초과를 구분한다.",
+        "파일 내용·인가 검사가 별도임을 명시한다."
+      ],
+      "objectiveIds": [
+        "editorial:seven-domain:23e0f673-b9d0-5ff8-b401-b09fa4c68f54",
+        "editorial:seven-domain:5a56492b-da08-5b97-9453-2aace420c0dd"
+      ],
+      "conceptIds": [
+        "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+        "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+        "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:0c9666f5-5459-5c4b-9fb0-e49a5919e649",
+        "editorial:scenario-evidence:814f4094-1914-5c47-9379-177bddb140e0"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:seven-domain:407caebb-6e14-5c8f-b88e-d9ee60a3e2f1",
+      "code": "TD07-Q2",
+      "prompt": "P3와 P4를 숫자 100과 1로 보정해 허용하면 원래 계약을 지키는가?",
+      "modelAnswer": "아니다. 계약은 bool을 제외한 정확한 정수만 허용하고 자동 변환을 하지 않는다. 문자열·bool 보정은 계약 변경이다.",
+      "explanation": "개별 언어의 변환 가능성과 입력 계약의 허용 조건은 다르다.",
+      "answerCriteria": [
+        "문자열과 bool을 구분한다.",
+        "정확한 정수 조건을 보존한다.",
+        "보정이 계약 변경임을 말한다."
+      ],
+      "objectiveIds": [
+        "editorial:seven-domain:23e0f673-b9d0-5ff8-b401-b09fa4c68f54"
+      ],
+      "conceptIds": [
+        "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+        "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+        "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:73325164-9550-5ecf-a6a4-77a629dc1f52",
+        "editorial:scenario-evidence:e745c291-28d6-5503-9a6c-9cd1e127062d"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    }
+  ],
+  "exercise": {
+    "id": "editorial:practice:4dcf04ba-04d4-515a-a778-ff1e1a2972ed",
+    "code": "TD07-EX1",
+    "titleKo": "TD07 자기 설명 기록과 메타데이터 합성 회귀",
+    "prompt": "원본 워크시트의 두 과제를 수행한다. P1~P4 기대값을 먼저 적고 verify_lab.py의 새 합성 관찰을 별도 칸에 대조한다. 원본 AUTHOR_EXPECTATION_NOT_EXECUTED를 고치지 않는다. 하한·자료형·확장자 추가 사례와 잘못된 검사 대조군을 비교한다. 메타데이터 허용/거절 사유, 실제 파일 내용 미검증, 업로드 권한 미검증, 다음 확인 계획을 나누어 기록한다.",
+    "objectiveIds": [
+      "editorial:seven-domain:23e0f673-b9d0-5ff8-b401-b09fa4c68f54",
+      "editorial:seven-domain:5a56492b-da08-5b97-9453-2aace420c0dd"
+    ],
+    "conceptIds": [
+      "editorial:concept:cce87c1e-fe69-58ce-bafc-5030f995eee7",
+      "editorial:concept:23adb81c-ba65-5d0d-9427-984a1b1a0de9",
+      "editorial:concept:a6f0fb5d-98af-530e-a37d-4b3f91d8b393"
+    ],
+    "scenarioEvidenceIds": [
+      "editorial:scenario-evidence:0c9666f5-5459-5c4b-9fb0-e49a5919e649",
+      "editorial:scenario-evidence:814f4094-1914-5c47-9379-177bddb140e0",
+      "editorial:scenario-evidence:73325164-9550-5ecf-a6a4-77a629dc1f52",
+      "editorial:scenario-evidence:e745c291-28d6-5503-9a6c-9cd1e127062d"
+    ],
+    "scored": false,
+    "automaticGrading": false,
+    "criteria": [
+      "식별자·자료형·대상 범위를 보존한다.",
+      "제공되지 않은 결과를 단정하지 않는다.",
+      "원본 미실행과 새 합성 관찰을 분리한다.",
+      "메타데이터 허용을 안전·업로드 허가로 쓰지 않는다."
+    ]
+  },
+  "scoring": {
+    "scored": false,
+    "passThreshold": null,
+    "automaticGrading": false,
+    "learnerEvidenceWrites": 0
+  },
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

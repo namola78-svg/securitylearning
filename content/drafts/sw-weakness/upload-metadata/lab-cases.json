@@ -1,0 +1,135 @@
+{
+  "format": "securitylearning.sw-td07-synthetic-cases",
+  "formatRevision": 1,
+  "originalCaseExecutionState": "AUTHOR_EXPECTATION_NOT_EXECUTED",
+  "cases": [
+    {
+      "code": "P1",
+      "origin": "ORIGINAL_EXPECTATION_REEXPRESSED",
+      "extension": ".pdf",
+      "size": 1048576,
+      "expectedDecision": "ALLOW",
+      "expectedReason": "METADATA_ALLOW"
+    },
+    {
+      "code": "P2",
+      "origin": "ORIGINAL_EXPECTATION_REEXPRESSED",
+      "extension": ".pdf",
+      "size": 1048577,
+      "expectedDecision": "REJECT",
+      "expectedReason": "SIZE_RANGE"
+    },
+    {
+      "code": "P3",
+      "origin": "ORIGINAL_EXPECTATION_REEXPRESSED",
+      "extension": ".pdf",
+      "size": "100",
+      "expectedDecision": "REJECT",
+      "expectedReason": "SIZE_TYPE"
+    },
+    {
+      "code": "P4",
+      "origin": "ORIGINAL_EXPECTATION_REEXPRESSED",
+      "extension": ".pdf",
+      "size": true,
+      "expectedDecision": "REJECT",
+      "expectedReason": "SIZE_TYPE"
+    },
+    {
+      "code": "X1",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": ".pdf",
+      "size": 1,
+      "expectedDecision": "ALLOW",
+      "expectedReason": "METADATA_ALLOW"
+    },
+    {
+      "code": "X2",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": ".pdf",
+      "size": 0,
+      "expectedDecision": "REJECT",
+      "expectedReason": "SIZE_RANGE"
+    },
+    {
+      "code": "X3",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": ".pdf",
+      "size": -1,
+      "expectedDecision": "REJECT",
+      "expectedReason": "SIZE_RANGE"
+    },
+    {
+      "code": "X4",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": ".pdf",
+      "size": 100.0,
+      "expectedDecision": "REJECT",
+      "expectedReason": "SIZE_TYPE"
+    },
+    {
+      "code": "X5",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": ".pdf",
+      "size": false,
+      "expectedDecision": "REJECT",
+      "expectedReason": "SIZE_TYPE"
+    },
+    {
+      "code": "X6",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": ".pdf",
+      "size": null,
+      "expectedDecision": "REJECT",
+      "expectedReason": "SIZE_TYPE"
+    },
+    {
+      "code": "X7",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": ".PDF",
+      "size": 100,
+      "expectedDecision": "REJECT",
+      "expectedReason": "EXTENSION"
+    },
+    {
+      "code": "X8",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": ".pdf.exe",
+      "size": 100,
+      "expectedDecision": "REJECT",
+      "expectedReason": "EXTENSION"
+    },
+    {
+      "code": "X9",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": "pdf",
+      "size": 100,
+      "expectedDecision": "REJECT",
+      "expectedReason": "EXTENSION"
+    },
+    {
+      "code": "X10",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": "",
+      "size": 100,
+      "expectedDecision": "REJECT",
+      "expectedReason": "EXTENSION"
+    },
+    {
+      "code": "X11",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": null,
+      "size": 100,
+      "expectedDecision": "REJECT",
+      "expectedReason": "EXTENSION"
+    },
+    {
+      "code": "X12",
+      "origin": "NEW_SYNTHETIC_BOUNDARY",
+      "extension": ".pdf",
+      "size": 100,
+      "expectedDecision": "ALLOW",
+      "expectedReason": "METADATA_ALLOW"
+    }
+  ]
+}
