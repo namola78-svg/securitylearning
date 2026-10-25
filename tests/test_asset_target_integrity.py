@@ -68,7 +68,7 @@ class AssetTargetIntegrityTests(unittest.TestCase):
             result = validate_repository(self.root, require_index=True)
         self.assertEqual(result['errors'], [])
         self.assertEqual(result['modulesChecked'], 17)
-        self.assertEqual(result['assetRecordsChecked'], 845)
+        self.assertEqual(result['assetRecordsChecked'], 846)
         self.assertEqual(result['moduleEditorialDefinitionIdsChecked'], 619)
         self.assertEqual(before, {p: p.read_bytes() for p in before})
         self.assertFalse(result['publishable'])

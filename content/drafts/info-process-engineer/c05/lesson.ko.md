@@ -202,3 +202,8 @@ class TeachingStack:
 - `editorial:reference:fe7fcf8f-b807-5002-8e7d-39a53fcdd2ca` / DS-PY-TUTORIAL: [Python 3.12 — Data Structures](https://docs.python.org/3.12/tutorial/datastructures.html) — §5.1, §5.1.1, §5.1.2. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
 
 출제기준 참조는 module.json의 programme·conceptBinding·mappingReferences에 연결했다. 이전 고정 기록의 버전·PDF 위치를 승계했으며 이번에 공식 PDF를 재판독하지 않았다. PROPOSED/UNRESOLVED를 확정 출제범위로 승격하지 않는다. 전문가·저작권·정식 온톨로지/매핑·운영 공개는 HOLD다.
+
+
+## draft-4 보충 읽기 — 미완료 괄호를 LIFO로 추적하기
+
+[괄호 중첩 사례·15행 종이 추적·자율 확인6개](bracket-nesting-case.ko.md)에서 가장 최근 여는 괄호와 다음 닫는 괄호를 비교한다. 정상·종류 불일치·빈 상태·닫힘 누락을 구분하며, 기존7문항·4카드·2실습·30점에 합산하지 않는다. 기존 취소 기록·코드·실행 영수증을 보존하고 새 예제 실행은 없다.

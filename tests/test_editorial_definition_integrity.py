@@ -73,7 +73,7 @@ class EditorialDefinitionIntegrityTests(unittest.TestCase):
         self.assertEqual(result['moduleEditorialDefinitionIdsChecked'], 619)
         self.assertEqual(Counter(eid.split(':')[1] for eid in checker.editorial_ids),
                          {'lesson': 17, 'objective': 71, 'block': 231, 'question': 166, 'practice': 34, 'flashcard': 100})
-        self.assertEqual(result['assetRecordsChecked'], 845)
+        self.assertEqual(result['assetRecordsChecked'], 846)
         self.assertEqual(result['sharedExercisesChecked'], 1)
         self.assertFalse(result['publishable'])
         self.assertEqual(before, {p: p.read_bytes() for p in before})
