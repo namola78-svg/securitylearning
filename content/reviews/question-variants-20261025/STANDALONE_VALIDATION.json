@@ -1,0 +1,89 @@
+{
+  "recordedAtKst": "2026-10-25T21:42:11.705487+09:00",
+  "summary": {
+    "questionComparison": "PASS 166문항: 전항목 일치154/차이12; 질문157/답안155/해설154",
+    "rawHandbook": "PASS v47 원본 SHA-256/224개 선택 값",
+    "repositoryPreservation": "PASS PR114/118 입력29파일 동일 Git blob",
+    "reviewCoverage": "PASS 12문항·36개 원문 쌍·24개 루브릭 기준·목표 연결 차이9건",
+    "regression": "PASS 23/23 unittest",
+    "scope": "원격 CI·제품 실행·학습자 채점·전문가 승인 NOT_RUN",
+    "reportStructure": "PASS 12문항/36원문 쌍/빈 검토란12건; JavaScript 구문 PASS; 브라우저 렌더링 NOT_RUN(Chromium 없음)"
+  },
+  "commands": [
+    "python scripts/check_regression.py",
+    "python scripts/check_regression.py --handbook-html <verified-v47.html>",
+    "python -m unittest discover -s tests -v"
+  ],
+  "regressionTests": {
+    "run": 23,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "defaultChecker": {
+    "status": "PASS_INPUTS_UNCHANGED_NOT_SEMANTIC_APPROVAL",
+    "counts": {
+      "questions": 166,
+      "allFieldsMatch": 154,
+      "variants": 12,
+      "promptMatches": 157,
+      "answerMatches": 155,
+      "explanationMatches": 154
+    },
+    "issues": [],
+    "textChanges": [],
+    "assessmentChanges": [],
+    "handbookMode": "selected_captured_values",
+    "semanticEquivalenceApproved": false,
+    "reviewer": null,
+    "decision": null,
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "inputWrites": 0,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0
+  },
+  "rawHtmlChecker": {
+    "status": "PASS_INPUTS_UNCHANGED_NOT_SEMANTIC_APPROVAL",
+    "counts": {
+      "questions": 166,
+      "allFieldsMatch": 154,
+      "variants": 12,
+      "promptMatches": 157,
+      "answerMatches": 155,
+      "explanationMatches": 154
+    },
+    "issues": [],
+    "textChanges": [],
+    "assessmentChanges": [],
+    "handbookMode": "raw_html",
+    "semanticEquivalenceApproved": false,
+    "reviewer": null,
+    "decision": null,
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "inputWrites": 0,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0
+  },
+  "semanticEquivalenceApproved": false,
+  "reviewer": null,
+  "decision": null,
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "inputContentWrites": 0,
+  "githubWrites": 0,
+  "reportChecks": {
+    "htmlStructure": "PASS",
+    "articles": 12,
+    "originalTextPairs": 36,
+    "uniqueIds": 26,
+    "blankReviewRows": 12,
+    "localTargets": "PASS",
+    "browserRendering": "NOT_RUN; local Chromium unavailable",
+    "memoExport": "PASS using isolated JavaScript event stub; 12 decisions remain null; no browser rendering"
+  }
+}

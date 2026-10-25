@@ -1,0 +1,36 @@
+name: Unadjudicated question variant probes
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'scripts/question_variant_probes.py'
+      - 'scripts/question_variant_review.py'
+      - 'tests/test_question_variant_probes.py'
+      - 'tests/test_question_variant_review.py'
+      - '.github/workflows/question-variant-probes.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  probes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Read-only source drift and unadjudicated probes
+        run: |
+          python scripts/question_variant_review.py
+          python scripts/question_variant_probes.py
+      - name: Source and probe mutation regressions
+        run: |
+          python -m unittest discover -s tests -p 'test_question_variant_review.py' -v
+          python -m unittest discover -s tests -p 'test_question_variant_probes.py' -v

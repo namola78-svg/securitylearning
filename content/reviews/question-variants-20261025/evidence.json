@@ -1,0 +1,1998 @@
+[
+  {
+    "reviewId": "C02-Q1",
+    "module": "C02",
+    "questionId": "Q1",
+    "sourceEntityId": "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790",
+    "handbookPointer": "/entities/30",
+    "practicePath": "content/drafts/info-process-engineer/c02/practice.ko.json",
+    "practicePointer": "/questions/0",
+    "modulePath": "content/drafts/info-process-engineer/c02/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c02/answers.ko.md",
+    "answerAnchor": "q1",
+    "answerSection": "<a id=\"q1\"></a>\n## Q1. '안전하게 검색한다'에서 먼저 확인할 것은?\n\n**정답 예시**: 보호 대상·허용/금지 행위·적용 조건과 충족 여부를 판단할 방법을 확인한다.\n\n**해설**: '안전'만으로 구현 대상과 판정 기준이 정해지지 않는다. 특정 보안 제품을 쓰기로 임의 결정하는 답은 근거가 부족하다.\n\n**평가**: 보호 대상 또는 허용/금지 행위를 구체화할 질문(1점); 적용 조건과 관찰/판정 방법을 확인할 질문(1점).\n\n",
+    "repositoryText": {
+      "prompt": "'안전하게 검색한다'에서 먼저 확인할 것은?",
+      "answer": "보호 대상·허용/금지 행위·적용 조건과 충족 여부를 판단할 방법을 확인한다.",
+      "explanation": "'안전'만으로 구현 대상과 판정 기준이 정해지지 않는다. 특정 보안 제품을 쓰기로 임의 결정하는 답은 근거가 부족하다."
+    },
+    "handbookText": {
+      "prompt": "'안전하게 검색한다'에서 먼저 확인할 것은?",
+      "answer": "무엇을 보호하고 어떤 행위·조건을 허용하거나 막을지, 충족 여부를 어떻게 관찰할지 확인한다.",
+      "explanation": "'안전'이라는 평가어만으로는 구현 대상과 검토 기준이 정해지지 않는다."
+    },
+    "normalizedMatches": {
+      "prompt": true,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q1",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "'안전하게 검색한다'에서 먼저 확인할 것은?",
+      "answerRef": "answers.ko.md#q1",
+      "modelAnswer": "보호 대상·허용/금지 행위·적용 조건과 충족 여부를 판단할 방법을 확인한다.",
+      "rationale": "'안전'만으로 구현 대상과 판정 기준이 정해지지 않는다. 특정 보안 제품을 쓰기로 임의 결정하는 답은 근거가 부족하다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q1-R1",
+            "points": 1,
+            "text": "보호 대상 또는 허용/금지 행위를 구체화할 질문"
+          },
+          {
+            "id": "Q1-R2",
+            "points": 1,
+            "text": "적용 조건과 관찰/판정 방법을 확인할 질문"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q1",
+        "Q1-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790",
+        "jsonPointer": "/entities/30",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "392d3e561ee9799a4ee175648224a6f1b685b18bf2ae8ebaeee6daa9a9648c64",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/19",
+        "capturedLibraryEntityPointer": "/entities/30",
+        "entityId": "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790",
+        "entitySha256": "392d3e561ee9799a4ee175648224a6f1b685b18bf2ae8ebaeee6daa9a9648c64",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "'안전하게 검색한다'에서 먼저 확인할 것은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "무엇을 보호하고 어떤 행위·조건을 허용하거나 막을지, 충족 여부를 어떻게 관찰할지 확인한다.",
+      "explanation": "'안전'이라는 평가어만으로는 구현 대상과 검토 기준이 정해지지 않는다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "repositoryText": "명확성·일관성·검증 가능성을 구분해 점검한다.",
+        "handbookText": "명확성·일관성·검증 가능성을 각각 다른 질문으로 확인한다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/21",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+        "repositoryText": "개별 문장·요구사항 집합의 결함을 ID와 연결한다.",
+        "handbookText": "단일 문장과 요구사항 집합의 문제를 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/22",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+        "repositoryText": "제안·가정·미확정 결정·개발 영향을 구분해 기록한다.",
+        "handbookText": "근거·수정 제안·미확정 사항·개발 영향을 검토 기록으로 남긴다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/23",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "repositoryText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "handbookText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/602",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": "OV-C02-Q1"
+  },
+  {
+    "reviewId": "C02-Q2",
+    "module": "C02",
+    "questionId": "Q2",
+    "sourceEntityId": "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
+    "handbookPointer": "/entities/31",
+    "practicePath": "content/drafts/info-process-engineer/c02/practice.ko.json",
+    "practicePointer": "/questions/1",
+    "modulePath": "content/drafts/info-process-engineer/c02/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c02/answers.ko.md",
+    "answerAnchor": "q2",
+    "answerSection": "<a id=\"q2\"></a>\n## Q2. Q-R2와 Q-R3은 왜 함께 읽을 때 문제가 드러나는가?\n\n**정답 예시**: 동일한 최초 검색에 서로 다른 유일 기본 정렬을 지정해 동시에 적용할 수 없기 때문이다.\n\n**해설**: 요구 집합의 일관성 문제다. 사용자 선택 정렬이나 다른 화면이라는 조건은 주어지지 않았다.\n\n**평가**: 두 요구 ID와 동일 적용 조건을 연결(1점); 임의 조건을 보태지 않고 충돌을 설명(1점).\n\n",
+    "repositoryText": {
+      "prompt": "Q-R2와 Q-R3은 왜 함께 읽을 때 문제가 드러나는가?",
+      "answer": "동일한 최초 검색에 서로 다른 유일 기본 정렬을 지정해 동시에 적용할 수 없기 때문이다.",
+      "explanation": "요구 집합의 일관성 문제다. 사용자 선택 정렬이나 다른 화면이라는 조건은 주어지지 않았다."
+    },
+    "handbookText": {
+      "prompt": "Q-R2와 Q-R3은 왜 한 문장씩 읽을 때보다 함께 읽을 때 문제가 드러나는가?",
+      "answer": "동일한 최초 검색 조건에 서로 다른 기본 정렬을 요구하기 때문이다.",
+      "explanation": "요구 집합의 일관성 문제다. 선택 정렬 옵션이 있다는 가정을 임의로 보태면 안 된다."
+    },
+    "normalizedMatches": {
+      "prompt": false,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q2",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO2"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "Q-R2와 Q-R3은 왜 함께 읽을 때 문제가 드러나는가?",
+      "answerRef": "answers.ko.md#q2",
+      "modelAnswer": "동일한 최초 검색에 서로 다른 유일 기본 정렬을 지정해 동시에 적용할 수 없기 때문이다.",
+      "rationale": "요구 집합의 일관성 문제다. 사용자 선택 정렬이나 다른 화면이라는 조건은 주어지지 않았다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q2-R1",
+            "points": 1,
+            "text": "두 요구 ID와 동일 적용 조건을 연결"
+          },
+          {
+            "id": "Q2-R2",
+            "points": 1,
+            "text": "임의 조건을 보태지 않고 충돌을 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q2",
+        "Q2-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
+        "jsonPointer": "/entities/31",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "d4a6ebebdc1e0fac704ce588719f142b1b75aac7040daf7b09482feaff0f1eea",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/20",
+        "capturedLibraryEntityPointer": "/entities/31",
+        "entityId": "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
+        "entitySha256": "d4a6ebebdc1e0fac704ce588719f142b1b75aac7040daf7b09482feaff0f1eea",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "Q-R2와 Q-R3은 왜 한 문장씩 읽을 때보다 함께 읽을 때 문제가 드러나는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "동일한 최초 검색 조건에 서로 다른 기본 정렬을 요구하기 때문이다.",
+      "explanation": "요구 집합의 일관성 문제다. 선택 정렬 옵션이 있다는 가정을 임의로 보태면 안 된다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "repositoryText": "명확성·일관성·검증 가능성을 구분해 점검한다.",
+        "handbookText": "명확성·일관성·검증 가능성을 각각 다른 질문으로 확인한다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/21",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+        "repositoryText": "개별 문장·요구사항 집합의 결함을 ID와 연결한다.",
+        "handbookText": "단일 문장과 요구사항 집합의 문제를 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/22",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+        "repositoryText": "제안·가정·미확정 결정·개발 영향을 구분해 기록한다.",
+        "handbookText": "근거·수정 제안·미확정 사항·개발 영향을 검토 기록으로 남긴다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/23",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "repositoryText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "handbookText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/602",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": null
+  },
+  {
+    "reviewId": "C02-Q3",
+    "module": "C02",
+    "questionId": "Q3",
+    "sourceEntityId": "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
+    "handbookPointer": "/entities/32",
+    "practicePath": "content/drafts/info-process-engineer/c02/practice.ko.json",
+    "practicePointer": "/questions/2",
+    "modulePath": "content/drafts/info-process-engineer/c02/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c02/answers.ko.md",
+    "answerAnchor": "q3",
+    "answerSection": "<a id=\"q3\"></a>\n## Q3. Q-R1에 '2초 이내'만 추가하면 검증 가능한 요구로 충분한가?\n\n**정답 예시**: 충분하지 않다. 시간의 시작·끝, 환경·자료·사례, 관찰 방법과 판정 규칙을 더 정해야 한다.\n\n**해설**: 서버 처리 시간과 사용자가 결과를 보는 시간은 다르다. 숫자가 있어도 측정 대상이 달라질 수 있다.\n\n**평가**: 숫자만으로 충분하지 않다는 결론(1점); 관찰 구간과 조건/방법의 누락 설명(1점).\n\n",
+    "repositoryText": {
+      "prompt": "Q-R1에 '2초 이내'만 추가하면 검증 가능한 요구로 충분한가?",
+      "answer": "충분하지 않다. 시간의 시작·끝, 환경·자료·사례, 관찰 방법과 판정 규칙을 더 정해야 한다.",
+      "explanation": "서버 처리 시간과 사용자가 결과를 보는 시간은 다르다. 숫자가 있어도 측정 대상이 달라질 수 있다."
+    },
+    "handbookText": {
+      "prompt": "Q-R1에 '2초'만 추가하면 충분한가?",
+      "answer": "충분하지 않다. 관찰 구간·환경·자료·검색 사례·판정 방법도 정해야 한다.",
+      "explanation": "서버 내부 시간과 사용자가 보는 응답 시간은 서로 다른 관찰 대상일 수 있다."
+    },
+    "normalizedMatches": {
+      "prompt": false,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q3",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "Q-R1에 '2초 이내'만 추가하면 검증 가능한 요구로 충분한가?",
+      "answerRef": "answers.ko.md#q3",
+      "modelAnswer": "충분하지 않다. 시간의 시작·끝, 환경·자료·사례, 관찰 방법과 판정 규칙을 더 정해야 한다.",
+      "rationale": "서버 처리 시간과 사용자가 결과를 보는 시간은 다르다. 숫자가 있어도 측정 대상이 달라질 수 있다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q3-R1",
+            "points": 1,
+            "text": "숫자만으로 충분하지 않다는 결론"
+          },
+          {
+            "id": "Q3-R2",
+            "points": 1,
+            "text": "관찰 구간과 조건/방법의 누락 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q3",
+        "Q3-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
+        "jsonPointer": "/entities/32",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "a1e552eccd9f6c8470b7ca1a7b4a333da7f519b42df82d2ba63b67524e0ad520",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/21",
+        "capturedLibraryEntityPointer": "/entities/32",
+        "entityId": "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
+        "entitySha256": "a1e552eccd9f6c8470b7ca1a7b4a333da7f519b42df82d2ba63b67524e0ad520",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "Q-R1에 '2초'만 추가하면 충분한가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "충분하지 않다. 관찰 구간·환경·자료·검색 사례·판정 방법도 정해야 한다.",
+      "explanation": "서버 내부 시간과 사용자가 보는 응답 시간은 서로 다른 관찰 대상일 수 있다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "repositoryText": "명확성·일관성·검증 가능성을 구분해 점검한다.",
+        "handbookText": "명확성·일관성·검증 가능성을 각각 다른 질문으로 확인한다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/21",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+        "repositoryText": "개별 문장·요구사항 집합의 결함을 ID와 연결한다.",
+        "handbookText": "단일 문장과 요구사항 집합의 문제를 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/22",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+        "repositoryText": "제안·가정·미확정 결정·개발 영향을 구분해 기록한다.",
+        "handbookText": "근거·수정 제안·미확정 사항·개발 영향을 검토 기록으로 남긴다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/23",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "repositoryText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "handbookText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/602",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": "OV-C02-Q3"
+  },
+  {
+    "reviewId": "C02-Q4",
+    "module": "C02",
+    "questionId": "Q4",
+    "sourceEntityId": "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5",
+    "handbookPointer": "/entities/33",
+    "practicePath": "content/drafts/info-process-engineer/c02/practice.ko.json",
+    "practicePointer": "/questions/3",
+    "modulePath": "content/drafts/info-process-engineer/c02/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c02/answers.ko.md",
+    "answerAnchor": "q4",
+    "answerSection": "<a id=\"q4\"></a>\n## Q4. 검토자가 제안한 정렬을 곧바로 확정 상태로 기록해도 되는가?\n\n**정답 예시**: 안 된다. 수정 제안과 요구 책임자가 내릴 결정을 구분하고 확인 상태를 남긴다.\n\n**해설**: 문제 발견과 제품 정책 결정은 연결되지만 같은 행위가 아니다. 실제 승인자나 승인 사실을 만들어 넣지 않는다.\n\n**평가**: 제안과 확정의 구분(1점); 책임자 확인 또는 미확정 상태 기록(1점).\n\n",
+    "repositoryText": {
+      "prompt": "검토자가 제안한 정렬을 곧바로 확정 상태로 기록해도 되는가?",
+      "answer": "안 된다. 수정 제안과 요구 책임자가 내릴 결정을 구분하고 확인 상태를 남긴다.",
+      "explanation": "문제 발견과 제품 정책 결정은 연결되지만 같은 행위가 아니다. 실제 승인자나 승인 사실을 만들어 넣지 않는다."
+    },
+    "handbookText": {
+      "prompt": "검토자가 제안한 정렬을 곧바로 확정 상태로 기록해도 되는가?",
+      "answer": "안 된다. 해당 사례의 결정 책임자가 확인할 제안으로 기록한다.",
+      "explanation": "검토 근거와 제품 의사결정은 연결되지만 같은 행위가 아니다."
+    },
+    "normalizedMatches": {
+      "prompt": true,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "검토자가 제안한 정렬을 곧바로 확정 상태로 기록해도 되는가?",
+      "answerRef": "answers.ko.md#q4",
+      "modelAnswer": "안 된다. 수정 제안과 요구 책임자가 내릴 결정을 구분하고 확인 상태를 남긴다.",
+      "rationale": "문제 발견과 제품 정책 결정은 연결되지만 같은 행위가 아니다. 실제 승인자나 승인 사실을 만들어 넣지 않는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "제안과 확정의 구분"
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "책임자 확인 또는 미확정 상태 기록"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5",
+        "jsonPointer": "/entities/33",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "9c76c8056d7a8a4224071cd7bec32e813acabfc681c3f5c0178b4e1e74da4fcc",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/22",
+        "capturedLibraryEntityPointer": "/entities/33",
+        "entityId": "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5",
+        "entitySha256": "9c76c8056d7a8a4224071cd7bec32e813acabfc681c3f5c0178b4e1e74da4fcc",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "검토자가 제안한 정렬을 곧바로 확정 상태로 기록해도 되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "안 된다. 해당 사례의 결정 책임자가 확인할 제안으로 기록한다.",
+      "explanation": "검토 근거와 제품 의사결정은 연결되지만 같은 행위가 아니다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "repositoryText": "명확성·일관성·검증 가능성을 구분해 점검한다.",
+        "handbookText": "명확성·일관성·검증 가능성을 각각 다른 질문으로 확인한다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/21",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+        "repositoryText": "개별 문장·요구사항 집합의 결함을 ID와 연결한다.",
+        "handbookText": "단일 문장과 요구사항 집합의 문제를 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/22",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+        "repositoryText": "제안·가정·미확정 결정·개발 영향을 구분해 기록한다.",
+        "handbookText": "근거·수정 제안·미확정 사항·개발 영향을 검토 기록으로 남긴다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/23",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "repositoryText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "handbookText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/602",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": null
+  },
+  {
+    "reviewId": "C02-Q5",
+    "module": "C02",
+    "questionId": "Q5",
+    "sourceEntityId": "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793",
+    "handbookPointer": "/entities/34",
+    "practicePath": "content/drafts/info-process-engineer/c02/practice.ko.json",
+    "practicePointer": "/questions/4",
+    "modulePath": "content/drafts/info-process-engineer/c02/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c02/answers.ko.md",
+    "answerAnchor": "q5",
+    "answerSection": "<a id=\"q5\"></a>\n## Q5. 요구 검토 기록에 영향을 받는 개발 항목을 적는 이유는?\n\n**정답 예시**: 수정으로 다시 살펴야 할 화면·API·데이터·시험 항목을 추적하기 위해서다.\n\n**해설**: 수정 문장만 보관하면 파급 범위가 빠질 수 있다. 영향 후보의 기록은 구현 완료나 전체 영향 분석 완료의 증거가 아니다.\n\n**평가**: 재검토 대상을 추적한다는 목적(1점); 개발 영향 항목의 구체 예 또는 기록 한계(1점).\n\n",
+    "repositoryText": {
+      "prompt": "요구 검토 기록에 영향을 받는 개발 항목을 적는 이유는?",
+      "answer": "수정으로 다시 살펴야 할 화면·API·데이터·시험 항목을 추적하기 위해서다.",
+      "explanation": "수정 문장만 보관하면 파급 범위가 빠질 수 있다. 영향 후보의 기록은 구현 완료나 전체 영향 분석 완료의 증거가 아니다."
+    },
+    "handbookText": {
+      "prompt": "요구 검토 기록에 영향을 받는 개발 항목을 적는 이유는?",
+      "answer": "어떤 구현·자료·시험을 다시 살펴야 하는지 추적하기 위해서다.",
+      "explanation": "수정 문장만 저장하면 변경의 실제 파급 범위를 놓칠 수 있다."
+    },
+    "normalizedMatches": {
+      "prompt": true,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q5",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO2",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "요구 검토 기록에 영향을 받는 개발 항목을 적는 이유는?",
+      "answerRef": "answers.ko.md#q5",
+      "modelAnswer": "수정으로 다시 살펴야 할 화면·API·데이터·시험 항목을 추적하기 위해서다.",
+      "rationale": "수정 문장만 보관하면 파급 범위가 빠질 수 있다. 영향 후보의 기록은 구현 완료나 전체 영향 분석 완료의 증거가 아니다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q5-R1",
+            "points": 1,
+            "text": "재검토 대상을 추적한다는 목적"
+          },
+          {
+            "id": "Q5-R2",
+            "points": 1,
+            "text": "개발 영향 항목의 구체 예 또는 기록 한계"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q5",
+        "Q5-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793",
+        "jsonPointer": "/entities/34",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "64c4beb1ff14cf1d0b5ea3a86950126794321ddc6eb2f27a8f51415e30e5b694",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/23",
+        "capturedLibraryEntityPointer": "/entities/34",
+        "entityId": "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793",
+        "entitySha256": "64c4beb1ff14cf1d0b5ea3a86950126794321ddc6eb2f27a8f51415e30e5b694",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "요구 검토 기록에 영향을 받는 개발 항목을 적는 이유는?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "어떤 구현·자료·시험을 다시 살펴야 하는지 추적하기 위해서다.",
+      "explanation": "수정 문장만 저장하면 변경의 실제 파급 범위를 놓칠 수 있다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "repositoryText": "명확성·일관성·검증 가능성을 구분해 점검한다.",
+        "handbookText": "명확성·일관성·검증 가능성을 각각 다른 질문으로 확인한다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/21",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+        "repositoryText": "개별 문장·요구사항 집합의 결함을 ID와 연결한다.",
+        "handbookText": "단일 문장과 요구사항 집합의 문제를 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/22",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+        "repositoryText": "제안·가정·미확정 결정·개발 영향을 구분해 기록한다.",
+        "handbookText": "근거·수정 제안·미확정 사항·개발 영향을 검토 기록으로 남긴다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/23",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "repositoryText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "handbookText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/602",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": "OV-C02-Q5"
+  },
+  {
+    "reviewId": "C02-Q6",
+    "module": "C02",
+    "questionId": "Q6",
+    "sourceEntityId": "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
+    "handbookPointer": "/entities/35",
+    "practicePath": "content/drafts/info-process-engineer/c02/practice.ko.json",
+    "practicePointer": "/questions/5",
+    "modulePath": "content/drafts/info-process-engineer/c02/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c02/answers.ko.md",
+    "answerAnchor": "q6",
+    "answerSection": "<a id=\"q6\"></a>\n## Q6. 이 모듈을 학습하면 UML·애자일·요구 도출 전체를 다루고 완성품 시험도 통과한 것으로 볼 수 있는가?\n\n**정답 예시**: 볼 수 없다. 이번 범위는 요구 품질 검토·검토 기록·개발 영향이며 실행 시험이나 전체 기법 교육은 수행하지 않았다.\n\n**해설**: C02의 학습 완료도 M02의 범위 승인·자격 능력·공식 출제범위 충족으로 환산하지 않는다.\n\n**평가**: 원고의 포함/제외 범위 구분(1점); 학습·시험·공식 매핑 승인을 구분(1점).\n\n",
+    "repositoryText": {
+      "prompt": "이 모듈을 학습하면 UML·애자일·요구 도출 전체를 다루고 완성품 시험도 통과한 것으로 볼 수 있는가?",
+      "answer": "볼 수 없다. 이번 범위는 요구 품질 검토·검토 기록·개발 영향이며 실행 시험이나 전체 기법 교육은 수행하지 않았다.",
+      "explanation": "C02의 학습 완료도 M02의 범위 승인·자격 능력·공식 출제범위 충족으로 환산하지 않는다."
+    },
+    "handbookText": {
+      "prompt": "이 단원을 학습하면 UML·애자일·요구 도출 전체를 다룬 것으로 볼 수 있는가?",
+      "answer": "볼 수 없다.",
+      "explanation": "C02의 이번 범위는 요구 품질·검토 절차·개발 영향이다."
+    },
+    "normalizedMatches": {
+      "prompt": false,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q6",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C02",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "이 모듈을 학습하면 UML·애자일·요구 도출 전체를 다루고 완성품 시험도 통과한 것으로 볼 수 있는가?",
+      "answerRef": "answers.ko.md#q6",
+      "modelAnswer": "볼 수 없다. 이번 범위는 요구 품질 검토·검토 기록·개발 영향이며 실행 시험이나 전체 기법 교육은 수행하지 않았다.",
+      "rationale": "C02의 학습 완료도 M02의 범위 승인·자격 능력·공식 출제범위 충족으로 환산하지 않는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q6-R1",
+            "points": 1,
+            "text": "원고의 포함/제외 범위 구분"
+          },
+          {
+            "id": "Q6-R2",
+            "points": 1,
+            "text": "학습·시험·공식 매핑 승인을 구분"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q6",
+        "Q6-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
+        "jsonPointer": "/entities/35",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "48b158aa13539f5e67ff17cbf07b11c95145b5ed0d5ba97816ccd36d01be06bf",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/24",
+        "capturedLibraryEntityPointer": "/entities/35",
+        "entityId": "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
+        "entitySha256": "48b158aa13539f5e67ff17cbf07b11c95145b5ed0d5ba97816ccd36d01be06bf",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "이 단원을 학습하면 UML·애자일·요구 도출 전체를 다룬 것으로 볼 수 있는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "볼 수 없다.",
+      "explanation": "C02의 이번 범위는 요구 품질·검토 절차·개발 영향이다.",
+      "misconception": null,
+      "objectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/0/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "repositoryText": "명확성·일관성·검증 가능성을 구분해 점검한다.",
+        "handbookText": "명확성·일관성·검증 가능성을 각각 다른 질문으로 확인한다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/21",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+        "repositoryText": "개별 문장·요구사항 집합의 결함을 ID와 연결한다.",
+        "handbookText": "단일 문장과 요구사항 집합의 문제를 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/22",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+        "repositoryText": "제안·가정·미확정 결정·개발 영향을 구분해 기록한다.",
+        "handbookText": "근거·수정 제안·미확정 사항·개발 영향을 검토 기록으로 남긴다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/23",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "repositoryText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "handbookText": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/602",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": "OV-C02-Q6"
+  },
+  {
+    "reviewId": "C03-Q1",
+    "module": "C03",
+    "questionId": "Q1",
+    "sourceEntityId": "editorial:question:78b95a97-8ed9-5877-9726-9b0e6d46d0e2",
+    "handbookPointer": "/entities/53",
+    "practicePath": "content/drafts/info-process-engineer/c03/practice.ko.json",
+    "practicePointer": "/questions/0",
+    "modulePath": "content/drafts/info-process-engineer/c03/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c03/answers.ko.md",
+    "answerAnchor": "q1",
+    "answerSection": "<a id=\"q1\"></a>\n## Q1. M-T1에서 가장 직접적으로 빠진 조건은 무엇인가?\n\n**정답 예시**: 본문이 비어 있지 않아야 한다는 조건이다.\n\n**해설**: W-R1은 제출 조건을 정했지만 M-v1의 M-T1에는 조건이 없다. 문서가 작성중이라는 사실만으로 본문 조건까지 충족되지는 않는다.\n\n**평가**: W-R1의 본문 조건을 지목(1점); M-T1의 누락과 연결(1점).\n\n",
+    "repositoryText": {
+      "prompt": "M-T1에서 가장 직접적으로 빠진 조건은 무엇인가?",
+      "answer": "본문이 비어 있지 않아야 한다는 조건이다.",
+      "explanation": "W-R1은 제출 조건을 정했지만 M-v1의 M-T1에는 조건이 없다. 문서가 작성중이라는 사실만으로 본문 조건까지 충족되지는 않는다."
+    },
+    "handbookText": {
+      "prompt": "M-T1의 가장 직접적인 누락은?",
+      "answer": "본문이 비어 있지 않아야 한다는 조건이다.",
+      "explanation": "W-R1에는 조건이 있고 M-T1에는 없다."
+    },
+    "normalizedMatches": {
+      "prompt": false,
+      "answer": true,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q1",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO2"
+      ],
+      "conceptCandidateRef": "C03",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "M-T1에서 가장 직접적으로 빠진 조건은 무엇인가?",
+      "answerRef": "answers.ko.md#q1",
+      "modelAnswer": "본문이 비어 있지 않아야 한다는 조건이다.",
+      "rationale": "W-R1은 제출 조건을 정했지만 M-v1의 M-T1에는 조건이 없다. 문서가 작성중이라는 사실만으로 본문 조건까지 충족되지는 않는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q1-R1",
+            "points": 1,
+            "text": "W-R1의 본문 조건을 지목"
+          },
+          {
+            "id": "Q1-R2",
+            "points": 1,
+            "text": "M-T1의 누락과 연결"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q1",
+        "Q1-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:78b95a97-8ed9-5877-9726-9b0e6d46d0e2",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:78b95a97-8ed9-5877-9726-9b0e6d46d0e2",
+        "jsonPointer": "/entities/53",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "9c052ae97e4a68e7160ac446b262d47b126ce174bbb5b850987ec1f6e9103ea2",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:a3c1dd90-888a-57a7-bb0f-3e893ed2da69"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/25",
+        "capturedLibraryEntityPointer": "/entities/53",
+        "entityId": "editorial:question:78b95a97-8ed9-5877-9726-9b0e6d46d0e2",
+        "entitySha256": "9c052ae97e4a68e7160ac446b262d47b126ce174bbb5b850987ec1f6e9103ea2",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:78b95a97-8ed9-5877-9726-9b0e6d46d0e2",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "M-T1의 가장 직접적인 누락은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "본문이 비어 있지 않아야 한다는 조건이다.",
+      "explanation": "W-R1에는 조건이 있고 M-T1에는 없다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:a3c1dd90-888a-57a7-bb0f-3e893ed2da69"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:a3c1dd90-888a-57a7-bb0f-3e893ed2da69",
+        "repositoryText": "요구 ID와 상태·행위자·사건·조건·결과를 대응시킨다.",
+        "handbookText": "요구 ID와 모델 요소·조건을 대응시킨다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/42",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa",
+        "repositoryText": "조건 누락·행위자/결과 불일치·허용하지 않은 동작을 구분한다.",
+        "handbookText": "누락·불일치·요구에 없는 동작을 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/43",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc",
+        "repositoryText": "보완 제안·미확정 사항·개발/시험 영향 후보를 기록한다.",
+        "handbookText": "보완 의견과 개발·시험 영향을 기록한다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/44",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:8504aa32-a82b-5974-9df5-ef192035d493",
+        "repositoryText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "handbookText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/616",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO5",
+        "sourceEntityId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+        "repositoryText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "handbookText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "repositoryPointer": "/learningObjectives/4",
+        "handbookPointer": "/entities/801",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": "OV-C03-Q1"
+  },
+  {
+    "reviewId": "C03-Q2",
+    "module": "C03",
+    "questionId": "Q2",
+    "sourceEntityId": "editorial:question:06a9e0bf-ff59-58ee-a8c4-5b2298d06bb0",
+    "handbookPointer": "/entities/54",
+    "practicePath": "content/drafts/info-process-engineer/c03/practice.ko.json",
+    "practicePointer": "/questions/1",
+    "modulePath": "content/drafts/info-process-engineer/c03/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c03/answers.ko.md",
+    "answerAnchor": "q2",
+    "answerSection": "<a id=\"q2\"></a>\n## Q2. M-T2의 행위자를 작성자로 좁히면 W-R2와 맞는가?\n\n**정답 예시**: 맞지 않는다. W-R2는 검토자 역할을 요구한다.\n\n**해설**: 범위를 좁힌다는 형식만으로 충분하지 않다. 요구와 같은 역할 조건이어야 한다. 작성자가 검토자 역할도 가진다는 사실은 주어지지 않았다.\n\n**평가**: 검토자 역할이 정답임을 명시(1점); 단순 축소와 요구 일치의 차이를 설명(1점).\n\n",
+    "repositoryText": {
+      "prompt": "M-T2의 행위자를 작성자로 좁히면 W-R2와 맞는가?",
+      "answer": "맞지 않는다. W-R2는 검토자 역할을 요구한다.",
+      "explanation": "범위를 좁힌다는 형식만으로 충분하지 않다. 요구와 같은 역할 조건이어야 한다. 작성자가 검토자 역할도 가진다는 사실은 주어지지 않았다."
+    },
+    "handbookText": {
+      "prompt": "M-T2의 행위자를 작성자로 바꾸면 W-R2와 맞는가?",
+      "answer": "맞지 않는다. W-R2의 행위자는 검토자다.",
+      "explanation": "'모든 사용자'를 좁히는 것만으로 충분하지 않고 요구에 맞는 역할이어야 한다."
+    },
+    "normalizedMatches": {
+      "prompt": false,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q2",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO2"
+      ],
+      "conceptCandidateRef": "C03",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "M-T2의 행위자를 작성자로 좁히면 W-R2와 맞는가?",
+      "answerRef": "answers.ko.md#q2",
+      "modelAnswer": "맞지 않는다. W-R2는 검토자 역할을 요구한다.",
+      "rationale": "범위를 좁힌다는 형식만으로 충분하지 않다. 요구와 같은 역할 조건이어야 한다. 작성자가 검토자 역할도 가진다는 사실은 주어지지 않았다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q2-R1",
+            "points": 1,
+            "text": "검토자 역할이 정답임을 명시"
+          },
+          {
+            "id": "Q2-R2",
+            "points": 1,
+            "text": "단순 축소와 요구 일치의 차이를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q2",
+        "Q2-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:06a9e0bf-ff59-58ee-a8c4-5b2298d06bb0",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:06a9e0bf-ff59-58ee-a8c4-5b2298d06bb0",
+        "jsonPointer": "/entities/54",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "07086936167e904e7ec3f8379e36cf7a12122d423c9b3911042e33b51bdc8688",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/26",
+        "capturedLibraryEntityPointer": "/entities/54",
+        "entityId": "editorial:question:06a9e0bf-ff59-58ee-a8c4-5b2298d06bb0",
+        "entitySha256": "07086936167e904e7ec3f8379e36cf7a12122d423c9b3911042e33b51bdc8688",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:06a9e0bf-ff59-58ee-a8c4-5b2298d06bb0",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "M-T2의 행위자를 작성자로 바꾸면 W-R2와 맞는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "맞지 않는다. W-R2의 행위자는 검토자다.",
+      "explanation": "'모든 사용자'를 좁히는 것만으로 충분하지 않고 요구에 맞는 역할이어야 한다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:a3c1dd90-888a-57a7-bb0f-3e893ed2da69",
+        "repositoryText": "요구 ID와 상태·행위자·사건·조건·결과를 대응시킨다.",
+        "handbookText": "요구 ID와 모델 요소·조건을 대응시킨다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/42",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa",
+        "repositoryText": "조건 누락·행위자/결과 불일치·허용하지 않은 동작을 구분한다.",
+        "handbookText": "누락·불일치·요구에 없는 동작을 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/43",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc",
+        "repositoryText": "보완 제안·미확정 사항·개발/시험 영향 후보를 기록한다.",
+        "handbookText": "보완 의견과 개발·시험 영향을 기록한다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/44",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:8504aa32-a82b-5974-9df5-ef192035d493",
+        "repositoryText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "handbookText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/616",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO5",
+        "sourceEntityId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+        "repositoryText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "handbookText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "repositoryPointer": "/learningObjectives/4",
+        "handbookPointer": "/entities/801",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": "OV-C03-Q2"
+  },
+  {
+    "reviewId": "C03-Q3",
+    "module": "C03",
+    "questionId": "Q3",
+    "sourceEntityId": "editorial:question:517de228-a431-5529-b295-e2cf60d94fd8",
+    "handbookPointer": "/entities/55",
+    "practicePath": "content/drafts/info-process-engineer/c03/practice.ko.json",
+    "practicePointer": "/questions/2",
+    "modulePath": "content/drafts/info-process-engineer/c03/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c03/answers.ko.md",
+    "answerAnchor": "q3",
+    "answerSection": "<a id=\"q3\"></a>\n## Q3. M-T3의 다음 상태만 작성중으로 바꾸면 보완이 충분한가?\n\n**정답 예시**: 충분하지 않다. 비어 있지 않은 반려 사유 조건도 추가해야 한다.\n\n**해설**: M-v1의 M-T3에는 결과와 입력 조건 두 가지 결함이 있다. 결과만 고치면 사유 없는 반려가 남는다.\n\n**평가**: 사유 조건의 추가 필요(1점); W-R3와 결과/조건 두 항목을 연결(1점).\n\n",
+    "repositoryText": {
+      "prompt": "M-T3의 다음 상태만 작성중으로 바꾸면 보완이 충분한가?",
+      "answer": "충분하지 않다. 비어 있지 않은 반려 사유 조건도 추가해야 한다.",
+      "explanation": "M-v1의 M-T3에는 결과와 입력 조건 두 가지 결함이 있다. 결과만 고치면 사유 없는 반려가 남는다."
+    },
+    "handbookText": {
+      "prompt": "M-T3에서 도착 상태만 작성중으로 고치면 충분한가?",
+      "answer": "충분하지 않다. 비어 있지 않은 반려 사유 조건도 필요하다.",
+      "explanation": "한 요소에 조건과 결과라는 서로 다른 결함이 있다."
+    },
+    "normalizedMatches": {
+      "prompt": false,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q3",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO2",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C03",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "M-T3의 다음 상태만 작성중으로 바꾸면 보완이 충분한가?",
+      "answerRef": "answers.ko.md#q3",
+      "modelAnswer": "충분하지 않다. 비어 있지 않은 반려 사유 조건도 추가해야 한다.",
+      "rationale": "M-v1의 M-T3에는 결과와 입력 조건 두 가지 결함이 있다. 결과만 고치면 사유 없는 반려가 남는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q3-R1",
+            "points": 1,
+            "text": "사유 조건의 추가 필요"
+          },
+          {
+            "id": "Q3-R2",
+            "points": 1,
+            "text": "W-R3와 결과/조건 두 항목을 연결"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q3",
+        "Q3-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:517de228-a431-5529-b295-e2cf60d94fd8",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:517de228-a431-5529-b295-e2cf60d94fd8",
+        "jsonPointer": "/entities/55",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "ce0a63ff10963bc4b5dd3503b9c675c223deaebc705e1e0795d76348822c449a",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/27",
+        "capturedLibraryEntityPointer": "/entities/55",
+        "entityId": "editorial:question:517de228-a431-5529-b295-e2cf60d94fd8",
+        "entitySha256": "ce0a63ff10963bc4b5dd3503b9c675c223deaebc705e1e0795d76348822c449a",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:517de228-a431-5529-b295-e2cf60d94fd8",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "M-T3에서 도착 상태만 작성중으로 고치면 충분한가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "충분하지 않다. 비어 있지 않은 반려 사유 조건도 필요하다.",
+      "explanation": "한 요소에 조건과 결과라는 서로 다른 결함이 있다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:a3c1dd90-888a-57a7-bb0f-3e893ed2da69",
+        "repositoryText": "요구 ID와 상태·행위자·사건·조건·결과를 대응시킨다.",
+        "handbookText": "요구 ID와 모델 요소·조건을 대응시킨다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/42",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa",
+        "repositoryText": "조건 누락·행위자/결과 불일치·허용하지 않은 동작을 구분한다.",
+        "handbookText": "누락·불일치·요구에 없는 동작을 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/43",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc",
+        "repositoryText": "보완 제안·미확정 사항·개발/시험 영향 후보를 기록한다.",
+        "handbookText": "보완 의견과 개발·시험 영향을 기록한다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/44",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:8504aa32-a82b-5974-9df5-ef192035d493",
+        "repositoryText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "handbookText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/616",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO5",
+        "sourceEntityId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+        "repositoryText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "handbookText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "repositoryPointer": "/learningObjectives/4",
+        "handbookPointer": "/entities/801",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": "OV-C03-Q3"
+  },
+  {
+    "reviewId": "C03-Q4",
+    "module": "C03",
+    "questionId": "Q4",
+    "sourceEntityId": "editorial:question:81d8bf80-1dc7-5a0c-9639-9cc4854a9415",
+    "handbookPointer": "/entities/56",
+    "practicePath": "content/drafts/info-process-engineer/c03/practice.ko.json",
+    "practicePointer": "/questions/3",
+    "modulePath": "content/drafts/info-process-engineer/c03/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c03/answers.ko.md",
+    "answerAnchor": "q4",
+    "answerSection": "<a id=\"q4\"></a>\n## Q4. 완료 문서도 다시 수정하고 싶다는 의견이 나오면 어떻게 기록하는가?\n\n**정답 예시**: 새 요구 또는 요구 변경 제안으로 남기고 결정 주체의 확인을 요청한다.\n\n**해설**: 현재 W-R4는 작성중에서만 수정을 허용한다. 검토자가 재열기 기능을 추가하고 기존 요구를 만족했다고 확정해서는 안 된다.\n\n**평가**: 요구 변경 제안으로 구분(1점); 현재 요구를 임의 변경하거나 승인하지 않음(1점).\n\n",
+    "repositoryText": {
+      "prompt": "완료 문서도 다시 수정하고 싶다는 의견이 나오면 어떻게 기록하는가?",
+      "answer": "새 요구 또는 요구 변경 제안으로 남기고 결정 주체의 확인을 요청한다.",
+      "explanation": "현재 W-R4는 작성중에서만 수정을 허용한다. 검토자가 재열기 기능을 추가하고 기존 요구를 만족했다고 확정해서는 안 된다."
+    },
+    "handbookText": {
+      "prompt": "완료 상태에서 문서를 다시 수정하고 싶다는 의견이 나오면?",
+      "answer": "새 요구 또는 요구 변경으로 기록해 결정 주체의 확인을 받는다.",
+      "explanation": "현재 W-R4를 검토자의 선호로 바꾸면 안 된다."
+    },
+    "normalizedMatches": {
+      "prompt": false,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO3"
+      ],
+      "conceptCandidateRef": "C03",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "완료 문서도 다시 수정하고 싶다는 의견이 나오면 어떻게 기록하는가?",
+      "answerRef": "answers.ko.md#q4",
+      "modelAnswer": "새 요구 또는 요구 변경 제안으로 남기고 결정 주체의 확인을 요청한다.",
+      "rationale": "현재 W-R4는 작성중에서만 수정을 허용한다. 검토자가 재열기 기능을 추가하고 기존 요구를 만족했다고 확정해서는 안 된다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "요구 변경 제안으로 구분"
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "현재 요구를 임의 변경하거나 승인하지 않음"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:81d8bf80-1dc7-5a0c-9639-9cc4854a9415",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:81d8bf80-1dc7-5a0c-9639-9cc4854a9415",
+        "jsonPointer": "/entities/56",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "f5642dc6f75ec8045d925e68d58b1f1b5769ca3acf1d283cd1457757bd1dc590",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/28",
+        "capturedLibraryEntityPointer": "/entities/56",
+        "entityId": "editorial:question:81d8bf80-1dc7-5a0c-9639-9cc4854a9415",
+        "entitySha256": "f5642dc6f75ec8045d925e68d58b1f1b5769ca3acf1d283cd1457757bd1dc590",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:81d8bf80-1dc7-5a0c-9639-9cc4854a9415",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "완료 상태에서 문서를 다시 수정하고 싶다는 의견이 나오면?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "새 요구 또는 요구 변경으로 기록해 결정 주체의 확인을 받는다.",
+      "explanation": "현재 W-R4를 검토자의 선호로 바꾸면 안 된다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:a3c1dd90-888a-57a7-bb0f-3e893ed2da69",
+        "repositoryText": "요구 ID와 상태·행위자·사건·조건·결과를 대응시킨다.",
+        "handbookText": "요구 ID와 모델 요소·조건을 대응시킨다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/42",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa",
+        "repositoryText": "조건 누락·행위자/결과 불일치·허용하지 않은 동작을 구분한다.",
+        "handbookText": "누락·불일치·요구에 없는 동작을 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/43",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc",
+        "repositoryText": "보완 제안·미확정 사항·개발/시험 영향 후보를 기록한다.",
+        "handbookText": "보완 의견과 개발·시험 영향을 기록한다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/44",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:8504aa32-a82b-5974-9df5-ef192035d493",
+        "repositoryText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "handbookText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/616",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO5",
+        "sourceEntityId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+        "repositoryText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "handbookText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "repositoryPointer": "/learningObjectives/4",
+        "handbookPointer": "/entities/801",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": null
+  },
+  {
+    "reviewId": "C03-Q5",
+    "module": "C03",
+    "questionId": "Q5",
+    "sourceEntityId": "editorial:question:65426e06-aae4-522a-9da4-28b9e50382e5",
+    "handbookPointer": "/entities/57",
+    "practicePath": "content/drafts/info-process-engineer/c03/practice.ko.json",
+    "practicePointer": "/questions/4",
+    "modulePath": "content/drafts/info-process-engineer/c03/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c03/answers.ko.md",
+    "answerAnchor": "q5",
+    "answerSection": "<a id=\"q5\"></a>\n## Q5. 명확한 W-R2와 다른 M-T2를 찾았다. 보완 의견에는 무엇을 연결해야 하는가?\n\n**정답 예시**: W-R2와 M-T2, 행위자 범위의 차이, 검토자로 제한하는 제안, 승인 API·역할별 확인 사례 등의 영향 후보를 연결한다.\n\n**해설**: 이 경우 주된 문제는 요구의 모호성보다 요구-모델 불일치다. 모델 보완 기록을 실제 구현 수정·실행 성공으로 바꾸어 보고하지 않는다.\n\n**평가**: 요구/모델 ID와 차이·수정 방향(1점); 구체 개발/시험 영향 또는 실행 증거와의 구분(1점).\n\n",
+    "repositoryText": {
+      "prompt": "명확한 W-R2와 다른 M-T2를 찾았다. 보완 의견에는 무엇을 연결해야 하는가?",
+      "answer": "W-R2와 M-T2, 행위자 범위의 차이, 검토자로 제한하는 제안, 승인 API·역할별 확인 사례 등의 영향 후보를 연결한다.",
+      "explanation": "이 경우 주된 문제는 요구의 모호성보다 요구-모델 불일치다. 모델 보완 기록을 실제 구현 수정·실행 성공으로 바꾸어 보고하지 않는다."
+    },
+    "handbookText": {
+      "prompt": "명확한 W-R2와 다른 M-T2를 찾았다. 주된 보완 대상은?",
+      "answer": "모델의 행위자 조건과 이를 구현하는 항목이다.",
+      "explanation": "이 사례는 요구 자체의 모호성보다 요구-모델 불일치다."
+    },
+    "normalizedMatches": {
+      "prompt": false,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q5",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO1",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C03",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "명확한 W-R2와 다른 M-T2를 찾았다. 보완 의견에는 무엇을 연결해야 하는가?",
+      "answerRef": "answers.ko.md#q5",
+      "modelAnswer": "W-R2와 M-T2, 행위자 범위의 차이, 검토자로 제한하는 제안, 승인 API·역할별 확인 사례 등의 영향 후보를 연결한다.",
+      "rationale": "이 경우 주된 문제는 요구의 모호성보다 요구-모델 불일치다. 모델 보완 기록을 실제 구현 수정·실행 성공으로 바꾸어 보고하지 않는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q5-R1",
+            "points": 1,
+            "text": "요구/모델 ID와 차이·수정 방향"
+          },
+          {
+            "id": "Q5-R2",
+            "points": 1,
+            "text": "구체 개발/시험 영향 또는 실행 증거와의 구분"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q5",
+        "Q5-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:65426e06-aae4-522a-9da4-28b9e50382e5",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:65426e06-aae4-522a-9da4-28b9e50382e5",
+        "jsonPointer": "/entities/57",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "e191b8fe68cc7925c53f78bd3bcedc511620a1bb2c6acf5a49af6f5b7c81da0d",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [
+        "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc"
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/29",
+        "capturedLibraryEntityPointer": "/entities/57",
+        "entityId": "editorial:question:65426e06-aae4-522a-9da4-28b9e50382e5",
+        "entitySha256": "e191b8fe68cc7925c53f78bd3bcedc511620a1bb2c6acf5a49af6f5b7c81da0d",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:65426e06-aae4-522a-9da4-28b9e50382e5",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "명확한 W-R2와 다른 M-T2를 찾았다. 주된 보완 대상은?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "모델의 행위자 조건과 이를 구현하는 항목이다.",
+      "explanation": "이 사례는 요구 자체의 모호성보다 요구-모델 불일치다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:a3c1dd90-888a-57a7-bb0f-3e893ed2da69",
+        "repositoryText": "요구 ID와 상태·행위자·사건·조건·결과를 대응시킨다.",
+        "handbookText": "요구 ID와 모델 요소·조건을 대응시킨다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/42",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa",
+        "repositoryText": "조건 누락·행위자/결과 불일치·허용하지 않은 동작을 구분한다.",
+        "handbookText": "누락·불일치·요구에 없는 동작을 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/43",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc",
+        "repositoryText": "보완 제안·미확정 사항·개발/시험 영향 후보를 기록한다.",
+        "handbookText": "보완 의견과 개발·시험 영향을 기록한다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/44",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": true
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:8504aa32-a82b-5974-9df5-ef192035d493",
+        "repositoryText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "handbookText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/616",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO5",
+        "sourceEntityId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+        "repositoryText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "handbookText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "repositoryPointer": "/learningObjectives/4",
+        "handbookPointer": "/entities/801",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": "OV-C03-Q5"
+  },
+  {
+    "reviewId": "C03-Q6",
+    "module": "C03",
+    "questionId": "Q6",
+    "sourceEntityId": "editorial:question:ca3f2108-5841-5732-8a33-5cd8c597163e",
+    "handbookPointer": "/entities/58",
+    "practicePath": "content/drafts/info-process-engineer/c03/practice.ko.json",
+    "practicePointer": "/questions/5",
+    "modulePath": "content/drafts/info-process-engineer/c03/module.json",
+    "answerPath": "content/drafts/info-process-engineer/c03/answers.ko.md",
+    "answerAnchor": "q6",
+    "answerSection": "<a id=\"q6\"></a>\n## Q6. M-v2와 다섯 시나리오를 대조하면 UML 전체 검토와 제품 보안 시험이 끝났는가?\n\n**정답 예시**: 끝나지 않았다. 제한된 표와 가상 시나리오의 논리 대조만 수행한 것이다.\n\n**해설**: 모델 작성 전체·도구 숙련·형식 검증·실행 중인 제품 검증은 이 단원의 범위 밖이다. 공식 매핑이나 자격 능력도 승인되지 않는다.\n\n**평가**: 제한된 표 대조의 범위 설명(1점); 제품 실행/형식 검증/공식 승인과 구분(1점).\n\n",
+    "repositoryText": {
+      "prompt": "M-v2와 다섯 시나리오를 대조하면 UML 전체 검토와 제품 보안 시험이 끝났는가?",
+      "answer": "끝나지 않았다. 제한된 표와 가상 시나리오의 논리 대조만 수행한 것이다.",
+      "explanation": "모델 작성 전체·도구 숙련·형식 검증·실행 중인 제품 검증은 이 단원의 범위 밖이다. 공식 매핑이나 자격 능력도 승인되지 않는다."
+    },
+    "handbookText": {
+      "prompt": "이 표를 수정하면 UML 전체와 모델의 수학적 검증이 끝났는가?",
+      "answer": "끝나지 않았다.",
+      "explanation": "이번 단원은 제한된 업무의 대응·일관성 검토 연습이다."
+    },
+    "normalizedMatches": {
+      "prompt": false,
+      "answer": false,
+      "explanation": false
+    },
+    "repositoryQuestion": {
+      "id": "Q6",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "objectiveIds": [
+        "LO2",
+        "LO3"
+      ],
+      "conceptCandidateRef": "C03",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "M-v2와 다섯 시나리오를 대조하면 UML 전체 검토와 제품 보안 시험이 끝났는가?",
+      "answerRef": "answers.ko.md#q6",
+      "modelAnswer": "끝나지 않았다. 제한된 표와 가상 시나리오의 논리 대조만 수행한 것이다.",
+      "rationale": "모델 작성 전체·도구 숙련·형식 검증·실행 중인 제품 검증은 이 단원의 범위 밖이다. 공식 매핑이나 자격 능력도 승인되지 않는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "criteria": [
+          {
+            "id": "Q6-R1",
+            "points": 1,
+            "text": "제한된 표 대조의 범위 설명"
+          },
+          {
+            "id": "Q6-R2",
+            "points": 1,
+            "text": "제품 실행/형식 검증/공식 승인과 구분"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q6",
+        "Q6-EXPLANATION"
+      ],
+      "sourceEntityId": "editorial:question:ca3f2108-5841-5732-8a33-5cd8c597163e",
+      "sourceReference": {
+        "kind": "INTEGRATED_EDITORIAL_SOURCE",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "versionId": "8",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "sourceEntityId": "editorial:question:ca3f2108-5841-5732-8a33-5cd8c597163e",
+        "jsonPointer": "/entities/58",
+        "snapshotFile": "source.snapshot.json",
+        "entitySha256": "08eebe00e6d372fb5497ea22a8aaaf5a7246d966be93ab0a3007f69d358f70b0",
+        "renderingRelationship": "LEGACY_REPOSITORY_VARIANT_PRESERVED",
+        "meaning": "Source hash identifies the captured editorial entity, not necessarily repository wording; no semantic or rights approval"
+      },
+      "sourceObjectiveIds": [],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "15",
+        "modifiedAt": "2026-10-24T22:51:56.179754Z",
+        "snapshotFile": "source.snapshot.v15.json",
+        "jsonPointer": "/entities/30",
+        "capturedLibraryEntityPointer": "/entities/58",
+        "entityId": "editorial:question:ca3f2108-5841-5732-8a33-5cd8c597163e",
+        "entitySha256": "08eebe00e6d372fb5497ea22a8aaaf5a7246d966be93ab0a3007f69d358f70b0",
+        "capturedOn": "2026-10-25",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_PACKAGING"
+      }
+    },
+    "handbookQuestion": {
+      "id": "editorial:question:ca3f2108-5841-5732-8a33-5cd8c597163e",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "이 표를 수정하면 UML 전체와 모델의 수학적 검증이 끝났는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "끝나지 않았다.",
+      "explanation": "이번 단원은 제한된 업무의 대응·일관성 검토 연습이다.",
+      "misconception": null,
+      "objectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "provenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    "objectives": [
+      {
+        "localId": "LO1",
+        "sourceEntityId": "editorial:objective:a3c1dd90-888a-57a7-bb0f-3e893ed2da69",
+        "repositoryText": "요구 ID와 상태·행위자·사건·조건·결과를 대응시킨다.",
+        "handbookText": "요구 ID와 모델 요소·조건을 대응시킨다.",
+        "repositoryPointer": "/learningObjectives/0",
+        "handbookPointer": "/entities/42",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO2",
+        "sourceEntityId": "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa",
+        "repositoryText": "조건 누락·행위자/결과 불일치·허용하지 않은 동작을 구분한다.",
+        "handbookText": "누락·불일치·요구에 없는 동작을 구분한다.",
+        "repositoryPointer": "/learningObjectives/1",
+        "handbookPointer": "/entities/43",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO3",
+        "sourceEntityId": "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc",
+        "repositoryText": "보완 제안·미확정 사항·개발/시험 영향 후보를 기록한다.",
+        "handbookText": "보완 의견과 개발·시험 영향을 기록한다.",
+        "repositoryPointer": "/learningObjectives/2",
+        "handbookPointer": "/entities/44",
+        "repositoryQuestionLinked": true,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO4",
+        "sourceEntityId": "editorial:objective:8504aa32-a82b-5974-9df5-ef192035d493",
+        "repositoryText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "handbookText": "버전이 있는 요구·모델·검증 계획을 양방향으로 추적하고 미승인 변경의 재검토 범위를 제시한다.",
+        "repositoryPointer": "/learningObjectives/3",
+        "handbookPointer": "/entities/616",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      },
+      {
+        "localId": "LO5",
+        "sourceEntityId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+        "repositoryText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "handbookText": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+        "repositoryPointer": "/learningObjectives/4",
+        "handbookPointer": "/entities/801",
+        "repositoryQuestionLinked": false,
+        "handbookQuestionLinked": false
+      }
+    ],
+    "priorObjectiveReviewId": "OV-C03-Q6"
+  }
+]
