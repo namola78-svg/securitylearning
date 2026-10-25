@@ -1,0 +1,222 @@
+{
+  "format": "securitylearning.programme-unscored-practice",
+  "formatRevision": 1,
+  "programmeId": "cred:info_sec_industrial_engineer",
+  "questions": [
+    {
+      "id": "editorial:question:340665e4-831e-5dfe-88f7-76c517a177c1",
+      "code": "Q1",
+      "prompt": "F01의0640을 세 자리로 풀고 ST-A에게 적용할 파일 권한 범주를 설명하라.",
+      "modelAnswer": "소유자는 rw-, 그룹은 r--, 기타는 ---다. ST-A는 소유 UID9000과 다르고 보조 그룹2300이 파일 GID와 같으므로 그룹 자리를 사용한다. 이 자리에서는 읽기 비트만 있다.",
+      "explanation": "4/2/1 비트 해석과 범주 선택을 함께 쓴다. 주 그룹2200만 확인하거나 세 자리의 비트를 합치지 않는다.",
+      "answerCriteria": [
+        "0640의 소유자/그룹/기타 비트를 맞춘다.",
+        "소유자 불일치와 보조 그룹2300 일치를 설명한다.",
+        "그룹 r--를 선택한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:fe3600bf-ce6b-5c27-864e-ea4b7be7e67f"
+      ],
+      "conceptIds": [
+        "editorial:concept:31a6769e-9eb0-5ba4-87fd-a602709a440e"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:f8b52f46-c090-54bc-9a6f-eedc990f28fa",
+        "editorial:scenario-evidence:2dc2846e-3836-503e-a81c-6ecbb15db87d",
+        "editorial:scenario-evidence:64b790e3-7e80-56b3-9d51-6a83b2d3193b"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:50339e0b-2fd0-5f88-a8ba-a7627a2d43c7",
+      "code": "Q2",
+      "prompt": "T2에서 파일에 그룹 r이 있는데도 모델 읽기가 거절되는 이유는 무엇인가?",
+      "modelAnswer": "reports 디렉터리가0740이어서 ST-A에게 적용하는 그룹 자리가 r--이고 탐색 x가 없다. 파일0640의 r만으로 이 경로의 탐색 차단을 없앨 수 없다.",
+      "explanation": "실패 지점은 파일의 읽기 비트가 아니라 경로 디렉터리의 탐색 조건이다. 표를 실제 운영 요청의 관찰로 표시하지 않는다.",
+      "answerCriteria": [
+        "reports의 그룹 자리를 고른다.",
+        "0740에 그룹 x가 없음을 말한다.",
+        "경로 조건과 파일 r을 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:adf5ac1e-35f1-5a96-8a17-e5328ff84b71",
+        "editorial:objective:72e6b2a0-a562-5f49-a9e2-d9033568713d"
+      ],
+      "conceptIds": [
+        "editorial:concept:d8909e1d-1c9e-58ba-8e8a-19aab4837dcb"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:2dc2846e-3836-503e-a81c-6ecbb15db87d",
+        "editorial:scenario-evidence:cf40f457-9e9c-59f1-873e-8fcfedf0f240",
+        "editorial:scenario-evidence:64b790e3-7e80-56b3-9d51-6a83b2d3193b",
+        "editorial:scenario-evidence:5a58039d-7c10-53e2-a76e-ac4ccccccb0f"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:886b38c6-d5d2-5664-9947-ba8e19922147",
+      "code": "Q3",
+      "prompt": "T4에서 파일0604의 기타 r을 ST-A에게 적용해 읽기를 허용해도 되는가?",
+      "modelAnswer": "안 된다. ST-A는 파일 그룹2300에 해당하므로 그룹 ---를 사용하며 기타 r--로 다시 내려가지 않는다. reports0710에는 그룹 x가 있지만 파일 r이 없어 모델 읽기는 거절이다.",
+      "explanation": "경로의 탐색 가능성과 파일 내용 읽기 가능성을 별도로 확인한다. 그룹 자리에서 부족한 비트를 기타 자리로 보충하지 않는다.",
+      "answerCriteria": [
+        "그룹2300과 파일 그룹 자리를 연결한다.",
+        "그룹에서 기타로 재선택하지 않는다.",
+        "디렉터리 x와 파일 r 부재를 나눈다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:fe3600bf-ce6b-5c27-864e-ea4b7be7e67f",
+        "editorial:objective:72e6b2a0-a562-5f49-a9e2-d9033568713d"
+      ],
+      "conceptIds": [
+        "editorial:concept:31a6769e-9eb0-5ba4-87fd-a602709a440e",
+        "editorial:concept:d8909e1d-1c9e-58ba-8e8a-19aab4837dcb"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:f8b52f46-c090-54bc-9a6f-eedc990f28fa",
+        "editorial:scenario-evidence:2dc2846e-3836-503e-a81c-6ecbb15db87d",
+        "editorial:scenario-evidence:5a58039d-7c10-53e2-a76e-ac4ccccccb0f"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:2414f111-98b3-500f-8147-98c133fec18a",
+      "code": "Q4",
+      "prompt": "T5의 파일0044는 그룹과 기타에 r이 있으므로 소유자 ST-A도 읽을 수 있는가?",
+      "modelAnswer": "이 모델에서는 읽을 수 없다. 소유 UID가1110으로 ST-A와 같아 소유자 ---를 선택한다. 그룹/기타 r을 합치지 않으므로 모델 읽기는 거절이다.",
+      "explanation": "권한의 크기를 비교해 가장 넓은 자리를 선택하는 규칙이 아니다. 주체와 대상의 소유 관계가 적용 범주를 결정한다.",
+      "answerCriteria": [
+        "소유 UID1110 일치를 확인한다.",
+        "소유자 ---를 선택한다.",
+        "그룹/기타 r을 합치지 않는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:fe3600bf-ce6b-5c27-864e-ea4b7be7e67f",
+        "editorial:objective:72e6b2a0-a562-5f49-a9e2-d9033568713d"
+      ],
+      "conceptIds": [
+        "editorial:concept:31a6769e-9eb0-5ba4-87fd-a602709a440e"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:f8b52f46-c090-54bc-9a6f-eedc990f28fa",
+        "editorial:scenario-evidence:2dc2846e-3836-503e-a81c-6ecbb15db87d",
+        "editorial:scenario-evidence:5a58039d-7c10-53e2-a76e-ac4ccccccb0f"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:b505af6e-4fab-575f-bd0b-222a6bfa5a30",
+      "code": "Q5",
+      "prompt": "T3에서 reports0750의 그룹 자리에 w가 없는데도 기존 파일 내용 쓰기가 모델상 허용되는 이유는?",
+      "modelAnswer": "경로의 각 디렉터리에는 적용할 x가 있고 파일0660의 그룹 자리에는 w가 있다. 이번 질문은 기존 일반 파일 내용 쓰기이며 새 파일 생성·삭제·이름 변경이 아니다.",
+      "explanation": "디렉터리와 일반 파일의 역할, 대상 행위를 고정해 계산한다. 실제 쓰기 성공이나 디렉터리 항목 변경 권한을 시험한 것은 아니다.",
+      "answerCriteria": [
+        "상위 경로 x를 확인한다.",
+        "파일0660의 그룹 w를 확인한다.",
+        "기존 내용 쓰기와 디렉터리 항목 변경을 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:adf5ac1e-35f1-5a96-8a17-e5328ff84b71",
+        "editorial:objective:72e6b2a0-a562-5f49-a9e2-d9033568713d"
+      ],
+      "conceptIds": [
+        "editorial:concept:d8909e1d-1c9e-58ba-8e8a-19aab4837dcb",
+        "editorial:concept:31a6769e-9eb0-5ba4-87fd-a602709a440e"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:2dc2846e-3836-503e-a81c-6ecbb15db87d",
+        "editorial:scenario-evidence:cf40f457-9e9c-59f1-873e-8fcfedf0f240",
+        "editorial:scenario-evidence:5a58039d-7c10-53e2-a76e-ac4ccccccb0f"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:34fbccb4-9239-5c1b-90f7-ea21d0908881",
+      "code": "Q6",
+      "prompt": "T1/T3의 모델 허용을 실제 운영 작업 성공으로 기록해도 되는가? 확인 계획을 적어라.",
+      "modelAnswer": "기록할 수 없다. 계산은 S01/M01의 전제에 따른 기대값이다. 권한 있는 담당자가 실제 프로세스 자격·전체 경로/대상 상태·추가 통제·마운트 조건과 같은 시점의 요청 결과를 확인하도록 계획한다. 이번에는 실제 파일 열기/쓰기나 권한 변경을 하지 않았다.",
+      "explanation": "입력·규칙·기대값·운영 관찰을 분리한다. 추가 통제를 임의로 없다고 가정하거나 접근 성공·차단 완료를 승인하지 않는다.",
+      "answerCriteria": [
+        "허용이 단순 모델 기대값임을 밝힌다.",
+        "실제 자격·경로·추가 조건·요청 결과의 확인을 적는다.",
+        "실행/승인과 후속 계획을 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:fe3600bf-ce6b-5c27-864e-ea4b7be7e67f",
+        "editorial:objective:adf5ac1e-35f1-5a96-8a17-e5328ff84b71",
+        "editorial:objective:72e6b2a0-a562-5f49-a9e2-d9033568713d",
+        "editorial:objective:b0e73a55-a17d-5f02-b310-4c42c19d16e6"
+      ],
+      "conceptIds": [
+        "editorial:concept:31a6769e-9eb0-5ba4-87fd-a602709a440e",
+        "editorial:concept:d8909e1d-1c9e-58ba-8e8a-19aab4837dcb",
+        "editorial:concept:7f3a55fe-ad28-5527-8382-4cdcd54a3e65"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:f8b52f46-c090-54bc-9a6f-eedc990f28fa",
+        "editorial:scenario-evidence:2dc2846e-3836-503e-a81c-6ecbb15db87d",
+        "editorial:scenario-evidence:cf40f457-9e9c-59f1-873e-8fcfedf0f240",
+        "editorial:scenario-evidence:64b790e3-7e80-56b3-9d51-6a83b2d3193b",
+        "editorial:scenario-evidence:6dc8bc7c-56ef-5f9a-9820-d7fa6d509203",
+        "editorial:scenario-evidence:5a58039d-7c10-53e2-a76e-ac4ccccccb0f",
+        "editorial:scenario-evidence:30b24eef-ba8e-5882-912c-03dec287e923"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    }
+  ],
+  "exercise": {
+    "id": "editorial:practice:bea4bd61-d955-527a-88a8-f7469e12bc5a",
+    "code": "EX1",
+    "titleKo": "기본 파일 권한 비교 검토표",
+    "prompt": "T1–T6 각각의 적용 범주·경로 탐색·대상 r/w·모델 기대값을 쓰고, 실제 확인에 필요한 자료를 분리한다.",
+    "objectiveIds": [
+      "editorial:objective:fe3600bf-ce6b-5c27-864e-ea4b7be7e67f",
+      "editorial:objective:adf5ac1e-35f1-5a96-8a17-e5328ff84b71",
+      "editorial:objective:72e6b2a0-a562-5f49-a9e2-d9033568713d",
+      "editorial:objective:b0e73a55-a17d-5f02-b310-4c42c19d16e6"
+    ],
+    "conceptIds": [
+      "editorial:concept:31a6769e-9eb0-5ba4-87fd-a602709a440e",
+      "editorial:concept:d8909e1d-1c9e-58ba-8e8a-19aab4837dcb",
+      "editorial:concept:7f3a55fe-ad28-5527-8382-4cdcd54a3e65"
+    ],
+    "scenarioEvidenceIds": [
+      "editorial:scenario-evidence:f8b52f46-c090-54bc-9a6f-eedc990f28fa",
+      "editorial:scenario-evidence:2dc2846e-3836-503e-a81c-6ecbb15db87d",
+      "editorial:scenario-evidence:cf40f457-9e9c-59f1-873e-8fcfedf0f240",
+      "editorial:scenario-evidence:64b790e3-7e80-56b3-9d51-6a83b2d3193b",
+      "editorial:scenario-evidence:6dc8bc7c-56ef-5f9a-9820-d7fa6d509203",
+      "editorial:scenario-evidence:5a58039d-7c10-53e2-a76e-ac4ccccccb0f",
+      "editorial:scenario-evidence:30b24eef-ba8e-5882-912c-03dec287e923"
+    ],
+    "scored": false,
+    "automaticGrading": false,
+    "criteria": [
+      "대상별 범주와 비트를 맞춘다.",
+      "경로와 대상의 차단 지점을 구분한다.",
+      "독립 사례의 변경 입력만 적용한다.",
+      "모델 기대값과 운영 확인·권한 범위를 나눈다."
+    ]
+  },
+  "scoring": {
+    "scored": false,
+    "passThreshold": null,
+    "automaticGrading": false,
+    "learnerEvidenceWrites": 0
+  },
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

@@ -223,3 +223,8 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 ## 정보보안기사 집필 확장 — 로그 근거 분석
 
 [현재7개 과정 현황 V3](SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V3.md) · [신규 본문](drafts/info-sec-engineer/log-evidence/lesson.ko.md) · [검토 기록](SECURITY_LOG_EVIDENCE_REVIEW_20261025.md). 로그 의미·시각 품질·요청 연결·수집 공백을6문제·4카드·1실습과 연결했다. 기존 ISMS-P/V1·CPPG/V2 입력과 QA는 보존한다. 공식 매핑·전문가·권리·공개는 HOLD다.
+
+
+## 정보보안산업기사 집필 확장 — 파일 권한 판독
+
+[현재7개 과정 현황 V4](SEVEN_PROGRAMME_CONTENT_STATUS_20261025_V4.md) · [신규 본문](drafts/info-sec-industrial-engineer/file-access/lesson.ko.md) · [검토 기록](FILE_ACCESS_BASICS_REVIEW_20261025.md). 기본 권한 비트·적용 범주·경로 탐색을6문제·4카드·1실습과 연결했다. 기존3패키지/V1–V3의 원고·QA·고정 입력은 보존한다. 공식 매핑·전문가·권리·공개는 HOLD다.

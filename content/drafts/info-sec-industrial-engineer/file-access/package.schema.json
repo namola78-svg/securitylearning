@@ -1,0 +1,1273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed file-access authoring schema; not kernel permission or runtime approval",
+  "$ref": "#/$defs/package",
+  "$defs": {
+    "locator": {
+      "type": "object",
+      "required": [
+        "file"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fragment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jsonPointer": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "objective": {
+      "type": "object",
+      "required": [
+        "id",
+        "code",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "concept": {
+      "type": "object",
+      "required": [
+        "id",
+        "code",
+        "titleKo",
+        "definitionKo"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "titleKo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definitionKo": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "scenarioEvidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "code",
+        "kind",
+        "titleKo"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "SYNTHETIC_NOT_OBSERVED"
+        },
+        "titleKo": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "id",
+        "code",
+        "titleKo",
+        "url",
+        "version",
+        "locator",
+        "capturedOn",
+        "scopeUse",
+        "rawFileByteHashVerified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "titleKo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capturedOn": {
+          "const": "2026-10-25"
+        },
+        "scopeUse": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rawFileByteHashVerified": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "code",
+        "labelKo",
+        "locator",
+        "canonicalId",
+        "reviewState",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "kind": {
+          "enum": [
+            "lesson",
+            "objective",
+            "block",
+            "scenario-evidence",
+            "question",
+            "explanation",
+            "flashcard",
+            "practice",
+            "concept",
+            "reference"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labelKo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "canonicalId": {
+          "type": "null"
+        },
+        "reviewState": {
+          "const": "PROPOSED"
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "source",
+        "predicate",
+        "target",
+        "state",
+        "canonicalRelationId",
+        "officialMapping"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "predicate": {
+          "enum": [
+            "contains",
+            "targetsObjective",
+            "usesConcept",
+            "usesEvidence",
+            "hasExplanation",
+            "hasProgrammeContextSource",
+            "citesPrimarySource"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "state": {
+          "const": "PROPOSED"
+        },
+        "canonicalRelationId": {
+          "type": "null"
+        },
+        "officialMapping": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "entityId",
+        "creator",
+        "rightsholder",
+        "workVersion",
+        "createdOn",
+        "status",
+        "verificationDecision",
+        "licenseOrPermissionBasis",
+        "allowedActions",
+        "reviewer",
+        "decision",
+        "publicationDecision",
+        "publishable"
+      ],
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "creator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rightsholder": {
+          "type": "null"
+        },
+        "workVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "createdOn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "const": "UNKNOWN"
+        },
+        "verificationDecision": {
+          "const": "HOLD"
+        },
+        "licenseOrPermissionBasis": {
+          "type": "null"
+        },
+        "allowedActions": {
+          "type": "object",
+          "required": [
+            "store",
+            "transform",
+            "display",
+            "redistribute",
+            "commercialUse"
+          ],
+          "properties": {
+            "store": {
+              "type": "null"
+            },
+            "transform": {
+              "type": "null"
+            },
+            "display": {
+              "type": "null"
+            },
+            "redistribute": {
+              "type": "null"
+            },
+            "commercialUse": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        "reviewer": {
+          "type": "null"
+        },
+        "decision": {
+          "type": "null"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "code",
+        "prompt",
+        "modelAnswer",
+        "explanation",
+        "answerCriteria",
+        "objectiveIds",
+        "conceptIds",
+        "scenarioEvidenceIds",
+        "questionType",
+        "scored",
+        "automaticGrading"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelAnswer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answerCriteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "objectiveIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+          },
+          "minItems": 1
+        },
+        "conceptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+          },
+          "minItems": 1
+        },
+        "scenarioEvidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+          },
+          "minItems": 1
+        },
+        "questionType": {
+          "const": "SHORT_ANSWER"
+        },
+        "scored": {
+          "const": false
+        },
+        "automaticGrading": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "exercise": {
+      "type": "object",
+      "required": [
+        "id",
+        "code",
+        "titleKo",
+        "prompt",
+        "objectiveIds",
+        "conceptIds",
+        "scenarioEvidenceIds",
+        "scored",
+        "automaticGrading",
+        "criteria"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "titleKo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectiveIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+          },
+          "minItems": 1
+        },
+        "conceptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+          },
+          "minItems": 1
+        },
+        "scenarioEvidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+          },
+          "minItems": 1
+        },
+        "scored": {
+          "const": false
+        },
+        "automaticGrading": {
+          "const": false
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "practice": {
+      "type": "object",
+      "required": [
+        "format",
+        "formatRevision",
+        "programmeId",
+        "questions",
+        "exercise",
+        "scoring",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable"
+      ],
+      "properties": {
+        "format": {
+          "const": "securitylearning.programme-unscored-practice"
+        },
+        "formatRevision": {
+          "const": 1
+        },
+        "programmeId": {
+          "const": "cred:info_sec_industrial_engineer"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          },
+          "minItems": 1
+        },
+        "exercise": {
+          "$ref": "#/$defs/exercise"
+        },
+        "scoring": {
+          "type": "object",
+          "required": [
+            "scored",
+            "passThreshold",
+            "automaticGrading",
+            "learnerEvidenceWrites"
+          ],
+          "properties": {
+            "scored": {
+              "const": false
+            },
+            "passThreshold": {
+              "type": "null"
+            },
+            "automaticGrading": {
+              "const": false
+            },
+            "learnerEvidenceWrites": {
+              "const": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "package": {
+      "type": "object",
+      "required": [
+        "format",
+        "formatRevision",
+        "revision",
+        "schemaStatus",
+        "packageId",
+        "programme",
+        "titleKo",
+        "objectives",
+        "concepts",
+        "scenarioEvidence",
+        "references",
+        "files",
+        "entities",
+        "relations",
+        "assetReviewRecords",
+        "officialMappings",
+        "canonicalWrites",
+        "learnerEvidenceWrites",
+        "newRuntimeExecutions",
+        "reviewer",
+        "expertApproval",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable",
+        "validationBoundary",
+        "counts",
+        "permissionContract"
+      ],
+      "properties": {
+        "format": {
+          "const": "securitylearning.programme-authoring-package"
+        },
+        "formatRevision": {
+          "const": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schemaStatus": {
+          "const": "PROPOSED_EDITORIAL_AUTHORING_NOT_RUNTIME_DTO"
+        },
+        "packageId": {
+          "type": "string",
+          "pattern": "^editorial:[a-z-]+:[0-9a-f-]{36}$"
+        },
+        "programme": {
+          "type": "object",
+          "required": [
+            "id",
+            "nameKo",
+            "type",
+            "bindingKind",
+            "officialCriterionVersion"
+          ],
+          "properties": {
+            "id": {
+              "const": "cred:info_sec_industrial_engineer"
+            },
+            "nameKo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "credential"
+            },
+            "bindingKind": {
+              "const": "EDITORIAL_AUDIENCE_ONLY"
+            },
+            "officialCriterionVersion": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        "titleKo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/objective"
+          },
+          "minItems": 1
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/concept"
+          },
+          "minItems": 1
+        },
+        "scenarioEvidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scenarioEvidence"
+          },
+          "minItems": 1
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entity"
+          },
+          "minItems": 1
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          },
+          "minItems": 1
+        },
+        "assetReviewRecords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rights"
+          },
+          "minItems": 1
+        },
+        "officialMappings": {
+          "const": []
+        },
+        "canonicalWrites": {
+          "const": 0
+        },
+        "learnerEvidenceWrites": {
+          "const": 0
+        },
+        "newRuntimeExecutions": {
+          "const": 0
+        },
+        "reviewer": {
+          "type": "null"
+        },
+        "expertApproval": {
+          "const": "HOLD"
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        },
+        "validationBoundary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "entities",
+            "relations",
+            "objectives",
+            "blocks",
+            "scenarioEvidence",
+            "questions",
+            "explanations",
+            "cards",
+            "exercises",
+            "concepts",
+            "references"
+          ],
+          "properties": {
+            "entities": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "relations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "objectives": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "blocks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scenarioEvidence": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "questions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "explanations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cards": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "exercises": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "concepts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "references": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "permissionContract": {
+          "const": {
+            "scope": "SYNTHETIC_BASIC_MODE_ARITHMETIC_ONLY",
+            "caseIndependence": "BASELINE_PLUS_DECLARED_CHANGE_NOT_SEQUENTIAL",
+            "fixtures": [
+              {
+                "code": "T1",
+                "actor": {
+                  "fsuid": 1110,
+                  "fsgid": 2200,
+                  "supplementaryGroups": [
+                    2300
+                  ]
+                },
+                "directories": [
+                  {
+                    "path": "/",
+                    "owner": 0,
+                    "group": 0,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room",
+                    "owner": 9000,
+                    "group": 9000,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room/reports",
+                    "owner": 9000,
+                    "group": 2300,
+                    "mode": "0750"
+                  }
+                ],
+                "file": {
+                  "path": "/training-room/reports/summary.txt",
+                  "owner": 9000,
+                  "group": 2300,
+                  "mode": "0640"
+                },
+                "expectedFileClass": "group",
+                "expectedReadInModel": true,
+                "expectedWriteContentInModel": false
+              },
+              {
+                "code": "T2",
+                "actor": {
+                  "fsuid": 1110,
+                  "fsgid": 2200,
+                  "supplementaryGroups": [
+                    2300
+                  ]
+                },
+                "directories": [
+                  {
+                    "path": "/",
+                    "owner": 0,
+                    "group": 0,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room",
+                    "owner": 9000,
+                    "group": 9000,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room/reports",
+                    "owner": 9000,
+                    "group": 2300,
+                    "mode": "0740"
+                  }
+                ],
+                "file": {
+                  "path": "/training-room/reports/summary.txt",
+                  "owner": 9000,
+                  "group": 2300,
+                  "mode": "0640"
+                },
+                "expectedFileClass": "group",
+                "expectedReadInModel": false,
+                "expectedWriteContentInModel": false
+              },
+              {
+                "code": "T3",
+                "actor": {
+                  "fsuid": 1110,
+                  "fsgid": 2200,
+                  "supplementaryGroups": [
+                    2300
+                  ]
+                },
+                "directories": [
+                  {
+                    "path": "/",
+                    "owner": 0,
+                    "group": 0,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room",
+                    "owner": 9000,
+                    "group": 9000,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room/reports",
+                    "owner": 9000,
+                    "group": 2300,
+                    "mode": "0750"
+                  }
+                ],
+                "file": {
+                  "path": "/training-room/reports/summary.txt",
+                  "owner": 9000,
+                  "group": 2300,
+                  "mode": "0660"
+                },
+                "expectedFileClass": "group",
+                "expectedReadInModel": true,
+                "expectedWriteContentInModel": true
+              },
+              {
+                "code": "T4",
+                "actor": {
+                  "fsuid": 1110,
+                  "fsgid": 2200,
+                  "supplementaryGroups": [
+                    2300
+                  ]
+                },
+                "directories": [
+                  {
+                    "path": "/",
+                    "owner": 0,
+                    "group": 0,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room",
+                    "owner": 9000,
+                    "group": 9000,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room/reports",
+                    "owner": 9000,
+                    "group": 2300,
+                    "mode": "0710"
+                  }
+                ],
+                "file": {
+                  "path": "/training-room/reports/summary.txt",
+                  "owner": 9000,
+                  "group": 2300,
+                  "mode": "0604"
+                },
+                "expectedFileClass": "group",
+                "expectedReadInModel": false,
+                "expectedWriteContentInModel": false
+              },
+              {
+                "code": "T5",
+                "actor": {
+                  "fsuid": 1110,
+                  "fsgid": 2200,
+                  "supplementaryGroups": [
+                    2300
+                  ]
+                },
+                "directories": [
+                  {
+                    "path": "/",
+                    "owner": 0,
+                    "group": 0,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room",
+                    "owner": 9000,
+                    "group": 9000,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room/reports",
+                    "owner": 9000,
+                    "group": 2300,
+                    "mode": "0750"
+                  }
+                ],
+                "file": {
+                  "path": "/training-room/reports/summary.txt",
+                  "owner": 1110,
+                  "group": 2300,
+                  "mode": "0044"
+                },
+                "expectedFileClass": "owner",
+                "expectedReadInModel": false,
+                "expectedWriteContentInModel": false
+              },
+              {
+                "code": "T6",
+                "actor": {
+                  "fsuid": 1111,
+                  "fsgid": 2400,
+                  "supplementaryGroups": []
+                },
+                "directories": [
+                  {
+                    "path": "/",
+                    "owner": 0,
+                    "group": 0,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room",
+                    "owner": 9000,
+                    "group": 9000,
+                    "mode": "0755"
+                  },
+                  {
+                    "path": "/training-room/reports",
+                    "owner": 9000,
+                    "group": 2300,
+                    "mode": "0751"
+                  }
+                ],
+                "file": {
+                  "path": "/training-room/reports/summary.txt",
+                  "owner": 9000,
+                  "group": 2300,
+                  "mode": "0644"
+                },
+                "expectedFileClass": "other",
+                "expectedReadInModel": true,
+                "expectedWriteContentInModel": false
+              }
+            ],
+            "knownAbsolutePath": true,
+            "existingRegularFileOnly": true,
+            "aclAndSpecialBitsIncluded": false,
+            "capabilityBypassIncluded": false,
+            "kernelAccessTestsRun": false,
+            "operationalDecision": "HOLD"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "programmeStatusRow": {
+      "type": "object",
+      "required": [
+        "programmeId",
+        "nameKo",
+        "type",
+        "uiCourseId",
+        "syntheticUiConcepts",
+        "candidateModulesInParent",
+        "complete",
+        "officialMappingApproval",
+        "rightsStatus",
+        "publicationDecision",
+        "nextAuthoringFocus",
+        "authoringPackagesInCurrentTree",
+        "addedInThisDraft"
+      ],
+      "properties": {
+        "programmeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nameKo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "credential",
+            "program"
+          ]
+        },
+        "uiCourseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "syntheticUiConcepts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidateModulesInParent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete": {
+          "const": false
+        },
+        "officialMappingApproval": {
+          "const": "HOLD"
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "nextAuthoringFocus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authoringPackagesInCurrentTree": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "addedInThisDraft": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "programmeStatus": {
+      "type": "object",
+      "required": [
+        "format",
+        "preparedOn",
+        "parentHead",
+        "registry",
+        "uiData",
+        "programmes",
+        "totals",
+        "newPackage",
+        "handbookRead",
+        "expertApproval",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable",
+        "formatRevision",
+        "authoringPackages"
+      ],
+      "properties": {
+        "format": {
+          "const": "securitylearning.seven-programme-content-status"
+        },
+        "preparedOn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parentHead": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "registry": {},
+        "uiData": {},
+        "programmes": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/programmeStatusRow"
+          }
+        },
+        "totals": {
+          "type": "object",
+          "required": [
+            "programmes",
+            "credentials",
+            "programs",
+            "parentCandidateModules",
+            "parentProgrammeAuthoringPackages",
+            "newProgrammeAuthoringPackages",
+            "allProgrammeAuthoringPackages",
+            "completedProgrammes"
+          ],
+          "properties": {
+            "programmes": {
+              "const": 7
+            },
+            "credentials": {
+              "const": 6
+            },
+            "programs": {
+              "const": 1
+            },
+            "parentCandidateModules": {
+              "const": 17
+            },
+            "parentProgrammeAuthoringPackages": {
+              "const": 3
+            },
+            "newProgrammeAuthoringPackages": {
+              "const": 1
+            },
+            "allProgrammeAuthoringPackages": {
+              "const": 4
+            },
+            "completedProgrammes": {
+              "const": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "newPackage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "handbookRead": {},
+        "expertApproval": {
+          "const": "HOLD"
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        },
+        "formatRevision": {
+          "const": 4
+        },
+        "authoringPackages": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "programmeId",
+              "path",
+              "treatment"
+            ],
+            "properties": {
+              "programmeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "treatment": {
+                "enum": [
+                  "PRESERVED_PARENT_PACKAGE",
+                  "NEW_IN_THIS_DRAFT"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

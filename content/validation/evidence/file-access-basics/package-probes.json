@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "rejectedTemporaryMutations": [
+    {
+      "case": "dangling_relation",
+      "exitCode": 1,
+      "status": "FAIL",
+      "errorType": "AssertionError"
+    },
+    {
+      "case": "rights_escalation",
+      "exitCode": 1,
+      "status": "FAIL",
+      "errorType": "ValueError"
+    },
+    {
+      "case": "sw_program_relabel",
+      "exitCode": 1,
+      "status": "FAIL",
+      "errorType": "AssertionError"
+    },
+    {
+      "case": "declared_count_mismatch",
+      "exitCode": 1,
+      "status": "FAIL",
+      "errorType": "AssertionError"
+    },
+    {
+      "case": "permission_expectation_mismatch",
+      "exitCode": 1,
+      "status": "FAIL",
+      "errorType": "ValueError"
+    }
+  ],
+  "originalInputsChanged": 0,
+  "scope": "AUTHORING_QA_ONLY_NOT_CONTROL_OR_LEARNER_EXECUTION",
+  "newRuntimeExecutions": 0
+}
