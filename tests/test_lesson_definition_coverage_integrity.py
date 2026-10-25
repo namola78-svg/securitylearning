@@ -72,7 +72,7 @@ class LessonDefinitionCoverageTests(unittest.TestCase):
         self.assertEqual(result['linkedSharedDefinitionsChecked'], 1)
         self.assertEqual(result['moduleEditorialDefinitionIdsChecked'], 619)
         self.assertEqual(result['sharedExercisesChecked'], 1)
-        self.assertEqual(result['assetRecordsChecked'], 844)
+        self.assertEqual(result['assetRecordsChecked'], 845)
         self.assertEqual(len(result['technicalSourceCaptureHolds']), 7)
         self.assertEqual(len(result['warnings']), 9)
         self.assertEqual(before, {p: p.read_bytes() for p in before})

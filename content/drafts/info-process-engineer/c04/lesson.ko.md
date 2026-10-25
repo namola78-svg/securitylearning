@@ -141,3 +141,8 @@ ERROR·없음은 이 원고의 표시용 결과다. ERROR는 문자열 데이터
 - `editorial:reference:2078b005-60d6-55cb-b3a2-ffe06de896b4` / T-NIST-1: [NIST DADS: dataStructure](https://xlinux.nist.gov/dads/HTML/dataStructure.html) — Definition and Note. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
 
 출제기준 참조는 module.json의 programme·conceptBinding·mappingReferences에 연결했다. 이전 고정 기록의 버전·PDF 위치를 승계했으며 이번에 공식 PDF를 재판독하지 않았다. PROPOSED/UNRESOLVED를 확정 출제범위로 승격하지 않는다. 전문가·저작권·정식 온톨로지/매핑·운영 공개는 HOLD다.
+
+
+## draft-4 보충 읽기 — 값·항목·위치 구분
+
+[같은 값의 서로 다른 접수표와 위치 변화](item-identity-case.ko.md)를 종이에 추적한다. 스택4행·큐5행·리스트6행과 자율 확인6개는 점수 없는 독자 설명이며 기존4문항·2카드·1실습·14점에 합산하지 않는다. 기존 코드·실행 영수증은 보존하며 이번 새 실행은 없다.

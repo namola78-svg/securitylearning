@@ -188,3 +188,8 @@ C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observa
 
 
 [코드 예시와 문서 구조 구분](validation/MARKDOWN_FENCE_STRUCTURE_20261025.md) — 실제 앵커·답안 경계와 fenced code 예시를 구분한다. 원고·권리·기존 HOLD를 유지한다.
+
+
+## C04 값·항목·위치 보충 사례 — draft-4
+
+[독자 사례·15행 종이 추적·자율 확인6개와 해설](drafts/info-process-engineer/c04/item-identity-case.ko.md) · [검토·보존 범위](C04_ITEM_IDENTITY_CASE_REVIEW.md). 값이 같은 서로 다른 항목, 삽입·삭제 뒤의 위치 변화, 호출 성공과 선택 의도를 구분한다. 기존 문항·카드·실습·배점·실행 영수증과 온톨로지 후보/매핑을 보존한다. 새 원고1개·권리 HOLD 자산1개이며 새 실행·성취·공식 매핑 승인은 없다.
