@@ -1,0 +1,35 @@
+name: Seven package scheduling integration
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  held-editorial-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout candidate tree
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Locked schema engine
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: Combined editorial regressions
+        run: |
+          for suite in seven_package_companion_integration six_package_sql_integration sw_report_workbook process_basics sw_upload_metadata six_package_navigation sw_object_authorization three_reading_concept_review select_reading reused_join_reader ontology_validation scheduling_basics seven_package_scheduling_integration; do
+            python -m unittest discover -s tests -p "test_${suite}.py" -v
+          done
+      - name: Preserved and new integration checks
+        run: |
+          python scripts/seven_package_companion_integration.py
+          python scripts/scheduling_basics_review.py
+          python scripts/seven_package_scheduling_integration.py
+          python scripts/editorial_validation.py
