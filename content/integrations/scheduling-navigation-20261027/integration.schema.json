@@ -1,0 +1,4358 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatRevision",
+    "schemaStatus",
+    "sourceHeads",
+    "programmeId",
+    "priorNavigationPath",
+    "counts",
+    "countingBoundary",
+    "preservedNavigation",
+    "osReadingSequence",
+    "schedulingPath",
+    "schedulingObjectivePaths",
+    "schedulingConceptPaths",
+    "navigationDirection",
+    "contextCandidateRefs",
+    "newSemanticCandidates",
+    "canonicalWrites",
+    "learnerEvidenceWrites",
+    "officialMappings",
+    "reviewer",
+    "decision",
+    "semanticEquivalenceApproved",
+    "expertApproval",
+    "officialMappingApproval",
+    "canonicalApproval",
+    "rightsStatus",
+    "publicationDecision",
+    "publishable"
+  ],
+  "properties": {
+    "format": {
+      "const": "securitylearning.scheduling-navigation-integration"
+    },
+    "formatRevision": {
+      "const": 1
+    },
+    "schemaStatus": {
+      "const": "PROPOSED_EDITORIAL_NAVIGATION_NOT_RUNTIME_DTO"
+    },
+    "sourceHeads": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pr131",
+        "pr134",
+        "pr127"
+      ],
+      "properties": {
+        "pr131": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pr134": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pr127": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "programmeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "priorNavigationPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "programmes",
+        "credentials",
+        "programs",
+        "independentPackages",
+        "programmesWithPackages",
+        "completedProgrammes",
+        "packageEntities",
+        "packageInternalRelations",
+        "packageObjectivePaths",
+        "selectSupplementEntities",
+        "selectInternalRelations",
+        "selectObjectivePaths",
+        "osSupplementEntities",
+        "osInternalRelations",
+        "osObjectivePaths",
+        "joinReusedIds",
+        "joinDeclaredReferences",
+        "joinObjectiveReferencesOnly",
+        "sqlBoundaryCandidateReferences",
+        "osContextCandidateReferences",
+        "workbookNewGraphEntityIds",
+        "scopedUniqueEditorialIds",
+        "schedulingSupplementEntities",
+        "schedulingInternalRelations",
+        "schedulingObjectivePaths",
+        "schedulingContextCandidateReferences",
+        "newIndependentPackages",
+        "newCanonicalRelations"
+      ],
+      "properties": {
+        "programmes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "credentials": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "programs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "independentPackages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "programmesWithPackages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completedProgrammes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packageEntities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packageInternalRelations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packageObjectivePaths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "selectSupplementEntities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "selectInternalRelations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "selectObjectivePaths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "osSupplementEntities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "osInternalRelations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "osObjectivePaths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "joinReusedIds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "joinDeclaredReferences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "joinObjectiveReferencesOnly": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sqlBoundaryCandidateReferences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "osContextCandidateReferences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "workbookNewGraphEntityIds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scopedUniqueEditorialIds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schedulingSupplementEntities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schedulingInternalRelations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schedulingObjectivePaths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schedulingContextCandidateReferences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "newIndependentPackages": {
+          "const": 0
+        },
+        "newCanonicalRelations": {
+          "const": 0
+        }
+      }
+    },
+    "countingBoundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preservedNavigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "formatRevision",
+        "schemaStatus",
+        "sourceHeads",
+        "counts",
+        "countingBoundary",
+        "packages",
+        "packageObjectivePaths",
+        "prior24PackageObjectivePaths",
+        "selectObjectivePaths",
+        "osObjectivePaths",
+        "sqlSequence",
+        "osReading",
+        "workbook",
+        "sqlBoundaryCandidateRefs",
+        "osContextCandidateRefs",
+        "knownReuse",
+        "preservedHolds",
+        "canonicalWrites",
+        "learnerEvidenceWrites",
+        "officialMappings",
+        "reviewer",
+        "decision",
+        "semanticEquivalenceApproved",
+        "expertApproval",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable"
+      ],
+      "properties": {
+        "format": {
+          "const": "securitylearning.seven-package-companion-integration"
+        },
+        "formatRevision": {
+          "const": 1
+        },
+        "schemaStatus": {
+          "const": "PROPOSED_EDITORIAL_NAVIGATION_NOT_RUNTIME_DTO"
+        },
+        "sourceHeads": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pr129",
+            "pr126",
+            "pr127",
+            "pr128"
+          ],
+          "properties": {
+            "pr129": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pr126": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pr127": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pr128": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "programmes",
+            "credentials",
+            "programs",
+            "independentPackages",
+            "programmesWithPackages",
+            "completedProgrammes",
+            "packageEntities",
+            "packageInternalRelations",
+            "packageObjectivePaths",
+            "selectSupplementEntities",
+            "selectInternalRelations",
+            "selectObjectivePaths",
+            "osSupplementEntities",
+            "osInternalRelations",
+            "osObjectivePaths",
+            "joinReusedIds",
+            "joinDeclaredReferences",
+            "joinObjectiveReferencesOnly",
+            "sqlBoundaryCandidateReferences",
+            "osContextCandidateReferences",
+            "workbookNewGraphEntityIds",
+            "scopedUniqueEditorialIds"
+          ],
+          "properties": {
+            "programmes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "credentials": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "programs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "independentPackages": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "programmesWithPackages": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "completedProgrammes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "packageEntities": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "packageInternalRelations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "packageObjectivePaths": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "selectSupplementEntities": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "selectInternalRelations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "selectObjectivePaths": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "osSupplementEntities": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "osInternalRelations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "osObjectivePaths": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "joinReusedIds": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "joinDeclaredReferences": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "joinObjectiveReferencesOnly": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sqlBoundaryCandidateReferences": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "osContextCandidateReferences": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "workbookNewGraphEntityIds": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scopedUniqueEditorialIds": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "countingBoundary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "packages": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "programmeId",
+              "packageId",
+              "path"
+            ],
+            "properties": {
+              "programmeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "packageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "packageObjectivePaths": {
+          "type": "array",
+          "minItems": 26,
+          "maxItems": 26,
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "prior24PackageObjectivePaths": {
+          "type": "array",
+          "minItems": 24,
+          "maxItems": 24,
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "selectObjectivePaths": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "osObjectivePaths": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "programmeId",
+                  "packageId",
+                  "objectiveId",
+                  "objectiveCode",
+                  "block",
+                  "question",
+                  "flashcard",
+                  "practice",
+                  "explanationViaQuestion"
+                ],
+                "properties": {
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveCode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "block": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "question": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "flashcard": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "practice": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "explanationViaQuestion": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "sqlSequence": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "order",
+                  "titleKo",
+                  "scope",
+                  "path",
+                  "editorialId",
+                  "objectiveIds",
+                  "programmeId",
+                  "bindingKind",
+                  "objectiveTreatment"
+                ],
+                "properties": {
+                  "order": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "titleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scope": {
+                    "const": "EXISTING_PACKAGE"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "editorialId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveIds": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "bindingKind": {
+                    "const": "EDITORIAL_AUDIENCE_ONLY"
+                  },
+                  "objectiveTreatment": {
+                    "const": "ALREADY_IN_PRESERVED_24"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "order",
+                  "titleKo",
+                  "scope",
+                  "path",
+                  "editorialId",
+                  "objectiveIds",
+                  "programmeId",
+                  "bindingKind",
+                  "objectiveTreatment"
+                ],
+                "properties": {
+                  "order": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "titleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scope": {
+                    "const": "EXISTING_SUPPLEMENT"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "editorialId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveIds": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "programmeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "bindingKind": {
+                    "const": "EDITORIAL_AUDIENCE_ONLY"
+                  },
+                  "objectiveTreatment": {
+                    "const": "FOUR_SEPARATE_SUPPLEMENT_PATHS"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "order",
+                  "titleKo",
+                  "scope",
+                  "path",
+                  "editorialId",
+                  "objectiveIds",
+                  "programmeId",
+                  "bindingKind",
+                  "objectiveTreatment"
+                ],
+                "properties": {
+                  "order": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "titleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scope": {
+                    "const": "REUSED_HANDBOOK_READING"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "editorialId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "objectiveIds": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "programmeId": {
+                    "type": "null"
+                  },
+                  "bindingKind": {
+                    "const": "EDITORIAL_COMPANION_READING_NOT_OFFICIAL_COVERAGE"
+                  },
+                  "objectiveTreatment": {
+                    "const": "TWO_SOURCE_REFERENCES_NOT_COMPLETE_PACKAGE_PATHS"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "osReading": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "programmeId",
+            "bindingKind",
+            "sequenceStatus"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "programmeId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bindingKind": {
+              "const": "EDITORIAL_AUDIENCE_ONLY"
+            },
+            "sequenceStatus": {
+              "const": "PARALLEL_COMPANION_NOT_SQL_PREREQUISITE"
+            }
+          }
+        },
+        "workbook": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "readerPath",
+            "programmeId",
+            "exerciseId",
+            "objectiveIds",
+            "questionIds",
+            "objectiveCountTreatment",
+            "newGraphEntityIds",
+            "learnerState",
+            "score",
+            "automaticGrading"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "readerPath": {
+              "type": "string",
+              "minLength": 1
+            },
+            "programmeId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "exerciseId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objectiveIds": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "questionIds": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "objectiveCountTreatment": {
+              "const": "REUSES_THREE_OF_26_NOT_NEW_OBJECTIVES"
+            },
+            "newGraphEntityIds": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "learnerState": {
+              "const": "NOT_OBSERVED"
+            },
+            "score": {
+              "const": null
+            },
+            "automaticGrading": {
+              "const": false
+            }
+          }
+        },
+        "sqlBoundaryCandidateRefs": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "code",
+                  "sourcePath",
+                  "sourcePointer",
+                  "source",
+                  "target",
+                  "candidateKind",
+                  "sourceKind",
+                  "targetKind",
+                  "state",
+                  "canonicalRelationId",
+                  "semanticEquivalenceApproved",
+                  "sourceProgrammeId",
+                  "targetProgrammeId"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourcePath": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourcePointer": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "candidateKind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceKind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetKind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "state": {
+                    "const": "PROPOSED"
+                  },
+                  "canonicalRelationId": {
+                    "const": null
+                  },
+                  "semanticEquivalenceApproved": {
+                    "const": false
+                  },
+                  "sourceProgrammeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetProgrammeId": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "code",
+                  "sourcePath",
+                  "sourcePointer",
+                  "source",
+                  "target",
+                  "candidateKind",
+                  "sourceKind",
+                  "targetKind",
+                  "state",
+                  "canonicalRelationId",
+                  "semanticEquivalenceApproved",
+                  "sourceProgrammeId",
+                  "targetProgrammeId"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourcePath": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourcePointer": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "candidateKind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceKind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetKind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "state": {
+                    "const": "PROPOSED"
+                  },
+                  "canonicalRelationId": {
+                    "const": null
+                  },
+                  "semanticEquivalenceApproved": {
+                    "const": false
+                  },
+                  "sourceProgrammeId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetProgrammeId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "osContextCandidateRefs": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourcePath",
+              "sourcePointer",
+              "source",
+              "target",
+              "targetSnapshotPointer",
+              "targetValueSha256",
+              "targetEntityIdField",
+              "predicate",
+              "candidateKind",
+              "rationaleKo",
+              "state",
+              "canonicalRelationId",
+              "officialMapping"
+            ],
+            "properties": {
+              "sourcePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourcePointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetSnapshotPointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValueSha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetEntityIdField": {
+                "type": "string",
+                "minLength": 1
+              },
+              "predicate": {
+                "type": "string",
+                "minLength": 1
+              },
+              "candidateKind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rationaleKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "const": "PROPOSED"
+              },
+              "canonicalRelationId": {
+                "const": null
+              },
+              "officialMapping": {
+                "const": false
+              }
+            }
+          }
+        },
+        "knownReuse": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "code",
+              "definitionKo",
+              "occurrences",
+              "treatment"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definitionKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrences": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "scope",
+                        "sourcePath",
+                        "programmeId"
+                      ],
+                      "properties": {
+                        "scope": {
+                          "const": "INDEPENDENT_PACKAGE"
+                        },
+                        "sourcePath": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "programmeId": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "scope",
+                        "sourcePath",
+                        "programmeId"
+                      ],
+                      "properties": {
+                        "scope": {
+                          "const": "JOIN_SOURCE_REFERENCE"
+                        },
+                        "sourcePath": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "programmeId": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "treatment": {
+                "const": "PRESERVE_ONE_EDITORIAL_ID_AND_DEFINITION_WITH_SEPARATE_CONTEXTS_NO_OWNERSHIP_TRANSFER"
+              }
+            }
+          }
+        },
+        "preservedHolds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceUnitDifferences",
+            "originalFixtureBytesAvailable",
+            "displaySqlMatchesDeclaredShaCount",
+            "displaySqlTotal",
+            "countVersusAffectedRows",
+            "originalTA07ExecutionState",
+            "concurrencyAndCache",
+            "TD07OriginalCaseExecutionState",
+            "TD07ActualFileContentSafety",
+            "TD07ActualUploadAuthorization",
+            "actualKernelStates",
+            "learnerAchievement"
+          ],
+          "properties": {
+            "sourceUnitDifferences": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "originalFixtureBytesAvailable": {
+              "type": "boolean"
+            },
+            "displaySqlMatchesDeclaredShaCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "displaySqlTotal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "countVersusAffectedRows": {
+              "type": "string",
+              "minLength": 1
+            },
+            "originalTA07ExecutionState": {
+              "type": "string",
+              "minLength": 1
+            },
+            "concurrencyAndCache": {
+              "type": "string",
+              "minLength": 1
+            },
+            "TD07OriginalCaseExecutionState": {
+              "type": "string",
+              "minLength": 1
+            },
+            "TD07ActualFileContentSafety": {
+              "type": "string",
+              "minLength": 1
+            },
+            "TD07ActualUploadAuthorization": {
+              "type": "string",
+              "minLength": 1
+            },
+            "actualKernelStates": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learnerAchievement": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "canonicalWrites": {
+          "const": 0
+        },
+        "learnerEvidenceWrites": {
+          "const": 0
+        },
+        "officialMappings": {
+          "const": []
+        },
+        "reviewer": {
+          "const": null
+        },
+        "decision": {
+          "const": null
+        },
+        "semanticEquivalenceApproved": {
+          "const": false
+        },
+        "expertApproval": {
+          "const": "HOLD"
+        },
+        "rightsStatus": {
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "const": "HOLD"
+        },
+        "publishable": {
+          "const": false
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:securitylearning:editorial:seven-package-companions:1",
+      "title": "Proposed companion navigation; no runtime DTO or canonical approval"
+    },
+    "osReadingSequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "paths",
+        "parentBinding"
+      ],
+      "properties": {
+        "kind": {
+          "const": "EDITORIAL_READING_ORDER_NOT_PREREQUISITE_RELATION"
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "parentBinding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "parentPackageId",
+            "parentPackagePath",
+            "parentCommit",
+            "parentPackageSha256",
+            "counting"
+          ],
+          "properties": {
+            "kind": {
+              "const": "COMPANION_TOPIC_NOT_OFFICIAL_PREREQUISITE"
+            },
+            "parentPackageId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parentPackagePath": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parentCommit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parentPackageSha256": {
+              "type": "string",
+              "minLength": 1
+            },
+            "counting": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "schedulingPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schedulingObjectivePaths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "programmeId",
+          "packageId",
+          "objectiveId",
+          "objectiveCode",
+          "block",
+          "question",
+          "flashcard",
+          "practice",
+          "explanationViaQuestion"
+        ],
+        "properties": {
+          "programmeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "packageId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "objectiveCode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "block": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "question": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "flashcard": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "practice": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "explanationViaQuestion": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "schedulingConceptPaths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "conceptId",
+          "code",
+          "labelKo",
+          "evidence"
+        ],
+        "properties": {
+          "conceptId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "labelKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "entityId",
+                    "kind",
+                    "locator",
+                    "objectiveIds",
+                    "explanationIds"
+                  ],
+                  "properties": {
+                    "entityId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "const": "block"
+                    },
+                    "locator": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "file",
+                        "fragment"
+                      ],
+                      "properties": {
+                        "file": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "fragment": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "objectiveIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "explanationIds": {
+                      "type": "array",
+                      "items": false,
+                      "maxItems": 0
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "entityId",
+                    "kind",
+                    "locator",
+                    "objectiveIds",
+                    "explanationIds"
+                  ],
+                  "properties": {
+                    "entityId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "const": "flashcard"
+                    },
+                    "locator": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "file",
+                        "fragment"
+                      ],
+                      "properties": {
+                        "file": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "fragment": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "objectiveIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "explanationIds": {
+                      "type": "array",
+                      "items": false,
+                      "maxItems": 0
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "entityId",
+                    "kind",
+                    "locator",
+                    "objectiveIds",
+                    "explanationIds"
+                  ],
+                  "properties": {
+                    "entityId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "const": "practice"
+                    },
+                    "locator": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "file",
+                        "jsonPointer"
+                      ],
+                      "properties": {
+                        "file": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "jsonPointer": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "objectiveIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "explanationIds": {
+                      "type": "array",
+                      "items": false,
+                      "maxItems": 0
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "entityId",
+                    "kind",
+                    "locator",
+                    "objectiveIds",
+                    "explanationIds"
+                  ],
+                  "properties": {
+                    "entityId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "const": "question"
+                    },
+                    "locator": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "file",
+                        "jsonPointer"
+                      ],
+                      "properties": {
+                        "file": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "jsonPointer": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "objectiveIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "explanationIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "navigationDirection": {
+      "const": "Query incoming usesConcept for discovery, then existing outgoing targetsObjective/hasExplanation. No inverse assertions persisted."
+    },
+    "contextCandidateRefs": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourcePath",
+              "sourcePointer",
+              "original",
+              "sourceKind",
+              "targetKind",
+              "targetSourcePath",
+              "targetSourcePointer",
+              "targetIdField",
+              "targetValueSha256",
+              "targetOriginal",
+              "boundaryDecision",
+              "reviewRationaleKo",
+              "semanticEquivalenceApproved",
+              "canonicalPredicate",
+              "reviewer",
+              "decision"
+            ],
+            "properties": {
+              "sourcePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourcePointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "original": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "target",
+                  "targetSnapshotPointer",
+                  "targetValueSha256",
+                  "targetEntityIdField",
+                  "predicate",
+                  "candidateKind",
+                  "rationaleKo",
+                  "state",
+                  "canonicalRelationId",
+                  "officialMapping"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetSnapshotPointer": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetValueSha256": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetEntityIdField": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "predicate": {
+                    "const": "relatedEditorialContext"
+                  },
+                  "candidateKind": {
+                    "const": "DIFFERENT_DOMAIN_CONTEXT"
+                  },
+                  "rationaleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "state": {
+                    "const": "PROPOSED"
+                  },
+                  "canonicalRelationId": {
+                    "const": null
+                  },
+                  "officialMapping": {
+                    "const": false
+                  }
+                }
+              },
+              "sourceKind": {
+                "const": "concept"
+              },
+              "targetKind": {
+                "const": "concept"
+              },
+              "targetSourcePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetSourcePointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetIdField": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValueSha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetOriginal": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "code",
+                  "titleKo",
+                  "definitionKo"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "titleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "definitionKo": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "boundaryDecision": {
+                "const": "VIRTUAL_JOB_NOT_OBSERVED_PID"
+              },
+              "reviewRationaleKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "semanticEquivalenceApproved": {
+                "const": false
+              },
+              "canonicalPredicate": {
+                "const": null
+              },
+              "reviewer": {
+                "const": null
+              },
+              "decision": {
+                "const": null
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourcePath",
+              "sourcePointer",
+              "original",
+              "sourceKind",
+              "targetKind",
+              "targetSourcePath",
+              "targetSourcePointer",
+              "targetIdField",
+              "targetValueSha256",
+              "targetOriginal",
+              "boundaryDecision",
+              "reviewRationaleKo",
+              "semanticEquivalenceApproved",
+              "canonicalPredicate",
+              "reviewer",
+              "decision"
+            ],
+            "properties": {
+              "sourcePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourcePointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "original": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "target",
+                  "targetSnapshotPointer",
+                  "targetValueSha256",
+                  "targetEntityIdField",
+                  "predicate",
+                  "candidateKind",
+                  "rationaleKo",
+                  "state",
+                  "canonicalRelationId",
+                  "officialMapping"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetSnapshotPointer": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetValueSha256": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetEntityIdField": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "predicate": {
+                    "const": "relatedEditorialContext"
+                  },
+                  "candidateKind": {
+                    "const": "DIFFERENT_DOMAIN_CONTEXT"
+                  },
+                  "rationaleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "state": {
+                    "const": "PROPOSED"
+                  },
+                  "canonicalRelationId": {
+                    "const": null
+                  },
+                  "officialMapping": {
+                    "const": false
+                  }
+                }
+              },
+              "sourceKind": {
+                "const": "concept"
+              },
+              "targetKind": {
+                "const": "objective"
+              },
+              "targetSourcePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetSourcePointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetIdField": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValueSha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetOriginal": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "text",
+                  "sourceEntityId",
+                  "sourceReference",
+                  "alignmentState",
+                  "currentSourceReference"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceEntityId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceReference": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "libraryFileId",
+                      "filename",
+                      "embeddedScriptId",
+                      "jsonPointer",
+                      "entityId",
+                      "capturedOn",
+                      "captureMode",
+                      "rawFileByteHashVerified"
+                    ],
+                    "properties": {
+                      "libraryFileId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "filename": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "embeddedScriptId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "jsonPointer": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "entityId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "capturedOn": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "captureMode": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "rawFileByteHashVerified": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "alignmentState": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "currentSourceReference": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "libraryFileId",
+                      "filename",
+                      "versionId",
+                      "modifiedAt",
+                      "jsonPointer",
+                      "entityId",
+                      "entitySha256",
+                      "snapshotFile",
+                      "capturedOn",
+                      "captureMode",
+                      "rawFileByteHashVerified",
+                      "renderingRelationship"
+                    ],
+                    "properties": {
+                      "libraryFileId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "filename": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "versionId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "modifiedAt": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "jsonPointer": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "entityId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "entitySha256": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "snapshotFile": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "capturedOn": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "captureMode": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "rawFileByteHashVerified": {
+                        "type": "boolean"
+                      },
+                      "renderingRelationship": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              },
+              "boundaryDecision": {
+                "const": "FIFO_NOT_CPU_POLICY_IDENTITY"
+              },
+              "reviewRationaleKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "semanticEquivalenceApproved": {
+                "const": false
+              },
+              "canonicalPredicate": {
+                "const": null
+              },
+              "reviewer": {
+                "const": null
+              },
+              "decision": {
+                "const": null
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourcePath",
+              "sourcePointer",
+              "original",
+              "sourceKind",
+              "targetKind",
+              "targetSourcePath",
+              "targetSourcePointer",
+              "targetIdField",
+              "targetValueSha256",
+              "targetOriginal",
+              "boundaryDecision",
+              "reviewRationaleKo",
+              "semanticEquivalenceApproved",
+              "canonicalPredicate",
+              "reviewer",
+              "decision"
+            ],
+            "properties": {
+              "sourcePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourcePointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "original": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "target",
+                  "targetSnapshotPointer",
+                  "targetValueSha256",
+                  "targetEntityIdField",
+                  "predicate",
+                  "candidateKind",
+                  "rationaleKo",
+                  "state",
+                  "canonicalRelationId",
+                  "officialMapping"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetSnapshotPointer": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetValueSha256": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetEntityIdField": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "predicate": {
+                    "const": "relatedEditorialContext"
+                  },
+                  "candidateKind": {
+                    "const": "DIFFERENT_MEASUREMENT_CONTEXT"
+                  },
+                  "rationaleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "state": {
+                    "const": "PROPOSED"
+                  },
+                  "canonicalRelationId": {
+                    "const": null
+                  },
+                  "officialMapping": {
+                    "const": false
+                  }
+                }
+              },
+              "sourceKind": {
+                "const": "concept"
+              },
+              "targetKind": {
+                "const": "objective"
+              },
+              "targetSourcePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetSourcePointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetIdField": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValueSha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetOriginal": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "text",
+                  "sourceEntityId",
+                  "sourceReference",
+                  "alignmentState"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceEntityId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceReference": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "snapshotFile",
+                      "jsonPointer",
+                      "entityId",
+                      "entitySha256",
+                      "hashMeaning",
+                      "libraryFileId",
+                      "libraryVersionId",
+                      "libraryModifiedAt",
+                      "capturedLibraryEntityPointer"
+                    ],
+                    "properties": {
+                      "snapshotFile": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "jsonPointer": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "entityId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "entitySha256": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "hashMeaning": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "libraryFileId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "libraryVersionId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "libraryModifiedAt": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "capturedLibraryEntityPointer": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "alignmentState": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "boundaryDecision": {
+                "const": "DIFFERENT_MEASUREMENT_BOUNDARY"
+              },
+              "reviewRationaleKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "semanticEquivalenceApproved": {
+                "const": false
+              },
+              "canonicalPredicate": {
+                "const": null
+              },
+              "reviewer": {
+                "const": null
+              },
+              "decision": {
+                "const": null
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourcePath",
+              "sourcePointer",
+              "original",
+              "sourceKind",
+              "targetKind",
+              "targetSourcePath",
+              "targetSourcePointer",
+              "targetIdField",
+              "targetValueSha256",
+              "targetOriginal",
+              "boundaryDecision",
+              "reviewRationaleKo",
+              "semanticEquivalenceApproved",
+              "canonicalPredicate",
+              "reviewer",
+              "decision"
+            ],
+            "properties": {
+              "sourcePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourcePointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "original": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "target",
+                  "targetSnapshotPointer",
+                  "targetValueSha256",
+                  "targetEntityIdField",
+                  "predicate",
+                  "candidateKind",
+                  "rationaleKo",
+                  "state",
+                  "canonicalRelationId",
+                  "officialMapping"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetSnapshotPointer": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetValueSha256": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "targetEntityIdField": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "predicate": {
+                    "const": "relatedEditorialContext"
+                  },
+                  "candidateKind": {
+                    "const": "SHARED_EVIDENCE_PRACTICE_CANDIDATE"
+                  },
+                  "rationaleKo": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "state": {
+                    "const": "PROPOSED"
+                  },
+                  "canonicalRelationId": {
+                    "const": null
+                  },
+                  "officialMapping": {
+                    "const": false
+                  }
+                }
+              },
+              "sourceKind": {
+                "const": "concept"
+              },
+              "targetKind": {
+                "const": "concept"
+              },
+              "targetSourcePath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetSourcePointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetIdField": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValueSha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targetOriginal": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "code",
+                  "prefLabel",
+                  "altLabels",
+                  "definition",
+                  "scopeNote",
+                  "entryKind",
+                  "sourceUnitIds",
+                  "definitionEvidenceIds",
+                  "candidateRef",
+                  "candidateLinkKind",
+                  "canonicalId",
+                  "reviewState",
+                  "rightsStatus",
+                  "publicationDecision"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "prefLabel": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "language",
+                      "value"
+                    ],
+                    "properties": {
+                      "language": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "altLabels": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "language",
+                        "value"
+                      ],
+                      "properties": {
+                        "language": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "value": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  },
+                  "definition": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scopeNote": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "entryKind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceUnitIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "definitionEvidenceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "candidateRef": {
+                    "type": "null"
+                  },
+                  "candidateLinkKind": {
+                    "type": "null"
+                  },
+                  "canonicalId": {
+                    "const": null
+                  },
+                  "reviewState": {
+                    "const": "NOT_REVIEWED"
+                  },
+                  "rightsStatus": {
+                    "const": "UNKNOWN"
+                  },
+                  "publicationDecision": {
+                    "const": "HOLD"
+                  }
+                }
+              },
+              "boundaryDecision": {
+                "const": "SHARED_PRACTICE_NOT_EQUIVALENCE"
+              },
+              "reviewRationaleKo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "semanticEquivalenceApproved": {
+                "const": false
+              },
+              "canonicalPredicate": {
+                "const": null
+              },
+              "reviewer": {
+                "const": null
+              },
+              "decision": {
+                "const": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "newSemanticCandidates": {
+      "const": 0
+    },
+    "canonicalWrites": {
+      "const": 0
+    },
+    "learnerEvidenceWrites": {
+      "const": 0
+    },
+    "officialMappings": {
+      "type": "array",
+      "items": false,
+      "maxItems": 0
+    },
+    "reviewer": {
+      "const": null
+    },
+    "decision": {
+      "const": null
+    },
+    "semanticEquivalenceApproved": {
+      "const": false
+    },
+    "expertApproval": {
+      "const": "HOLD"
+    },
+    "officialMappingApproval": {
+      "const": "HOLD"
+    },
+    "canonicalApproval": {
+      "const": "HOLD"
+    },
+    "rightsStatus": {
+      "const": "UNKNOWN"
+    },
+    "publicationDecision": {
+      "const": "HOLD"
+    },
+    "publishable": {
+      "const": false
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securitylearning.invalid/editorial/scheduling-navigation-20261027.schema.json",
+  "description": "PROPOSED editorial navigation only; source fidelity and graph direction validated independently by the read-only validator."
+}

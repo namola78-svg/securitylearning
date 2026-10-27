@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "observedOn": "2026-10-27 Asia/Seoul",
+  "scope": "CURRENT_PINNED_UNION_LOCAL_CONTENT_VALIDATION",
+  "python": "3.12.14",
+  "validators": [
+    {
+      "script": "scheduling_navigation_integration",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "seven_package_companion_integration",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "six_package_sql_integration",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "six_package_navigation",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "three_reading_concept_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "editorial_validation",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "five_package_schema_followup",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "five_package_extension",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "four_package_schema_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "handbook_programme_bridge",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "sw_object_authorization_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "select_reading_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "reused_join_reader",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "sw_report_workbook",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "process_basics_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "sw_upload_metadata_review",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "scheduling_basics_review",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "regressions": {
+    "scope": "SELECTED_CURRENT_INTEGRATION_AND_DEPENDENCY_SUITES_NOT_FULL_REPOSITORY",
+    "status": "PASS",
+    "patterns": [
+      "scheduling_navigation_integration",
+      "scheduling_basics",
+      "seven_package_companion_integration",
+      "six_package_sql_integration",
+      "sw_report_workbook",
+      "process_basics",
+      "sw_upload_metadata",
+      "six_package_navigation",
+      "sw_object_authorization",
+      "three_reading_concept_review",
+      "select_reading",
+      "reused_join_reader",
+      "ontology_validation"
+    ],
+    "testsRun": 232,
+    "uniqueTestIds": 232,
+    "newIntegrationTestsIncluded": 20,
+    "preservedTestsIncluded": 212,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "independentTickOracleComparisons": 324,
+    "authoredWorkloads": 3,
+    "modelSchedules": 6,
+    "countingBoundary": "324 generated checks and repeated model executions are not new authored examples or OS observations.",
+    "remoteCI": "NOT_RUN",
+    "publishable": false
+  },
+  "sourcePreservation": {
+    "blobs": 1230,
+    "modifications": 0,
+    "deletions": 0,
+    "conflicts": 0
+  },
+  "RDF": "NOT_RUN",
+  "SHACL": "NOT_RUN_NO_EXECUTABLE_UPSTREAM_SHAPES_IN_FIXED_INPUT",
+  "fullRepositorySuite": "NOT_RUN",
+  "browserProductHTTP": "NOT_RUN",
+  "operationalDB": "NOT_RUN",
+  "actualKernelSchedulerOrLatency": "NOT_RUN",
+  "learnerAchievement": "NOT_OBSERVED",
+  "remoteCI": "NOT_RUN_FOR_NEW_PR",
+  "upstreamRemoteCI": "VALIDATION_HOLD_17_RUNS_27_JOBS_WITHOUT_STEPS",
+  "semanticEquivalenceApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "canonicalApproval": "HOLD",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "ancillaryChecks": {
+    "pythonAST": "PASS",
+    "workflowYAML": "PASS",
+    "yamlEngine": "PyYAML 6.0.3",
+    "permissions": "contents:read",
+    "timeoutMinutes": 10,
+    "actionsPinnedByFullSHA": true,
+    "currentRegressionStatus": "232/232 PASS",
+    "note": "Workflow plain-scalar syntax was corrected to a block scalar before final submission; YAML was reparsed successfully. No test/source/validator weakening."
+  }
+}

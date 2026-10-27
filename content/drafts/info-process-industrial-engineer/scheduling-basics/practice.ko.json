@@ -1,0 +1,209 @@
+{
+  "format": "securitylearning.programme-unscored-practice",
+  "formatRevision": 1,
+  "programmeId": "cred:info_process_industrial_engineer",
+  "questions": [
+    {
+      "id": "editorial:question:afdb8fa6-72ab-5a5f-8e80-342166aae0b5",
+      "code": "Q1",
+      "prompt": "M1F의 실행 구간을 적고 B의 완료·반환·대기·응답 값을 구분하라.",
+      "modelAnswer": "A[0,4), B[4,7), C[7,8)이다. B는 완료7, 반환7, 대기4, 응답4다.",
+      "explanation": "도착0이므로 이 사례에서 완료와 반환이 같은 값이다. 일반식에서 도착을 빼는 절차를 생략하는 규칙은 아니다.",
+      "answerCriteria": [
+        "세 구간과 끝점을 적는다.",
+        "B의 완료/반환7을 적는다.",
+        "CPU 요구량3을 빼 대기4, 첫 실행4로 응답4를 계산한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:97a78957-8575-5d69-b806-e7bacc5cc41c",
+        "editorial:objective:66089aac-529b-5ce4-a0cf-49ee440c6e85",
+        "editorial:objective:b0940de3-06b0-5446-8be9-64efd7b29dad"
+      ],
+      "conceptIds": [
+        "editorial:concept:3fc3f569-0ced-5090-a309-d5c9cffa6b5e",
+        "editorial:concept:cda97af6-e3f5-563b-a102-ed31e1eb0259",
+        "editorial:concept:da8ff925-11eb-594f-94f0-4ee00d67b4b9"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:674ee392-3e58-5fd2-8e09-6f4903c23e8d"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:5e7cc8de-8b93-5e6c-a35c-3df62c64d3e4",
+      "code": "Q2",
+      "prompt": "M1R에서 A는 처음0에 실행되고7에 완료된다. A의 반환·대기·응답을 계산하고 대기와 응답이 다른 이유를 설명하라.",
+      "modelAnswer": "반환7, 대기3, 응답0이다. A는 처음 바로 선택됐지만 이후 다시 준비 목록에서 기다리므로 총 대기와 첫 선택까지의 시간이 다르다.",
+      "explanation": "입출력과 전환 비용이 없는 이 모형에서 대기는 반환7-CPU 요구량4다. 응답은 첫 실행0-도착0이다.",
+      "answerCriteria": [
+        "반환7을 적는다.",
+        "대기3을 계산한다.",
+        "응답0과 이후 재대기를 구분한다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:66089aac-529b-5ce4-a0cf-49ee440c6e85",
+        "editorial:objective:b0940de3-06b0-5446-8be9-64efd7b29dad"
+      ],
+      "conceptIds": [
+        "editorial:concept:cda97af6-e3f5-563b-a102-ed31e1eb0259",
+        "editorial:concept:da8ff925-11eb-594f-94f0-4ee00d67b4b9"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:3e682aff-04a4-5e55-ab92-c2435fd3fe23"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:cc87b541-b684-56ef-abef-0050ab34a7f2",
+      "code": "Q3",
+      "prompt": "M1의 평균 대기와 평균 응답을 FCFS/RR에서 비교하라. 이 결과로 RR이 모든 지표에서 항상 더 좋다고 말할 수 있는가?",
+      "modelAnswer": "FCFS의 평균 대기는11/3, 평균 응답은11/3이다. RR은 각각4와2다. RR의 평균 응답은 작지만 평균 대기는 더 크므로 모든 지표에서 항상 우월하다는 결론은 낼 수 없다.",
+      "explanation": "같은 입력과 가정에서 지표를 각각 비교한다. 작은 표본 결과를 모든 작업·실제 OS 성능으로 일반화하지 않는다.",
+      "answerCriteria": [
+        "FCFS 두 평균11/3을 적는다.",
+        "RR 평균 대기4/응답2를 적는다.",
+        "평가 지표별 차이와 일반화 한계를 적는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:b0940de3-06b0-5446-8be9-64efd7b29dad",
+        "editorial:objective:260e4b4d-93a5-5230-9114-222cbdc1a52b"
+      ],
+      "conceptIds": [
+        "editorial:concept:da8ff925-11eb-594f-94f0-4ee00d67b4b9",
+        "editorial:concept:5b3baa31-7b36-5151-be60-7b9279eb6773"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:674ee392-3e58-5fd2-8e09-6f4903c23e8d",
+        "editorial:scenario-evidence:3e682aff-04a4-5e55-ab92-c2435fd3fe23"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:11cf1ced-bb90-5402-b174-f0f8c5e5d053",
+      "code": "Q4",
+      "prompt": "M2F에서 A는1에 도착해1에 실행되고4에 끝난다. 반환을4, 대기를1이라고 적은 풀이를 고쳐라.",
+      "modelAnswer": "A의 반환은4-1=3이고 대기는3-3=0, 응답은1-1=0이다. [0,1)의 CPU 유휴 구간은 아직 도착하지 않은 A의 준비 대기가 아니다.",
+      "explanation": "절대 완료 시점과 도착 이후 경과량을 구분한다. 입력의 시간 원점은0이다.",
+      "answerCriteria": [
+        "완료4와 반환3을 구분한다.",
+        "대기0/응답0을 적는다.",
+        "도착 전 유휴를 작업 대기에 넣지 않는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:97a78957-8575-5d69-b806-e7bacc5cc41c",
+        "editorial:objective:b0940de3-06b0-5446-8be9-64efd7b29dad"
+      ],
+      "conceptIds": [
+        "editorial:concept:3fc3f569-0ced-5090-a309-d5c9cffa6b5e",
+        "editorial:concept:da8ff925-11eb-594f-94f0-4ee00d67b4b9"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:b03d4194-3730-525c-aeea-5c10393df10f"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:a2944baf-866f-53d8-91f9-d7f8e36a24ad",
+      "code": "Q5",
+      "prompt": "M3R에서 A의 첫 구간이2에 끝나는 순간 B가 도착한다. 다음 작업과 나머지 구간을 적고 그 순서를 정한 규칙을 명시하라.",
+      "modelAnswer": "B[2,3) 뒤 A[3,5)다. 구간 끝까지 도착한 작업을 미완료 작업 재삽입보다 먼저 준비 목록에 넣는 자체 규칙 때문이다.",
+      "explanation": "이 경계 규칙을 숨기면 다른 시간표를 같은 입력의 오류라고 오해할 수 있다. 모든 RR 구현이나 실제 OS의 공통 규칙이라고 주장하지 않는다.",
+      "answerCriteria": [
+        "다음 작업B를 적는다.",
+        "두 나머지 구간을 적는다.",
+        "도착 우선의 자체 경계 규칙과 적용 범위를 적는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:66089aac-529b-5ce4-a0cf-49ee440c6e85",
+        "editorial:objective:260e4b4d-93a5-5230-9114-222cbdc1a52b"
+      ],
+      "conceptIds": [
+        "editorial:concept:cda97af6-e3f5-563b-a102-ed31e1eb0259",
+        "editorial:concept:5b3baa31-7b36-5151-be60-7b9279eb6773"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:51a093be-7438-5832-8f5f-c9581a95cd18"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    },
+    {
+      "id": "editorial:question:8cc93780-229c-5866-88b8-1b2c48aca5d2",
+      "code": "Q6",
+      "prompt": "여섯 시간표와 지표 대조가 PASS이면 실제 PC가 RR을 쓰고 응답 지연이2ms라는 뜻인가?",
+      "modelAnswer": "아니다. 단일 CPU·입출력 없음·전환 비용0의 가상 시간 단위로 계산한 결과다. 커널 정책·실제 지연·동시 실행·업무 완료·공식 매핑을 관찰하거나 승인하지 않았다.",
+      "explanation": "모형 계산과 실제 측정을 분리한다. 기존 프로세스 실습의 PID·종료 관찰과도 다른 근거다.",
+      "answerCriteria": [
+        "가상 단위와 ms 측정을 구분한다.",
+        "핵심 가정과 미관찰 커널/지연을 적는다.",
+        "업무/공식 승인으로 승격하지 않는다."
+      ],
+      "objectiveIds": [
+        "editorial:objective:260e4b4d-93a5-5230-9114-222cbdc1a52b"
+      ],
+      "conceptIds": [
+        "editorial:concept:5b3baa31-7b36-5151-be60-7b9279eb6773"
+      ],
+      "scenarioEvidenceIds": [
+        "editorial:scenario-evidence:3e682aff-04a4-5e55-ab92-c2435fd3fe23",
+        "editorial:scenario-evidence:a942eab4-83e6-51a1-8d8e-2366a8ec762c",
+        "editorial:scenario-evidence:51a093be-7438-5832-8f5f-c9581a95cd18"
+      ],
+      "questionType": "SHORT_ANSWER",
+      "scored": false,
+      "automaticGrading": false
+    }
+  ],
+  "exercise": {
+    "id": "editorial:practice:a8402e7f-b62a-59f4-a53a-2dc3d6ee95d6",
+    "code": "EX1",
+    "titleKo": "같은 세 입력의 두 정책 시간표와 지표를 대조하기",
+    "prompt": "M1–M3에서 가정과 경계 규칙을 먼저 적고 FCFS/RR의 구간·작업별 첫 실행/완료·세 지표·평균을 손으로 작성한다. python verify_model.py와 비교하고 실제 OS에서 확인하지 않은 주장을 별도 칸에 남긴다.",
+    "objectiveIds": [
+      "editorial:objective:97a78957-8575-5d69-b806-e7bacc5cc41c",
+      "editorial:objective:66089aac-529b-5ce4-a0cf-49ee440c6e85",
+      "editorial:objective:b0940de3-06b0-5446-8be9-64efd7b29dad",
+      "editorial:objective:260e4b4d-93a5-5230-9114-222cbdc1a52b"
+    ],
+    "conceptIds": [
+      "editorial:concept:3fc3f569-0ced-5090-a309-d5c9cffa6b5e",
+      "editorial:concept:cda97af6-e3f5-563b-a102-ed31e1eb0259",
+      "editorial:concept:da8ff925-11eb-594f-94f0-4ee00d67b4b9",
+      "editorial:concept:5b3baa31-7b36-5151-be60-7b9279eb6773"
+    ],
+    "scenarioEvidenceIds": [
+      "editorial:scenario-evidence:674ee392-3e58-5fd2-8e09-6f4903c23e8d",
+      "editorial:scenario-evidence:3e682aff-04a4-5e55-ab92-c2435fd3fe23",
+      "editorial:scenario-evidence:b03d4194-3730-525c-aeea-5c10393df10f",
+      "editorial:scenario-evidence:a942eab4-83e6-51a1-8d8e-2366a8ec762c",
+      "editorial:scenario-evidence:6570da8f-f147-56a6-baff-178a37fa1ebd",
+      "editorial:scenario-evidence:51a093be-7438-5832-8f5f-c9581a95cd18"
+    ],
+    "scored": false,
+    "automaticGrading": false,
+    "criteria": [
+      "단일 CPU·입출력/비용0·가상 단위와 동률 규칙을 적는다.",
+      "유휴 구간과 RR 경계의 다음 작업을 적는다.",
+      "작업별 지표와 분수 평균을 계산한다.",
+      "같은 입력에서 지표별 비교와 미관찰 범위를 나눈다."
+    ]
+  },
+  "scoring": {
+    "scored": false,
+    "passThreshold": null,
+    "automaticGrading": false,
+    "learnerEvidenceWrites": 0
+  },
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
