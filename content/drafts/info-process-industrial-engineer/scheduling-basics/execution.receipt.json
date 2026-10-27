@@ -1,0 +1,410 @@
+{
+  "status": "PASS",
+  "scope": "THREE_AUTHORED_WORKLOADS_TIMES_TWO_POLICIES_WITH_FIXED_BOUNDARY_CONVENTION",
+  "pythonVersion": "3.12.14",
+  "modelCases": 6,
+  "authoredWorkloads": 3,
+  "results": [
+    {
+      "code": "M1F",
+      "scope": "DECLARED_MODEL_COMPUTATION_NOT_KERNEL_OR_PERFORMANCE_MEASUREMENT",
+      "matches": true,
+      "observed": {
+        "timeline": [
+          {
+            "job": "A",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "job": "B",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "job": "C",
+            "start": 7,
+            "end": 8
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 0,
+            "burst": 4,
+            "firstStart": 0,
+            "completion": 4,
+            "turnaround": 4,
+            "waiting": 0,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 0,
+            "burst": 3,
+            "firstStart": 4,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 4,
+            "response": 4
+          },
+          {
+            "job": "C",
+            "arrival": 0,
+            "burst": 1,
+            "firstStart": 7,
+            "completion": 8,
+            "turnaround": 8,
+            "waiting": 7,
+            "response": 7
+          }
+        ],
+        "means": {
+          "turnaround": "19/3",
+          "waiting": "11/3",
+          "response": "11/3"
+        },
+        "horizon": 8,
+        "busyTime": 8,
+        "idleTime": 0
+      }
+    },
+    {
+      "code": "M1R",
+      "scope": "DECLARED_MODEL_COMPUTATION_NOT_KERNEL_OR_PERFORMANCE_MEASUREMENT",
+      "matches": true,
+      "observed": {
+        "timeline": [
+          {
+            "job": "A",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "job": "B",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "job": "C",
+            "start": 4,
+            "end": 5
+          },
+          {
+            "job": "A",
+            "start": 5,
+            "end": 7
+          },
+          {
+            "job": "B",
+            "start": 7,
+            "end": 8
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 0,
+            "burst": 4,
+            "firstStart": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 3,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 0,
+            "burst": 3,
+            "firstStart": 2,
+            "completion": 8,
+            "turnaround": 8,
+            "waiting": 5,
+            "response": 2
+          },
+          {
+            "job": "C",
+            "arrival": 0,
+            "burst": 1,
+            "firstStart": 4,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 4,
+            "response": 4
+          }
+        ],
+        "means": {
+          "turnaround": "20/3",
+          "waiting": "4",
+          "response": "2"
+        },
+        "horizon": 8,
+        "busyTime": 8,
+        "idleTime": 0
+      }
+    },
+    {
+      "code": "M2F",
+      "scope": "DECLARED_MODEL_COMPUTATION_NOT_KERNEL_OR_PERFORMANCE_MEASUREMENT",
+      "matches": true,
+      "observed": {
+        "timeline": [
+          {
+            "job": null,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "job": "A",
+            "start": 1,
+            "end": 4
+          },
+          {
+            "job": "B",
+            "start": 4,
+            "end": 6
+          },
+          {
+            "job": "C",
+            "start": 6,
+            "end": 7
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 1,
+            "burst": 3,
+            "firstStart": 1,
+            "completion": 4,
+            "turnaround": 3,
+            "waiting": 0,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 2,
+            "burst": 2,
+            "firstStart": 4,
+            "completion": 6,
+            "turnaround": 4,
+            "waiting": 2,
+            "response": 2
+          },
+          {
+            "job": "C",
+            "arrival": 4,
+            "burst": 1,
+            "firstStart": 6,
+            "completion": 7,
+            "turnaround": 3,
+            "waiting": 2,
+            "response": 2
+          }
+        ],
+        "means": {
+          "turnaround": "10/3",
+          "waiting": "4/3",
+          "response": "4/3"
+        },
+        "horizon": 7,
+        "busyTime": 6,
+        "idleTime": 1
+      }
+    },
+    {
+      "code": "M2R",
+      "scope": "DECLARED_MODEL_COMPUTATION_NOT_KERNEL_OR_PERFORMANCE_MEASUREMENT",
+      "matches": true,
+      "observed": {
+        "timeline": [
+          {
+            "job": null,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "job": "A",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "job": "B",
+            "start": 3,
+            "end": 5
+          },
+          {
+            "job": "A",
+            "start": 5,
+            "end": 6
+          },
+          {
+            "job": "C",
+            "start": 6,
+            "end": 7
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 1,
+            "burst": 3,
+            "firstStart": 1,
+            "completion": 6,
+            "turnaround": 5,
+            "waiting": 2,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 2,
+            "burst": 2,
+            "firstStart": 3,
+            "completion": 5,
+            "turnaround": 3,
+            "waiting": 1,
+            "response": 1
+          },
+          {
+            "job": "C",
+            "arrival": 4,
+            "burst": 1,
+            "firstStart": 6,
+            "completion": 7,
+            "turnaround": 3,
+            "waiting": 2,
+            "response": 2
+          }
+        ],
+        "means": {
+          "turnaround": "11/3",
+          "waiting": "5/3",
+          "response": "1"
+        },
+        "horizon": 7,
+        "busyTime": 6,
+        "idleTime": 1
+      }
+    },
+    {
+      "code": "M3F",
+      "scope": "DECLARED_MODEL_COMPUTATION_NOT_KERNEL_OR_PERFORMANCE_MEASUREMENT",
+      "matches": true,
+      "observed": {
+        "timeline": [
+          {
+            "job": "A",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "job": "B",
+            "start": 4,
+            "end": 5
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 0,
+            "burst": 4,
+            "firstStart": 0,
+            "completion": 4,
+            "turnaround": 4,
+            "waiting": 0,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 2,
+            "burst": 1,
+            "firstStart": 4,
+            "completion": 5,
+            "turnaround": 3,
+            "waiting": 2,
+            "response": 2
+          }
+        ],
+        "means": {
+          "turnaround": "7/2",
+          "waiting": "1",
+          "response": "1"
+        },
+        "horizon": 5,
+        "busyTime": 5,
+        "idleTime": 0
+      }
+    },
+    {
+      "code": "M3R",
+      "scope": "DECLARED_MODEL_COMPUTATION_NOT_KERNEL_OR_PERFORMANCE_MEASUREMENT",
+      "matches": true,
+      "observed": {
+        "timeline": [
+          {
+            "job": "A",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "job": "B",
+            "start": 2,
+            "end": 3
+          },
+          {
+            "job": "A",
+            "start": 3,
+            "end": 5
+          }
+        ],
+        "metrics": [
+          {
+            "job": "A",
+            "arrival": 0,
+            "burst": 4,
+            "firstStart": 0,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 1,
+            "response": 0
+          },
+          {
+            "job": "B",
+            "arrival": 2,
+            "burst": 1,
+            "firstStart": 2,
+            "completion": 3,
+            "turnaround": 1,
+            "waiting": 0,
+            "response": 0
+          }
+        ],
+        "means": {
+          "turnaround": "3",
+          "waiting": "1/2",
+          "response": "0"
+        },
+        "horizon": 5,
+        "busyTime": 5,
+        "idleTime": 0
+      }
+    }
+  ],
+  "inputSha256": {
+    "model-cases.json": "424cfce35c139596aca894d4c9aaf3b05430a0c7cf91a6e57f861570754e34ac",
+    "scheduler_model.py": "415246b9d92ea8f8af3de27e2f96a12bc6990caf72976b1388b77a172ad2d14a",
+    "verify_model.py": "1f056b99090f67245490d9643dcb39dcbbc949b2e8412246898fc47eaa67efcd"
+  },
+  "realChildProcessesLaunched": 0,
+  "wallClockMeasured": false,
+  "kernelSchedulerObserved": false,
+  "modelContextSwitchOverhead": 0,
+  "productionDbUsed": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

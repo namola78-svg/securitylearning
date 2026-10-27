@@ -1,0 +1,359 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "authoredCases": 6,
+  "scope": "SIX_EXISTING_AUTHORED_TIMETABLES_RECHECKED_NOT_NEW_CASES_OR_OS_MEASUREMENT",
+  "method": "Preserved independent one-unit tick oracle; metrics recalculated from its intervals",
+  "results": [
+    {
+      "code": "M1F",
+      "status": "PASS",
+      "timeline": [
+        {
+          "job": "A",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "job": "B",
+          "start": 4,
+          "end": 7
+        },
+        {
+          "job": "C",
+          "start": 7,
+          "end": 8
+        }
+      ],
+      "metrics": [
+        {
+          "job": "A",
+          "arrival": 0,
+          "burst": 4,
+          "firstStart": 0,
+          "completion": 4,
+          "turnaround": 4,
+          "waiting": 0,
+          "response": 0
+        },
+        {
+          "job": "B",
+          "arrival": 0,
+          "burst": 3,
+          "firstStart": 4,
+          "completion": 7,
+          "turnaround": 7,
+          "waiting": 4,
+          "response": 4
+        },
+        {
+          "job": "C",
+          "arrival": 0,
+          "burst": 1,
+          "firstStart": 7,
+          "completion": 8,
+          "turnaround": 8,
+          "waiting": 7,
+          "response": 7
+        }
+      ],
+      "means": {
+        "turnaround": "19/3",
+        "waiting": "11/3",
+        "response": "11/3"
+      }
+    },
+    {
+      "code": "M1R",
+      "status": "PASS",
+      "timeline": [
+        {
+          "job": "A",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "job": "B",
+          "start": 2,
+          "end": 4
+        },
+        {
+          "job": "C",
+          "start": 4,
+          "end": 5
+        },
+        {
+          "job": "A",
+          "start": 5,
+          "end": 7
+        },
+        {
+          "job": "B",
+          "start": 7,
+          "end": 8
+        }
+      ],
+      "metrics": [
+        {
+          "job": "A",
+          "arrival": 0,
+          "burst": 4,
+          "firstStart": 0,
+          "completion": 7,
+          "turnaround": 7,
+          "waiting": 3,
+          "response": 0
+        },
+        {
+          "job": "B",
+          "arrival": 0,
+          "burst": 3,
+          "firstStart": 2,
+          "completion": 8,
+          "turnaround": 8,
+          "waiting": 5,
+          "response": 2
+        },
+        {
+          "job": "C",
+          "arrival": 0,
+          "burst": 1,
+          "firstStart": 4,
+          "completion": 5,
+          "turnaround": 5,
+          "waiting": 4,
+          "response": 4
+        }
+      ],
+      "means": {
+        "turnaround": "20/3",
+        "waiting": "4",
+        "response": "2"
+      }
+    },
+    {
+      "code": "M2F",
+      "status": "PASS",
+      "timeline": [
+        {
+          "job": null,
+          "start": 0,
+          "end": 1
+        },
+        {
+          "job": "A",
+          "start": 1,
+          "end": 4
+        },
+        {
+          "job": "B",
+          "start": 4,
+          "end": 6
+        },
+        {
+          "job": "C",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "metrics": [
+        {
+          "job": "A",
+          "arrival": 1,
+          "burst": 3,
+          "firstStart": 1,
+          "completion": 4,
+          "turnaround": 3,
+          "waiting": 0,
+          "response": 0
+        },
+        {
+          "job": "B",
+          "arrival": 2,
+          "burst": 2,
+          "firstStart": 4,
+          "completion": 6,
+          "turnaround": 4,
+          "waiting": 2,
+          "response": 2
+        },
+        {
+          "job": "C",
+          "arrival": 4,
+          "burst": 1,
+          "firstStart": 6,
+          "completion": 7,
+          "turnaround": 3,
+          "waiting": 2,
+          "response": 2
+        }
+      ],
+      "means": {
+        "turnaround": "10/3",
+        "waiting": "4/3",
+        "response": "4/3"
+      }
+    },
+    {
+      "code": "M2R",
+      "status": "PASS",
+      "timeline": [
+        {
+          "job": null,
+          "start": 0,
+          "end": 1
+        },
+        {
+          "job": "A",
+          "start": 1,
+          "end": 3
+        },
+        {
+          "job": "B",
+          "start": 3,
+          "end": 5
+        },
+        {
+          "job": "A",
+          "start": 5,
+          "end": 6
+        },
+        {
+          "job": "C",
+          "start": 6,
+          "end": 7
+        }
+      ],
+      "metrics": [
+        {
+          "job": "A",
+          "arrival": 1,
+          "burst": 3,
+          "firstStart": 1,
+          "completion": 6,
+          "turnaround": 5,
+          "waiting": 2,
+          "response": 0
+        },
+        {
+          "job": "B",
+          "arrival": 2,
+          "burst": 2,
+          "firstStart": 3,
+          "completion": 5,
+          "turnaround": 3,
+          "waiting": 1,
+          "response": 1
+        },
+        {
+          "job": "C",
+          "arrival": 4,
+          "burst": 1,
+          "firstStart": 6,
+          "completion": 7,
+          "turnaround": 3,
+          "waiting": 2,
+          "response": 2
+        }
+      ],
+      "means": {
+        "turnaround": "11/3",
+        "waiting": "5/3",
+        "response": "1"
+      }
+    },
+    {
+      "code": "M3F",
+      "status": "PASS",
+      "timeline": [
+        {
+          "job": "A",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "job": "B",
+          "start": 4,
+          "end": 5
+        }
+      ],
+      "metrics": [
+        {
+          "job": "A",
+          "arrival": 0,
+          "burst": 4,
+          "firstStart": 0,
+          "completion": 4,
+          "turnaround": 4,
+          "waiting": 0,
+          "response": 0
+        },
+        {
+          "job": "B",
+          "arrival": 2,
+          "burst": 1,
+          "firstStart": 4,
+          "completion": 5,
+          "turnaround": 3,
+          "waiting": 2,
+          "response": 2
+        }
+      ],
+      "means": {
+        "turnaround": "7/2",
+        "waiting": "1",
+        "response": "1"
+      }
+    },
+    {
+      "code": "M3R",
+      "status": "PASS",
+      "timeline": [
+        {
+          "job": "A",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "job": "B",
+          "start": 2,
+          "end": 3
+        },
+        {
+          "job": "A",
+          "start": 3,
+          "end": 5
+        }
+      ],
+      "metrics": [
+        {
+          "job": "A",
+          "arrival": 0,
+          "burst": 4,
+          "firstStart": 0,
+          "completion": 5,
+          "turnaround": 5,
+          "waiting": 1,
+          "response": 0
+        },
+        {
+          "job": "B",
+          "arrival": 2,
+          "burst": 1,
+          "firstStart": 2,
+          "completion": 3,
+          "turnaround": 1,
+          "waiting": 0,
+          "response": 0
+        }
+      ],
+      "means": {
+        "turnaround": "3",
+        "waiting": "1/2",
+        "response": "0"
+      }
+    }
+  ],
+  "kernelSchedulerObserved": false,
+  "publishable": false
+}

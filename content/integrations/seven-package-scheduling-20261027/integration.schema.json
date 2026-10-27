@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed PR131 and PR134 navigation overlay",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatRevision",
+    "schemaStatus",
+    "sourceHeads",
+    "counts",
+    "countingBoundary",
+    "packages",
+    "packageObjectivePaths",
+    "selectObjectivePaths",
+    "osObjectivePaths",
+    "schedulingObjectivePaths",
+    "sqlSequence",
+    "workbook",
+    "knownReuse",
+    "sqlBoundaryCandidateRefs",
+    "osContextCandidateRefs",
+    "schedulingContextCandidateRefs",
+    "osReadingSequence",
+    "preservedHolds",
+    "canonicalWrites",
+    "learnerEvidenceWrites",
+    "officialMappings",
+    "reviewer",
+    "decision",
+    "semanticEquivalenceApproved",
+    "canonicalApproval",
+    "expertApproval",
+    "officialMappingApproval",
+    "rightsStatus",
+    "rightsApproval",
+    "publicationDecision",
+    "publishable"
+  ],
+  "properties": {
+    "format": {
+      "const": "securitylearning.seven-package-scheduling-integration"
+    },
+    "formatRevision": {
+      "const": 1
+    },
+    "schemaStatus": {
+      "const": "PROPOSED_EDITORIAL_NAVIGATION_NOT_RUNTIME_DTO"
+    },
+    "sourceHeads": {
+      "const": {
+        "pr131": "63ecedbfc3f2c35533f157feeb0a8e173929052f",
+        "pr134": "f5d920a288fbc645a71acda7daa27aed4d4387cc"
+      }
+    },
+    "counts": {
+      "const": {
+        "programmes": 7,
+        "credentials": 6,
+        "programs": 1,
+        "independentPackages": 7,
+        "programmesWithPackages": 6,
+        "completedProgrammes": 0,
+        "packageEntities": 250,
+        "packageInternalRelations": 816,
+        "packageObjectivePaths": 26,
+        "selectSupplementEntities": 37,
+        "selectInternalRelations": 111,
+        "selectObjectivePaths": 4,
+        "osSupplementEntities": 38,
+        "osInternalRelations": 120,
+        "osObjectivePaths": 4,
+        "joinReusedIds": 22,
+        "joinDeclaredReferences": 33,
+        "joinObjectiveReferencesOnly": 2,
+        "sqlBoundaryCandidateReferences": 10,
+        "osContextCandidateReferences": 4,
+        "workbookNewGraphEntityIds": 0,
+        "scopedUniqueEditorialIds": 384,
+        "schedulingSupplementEntities": 38,
+        "schedulingInternalRelations": 125,
+        "schedulingObjectivePaths": 4,
+        "schedulingContextCandidateReferences": 4
+      }
+    },
+    "countingBoundary": {
+      "type": "string"
+    },
+    "packages": {
+      "type": "array"
+    },
+    "packageObjectivePaths": {
+      "type": "array"
+    },
+    "selectObjectivePaths": {
+      "type": "array"
+    },
+    "osObjectivePaths": {
+      "type": "array"
+    },
+    "schedulingObjectivePaths": {
+      "type": "array"
+    },
+    "sqlSequence": {
+      "type": "array"
+    },
+    "workbook": {
+      "type": "object"
+    },
+    "knownReuse": {
+      "type": "array"
+    },
+    "sqlBoundaryCandidateRefs": {
+      "type": "array"
+    },
+    "osContextCandidateRefs": {
+      "type": "array"
+    },
+    "schedulingContextCandidateRefs": {
+      "type": "array"
+    },
+    "osReadingSequence": {
+      "type": "object"
+    },
+    "preservedHolds": {
+      "type": "object"
+    },
+    "canonicalWrites": {
+      "const": 0
+    },
+    "learnerEvidenceWrites": {
+      "const": 0
+    },
+    "officialMappings": {
+      "const": []
+    },
+    "reviewer": {
+      "const": null
+    },
+    "decision": {
+      "const": null
+    },
+    "semanticEquivalenceApproved": {
+      "const": false
+    },
+    "canonicalApproval": {
+      "const": "HOLD"
+    },
+    "expertApproval": {
+      "const": "HOLD"
+    },
+    "officialMappingApproval": {
+      "const": "HOLD"
+    },
+    "rightsStatus": {
+      "const": "UNKNOWN"
+    },
+    "rightsApproval": {
+      "const": "HOLD"
+    },
+    "publicationDecision": {
+      "const": "HOLD"
+    },
+    "publishable": {
+      "const": false
+    }
+  }
+}
