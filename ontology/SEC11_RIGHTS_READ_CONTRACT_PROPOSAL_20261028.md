@@ -56,4 +56,4 @@ This candidate does not yet define the immutable revision mapping, target argume
 | Actual Next HTTP, database transaction, Evidence writer, ledger/generation atomicity and Projection | NOT_RUN |
 | Existing 446 synthetic Vitest / interruption results from PR #136 | Preserved from 2026-10-27 review; not rerun in this environment |
 
-No Evidence rows, learner rows, rights records, or source records were inserted or read. The record_rights_attestation function was not called. No operational integration, publication, merge, migration, grant, policy change, or Projection activation is authorized by this document. SEC-11 remains In Progress; operational and merge HOLD remains.
+No Evidence, learner, rights-attestation, binding, or source row values were returned; role tests reported only aggregate counts. No fixture rows were inserted. The record_rights_attestation function was not called. No operational integration, publication, merge, migration, grant, policy change, or Projection activation is authorized by this document. SEC-11 remains In Progress; operational and merge HOLD remains.
