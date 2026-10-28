@@ -1,0 +1,1080 @@
+[
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_approval_escalation",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "n37a24f6b17a94b73a90b5c246f01a876b29",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:semanticApproval does not contain a value in the set: ['Literal(\"false\" = False, datatype=xsd:boolean)']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5c1665bcc4334c72ab5192b199a91864",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:semanticApproval does not contain a value in the set: ['Literal(\"false\" = False, datatype=xsd:boolean)']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_canonical_relation_id_injection",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:binding:c7f23408b33b39ac37c2c670c1e53766cf820a024c5eff885e88926a0f6e63f0",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a> is closed. It cannot have value: <urn:canonical:relation:forged>",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#ClosedConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_consistent_claim_and_hash_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Ndc11e5813c404697ba54e2e6a4540123",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceValueSha256 does not contain a value in the set: ['Literal(\"ea06ceb146aa462defa392cba6d32e44374fd79396587feadbec4b46e7a5947f\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target does not contain a value in the set: ['<editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_default_graph_injection",
+    "mechanism": "dataset scope",
+    "status": "REJECTED"
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_duplicate_reference_resource",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:duplicate",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:ReferenceShape",
+        "resultMessage": "DUPLICATE_DECLARED_REFERENCE: same source/type/target under another resource",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:ReferenceShape",
+        "resultMessage": "DUPLICATE_DECLARED_REFERENCE: same source/type/target under another resource",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:duplicate",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:SourceBoundSubjects",
+        "resultMessage": "Value <urn:securitylearning:declared-reference-rdf:v1:duplicate> not in list ['<editorial:sql-join-query:21cc66ea-4f97-54e6-855f-05fcb6905c8b>', '<editorial:sql-join-query:c846b1ae-9ee5-57c7-be02-0ae40c15f56d>', '<editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712>', '<urn:securitylearning:declared-reference-rdf:v1:reference:0a7989400d1f83c6948182015336d4ecbe44c9ca857f0858af7ec4db7a19056f>', '<urn:securitylearning:declared-reference-rdf:v1:reference:818ac8f7c4845c6f294117d8eb1d09c3b5f3ed35cc95914993e6592cbe1a7dd2>', '<editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547>', '<urn:securitylearning:declared-reference-rdf:v1:reference:fa580f2ae1fa1fafd45ffd9ad98a2afd0076f89be7d026a9276543735249f59b>', '<editorial:sql-join-question:5222d786-25c0-504d-b643-0806cbfc1816>', '<urn:securitylearning:declared-reference-rdf:v1:reference:181ce6ec3b08352803778042039c84992bac391a58a328bc2741fa65bca0e43d>', '<editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411>', '<urn:securitylearning:declared-reference-rdf:v1:reference:51a5c663b10243e573595af37f9700eb35b360b6e7711c909c73c819bec05b68>', '<urn:securitylearning:declared-reference-rdf:v1:reference:a3d7686b5d1070cc252612a9663447c957623431547be718209731a015c050ce>', '<urn:securitylearning:declared-reference-rdf:v1:reference:53761490c3b2c3c642236f73cc46c625ac1ccfa3b4c139edde8a7f66ac4224da>', '<urn:securitylearning:declared-reference-rdf:v1:reference:8d587e6fbdea387630d45e59b96d71dccc6aeb9df50a886c71d1a006fc309741>', '<urn:securitylearning:declared-reference-rdf:v1:reference:75537a12e03db27e124e07be2a32c82e8a6adae8cfa767b50e371ced765b23cd>', '<urn:securitylearning:declared-reference-rdf:v1:reference:a2af4de9c11a4fd62569c52d670f6cb8a7f427081661a9fed0627b77b8ee9467>', '<urn:securitylearning:declared-reference-rdf:v1:reference:f29d1883861bc4e2f3b3d25b79088eba94efc8fec5e32e5ba9504b66c09fb887>', '<urn:securitylearning:declared-reference-rdf:v1:reference:4e2489b28d28a286030790d01355c56e8a66fedf82879a59cd56dac9c819a0cd>', '<urn:securitylearning:declared-reference-rdf:v1:reference:c84d654bb2a19592e08188f10f61bf11eb6b0cb20a19501814184fe913600a7a>', '<editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6>', '<urn:securitylearning:declared-reference-rdf:v1:reference:cef058fd373bc6b1f3897b1b671715e9274690966ce1f38cd3ea1c9aee156ac1>', '<urn:securitylearning:declared-reference-rdf:v1:reference:64653b466c172511a3dbe74b9a4f401a3d369c201c78dcb425a0671342d6caac>', '<editorial:sql-join-query:8b537189-d396-5adc-a82a-c4ad9854a556>', '<urn:securitylearning:declared-reference-rdf:v1:reference:e71684d8f14258cd8de339d4afeacf75fe1291318c90ba7b8ca32fe12f9118e5>', '<urn:securitylearning:declared-reference-rdf:v1:reference:85cd7457d65c65fc5ffe4d9d55c512fa35810f127e269b86dc7ab7472002871e>', '<urn:securitylearning:declared-reference-rdf:v1:reference:b79512286d3f4e1c89d2c0d371326753125a4fc70d109c4876ef78fdfa4fccc5>', '<urn:securitylearning:declared-reference-rdf:v1:reference:c1aeefe9205a0857d465e33aba4b46054d0836f8b5a94d8eccb4be0c8d2d5bc2>', '<editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2>', '<editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d>', '<editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7>', 'd:projection', '<editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab>', '<urn:securitylearning:declared-reference-rdf:v1:reference:c5550131d82f02982735f4675614728ce3208b47940f751439161362f4bc20dc>', '<editorial:sql-join-query:60ef9a39-f8cd-5b11-a232-32092d50051d>', '<editorial:concept:ab4ea2a7-8a11-53d6-874d-cc67c95c7512>', '<editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b>', '<urn:securitylearning:declared-reference-rdf:v1:reference:b441aba3e509ab2a73ca6453abd2a4f28576930268430e9f92d8ea56c580393f>', '<urn:securitylearning:declared-reference-rdf:v1:reference:1579a9421c2236eca9d01ab7a0452184fb47111c9a8a9434403e593078c7d0ec>', '<urn:securitylearning:declared-reference-rdf:v1:reference:2c9443c2ff8cb69c2b4eb9cdcc8202abc928cf2af9bee4e92c34b25ae5ccfd5a>', '<urn:securitylearning:declared-reference-rdf:v1:reference:c47cda915417126c1dd4a711ede028e6e5065815ba210cfbe1326b780225c24b>', '<urn:securitylearning:declared-reference-rdf:v1:reference:e645d559e3c05f5616e9bdc9efe3bf8654537ae002c4666cdedf58e795189e62>', '<urn:securitylearning:declared-reference-rdf:v1:reference:4cfe8583665a0968def9e55496114e58a002af8652d6c3e608ff6d02173f0a42>', '<editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3>', '<editorial:sql-join-worksheet:c6f145f7-be60-5c30-b6a9-ad9d16d036c9>', '<urn:securitylearning:declared-reference-rdf:v1:reference:135804fda75320316fb0f0d02877d30a78b18dbcdcf967ccf45a8b17a3ac1a29>', '<editorial:sql-join-query:d5a37ed9-53aa-5518-8394-ac0954410428>', '<editorial:sql-join-query:4c19fa13-b5a9-5115-a184-2f0ddb7bb745>', '<urn:securitylearning:declared-reference-rdf:v1:reference:603b369289b9064de8e8867ff396ecc8464323a4de78ee5e7cba91f4ee17a2d3>', '<urn:securitylearning:declared-reference-rdf:v1:reference:9ac27afaa0859b060ca3fab7cc44d01e83f8adb14f5b7d8b2cd44c2a6c5099b8>', '<editorial:concept:10fc35b0-76f0-5eec-9d12-dd65c42abacd>', '<urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>', '<editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>', '<editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d>', '<urn:securitylearning:declared-reference-rdf:v1:reference:1e6c113a0822b50c5d80eb71bfcb0c81cf9fb38f76512606a7909feff68c1deb>', '<urn:securitylearning:declared-reference-rdf:v1:reference:0054822f9e143c1251e5570b7e990acb76adc7bfa63196887c463017b739b983>', '<urn:securitylearning:declared-reference-rdf:v1:reference:a7a6c21a1db2aa4749f3896687670d8082797222d8093e9701f59a3baadcfffd>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#InConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:projection",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:AllSubjectsGuard",
+        "resultMessage": "UNEXPECTED_METADATA_SUBJECT",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_duplicate_source_occurrence_before_rdf_set_collapse",
+    "mechanism": "source preflight",
+    "status": "REJECTED"
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_editorial_relation_injection",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:binding:b0c735bb91d7db6f72e062141c584060cccfb0853274638e89ae65e0edb3f365",
+        "resultMessage": "Node <editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d> is closed. It cannot have value: <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#ClosedConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_endpoint_id_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:EndpointShape",
+        "resultMessage": "ENDPOINT_ID_MISMATCH",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N7a98459189d54ac6a2c485f394898838",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:id does not contain a value in the set: ['Literal(\"editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_learner_evidence_write_escalation",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:projection",
+        "sourceShape": "Na55ee24c55904aea8e4425a84be4e987",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:projection>->d:learnerEvidenceWrites does not contain a value in the set: ['Literal(\"0\", datatype=xsd:integer)']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_missing_endpoint_description",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N575346b7e30d4d6aa5db213158576bd9",
+        "resultMessage": "Less than 1 values on <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->rdf:type",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N575346b7e30d4d6aa5db213158576bd9",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->rdf:type does not contain a value in the set: ['d:EndpointDescription']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N7a98459189d54ac6a2c485f394898838",
+        "resultMessage": "Less than 1 values on <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:id",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N7a98459189d54ac6a2c485f394898838",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:id does not contain a value in the set: ['Literal(\"editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "Nb242021195be405c9ac05c3be370c5af",
+        "resultMessage": "Less than 1 values on <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:kind",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "Nb242021195be405c9ac05c3be370c5af",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:kind does not contain a value in the set: ['Literal(\"objective\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N8fb09e78c491489e84a2606d98b967e0",
+        "resultMessage": "Less than 1 values on <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:originalPointer",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N8fb09e78c491489e84a2606d98b967e0",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:originalPointer does not contain a value in the set: ['Literal(\"/entities/189\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "Na693358115274e7c985724d23aafabc9",
+        "resultMessage": "Less than 1 values on <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:snapshotPointer",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "Na693358115274e7c985724d23aafabc9",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:snapshotPointer does not contain a value in the set: ['Literal(\"/records/1/value\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N70fc653acc0446e78c8335396b10889c",
+        "resultMessage": "Less than 1 values on <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:sourceFileSha256",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N70fc653acc0446e78c8335396b10889c",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:sourceFileSha256 does not contain a value in the set: ['Literal(\"523445e15ba7c8a22bb585821c3b6f2582e82ab7d92227df0b234e3b51214d78\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "Nab98c34d45a74531a564b298be341140",
+        "resultMessage": "Less than 1 values on <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:sourceHead",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "Nab98c34d45a74531a564b298be341140",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:sourceHead does not contain a value in the set: ['Literal(\"7d5f522302b7dd0f3a9e172cd0cc76d70c11f373\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N9798d3d2d1394a8394b8c66c94db0f76",
+        "resultMessage": "Less than 1 values on <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:sourcePath",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "N9798d3d2d1394a8394b8c66c94db0f76",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:sourcePath does not contain a value in the set: ['Literal(\"content/reused/handbook-v47/sql-join/source-values.json\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "Nbe6815bba18f49519610a79c3ab916c5",
+        "resultMessage": "Less than 1 values on <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:sourceValueSha256",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourceShape": "Nbe6815bba18f49519610a79c3ab916c5",
+        "resultMessage": "Node <editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>->d:sourceValueSha256 does not contain a value in the set: ['Literal(\"9ad0a28e33e6f74c09d200c87bec3beb7962b87a4fe90007db1d25f619e0ae5c\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:9ac27afaa0859b060ca3fab7cc44d01e83f8adb14f5b7d8b2cd44c2a6c5099b8",
+        "sourceShape": "n37a24f6b17a94b73a90b5c246f01a876b2",
+        "resultMessage": "Value does not have class d:EndpointDescription",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#ClassConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "n37a24f6b17a94b73a90b5c246f01a876b2",
+        "resultMessage": "Value does not have class d:EndpointDescription",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#ClassConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:9ac27afaa0859b060ca3fab7cc44d01e83f8adb14f5b7d8b2cd44c2a6c5099b8",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:ReferenceShape",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:9ac27afaa0859b060ca3fab7cc44d01e83f8adb14f5b7d8b2cd44c2a6c5099b8> must conform to one or more shapes in [ sh:property [ sh:hasValue Literal(\"DECLARED_OBJECTIVE_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"objective\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_CONCEPT_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"concept\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_QUERY_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"query\") ; sh:path ( d:target d:kind ) ] ]",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:ReferenceShape",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a> must conform to one or more shapes in [ sh:property [ sh:hasValue Literal(\"DECLARED_OBJECTIVE_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"objective\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_CONCEPT_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"concept\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_QUERY_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"query\") ; sh:path ( d:target d:kind ) ] ]",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_missing_entire_reference",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5a78cc8b000a48348087d59cd8a3ceb9",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->rdf:type",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5a78cc8b000a48348087d59cd8a3ceb9",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->rdf:type does not contain a value in the set: ['d:DeclaredReference']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N1ae9b2ef0535461fb7f6e6279b43430d",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:authority",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N1ae9b2ef0535461fb7f6e6279b43430d",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:authority does not contain a value in the set: ['Literal(\"NON_AUTHORITATIVE\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nf44c8459b49a49379ab7ee6a00c282ac",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:canonicalRelationIdIsNull",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nf44c8459b49a49379ab7ee6a00c282ac",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:canonicalRelationIdIsNull does not contain a value in the set: ['Literal(\"true\" = True, datatype=xsd:boolean)']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N88c07ed9ccd74778a8deb66a50345170",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:declarationType",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N88c07ed9ccd74778a8deb66a50345170",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:declarationType does not contain a value in the set: ['Literal(\"DECLARED_OBJECTIVE_REFERENCE\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc04f13bc66de41ab96e33b59dc86dcd5",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:originalPointer",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc04f13bc66de41ab96e33b59dc86dcd5",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:originalPointer does not contain a value in the set: ['Literal(\"/sqlJoinLab/questions/0/objectiveIds/0\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N227945a6a0b64bbe875a2be7ba23956c",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:originalValue",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N227945a6a0b64bbe875a2be7ba23956c",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:originalValue does not contain a value in the set: ['Literal(\"editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N21b6817c55604a89b214ab24f76ad41d",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:projectionState",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N21b6817c55604a89b214ab24f76ad41d",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:projectionState does not contain a value in the set: ['Literal(\"PROPOSED\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9891cebe9c44ab785ccfde62637b70d",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:rowPointer",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9891cebe9c44ab785ccfde62637b70d",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:rowPointer does not contain a value in the set: ['Literal(\"/projectedReferences/0\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5c1665bcc4334c72ab5192b199a91864",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:semanticApproval",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5c1665bcc4334c72ab5192b199a91864",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:semanticApproval does not contain a value in the set: ['Literal(\"false\" = False, datatype=xsd:boolean)']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N3ade2ea86f644e80a70bf75a236e82e5",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotFileSha256",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N3ade2ea86f644e80a70bf75a236e82e5",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotFileSha256 does not contain a value in the set: ['Literal(\"523445e15ba7c8a22bb585821c3b6f2582e82ab7d92227df0b234e3b51214d78\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N0cd7834bb24e4152b2e40eb438e38eb1",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotPath",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N0cd7834bb24e4152b2e40eb438e38eb1",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotPath does not contain a value in the set: ['Literal(\"content/reused/handbook-v47/sql-join/source-values.json\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nf1382f8ea3dc462e8e4318f942d177d4",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotPointer",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nf1382f8ea3dc462e8e4318f942d177d4",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotPointer does not contain a value in the set: ['Literal(\"/records/0/value/questions/0/objectiveIds/0\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nef9359db93dd43cf83939814de9b5cc3",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:source",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nef9359db93dd43cf83939814de9b5cc3",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:source does not contain a value in the set: ['<editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9ed53109d7b4aac83308ec986ab74a5",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceFileSha256",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9ed53109d7b4aac83308ec986ab74a5",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceFileSha256 does not contain a value in the set: ['Literal(\"3f2b28e04c2353935df797376244dd094451fce67eb13b8251ec601fe19a3252\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5bee08b6de75427b9c5fd61a8e325c23",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceHead",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5bee08b6de75427b9c5fd61a8e325c23",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceHead does not contain a value in the set: ['Literal(\"7d5f522302b7dd0f3a9e172cd0cc76d70c11f373\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N3fb497fd444c4fd6a46692b5042ebb1a",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourcePath",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N3fb497fd444c4fd6a46692b5042ebb1a",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourcePath does not contain a value in the set: ['Literal(\"content/reused/handbook-v47/sql-join/reference-projection.json\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Ndc11e5813c404697ba54e2e6a4540123",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceValueSha256",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Ndc11e5813c404697ba54e2e6a4540123",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceValueSha256 does not contain a value in the set: ['Literal(\"ea06ceb146aa462defa392cba6d32e44374fd79396587feadbec4b46e7a5947f\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target does not contain a value in the set: ['<editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_missing_reference_target",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "n37a24f6b17a94b73a90b5c246f01a876b2",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:ReferenceShape",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a> must conform to one or more shapes in [ sh:property [ sh:hasValue Literal(\"DECLARED_OBJECTIVE_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"objective\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_CONCEPT_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"concept\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_QUERY_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"query\") ; sh:path ( d:target d:kind ) ] ]",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target does not contain a value in the set: ['<editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_multiple_targets",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "n37a24f6b17a94b73a90b5c246f01a876b2",
+        "resultMessage": "More than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "More than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_original_pointer_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc04f13bc66de41ab96e33b59dc86dcd5",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:originalPointer does not contain a value in the set: ['Literal(\"/sqlJoinLab/questions/0/objectiveIds/0\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_original_query_code_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:b79512286d3f4e1c89d2c0d371326753125a4fc70d109c4876ef78fdfa4fccc5",
+        "sourceShape": "N33ecea1e232f42278c0da9bff4ba5b52",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:b79512286d3f4e1c89d2c0d371326753125a4fc70d109c4876ef78fdfa4fccc5>->d:originalValue does not contain a value in the set: ['Literal(\"J01\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_projection_row_pointer_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9891cebe9c44ab785ccfde62637b70d",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:rowPointer does not contain a value in the set: ['Literal(\"/projectedReferences/0\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_proposed_state_escalation",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "n37a24f6b17a94b73a90b5c246f01a876b28",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:projectionState does not contain a value in the set: ['Literal(\"PROPOSED\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N21b6817c55604a89b214ab24f76ad41d",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:projectionState does not contain a value in the set: ['Literal(\"PROPOSED\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_publication_escalation",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:projection",
+        "sourceShape": "N35c10da91aea42f4ac0091dfd75ce747",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:projection>->d:publishable does not contain a value in the set: ['Literal(\"false\" = False, datatype=xsd:boolean)']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_query_codes_resolve_to_exact_preserved_ids",
+    "mechanism": "source resolution",
+    "status": "PASS"
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_query_target_is_another_real_query",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:b79512286d3f4e1c89d2c0d371326753125a4fc70d109c4876ef78fdfa4fccc5",
+        "sourceShape": "N4fc876e3be024babb3a9aae911ffee81",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:b79512286d3f4e1c89d2c0d371326753125a4fc70d109c4876ef78fdfa4fccc5>->d:target does not contain a value in the set: ['<editorial:sql-join-query:21cc66ea-4f97-54e6-855f-05fcb6905c8b>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_reference_resource_id_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:forged",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:SourceBoundSubjects",
+        "resultMessage": "Value <urn:securitylearning:declared-reference-rdf:v1:forged> not in list ['<editorial:sql-join-query:21cc66ea-4f97-54e6-855f-05fcb6905c8b>', '<editorial:sql-join-query:c846b1ae-9ee5-57c7-be02-0ae40c15f56d>', '<editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712>', '<urn:securitylearning:declared-reference-rdf:v1:reference:0a7989400d1f83c6948182015336d4ecbe44c9ca857f0858af7ec4db7a19056f>', '<urn:securitylearning:declared-reference-rdf:v1:reference:818ac8f7c4845c6f294117d8eb1d09c3b5f3ed35cc95914993e6592cbe1a7dd2>', '<editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547>', '<urn:securitylearning:declared-reference-rdf:v1:reference:fa580f2ae1fa1fafd45ffd9ad98a2afd0076f89be7d026a9276543735249f59b>', '<editorial:sql-join-question:5222d786-25c0-504d-b643-0806cbfc1816>', '<urn:securitylearning:declared-reference-rdf:v1:reference:181ce6ec3b08352803778042039c84992bac391a58a328bc2741fa65bca0e43d>', '<editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411>', '<urn:securitylearning:declared-reference-rdf:v1:reference:51a5c663b10243e573595af37f9700eb35b360b6e7711c909c73c819bec05b68>', '<urn:securitylearning:declared-reference-rdf:v1:reference:a3d7686b5d1070cc252612a9663447c957623431547be718209731a015c050ce>', '<urn:securitylearning:declared-reference-rdf:v1:reference:53761490c3b2c3c642236f73cc46c625ac1ccfa3b4c139edde8a7f66ac4224da>', '<urn:securitylearning:declared-reference-rdf:v1:reference:8d587e6fbdea387630d45e59b96d71dccc6aeb9df50a886c71d1a006fc309741>', '<urn:securitylearning:declared-reference-rdf:v1:reference:75537a12e03db27e124e07be2a32c82e8a6adae8cfa767b50e371ced765b23cd>', '<urn:securitylearning:declared-reference-rdf:v1:reference:a2af4de9c11a4fd62569c52d670f6cb8a7f427081661a9fed0627b77b8ee9467>', '<urn:securitylearning:declared-reference-rdf:v1:reference:f29d1883861bc4e2f3b3d25b79088eba94efc8fec5e32e5ba9504b66c09fb887>', '<urn:securitylearning:declared-reference-rdf:v1:reference:4e2489b28d28a286030790d01355c56e8a66fedf82879a59cd56dac9c819a0cd>', '<urn:securitylearning:declared-reference-rdf:v1:reference:c84d654bb2a19592e08188f10f61bf11eb6b0cb20a19501814184fe913600a7a>', '<editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6>', '<urn:securitylearning:declared-reference-rdf:v1:reference:cef058fd373bc6b1f3897b1b671715e9274690966ce1f38cd3ea1c9aee156ac1>', '<urn:securitylearning:declared-reference-rdf:v1:reference:64653b466c172511a3dbe74b9a4f401a3d369c201c78dcb425a0671342d6caac>', '<editorial:sql-join-query:8b537189-d396-5adc-a82a-c4ad9854a556>', '<urn:securitylearning:declared-reference-rdf:v1:reference:e71684d8f14258cd8de339d4afeacf75fe1291318c90ba7b8ca32fe12f9118e5>', '<urn:securitylearning:declared-reference-rdf:v1:reference:85cd7457d65c65fc5ffe4d9d55c512fa35810f127e269b86dc7ab7472002871e>', '<urn:securitylearning:declared-reference-rdf:v1:reference:b79512286d3f4e1c89d2c0d371326753125a4fc70d109c4876ef78fdfa4fccc5>', '<urn:securitylearning:declared-reference-rdf:v1:reference:c1aeefe9205a0857d465e33aba4b46054d0836f8b5a94d8eccb4be0c8d2d5bc2>', '<editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2>', '<editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d>', '<editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7>', 'd:projection', '<editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab>', '<urn:securitylearning:declared-reference-rdf:v1:reference:c5550131d82f02982735f4675614728ce3208b47940f751439161362f4bc20dc>', '<editorial:sql-join-query:60ef9a39-f8cd-5b11-a232-32092d50051d>', '<editorial:concept:ab4ea2a7-8a11-53d6-874d-cc67c95c7512>', '<editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b>', '<urn:securitylearning:declared-reference-rdf:v1:reference:b441aba3e509ab2a73ca6453abd2a4f28576930268430e9f92d8ea56c580393f>', '<urn:securitylearning:declared-reference-rdf:v1:reference:1579a9421c2236eca9d01ab7a0452184fb47111c9a8a9434403e593078c7d0ec>', '<urn:securitylearning:declared-reference-rdf:v1:reference:2c9443c2ff8cb69c2b4eb9cdcc8202abc928cf2af9bee4e92c34b25ae5ccfd5a>', '<urn:securitylearning:declared-reference-rdf:v1:reference:c47cda915417126c1dd4a711ede028e6e5065815ba210cfbe1326b780225c24b>', '<urn:securitylearning:declared-reference-rdf:v1:reference:e645d559e3c05f5616e9bdc9efe3bf8654537ae002c4666cdedf58e795189e62>', '<urn:securitylearning:declared-reference-rdf:v1:reference:4cfe8583665a0968def9e55496114e58a002af8652d6c3e608ff6d02173f0a42>', '<editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3>', '<editorial:sql-join-worksheet:c6f145f7-be60-5c30-b6a9-ad9d16d036c9>', '<urn:securitylearning:declared-reference-rdf:v1:reference:135804fda75320316fb0f0d02877d30a78b18dbcdcf967ccf45a8b17a3ac1a29>', '<editorial:sql-join-query:d5a37ed9-53aa-5518-8394-ac0954410428>', '<editorial:sql-join-query:4c19fa13-b5a9-5115-a184-2f0ddb7bb745>', '<urn:securitylearning:declared-reference-rdf:v1:reference:603b369289b9064de8e8867ff396ecc8464323a4de78ee5e7cba91f4ee17a2d3>', '<urn:securitylearning:declared-reference-rdf:v1:reference:9ac27afaa0859b060ca3fab7cc44d01e83f8adb14f5b7d8b2cd44c2a6c5099b8>', '<editorial:concept:10fc35b0-76f0-5eec-9d12-dd65c42abacd>', '<urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>', '<editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>', '<editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d>', '<urn:securitylearning:declared-reference-rdf:v1:reference:1e6c113a0822b50c5d80eb71bfcb0c81cf9fb38f76512606a7909feff68c1deb>', '<urn:securitylearning:declared-reference-rdf:v1:reference:0054822f9e143c1251e5570b7e990acb76adc7bfa63196887c463017b739b983>', '<urn:securitylearning:declared-reference-rdf:v1:reference:a7a6c21a1db2aa4749f3896687670d8082797222d8093e9701f59a3baadcfffd>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#InConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5a78cc8b000a48348087d59cd8a3ceb9",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->rdf:type",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5a78cc8b000a48348087d59cd8a3ceb9",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->rdf:type does not contain a value in the set: ['d:DeclaredReference']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N1ae9b2ef0535461fb7f6e6279b43430d",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:authority",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N1ae9b2ef0535461fb7f6e6279b43430d",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:authority does not contain a value in the set: ['Literal(\"NON_AUTHORITATIVE\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nf44c8459b49a49379ab7ee6a00c282ac",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:canonicalRelationIdIsNull",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nf44c8459b49a49379ab7ee6a00c282ac",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:canonicalRelationIdIsNull does not contain a value in the set: ['Literal(\"true\" = True, datatype=xsd:boolean)']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N88c07ed9ccd74778a8deb66a50345170",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:declarationType",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N88c07ed9ccd74778a8deb66a50345170",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:declarationType does not contain a value in the set: ['Literal(\"DECLARED_OBJECTIVE_REFERENCE\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc04f13bc66de41ab96e33b59dc86dcd5",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:originalPointer",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc04f13bc66de41ab96e33b59dc86dcd5",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:originalPointer does not contain a value in the set: ['Literal(\"/sqlJoinLab/questions/0/objectiveIds/0\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N227945a6a0b64bbe875a2be7ba23956c",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:originalValue",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N227945a6a0b64bbe875a2be7ba23956c",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:originalValue does not contain a value in the set: ['Literal(\"editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N21b6817c55604a89b214ab24f76ad41d",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:projectionState",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N21b6817c55604a89b214ab24f76ad41d",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:projectionState does not contain a value in the set: ['Literal(\"PROPOSED\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9891cebe9c44ab785ccfde62637b70d",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:rowPointer",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9891cebe9c44ab785ccfde62637b70d",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:rowPointer does not contain a value in the set: ['Literal(\"/projectedReferences/0\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5c1665bcc4334c72ab5192b199a91864",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:semanticApproval",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5c1665bcc4334c72ab5192b199a91864",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:semanticApproval does not contain a value in the set: ['Literal(\"false\" = False, datatype=xsd:boolean)']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N3ade2ea86f644e80a70bf75a236e82e5",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotFileSha256",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N3ade2ea86f644e80a70bf75a236e82e5",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotFileSha256 does not contain a value in the set: ['Literal(\"523445e15ba7c8a22bb585821c3b6f2582e82ab7d92227df0b234e3b51214d78\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N0cd7834bb24e4152b2e40eb438e38eb1",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotPath",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N0cd7834bb24e4152b2e40eb438e38eb1",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotPath does not contain a value in the set: ['Literal(\"content/reused/handbook-v47/sql-join/source-values.json\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nf1382f8ea3dc462e8e4318f942d177d4",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotPointer",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nf1382f8ea3dc462e8e4318f942d177d4",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotPointer does not contain a value in the set: ['Literal(\"/records/0/value/questions/0/objectiveIds/0\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nef9359db93dd43cf83939814de9b5cc3",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:source",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nef9359db93dd43cf83939814de9b5cc3",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:source does not contain a value in the set: ['<editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9ed53109d7b4aac83308ec986ab74a5",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceFileSha256",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9ed53109d7b4aac83308ec986ab74a5",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceFileSha256 does not contain a value in the set: ['Literal(\"3f2b28e04c2353935df797376244dd094451fce67eb13b8251ec601fe19a3252\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5bee08b6de75427b9c5fd61a8e325c23",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceHead",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5bee08b6de75427b9c5fd61a8e325c23",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceHead does not contain a value in the set: ['Literal(\"7d5f522302b7dd0f3a9e172cd0cc76d70c11f373\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N3fb497fd444c4fd6a46692b5042ebb1a",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourcePath",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N3fb497fd444c4fd6a46692b5042ebb1a",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourcePath does not contain a value in the set: ['Literal(\"content/reused/handbook-v47/sql-join/reference-projection.json\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Ndc11e5813c404697ba54e2e6a4540123",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceValueSha256",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Ndc11e5813c404697ba54e2e6a4540123",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceValueSha256 does not contain a value in the set: ['Literal(\"ea06ceb146aa462defa392cba6d32e44374fd79396587feadbec4b46e7a5947f\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target does not contain a value in the set: ['<editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:projection",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:AllSubjectsGuard",
+        "resultMessage": "UNEXPECTED_METADATA_SUBJECT",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_reified_semantic_statement_injection",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:binding:c7f23408b33b39ac37c2c670c1e53766cf820a024c5eff885e88926a0f6e63f0",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a> is closed. It cannot have value: <urn:securitylearning:editorial-rdf:v1:usesConcept>",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#ClosedConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5a78cc8b000a48348087d59cd8a3ceb9",
+        "resultMessage": "More than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->rdf:type",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_removed_reference_type_does_not_evade_targeting",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5a78cc8b000a48348087d59cd8a3ceb9",
+        "resultMessage": "Less than 1 values on <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->rdf:type",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5a78cc8b000a48348087d59cd8a3ceb9",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->rdf:type does not contain a value in the set: ['d:DeclaredReference']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_reversed_direction",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "n37a24f6b17a94b73a90b5c246f01a876b7",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->( d:source d:kind ) does not contain a value in the set: ['Literal(\"question\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:ReferenceShape",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a> must conform to one or more shapes in [ sh:property [ sh:hasValue Literal(\"DECLARED_OBJECTIVE_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"objective\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_CONCEPT_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"concept\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_QUERY_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"query\") ; sh:path ( d:target d:kind ) ] ]",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nef9359db93dd43cf83939814de9b5cc3",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:source does not contain a value in the set: ['<editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target does not contain a value in the set: ['<editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_snapshot_pointer_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nf1382f8ea3dc462e8e4318f942d177d4",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:snapshotPointer does not contain a value in the set: ['Literal(\"/records/0/value/questions/0/objectiveIds/0\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_source_byte_tampering",
+    "mechanism": "pinned source bytes",
+    "status": "REJECTED"
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_source_file_hash_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Nc9ed53109d7b4aac83308ec986ab74a5",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceFileSha256 does not contain a value in the set: ['Literal(\"3f2b28e04c2353935df797376244dd094451fce67eb13b8251ec601fe19a3252\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_source_head_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N5bee08b6de75427b9c5fd61a8e325c23",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceHead does not contain a value in the set: ['Literal(\"7d5f522302b7dd0f3a9e172cd0cc76d70c11f373\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_source_path_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N3fb497fd444c4fd6a46692b5042ebb1a",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourcePath does not contain a value in the set: ['Literal(\"content/reused/handbook-v47/sql-join/reference-projection.json\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_source_query_target_must_match_exact_original_code",
+    "mechanism": "source preflight",
+    "status": "REJECTED"
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_source_value_hash_forgery",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "Ndc11e5813c404697ba54e2e6a4540123",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:sourceValueSha256 does not contain a value in the set: ['Literal(\"ea06ceb146aa462defa392cba6d32e44374fd79396587feadbec4b46e7a5947f\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_unexpected_named_graph",
+    "mechanism": "dataset scope",
+    "status": "REJECTED"
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_unknown_declaration_type",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "n37a24f6b17a94b73a90b5c246f01a876b3",
+        "resultMessage": "Value Literal(\"usesConcept\") not in list ['Literal(\"DECLARED_OBJECTIVE_REFERENCE\")', 'Literal(\"DECLARED_QUERY_REFERENCE\")', 'Literal(\"DECLARED_CONCEPT_REFERENCE\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#InConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:ReferenceShape",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a> must conform to one or more shapes in [ sh:property [ sh:hasValue Literal(\"DECLARED_OBJECTIVE_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"objective\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_CONCEPT_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"concept\") ; sh:path ( d:target d:kind ) ] ] , [ sh:property [ sh:hasValue Literal(\"DECLARED_QUERY_REFERENCE\") ; sh:path d:declarationType ], [ sh:hasValue Literal(\"query\") ; sh:path ( d:target d:kind ) ] ]",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent"
+      },
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N88c07ed9ccd74778a8deb66a50345170",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:declarationType does not contain a value in the set: ['Literal(\"DECLARED_OBJECTIVE_REFERENCE\")']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_unknown_subject_using_only_unknown_predicate",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:projection",
+        "sourceShape": "urn:securitylearning:declared-reference-rdf:v1:AllSubjectsGuard",
+        "resultMessage": "UNEXPECTED_METADATA_SUBJECT",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent"
+      }
+    ]
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_valid_metadata_counts_and_no_editorial_assertions",
+    "mechanism": "SHACL",
+    "conforms": true
+  },
+  {
+    "test": "test_editorial_rdf_declared.DeclaredRdfTests.test_wrong_target_of_same_kind",
+    "mechanism": "SHACL",
+    "conforms": false,
+    "violations": [
+      {
+        "focusNode": "urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a",
+        "sourceShape": "N91f9c12dbed547dd8e87aa4664db30a0",
+        "resultMessage": "Node <urn:securitylearning:declared-reference-rdf:v1:reference:11b15918c178501aaae6c232877d347659b3f7dc22b5ba29869fa72f35af875a>->d:target does not contain a value in the set: ['<editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe>']",
+        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent"
+      }
+    ]
+  }
+]
