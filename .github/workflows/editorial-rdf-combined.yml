@@ -1,0 +1,51 @@
+name: Combined editorial and declared-reference RDF isolation
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/editorial_rdf.py'
+      - 'scripts/editorial_rdf_supplemental.py'
+      - 'scripts/editorial_rdf_declared.py'
+      - 'scripts/editorial_rdf_combined.py'
+      - 'tests/test_editorial_rdf_combined.py'
+      - 'ontology/editorial-rdf-v1/**'
+      - 'content/reused/handbook-v47/sql-join/reference-projection.json'
+      - 'content/reused/handbook-v47/sql-join/source-values.json'
+      - 'content/drafts/info-process-industrial-engineer/**/learning-*.json'
+      - '.github/workflows/editorial-rdf-combined.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  combined-rdf-isolation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install existing RDF engine lock
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r ontology/editorial-rdf-v1/requirements.lock
+      - name: Build, query, and validate separate named graphs
+        run: python scripts/editorial_rdf_combined.py --output "$RUNNER_TEMP/combined-rdf"
+      - name: Combined graph positive and negative regressions
+        env:
+          SECURITYLEARNING_COMBINED_TEST_EVIDENCE: ${{ runner.temp }}/combined-rdf-negative-results.json
+          SECURITYLEARNING_COMBINED_EXPECTED_NQUADS: ${{ runner.temp }}/combined-rdf/combined.nq
+        run: python -m unittest discover -s tests -p test_editorial_rdf_combined.py -v
+      - name: Preserve combined graph evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: combined-editorial-declared-rdf-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/combined-rdf
+            ${{ runner.temp }}/combined-rdf-negative-results.json
+          if-no-files-found: warn

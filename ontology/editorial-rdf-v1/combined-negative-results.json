@@ -1,0 +1,49 @@
+[
+  {
+    "test": "test_editorial_rdf_combined.CombinedRdfTests.test_default_graph_injection_is_rejected",
+    "expectedRejection": "DEFAULT_GRAPH_NOT_EMPTY",
+    "status": "PASS"
+  },
+  {
+    "test": "test_editorial_rdf_combined.CombinedRdfTests.test_explicit_graph_queries_return_33_original_references",
+    "status": "PASS",
+    "rows": 33,
+    "mechanism": "explicit GRAPH clauses"
+  },
+  {
+    "test": "test_editorial_rdf_combined.CombinedRdfTests.test_missing_reference_is_rejected",
+    "expectedRejection": "DECLARATION_GRAPH_CHANGED",
+    "status": "PASS"
+  },
+  {
+    "test": "test_editorial_rdf_combined.CombinedRdfTests.test_relation_type_confusion_is_rejected",
+    "expectedRejection": "DECLARATION_GRAPH_CHANGED|DECLARATION_QUERY_SOURCE_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "test": "test_editorial_rdf_combined.CombinedRdfTests.test_same_as_injection_is_rejected",
+    "expectedRejection": "DECLARATION_GRAPH_CHANGED|SAME_AS_INJECTION",
+    "status": "PASS"
+  },
+  {
+    "test": "test_editorial_rdf_combined.CombinedRdfTests.test_semantic_relation_generation_is_rejected",
+    "expectedRejection": "EDITORIAL_GRAPH_CHANGED",
+    "status": "PASS"
+  },
+  {
+    "test": "test_editorial_rdf_combined.CombinedRdfTests.test_source_target_and_provenance_match_original_json",
+    "status": "PASS",
+    "jsonRowsCompared": 33,
+    "fields": 18
+  },
+  {
+    "test": "test_editorial_rdf_combined.CombinedRdfTests.test_wrong_graph_access_is_rejected",
+    "expectedRejection": "EDITORIAL_GRAPH_CHANGED|DECLARATION_GRAPH_CHANGED",
+    "status": "PASS"
+  },
+  {
+    "test": "test_editorial_rdf_combined.CombinedRdfTests.test_wrong_named_graph_and_merged_graph_are_rejected",
+    "expectedRejection": "COMBINED_NAMED_GRAPH_SCOPE_MISMATCH",
+    "status": "PASS"
+  }
+]
