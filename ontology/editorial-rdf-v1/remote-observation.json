@@ -1,0 +1,123 @@
+{
+  "observedOn": "2026-10-28 Asia/Seoul",
+  "observedHead": "0ea5c7e19db372aac3be24100133294db802626f",
+  "status": "REMOTE_VALIDATION_HOLD",
+  "actualRdfShacl": "NOT_RUN",
+  "runs": [
+    {
+      "id": 40608885117,
+      "name": "Six package SQL integration",
+      "totalJobs": 1,
+      "jobs": [
+        {
+          "id": 122555212260,
+          "runner_id": 0,
+          "steps": [],
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "id": 40608885133,
+      "name": "PR CI",
+      "totalJobs": 4,
+      "jobs": [
+        {
+          "id": 122555213321,
+          "runner_id": 0,
+          "steps": [],
+          "conclusion": "failure"
+        },
+        {
+          "id": 122555213608,
+          "runner_id": 0,
+          "steps": [],
+          "conclusion": "failure"
+        },
+        {
+          "id": 122555213705,
+          "runner_id": 0,
+          "steps": [],
+          "conclusion": "failure"
+        },
+        {
+          "id": 122555213761,
+          "runner_id": 0,
+          "steps": [],
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "id": 40608884947,
+      "name": "Scheduling ontology navigation candidate",
+      "totalJobs": 1,
+      "jobs": [
+        {
+          "id": 122555210510,
+          "runner_id": 0,
+          "steps": [],
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "id": 40608884928,
+      "name": "Four package ontology review",
+      "totalJobs": 1,
+      "jobs": [
+        {
+          "id": 122555210400,
+          "runner_id": 0,
+          "steps": [],
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "id": 40608884918,
+      "name": "Seven package companion integration",
+      "totalJobs": 1,
+      "jobs": [
+        {
+          "id": 122555210581,
+          "runner_id": 0,
+          "steps": [],
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "id": 40608884931,
+      "name": "Five package editorial extension",
+      "totalJobs": 1,
+      "jobs": [
+        {
+          "id": 122555210558,
+          "runner_id": 0,
+          "steps": [],
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "id": 40608878272,
+      "name": ".github/workflows/editorial-rdf.yml",
+      "totalJobs": 0,
+      "jobs": []
+    }
+  ],
+  "rdfWorkflowInitialFailure": {
+    "runId": 40608878272,
+    "jobs": 0,
+    "localReproduction": "PyYAML ScannerError at line 29: unquoted --only-binary=:all: in run scalar",
+    "fix": "Use YAML literal block for pip command",
+    "fixedYamlValidation": "PASS_PYYAML_6.0.3_AND_READ_ONLY_ACTION_PIN_CHECKS",
+    "fixedHeadRemoteExecution": "NOT_RUN_PENDING_SUBMISSION_OBSERVATION"
+  },
+  "otherRuns": "Six runs / nine jobs: runner_id=0 and steps=[]; checkout/install/tests NOT_RUN; cause not established",
+  "manualRerun": false,
+  "runnerOrBillingSettingsChanged": false,
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

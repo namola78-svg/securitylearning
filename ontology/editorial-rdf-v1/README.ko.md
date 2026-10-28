@@ -95,6 +95,8 @@ Windows에서는 `.venv-rdf\Scripts\python.exe`를 쓰고, `--output`에 저장�
 
 [별도 CI](../../.github/workflows/editorial-rdf.yml)는 contents:read·고정 action SHA·10분 제한으로 동작한다. 기존 JSON CI와 병렬인 독립 job이며 수동 재실행이나 runner·결제·필수 검사 설정 변경을 요구하지 않는다. 원격 실제 실행 여부는 로컬 PASS와 구분한다.
 
+[초기 원격 관찰](remote-observation.json): 최초 제출 HEAD의 새 workflow는 YAML 명령 표현 오류로 job 생성 없이 실패했다. pip 명령을 literal block으로 수정하고 PyYAML 6.0.3 파싱·권한·action SHA 검사를 통과했다. 기존 6개 run/9개 job도 runner_id=0·steps=[]이므로 실제 검사는 NOT_RUN이다. 후속 HEAD의 실행 여부는 PR 본문의 최신 관찰을 확인한다. 이 CI 설정 수정은 RDF 입력·shapes·검사기 및 실제 로컬 실행 근거를 변경하지 않는다.
+
 ## 미구현·승인 경계
 
 전체 SHACL 계획의 credential/version·권리 attestation 만료·canonical 선수 순환·계층 순환·공식 매핑·운영 DTO·learner Evidence 검증은 **NOT_RUN / 본 프로파일 범위 밖**이다. 이 그래프는 canonical 선수·계층 관계 자체를 허용하지 않으므로 해당 순환 검증을 완료했다고 보고하지 않는다. 전체 저장소·제품·브라우저·HTTP·운영 DB도 별도 실제 근거 없이는 NOT_RUN이다.
