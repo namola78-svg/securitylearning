@@ -13,6 +13,7 @@
 - [C02 11문항·2실습](drafts/info-process-engineer/c02/practice.ko.json)
 - [C02 정답·해설·실습 평가](drafts/info-process-engineer/c02/answers.ko.md)
 - [기존 원고 재사용 및 검토 인계](drafts/info-process-engineer/c02/AUTHORING_REVIEW.md)
+- [C02 독립 편집 패키지·검토·검증](drafts/info-process-engineer/c02/learning-package-review.ko.md) · [패키지](drafts/info-process-engineer/c02/learning-package.json) · [검증 기록](drafts/info-process-engineer/c02/validation.json)
 
 - [C03 모듈 메타데이터](drafts/info-process-engineer/c03/module.json)
 - [C03 학습 본문](drafts/info-process-engineer/c03/lesson.ko.md)

@@ -1,0 +1,30 @@
+name: C02 editorial learning package
+
+on:
+  pull_request:
+    paths:
+      - 'content/drafts/info-process-engineer/c02/**'
+      - 'scripts/validate_c02_learning_package.py'
+      - 'tests/test_c02_learning_package.py'
+      - '.github/workflows/c02-learning-package.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  c02-learning-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: CPython 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Source, graph, provenance, and rights checks
+        run: python scripts/validate_c02_learning_package.py
+      - name: C02 package regressions
+        run: python -m unittest discover -s tests -p 'test_c02_learning_package.py' -v
