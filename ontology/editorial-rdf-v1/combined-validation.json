@@ -113,11 +113,25 @@
     "declaredReferencesPromoted": false
   },
   "remoteCI": {
-    "PR140": "NOT_RUN (runner_id=0, steps=[])",
-    "candidate": "NOT_RUN until a remote run has an assigned runner and executed steps"
+    "PR140": {
+      "status": "NOT_RUN",
+      "runner_id": 0,
+      "steps": [],
+      "run": "https://github.com/namola78-svg/securitylearning/actions/runs/40661709203"
+    },
+    "PR141": {
+      "status": "NOT_RUN",
+      "validation": "VALIDATION_HOLD",
+      "runId": 40676326191,
+      "jobId": 122775570814,
+      "workflowConclusion": "failure",
+      "runner_id": 0,
+      "runner_name": "",
+      "steps": []
+    }
   },
   "NOT_RUN": [
-    "candidate remote CI",
+    "PR141 remote CI checkout/install/validation/regressions (runner_id=0; steps=[])",
     "production/DB/browser",
     "official mapping approval",
     "rights verification",

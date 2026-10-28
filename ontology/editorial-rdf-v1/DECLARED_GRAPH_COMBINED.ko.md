@@ -13,7 +13,7 @@
 | #139 | `expanded-validation.json`, `9c50b7…` export | 17,761 triple, 1,176 assertion, SHACL·round-trip PASS, 확장 회귀 7/7 PASS |
 | #140 | `declared-validation.json`, `declared-reference-audit.json`, `987036…` export | 806 triple, 22 endpoint description, 33 선언 참조, 원본 대조·SHACL·round-trip PASS, 회귀 36/36 PASS |
 
-이전 결과를 이번 결합 검증의 PASS로 재분류하지 않는다. #140의 원격 Actions run은 `runner_id=0`, `steps=[]`이므로 checkout·검사는 **NOT_RUN**이다. 로컬 PASS와 원격 미실행은 별도 상태다.
+이전 결과를 이번 결합 검증의 PASS로 재분류하지 않는다. #140의 원격 Actions run은 `runner_id=0`, `steps=[]`이므로 checkout·검사는 **NOT_RUN**이다. 이 후보 PR #141의 run #40676326191도 completed/failure로 표시됐지만 job #122775570814가 `runner_id=0`, `steps=[]`로 끝나 checkout·설치·결합 검사·회귀는 **NOT_RUN / VALIDATION_HOLD**다. 로컬 PASS와 원격 미실행은 별도 상태다.
 
 ## Dataset과 조회 계약
 
@@ -39,4 +39,4 @@ SECURITYLEARNING_COMBINED_TEST_EVIDENCE=/tmp/securitylearning-rdf-combined-negat
   python -m unittest discover -s tests -p test_editorial_rdf_combined.py -v
 ```
 
-이번 별도 로컬 결과는 `combined-validation.json`, 33행 SPARQL 결과는 `combined-declaration-query.json`, 회귀 증거는 `combined-negative-results.json`에 기록했다. 결합 조회는 RDFLib 7.1.4 / pySHACL 0.30.1에서 PASS_SCOPED, named graph 2개, default graph 0 triple, N-Quads SHA-256 `e88fcaae99627834343231f69d5f74afa49e6ccf0b2aa61872d34d30502aef67`이다. 신규 회귀 9/9 PASS에는 정상 2개와 부정 7개가 있다. 부정 회귀의 PASS는 변형 데이터가 예상된 경계 위반으로 거부됐다는 뜻이다. 로컬 실행 결과와 원격 CI 결과는 하나로 합치지 않는다. 원격 runner 또는 실제 step 실행을 확인하지 못한 검사 상태는 `NOT_RUN`이다.
+이번 별도 로컬 결과는 `combined-validation.json`, 33행 SPARQL 결과는 `combined-declaration-query.json`, 회귀 증거는 `combined-negative-results.json`에 기록했다. 결합 조회는 RDFLib 7.1.4 / pySHACL 0.30.1에서 PASS_SCOPED, named graph 2개, default graph 0 triple, N-Quads SHA-256 `e88fcaae99627834343231f69d5f74afa49e6ccf0b2aa61872d34d30502aef67`이다. 신규 회귀 9/9 PASS에는 정상 2개와 부정 7개가 있다. 부정 회귀의 PASS는 변형 데이터가 예상된 경계 위반으로 거부됐다는 뜻이다. 로컬 실행 결과와 원격 CI 결과는 하나로 합치지 않는다. PR #141 원격 CI는 runner 미배정으로 `NOT_RUN / VALIDATION_HOLD`다.
