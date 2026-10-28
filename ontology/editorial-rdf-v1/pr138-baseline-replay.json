@@ -1,0 +1,219 @@
+{
+  "status": "PASS_SCOPED",
+  "stages": {
+    "sourcePreflight": "PASS",
+    "projection": "PASS",
+    "rdfParser": "PASS",
+    "datasetScope": "PASS",
+    "shapesParser": "PASS",
+    "SHACL": "PASS"
+  },
+  "startedAt": "2026-10-28T03:09:58.930040+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/editorial_rdf.py",
+    "--output",
+    "/tmp/baseline-rdf-pr138-run4"
+  ],
+  "python": "3.12.14",
+  "versions": {
+    "rdflib": "7.1.4",
+    "pyshacl": "0.30.1",
+    "owlrl": "7.1.4",
+    "pyparsing": "3.2.3",
+    "packaging": "25.0",
+    "prettytable": "3.16.0",
+    "html5rdf": "1.2.1",
+    "wcwidth": "0.2.13"
+  },
+  "canonicalApproval": "HOLD",
+  "expertApproval": "HOLD",
+  "officialMappingApproval": "HOLD",
+  "rightsApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "semanticEquivalenceApproved": false,
+  "publishable": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "JSONSchemaEngine": "NOT_RUN_IN_THIS_COMMAND",
+  "shaclOptions": {
+    "inference": "none",
+    "meta_shacl": true,
+    "do_owl_imports": false,
+    "advanced": false,
+    "js": false,
+    "allow_warnings": false,
+    "allow_infos": false
+  },
+  "NOT_RUN": [
+    "production projection/DB",
+    "expert semantic approval",
+    "rights verification",
+    "official mappings",
+    "browser/product/HTTP",
+    "full-repository tests",
+    "full SELECT/process/JOIN and other module graphs",
+    "remote CI"
+  ],
+  "sourceInputs": {
+    "sourceHead": "7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
+    "sourceTree": "a928ebe6da65f5a521243c82f52a41f77f77e74c",
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "edbf6544fb6a5d7b41f98a9e1612e6c14b65555e4893da6670c5e15e93df579f",
+        "gitBlobSha": "bdb0f88874eb2630c223a03abdbb5df9c3072cfb",
+        "mode": "100644"
+      },
+      {
+        "path": "RELATION_TYPE_CONTRACT.md",
+        "sha256": "1f54ae29c74e3a11801f6595495b568caaa5892de9aca476e9304ac9444e0768",
+        "gitBlobSha": "75441c22db1e877a8ec5d36dc5a9f16a6aea24af",
+        "mode": "100644"
+      },
+      {
+        "path": "SHACL_VALIDATION_PLAN.md",
+        "sha256": "fc94b40990b430f367e55bbe22c6d3c3148c93f74baea583c2fc53cd0dd4fd8a",
+        "gitBlobSha": "17e419e5f3951ab712a260bfcde24591d7dd0c3d",
+        "mode": "100644"
+      },
+      {
+        "path": "SKOS_PROJECTION_SPEC.md",
+        "sha256": "833adca40e6302c94735007ea9c2822ff6a6cdd86561eb88007599954f6a5f96",
+        "gitBlobSha": "481f4843e3ab46740e6e1c14bca5c19d295e1bd1",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/cppg/purpose-retention/learning-package.json",
+        "sha256": "c35693e31062e47dfdd2004d73e11d0759009c9417fadbe353a1411187ad8b34",
+        "gitBlobSha": "bca3ab89c04f5b6de920cb43deff5b2163fd48b2",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/info-process-engineer/c01/module.json",
+        "sha256": "1e9022d064b9a1622120bf7b59b331981246c02a321aa68a0bce6a92f9822fd4",
+        "gitBlobSha": "97080c6996af023aba6a9c38ff20ec79316c9b4d",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/info-process-engineer/c06/module.json",
+        "sha256": "eceb62abf641fce71b2619a9abf68e33bd4077ec0bcdfe4c452f1700c210b604",
+        "gitBlobSha": "c58419b25f74e4df74321065523f700f8a2398c3",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/info-process-industrial-engineer/process-basics/learning-supplement.json",
+        "sha256": "b9caf0b01b4a7471b90382d737fb3eb6c95c73724a3b815b187c6c7e2bcb0814",
+        "gitBlobSha": "393b14faa902a3fc3e2861e6e40ef7d8cd5ac23b",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/info-process-industrial-engineer/scheduling-basics/concept-connections.json",
+        "sha256": "8e67ed9b3519814f0bb6f479677e4b1f4e5e24aaac0cf241eeca4f5e079978d3",
+        "gitBlobSha": "162fccc08335490c20002124c78f7ba298252d33",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/info-process-industrial-engineer/scheduling-basics/learning-supplement.json",
+        "sha256": "615c8a7905c5e967ab5f24a6182274db45a1e2122cfbf6289a550d50fcba8539",
+        "gitBlobSha": "e3edfdc20d7dbb45428a76cbdb998df0d37900b0",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/info-process-industrial-engineer/scheduling-basics/source-review.json",
+        "sha256": "64304ea4856ee36d46047b8c4fb44afd5873c80c470580d23c7dfd397232bdf4",
+        "gitBlobSha": "f6b63908eb7bed70d4ebd7fc61acf541100a2424",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+        "sha256": "e7aeb69ea0b8ddb01b16e89a13ceefb23e2faf9dfdb4a1237abf915629557177",
+        "gitBlobSha": "c7c98e60859e4302d144e8001b2db5e87f27a3af",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+        "sha256": "741bb0268f9832f8d87cce625bfb8978e7cb58199563ae20153bf4e2b1d37c72",
+        "gitBlobSha": "9bea03a7610bfdeae81ef8e7daa9a1e9c67888c7",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+        "sha256": "11519b74a89c34701559ea1222a66fa79b1a362bc407c97eccfeda8cf557235e",
+        "gitBlobSha": "681329256eb7e141fe3dde058b44948910004366",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+        "sha256": "ed3a30fabe309abf31dce208379254293dd0837bc069d0ba5bf0a26744b1ff1f",
+        "gitBlobSha": "b529de059d464ee214a3e8969fd966d36f441b8a",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/sw-weakness/object-authorization/learning-package.json",
+        "sha256": "66ae22b815a5f1199e3aec133cfa8aba072b72e5293f6afc029775e686b41927",
+        "gitBlobSha": "5844794b7b5e81a2750a6d423a53ad060438aed1",
+        "mode": "100644"
+      },
+      {
+        "path": "content/drafts/sw-weakness/upload-metadata/learning-package.json",
+        "sha256": "9ff8fdd32265769fc20f9e743fe0980306d47bd11d32ee110588bd0a3a5fee13",
+        "gitBlobSha": "12a073da3062b7f73e9c19fd3c47f49ceef7359f",
+        "mode": "100644"
+      },
+      {
+        "path": "content/integrations/scheduling-navigation-20261027/index.json",
+        "sha256": "19af8c42fa687abc17a9643108c6f8a2f8ab67dc459f7591b837c3660579159f",
+        "gitBlobSha": "ce2e21eb69739c48d264bd73c58c62c0f9bf335d",
+        "mode": "100644"
+      },
+      {
+        "path": "content/reused/handbook-v47/sql-join/source-values.json",
+        "sha256": "523445e15ba7c8a22bb585821c3b6f2582e82ab7d92227df0b234e3b51214d78",
+        "gitBlobSha": "1bed7df167ea80b73a274a121e8ecfade4fa4def",
+        "mode": "100644"
+      },
+      {
+        "path": "ontology/INTEGRATION_CONTRACT_V1.md",
+        "sha256": "47c72e731a0b6818076b2ef22ddeb898d6f032844215a76b1e4355a482a73776",
+        "gitBlobSha": "e43da9c0b3bf10e24d59de537810c66238f3a5bc",
+        "mode": "100644"
+      }
+    ]
+  },
+  "validatorInputs": [
+    {
+      "path": "scripts/editorial_rdf.py",
+      "sha256": "99fdf0ffed746e4ac719893a5a45f89271b601a8151e8845c47559911c4ad321"
+    },
+    {
+      "path": "ontology/editorial-rdf-v1/inputs.json",
+      "sha256": "5b188042468a79b070f8bf5c5713dc8564db3c514bc9f0306fc349cd7cf43334"
+    },
+    {
+      "path": "ontology/editorial-rdf-v1/contract.json",
+      "sha256": "1d120ce8525e27bea461388d53b97c56ba315cab737efb03ecc0af1fec81a535"
+    },
+    {
+      "path": "ontology/editorial-rdf-v1/shapes.ttl",
+      "sha256": "1f675a39743afde2d0b8782fb9df937999c284255edea6b75d1d11a2190c099f"
+    },
+    {
+      "path": "ontology/editorial-rdf-v1/requirements.lock",
+      "sha256": "84348f0802ab101d44607b01fe5072b92d54ccb657efe2afb97b761a67cd6ac1"
+    }
+  ],
+  "counts": {
+    "primaryEntities": 288,
+    "referenceOnlyEntities": 3,
+    "internalRelations": 941,
+    "contextReferences": 4,
+    "assertions": 945,
+    "triples": 14246
+  },
+  "rdfInputSha256": "e2b1d1bbaf74b66b4176a10ee3ec0ec8eff4173836708dd2829aa7a848257e24",
+  "shapesTriples": 787,
+  "violations": [],
+  "exitCode": 0,
+  "completedAt": "2026-10-28T03:12:08.388076+00:00"
+}
