@@ -8,11 +8,15 @@ on:
       - 'scripts/editorial_rdf_declared.py'
       - 'scripts/editorial_rdf_combined.py'
       - 'tests/test_editorial_rdf_combined.py'
-      - 'ontology/editorial-rdf-v1/**'
+      - 'ontology/editorial-rdf-v1/contract.json'
+      - 'ontology/editorial-rdf-v1/inputs.json'
+      - 'ontology/editorial-rdf-v1/supplemental-inputs.json'
+      - 'ontology/editorial-rdf-v1/declared-shapes.ttl'
+      - 'ontology/editorial-rdf-v1/shapes.ttl'
+      - 'ontology/editorial-rdf-v1/requirements.lock'
       - 'content/reused/handbook-v47/sql-join/reference-projection.json'
       - 'content/reused/handbook-v47/sql-join/source-values.json'
       - 'content/drafts/info-process-industrial-engineer/**/learning-*.json'
-      - '.github/workflows/editorial-rdf-combined.yml'
 
 permissions:
   contents: read

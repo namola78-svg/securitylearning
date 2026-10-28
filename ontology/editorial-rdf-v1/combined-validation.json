@@ -110,30 +110,44 @@
     "canonicalWrites": 0,
     "learnerEvidenceWrites": 0,
     "sameAsGenerated": false,
-    "declaredReferencesPromoted": false
+    "declaredReferencesPromoted": false,
+    "officialSourceVerification": "HOLD"
   },
   "remoteCI": {
     "PR140": {
       "status": "NOT_RUN",
       "runner_id": 0,
       "steps": [],
-      "run": "https://github.com/namola78-svg/securitylearning/actions/runs/40661709203"
+      "runId": 40661709203,
+      "jobId": 122726076002
     },
     "PR141": {
       "status": "NOT_RUN",
       "validation": "VALIDATION_HOLD",
-      "runId": 40676326191,
-      "jobId": 122775570814,
-      "workflowConclusion": "failure",
-      "runner_id": 0,
-      "runner_name": "",
-      "steps": []
+      "observedRuns": [
+        {
+          "runId": 40676326191,
+          "jobId": 122775570814,
+          "head": "dbffebcea0e5bb9c868a22d42b174ba74bdf33ab",
+          "runner_id": 0,
+          "steps": []
+        },
+        {
+          "runId": 40676418144,
+          "jobId": 122775883737,
+          "head": "70a8a8dff2da6b106dff73493dff2903d9f3d642",
+          "runner_id": 0,
+          "steps": [],
+          "latestObserved": true
+        }
+      ],
+      "note": "GitHub workflow conclusion was failure; runner was not assigned and no step executed."
     }
   },
   "NOT_RUN": [
     "PR141 remote CI checkout/install/validation/regressions (runner_id=0; steps=[])",
     "production/DB/browser",
-    "official mapping approval",
+    "official source and mapping verification",
     "rights verification",
     "expert semantic approval"
   ],
