@@ -35,3 +35,7 @@ python3 -m unittest discover -s tests -p 'test_c02_standards.py' -v
 ```
 
 출력은 새 디렉터리에 기록하며 repository source를 덮어쓰지 않습니다. 실행 환경/각 입력 해시/실행 종료 코드와 N-Quads·SHACL 보고서는 실행 기록에 있습니다. 운영 반영·병합·공개는 하지 않습니다.
+
+## 제출 후 원격 관찰
+
+2026-10-28 KST PR #143의 새 workflow와 기존 workflow를 확인했습니다. 네 workflow의 8개 job은 서비스 상태가 FAILURE였지만 모두 `runner_id=0`, `steps=[]`로 반환되어 checkout·설치·검증 실행은 `NOT_RUN`입니다. 실행 시작이 막힌 원인은 이 관찰만으로 확정하지 않습니다. 로컬 PASS를 원격 PASS로 간주하지 않으며 상세는 `execution/20261028/remote-observation.json`에 기록했습니다.
