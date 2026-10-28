@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "sourceHead": "7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
+  "namespace": "urn:securitylearning:editorial-rdf:v1:",
+  "namedGraph": "urn:securitylearning:editorial-rdf:v1:graph:7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
+  "navigationPath": "content/integrations/scheduling-navigation-20261027/index.json",
+  "packagePaths": [
+    "content/drafts/isms-p-auditor/control-evidence/learning-package.json",
+    "content/drafts/cppg/purpose-retention/learning-package.json",
+    "content/drafts/info-sec-engineer/log-evidence/learning-package.json",
+    "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json",
+    "content/drafts/sw-weakness/object-authorization/learning-package.json",
+    "content/drafts/sw-weakness/upload-metadata/learning-package.json",
+    "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json",
+    "content/drafts/info-process-industrial-engineer/scheduling-basics/learning-supplement.json"
+  ],
+  "classes": {
+    "lesson": "Lesson",
+    "objective": "Objective",
+    "block": "Block",
+    "scenario-evidence": "ScenarioEvidence",
+    "question": "Question",
+    "explanation": "Explanation",
+    "flashcard": "Flashcard",
+    "practice": "Practice",
+    "concept": "Concept",
+    "reference": "Reference"
+  },
+  "rules": {
+    "contains": [
+      [
+        "lesson"
+      ],
+      [
+        "objective",
+        "block",
+        "scenario-evidence",
+        "question",
+        "explanation",
+        "flashcard",
+        "practice",
+        "concept",
+        "reference"
+      ]
+    ],
+    "targetsObjective": [
+      [
+        "block",
+        "question",
+        "explanation",
+        "flashcard",
+        "practice"
+      ],
+      [
+        "objective"
+      ]
+    ],
+    "usesConcept": [
+      [
+        "objective",
+        "block",
+        "question",
+        "explanation",
+        "flashcard",
+        "practice"
+      ],
+      [
+        "concept"
+      ]
+    ],
+    "usesEvidence": [
+      [
+        "block",
+        "question",
+        "practice"
+      ],
+      [
+        "scenario-evidence"
+      ]
+    ],
+    "hasExplanation": [
+      [
+        "question"
+      ],
+      [
+        "explanation"
+      ]
+    ],
+    "citesPrimarySource": [
+      [
+        "lesson",
+        "block"
+      ],
+      [
+        "reference"
+      ]
+    ],
+    "citesTechnicalSource": [
+      [
+        "block"
+      ],
+      [
+        "reference"
+      ]
+    ],
+    "hasProgrammeContextSource": [
+      [
+        "lesson"
+      ],
+      [
+        "reference"
+      ]
+    ],
+    "relatedEditorialContext": [
+      [
+        "concept"
+      ],
+      [
+        "concept",
+        "objective"
+      ]
+    ]
+  },
+  "scope": "SEVEN_PACKAGES_PLUS_SCHEDULING_AND_FOUR_CONTEXT_REFERENCES",
+  "primaryEntities": 288,
+  "internalRelations": 941,
+  "contextReferences": 4,
+  "excluded": "Full SELECT/process/JOIN graphs, other module graphs, operational DTOs, learner data and content bodies"
+}
