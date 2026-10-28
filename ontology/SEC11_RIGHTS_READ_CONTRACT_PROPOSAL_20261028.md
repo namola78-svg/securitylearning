@@ -41,6 +41,33 @@ Do not add a table-wide SELECT policy for sl_api_reader or reuse sl_review_funct
 6. Treat absent, withdrawn/restricted, expired, incomplete, contradictory, stale, or unbound rights evidence as HOLD in the outer Eligibility contract unless a separately approved policy defines a verified REJECT case. Recheck relevant revision and rights generations at the write boundary before any future Evidence commit.
 7. Keep learner Evidence under its current learner_id = current_auth_user_id() policy. Rights evidence is content-use authorization, not learner ownership. Return no unrelated learner rows, answer keys, raw source bodies, or unrestricted locator payloads.
 
+### Review-only RLS/function sketch
+
+The following illustrates a row-scoped policy shape for the binding table. It is not executable migration text; role existence, grants, and the complete read-set must be reviewed first.
+
+```sql
+-- Dedicated NOLOGIN / NOINHERIT / NOBYPASSRLS owner, used only by the
+-- SECURITY DEFINER Snapshot reader. Do not grant role membership to sl_api_reader.
+REVOKE SELECT ON ontology.rights_evidence_binding FROM sl_api_reader;
+GRANT SELECT ON ontology.rights_evidence_binding TO sl_eligibility_snapshot_owner;
+
+CREATE POLICY eligibility_snapshot_rights_binding_select
+  ON ontology.rights_evidence_binding
+  FOR SELECT TO sl_eligibility_snapshot_owner
+  USING (
+    dataset_lane = 'OPERATIONAL'::ontology.dataset_lane
+    AND content_id = NULLIF(
+      current_setting('app.sec11_snapshot_content_id', true), ''
+    )
+  );
+
+-- The server-owned SECURITY DEFINER reader validates the resolved target,
+-- sets the transaction-local scope itself, reads the bound evidence, then
+-- returns a minimal completeness receipt. Grant EXECUTE only to sl_api_reader.
+```
+
+The function must set the scope from its validated server-resolved argument; no public setter is added. Since the binding row contains no active/withdrawn status, the function must also read and deterministically evaluate the latest matching rights attestation. Missing/invalid scope yields no visible binding and must map to HOLD. Do not reuse sl_review_function_owner or its ALL policy for this path. A separate SELECT policy for attestation/source/reviewer inputs must be scoped to the same target and justified individually.
+
 This candidate does not yet define the immutable revision mapping, target argument set, all Snapshot tables, transaction isolation, or revocation freshness boundary. It must be reconciled with the deployed catalog, DTO v1, and the existing review function before a DDL proposal is finalized. It is not approved for application.
 
 ## Verification matrix
