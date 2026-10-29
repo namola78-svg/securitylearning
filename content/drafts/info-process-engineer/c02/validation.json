@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "checkedOn": "2026-10-28",
+  "sourceCommit": "4265c5da4e536553b02feec81618cec5e65c513a",
+  "scope": "PROPOSED_C02_AUTHORING_PACKAGE_STRUCTURE_ONLY",
+  "packageId": "editorial:package:b4bf99a9-95f3-5887-8bc7-975544d7c841",
+  "programmeId": "cred:info_process_engineer",
+  "counts": {
+    "entities": 53,
+    "relations": 95,
+    "objectives": 4,
+    "blocks": 14,
+    "scenarioEvidence": 0,
+    "questions": 11,
+    "explanations": 13,
+    "cards": 7,
+    "exercises": 2,
+    "concepts": 2,
+    "references": 0
+  },
+  "rightsRecords": 53,
+  "sourceSha256": {
+    "module.json": "4e2db75c84416dfd73f157fb8ddea02c7fdf188be1d0bffbbc0b6a09905a1877",
+    "lesson.ko.md": "b713526e55d5afeb8f6bef9c4bec41df29b3fd7b0ce11739cdd46143ada7eea5",
+    "practice.ko.json": "812c17b67821b31b18ca1f8b8b4ab49c03098fcca4267c069914979f6a1e502a",
+    "answers.ko.md": "22cd595d9f13978080885e359a83a53bd7ae219581ed8c454db753ac6a14c550",
+    "learning-guide.json": "bca1df4281434d2e60fde64160b6aacab7786a4902af176089bf17d4fa851a91",
+    "learning-guide.source.json": "34f13d6d9f2f9a8cd25c3e20f87ddab927068aeef948ef73e19872de95cfae3d"
+  },
+  "packageSha256": "76f4fe591fd2deee3515ea7f587722c87a4f0d2c42433193a62928476da6ddd6",
+  "schemaSha256": "677fe6c6ac0eb6dfa02875d4c4e5c958f975f527c4d4ed785ac336cddab92602",
+  "validatorSha256": "2d6cc31ca6f2a343ec1030b0dc2093e17d669f0da26170c7485acc16856e9e7c",
+  "testSha256": "dea7d3691aea3743d0637b07207765b978dc3d6e5429e4d33c09a541fb0ae08e",
+  "workflowSha256": "5d044a37be59994df1d513dff5032606e2ade489bf5364ba94fabeab05683352",
+  "regressions": {
+    "status": "PASS",
+    "testsRun": 8,
+    "failures": 0,
+    "errors": 0,
+    "testIds": [
+      "test_dangling_relation_is_rejected",
+      "test_duplicate_editorial_id_is_rejected",
+      "test_duplicate_relation_is_rejected",
+      "test_official_mapping_promotion_is_rejected",
+      "test_q6_boundary_cannot_be_promoted",
+      "test_rights_promotion_is_rejected",
+      "test_source_aligned_package_passes",
+      "test_wrong_relation_direction_is_rejected"
+    ],
+    "command": "python -m unittest discover -s tests -p 'test_c02_learning_package.py' -v"
+  },
+  "schemaEngine": "NOT_RUN_JSONSCHEMA_UNAVAILABLE; C02_SCHEMA_REQUIRED_FIELD_AND_CONTRACT_CHECKS_PASS",
+  "rdfProjection": "NOT_RUN",
+  "shacl": "NOT_RUN",
+  "authority": {
+    "officialMappings": 0,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0,
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
+  },
+  "limits": [
+    "No semantic equivalence or official exam-scope approval",
+    "No expert or rights clearance",
+    "Q11 original answers.ko.md#q11 anchor is absent; existing inline practice modelAnswer/rationale is used and original locator is retained",
+    "Q6 remains a scope-boundary question",
+    "Flashcard-to-objective mappings are not inferred",
+    "No runtime, learner outcome, DB, product, or operational publication validation"
+  ]
+}
