@@ -155,7 +155,8 @@ class SourceBindingTests(unittest.TestCase):
         doc = self.module()
         del doc["learningObjectives"][0]["sourceReference"]["entitySha256"]
         self.put(MODULE, doc)
-        with self.assertRaisesRegex(ValueError, "SOURCE_ENTITY_HASH_CLAIM_MISSING"):
+        # A pinned snapshot must fail at its stricter field-level guard.
+        with self.assertRaisesRegex(ValueError, "PINNED_SOURCE_HASH_MISSING"):
             self.run_audit()
 
     def test_reference_identity_conflict_rejected(self):
