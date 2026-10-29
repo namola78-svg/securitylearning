@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-29",
+  "status": "PASS_SCOPED",
+  "executionMethod": "GitHub connector fetch + JavaScript in-memory independent recalculation (not Python validator or GitHub Actions)",
+  "sourceRefs": {
+    "navigation": "7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
+    "c02": "abb455f4e9b95110908097c18de51c941eb8d1df"
+  },
+  "sourceBlobs": {
+    "overlay": "d21cb10851b62abf196ee175da6ce3f346f1bf56",
+    "priorIndex": "ce2e21eb69739c48d264bd73c58c62c0f9bf335d",
+    "c02Package": "ca01e838b809ff83aa7374fde0630e2a0e5e4ef2"
+  },
+  "observations": {
+    "preservedIndependentPackages": 7,
+    "preservedObjectivePaths": 26,
+    "c02Entities": 53,
+    "c02Relations": 95,
+    "c02ConceptPaths": 2,
+    "c02ObjectivePaths": 4,
+    "violations": 0
+  },
+  "defectFix": {
+    "description": "Validator compared ordered C02 objectiveIds against sorted relation query result despite valid source ordering",
+    "correction": "Sort both representations for membership-based comparison; preserve authored source ordering and relation direction",
+    "commit": "b1c8cfd002b38d2bd5cc3f13decd26e635b2a61e"
+  },
+  "notRun": [
+    "Python script execution in combined checkout",
+    "GitHub Actions runner execution",
+    "Whole repository collision search",
+    "Original source assets file-byte SHA256 verification",
+    "Combined RDF projection and SHACL validation"
+  ],
+  "publicationDecision": "HOLD",
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0
+}
