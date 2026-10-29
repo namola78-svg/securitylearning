@@ -57,6 +57,23 @@ class ArchiveCandidateTests(unittest.TestCase):
         self.assertEqual(r["status"], "SCANNED_READ_ONLY")
         self.assertFalse(r["observations"])
 
+    def test_v47_conflicting_html_fails_scan(self):
+        (self.root / "SecurityLearning-Handbook-v47.html").write_bytes(make_html(47))
+        report = scan.scan([self.root])
+        self.assertEqual(report["status"], "HOLD_PARTIAL")
+        self.assertIn("KNOWN_V47_HASH_CONFLICT", report["issues"])
+
+    def test_oversized_zip_not_silent(self):
+        old_limit = scan.MAX_ZIP
+        scan.MAX_ZIP = 5
+        try:
+            (self.root / "backup.zip").write_bytes(b"largezip")
+            report = scan.scan([self.root])
+            self.assertEqual(report["status"], "HOLD_PARTIAL")
+            self.assertIn("OVERSIZE_ZIP_SKIPPED", report["issues"])
+        finally:
+            scan.MAX_ZIP = old_limit
+
     def test_nonheld_source_cannot_pass(self):
         with self.assertRaisesRegex(ValueError, "PUBLICATION_HOLD_ABSENT"):
             scan.examine(make_html(9, held=False))
