@@ -1,0 +1,102 @@
+{
+  "authority": {
+    "officialMappingApproval": "HOLD",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "rightsStatus": "UNKNOWN",
+    "semanticApproval": "HOLD"
+  },
+  "baselineHead": "7a9c325c69544631c9dff7440ec96dedcc3436cb",
+  "candidateBranch": "fix/pr137-windows-portability-20261029-162453-007695",
+  "execution": {
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0,
+    "productTests": "NOT_RUN",
+    "remoteCI": "NOT_ASSESSED"
+  },
+  "format": "securitylearning.windows-portability-successor-source-contract",
+  "historical": {
+    "historicalPinVerdict": "MATCHED_ON_IMMUTABLE_ORIGINAL_ONLY",
+    "manifestPath": "content/integrations/seven-package-companions-20261026/inputs.json",
+    "manifestSha256": "ef77c0e127960c7988dd1f2ada5ba9690f68415683b9bc42f60b0e5aadb75e26",
+    "pinCount": 1179,
+    "supersedesHistoricalPins": false
+  },
+  "limitations": [
+    "Local byte provenance, not an independent signature or a production authority.",
+    "Modified inherited source files do not pass the old 1179-file pin contract.",
+    "The candidate source requires independent semantic and regression validation.",
+    "No permission to change Canonical Authority, Evidence, or operating databases."
+  ],
+  "sourceChanges": [
+    {
+      "candidateGitBlobSha": "ae46236df255e9a3c0b5ebf6723b961149be19b8",
+      "candidateSha256": "fbbfde853ab35f64fab9bd9c735ddefb94e017e56a947341b5c6f9b5bcbd7a01",
+      "historicalGitBlobSha": "87448a89ddd3fd8516a4629d3c531e59f8599647",
+      "historicalSha256": "0ee70a6ca2f05f529c4e06ba10dbcc45ba4df2abe0273f6d28fb8418f7700fa8",
+      "historicallyPinned": true,
+      "path": "scripts/content_integrity.py"
+    },
+    {
+      "candidateGitBlobSha": "994d1286fd3a11494bf559231c24563802f65939",
+      "candidateSha256": "0eca6a94f744db374d954b9e8d36cd937365dc372c1f96c4d9d0c1848deb6232",
+      "historicalGitBlobSha": "ff4d1d043b61c0c9ef233ace7fb16cf4c58067cf",
+      "historicalSha256": "e5c286f64974157b65e0ca6dd62779a87980c7613a23c5ee42a31a0c4620f28b",
+      "historicallyPinned": true,
+      "path": "scripts/editorial_input_stability.py"
+    },
+    {
+      "candidateGitBlobSha": "4a161e2e81c29e03f1d52f6abde6227493358e77",
+      "candidateSha256": "eaff96b25b40c5745f4350e60fdfebec1af67de2742f335a1cb72b863c2cc262",
+      "historicalGitBlobSha": "11b363e3dfe4f236ff77cce621ccb3e076ec0cd0",
+      "historicalSha256": "5a22cb068304457d7b8fc41666873c7173b5f7cce2d1eee6806d471ac473668c",
+      "historicallyPinned": true,
+      "path": "scripts/editorial_review_handoff.py"
+    },
+    {
+      "candidateGitBlobSha": "68a53996119e51c7d156e0e3c80d4054c5c9cbf2",
+      "candidateSha256": "c169d45986ad051c69f539ec92ee8d3444bb3cf0bfebc87e9f7068ca1c9f41b5",
+      "historicalGitBlobSha": "62640d3fed1bfc6d6c4f7214fde8a07e7954b66d",
+      "historicalSha256": "9e712eabc1dbf3501de7518369e0fa9e6d1b3214087c83eaeb6895e0ba667ad1",
+      "historicallyPinned": true,
+      "path": "scripts/process_basics_review.py"
+    },
+    {
+      "candidateGitBlobSha": "ed3c77ac5b2548f2efdde2b287dc7498e33802e0",
+      "candidateSha256": "52c04000ccf6b2cc92eaeb04cd4e9117877487514e3a81bf80175acad892ea7b",
+      "historicalGitBlobSha": "61234448810607b61a050336b12ccd8740a38c93",
+      "historicalSha256": "ac7bfd461d1ee263216f386276a5802f430af1d9bb052bd13b2bc1dbe921e7c4",
+      "historicallyPinned": false,
+      "path": "scripts/scheduling_basics_review.py"
+    },
+    {
+      "candidateGitBlobSha": "f6f9e9524496264f4eca41f71f10d9e1ff09e9fb",
+      "candidateSha256": "b02fa1f04326585fdcd54a27e84b91cea11c9c4a8dee7e51bbb5c0bd5b3fe69e",
+      "historicalGitBlobSha": "be0427d785450348537d7fc1b08fd07ceee9f8a3",
+      "historicalSha256": "f596e3450f02c7da83fe537ec0535e0c38feb31b231ae96e8f41a98e1fef03bc",
+      "historicallyPinned": true,
+      "path": "scripts/security_annotation_review.py"
+    },
+    {
+      "candidateGitBlobSha": "8d982c8350fe8cd4b3aab5bfeeb7e57163e26166",
+      "candidateSha256": "373fe1ebbbff3b5d2b4e1af77a4d62ef8330ab928ede0976a0f56f290d8af769",
+      "historicalGitBlobSha": "dbc92123e9995c636285d137f739a669c99e166a",
+      "historicalSha256": "3bdd08a01e964f157967d036a7391cdbaaeabafea9b50c5094f272c6ce74fc36",
+      "historicallyPinned": false,
+      "path": "scripts/seven_package_companion_integration.py"
+    },
+    {
+      "candidateGitBlobSha": "fcfe10e0978ad1f0cc8b06e7fbf23c2f1dfda2f6",
+      "candidateSha256": "e4377dbd605f105c89f7b1897c3bd673a429e08ba391683998274d46cb815040",
+      "historicalGitBlobSha": "d4e9673ee2c1640cb0e08e241f5254bceb1650bb",
+      "historicalSha256": "1822c1298710345c1b63d8395b923428cb80fd34dc30494de76669f8b597c197",
+      "historicallyPinned": true,
+      "path": "scripts/six_package_sql_integration.py"
+    }
+  ],
+  "verifier": {
+    "path": "scripts/successor_source_contract_v2.py",
+    "sha256": "fd6d85c7a29c460c3606624b91d7e0a3b3b16ebc453fc26fe71cb662fe27c5ab"
+  },
+  "version": 2
+}

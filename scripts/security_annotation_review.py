@@ -94,7 +94,7 @@ def practice_evidence(checker, root, exercises):
             'declaredExecutionRef': exercise['currentExecutionRef'],
             'declaredReferenceMeaning': 'GENERAL_CONTEXT_ONLY_NOT_RUNTIME_EVIDENCE_FOR_DESIGN_EXERCISE' if section is None else 'HISTORICAL_FUNCTION_RECORD_REFERENCE_ONLY',
             'historicalRunGroup': section,
-            'historicalReceipt': None if section is None else {'file': str(receipt_path.relative_to(root)),
+            'historicalReceipt': None if section is None else {'file': receipt_path.relative_to(root).as_posix(),
                 'jsonPointer': '/' + section, 'receiptSha256': hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
                 'recordStatus': receipt['status'], 'executedAt': receipt['executedAt'],
                 'scope': receipt['scope'], 'scenarioCount': 16 if section == 'booking' else 20,
@@ -148,7 +148,7 @@ def build(root=ROOT):
             if eid in entities and entities[eid] != entity:
                 raise ValueError('ambiguous repeated entity')
             entities[eid] = entity
-            locations.setdefault(eid, {'label': candidate + '/source', 'file': str((directory / 'source.snapshot.v13.json').relative_to(root)), 'fragment': '/entities/' + str(i)})
+            locations.setdefault(eid, {'label': candidate + '/source', 'file': (directory / 'source.snapshot.v13.json').relative_to(root).as_posix(), 'fragment': '/entities/' + str(i)})
         for item in module['assetReviewRecords']:
             if item['id'].endswith('-EXPLANATION') or 'sourceEntityId' not in item:
                 continue
@@ -156,16 +156,16 @@ def build(root=ROOT):
             if target is None:
                 raise ValueError('invalid registered asset location')
             eid = item['sourceEntityId']
-            locations[eid] = {'label': candidate + '/' + item['id'], 'file': str(target.relative_to(root)),
+            locations[eid] = {'label': candidate + '/' + item['id'], 'file': target.relative_to(root).as_posix(),
                               'fragment': item.get('fragment', item.get('jsonPointer', ''))}
             owners[eid] = unit_id
         for i, objective in enumerate(module['learningObjectives']):
             eid = objective['sourceEntityId']
-            locations[eid] = {'label': candidate + '/' + objective['id'], 'file': str((directory / 'module.json').relative_to(root)), 'fragment': '/learningObjectives/' + str(i)}
+            locations[eid] = {'label': candidate + '/' + objective['id'], 'file': (directory / 'module.json').relative_to(root).as_posix(), 'fragment': '/learningObjectives/' + str(i)}
             owners[eid] = unit_id
         for filename in sorted(directory.iterdir()):
             if filename.is_file():
-                checker.inputs[str(filename.relative_to(root))] = hashlib.sha256(filename.read_bytes()).hexdigest()
+                checker.inputs[filename.relative_to(root).as_posix()] = hashlib.sha256(filename.read_bytes()).hexdigest()
         if [x['mappingCandidateId'] for x in module['mappingReferences']] != mappings:
             raise ValueError('official mapping candidate set changed')
         module_records.append({'candidateId': candidate, 'moduleId': module['moduleId'], 'editorialEntityId': unit_id,
@@ -193,7 +193,7 @@ def build(root=ROOT):
                 if semantic_hash(entity) != row['semanticSha256']:
                     raise ValueError('shared dependency source changed')
                 row['repositoryResolution'] = 'EXISTING_SHARED_CASE_REFERENCE_NOT_NEW_MODULE_ASSET'
-                row['localReference'] = {'label': 'shared/source', 'file': str(shared_path.relative_to(root)), 'fragment': '/entities/' + str(i)}
+                row['localReference'] = {'label': 'shared/source', 'file': shared_path.relative_to(root).as_posix(), 'fragment': '/entities/' + str(i)}
         external[eid] = row
     records = source['records']
     expected_counts = {'questionConceptAnnotations/annotations': 20, 'questionConceptAnnotations/boundaryAnnotations': 2,

@@ -153,11 +153,11 @@ def model(root):
     reading = values['records'][0]['value']
     sql = [
         {'order': 1, 'titleKo': '테이블·키', 'scope': 'EXISTING_PACKAGE',
-         'path': str(Path(TABLE).parent / 'lesson.ko.md'), 'editorialId': table['packageId'],
+         'path': (Path(TABLE).parent / 'lesson.ko.md').as_posix(), 'editorialId': table['packageId'],
          'objectiveIds': [o['id'] for o in table['objectives']], 'programmeId': PROGRAMME,
          'bindingKind': 'EDITORIAL_AUDIENCE_ONLY', 'objectiveTreatment': 'ALREADY_IN_PRESERVED_24'},
         {'order': 2, 'titleKo': 'SELECT 보충', 'scope': 'EXISTING_SUPPLEMENT',
-         'path': str(Path(SELECT).parent / 'lesson.ko.md'), 'editorialId': supplement['packageId'],
+         'path': (Path(SELECT).parent / 'lesson.ko.md').as_posix(), 'editorialId': supplement['packageId'],
          'objectiveIds': [o['id'] for o in supplement['objectives']], 'programmeId': PROGRAMME,
          'bindingKind': 'EDITORIAL_AUDIENCE_ONLY', 'objectiveTreatment': 'FOUR_SEPARATE_SUPPLEMENT_PATHS'},
         {'order': 3, 'titleKo': '기존 JOIN 읽기', 'scope': 'REUSED_HANDBOOK_READING',
