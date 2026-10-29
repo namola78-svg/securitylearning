@@ -82,7 +82,9 @@ def audit(root: Path, *, base_pin: str = BASE_MANIFEST_SHA256,
     seen = {}
     for manifest_name, expected_manifest_sha in (('inputs.json', base_pin),
                                                   ('supplemental-inputs.json', supplement_pin)):
-        relative = str(PROFILE / manifest_name)
+        # Use repository-relative POSIX paths on every host, including Windows.
+        # The source path validator intentionally rejects backslashes in inputs.
+        relative = (PROFILE / manifest_name).as_posix()
         raw = resolve_file(root, relative).read_bytes()
         require(sha256(raw) == expected_manifest_sha, 'MANIFEST_SHA256_DRIFT:' + manifest_name)
         manifest = strict(raw)
