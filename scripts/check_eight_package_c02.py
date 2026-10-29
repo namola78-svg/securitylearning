@@ -129,7 +129,10 @@ def main():
             "integration authority/publication boundary violated")
     require(index["validationStatus"] == "NOT_RUN_NEW_INTEGRATION",
             "historical validation status must not be promoted by this script")
-    print("PASS_SCOPED: 8 packages, 7 programmes, 303 entities / 911 relations; C02 53/95; "
+    print(f"PASS_SCOPED: {len(packages)} packages, "
+          f"{len({p['programmeId'] for p in packages})} programmes, "
+          f"{total_entities} entities / {total_relations} relations; "
+          f"C02 {len(c02_ids)}/{len(c02['relations'])}; "
           "local references and non-publication guards")
     print("NOT_CHECKED: pinned blob identity, source SHA, locator, relation typing, "
           "JSON Schema, RDF/SHACL, full-repository IDs, CI")
