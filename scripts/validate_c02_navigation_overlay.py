@@ -17,14 +17,28 @@ def load(root, relative):
     return json.loads(path.read_text(encoding="utf-8"))
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def git_blob_sha(path):
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + bytes([0]) + data).hexdigest()
 def check(root):
     overlay = load(root, PREFIX / "index.json")
     old = load(root, overlay["baseIndexPath"])
     source = load(root, overlay["c02PackagePath"])
     issues = []
+    def pinned_file(relative, expected, label):
+        path = (root / relative).resolve()
+        if not path.is_relative_to(root.resolve()):
+            issues.append(label + "_PATH_ESCAPE")
+            return
+        if git_blob_sha(path) != expected:
+            issues.append(label + "_BLOB_MISMATCH")
+    pinned_file(overlay["baseIndexPath"], overlay["sourceBlobShas"]["priorIndex"], "PRIOR_INDEX")
+    pinned_file(overlay["c02PackagePath"], overlay["sourceBlobShas"]["c02Package"], "C02_PACKAGE")
     def expect(value, label):
         if not value:
             issues.append(label)
+    expect(overlay["sourceHeads"]["pr137"] and overlay["sourceHeads"]["pr143"], "MISSING_SOURCE_HEAD")
     expect(len(old["preservedNavigation"]["packages"]) == 7, "PRESERVED_PACKAGE_COUNT")
     expect(len(old["preservedNavigation"]["packageObjectivePaths"]) == 26, "PRESERVED_OBJECTIVE_PATHS")
     expect(source["packageId"] == overlay["c02PackageId"], "PACKAGE_ID")
