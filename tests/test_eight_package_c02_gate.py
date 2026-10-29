@@ -32,6 +32,21 @@ class GateNegativeTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, "escapes repository"):
                     gate.load(root / ".." / "not-a-repository-file.json")
 
+    def test_git_blob_matches_known_git_hash(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "fixture.txt"
+            path.write_bytes(b"hello\\n")
+            self.assertEqual(gate.git_blob_sha(path),
+                             "ce013625030ba8dba906f756967f9e9ca394464a")
+
+    def test_git_blob_detects_byte_mutation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "fixture.txt"
+            path.write_bytes(b"hello\\n")
+            original = gate.git_blob_sha(path)
+            path.write_bytes(b"hello")
+            self.assertNotEqual(gate.git_blob_sha(path), original)
+
     def test_valid_scoped_json_load(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
