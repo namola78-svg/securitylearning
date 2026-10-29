@@ -7,6 +7,9 @@ on:
       - 'tests/test_editorial_rdf_navigation.py'
       - 'scripts/editorial_rdf_navigation_preview.py'
       - 'tests/test_editorial_rdf_navigation_preview.py'
+      - 'scripts/editorial_rdf_navigation_verified_preview.py'
+      - 'tests/test_editorial_rdf_navigation_verified_preview.py'
+      - 'ontology/editorial-rdf-v1/VERIFIED_PRIVATE_PREVIEW.ko.md'
       - 'ontology/editorial-rdf-v1/PRIVATE_NAVIGATION_PREVIEW.ko.md'
       - 'ontology/editorial-rdf-v1/PRIVATE_NAVIGATION.ko.md'
       - 'scripts/editorial_rdf.py'
@@ -40,25 +43,11 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_editorial_rdf_navigation.py -v
           python -m unittest discover -s tests -p test_editorial_rdf_navigation_preview.py -v
-      - name: Validate full pinned graphs and build private index
+          python -m unittest discover -s tests -p test_editorial_rdf_navigation_verified_preview.py -v
+      - name: Generate local HTML from same-run pinned RDF and SHACL validation
+        run: python scripts/editorial_rdf_navigation_verified_preview.py --output "$RUNNER_TEMP/private-navigation-preview.html"
+      - name: Confirm HTML is held and not executable
         run: |
-          python scripts/editorial_rdf_navigation.py --output "$RUNNER_TEMP/private-navigation.json"
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          p = Path(os.environ['RUNNER_TEMP']) / 'private-navigation.json'
-          result = json.loads(p.read_text(encoding='utf-8'))
-          assert result['status'] == 'PRIVATE_CANDIDATE'
-          assert result['declaredReferences']['count'] == 33
-          hold = result['authority']
-          assert hold['publicationDecision'] == 'HOLD' and hold['rightsStatus'] == 'UNKNOWN'
-          assert hold['publishable'] is False
-          assert hold['canonicalWrites'] == hold['learnerEvidenceWrites'] == 0
-          assert result['navigation']['concepts'] and result['navigation']['objectives']
-          PY
-      - name: Render private HTML only in runner temporary directory
-        run: |
-          python scripts/editorial_rdf_navigation_preview.py --input "$RUNNER_TEMP/private-navigation.json" --output "$RUNNER_TEMP/private-navigation-preview.html"
           python - <<'PY'
           import os
           from pathlib import Path
@@ -67,4 +56,5 @@ jobs:
           assert "default-src 'none'" in page
           assert '<script' not in page
           assert '<main>' in page and 'id="concepts"' in page
+          assert '<a href="#' in page
           PY
