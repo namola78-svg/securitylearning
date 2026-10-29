@@ -55,6 +55,27 @@ class GateNegativeTests(unittest.TestCase):
             path.write_bytes(b"hello")
             self.assertNotEqual(gate.git_blob_sha(path), original)
 
+    def test_relative_source_path_cannot_escape_root(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with patch.object(gate, "ROOT", root):
+                with self.assertRaisesRegex(AssertionError, "escapes repository"):
+                    gate.resolve_in_root("../outside.json")
+
+    def test_absolute_source_path_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with patch.object(gate, "ROOT", root):
+                with self.assertRaisesRegex(AssertionError, "absolute repository path"):
+                    gate.resolve_in_root(root / "inside.json")
+
+    def test_safe_relative_source_path(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with patch.object(gate, "ROOT", root):
+                self.assertEqual(gate.resolve_in_root("content/index.json"),
+                                 (root / "content/index.json").resolve())
+
     def test_valid_scoped_json_load(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
