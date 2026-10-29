@@ -1,0 +1,166 @@
+{
+  "status": "PASS_SCOPED",
+  "stages": {
+    "sourceManifest": "PASS",
+    "jsonSchema": "PASS",
+    "packageIntegrity": "PASS",
+    "sourceHashes": "PASS",
+    "projection": "PASS",
+    "rdfParser": "PASS",
+    "datasetScope": "PASS",
+    "shapesParser": "PASS",
+    "shacl": "PASS"
+  },
+  "startedAt": "2026-10-28T13:47:20.510907+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "scripts/validate_c02_standards.py",
+    "--output",
+    "/tmp/c02-final-evidence3"
+  ],
+  "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "python": "3.12.14",
+  "engines": {
+    "jsonschema": "4.25.1",
+    "rdflib": "7.1.4",
+    "pyshacl": "0.30.1"
+  },
+  "sourceHead": "4265c5da4e536553b02feec81618cec5e65c513a",
+  "packageHead": "f2a0c287567e2fe06531e4035842b67916c4ceaf",
+  "C02Only": true,
+  "approval": {
+    "canonical": "HOLD",
+    "expert": "HOLD",
+    "officialMapping": "HOLD",
+    "rights": "HOLD",
+    "publication": "HOLD",
+    "publishable": false,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0
+  },
+  "inputs": {
+    "packageSha256": "f533e2218b178201f27af6429182073621f9adedefae2e4cbfbb835532aabdd3",
+    "schemaSha256": "677fe6c6ac0eb6dfa02875d4c4e5c958f975f527c4d4ed785ac336cddab92602",
+    "shapeSha256": "cfa397cc1cfe402f1263c156ce106271f5d126a9bf71c95e37106af8ef85bdee",
+    "validatorSha256": "19a20892a4acdb75725e99e9c45e6d2e4d27c93fc6886393c0a43d02605686da",
+    "existingValidatorSha256": "2d6cc31ca6f2a343ec1030b0dc2093e17d669f0da26170c7485acc16856e9e7c",
+    "standardsTestSha256": "95c0eca7d79db3f4006d763b75878157f0d59ac20946153cc6d3afe4fe1db8b8",
+    "existingTestSha256": "dea7d3691aea3743d0637b07207765b978dc3d6e5429e4d33c09a541fb0ae08e",
+    "packageDeclaredFiles": [
+      {
+        "path": "module.json",
+        "sha256": "4e2db75c84416dfd73f157fb8ddea02c7fdf188be1d0bffbbc0b6a09905a1877"
+      },
+      {
+        "path": "lesson.ko.md",
+        "sha256": "116e80a8391d754941f30db67b2cd7a29d4c923beba513bf6005a0bd93b391d8"
+      },
+      {
+        "path": "practice.ko.json",
+        "sha256": "812c17b67821b31b18ca1f8b8b4ab49c03098fcca4267c069914979f6a1e502a"
+      },
+      {
+        "path": "answers.ko.md",
+        "sha256": "066a2c8f2e1728a12f7806a39c4216d5b00f4fdaa81a3adbed9046da84fe7124"
+      },
+      {
+        "path": "learning-guide.json",
+        "sha256": "bca1df4281434d2e60fde64160b6aacab7786a4902af176089bf17d4fa851a91"
+      },
+      {
+        "path": "learning-guide.source.json",
+        "sha256": "34f13d6d9f2f9a8cd25c3e20f87ddab927068aeef948ef73e19872de95cfae3d"
+      }
+    ],
+    "packagePath": "content/drafts/info-process-engineer/c02/learning-package.json",
+    "schemaPath": "content/drafts/info-process-engineer/c02/package.schema.json"
+  },
+  "jsonSchema": {
+    "dialect": "https://json-schema.org/draft/2020-12/schema",
+    "schemaValid": true,
+    "packageValid": true,
+    "errors": []
+  },
+  "sourceHashAudit": [
+    {
+      "path": "content/drafts/info-process-engineer/c02/module.json",
+      "expectedSha256": "4e2db75c84416dfd73f157fb8ddea02c7fdf188be1d0bffbbc0b6a09905a1877",
+      "actualSha256": "4e2db75c84416dfd73f157fb8ddea02c7fdf188be1d0bffbbc0b6a09905a1877",
+      "matches": true
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/lesson.ko.md",
+      "expectedSha256": "116e80a8391d754941f30db67b2cd7a29d4c923beba513bf6005a0bd93b391d8",
+      "actualSha256": "116e80a8391d754941f30db67b2cd7a29d4c923beba513bf6005a0bd93b391d8",
+      "matches": true
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/practice.ko.json",
+      "expectedSha256": "812c17b67821b31b18ca1f8b8b4ab49c03098fcca4267c069914979f6a1e502a",
+      "actualSha256": "812c17b67821b31b18ca1f8b8b4ab49c03098fcca4267c069914979f6a1e502a",
+      "matches": true
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/answers.ko.md",
+      "expectedSha256": "066a2c8f2e1728a12f7806a39c4216d5b00f4fdaa81a3adbed9046da84fe7124",
+      "actualSha256": "066a2c8f2e1728a12f7806a39c4216d5b00f4fdaa81a3adbed9046da84fe7124",
+      "matches": true
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/learning-guide.json",
+      "expectedSha256": "bca1df4281434d2e60fde64160b6aacab7786a4902af176089bf17d4fa851a91",
+      "actualSha256": "bca1df4281434d2e60fde64160b6aacab7786a4902af176089bf17d4fa851a91",
+      "matches": true
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/learning-guide.source.json",
+      "expectedSha256": "34f13d6d9f2f9a8cd25c3e20f87ddab927068aeef948ef73e19872de95cfae3d",
+      "actualSha256": "34f13d6d9f2f9a8cd25c3e20f87ddab927068aeef948ef73e19872de95cfae3d",
+      "matches": true
+    }
+  ],
+  "rdfInputSha256": "c75aef973d47db121aa7f963430ce4242f6b84a0c0630c0c06e675eb251ff7d1",
+  "counts": {
+    "entities": 53,
+    "relations": 95,
+    "assertions": 95,
+    "namedGraph": "urn:securitylearning:editorial-rdf:c02:f2a0c287567e2fe06531e4035842b67916c4ceaf"
+  },
+  "shapesTriples": 784,
+  "violations": [],
+  "rdfShaclStatus": "PASS_SCOPED",
+  "exitCode": 0,
+  "completedAt": "2026-10-28T13:47:24.369259+00:00",
+  "provenanceCorrection": {
+    "scope": "candidate package file hash declarations only",
+    "manuscriptsModified": false,
+    "correctedPaths": {
+      "lesson.ko.md": {
+        "before": "b713526e55d5afeb8f6bef9c4bec41df29b3fd7b0ce11739cdd46143ada7eea5",
+        "after": "116e80a8391d754941f30db67b2cd7a29d4c923beba513bf6005a0bd93b391d8"
+      },
+      "answers.ko.md": {
+        "before": "22cd595d9f13978080885e359a83a53bd7ae219581ed8c454db753ac6a14c550",
+        "after": "066a2c8f2e1728a12f7806a39c4216d5b00f4fdaa81a3adbed9046da84fe7124"
+      }
+    }
+  },
+  "regressionRuns": [
+    {
+      "suite": "C02 editorial package existing regressions",
+      "command": "python3 -m unittest discover -s tests -p test_c02_learning_package.py -v",
+      "testsRun": 8,
+      "passed": 8,
+      "failed": 0,
+      "exitCode": 0
+    },
+    {
+      "suite": "C02 standards regression additions",
+      "command": "python3 -m unittest discover -s tests -p test_c02_standards.py -v",
+      "testsRun": 14,
+      "passed": 14,
+      "failed": 0,
+      "exitCode": 0
+    }
+  ]
+}

@@ -8,6 +8,21 @@ on:
       - 'scripts/editorial_rdf_declared.py'
       - 'scripts/editorial_rdf_combined.py'
       - 'tests/test_editorial_rdf_combined.py'
+      - 'tests/test_three_graph_isolation.py'
+      - 'tests/test_three_graph_cross_semantic.py'
+      - 'tests/test_three_graph_cross_shacl.py'
+      - 'scripts/three_graph_cross_shacl.py'
+      - 'ontology/editorial-rdf-v1/three-graph-cross-shapes.ttl'
+      - 'scripts/three_graph_cross_semantic.py'
+      - 'scripts/repository_editorial_id_audit.py'
+      - 'tests/test_repository_editorial_id_audit.py'
+      - 'scripts/reconcile_module_source_refs.py'
+      - 'tests/test_reconcile_module_source_refs.py'
+      - 'content/**/*.json'
+      - 'scripts/validate_c02_standards.py'
+      - 'ontology/editorial-rdf-c02-v1/**'
+      - 'content/drafts/info-process-engineer/c02/**'
+      - '.github/workflows/editorial-rdf-combined.yml'
       - 'ontology/editorial-rdf-v1/contract.json'
       - 'ontology/editorial-rdf-v1/inputs.json'
       - 'ontology/editorial-rdf-v1/supplemental-inputs.json'
@@ -37,6 +52,17 @@ jobs:
       - name: Install existing RDF engine lock
         run: |
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r ontology/editorial-rdf-v1/requirements.lock
+      - name: Install pinned C02 JSON Schema dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: Repository ID inventory and ownership regressions
+        run: python -m unittest discover -s tests -p test_repository_editorial_id_audit.py -v
+      - name: Tracked content ID and source-reference audit
+        run: python scripts/repository_editorial_id_audit.py
+      - name: Module source-reference snapshot regressions
+        run: python -m unittest discover -s tests -p test_reconcile_module_source_refs.py -v
+      - name: Reconcile external module source references against pinned snapshots
+        run: python scripts/reconcile_module_source_refs.py
       - name: Build, query, and validate separate named graphs
         run: python scripts/editorial_rdf_combined.py --output "$RUNNER_TEMP/combined-rdf"
       - name: Combined graph positive and negative regressions
@@ -44,6 +70,16 @@ jobs:
           SECURITYLEARNING_COMBINED_TEST_EVIDENCE: ${{ runner.temp }}/combined-rdf-negative-results.json
           SECURITYLEARNING_COMBINED_EXPECTED_NQUADS: ${{ runner.temp }}/combined-rdf/combined.nq
         run: python -m unittest discover -s tests -p test_editorial_rdf_combined.py -v
+      - name: Three-graph C02 isolation and adversarial regressions
+        run: python -m unittest discover -s tests -p test_three_graph_isolation.py -v
+      - name: Cross-graph semantic and authority boundary checks
+        run: python scripts/three_graph_cross_semantic.py
+      - name: Cross-graph negative regressions
+        run: python -m unittest discover -s tests -p test_three_graph_cross_semantic.py -v
+      - name: Independent three-graph cross-scope SHACL
+        run: python scripts/three_graph_cross_shacl.py
+      - name: Three-graph SHACL positive and mutation regressions
+        run: python -m unittest discover -s tests -p test_three_graph_cross_shacl.py -v
       - name: Preserve combined graph evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

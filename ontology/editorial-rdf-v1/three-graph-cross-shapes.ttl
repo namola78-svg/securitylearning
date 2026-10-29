@@ -1,0 +1,96 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix audit: <urn:securitylearning:three-graph-audit:v1:> .
+@prefix e: <urn:securitylearning:editorial-rdf:v1:> .
+@prefix d: <urn:securitylearning:declared-reference-rdf:v1:> .
+
+# Owner-scoped audit records preserve named-graph identity. This shape file
+# never authorizes unioning source graphs or promoting declared references.
+audit:EditorialProjectionShape a sh:NodeShape ;
+  sh:targetClass audit:EditorialProjection ;
+  sh:property [ sh:path audit:sourceProjectionPresent ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue true ] ;
+  sh:property [ sh:path e:canonicalApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path e:expertApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path e:officialMappingApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path e:publicationDecision ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path e:semanticEquivalenceApproved ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ] ;
+  sh:property [ sh:path e:publishable ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ] ;
+  sh:property [ sh:path e:canonicalWrites ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue 0 ] ;
+  sh:property [ sh:path e:learnerEvidenceWrites ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue 0 ] .
+
+audit:DeclarationProjectionShape a sh:NodeShape ;
+  sh:targetClass audit:DeclarationProjection ;
+  sh:property [ sh:path audit:sourceProjectionPresent ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue true ] ;
+  sh:property [ sh:path d:authority ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "NON_AUTHORITATIVE" ] ;
+  sh:property [ sh:path d:canonicalApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path d:expertApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path d:officialMappingApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path d:rightsApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path d:rightsStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "UNKNOWN" ] ;
+  sh:property [ sh:path d:publicationDecision ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path d:semanticEquivalenceApproved ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ] ;
+  sh:property [ sh:path d:publishable ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ] ;
+  sh:property [ sh:path d:canonicalWrites ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue 0 ] ;
+  sh:property [ sh:path d:learnerEvidenceWrites ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue 0 ] .
+
+audit:DefinitionShape a sh:NodeShape ;
+  sh:targetClass audit:Definition ;
+  sh:property [ sh:path audit:sourceId ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+  sh:property [ sh:path audit:ownerGraph ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in (audit:EditorialGraph audit:C02Graph) ] ;
+  sh:property [ sh:path e:reviewState ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "PROPOSED" ] ;
+  sh:property [ sh:path e:rightsStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "UNKNOWN" ] ;
+  sh:property [ sh:path e:publicationDecision ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ] ;
+  sh:property [ sh:path e:publishable ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ] ;
+  sh:sparql [
+    sh:message "CROSS_GRAPH_DEFINITION_COLLISION" ;
+    sh:select """PREFIX audit: <urn:securitylearning:three-graph-audit:v1:>
+SELECT $this WHERE {
+  $this audit:sourceId ?id ; audit:ownerGraph ?scope .
+  ?other a audit:Definition ; audit:sourceId ?id ; audit:ownerGraph ?otherScope .
+  FILTER (?scope != ?otherScope)
+}""" ] .
+
+audit:DeclaredReferenceShape a sh:NodeShape ;
+  sh:targetClass audit:DeclaredReference ;
+  sh:property [ sh:path audit:ownerGraph ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue audit:DeclaredGraph ] ;
+  sh:property [ sh:path d:authority ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "NON_AUTHORITATIVE" ] ;
+  sh:property [ sh:path d:semanticApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ] ;
+  sh:property [ sh:path d:canonicalRelationIdIsNull ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue true ] .
+
+audit:EdgeShape a sh:NodeShape ;
+  sh:targetClass audit:Edge ;
+  sh:property [ sh:path audit:ownerGraph ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path audit:predicate ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:sparql [
+    sh:message "SAME_AS_PROHIBITED" ;
+    sh:select """PREFIX audit: <urn:securitylearning:three-graph-audit:v1:>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE { $this audit:predicate owl:sameAs . }""" ] ;
+  sh:sparql [
+    sh:message "DECLARATION_SEMANTIC_PREDICATE_PROMOTION" ;
+    sh:select """PREFIX audit: <urn:securitylearning:three-graph-audit:v1:>
+PREFIX e: <urn:securitylearning:editorial-rdf:v1:>
+SELECT $this WHERE {
+  $this audit:ownerGraph audit:DeclaredGraph ; audit:predicate ?predicate .
+  FILTER (?predicate IN (e:contains,e:usesConcept,e:targetsObjective,
+         e:usesEvidence,e:hasExplanation,e:citesPrimarySource,
+         e:citesTechnicalSource,e:hasProgrammeContextSource,e:relatedEditorialContext))
+}""" ] ;
+  sh:sparql [
+    sh:message "CROSS_GRAPH_SEMANTIC_OR_REIFIED_EDGE" ;
+    sh:select """PREFIX audit: <urn:securitylearning:three-graph-audit:v1:>
+PREFIX e: <urn:securitylearning:editorial-rdf:v1:>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT $this WHERE {
+  $this audit:ownerGraph ?scope ; audit:predicate ?predicate ;
+        audit:edgeSource ?source ; audit:edgeTarget ?target .
+  ?foreign a audit:Definition ; audit:ownerGraph ?foreignScope ; audit:sourceId ?foreignId .
+  FILTER ((?scope = audit:EditorialGraph && ?foreignScope = audit:C02Graph) ||
+          (?scope = audit:C02Graph && ?foreignScope = audit:EditorialGraph))
+  FILTER (?predicate IN (rdf:subject, rdf:object, e:contains, e:usesConcept,
+          e:targetsObjective, e:usesEvidence, e:hasExplanation, e:citesPrimarySource,
+          e:citesTechnicalSource, e:hasProgrammeContextSource, e:relatedEditorialContext))
+  FILTER (?source = ?foreignId || ?target = ?foreignId)
+}""" ] .

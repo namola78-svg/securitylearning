@@ -1,0 +1,34 @@
+{
+  "schema": "securitylearning.non_authoritative_local_audit_observation.v1",
+  "scope": "historical_local_execution_distinct_from_new_PR150_code",
+  "observedAt": "2026-10-29T14:58:25+09:00",
+  "provenance": "user-provided-Windows-PowerShell-terminal-output",
+  "executionId": "extended-audit-resume-20261029-145434-974",
+  "sourceHeads": {
+    "PR141": "a235fecd4ae3bdef25bc8a4300f33ba0663e8db5",
+    "PR145": "5818411334ca541498dbd9f950df77df3c65cad7"
+  },
+  "oldRunnerResult": {
+    "status": "PASS_SCOPED_NOT_CANONICAL",
+    "stages": {
+      "trackedEditorialIdAudit": "PASS_SCOPED",
+      "threeGraphSHACL": "PASS_SCOPED"
+    },
+    "note": "Previous independently executed audit helper, not the source introduced in PR150"
+  },
+  "newGitManagedCode": {
+    "execution": "NOT_RUN",
+    "remoteCI": "NOT_VERIFIED",
+    "claimedEquivalentToOldHelper": false
+  },
+  "boundaries": {
+    "canonicalApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "wholeRepositoryCanonicalUniqueness": "NOT_PROVEN",
+    "externalExpertReviewNotRequiredForPrivateDevelopment": true
+  },
+  "evidenceLocation": "D:\\SecurityLearning-Auto\\runs\\extended-audit-resume-20261029-145434-974\\summary.json",
+  "note": "Historical observation is a provenance record, not a new execution result or a publication approval."
+}

@@ -1,0 +1,39 @@
+name: C02 navigation overlay scoped validation
+on:
+  pull_request:
+    paths:
+      - 'content/integrations/c02-navigation-overlay-20261029/**'
+      - 'scripts/validate_c02_navigation_overlay.py'
+      - '.github/workflows/c02-navigation-overlay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scoped-overlay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout candidate PR
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned PR 143 source
+        uses: actions/checkout@v4
+        with:
+          ref: abb455f4e9b95110908097c18de51c941eb8d1df
+          path: .c02-source
+          persist-credentials: false
+      - name: Prepare isolated source input
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p content/drafts/info-process-engineer/c02
+          cp .c02-source/content/drafts/info-process-engineer/c02/learning-package.json content/drafts/info-process-engineer/c02/learning-package.json
+      - name: Verify pinned inputs and overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_c02_navigation_overlay.py
+      - name: Report scope
+        run: |
+          echo 'Scoped JSON overlay validation only. Whole-repository collisions, source-assets provenance, combined RDF/SHACL, and deployment gates are NOT_RUN.'

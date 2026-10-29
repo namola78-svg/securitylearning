@@ -1,0 +1,52 @@
+{
+  "observationDate": "2026-10-29",
+  "mode": "GITHUB_CONNECTOR_JSON_INSPECTION",
+  "scope": "EIGHT_PACKAGE_C02_SCOPED",
+  "verdict": "PASS_SCOPED_SOURCE_INSPECTION",
+  "executedPython": false,
+  "executedCI": false,
+  "packages": 8,
+  "programmes": 7,
+  "uniquePackageEntityIds": 303,
+  "packageEntityCounts": [
+    38,
+    38,
+    38,
+    38,
+    30,
+    24,
+    44,
+    53
+  ],
+  "packageRelationCounts": [
+    120,
+    106,
+    117,
+    122,
+    119,
+    90,
+    142,
+    95
+  ],
+  "crossPackageIdCollisions": 0,
+  "c02DanglingRelations": 0,
+  "c02DuplicateRelationSignatures": 0,
+  "packageIdProgrammeMismatches": 0,
+  "originalSevenPackageIndexPreserved": true,
+  "guards": {
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0,
+    "publicationDecision": "HOLD",
+    "publishable": false
+  },
+  "notChecked": [
+    "Python script execution",
+    "source byte SHA",
+    "all package relation typing",
+    "JSON Schema",
+    "RDF and SHACL",
+    "full repository ID collision",
+    "CI runner steps",
+    "public release gates"
+  ]
+}
