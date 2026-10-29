@@ -17,6 +17,9 @@ on:
       - 'scripts/repository_editorial_id_audit.py'
       - 'tests/test_repository_editorial_id_audit.py'
       - 'scripts/reconcile_module_source_refs.py'
+      - 'scripts/verify_original_library_sources.py'
+      - 'tests/test_verify_original_library_sources.py'
+      - 'ontology/original-source-v1/manifest.json'
       - 'tests/test_reconcile_module_source_refs.py'
       - 'content/**/*.json'
       - 'scripts/validate_c02_standards.py'
@@ -63,6 +66,8 @@ jobs:
         run: python -m unittest discover -s tests -p test_reconcile_module_source_refs.py -v
       - name: Reconcile external module source references against pinned snapshots
         run: python scripts/reconcile_module_source_refs.py
+      - name: Original library-byte verifier synthetic negative regressions
+        run: python -m unittest discover -s tests -p test_verify_original_library_sources.py -v
       - name: Build, query, and validate separate named graphs
         run: python scripts/editorial_rdf_combined.py --output "$RUNNER_TEMP/combined-rdf"
       - name: Combined graph positive and negative regressions
