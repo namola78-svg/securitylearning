@@ -1,5 +1,6 @@
 """Offline preview must remain held, isolated and markup-safe."""
 import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -37,6 +38,13 @@ class PreviewTests(unittest.TestCase):
         self.assertIn("default-src 'none'",page)
         self.assertIn('href="#n-',page)
         self.assertNotIn('https://',page)
+
+    def test_all_internal_navigation_links_have_targets(self):
+        page=preview.render(synthetic_report())
+        targets=set(re.findall(r'<article id="([^"]+)"',page))
+        references=set(re.findall(r'<a href="#([^"]+)"',page))
+        self.assertTrue(references <= targets | {'concepts','objectives','questions','materials'})
+        self.assertIn('그 외 메타데이터 항목',page)
 
     def test_held_authority_and_nonsemantic_declarations(self):
         row=synthetic_report()
