@@ -87,6 +87,51 @@ class HistoricalArchiveCandidateTests(unittest.TestCase):
             for x in result['matchingDigestCandidates']))
         self.assertEqual(result['historicalParentGroupsVerified'], 0)
 
+    def test_default_oversized_file_fails_with_path_size_and_limit(self):
+        p = self.root/'large.html'
+        p.write_bytes(b'x'*101)
+        with self.assertRaisesRegex(
+                ValueError, r'SOURCE_FILE_TOO_LARGE: path=.*large\.html; '
+                            r'size_bytes=101; limit_bytes=100'):
+            list(a.scan_roots([p], max_file_bytes=100))
+
+    def test_opt_in_oversized_file_is_skipped_and_reported(self):
+        p = self.root/'large.html'
+        p.write_bytes(b'x'*101)
+        skipped = []
+        self.assertEqual(
+            list(a.scan_roots([p], max_file_bytes=100,
+                              skipped_oversized=skipped)), [])
+        self.assertEqual(skipped, [{
+            'path': str(p), 'sizeBytes': 101, 'limitBytes': 100,
+            'reason': 'SOURCE_FILE_TOO_LARGE',
+        }])
+
+    def test_incomplete_scan_reports_oversized_files_without_approval(self):
+        p = self.root/'huge.json'
+        with p.open('wb') as stream:
+            stream.truncate(64*1024*1024 + 1)
+        (self.root/'small.json').write_text('{"hello":"world"}')
+        result = a.audit(self.report, [self.root], report_oversize=True)
+        self.assertEqual(
+            result['status'],
+            'PASS_SCOPED_ARCHIVE_SEARCH_PARTIAL_EXTERNAL_BYTES_HOLD')
+        self.assertFalse(result['inputCoverageComplete'])
+        self.assertEqual(result['skippedOversizedCount'], 1)
+        self.assertEqual(result['skippedOversizedFiles'][0]['path'], str(p))
+        self.assertEqual(result['sourceFilesRead'], 1)
+        self.assertEqual(result['historicalParentGroupsVerified'], 0)
+        self.assertFalse(result['publishable'])
+
+    def test_complete_scan_has_empty_oversize_manifest(self):
+        p = self.root/'tiny.json'
+        p.write_text('{"revision": 1}')
+        result = a.audit(self.report, [p], report_oversize=True)
+        self.assertEqual(result['status'],
+                         'PASS_SCOPED_ARCHIVE_SEARCH_HISTORICAL_VERSION_HOLD')
+        self.assertTrue(result['inputCoverageComplete'])
+        self.assertEqual(result['skippedOversizedFiles'], [])
+
     def test_zip_member_scanned_without_extraction(self):
         path = self.root/'backups.zip'
         with zipfile.ZipFile(path, 'w') as archive:
