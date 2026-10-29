@@ -35,14 +35,14 @@ class GateNegativeTests(unittest.TestCase):
     def test_git_blob_matches_known_git_hash(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "fixture.txt"
-            path.write_bytes(b"hello\\n")
+            path.write_bytes(bytes([104, 101, 108, 108, 111, 10]))
             self.assertEqual(gate.git_blob_sha(path),
                              "ce013625030ba8dba906f756967f9e9ca394464a")
 
     def test_git_blob_detects_byte_mutation(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "fixture.txt"
-            path.write_bytes(b"hello\\n")
+            path.write_bytes(bytes([104, 101, 108, 108, 111, 10]))
             original = gate.git_blob_sha(path)
             path.write_bytes(b"hello")
             self.assertNotEqual(gate.git_blob_sha(path), original)
