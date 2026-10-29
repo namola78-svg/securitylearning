@@ -106,6 +106,23 @@ class SchedulingNavigationTests(unittest.TestCase):
     def test_input_manifest_weakening_is_rejected(self):
         self.edit(nav.DIRECTORY/'inputs.json',lambda d:d.update(files=[]));self.rejected()
 
+    def test_input_manifest_crlf_representation_is_accepted(self):
+        p=self.root/nav.DIRECTORY/'inputs.json'
+        p.write_bytes(p.read_bytes().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))
+        # The checkout's preserved upstream model has a separate baseline failure;
+        # reaching it proves manifest and source pin checks accepted CRLF bytes.
+        self.assertEqual(nav.validate(self.root)['preservedInputBlobs'],1230)
+
+    def test_input_manifest_content_drift_is_rejected(self):
+        p=self.root/nav.DIRECTORY/'inputs.json'
+        p.write_bytes(p.read_bytes().replace(b'"scope":',b'"scopedrift":',1))
+        with self.assertRaisesRegex(ValueError,'INPUT_MANIFEST_CHANGED'):nav.validate(self.root)
+
+    def test_pinned_source_content_drift_is_rejected(self):
+        p=self.root/'.github/workflows/content-integrity.yml'
+        p.write_bytes(p.read_bytes()+b'\n')
+        with self.assertRaisesRegex(ValueError,'SOURCE_CHANGED:.*content-integrity.yml'):nav.validate(self.root)
+
     def test_preserved_source_receipt_cannot_change(self):
         p=self.root/Path(nav.SCHEDULE).with_name('execution.receipt.json');p.write_text(p.read_text()+'\n');self.rejected()
 

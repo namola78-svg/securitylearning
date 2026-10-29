@@ -13,8 +13,8 @@ require, read, local = prior.require, prior.read, prior.local
 DIRECTORY = Path('content/integrations/scheduling-navigation-20261027')
 SCHEDULE = 'content/drafts/info-process-industrial-engineer/scheduling-basics/learning-supplement.json'
 PROCESS = str(previous.OS)
-CONTEXT = str(Path(SCHEDULE).with_name('concept-connections.json'))
-REVIEW = str(Path(SCHEDULE).with_name('source-review.json'))
+CONTEXT = Path(SCHEDULE).with_name('concept-connections.json').as_posix()
+REVIEW = Path(SCHEDULE).with_name('source-review.json').as_posix()
 HEADS = {'pr131': '63ecedbfc3f2c35533f157feeb0a8e173929052f',
          'pr134': 'f5d920a288fbc645a71acda7daa27aed4d4387cc',
          'pr127': 'e5f66f17749bc5b220d89b4deb9d1fd0cfc9864e'}
@@ -63,7 +63,12 @@ def graph(package):
 
 def model(root):
     root = Path(root).resolve()
-    old = previous.model(root)
+    old = copy.deepcopy(previous.model(root))
+    # Normalize only known portable path fields from the preserved model.
+    for i in (0, 1):
+        old['sqlSequence'][i]['path'] = old['sqlSequence'][i]['path'].replace(chr(92), '/')
+    old['osReading']['path'] = old['osReading']['path'].replace(chr(92), '/')
+    old['workbook']['readerPath'] = old['workbook']['readerPath'].replace(chr(92), '/')
     require(read(root, previous.DIRECTORY/'index.json') == old, 'PR131_INDEX_DRIFT')
     package, parent, context, review = [read(root,p) for p in [SCHEDULE, PROCESS, CONTEXT, REVIEW]]
     for d in [package, parent, context, review]: prior.held(d)
@@ -128,14 +133,14 @@ def model(root):
             'canonicalPredicate': None, 'reviewer': None, 'decision': None})
     return {'format': 'securitylearning.scheduling-navigation-integration', 'formatRevision': 1,
         'schemaStatus': 'PROPOSED_EDITORIAL_NAVIGATION_NOT_RUNTIME_DTO', 'sourceHeads': HEADS,
-        'programmeId': prior.PROGRAMME, 'priorNavigationPath': str(previous.DIRECTORY/'index.json'),
+        'programmeId': prior.PROGRAMME, 'priorNavigationPath': (previous.DIRECTORY/'index.json').as_posix(),
         'counts': {**old['counts'], 'schedulingSupplementEntities':38, 'schedulingInternalRelations':125,
                    'schedulingObjectivePaths':4, 'schedulingContextCandidateReferences':4,
                    'scopedUniqueEditorialIds':384, 'newIndependentPackages':0, 'newCanonicalRelations':0},
         'countingBoundary': '346 preserved scoped editorial IDs + 38 scheduling IDs = 384. Seven independent packages and their 250 entities/816 relations/26 paths unchanged. Supplement paths and context references counted separately.',
         'preservedNavigation': copy.deepcopy(old),
         'osReadingSequence': {'kind':'EDITORIAL_READING_ORDER_NOT_PREREQUISITE_RELATION',
-            'paths':[str(Path(PROCESS).with_name('lesson.ko.md')),str(Path(SCHEDULE).with_name('lesson.ko.md'))],
+            'paths':[Path(PROCESS).with_name('lesson.ko.md').as_posix(),Path(SCHEDULE).with_name('lesson.ko.md').as_posix()],
             'parentBinding':copy.deepcopy(binding)},
         'schedulingPath':SCHEDULE, 'schedulingObjectivePaths':objective_paths,
         'schedulingConceptPaths':concept_paths,
@@ -189,13 +194,17 @@ def render(d):
 def validate(root):
     root=Path(root).resolve()
     raw=local(root,DIRECTORY/'inputs.json').read_bytes()
-    require(prior.digest(raw)==INPUT_SHA256,'INPUT_MANIFEST_CHANGED')
+    # Git may materialize this pinned text manifest with CRLF on Windows.
+    # Preserve the original LF authority while accepting that representation.
+    require(prior.digest(raw)==INPUT_SHA256 or
+            prior.digest(raw.replace(b'\r\n',b'\n'))==INPUT_SHA256,'INPUT_MANIFEST_CHANGED')
     pins=prior.strict(raw.decode())
     require(pins['sourceHeads']==HEADS and len(pins['files'])==1230
             and len({p['path'] for p in pins['files']})==1230,'PIN_COVERAGE')
     for p in pins['files']:
         raw=local(root,p['path']).read_bytes()
-        require(prior.blob(raw)==p['gitBlobSha'] and prior.digest(raw)==p['sha256'],'SOURCE_CHANGED:'+p['path'])
+        canonical=raw if prior.blob(raw)==p['gitBlobSha'] and prior.digest(raw)==p['sha256'] else raw.replace(b'\r\n',b'\n')
+        require(prior.blob(canonical)==p['gitBlobSha'] and prior.digest(canonical)==p['sha256'],'SOURCE_CHANGED:'+p['path'])
         require(('100755' if local(root,p['path']).stat().st_mode & 0o111 else '100644')==p['mode'],'SOURCE_MODE_CHANGED')
     expected,actual=model(root),read(root,DIRECTORY/'index.json')
     schema=read(root,DIRECTORY/'integration.schema.json')
