@@ -16,6 +16,8 @@ on:
       - 'scripts/three_graph_cross_semantic.py'
       - 'scripts/repository_editorial_id_audit.py'
       - 'tests/test_repository_editorial_id_audit.py'
+      - 'scripts/reconcile_module_source_refs.py'
+      - 'tests/test_reconcile_module_source_refs.py'
       - 'content/**/*.json'
       - 'scripts/validate_c02_standards.py'
       - 'ontology/editorial-rdf-c02-v1/**'
@@ -57,6 +59,10 @@ jobs:
         run: python -m unittest discover -s tests -p test_repository_editorial_id_audit.py -v
       - name: Tracked content ID and source-reference audit
         run: python scripts/repository_editorial_id_audit.py
+      - name: Module source-reference snapshot regressions
+        run: python -m unittest discover -s tests -p test_reconcile_module_source_refs.py -v
+      - name: Reconcile external module source references against pinned snapshots
+        run: python scripts/reconcile_module_source_refs.py
       - name: Build, query, and validate separate named graphs
         run: python scripts/editorial_rdf_combined.py --output "$RUNNER_TEMP/combined-rdf"
       - name: Combined graph positive and negative regressions
