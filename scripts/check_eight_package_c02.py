@@ -7,6 +7,7 @@ JSON Schema, RDF/SHACL, full repository identity, or remote CI validation.
 import hashlib
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -36,8 +37,32 @@ def resolve_in_root(relative):
 
 def git_blob_sha(path):
     """Compute Git's SHA-1 blob identifier from the exact on-disk bytes."""
-    data = path.read_bytes()
+    return git_blob_sha_from_bytes(path.read_bytes())
+
+
+def git_blob_sha_from_bytes(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + bytes([0]) + data).hexdigest()
+
+
+def verify_pinned_checkout(path, expected_sha, committed_bytes):
+    """Require the pin to identify HEAD and checkout bytes to match except EOLs."""
+    committed_sha = hashlib.sha1(
+        b"blob " + str(len(committed_bytes)).encode("ascii") + bytes([0]) + committed_bytes
+    ).hexdigest()
+    require(committed_sha == expected_sha, "committed Git blob does not match source pin")
+    checkout = path.read_bytes()
+    normalize_eol = lambda data: data.replace(b"\r\n", b"\n")
+    require(normalize_eol(checkout) == normalize_eol(committed_bytes),
+            "checkout source differs from pinned committed source")
+
+
+def verify_pinned_git_path(path, expected_sha):
+    relative = path.resolve().relative_to(ROOT.resolve()).as_posix()
+    committed = subprocess.run(
+        ["git", "show", "HEAD:" + relative], cwd=ROOT,
+        check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    ).stdout
+    verify_pinned_checkout(path, expected_sha, committed)
 
 
 def ids_of(package):
@@ -66,10 +91,8 @@ def main():
     require(overlay["sourceHeads"] == index["sourceHeads"], "overlay source HEAD drift")
     require(overlay["baseIndexPath"] == index["priorIndex"], "overlay base index drift")
     require(overlay["c02PackagePath"] == index["c02PackagePath"], "overlay C02 path drift")
-    require(git_blob_sha(resolve_in_root(index["priorIndex"])) == overlay["sourceBlobShas"]["priorIndex"],
-            "prior navigation Git blob pin mismatch")
-    require(git_blob_sha(resolve_in_root(index["c02PackagePath"])) == overlay["sourceBlobShas"]["c02Package"],
-            "C02 package Git blob pin mismatch")
+    verify_pinned_git_path(resolve_in_root(index["priorIndex"]), overlay["sourceBlobShas"]["priorIndex"])
+    verify_pinned_git_path(resolve_in_root(index["c02PackagePath"]), overlay["sourceBlobShas"]["c02Package"])
     require(len(overlay["c02ObjectivePaths"]) == index["c02Counts"]["objectives"],
             "overlay objective path count mismatch")
     require(overlay["publicationDecision"] == "HOLD"

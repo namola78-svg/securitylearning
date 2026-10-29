@@ -55,6 +55,31 @@ class GateNegativeTests(unittest.TestCase):
             path.write_bytes(b"hello")
             self.assertNotEqual(gate.git_blob_sha(path), original)
 
+    def test_pinned_committed_source_allows_crlf_checkout(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "fixture.txt"
+            committed = b"first\nsecond\n"
+            path.write_bytes(b"first\r\nsecond\r\n")
+            pin = gate.git_blob_sha_from_bytes(committed)
+            gate.verify_pinned_checkout(path, pin, committed)
+
+    def test_pinned_source_rejects_content_drift(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "fixture.txt"
+            committed = b"first\nsecond\n"
+            path.write_bytes(b"first\r\nchanged\r\n")
+            pin = gate.git_blob_sha_from_bytes(committed)
+            with self.assertRaisesRegex(AssertionError, "differs from pinned"):
+                gate.verify_pinned_checkout(path, pin, committed)
+
+    def test_pinned_source_rejects_pin_not_matching_head_blob(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "fixture.txt"
+            committed = b"first\n"
+            path.write_bytes(committed)
+            with self.assertRaisesRegex(AssertionError, "committed Git blob"):
+                gate.verify_pinned_checkout(path, "0" * 40, committed)
+
     def test_relative_source_path_cannot_escape_root(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

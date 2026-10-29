@@ -19,8 +19,29 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def git_blob_sha(path):
-    data = path.read_bytes()
+    # Git stores these tracked JSON sources with LF endings. On Windows,
+    # core.autocrlf may expand them in the worktree, so hash their canonical
+    # repository bytes rather than the platform-specific checkout bytes.
+    data = path.read_bytes().replace(b"\r\n", b"\n")
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + bytes([0]) + data).hexdigest()
+
+def classify_relation(source, predicate, target, nodes):
+    """Return structural diagnostics for one relation using the source node map."""
+    issues = []
+    if source not in nodes or target not in nodes:
+        issues.append("DANGLING")
+    domains = {"usesConcept": {"block", "question", "flashcard", "practice"},
+               "targetsObjective": {"block", "question", "flashcard", "practice"},
+               "hasExplanation": {"question"}}
+    ranges = {"usesConcept": "concept", "targetsObjective": "objective",
+              "hasExplanation": "explanation"}
+    if predicate not in domains:
+        issues.append("UNSUPPORTED_RELATION")
+    elif source in nodes and target in nodes:
+        if nodes[source]["kind"] not in domains[predicate] or nodes[target]["kind"] != ranges[predicate]:
+            issues.append("WRONG_DIRECTION")
+    return issues
+
 def check(root):
     overlay = load(root, PREFIX / "index.json")
     old = load(root, overlay["baseIndexPath"])
@@ -49,20 +70,12 @@ def check(root):
     nodes = {e["id"]: e for e in source["entities"]}
     expect(len(nodes) == len(source["entities"]), "DUPLICATE_C02_ID")
     relation_keys = set()
-    domains = {"usesConcept": {"block","question","flashcard","practice"},
-               "targetsObjective": {"block","question","flashcard","practice"},
-               "hasExplanation": {"question"}}
-    ranges = {"usesConcept":"concept","targetsObjective":"objective","hasExplanation":"explanation"}
     for relation in source["relations"]:
         s,p,t = relation["source"],relation["predicate"],relation["target"]
         key = (s,p,t)
         expect(key not in relation_keys, "DUPLICATE_RELATION")
         relation_keys.add(key)
-        expect(s in nodes and t in nodes, "DANGLING")
-        if p not in domains:
-            expect(False, "UNSUPPORTED_RELATION")
-        elif s in nodes and t in nodes:
-            expect(nodes[s]["kind"] in domains[p] and nodes[t]["kind"] == ranges[p], "WRONG_DIRECTION")
+        issues.extend(classify_relation(s, p, t, nodes))
         expect(relation["state"] == "PROPOSED" and relation["canonicalRelationId"] is None
                and relation["officialMapping"] is False, "RELATION_ESCALATION")
     expect(source["officialMappings"] == [] and source["canonicalWrites"] == 0
