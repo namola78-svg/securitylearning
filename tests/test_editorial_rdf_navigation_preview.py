@@ -114,6 +114,25 @@ class PreviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'PREVIEW_NODE_PROVENANCE'):
             preview.render(row)
 
+    def test_duplicate_keys_or_non_finite_json_cannot_override_held_policy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            source=root/'private.json'
+            target=root/'preview.html'
+            record=synthetic_report()
+            original=json.dumps(record,ensure_ascii=False)
+            duplicate=original.replace('"publishable": false',
+                                       '"publishable": true, "publishable": false',1)
+            self.assertNotEqual(duplicate,original)
+            source.write_text(duplicate,encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'PREVIEW_DUPLICATE_JSON_KEY'):
+                preview.run(source,target)
+            self.assertFalse(target.exists())
+            source.write_text(original.replace('"count": 33','"count": NaN',1),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'PREVIEW_NON_FINITE_JSON'):
+                preview.run(source,target)
+            self.assertFalse(target.exists())
+
     def test_prevents_false_private_status(self):
         row=synthetic_report()
         row['status']='PUBLISHABLE'
