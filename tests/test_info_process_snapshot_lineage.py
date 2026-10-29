@@ -63,7 +63,7 @@ def make_pair(chapter, version, old_count, new_count):
     new.extend(added)
 
     def doc(entities, version_id):
-        return {
+        document = {
             "format": "securitylearning.editorial-source-snapshot",
             "formatRevision": 1,
             "canonicalHashEncoding":
@@ -78,7 +78,11 @@ def make_pair(chapter, version, old_count, new_count):
                        "format": "SecurityLearning.EditorialLearningBundle",
                        "modifiedAt": f"2026-10-24T{version_id:02d}:00:00Z"},
         }
-    return doc(old, 1), doc(new, version)
+    old_document = doc(old, 1)
+    # Four pinned early source snapshots predate the contentRevision field.
+    if chapter in a.LEGACY_REVISION_ABSENT:
+        old_document["source"].pop("contentRevision")
+    return old_document, doc(new, version)
 
 
 class LineageTests(unittest.TestCase):
@@ -106,6 +110,29 @@ class LineageTests(unittest.TestCase):
         self.new["entities"][1]["kind"] = "Tampered"
         with self.assertRaisesRegex(ValueError, "ENTITY_LIST_HASH_DRIFT"):
             self.inspect()
+
+    def test_early_snapshot_revision_absence_is_recorded_not_invented(self):
+        old, new = make_pair("c09-a", 11, 23, 38)
+        self.assertNotIn("contentRevision", old["source"])
+        result = a.inspect_pair(old, new, "c09-a", 11, 23, 38)
+        self.assertEqual(result["contentRevisions"], [None, "draft-v11"])
+        self.assertFalse(result["originalContentRevisionPresent"])
+
+    def test_missing_newer_revision_fails_closed(self):
+        self.new["source"].pop("contentRevision")
+        with self.assertRaisesRegex(ValueError, "LATER_CONTENT_REVISION_MISSING"):
+            self.inspect()
+
+    def test_unexpected_old_revision_missing_fails_closed(self):
+        self.old["source"].pop("contentRevision")
+        with self.assertRaisesRegex(ValueError, "UNEXPECTED_LEGACY_REVISION_ABSENCE"):
+            self.inspect()
+
+    def test_legacy_revision_unexpected_presence_fails_closed(self):
+        old, new = make_pair("c08", 10, 26, 48)
+        old["source"]["contentRevision"] = "injected"
+        with self.assertRaisesRegex(ValueError, "LEGACY_CONTENT_REVISION_CONTRACT_DRIFT"):
+            a.inspect_pair(old, new, "c08", 10, 26, 48)
 
     def test_source_version_rollback_rejected(self):
         self.new["source"]["versionId"] = "5"
