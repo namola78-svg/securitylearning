@@ -54,5 +54,30 @@ class C02NavigationOverlayTests(unittest.TestCase):
             self.assertIn("source path escapes repository root", report["reason"])
 
 
+    def test_c02_source_ref_drift(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.isolated_root(root)
+
+            relative = "content/drafts/info-process-engineer/c02/learning-package.json"
+            source = root / relative
+            source.parent.mkdir(parents=True)
+            shutil.copy2(ROOT / relative, source)
+
+            overlay_path = root / "content/integrations/c02-navigation-overlay-20261029/index.json"
+            overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
+            overlay["c02SourceRef"] = "0" * 40
+            overlay_path.write_text(json.dumps(overlay), encoding="utf-8")
+
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--root", str(root)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 1)
+            report = json.loads(result.stdout)
+            self.assertEqual(report["status"], "FAIL")
+            self.assertIn("SOURCE_REF_DRIFT", report["issues"])
+
+
 if __name__ == "__main__":
     unittest.main()

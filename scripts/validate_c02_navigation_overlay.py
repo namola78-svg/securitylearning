@@ -62,6 +62,7 @@ def check(root):
     expect(overlay["sourceHeads"] == {"pr137": "7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
                                      "pr143": "abb455f4e9b95110908097c18de51c941eb8d1df"},
            "SOURCE_HEAD_DRIFT")
+    expect(overlay["c02SourceRef"] == overlay["sourceHeads"]["pr143"], "SOURCE_REF_DRIFT")
     expect(len(old["preservedNavigation"]["packages"]) == 7, "PRESERVED_PACKAGE_COUNT")
     expect(len(old["preservedNavigation"]["packageObjectivePaths"]) == 26, "PRESERVED_OBJECTIVE_PATHS")
     expect(source["packageId"] == overlay["c02PackageId"], "PACKAGE_ID")
