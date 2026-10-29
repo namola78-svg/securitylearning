@@ -14,6 +14,9 @@ on:
       - 'scripts/three_graph_cross_shacl.py'
       - 'ontology/editorial-rdf-v1/three-graph-cross-shapes.ttl'
       - 'scripts/three_graph_cross_semantic.py'
+      - 'scripts/repository_editorial_id_audit.py'
+      - 'tests/test_repository_editorial_id_audit.py'
+      - 'content/**/*.json'
       - 'scripts/validate_c02_standards.py'
       - 'ontology/editorial-rdf-c02-v1/**'
       - 'content/drafts/info-process-engineer/c02/**'
@@ -50,6 +53,10 @@ jobs:
       - name: Install pinned C02 JSON Schema dependencies
         run: |
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+      - name: Repository ID inventory and ownership regressions
+        run: python -m unittest discover -s tests -p test_repository_editorial_id_audit.py -v
+      - name: Tracked content ID and source-reference audit
+        run: python scripts/repository_editorial_id_audit.py
       - name: Build, query, and validate separate named graphs
         run: python scripts/editorial_rdf_combined.py --output "$RUNNER_TEMP/combined-rdf"
       - name: Combined graph positive and negative regressions
