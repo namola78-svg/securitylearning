@@ -137,6 +137,11 @@ def render(report):
                          for row in data['objectives'])
     questions = ''.join(entry(row['questionId'], '문항', [('직접 해설', row['directExplanationIds'])])
                         for row in data['questionExplanations'] if row['directExplanationIds'])
+    rendered_ids = ({row['id'] for row in data['concepts']} |
+                    {row['id'] for row in data['objectives']} |
+                    {row['questionId'] for row in data['questionExplanations'] if row['directExplanationIds']})
+    remaining = ''.join(entry(ident, nodes[ident]['kind'], []) for ident in nodes
+                        if ident not in rendered_ids)
     return '''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
@@ -148,10 +153,11 @@ summary{cursor:pointer;padding:.25rem}h1,h2{line-height:1.3}a{color:#173c86}a:fo
 .notice{border-left:4px solid #555;padding:.65rem 1rem;background:#eee}.empty{color:#555}section{padding-left:1rem}small{color:#555}
 </style></head><body><header><p>SecurityLearning / 로컬 파일 전용</p><h1>비공개 학습 개념·목표 탐색</h1>
 <p class="notice"><strong>PROPOSED · RIGHTS UNKNOWN · PUBLICATION HOLD.</strong> 이 화면은 비공개 검토용이며 Canonical Authority, 사람 승인, 공식 매핑, 재이용 허가, 학습 성취 증거 또는 운영 공개를 뜻하지 않습니다. 기존 공개 /ontology 화면과 연결되지 않습니다.</p>
-<nav aria-label="문서 내 이동"><a href="#concepts">개념</a><a href="#objectives">학습목표</a><a href="#questions">문항·해설</a></nav></header>
+<nav aria-label="문서 내 이동"><a href="#concepts">개념</a><a href="#objectives">학습목표</a><a href="#questions">문항·해설</a><a href="#materials">기타 항목</a></nav></header>
 <main><section id="concepts"><h2>개념에서 탐색</h2>''' + concepts + '''</section>
 <section id="objectives"><h2>학습목표에서 탐색</h2>''' + objectives + '''</section>
-<section id="questions"><h2>문항 → 해설</h2>''' + questions + '''</section></main>
+<section id="questions"><h2>문항 → 해설</h2>''' + questions + '''</section>
+<section id="materials"><h2>그 외 메타데이터 항목</h2>''' + remaining + '''</section></main>
 <footer><p>Direct editorial links only · No inference · No network access · Local preview</p></footer></body></html>
 '''
 
