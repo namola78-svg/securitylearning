@@ -13,6 +13,14 @@ SPEC.loader.exec_module(gate)
 
 
 class GateNegativeTests(unittest.TestCase):
+    def test_collision_free_packages_do_not_raise(self):
+        gate.require_no_cross_package_collision({"entity:new"}, {"entity:old"})
+        gate.require_no_cross_package_collision({"entity:new"}, set())
+
+    def test_cross_package_collision_is_rejected(self):
+        with self.assertRaisesRegex(AssertionError, "cross-package duplicate editorial ID"):
+            gate.require_no_cross_package_collision({"entity:dup"}, {"entity:dup"})
+
     def test_duplicate_ids_are_rejected(self):
         with self.assertRaisesRegex(AssertionError, "duplicate entity ID"):
             gate.ids_of({"entities": [{"id": "e1"}, {"id": "e1"}]})
