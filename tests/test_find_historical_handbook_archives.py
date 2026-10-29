@@ -71,6 +71,10 @@ class ArchiveCandidateTests(unittest.TestCase):
             report = scan.scan([self.root])
             self.assertEqual(report["status"], "HOLD_PARTIAL")
             self.assertIn("OVERSIZE_ZIP_SKIPPED", report["issues"])
+            self.assertEqual(report["skippedArchives"], [{
+                "filename": "backup.zip", "compressedBytes": 8,
+                "reason": "OVERSIZE_ZIP_SKIPPED"}])
+            self.assertEqual(report["historicalRawVersionsVerified"], 0)
         finally:
             scan.MAX_ZIP = old_limit
 
