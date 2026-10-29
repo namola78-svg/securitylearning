@@ -35,10 +35,54 @@ HELD_VALUES = {
     E.learnerEvidenceWrites: Literal(0),
 }
 
+# Mandatory fields belong to specific resource types. Do not require a
+# publication property on every RDF subject: assertions and source provenance
+# have different shapes. Reject absent properties on their actual owners.
+ENTITY_HELD = {
+    E.reviewState: Literal("PROPOSED"),
+    E.rightsStatus: Literal("UNKNOWN"),
+    E.publicationDecision: Literal("HOLD"),
+    E.publishable: Literal(False),
+}
+EDITORIAL_PROJECTION_HELD = {
+    E.canonicalApproval: Literal("HOLD"),
+    E.expertApproval: Literal("HOLD"),
+    E.officialMappingApproval: Literal("HOLD"),
+    E.publicationDecision: Literal("HOLD"),
+    E.semanticEquivalenceApproved: Literal(False),
+    E.publishable: Literal(False),
+    E.canonicalWrites: Literal(0),
+    E.learnerEvidenceWrites: Literal(0),
+}
+DECLARATION_PROJECTION_HELD = {
+    D.authority: Literal("NON_AUTHORITATIVE"),
+    D.canonicalApproval: Literal("HOLD"),
+    D.expertApproval: Literal("HOLD"),
+    D.semanticEquivalenceApproved: Literal(False),
+    D.officialMappingApproval: Literal("HOLD"),
+    D.rightsApproval: Literal("HOLD"),
+    D.rightsStatus: Literal("UNKNOWN"),
+    D.publicationDecision: Literal("HOLD"),
+    D.publishable: Literal(False),
+    D.canonicalWrites: Literal(0),
+    D.learnerEvidenceWrites: Literal(0),
+}
+
 
 def require(ok: bool, code: str) -> None:
     if not ok:
         raise ValueError(code)
+
+
+def require_exact_bindings(graph: Graph, subject: URIRef,
+                           expected: dict, code: str) -> None:
+    """Require exactly one specified literal per mandatory predicate.
+
+    Empty sets must fail; a value-only check with all([]) would pass.
+    """
+    for predicate, value in expected.items():
+        require(set(graph.objects(subject, predicate)) == {value},
+                code + ":" + str(predicate))
 
 
 def verify_cross_graph(dataset: Dataset, editorial_id: URIRef,
@@ -101,6 +145,33 @@ def verify_cross_graph(dataset: Dataset, editorial_id: URIRef,
     require(not any(subject in editorial_ids for subject in c02.subjects()) and
             not any(subject in c02_ids for subject in editorial.subjects()),
             "CROSS_GRAPH_SUBJECT_OWNERSHIP")
+    # Reified assertions also carry rdf:subject/rdf:object endpoints. An
+    # attacker must not smuggle a foreign definition through those fields.
+    require(not any(value in editorial_ids for predicate in (RDF.subject, RDF.object)
+                    for value in c02.objects(None, predicate)),
+            "C02_REIFIED_EDGE_CROSSES_EDITORIAL")
+    require(not any(value in c02_ids for predicate in (RDF.subject, RDF.object)
+                    for value in editorial.objects(None, predicate)),
+            "EDITORIAL_REIFIED_EDGE_CROSSES_C02")
+
+    # Fail closed on missing HOLD fields at precisely their authoritative
+    # projection/definition nodes. The two editorial projections intentionally
+    # share an IRI but remain in separate named graphs.
+    for label, graph, entities in (
+        ("EDITORIAL", editorial, editorial_ids),
+        ("C02", c02, c02_ids),
+    ):
+        require((E.projection, RDF.type, E.Projection) in graph,
+                "MISSING_" + label + "_PROJECTION")
+        require_exact_bindings(graph, E.projection, EDITORIAL_PROJECTION_HELD,
+                               "MISSING_OR_CHANGED_" + label + "_PROJECTION_HOLD")
+        for subject in entities:
+            require_exact_bindings(graph, subject, ENTITY_HELD,
+                                   "MISSING_OR_CHANGED_" + label + "_ENTITY_HOLD")
+    require((D.projection, RDF.type, D.Projection) in declared,
+            "MISSING_DECLARATION_PROJECTION")
+    require_exact_bindings(declared, D.projection, DECLARATION_PROJECTION_HELD,
+                           "MISSING_OR_CHANGED_DECLARATION_PROJECTION_HOLD")
 
     return {
         "status": "PASS_SCOPED", "namedGraphs": 3, "defaultGraphTriples": 0,
