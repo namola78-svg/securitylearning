@@ -8,6 +8,11 @@ on:
       - 'scripts/editorial_rdf_declared.py'
       - 'scripts/editorial_rdf_combined.py'
       - 'tests/test_editorial_rdf_combined.py'
+      - 'tests/test_three_graph_isolation.py'
+      - 'scripts/validate_c02_standards.py'
+      - 'ontology/editorial-rdf-c02-v1/**'
+      - 'content/drafts/info-process-engineer/c02/**'
+      - '.github/workflows/editorial-rdf-combined.yml'
       - 'ontology/editorial-rdf-v1/contract.json'
       - 'ontology/editorial-rdf-v1/inputs.json'
       - 'ontology/editorial-rdf-v1/supplemental-inputs.json'
@@ -37,6 +42,9 @@ jobs:
       - name: Install existing RDF engine lock
         run: |
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r ontology/editorial-rdf-v1/requirements.lock
+      - name: Install pinned C02 JSON Schema dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
       - name: Build, query, and validate separate named graphs
         run: python scripts/editorial_rdf_combined.py --output "$RUNNER_TEMP/combined-rdf"
       - name: Combined graph positive and negative regressions
@@ -44,6 +52,8 @@ jobs:
           SECURITYLEARNING_COMBINED_TEST_EVIDENCE: ${{ runner.temp }}/combined-rdf-negative-results.json
           SECURITYLEARNING_COMBINED_EXPECTED_NQUADS: ${{ runner.temp }}/combined-rdf/combined.nq
         run: python -m unittest discover -s tests -p test_editorial_rdf_combined.py -v
+      - name: Three-graph C02 isolation and adversarial regressions
+        run: python -m unittest discover -s tests -p test_three_graph_isolation.py -v
       - name: Preserve combined graph evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
