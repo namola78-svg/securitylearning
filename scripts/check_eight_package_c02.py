@@ -39,6 +39,12 @@ def ids_of(package):
     return ids
 
 
+def require_no_cross_package_collision(package_ids, existing_ids):
+    collision = package_ids & existing_ids
+    if collision:
+        raise AssertionError("cross-package duplicate editorial ID: " + sorted(collision)[0])
+
+
 def counts_from_c02(index, key):
     return index["c02Counts"][key]
 
@@ -96,9 +102,7 @@ def main():
         package_ids = set(ids_of(package))
         total_entities += len(package_ids)
         total_relations += len(package["relations"])
-        collision = package_ids & all_ids
-        if collision:
-            raise AssertionError("cross-package duplicate editorial ID: " + sorted(collision)[0])
+        require_no_cross_package_collision(package_ids, all_ids)
         all_ids.update(package_ids)
         relation_signatures = set()
         for relation in package["relations"]:
