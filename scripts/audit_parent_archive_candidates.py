@@ -139,7 +139,8 @@ def archive_entries(path, maximum_member, maximum_total, maximum_entries):
 
 def scan_roots(roots, max_files=3000, max_file_bytes=64*1024*1024,
                max_member_bytes=32*1024*1024,
-               max_zip_total=128*1024*1024, max_zip_entries=3000):
+               max_zip_total=128*1024*1024, max_zip_entries=3000,
+               skipped_oversized=None):
     visited = 0
     for original_root in roots:
         root = Path(original_root).expanduser()
@@ -164,7 +165,19 @@ def scan_roots(roots, max_files=3000, max_file_bytes=64*1024*1024,
             visited += 1
             require(visited <= max_files and not p.is_symlink(),
                     'MAX_FILES_OR_SYMLINK')
-            require(p.stat().st_size <= max_file_bytes, 'SOURCE_FILE_TOO_LARGE')
+            size_bytes = p.stat().st_size
+            if size_bytes > max_file_bytes:
+                detail = {
+                    'path': str(p), 'sizeBytes': size_bytes,
+                    'limitBytes': max_file_bytes,
+                    'reason': 'SOURCE_FILE_TOO_LARGE',
+                }
+                if skipped_oversized is not None:
+                    skipped_oversized.append(detail)
+                    continue
+                raise ValueError(
+                    'SOURCE_FILE_TOO_LARGE: path={path}; '
+                    'size_bytes={sizeBytes}; limit_bytes={limitBytes}'.format(**detail))
             if p.suffix.lower() == '.zip':
                 yield from archive_entries(
                     p, max_member_bytes, max_zip_total, max_zip_entries)
@@ -172,12 +185,15 @@ def scan_roots(roots, max_files=3000, max_file_bytes=64*1024*1024,
                 yield str(p), p.suffix.lower(), p.read_bytes()
 
 
-def audit(inventory, roots, max_files=3000):
+def audit(inventory, roots, max_files=3000, report_oversize=False):
     declared = validate_inventory(inventory)
     require(roots, 'EXPLICIT_ROOTS_REQUIRED')
     matches, digest_methods, seen = [], Counter(), set()
+    skipped = []
     files = 0
-    for location, extension, content in scan_roots(roots, max_files=max_files):
+    for location, extension, content in scan_roots(
+            roots, max_files=max_files,
+            skipped_oversized=skipped if report_oversize else None):
         files += 1
         for method, digest in calculate(content, extension).items():
             digest_methods[method] += 1
@@ -193,11 +209,16 @@ def audit(inventory, roots, max_files=3000):
                     'historicalVersionIdVerified': False,
                 })
     return {
-        'status': 'PASS_SCOPED_ARCHIVE_SEARCH_HISTORICAL_VERSION_HOLD',
+        'status': (
+            'PASS_SCOPED_ARCHIVE_SEARCH_PARTIAL_EXTERNAL_BYTES_HOLD'
+            if skipped else 'PASS_SCOPED_ARCHIVE_SEARCH_HISTORICAL_VERSION_HOLD'),
         'sourceHead': PIN145, 'declaredParentHashGroups': 7,
         'expansionOccurrences': 179,
         'searchedRoots': [str(x) for x in roots],
         'sourceFilesRead': files, 'digestCalculations': dict(digest_methods),
+        'inputCoverageComplete': not skipped,
+        'skippedOversizedFiles': skipped,
+        'skippedOversizedCount': len(skipped),
         'matchingDigestCandidates': matches,
         'candidateMatchCount': len(matches),
         'historicalParentGroupsVerified': 0,
@@ -219,6 +240,7 @@ def main(argv=None):
     parser.add_argument('--out', type=Path)
     parser.add_argument('--check-only', action='store_true')
     parser.add_argument('--max-files', type=int, default=3000)
+    parser.add_argument('--report-oversize', action='store_true')
     args = parser.parse_args(argv)
     try:
         report_path = args.inventory.resolve(strict=True)
@@ -242,7 +264,8 @@ def main(argv=None):
         require(not out.exists() and not out.is_relative_to(report_path.parent)
                 and not any(out.is_relative_to(p) or p.is_relative_to(out)
                             for p in roots), 'UNSAFE_OR_EXISTING_OUTPUT')
-        result = audit(inventory, roots, max_files=args.max_files)
+        result = audit(inventory, roots, max_files=args.max_files,
+                       report_oversize=args.report_oversize)
         out.mkdir(parents=True)
         result['inventorySha256'] = sha256(raw).hexdigest()
         result['recordedAtUtc'] = datetime.now(timezone.utc).isoformat()
@@ -252,6 +275,8 @@ def main(argv=None):
         print(json.dumps({
             'status': result['status'],
             'filesRead': result['sourceFilesRead'],
+            'skippedOversizedCount': result['skippedOversizedCount'],
+            'inputCoverageComplete': result['inputCoverageComplete'],
             'candidates': result['candidateMatchCount'],
             'historicalParentGroupsVerified': 0,
             'output': str(out),
