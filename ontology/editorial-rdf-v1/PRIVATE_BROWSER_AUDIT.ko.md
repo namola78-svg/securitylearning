@@ -11,23 +11,36 @@
 
 **파일을 ChatGPT·GitHub·CI 아티팩트에 업로드하지 않는다.** 별도 로컬 검증기는 개인 PC의 파일을 한 번 읽어 메모리 안에서 렌더링하며 스크린샷·HTML·라벨·본문을 새 파일이나 외부 사이트에 기록하지 않는다.
 
-## Windows PowerShell 실행
+## Windows PowerShell 실행 (기존 PR #148 검증 폴더 보존)
 
-PR #148의 전체 소스와 기존 웹 의존성을 사용하는 경우, 저장소 루트에서:
+PR #148의 검증 작업본은 그대로 두고, 이번 PR #153만 별도 **Git worktree**로 체크아웃한다. 미추적 파일이나 기존 작업을 지우거나 덮어쓰지 않는다.
 
 ```powershell
-$repo = "C:\Users\user\SL-PR148-Verify-20261029-150332"
-$html = "C:\Users\user\AppData\Local\Temp\SL-PR148-Verified-20261029-151854.html"
-# 브라우저 검증 스크립트는 후속 Draft 브랜치의 파일이다.
-# 해당 HEAD가 포함된 작업본에서 실행한다 (PR #148 원본 작업본을 덮어쓰지 않음).
-Set-Location (Join-Path $repo "web")
+$ErrorActionPreference = "Stop"
+$repo = Join-Path $env:USERPROFILE "SL-PR148-Verify-20261029-150332"
+$sha = "7a9fdf94682247f939b5f8247910b6a29f8a75ed"
+$worktree = Join-Path $env:TEMP ("SL-PR153-Browser-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+$html = Join-Path $env:LOCALAPPDATA "Temp\SL-PR148-Verified-20261029-151854.html"
+
+if (!(Test-Path $html)) { throw "Local private HTML not found" }
+git -C $repo fetch origin refs/heads/review/editorial-rdf-local-browser-audit-20261029
+if ($LASTEXITCODE -ne 0) { throw "Fetch failed" }
+
+git -C $repo worktree add --detach $worktree $sha
+if ($LASTEXITCODE -ne 0) { throw "Worktree creation failed" }
+
+Set-Location (Join-Path $worktree "web")
+node --version
 npm ci
+if ($LASTEXITCODE -ne 0) { throw "Locked web dependencies unavailable" }
+
 node .\scripts\verify-private-rdf-preview.mjs --input $html
+if ($LASTEXITCODE -ne 0) { throw "Private browser inspection failed" }
 ```
 
-명령 실행 전에 `web/scripts/verify-private-rdf-preview.mjs`가 **해당 작업본에 존재해야 한다**. 이 파일은 별도의 후속 Draft PR에만 있으며, PR #148 HEAD에서 바로 위 명령을 실행하면 파일이 없을 수 있다. 검증 전용 checkout을 새로 준비하거나 후속 PR 브랜치로 안전하게 이동한다. `npm ci`는 기존 `web/package-lock.json`을 재사용하며 Playwright/Axe 의존성을 별도로 추가하지 않는다.
+Node.js 24와 기존 `web/package-lock.json`의 Playwright/Axe 패키지를 사용한다. 추가 npm 패키지나 Next.js 빌드는 필요 없다. Chromium 실행 파일 우선순위는 `CHROME_PATH` → Windows Chrome → Windows Edge → 설치된 Playwright Chromium이다. 브라우저 탐색 실패 시 `$env:CHROME_PATH`에 실제 Chrome/Edge 실행 경로를 지정한 후 재실행한다.
 
-Chromium 실행 파일 탐색: `CHROME_PATH` 환경변수 → Windows Chrome 설치 경로 → Windows Edge 설치 경로 → 잠금된 Playwright Chromium(설치된 경우). 사용자 PC에 Edge/Chrome이 있으면 브라우저를 별도 설치하지 않아도 된다. 필요하면 설치된 브라우저 경로를 `$env:CHROME_PATH`에 지정한다.
+실행 결과는 stdout의 `PASS_SCOPED_LOCAL_BROWSER` JSON만 확인한다. HTML 원본·스크린샷·브라우저 로그는 기본적으로 저장하거나 업로드하지 않는다.
 
 ## 검증 계약
 
