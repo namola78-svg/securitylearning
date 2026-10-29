@@ -18,7 +18,7 @@ REVIEW = Path(SCHEDULE).with_name('source-review.json').as_posix()
 HEADS = {'pr131': '63ecedbfc3f2c35533f157feeb0a8e173929052f',
          'pr134': 'f5d920a288fbc645a71acda7daa27aed4d4387cc',
          'pr127': 'e5f66f17749bc5b220d89b4deb9d1fd0cfc9864e'}
-INPUT_SHA256 = 'f3c26a706fd68a8f50346d4ff2e5d7df35cbafcff89d31bddca1011f332bfa13'
+INPUT_SHA256 = 'e41ff319f95f7f256ac9775f391404ee1f03dafa7937f2ef4d4e4e076612e5d6'
 BOUNDARIES = [
     ('concept', 'VIRTUAL_JOB_NOT_OBSERVED_PID', '가상 작업 이름·알려진 CPU 요구량은 실제 자식 PID·실측 사용량이 아니다.'),
     ('objective', 'FIFO_NOT_CPU_POLICY_IDENTITY', 'C06의 FIFO 설명 목표는 자료구조의 삽입·제거 순서다. FCFS의 실행 선택·완료와 RR의 퀀텀/재삽입 규칙이나 실제 커널 정책을 승인하지 않는다.'),

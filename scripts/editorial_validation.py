@@ -9,6 +9,15 @@ from editorial_review_handoff import check_packet
 from security_annotation_review import check as check_security_review
 from editorial_input_stability import capture_inputs, compare_inputs
 
+def native_observed_inputs(mapping):
+    result = {}
+    for key, digest in mapping.items():
+        native = str(Path(key))
+        if native in result and result[native] != digest:
+            raise ValueError("OBSERVED_INPUT_PATH_COLLISION")
+        result[native] = digest
+    return result
+
 
 def validate_editorial(root=ROOT):
     root = Path(root).resolve()
@@ -27,10 +36,10 @@ def validate_editorial(root=ROOT):
             return
         try:
             result = operation()
-            observations.append((name, result.get("inputSha256", {})))
+            observations.append((name, native_observed_inputs(result.get("inputSha256", {}))))
             if result.get("schemaEngine"):
-                observations.append((name, {d["file"]: d["sha256"] for d in result["schemaEngine"]["documents"]
-                                            if "sha256" in d}))
+                observations.append((name, native_observed_inputs({d["file"]: d["sha256"] for d in result["schemaEngine"]["documents"]
+                                            if "sha256" in d})))
             status = result["status"]
             gates[name] = {"required": True, "status": status,
                            **summarize(result)}

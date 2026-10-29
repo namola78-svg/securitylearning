@@ -15,7 +15,7 @@ TD = 'content/drafts/sw-weakness/upload-metadata/learning-package.json'
 OS = 'content/drafts/info-process-industrial-engineer/process-basics/learning-supplement.json'
 CONTEXT = 'content/drafts/info-process-industrial-engineer/process-basics/concept-connections.json'
 WORKBOOK = 'content/drafts/sw-weakness/object-authorization/report-workbook/worksheet.json'
-INPUT_SHA256 = 'ef77c0e127960c7988dd1f2ada5ba9690f68415683b9bc42f60b0e5aadb75e26'
+INPUT_SHA256 = 'be91a8d086b52b3998fb8963c9605f7b0ddb29162f2dc8997304e4d2aed6f493'
 HEADS = {'pr129': '461b94a5bbb1d7aa52f1213f36d6a4e3971b8cb7',
          'pr126': 'f96de98b0b0a9d58f7ad41807ad890386089a5b6',
          'pr127': 'e5f66f17749bc5b220d89b4deb9d1fd0cfc9864e',
@@ -82,7 +82,7 @@ def model(root):
     require(len(workbook['sections']) == 3
             and {p['objectiveId'] for p in ta_paths} == {s['objectiveId'] for s in workbook['sections']}
             and workbook['exerciseId'] in registry, 'WORKBOOK_TRACE_DRIFT')
-    binding = {'path': WORKBOOK, 'readerPath': str(Path(WORKBOOK).parent / 'workbook.ko.md'),
+    binding = {'path': WORKBOOK, 'readerPath': (Path(WORKBOOK).parent / 'workbook.ko.md').as_posix(),
                'programmeId': workbook['programmeId'], 'exerciseId': workbook['exerciseId'],
                'objectiveIds': [s['objectiveId'] for s in workbook['sections']],
                'questionIds': [s['questionId'] for s in workbook['sections']],
@@ -113,7 +113,7 @@ def model(root):
         'selectObjectivePaths': copy.deepcopy(old['selectObjectivePaths']),
         'osObjectivePaths': prior.objective_paths(os),
         'sqlSequence': copy.deepcopy(old['sqlSequence']),
-        'osReading': {'path': str(Path(OS).parent / 'lesson.ko.md'),
+        'osReading': {'path': (Path(OS).parent / 'lesson.ko.md').as_posix(),
                       'programmeId': prior.PROGRAMME, 'bindingKind': 'EDITORIAL_AUDIENCE_ONLY',
                       'sequenceStatus': 'PARALLEL_COMPANION_NOT_SQL_PREREQUISITE'},
         'workbook': binding, 'sqlBoundaryCandidateRefs': copy.deepcopy(old['boundaryCandidateRefs']),

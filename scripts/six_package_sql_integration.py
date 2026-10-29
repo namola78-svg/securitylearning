@@ -23,7 +23,7 @@ REUSED_SCOPE_ID = 'editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2'
 HEADS = {'pr123': '2006a63a2619ac45f83af6939f87a984d869c620',
          'pr125': 'c8fcd3ff4f49a6caca9be20e24c2b153cd5b2ddf'}
 ANCESTOR = '6d436e3ad66e4688994bd555a11539530c5c7296'
-INPUT_SHA256 = '7b24dacdb409995b31b84c4c3c38f9e72c820778dcfd28604244d19e5abcf097'
+INPUT_SHA256 = '9c29023561a4e9dbbef1470ed7532612d00d7ca68f50a6c34d5620f4e77a4893'
 
 
 def require(ok, code):
@@ -153,11 +153,11 @@ def model(root):
     reading = values['records'][0]['value']
     sql = [
         {'order': 1, 'titleKo': '테이블·키', 'scope': 'EXISTING_PACKAGE',
-         'path': str(Path(TABLE).parent / 'lesson.ko.md'), 'editorialId': table['packageId'],
+         'path': (Path(TABLE).parent / 'lesson.ko.md').as_posix(), 'editorialId': table['packageId'],
          'objectiveIds': [o['id'] for o in table['objectives']], 'programmeId': PROGRAMME,
          'bindingKind': 'EDITORIAL_AUDIENCE_ONLY', 'objectiveTreatment': 'ALREADY_IN_PRESERVED_24'},
         {'order': 2, 'titleKo': 'SELECT 보충', 'scope': 'EXISTING_SUPPLEMENT',
-         'path': str(Path(SELECT).parent / 'lesson.ko.md'), 'editorialId': supplement['packageId'],
+         'path': (Path(SELECT).parent / 'lesson.ko.md').as_posix(), 'editorialId': supplement['packageId'],
          'objectiveIds': [o['id'] for o in supplement['objectives']], 'programmeId': PROGRAMME,
          'bindingKind': 'EDITORIAL_AUDIENCE_ONLY', 'objectiveTreatment': 'FOUR_SEPARATE_SUPPLEMENT_PATHS'},
         {'order': 3, 'titleKo': '기존 JOIN 읽기', 'scope': 'REUSED_HANDBOOK_READING',
@@ -207,7 +207,7 @@ def render(data):
         '## SQL 읽는 순서', '', '| 순서 | 읽기 | 목표 처리 |', '| --- | --- | --- |']
     treatments = ['기존24개 중5개, 중복 합산 없음', '보충4개 경로, 패키지 수 증가 없음', '기존2개 목표 참조, 완전한 패키지 경로로 간주하지 않음']
     for stage, treatment in zip(data['sqlSequence'], treatments):
-        path = Path(stage['path']).relative_to('content')
+        path = Path(stage['path']).relative_to('content').as_posix()
         lines.append(f"| {stage['order']} | [{stage['titleKo']}](../../{path}) | {treatment} |")
     lines += ['', '이는 편집 읽기 순서 제안이며 공식 선수 관계나 출제범위 승인이 아니다. '
         '정보처리산업기사 대상 안내는 EDITORIAL_AUDIENCE_ONLY/COMPANION 제안이다. '
