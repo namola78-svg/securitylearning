@@ -46,3 +46,23 @@ if ($LASTEXITCODE -ne 0) { throw "Search incomplete / HOLD" }
 새 Git HEAD 및 Windows 파일 탐색 전체 검증은 별도 실행 결과 확보 전까지 NOT_RUN. 탐색에서 후보가 나와도 historicalRawVersionsVerified=0 유지; 제삼자 원본성/동일성/저작권 승인이 아님. 실제 후보를 찾으면 독립 보관 해시·버전 이력·원본 소유권 근거를 별도로 확인해야 한다. v47 해시를 과거 v7~v15에 대체하지 않는다.
 
 권리 UNKNOWN, Canonical Authority HOLD, publication HOLD, publishable=false, canonical/learner Evidence writes 0. 외부 전문가 승인 대기는 비공개 개발 필수 단계가 아니며 실제 받지 않은 승인을 생성하지 않는다.
+
+
+## 2026-10-29 Windows 실측: Downloads 검색 제한 경계
+
+PR #166의 기존 HEAD `7a6e8c1fec948c56984442f648cc8a9be7fc7de5`를 사용자 Windows Python 3.12의 별도 worktree로 정확히 checkout한 후 **14/14 regression PASS**. `Downloads` 검색에서 307개 파일을 보았고, HTML 8개/ZIP 18개를 검사. 원시 HTML을 포함한 ZIP 2개에서 선언된 v47 교재를 찾았으며 두 복사본의 SHA-256은 `dee7c40b6e467103de6152ad33a4e63eeb55e21eb625fb0199dddf990bc79c47`로 검증된 v47과 일치했다.
+
+v7~v15 선언 교재 **발견 후보 0건**은 **검사 완료된 HTML 및 ZIP 범위**에 한정한다. 하나 이상의 ZIP이 `MAX_ZIP=100MiB` 제한을 초과하여 `OVERSIZE_ZIP_SKIPPED`로 미검사이므로 전체 결과 `HOLD_PARTIAL` (exit != 0)은 올바른 실패-보수적 판정이다. 이는 코드 회귀 실패가 아니다. 검사하지 않은 초과 ZIP에 역사적 자료가 있을지 부재를 단정할 수 없다.
+
+이후 같은 PR 브랜치에 `skippedArchives: [{filename, compressedBytes, reason}]` 진단을 추가했다. 단지 사용자가 **어떤 ZIP이 미검사인지 로컬에서 식별하도록** 하고 출력의 `HOLD_PARTIAL`을 유지한다. 테스트에서 해당 entry의 개수/크기·HOLD 판정을 단정. 신규 HEAD의 검증기 재실행은 새로운 별도 검사로 남으며, 위 성공 기록(구 HEAD)을 재사용해 최신 PASS로 위장하지 않는다.
+
+Windows 진단:
+~~~powershell
+Get-ChildItem -LiteralPath (Join-Path $env:USERPROFILE "Downloads") -Recurse -File -Filter "*.zip" -ErrorAction SilentlyContinue |
+    Where-Object { $_.Length -gt 100MB } |
+    Select-Object Name, @{Name="MiB";Expression={[math]::Round($_.Length / 1MB, 2)}}
+~~~
+
+*목록은 로컬 PC에서만 확인한다.* 파일명·로컬 전체 경로·ZIP 본문은 GitHub 댓글이나 외부 공개 자료에 제출하지 않는다. 초과 ZIP을 무시하거나 scanner의 크기 제한을 임의 해제해 PASS를 만드는 행위는 금지. 검토 대상 ZIP이 실제 관련 백업인지 확인하고, 필요한 경우 압축 해제 없는 ZIP 중앙 디렉터리 메타데이터 검사를 별도 경계로 설계할 수 있다. 이 검사는 현재 PR에는 구현되지 않았다.
+
+원본 v47 식별은 권리 승인/과거 버전 바이트 보증/시맨틱 동일성/Canonical Authority 승격이 아니다. `historicalRawVersionsVerified=0`, `rightsStatus=UNKNOWN`, `publicationDecision=HOLD`, `publishable=false`, 운영 쓰기·배포 0 유지.
