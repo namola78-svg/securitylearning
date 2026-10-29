@@ -11,7 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = Path("content/integrations/c02-navigation-overlay-20261029")
 def load(root, relative):
-    path = root / relative
+    path = (root / relative).resolve()
+    if not path.is_relative_to(root.resolve()):
+        raise ValueError("source path escapes repository root")
     return json.loads(path.read_text(encoding="utf-8"))
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -62,6 +64,10 @@ def check(root):
             expect(sorted(row["explanationIds"]) == outgoing("hasExplanation",row["entityId"]), "EXPLANATION_LOOKUP_DRIFT")
             expect(row["locator"] == nodes[row["entityId"]]["locator"], "LOCATOR_DRIFT")
     expect(len(overlay["c02ObjectivePaths"]) == 4, "C02_OBJECTIVE_PATH_COUNT")
+    expect(len({x["objectiveId"] for x in overlay["c02ObjectivePaths"]}) == 4,
+           "DUPLICATE_OBJECTIVE_PATH")
+    expect(len({x["conceptId"] for x in overlay["c02ConceptPaths"]}) == 2,
+           "DUPLICATE_OR_MISSING_CONCEPT_PATH")
     for path in overlay["c02ObjectivePaths"]:
         actual = incoming("targetsObjective",path["objectiveId"])
         for field,kind in (("block","block"),("question","question"),("flashcard","flashcard"),("practice","practice")):
@@ -76,6 +82,11 @@ def check(root):
     expect(not set(nodes).intersection(old_path_ids), "PRESERVED_PATH_ENTITY_COLLISION")
     expect(not set(nodes).intersection({x["packageId"] for x in old["preservedNavigation"]["packages"]}), "PACKAGE_ID_COLLISION")
     expect(overlay["originalIndexMutation"] is False and overlay["canonicalWrites"] == 0
+           and overlay["learnerEvidenceWrites"] == 0
+           and overlay["officialMappings"] == []
+           and overlay["semanticEquivalenceApproved"] is False
+           and overlay["rightsStatus"] == "UNKNOWN"
+           and overlay["publicationDecision"] == "HOLD"
            and overlay["publishable"] is False, "OVERLAY_ESCALATION")
     return {"status":"PASS_SCOPED" if not issues else "FAIL", "issues":sorted(set(issues)),
             "sourceSha256":sha256(root / overlay["c02PackagePath"]),
@@ -90,6 +101,6 @@ if __name__ == "__main__":
     try:
         result=check(args.root)
     except (OSError,KeyError,ValueError,TypeError) as error:
-        result={"status":"NOT_RUN","reason":str(error)}
+        result={"status":"FAIL","reason":str(error)}
     print(json.dumps(result,ensure_ascii=False,indent=2))
     raise SystemExit(0 if result["status"]=="PASS_SCOPED" else 1)
