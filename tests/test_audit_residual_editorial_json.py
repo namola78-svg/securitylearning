@@ -192,5 +192,34 @@ class ResidualAuditTests(unittest.TestCase):
         self.assertEqual(result["classification"]["VALIDATION_EVIDENCE_OR_RECEIPT"], 1)
 
 
+    def test_connection_rights_escalation(self):
+        obj = self.read(CONN)
+        obj["rightsStatus"] = "APPROVED"
+        self.put(CONN, obj)
+        with self.assertRaisesRegex(ValueError, "CONNECTION_AUTHORITY_ESCALATION"):
+            self.run_audit()
+
+    def test_connection_publication_escalation(self):
+        obj = self.read(CONN)
+        obj["publishable"] = True
+        self.put(CONN, obj)
+        with self.assertRaisesRegex(ValueError, "CONNECTION_AUTHORITY_ESCALATION"):
+            self.run_audit()
+
+    def test_catalog_official_mapping_escalation(self):
+        obj = self.read(CATALOG)
+        obj["mappings"][0]["mappingStage"] = "APPROVED"
+        self.put(CATALOG, obj)
+        with self.assertRaisesRegex(ValueError, "CATALOG_MAPPING_PROMOTION"):
+            self.run_audit()
+
+    def test_connection_target_hash_tampering(self):
+        obj = self.read(CONN)
+        obj["connections"][0]["targetValueSha256"] = "0" * 64
+        self.put(CONN, obj)
+        with self.assertRaisesRegex(ValueError, "CONNECTION_TARGET_HASH_DRIFT"):
+            self.run_audit()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
