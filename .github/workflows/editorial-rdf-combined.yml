@@ -10,6 +10,9 @@ on:
       - 'tests/test_editorial_rdf_combined.py'
       - 'tests/test_three_graph_isolation.py'
       - 'tests/test_three_graph_cross_semantic.py'
+      - 'tests/test_three_graph_cross_shacl.py'
+      - 'scripts/three_graph_cross_shacl.py'
+      - 'ontology/editorial-rdf-v1/three-graph-cross-shapes.ttl'
       - 'scripts/three_graph_cross_semantic.py'
       - 'scripts/validate_c02_standards.py'
       - 'ontology/editorial-rdf-c02-v1/**'
@@ -60,6 +63,10 @@ jobs:
         run: python scripts/three_graph_cross_semantic.py
       - name: Cross-graph negative regressions
         run: python -m unittest discover -s tests -p test_three_graph_cross_semantic.py -v
+      - name: Independent three-graph cross-scope SHACL
+        run: python scripts/three_graph_cross_shacl.py
+      - name: Three-graph SHACL positive and mutation regressions
+        run: python -m unittest discover -s tests -p test_three_graph_cross_shacl.py -v
       - name: Preserve combined graph evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
