@@ -7,6 +7,8 @@ helpers and `publishability_errors()` are ported from PR30 commit
 all other functions are preserved. This is a selective code port, not a merge
 of the two source registries or approval of either ontology draft.
 
+**SEC-10 development-policy clarification (2026-10-28 KST):** The human-review and `EXPERT_APPROVED` evidence contract below governs assertions of those approval/authority states; it is **not** a prerequisite for private content drafting, ontology candidate development, independent cross-checks, RDF/SHACL validation, or automated regressions. Those activities may proceed without an external expert approval, with actual reviewers/tools, source versions, scope, limitations and unresolved findings recorded accurately. Official-source verification, rights/licensing, semantic equivalence and official mappings, Canonical Authority promotion/writes, and operational publication remain separate gates. Unapproved/undetermined facts remain `PROPOSED/UNRESOLVED`, expert approval `NOT_GRANTED`, actor authentication `UNVERIFIED`, rights `UNKNOWN/NOT_ESTABLISHED`, and publication `HOLD`. No `HUMAN_DIRECT_APPROVAL` is inferred or fabricated; the existing `SOURCE_VERIFIED` / `EXPERT_APPROVED` / `PUBLISHABLE` transition checks and synthetic-lane restrictions are unchanged.
+
 ## Evidence requirements and authority limits
 
 SOURCE_VERIFIED requires a current OFFICIAL/LICENSED source identity, publisher,
