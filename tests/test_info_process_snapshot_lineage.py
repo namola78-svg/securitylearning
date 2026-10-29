@@ -78,6 +78,7 @@ def make_pair(chapter, version, old_count, new_count):
                        "format": "SecurityLearning.EditorialLearningBundle",
                        "modifiedAt": f"2026-10-24T{version_id:02d}:00:00Z"},
         }
+        return document
     old_document = doc(old, 1)
     # Four pinned early source snapshots predate the contentRevision field.
     if chapter in a.LEGACY_REVISION_ABSENT:
