@@ -118,8 +118,16 @@ class EditorialAuditFixtureTests(unittest.TestCase):
                 audit.audit_ids(self.root)
 
     def test_missing_original_local_id_set_rejected(self):
-        self.change(7, lambda p: p["entities"][-1].update(
-            id="editorial:invented:replacement"))
+        def replace_id(package):
+            old = package["entities"][-1]["id"]
+            new = "editorial:invented:replacement"
+            package["entities"][-1]["id"] = new
+            for relation in package["relations"]:
+                if relation["source"] == old:
+                    relation["source"] = new
+                if relation["target"] == old:
+                    relation["target"] = new
+        self.change(7, replace_id)
         with self.assertRaisesRegex(ValueError, "C02_LOCAL_EXPLANATIONS_DRIFT"):
             audit.audit_ids(self.root)
 
