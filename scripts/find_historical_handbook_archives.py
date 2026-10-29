@@ -125,9 +125,14 @@ def scan(roots):
                         if SCRIPT_ID.encode() not in raw:
                             continue
                         record = examine(raw)
+                        if record["status"] == "V47_HASH_CONFLICT":
+                            issues.append("KNOWN_V47_HASH_CONFLICT")
                         if record["claimedVersion"] in HISTORICAL or record["claimedVersion"] == 47:
                             observations.append({"localSource": str(file), **record})
-                    elif name.lower().endswith(".zip") and file.stat().st_size <= MAX_ZIP:
+                    elif name.lower().endswith(".zip"):
+                        if file.stat().st_size > MAX_ZIP:
+                            issues.append("OVERSIZE_ZIP_SKIPPED")
+                            continue
                         counts["zipInspected"] += 1
                         with ZipFile(file) as archive:
                             infos = archive.infolist()
@@ -146,6 +151,8 @@ def scan(roots):
                                 if SCRIPT_ID.encode() not in raw:
                                     continue
                                 record = examine(raw)
+                                if record["status"] == "V47_HASH_CONFLICT":
+                                    issues.append("KNOWN_V47_HASH_CONFLICT")
                                 if record["claimedVersion"] in HISTORICAL or record["claimedVersion"] == 47:
                                     observations.append({"localSource": str(file) + " :: " + entry.filename, **record})
                 except (ValueError, OSError, UnicodeError, BadZipFile, RuntimeError, KeyError, TypeError) as exc:
