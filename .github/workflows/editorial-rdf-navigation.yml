@@ -9,6 +9,10 @@ on:
       - 'tests/test_editorial_rdf_navigation_preview.py'
       - 'scripts/editorial_rdf_navigation_verified_preview.py'
       - 'tests/test_editorial_rdf_navigation_verified_preview.py'
+      - 'scripts/editorial_rdf_source_preflight.py'
+      - 'tests/test_editorial_rdf_source_preflight.py'
+      - 'ontology/editorial-rdf-v1/inputs.json'
+      - 'ontology/editorial-rdf-v1/supplemental-inputs.json'
       - 'ontology/editorial-rdf-v1/VERIFIED_PRIVATE_PREVIEW.ko.md'
       - 'ontology/editorial-rdf-v1/PRIVATE_NAVIGATION_PREVIEW.ko.md'
       - 'ontology/editorial-rdf-v1/PRIVATE_NAVIGATION.ko.md'
@@ -36,6 +40,10 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
+      - name: Offline source pin regression (no RDF dependency)
+        run: python -m unittest discover -s tests -p test_editorial_rdf_source_preflight.py -v
+      - name: Verify pinned source bytes and Git index modes before RDF install
+        run: python scripts/editorial_rdf_source_preflight.py
       - name: Install existing pinned RDF engines
         run: |
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r ontology/editorial-rdf-v1/requirements.lock
