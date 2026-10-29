@@ -59,10 +59,10 @@ def check(root):
         expect(key not in relation_keys, "DUPLICATE_RELATION")
         relation_keys.add(key)
         expect(s in nodes and t in nodes, "DANGLING")
-        if p in domains and s in nodes and t in nodes:
-            expect(nodes[s]["kind"] in domains[p] and nodes[t]["kind"] == ranges[p], "WRONG_DIRECTION")
-        else:
+        if p not in domains:
             expect(False, "UNSUPPORTED_RELATION")
+        elif s in nodes and t in nodes:
+            expect(nodes[s]["kind"] in domains[p] and nodes[t]["kind"] == ranges[p], "WRONG_DIRECTION")
         expect(relation["state"] == "PROPOSED" and relation["canonicalRelationId"] is None
                and relation["officialMapping"] is False, "RELATION_ESCALATION")
     expect(source["officialMappings"] == [] and source["canonicalWrites"] == 0
