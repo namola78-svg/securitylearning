@@ -97,7 +97,8 @@ def main():
         total_entities += len(package_ids)
         total_relations += len(package["relations"])
         collision = package_ids & all_ids
-        require(not collision, "cross-package duplicate editorial ID: " + sorted(collision)[0])
+        if collision:
+            raise AssertionError("cross-package duplicate editorial ID: " + sorted(collision)[0])
         all_ids.update(package_ids)
         relation_signatures = set()
         for relation in package["relations"]:
