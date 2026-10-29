@@ -118,8 +118,18 @@ def resolve_module(root, tracked, path, local_ids=()):
             candidates = by_id.get(sid, [])
             matched = [(candidate, claim) for candidate in candidates
                        for claim in claims if candidate["hash"] == claim["sha"]]
+            current_claims = [c for c in claims
+                              if c["source"] == "currentSourceReference"
+                              and c["snapshot"] is not None]
+            current_ok = all(any(
+                cand["hash"] == claim["sha"] and
+                cand["path"] == directory + "/" + claim["snapshot"]
+                for cand in candidates
+            ) for claim in current_claims)
             if not candidates:
                 verdict = "MISSING_SNAPSHOT_ID"
+            elif not current_ok:
+                verdict = "CURRENT_SNAPSHOT_PIN_CONFLICT"
             elif not matched:
                 verdict = "SNAPSHOT_HASH_CONFLICT"
             else:
