@@ -20,9 +20,17 @@ def require(condition, message):
 
 
 def load(path):
-    path = path.resolve()
-    require(path.is_relative_to(ROOT.resolve()), "path escapes repository")
+    path = resolve_in_root(path)
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def resolve_in_root(relative):
+    """Resolve only repository-owned, relative file paths."""
+    relative = Path(relative)
+    require(not relative.is_absolute(), "absolute repository path not allowed")
+    resolved = (ROOT / relative).resolve()
+    require(resolved.is_relative_to(ROOT.resolve()), "path escapes repository")
+    return resolved
 
 
 def git_blob_sha(path):
@@ -51,15 +59,15 @@ def counts_from_c02(index, key):
 
 def main():
     index = load(INDEX_PATH)
-    previous = load(ROOT / index["priorIndex"])
+    previous = load(resolve_in_root(index["priorIndex"]))
     original = previous["preservedNavigation"]["packages"]
-    overlay = load(ROOT / "content/integrations/c02-navigation-overlay-20261029/index.json")
+    overlay = load(resolve_in_root("content/integrations/c02-navigation-overlay-20261029/index.json"))
     require(overlay["sourceHeads"] == index["sourceHeads"], "overlay source HEAD drift")
     require(overlay["baseIndexPath"] == index["priorIndex"], "overlay base index drift")
     require(overlay["c02PackagePath"] == index["c02PackagePath"], "overlay C02 path drift")
-    require(git_blob_sha(ROOT / index["priorIndex"]) == overlay["sourceBlobShas"]["priorIndex"],
+    require(git_blob_sha(resolve_in_root(index["priorIndex"])) == overlay["sourceBlobShas"]["priorIndex"],
             "prior navigation Git blob pin mismatch")
-    require(git_blob_sha(ROOT / index["c02PackagePath"]) == overlay["sourceBlobShas"]["c02Package"],
+    require(git_blob_sha(resolve_in_root(index["c02PackagePath"])) == overlay["sourceBlobShas"]["c02Package"],
             "C02 package Git blob pin mismatch")
     require(len(overlay["c02ObjectivePaths"]) == index["c02Counts"]["objectives"],
             "overlay objective path count mismatch")
@@ -92,7 +100,7 @@ def main():
     total_relations = 0
     c02 = None
     for entry in packages:
-        path = ROOT / entry["path"]
+        path = resolve_in_root(entry["path"])
         require(path.is_file(), "missing package: " + entry["path"])
         package = load(path)
         require(package["packageId"] == entry["packageId"],
