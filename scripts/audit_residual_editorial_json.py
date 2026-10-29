@@ -242,8 +242,9 @@ def audit(root, paths, *, enforce_baseline=True):
         # collections, without interpreting mirrored IDs as owned definitions.
         obj = base._load(root, path)
         if isinstance(obj, dict):
-            if isinstance(obj.get("entities"), list) and
-                    obj["entities"] and role != "HISTORICAL_SOURCE_SNAPSHOT_MIRROR":
+            if (isinstance(obj.get("entities"), list)
+                    and obj["entities"]
+                    and role != "HISTORICAL_SOURCE_SNAPSHOT_MIRROR"):
                 suspected_definition_files.append(path)
             if isinstance(obj.get("relations"), list) and obj["relations"]:
                 suspected_relation_files.append(path)
