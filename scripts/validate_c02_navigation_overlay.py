@@ -58,8 +58,8 @@ def check(root):
         actual = incoming("usesConcept", cp["conceptId"])
         expect(actual == sorted(row["entityId"] for row in cp["linkedEvidence"]), "CONCEPT_REVERSE_QUERY_DRIFT")
         for row in cp["linkedEvidence"]:
-            expect(row["objectiveIds"] == outgoing("targetsObjective",row["entityId"]), "OBJECTIVE_LOOKUP_DRIFT")
-            expect(row["explanationIds"] == outgoing("hasExplanation",row["entityId"]), "EXPLANATION_LOOKUP_DRIFT")
+            expect(sorted(row["objectiveIds"]) == outgoing("targetsObjective",row["entityId"]), "OBJECTIVE_LOOKUP_DRIFT")
+            expect(sorted(row["explanationIds"]) == outgoing("hasExplanation",row["entityId"]), "EXPLANATION_LOOKUP_DRIFT")
             expect(row["locator"] == nodes[row["entityId"]]["locator"], "LOCATOR_DRIFT")
     expect(len(overlay["c02ObjectivePaths"]) == 4, "C02_OBJECTIVE_PATH_COUNT")
     for path in overlay["c02ObjectivePaths"]:
@@ -68,7 +68,13 @@ def check(root):
             expect(path[field] == sorted(i for i in actual if nodes[i]["kind"] == kind), "PATH_DRIFT_"+field)
         explanations = sorted({e for q in path["question"] for e in outgoing("hasExplanation",q)})
         expect(path["explanationViaQuestion"] == explanations, "EXPLANATION_PATH_DRIFT")
-    expect(not set(nodes).intersection({x["objectiveId"] for x in old["preservedNavigation"]["packageObjectivePaths"]}),"OBJECTIVE_COLLISION")
+    old_path_ids = set()
+    for path in old["preservedNavigation"]["packageObjectivePaths"]:
+        old_path_ids.add(path["objectiveId"])
+        for key in ("block", "question", "flashcard", "practice", "explanationViaQuestion"):
+            old_path_ids.update(path.get(key, []))
+    expect(not set(nodes).intersection(old_path_ids), "PRESERVED_PATH_ENTITY_COLLISION")
+    expect(not set(nodes).intersection({x["packageId"] for x in old["preservedNavigation"]["packages"]}), "PACKAGE_ID_COLLISION")
     expect(overlay["originalIndexMutation"] is False and overlay["canonicalWrites"] == 0
            and overlay["publishable"] is False, "OVERLAY_ESCALATION")
     return {"status":"PASS_SCOPED" if not issues else "FAIL", "issues":sorted(set(issues)),
