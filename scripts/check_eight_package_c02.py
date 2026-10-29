@@ -5,6 +5,7 @@ This is a scoped structural gate, NOT a replacement for source-hash,
 JSON Schema, RDF/SHACL, full repository identity, or remote CI validation.
 """
 import hashlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -151,6 +152,18 @@ def main():
             and index["semanticEquivalenceApproved"] is False
             and index["officialMappings"] == [],
             "integration authority/publication boundary violated")
+    # The overlay must be validated from its source relations, not merely
+    # counted or checked for pinned inputs.
+    validator_path = ROOT / "scripts/validate_c02_navigation_overlay.py"
+    require(validator_path.is_file(), "missing overlay validator")
+    spec = importlib.util.spec_from_file_location("c02_overlay_validation", validator_path)
+    require(spec is not None and spec.loader is not None, "invalid overlay validator")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    overlay_result = module.check(ROOT)
+    require(overlay_result.get("status") == "PASS_SCOPED",
+            "C02 overlay semantic navigation failed: "
+            + ", ".join(overlay_result.get("issues", [])))
     require(index["validationStatus"] == "NOT_RUN_NEW_INTEGRATION",
             "historical validation status must not be promoted by this script")
     print(f"PASS_SCOPED: {len(packages)} packages, "
@@ -158,7 +171,7 @@ def main():
           f"{total_entities} entities / {total_relations} relations; "
           f"C02 {len(c02_ids)}/{len(c02['relations'])}; "
           "local references and non-publication guards")
-    print("CHECKED: C02 and prior-index Git blob pins; overlay HOLD boundary")
+    print("CHECKED: C02 overlay reverse navigation, source pins, and HOLD boundary")
     print("NOT_CHECKED: source asset SHA, locator, relation typing, "
           "JSON Schema, RDF/SHACL, full-repository IDs, CI")
 
