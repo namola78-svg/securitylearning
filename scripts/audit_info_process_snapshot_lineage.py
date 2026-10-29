@@ -26,6 +26,7 @@ CASES = (
     ("c02", 15, 38, 42), ("c10", 12, 28, 65),
 )
 EXPECTED_FOREIGN_ID = "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c"
+LEGACY_REVISION_ABSENT = frozenset({"c09-a", "c09-b", "c08", "c16"})
 ALLOWED_LESSON_EDITS = frozenset({
     "objectiveIds", "contentBlockIds", "questionIds", "flashcardIds",
     "practiceIds", "referenceIds", "scopeLimit",
@@ -194,10 +195,22 @@ def inspect_pair(old, new, chapter, version, expected_old, expected_new):
         details.append({"id": uid, "kind": e["kind"],
                         "entitySha256": sha(canonical(e)),
                         "provenance": origin})
+    original_revision = a.get("contentRevision")
+    later_revision = b.get("contentRevision")
+    require(isinstance(later_revision, str) and bool(later_revision.strip()),
+            "LATER_CONTENT_REVISION_MISSING:" + base)
+    if original_revision is None:
+        require(chapter in LEGACY_REVISION_ABSENT,
+                "UNEXPECTED_LEGACY_REVISION_ABSENCE:" + base)
+    else:
+        require(isinstance(original_revision, str) and bool(original_revision.strip())
+                and chapter not in LEGACY_REVISION_ABSENT,
+                "LEGACY_CONTENT_REVISION_CONTRACT_DRIFT:" + base)
     return {"chapter": chapter, "baseVersion": int(a["versionId"]),
             "laterVersion": version, "libraryFileId": b["libraryFileId"],
             "filename": b["filename"],
-            "contentRevisions": [a["contentRevision"], b["contentRevision"]],
+            "contentRevisions": [original_revision, later_revision],
+            "originalContentRevisionPresent": original_revision is not None,
             "counts": {"before": expected_old, "after": expected_new,
                        "added": len(added_ids), "removed": len(removed),
                        "changedShared": len(changed)},
