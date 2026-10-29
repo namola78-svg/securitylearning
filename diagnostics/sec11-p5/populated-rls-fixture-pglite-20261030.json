@@ -1,0 +1,155 @@
+{
+  "scope": "SYNTHETIC_PGLITE_WASM_ONLY; native PostgreSQL/psql and live integration NOT_RUN",
+  "executedAtUtc": "2026-10-29T23:54:18.317Z",
+  "nodeVersion": "v24.22.1",
+  "sourceSha256": "36551c2f58305d175f4e7ca765a7941e6266febb81da60b74fee80af654deda8",
+  "cases": [
+    {
+      "name": "fixture-UTC",
+      "result": "PASS",
+      "version": "PostgreSQL 18.6 (PGlite 0.5.13) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.5 (1db513782be24469589d7cb8a1f1834e9a33f271), 32-bit",
+      "expectedMutationRejected": false,
+      "observedError": null,
+      "fixtureObjectsAfterRollback": {
+        "roles": 0,
+        "schemas": 0
+      },
+      "notices": [
+        "SYNTHETIC rights fixture with-rights: ELIGIBLE at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture missing: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture revoked: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture expired: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture wrong-version: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture incomplete: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-only: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-after-restricted: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-after-authorized: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture effective-boundary: ELIGIBLE at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture expiry-boundary: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights assertions PASS: 11; operational permission remains HOLD"
+      ]
+    },
+    {
+      "name": "fixture-Asia-Seoul",
+      "result": "PASS",
+      "version": "PostgreSQL 18.6 (PGlite 0.5.13) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.5 (1db513782be24469589d7cb8a1f1834e9a33f271), 32-bit",
+      "expectedMutationRejected": false,
+      "observedError": null,
+      "fixtureObjectsAfterRollback": {
+        "roles": 0,
+        "schemas": 0
+      },
+      "notices": [
+        "SYNTHETIC rights fixture with-rights: ELIGIBLE at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture missing: HOLD at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture revoked: HOLD at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture expired: HOLD at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture wrong-version: HOLD at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture incomplete: HOLD at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture future-only: HOLD at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture future-after-restricted: HOLD at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture future-after-authorized: HOLD at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture effective-boundary: ELIGIBLE at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights fixture expiry-boundary: HOLD at 2026-10-29 09:00:00+09",
+        "SYNTHETIC rights assertions PASS: 11; operational permission remains HOLD"
+      ]
+    },
+    {
+      "name": "mutation-remove-future-guard",
+      "result": "PASS",
+      "version": "PostgreSQL 18.6 (PGlite 0.5.13) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.5 (1db513782be24469589d7cb8a1f1834e9a33f271), 32-bit",
+      "expectedMutationRejected": true,
+      "observedError": {
+        "sqlstate": "P0001",
+        "message": "rights fixture future-only expected HOLD, got ELIGIBLE at 2026-10-29 00:00:00+00"
+      },
+      "fixtureObjectsAfterRollback": {
+        "roles": 0,
+        "schemas": 0
+      },
+      "notices": [
+        "SYNTHETIC rights fixture with-rights: ELIGIBLE at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture missing: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture revoked: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture expired: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture wrong-version: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture incomplete: HOLD at 2026-10-29 00:00:00+00"
+      ]
+    },
+    {
+      "name": "mutation-filter-future-before-selection",
+      "result": "PASS",
+      "version": "PostgreSQL 18.6 (PGlite 0.5.13) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.5 (1db513782be24469589d7cb8a1f1834e9a33f271), 32-bit",
+      "expectedMutationRejected": true,
+      "observedError": {
+        "sqlstate": "P0001",
+        "message": "rights fixture future-after-authorized expected HOLD, got ELIGIBLE at 2026-10-29 00:00:00+00"
+      },
+      "fixtureObjectsAfterRollback": {
+        "roles": 0,
+        "schemas": 0
+      },
+      "notices": [
+        "SYNTHETIC rights fixture with-rights: ELIGIBLE at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture missing: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture revoked: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture expired: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture wrong-version: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture incomplete: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-only: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-after-restricted: HOLD at 2026-10-29 00:00:00+00"
+      ]
+    },
+    {
+      "name": "mutation-exclusive-start",
+      "result": "PASS",
+      "version": "PostgreSQL 18.6 (PGlite 0.5.13) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.5 (1db513782be24469589d7cb8a1f1834e9a33f271), 32-bit",
+      "expectedMutationRejected": true,
+      "observedError": {
+        "sqlstate": "P0001",
+        "message": "rights fixture effective-boundary expected ELIGIBLE, got HOLD at 2026-10-29 00:00:00+00"
+      },
+      "fixtureObjectsAfterRollback": {
+        "roles": 0,
+        "schemas": 0
+      },
+      "notices": [
+        "SYNTHETIC rights fixture with-rights: ELIGIBLE at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture missing: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture revoked: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture expired: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture wrong-version: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture incomplete: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-only: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-after-restricted: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-after-authorized: HOLD at 2026-10-29 00:00:00+00"
+      ]
+    },
+    {
+      "name": "mutation-inclusive-expiry",
+      "result": "PASS",
+      "version": "PostgreSQL 18.6 (PGlite 0.5.13) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.5 (1db513782be24469589d7cb8a1f1834e9a33f271), 32-bit",
+      "expectedMutationRejected": true,
+      "observedError": {
+        "sqlstate": "P0001",
+        "message": "rights fixture expiry-boundary expected HOLD, got ELIGIBLE at 2026-10-29 00:00:00+00"
+      },
+      "fixtureObjectsAfterRollback": {
+        "roles": 0,
+        "schemas": 0
+      },
+      "notices": [
+        "SYNTHETIC rights fixture with-rights: ELIGIBLE at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture missing: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture revoked: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture expired: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture wrong-version: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture incomplete: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-only: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-after-restricted: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture future-after-authorized: HOLD at 2026-10-29 00:00:00+00",
+        "SYNTHETIC rights fixture effective-boundary: ELIGIBLE at 2026-10-29 00:00:00+00"
+      ]
+    }
+  ]
+}
