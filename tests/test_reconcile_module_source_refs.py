@@ -95,7 +95,55 @@ class SourceBindingTests(unittest.TestCase):
         doc["learningObjectives"][0]["sourceReference"]["entitySha256"] = "0"*64
         self.put(MODULE, doc)
         result = self.run_audit()
-        self.assertEqual(result["sourceBindingsByStatus"]["SNAPSHOT_HASH_CONFLICT"], 1)
+        self.assertEqual(result["sourceBindingsByStatus"]["LEGACY_SNAPSHOT_PIN_CONFLICT"], 1)
+
+    def test_legacy_hash_in_wrong_version_cannot_pass(self):
+        # Before this fix, a hash match in v9 wrongly validated a claim
+        # explicitly pinned to source.snapshot.json.
+        newer = dict(self.value, text="changed in v9")
+        self.put(CURRENT, self.snapshot([newer]))
+        doc = self.module()
+        doc["learningObjectives"][0]["sourceReference"]["entitySha256"] = audit.digest(newer)
+        self.put(MODULE, doc)
+        result = self.run_audit()
+        self.assertEqual(result["status"], "HOLD_UNRESOLVED")
+        self.assertEqual(result["sourceBindingsByStatus"]["LEGACY_SNAPSHOT_PIN_CONFLICT"], 1)
+
+    def test_missing_current_hash_cannot_fallback_to_legacy(self):
+        self.put(CURRENT, self.snapshot([self.value]))
+        doc = self.module()
+        doc["learningObjectives"][0]["currentSourceReference"] = {
+            "entityId": ID, "snapshotFile": "source.snapshot.v9.json",
+        }
+        self.put(MODULE, doc)
+        with self.assertRaisesRegex(ValueError, "CURRENT_SOURCE_PIN_REQUIRED"):
+            self.run_audit()
+
+    def test_missing_pinned_legacy_hash_cannot_fallback_to_current(self):
+        self.put(CURRENT, self.snapshot([self.value]))
+        doc = self.module()
+        del doc["learningObjectives"][0]["sourceReference"]["entitySha256"]
+        doc["learningObjectives"][0]["currentSourceReference"] = {
+            "entityId": ID, "entitySha256": self.source_hash,
+            "snapshotFile": "source.snapshot.v9.json",
+        }
+        self.put(MODULE, doc)
+        with self.assertRaisesRegex(ValueError, "PINNED_SOURCE_HASH_MISSING"):
+            self.run_audit()
+
+    def test_two_different_versions_each_valid_under_own_pin(self):
+        updated = dict(self.value, text="updated in v9")
+        self.put(CURRENT, self.snapshot([updated]))
+        doc = self.module()
+        doc["learningObjectives"][0]["currentSourceReference"] = {
+            "entityId": ID, "entitySha256": audit.digest(updated),
+            "snapshotFile": "source.snapshot.v9.json",
+            "jsonPointer": "/entities/0",
+        }
+        self.put(MODULE, doc)
+        result = self.run_audit()
+        self.assertEqual(result["status"], "PASS_SCOPED")
+        self.assertEqual(result["currentSnapshotPinsMatched"], 1)
 
     def test_missing_snapshot_id_is_not_approved(self):
         self.put(SHOT, self.snapshot([{"id": "editorial:objective:other"}]))
