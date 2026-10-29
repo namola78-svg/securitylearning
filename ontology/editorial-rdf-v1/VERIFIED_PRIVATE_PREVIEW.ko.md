@@ -52,3 +52,13 @@ python -m unittest discover -s tests -p test_editorial_rdf_source_preflight.py -
 - 전체 실제 RDF 파싱·pySHACL Core/SPARQL·JOIN 결합·HTML 생성의 신규 전체 PASS는 여전히 **NOT_RUN / ENVIRONMENT_UNAVAILABLE**. 권리 UNKNOWN·승인 미부여·publication HOLD·canonical/learner 쓰기 0 유지. 무결성 검사 PASS는 승인·공개 허가가 아니다.
 
 새 CI는 RDF 엔진 설치 **전에** 위 8개 회귀와 소스 사전검사를 수행하고, 그 다음 기존 pin된 엔진 설치·RDF 검증·HTML 생성으로 진입한다. 원격 runner에서 실제 명령이 실행되지 않으면 모두 `NOT_RUN`으로 기록한다.
+
+## Windows 경로 결함 수정 — 2026-10-29 (PR #148)
+
+사용자 제공 Windows PowerShell 실행 로그(기존 HEAD `371af107`, Python 3.14)에서 전체 Git checkout과 해당 스크립트 확인은 성공했으나, `editorial_rdf_source_preflight.py`가 `INVALID_SOURCE_PATH`로 종료되었다. 단위검사는 8건 중 3건 OK, 4건 FAIL, 1건 ERROR였다. **이 실행을 PASS로 취급하지 않는다.**
+
+원인: `relative = str(PROFILE / manifest_name)`가 Windows에서 `ontology\\editorial-rdf-v1\\inputs.json`처럼 내부 백슬래시 경로를 생성하는 반면, `resolve_file()`은 *입력 manifest 경로를 POSIX 형태로 제한*하므로 정상적인 내부 파일조차 거부했다. 이는 원본 데이터 변조가 아니라 사전검사 자체의 이식성 결함이다.
+
+수정: 내부에서 생성하는 manifest 위치만 `(PROFILE / manifest_name).as_posix()`로 표준화했다. 외부 manifest가 임의 백슬래시·상위 디렉터리 경로를 제출하는 것은 기존처럼 거부한다. 신규 `PureWindowsPath` 회귀를 추가해 Linux에서도 Windows 내부 경로 생성을 모사한다. 임시 Git 테스트 저장소에 `core.autocrlf=false`를 설정해 fixture staging 시 불필요한 CRLF 경고를 막으며, 실제 사용자 저장소의 전역 Git 설정은 변경하지 않는다.
+
+검증 경계: Linux 환경에서 `PureWindowsPath`의 기존 백슬래시 생성과 수정 후 POSIX 출력 차이를 독립 재현했다. GitHub HEAD에서 수정 파일 2개의 변경 범위 확인. **새 HEAD의 Windows Python 3.14 전체 사전검사 및 9개 단위회귀는 사용자 환경에서 재실행하기 전까지 NOT_RUN**이다. 과거 로컬 8/8 기록은 기존 Linux/격리 환경의 성공 이력이며 이 Windows 실측 실패를 덮지 않는다. SHACL·운영 공개·권리·Canonical Authority는 계속 HOLD/NOT_RUN.
