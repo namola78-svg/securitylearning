@@ -9,6 +9,8 @@ on:
       - 'scripts/editorial_rdf_combined.py'
       - 'tests/test_editorial_rdf_combined.py'
       - 'tests/test_three_graph_isolation.py'
+      - 'tests/test_three_graph_cross_semantic.py'
+      - 'scripts/three_graph_cross_semantic.py'
       - 'scripts/validate_c02_standards.py'
       - 'ontology/editorial-rdf-c02-v1/**'
       - 'content/drafts/info-process-engineer/c02/**'
@@ -54,6 +56,10 @@ jobs:
         run: python -m unittest discover -s tests -p test_editorial_rdf_combined.py -v
       - name: Three-graph C02 isolation and adversarial regressions
         run: python -m unittest discover -s tests -p test_three_graph_isolation.py -v
+      - name: Cross-graph semantic and authority boundary checks
+        run: python scripts/three_graph_cross_semantic.py
+      - name: Cross-graph negative regressions
+        run: python -m unittest discover -s tests -p test_three_graph_cross_semantic.py -v
       - name: Preserve combined graph evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
