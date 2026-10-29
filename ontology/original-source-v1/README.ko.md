@@ -30,3 +30,17 @@ python -X utf8 -B "$repo\scripts\verify_original_library_sources.py" --root "$re
 4. 공식 자격·개념 매핑, 교차 그래프 의미 승인, Canonical Authority, 운영 공개
 
 원본 SHA가 일치해도 해당 파일이 과거 모든 버전과 같거나 실제 권리 승인을 받았다는 뜻은 아닙니다. `publicationDecision=HOLD`, `rightsStatus=UNKNOWN`, `canonicalWrites=0`, `learnerEvidenceWrites=0`을 유지합니다. GitHub Actions에는 원본 HTML이 없으므로 합성 회귀 테스트만 실행하며, 원본 바이트 실검증은 **사용자 제공 원본 파일이 있는 환경**에서 별도로 시행합니다.
+
+## 통합 교재 이전 버전 증거 재고 (2026-10-29, 비승인)
+
+`scripts/audit_historical_handbook_evidence.py`는 `content/drafts/info-process-engineer/*/source.snapshot*.json`의 **Git 추적 파일**을 열거하고, 스냅샷의 `entitiesSha256` 및 선언된 원본 `entityPointers`의 ID 일관성을 확인합니다. 결과는 스냅샷 무결성 검사일 뿐 원본 HTML 검증이 아닙니다.
+
+확인된 스냅샷의 출처 버전 표기에는 v1~v5와 v7~v13, v15가 포함됩니다. **v14는 현재 해당 디렉터리의 추적 스냅샷에서 확인되지 않았습니다.** 버전 숫자는 스냅샷이 주장하는 통합 라이브러리 버전이며, 파일이 현재 라이브러리에서 실제 조회 가능하다는 뜻이 아닙니다.
+
+```powershell
+$root = 'D:\SecurityLearning-Auto\runs\verify-pr145-rdf-isolated'
+python -X utf8 -B "$root\scripts\audit_historical_handbook_evidence.py" --root "$root"
+python -X utf8 -B -m unittest discover -s "$root\tests" -p test_historical_handbook_evidence.py -v
+```
+
+v7~v15 중 실제 원시 HTML이 현재 접근 가능한 ChatGPT Library와 이 PR의 Git 추적 파일에서 확인된 것은 없습니다. 따라서 보고서의 `historicalRawVersionsVerified=0`과 버전별 `NOT_VERIFIED`는 **실행 실패가 아니라 증거 부재**를 나타냅니다. 향후 원본 HTML을 확보하면 출처 버전·원시 바이트 SHA 및 객체를 별도의 신뢰 가능한 근거에 연결해 검증해야 합니다. v47 파일 SHA를 과거 버전의 SHA로 전용해서는 안 됩니다. 학습 콘텐츠 공개·권리·Canonical Authority 게이트는 HOLD를 유지합니다.
