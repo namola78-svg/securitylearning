@@ -1,43 +1,120 @@
 #!/usr/bin/env python3
-"""Read-only boundary checks for the eight-package C02 candidate."""
+"""Fail-closed read-only checks for the eight-package C02 editorial candidate.
+
+This is a scoped structural gate, NOT a replacement for source-hash,
+JSON Schema, RDF/SHACL, full repository identity, or remote CI validation.
+"""
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PATH = ROOT / "content/integrations/eight-package-c02-20261029/index.json"
-def fail(message):
-    raise AssertionError(message)
+INDEX_PATH = ROOT / "content/integrations/eight-package-c02-20261029/index.json"
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
 def load(path):
+    path = path.resolve()
+    require(path.is_relative_to(ROOT.resolve()), "path escapes repository")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def ids_of(package):
+    entities = package["entities"]
+    require(isinstance(entities, list), "entities must be a list")
+    ids = [item["id"] for item in entities]
+    require(len(ids) == len(set(ids)), "duplicate entity ID within package")
+    return ids
+
+
 def main():
-    index = load(PATH)
+    index = load(INDEX_PATH)
     previous = load(ROOT / index["priorIndex"])
     original = previous["preservedNavigation"]["packages"]
-    assert index["packages"][:7] == original, "existing seven packages changed"
-    assert len(index["packages"]) == 8
-    assert len({x["packageId"] for x in index["packages"]}) == 8
-    assert len({x["programmeId"] for x in index["packages"]}) == 7
-    assert previous["counts"]["packageEntities"] == 250
-    assert previous["counts"]["packageInternalRelations"] == 816
-    assert previous["counts"]["packageObjectivePaths"] == 26
-    c02 = load(ROOT / index["c02PackagePath"])
-    assert c02["packageId"] == index["packages"][-1]["packageId"]
-    assert c02["programme"]["id"] == "cred:info_process_engineer"
-    assert len(c02["entities"]) == 53 and len(c02["relations"]) == 95
-    assert len(c02["objectives"]) == 4
-    for x in index["packages"]:
-        assert (ROOT / x["path"]).is_file(), "missing package: " + x["path"]
-    ids = [e["id"] for e in c02["entities"]]
-    assert len(ids) == len(set(ids)), "duplicate C02 entity ID"
-    assert all(e.get("canonicalId") is None and not e.get("publishable") for e in c02["entities"])
-    assert index["canonicalWrites"] == index["learnerEvidenceWrites"] == 0
-    assert not index["publishable"] and index["publicationDecision"] == "HOLD"
-    assert not index["semanticEquivalenceApproved"] and not index["officialMappings"]
-    print("PASS_SCOPED eight packages / seven programmes / C02 53 entities, 95 relations")
+    packages = index["packages"]
+    require(packages[:7] == original, "existing seven package entries changed")
+    require(len(packages) == index["independentPackages"] == 8, "package count mismatch")
+    require(len({p["packageId"] for p in packages}) == 8, "duplicate package ID")
+    require(len({p["programmeId"] for p in packages}) == index["programmesWithPackages"] == 7,
+            "programme count mismatch")
+    previous_counts = previous["counts"]
+    preserved = index["preservedCounts"]
+    for key, prior_key in (("entities", "packageEntities"),
+                           ("internalRelations", "packageInternalRelations"),
+                           ("objectivePaths", "packageObjectivePaths")):
+        require(preserved[key] == previous_counts[prior_key],
+                "preserved count mismatch: " + key)
+    require(preserved["packages"] == 7, "preserved package count mismatch")
+    require(index["sourceHeads"]["pr137"] and index["sourceHeads"]["pr143"],
+            "missing pinned upstream HEAD")
+
+    all_ids = set()
+    c02 = None
+    for entry in packages:
+        path = ROOT / entry["path"]
+        require(path.is_file(), "missing package: " + entry["path"])
+        package = load(path)
+        require(package["packageId"] == entry["packageId"],
+                "package ID mismatch: " + entry["path"])
+        require(package["programme"]["id"] == entry["programmeId"],
+                "programme mismatch: " + entry["path"])
+        package_ids = set(ids_of(package))
+        collision = package_ids & all_ids
+        require(not collision, "cross-package duplicate editorial ID: " + sorted(collision)[0])
+        all_ids.update(package_ids)
+        if entry["path"] == index["c02PackagePath"]:
+            c02 = package
+
+    require(c02 is not None and packages[-1]["path"] == index["c02PackagePath"],
+            "C02 must be final package")
+    require(c02["programme"]["id"] == "cred:info_process_engineer",
+            "unexpected C02 programme")
+    c02_ids = set(ids_of(c02))
+    counts = index["c02Counts"]
+    require(len(c02_ids) == counts["entities"] == 53, "C02 entity count mismatch")
+    require(len(c02["relations"]) == counts["internalRelations"] == 95,
+            "C02 relation count mismatch")
+    require(len(c02["objectives"]) == counts["objectives"] == 4,
+            "C02 objective count mismatch")
+    require(set(o["id"] for o in c02["objectives"]) <= c02_ids,
+            "C02 objective absent from entities")
+    signatures = []
+    for relation in c02["relations"]:
+        source, target, predicate = relation["source"], relation["target"], relation["predicate"]
+        require(source in c02_ids and target in c02_ids,
+                "dangling C02 relation: " + source + " -> " + target)
+        require(relation["state"] == "PROPOSED"
+                and relation.get("canonicalRelationId") is None
+                and relation.get("officialMapping") is False,
+                "unapproved C02 relation promotion")
+        signatures.append((source, predicate, target))
+    require(len(signatures) == len(set(signatures)), "duplicate C02 relation")
+    require(all(e.get("canonicalId") is None and e.get("publishable") is False
+                and e.get("publicationDecision") == "HOLD"
+                for e in c02["entities"]), "C02 entity promoted")
+    require(index["rightsStatus"] == "UNKNOWN"
+            and index["canonicalWrites"] == index["learnerEvidenceWrites"] == 0
+            and index["publicationDecision"] == "HOLD"
+            and index["publishable"] is False
+            and index["semanticEquivalenceApproved"] is False
+            and index["officialMappings"] == [],
+            "integration authority/publication boundary violated")
+    require(index["validationStatus"] == "NOT_RUN_NEW_INTEGRATION",
+            "historical validation status must not be promoted by this script")
+    print("PASS_SCOPED: 8 packages, 7 programmes, C02 53 entities / 95 relations; "
+          "local references and non-publication guards")
+    print("NOT_CHECKED: pinned blob identity, source SHA, locator, relation typing, "
+          "JSON Schema, RDF/SHACL, full-repository IDs, CI")
+
+
 if __name__ == "__main__":
     try:
         main()
-    except (AssertionError, KeyError, ValueError, OSError) as exc:
+    except (AssertionError, KeyError, TypeError, ValueError, OSError) as exc:
         print("FAIL:", exc, file=sys.stderr)
         sys.exit(1)
