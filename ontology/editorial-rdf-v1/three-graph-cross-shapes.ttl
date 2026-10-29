@@ -62,8 +62,12 @@ audit:DeclaredReferenceShape a sh:NodeShape ;
 audit:EdgeShape a sh:NodeShape ;
   sh:targetClass audit:Edge ;
   sh:property [ sh:path audit:ownerGraph ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path audit:predicate ; sh:minCount 1 ; sh:maxCount 1 ;
-    sh:not [ sh:hasValue owl:sameAs ] ] ;
+  sh:property [ sh:path audit:predicate ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:sparql [
+    sh:message "SAME_AS_PROHIBITED" ;
+    sh:select """PREFIX audit: <urn:securitylearning:three-graph-audit:v1:>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE { $this audit:predicate owl:sameAs . }""" ] ;
   sh:sparql [
     sh:message "DECLARATION_SEMANTIC_PREDICATE_PROMOTION" ;
     sh:select """PREFIX audit: <urn:securitylearning:three-graph-audit:v1:>
