@@ -2,6 +2,10 @@
 
 상태: **분리된 검토 후보 · 전문가·의미 동일성·공식 매핑·권리·운영 공개 HOLD**.
 
+**SEC-10 개발 정책 적용(2026-10-28):** 위 HOLD는 현재 후보의 승인·권리·공개 상태 기록이며, 외부 전문가 검토나 승인을 비공개 콘텐츠 집필·온톨로지 후보 확장·독립 교차검토·RDF/SHACL 검증·자동 회귀검사의 필수 선행조건으로 요구한다는 뜻이 아니다. 해당 작업은 전문가 승인 대기 없이 비공개 후보 범위에서 진행할 수 있으며, 실제 수행 주체·도구·대상 버전·결과·미결 사항을 구분하여 기록한다.
+
+`expertApproval=HOLD`(미부여), `semanticEquivalenceApproved=false`, `officialMappingApproval=HOLD`, `rightsApproval=HOLD`, `rightsStatus=UNKNOWN`, `canonicalApproval=HOLD`, `publicationDecision=HOLD`, `publishable=false`, `canonicalWrites=0`, `learnerEvidenceWrites=0`는 그대로 유지한다. 공식 출처 검증·권리/라이선스 확인·의미 검증·Canonical Authority 승인·운영 반영/콘텐츠 공개는 독립된 조건이다. 비공개 개발 허용이나 기술 검사 PASS는 실제 사람 승인, `SOURCE_VERIFIED`/`EXPERT_APPROVED`/`PUBLISHABLE` 상태 전이, 권리 허가, canonical 승격/쓰기 또는 운영 공개 승인이 아니다. 기존 승인 증거 요건과 검증기를 완화하지 않는다.
+
 이 확장은 PR #138의 고정 원본을 수정하지 않고 같은 RDF 생성기와 SHACL Core/SPARQL shapes를 재사용한다. PR #138 원 그래프와 확장 그래프를 각각 검증하고 결과 파일도 분리한다. PostgreSQL·canonical DTO·제품 응답·학습자 Evidence에 연결하지 않는다.
 
 ## 범위 대조
