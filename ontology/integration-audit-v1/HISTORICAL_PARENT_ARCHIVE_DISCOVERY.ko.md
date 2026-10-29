@@ -21,6 +21,19 @@
 
 제한: 기본 파일 개수 3,000, 파일당 64 MiB, ZIP 전체 비압축 128 MiB, 멤버당 32 MiB, ZIP 항목 3,000. 제한 초과·경로 탈출·위험한 ZIP·잘못된 입력 계약은 **HOLD**. 검사 경로 밖 파일의 부재를 주장하지 않는다.
 
+## 2026-10-29 SOURCE_FILE_TOO_LARGE 실행 HOLD 후속: 경계 보존형 부분 검색
+
+기존 Windows 사용자 실행에서 PR #164 회귀 17/17 PASS 후 실제 `Downloads` 검색 중 `SOURCE_FILE_TOO_LARGE`가 발생해 **원본 검색은 HOLD**였다. 이것은 원본 콘텐츠 결함이나 SHA 불일치가 아니라 명시적 제한(파일당 **64 MiB**)을 넘는 입력의 존재를 뜻한다. 기존 진단은 해당 파일을 특정하지 못했다.
+
+검사기는 기본적으로 큰 파일을 만나면 `SOURCE_FILE_TOO_LARGE: path=...; size_bytes=...; limit_bytes=...`로 **HOLD**를 유지한다. 사용자가 명시적으로 `--report-oversize`를 지정한 경우에만 파일을 열지 않고 스킵한 목록(`skippedOversizedFiles`: 경로·실제 크기·상한)을 보고서에 기록한다. 하나라도 스킵했으면 결과는 `PASS_SCOPED_ARCHIVE_SEARCH_PARTIAL_EXTERNAL_BYTES_HOLD`이며 **`inputCoverageComplete=false`**, `historicalParentGroupsVerified=0`이다. 미검사 파일이 남았기 때문에 다른 후보에서 SHA가 발견되지 않더라도 전체 폴더 무일치라고 판정할 수 없다.
+
+```powershell
+# 다음 예시는 Python 진입점: 실제 실행은 정확한 PR HEAD의 분리 checkout에서 수행
+& $python scripts/audit_parent_archive_candidates.py --inventory $inventory --root "$env:USERPROFILE\Downloads" --report-oversize --out 'D:\SecurityLearning-Auto\runs\parent-archive-partial-fresh'
+```
+
+건너뛴 특정 파일이 과거 원본 후보라면 그 파일 경로만 대상으로 **별도 크기 제한을 명시적으로 설계**해 조사한다. 조용한 스킵이나 큰 제한의 무단 상향은 하지 않는다. 새 부정 회귀는 17개에서 **21개**로 확장됐고, 이 PR의 새 Git HEAD에서 실제 Windows 재실행은 아직 `NOT_RUN`으로 기록한다.
+
 ## Windows PowerShell 재현
 
 PR #163의 사용자 로컬 결과:
