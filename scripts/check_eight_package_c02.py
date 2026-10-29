@@ -20,7 +20,8 @@ def require(condition, message):
 
 
 def load(path):
-    path = resolve_in_root(path)
+    path = Path(path).resolve()
+    require(path.is_relative_to(ROOT.resolve()), "path escapes repository")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
