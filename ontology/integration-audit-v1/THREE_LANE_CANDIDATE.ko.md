@@ -61,3 +61,12 @@ python -m unittest discover -s tests -p "test_p1p2_semantic_boundary.py" -v
 - `rightsStatus=UNKNOWN`; `publicationDecision=HOLD`; `publishable=false`; `canonicalWrites=0`; `learnerEvidenceWrites=0`.
 - **아직 미실행:** 이 결합 브랜치에 대한 Python 실제 RDF/SHACL, Windows ID/출처 감사, Node 웹 브라우저/HTTP, GitHub Actions 원격 검증. 기존 PR #148/#153/#154 로컬 성공은 개별 기준 커밋의 증거다.
 - 프로덕션 DB 변경, Vercel 배포, 기본 브랜치 병합, 권리/공식 승인 조작, 실제 학습 Evidence 쓰기 없음.
+
+
+## 상위 #149의 후속 해시 정합성 수정 선별 반영
+
+#149의 고정 입력 트리를 구성한 뒤 상위 #149 HEAD `61ca37d4795ab4a4c89a60dc8fcff83fa5e5eeac`에서 `scripts/reconcile_module_source_refs.py`의 `digest()` 호출에 **`allow_nan=False`를 추가하는 정확히 1줄 변경**이 발생했다. 원본 Git blob `b688ccad196f502be0676eba1aa30e1ca2c37f21`을 이 후보에도 내용 동일하게 적용했다.
+
+- 후보 최초 결합 트리 `e075c67ed18a94f00b31f86e6d17261799bfa881`의 **1,372개 blob / 불일치 0** 증거는 *선별 변경 이전의 정확한 snapshot*에 대한 것이다. 지금 Git HEAD는 감사 문서 추가 + 위 단일 파일 변경으로 후속 커밋을 가지며, 초기 Git 트리 SHA를 현재 HEAD의 tree SHA라고 표시해서는 안 된다.
+- 이 추가 변경은 비표준 JSON NaN·Infinity를 canonical JSON digest 입력으로 허용하지 않는 fail-closed 수정이다. 그 밖의 후속 #149 커밋이 자동 동기화된 것은 아니다.
+- 이 변경 자체 및 결합된 전체 Python/SHACL/ID 감사의 실행은 여전히 `NOT_RUN`; 외부 출처·권리·canonical·운영 출판은 `HOLD`.
