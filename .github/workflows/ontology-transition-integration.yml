@@ -1,0 +1,158 @@
+name: Ontology transition integration
+
+on:
+  pull_request:
+    paths:
+      - 'ontology/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'tests_new_records/**'
+      - 'tests_input_split/**'
+      - 'tests_versioned_review/**'
+      - 'tests_transition_evidence/**'
+      - '.github/workflows/ontology-transition-integration.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: All policy suites / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.13']
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out exact PR head
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Load pinned prior Markdown as data only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: c56250b7d45c949d9a0194cbc68cb834a7f13c5f
+          path: .review-inputs/pr3-prior
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md
+      - name: Bind source and prior data to this execution
+        env:
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, platform, subprocess
+          from pathlib import Path
+
+          output = Path('ci-evidence')
+          output.mkdir()
+          subprocess.run(['git', 'diff', '--exit-code'], check=True)
+          subprocess.run(['git', 'diff', '--cached', '--exit-code'], check=True)
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          expected = os.environ['EXPECTED_HEAD_SHA']
+          hashes = {}
+          for entry in subprocess.check_output(['git', 'ls-files', '-z']).split(b'\0'):
+              if not entry:
+                  continue
+              path = entry.decode('utf-8')
+              data = Path(path).read_bytes()
+              hashes[path] = {
+                  'sha256': hashlib.sha256(data).hexdigest(),
+                  'git_blob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest(),
+              }
+          prior = Path('.review-inputs/pr3-prior/ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.md').read_bytes()
+          prior_blob = hashlib.sha1(b'blob ' + str(len(prior)).encode() + b'\0' + prior).hexdigest()
+          report = {
+              'checked_out_sha': actual,
+              'expected_pr_head_sha': expected,
+              'head_matches': actual == expected,
+              'checked_out_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+              'event_sha': os.environ['GITHUB_SHA'],
+              'event_ref': os.environ['GITHUB_REF'],
+              'event_name': os.environ['GITHUB_EVENT_NAME'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'pr_number': os.environ['PR_NUMBER'],
+              'python': platform.python_version(),
+              'scope': 'LOCAL_POLICY_ONLY_NO_APPROVAL_PROMOTION',
+              'actor_authentication': 'UNVERIFIED',
+              'expert_approval': 'NOT_GRANTED',
+              'publication': 'HOLD',
+              'prior_data': {'commit': 'c56250b7d45c949d9a0194cbc68cb834a7f13c5f',
+                             'git_blob': prior_blob, 'sha256': hashlib.sha256(prior).hexdigest(),
+                             'role': 'MARKDOWN_DATA_ONLY_NO_EXECUTION'},
+              'files': hashes,
+          }
+          (output / 'source-manifest.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+          assert report['head_matches'], 'Checkout differs from requested PR head'
+          assert prior_blob == 'a957097bdd5a34662a5dfd828ac77f2bcf29a5ab', 'Prior Markdown differs'
+          PY
+      - name: Run all policy suites with unchanged historical counts
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests_transition_evidence -v 2>&1 | tee ci-evidence/transition.log
+          python -m unittest discover -s tests_versioned_review -v 2>&1 | tee ci-evidence/handoff.log
+          python scripts/qnet_versioned_review.py 2>&1 | tee ci-evidence/pending-handoff.log
+          python -m unittest discover -s tests_input_split -v 2>&1 | tee ci-evidence/input-split.log
+          python scripts/run_qnet_input_split.py --prior-root .review-inputs/pr3-prior --report-dir ci-evidence/split 2>&1 | tee ci-evidence/split-runner.log
+      - name: Check aggregate results and unchanged source bytes
+        run: |
+          python - <<'PY'
+          import hashlib, json, re, subprocess
+          from pathlib import Path
+
+          output = Path('ci-evidence')
+          counts = {'transition.log': 36, 'handoff.log': 58, 'input-split.log': 16}
+          for name, expected in counts.items():
+              log = (output / name).read_text()
+              assert re.findall(r'Ran (\d+) tests in ', log) == [str(expected)], name
+              assert log.rstrip().endswith('OK'), name
+          split = json.loads((output / 'split/input-split-result.json').read_text())
+          assert split['status'] == 'PASS' and split['originalInputsUnchanged'] is True
+          assert split['historicalAndCurrentInputsSeparated'] is True
+          assert len(split['steps']) == 12 and all(step['exitCode'] == 0 for step in split['steps'])
+          for name, expected in [('historical-regressions', 291), ('new-record-regressions', 48)]:
+              step = next(step for step in split['steps'] if step['name'] == name)
+              assert step['observedTests'] == step['expectedTests'] == expected, name
+          handoff = json.loads((output / 'pending-handoff.log').read_text())
+          assert handoff['status'] == 'PASS' and handoff['completedHumanReviews'] == 0
+          assert handoff['reviewerIdentityVerified'] is False
+          assert handoff['humanApprovalsCreatedByValidator'] == 0
+          assert split['humanApprovalsCreated'] == split['canonicalApprovalsCreated'] == 0
+          assert split['officialMappingsCreated'] == split['reusePermissionsGranted'] == 0
+          assert split['publicationDecision'] == 'HOLD'
+          manifest = json.loads((output / 'source-manifest.json').read_text())
+          for path, hashes in manifest['files'].items():
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == hashes['sha256'], path
+          subprocess.run(['git', 'diff', '--exit-code'], check=True)
+          subprocess.run(['git', 'diff', '--cached', '--exit-code'], check=True)
+          summary = {
+              'status': 'PASS', 'test_methods': {'transition': 36, 'handoff': 58, 'input_split': 16,
+                                                'historical': 291, 'new_records': 48},
+              'total_test_methods': 449, 'historical_clis': 7, 'current_gates': 3,
+              'all_source_bytes_unchanged': True, 'original_inputs_unchanged': True,
+              'human_approvals_created': 0, 'actual_actor_authentication': 'UNVERIFIED',
+              'rights': 'UNKNOWN / NOT_ESTABLISHED', 'publication': 'HOLD',
+          }
+          (output / 'aggregate-result.json').write_text(json.dumps(summary, indent=2) + '\n')
+          print(json.dumps(summary, indent=2))
+          PY
+      - name: Preserve actual results and source identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ontology-transition-integration-${{ matrix.python }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-evidence/
+          if-no-files-found: error
+          retention-days: 30
