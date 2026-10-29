@@ -1,0 +1,32 @@
+{
+  "sourceHeads": {
+    "pr137": "7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
+    "pr143": "abb455f4e9b95110908097c18de51c941eb8d1df"
+  },
+  "sourceBlobShas": {
+    "c02Package": "ca01e838b809ff83aa7374fde0630e2a0e5e4ef2",
+    "priorIndex": "ce2e21eb69739c48d264bd73c58c62c0f9bf335d"
+  },
+  "previousPackages": 7,
+  "previousObjectivePaths": 26,
+  "c02Entities": 53,
+  "c02Relations": 95,
+  "c02Objectives": 4,
+  "c02Concepts": 2,
+  "c02PathCount": 4,
+  "scope": "SOURCE_PACKAGE_AND_EXISTING_INDEX_ONLY",
+  "checks": {
+    "c02IdsAndRelationUniqueness": true,
+    "relationsEndpointsAndDirection": true,
+    "existingPathOverlap": true,
+    "preservedIndexUntouched": true
+  },
+  "notRun": [
+    "whole-repository ID scan",
+    "combined RDF projection/SHACL",
+    "combined source file SHA-256 audit",
+    "local Python regression",
+    "remote GitHub Actions"
+  ],
+  "errors": []
+}
