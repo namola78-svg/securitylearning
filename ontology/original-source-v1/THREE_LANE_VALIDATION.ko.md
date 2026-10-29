@@ -21,7 +21,7 @@
 & {
   $ErrorActionPreference = "Stop"
   $repo = Join-Path $env:USERPROFILE "SL-PR148-Verify-20261029-150332"
-  $sha = "REPLACE_WITH_DRAFT_PR_HEAD"
+  $sha = $null # git fetch 직후 FETCH_HEAD로 정확한 커밋 고정
   $branch = "review/three-lane-original-source-provenance-20261029"
   $wt = Join-Path $env:TEMP ("SL-OriginalSourceGate-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
   $py = Join-Path $env:LOCALAPPDATA "Programs\Python\Python312\python.exe"
@@ -30,6 +30,9 @@
   if (!(Test-Path $py)) { throw "Python 3.12 not found" }
   git -C $repo fetch origin "refs/heads/$branch"
   if ($LASTEXITCODE -ne 0) { throw "Fetch failed" }
+  $sha = (git -C $repo rev-parse FETCH_HEAD).Trim()
+  if ($LASTEXITCODE -ne 0 -or $sha -notmatch "^[0-9a-f]{40}$") { throw "Bad fetch HEAD" }
+  Write-Host "Immutable source HEAD: $sha"
   git -C $repo worktree add --detach $wt $sha
   if ($LASTEXITCODE -ne 0) { throw "Worktree failed" }
   if ((git -C $wt rev-parse HEAD).Trim() -ne $sha) { throw "Unexpected HEAD" }
@@ -54,7 +57,7 @@
 }
 ```
 
-**필수:** `REPLACE_WITH_DRAFT_PR_HEAD`는 PR 생성 후 변경 불가능한 정확한 HEAD SHA로 바꿔 실행한다. `sourceFolder`는 본인이 확보한 정확한 원본 HTML 4개를 보관하는 실제 별도 경로로 바꾼다. 소스 HTML·잠금 자료를 저장소로 복사하지 않는다.
+**필수:** 저장소 브랜치를 fetch한 뒤 `FETCH_HEAD`의 40자 SHA로 worktree를 고정하고 다시 HEAD 동일성을 확인한다. `sourceFolder`는 본인이 확보한 정확한 원본 HTML 4개를 보관하는 실제 별도 경로로 바꾼다. 소스 HTML·잠금 자료를 저장소로 복사하지 않는다.
 
 ## 검증 결과 판정
 
