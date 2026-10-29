@@ -4,6 +4,7 @@
 This is a scoped structural gate, NOT a replacement for source-hash,
 JSON Schema, RDF/SHACL, full repository identity, or remote CI validation.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -23,6 +24,12 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def git_blob_sha(path):
+    """Compute Git's SHA-1 blob identifier from the exact on-disk bytes."""
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\\0" + data).hexdigest()
+
+
 def ids_of(package):
     entities = package["entities"]
     require(isinstance(entities, list), "entities must be a list")
@@ -39,6 +46,23 @@ def main():
     index = load(INDEX_PATH)
     previous = load(ROOT / index["priorIndex"])
     original = previous["preservedNavigation"]["packages"]
+    overlay = load(ROOT / "content/integrations/c02-navigation-overlay-20261029/index.json")
+    require(overlay["sourceHeads"] == index["sourceHeads"], "overlay source HEAD drift")
+    require(overlay["baseIndexPath"] == index["priorIndex"], "overlay base index drift")
+    require(overlay["c02PackagePath"] == index["c02PackagePath"], "overlay C02 path drift")
+    require(git_blob_sha(ROOT / index["priorIndex"]) == overlay["sourceBlobShas"]["priorIndex"],
+            "prior navigation Git blob pin mismatch")
+    require(git_blob_sha(ROOT / index["c02PackagePath"]) == overlay["sourceBlobShas"]["c02Package"],
+            "C02 package Git blob pin mismatch")
+    require(len(overlay["c02ObjectivePaths"]) == index["c02Counts"]["objectives"],
+            "overlay objective path count mismatch")
+    require(overlay["publicationDecision"] == "HOLD"
+            and overlay["rightsStatus"] == "UNKNOWN"
+            and overlay["canonicalWrites"] == overlay["learnerEvidenceWrites"] == 0
+            and overlay["publishable"] is False
+            and overlay["officialMappings"] == []
+            and overlay["semanticEquivalenceApproved"] is False,
+            "overlay authority boundary violated")
     packages = index["packages"]
     require(packages[:7] == original, "existing seven package entries changed")
     require(len(packages) == index["independentPackages"] == 8, "package count mismatch")
@@ -134,7 +158,8 @@ def main():
           f"{total_entities} entities / {total_relations} relations; "
           f"C02 {len(c02_ids)}/{len(c02['relations'])}; "
           "local references and non-publication guards")
-    print("NOT_CHECKED: pinned blob identity, source SHA, locator, relation typing, "
+    print("CHECKED: C02 and prior-index Git blob pins; overlay HOLD boundary")
+    print("NOT_CHECKED: source asset SHA, locator, relation typing, "
           "JSON Schema, RDF/SHACL, full-repository IDs, CI")
 
 
