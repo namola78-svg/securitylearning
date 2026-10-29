@@ -29,6 +29,12 @@
 | C10 | v12 | 28 | 65 | 37 |
 | **합계** | | **382** | **562** | **180** |
 
+## 초기 스냅샷 revision 필드 호환성 (2026-10-29)
+
+PR #145 고정 원본 24개를 실제 대조한 결과, C08(v1), C09-A(v2), C09-B(v2), C16(v1)의 **기존** `source` 메타데이터에는 `contentRevision`이 없고, 나머지 8개 단원의 기존 스냅샷과 모든 후속 버전에는 존재한다. 이 네 가지 정확한 초기 입력만 누락을 허용하며 결과에서는 `contentRevisions[0]=null`과 `originalContentRevisionPresent=false`로 기록한다. 후속 스냅샷의 revision 누락, 다른 이전 스냅샷의 누락, 네 초기 입력에 대한 임의 필드 삽입은 fail-closed 차단한다. 필드가 없음을 계보 자체의 실패나 허위 값을 삽입할 근거로 취급하지 않는다.
+
+신규 Git 관리 회귀 테스트는 15개에서 **19개**로 확장됐다. GitHub에 등록된 코드는 실제 Windows 원본 데이터 검증 전까지 `NOT_RUN`이며, 이전 15/15 성공 이력만으로 19/19 PASS를 주장하지 않는다.
+
 ## 재현 절차 — Windows PowerShell / Python 3.12
 
 PR #145 정확한 HEAD의 별도 LF checkout에서 실행하고, 새 검사기는 이 감사 PR의 checkout에서 실행한다.
