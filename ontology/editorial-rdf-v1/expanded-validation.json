@@ -1,0 +1,1841 @@
+{
+  "status": "PASS_SCOPED",
+  "sourceHead": "7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
+  "validatorBaseHead": "1e2c8106fdc2864c5bc4f09778705cefd9fc20fa",
+  "basePR138Status": "PASS_SCOPED_SEPARATE",
+  "engine": {
+    "rdflib": "7.1.4",
+    "pyshacl": "0.30.1"
+  },
+  "counts": {
+    "primaryEntities": 363,
+    "referenceOnlyEntities": 2,
+    "describedEntities": 365,
+    "internalRelations": 1172,
+    "contextReferences": 4,
+    "assertions": 1176,
+    "triples": 17761
+  },
+  "supplementCounts": {
+    "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/learning-supplement.json": {
+      "counts": {
+        "entities": 37,
+        "relations": 111,
+        "objectivePaths": 4
+      },
+      "entityIds": [
+        "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+        "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+        "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+        "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+        "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+        "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+        "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+        "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+        "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+        "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+        "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+        "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+        "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+        "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+        "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+        "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+        "editorial:explanation:2a76d833-8005-5201-9cf4-4dc68f6716a4",
+        "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+        "editorial:explanation:68664d98-a8f3-5a82-bc7b-5289cbe20534",
+        "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+        "editorial:explanation:58b557a4-53bd-52fd-9654-08e6dd28e235",
+        "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+        "editorial:explanation:baf7047a-a5a0-571e-b0d2-421d7aa83b07",
+        "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+        "editorial:explanation:21f05c2a-859a-5e4c-a353-cc1873a4e1a8",
+        "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+        "editorial:explanation:0c5f72f1-150b-55f3-9459-0fd841c30003",
+        "editorial:flashcard:8e5ff31d-eca0-5b59-b2d4-7260eb11a846",
+        "editorial:flashcard:90c12a1f-0b24-52b0-84fe-3eda2ed25876",
+        "editorial:flashcard:4bd720ee-485f-5486-8766-892c839cc7e0",
+        "editorial:flashcard:f3367a91-2e88-5039-834c-7c6613f73ecd",
+        "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+        "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+        "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+        "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+        "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+        "editorial:reference:08922215-8555-5a28-b56b-07a900e56a78"
+      ],
+      "relations": [
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+          "sourcePointer": "/relations/0"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+          "sourcePointer": "/relations/1"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+          "sourcePointer": "/relations/2"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+          "sourcePointer": "/relations/3"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+          "sourcePointer": "/relations/4"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+          "sourcePointer": "/relations/5"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+          "sourcePointer": "/relations/6"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+          "sourcePointer": "/relations/7"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+          "sourcePointer": "/relations/8"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+          "sourcePointer": "/relations/9"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+          "sourcePointer": "/relations/10"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+          "sourcePointer": "/relations/11"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+          "sourcePointer": "/relations/12"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+          "sourcePointer": "/relations/13"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+          "sourcePointer": "/relations/14"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:explanation:2a76d833-8005-5201-9cf4-4dc68f6716a4",
+          "sourcePointer": "/relations/15"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+          "sourcePointer": "/relations/16"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:explanation:68664d98-a8f3-5a82-bc7b-5289cbe20534",
+          "sourcePointer": "/relations/17"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+          "sourcePointer": "/relations/18"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:explanation:58b557a4-53bd-52fd-9654-08e6dd28e235",
+          "sourcePointer": "/relations/19"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+          "sourcePointer": "/relations/20"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:explanation:baf7047a-a5a0-571e-b0d2-421d7aa83b07",
+          "sourcePointer": "/relations/21"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+          "sourcePointer": "/relations/22"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:explanation:21f05c2a-859a-5e4c-a353-cc1873a4e1a8",
+          "sourcePointer": "/relations/23"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "sourcePointer": "/relations/24"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:explanation:0c5f72f1-150b-55f3-9459-0fd841c30003",
+          "sourcePointer": "/relations/25"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:flashcard:8e5ff31d-eca0-5b59-b2d4-7260eb11a846",
+          "sourcePointer": "/relations/26"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:flashcard:90c12a1f-0b24-52b0-84fe-3eda2ed25876",
+          "sourcePointer": "/relations/27"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:flashcard:4bd720ee-485f-5486-8766-892c839cc7e0",
+          "sourcePointer": "/relations/28"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:flashcard:f3367a91-2e88-5039-834c-7c6613f73ecd",
+          "sourcePointer": "/relations/29"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "sourcePointer": "/relations/30"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+          "sourcePointer": "/relations/31"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+          "sourcePointer": "/relations/32"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+          "sourcePointer": "/relations/33"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+          "sourcePointer": "/relations/34"
+        },
+        {
+          "source": "editorial:lesson:189b0278-2f4b-58bc-b7a4-c76cabf965f2",
+          "predicate": "contains",
+          "target": "editorial:reference:08922215-8555-5a28-b56b-07a900e56a78",
+          "sourcePointer": "/relations/35"
+        },
+        {
+          "source": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+          "sourcePointer": "/relations/36"
+        },
+        {
+          "source": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+          "sourcePointer": "/relations/37"
+        },
+        {
+          "source": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+          "sourcePointer": "/relations/38"
+        },
+        {
+          "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+          "sourcePointer": "/relations/39"
+        },
+        {
+          "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+          "sourcePointer": "/relations/40"
+        },
+        {
+          "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+          "sourcePointer": "/relations/41"
+        },
+        {
+          "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+          "sourcePointer": "/relations/42"
+        },
+        {
+          "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+          "sourcePointer": "/relations/43"
+        },
+        {
+          "source": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+          "sourcePointer": "/relations/44"
+        },
+        {
+          "source": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+          "sourcePointer": "/relations/45"
+        },
+        {
+          "source": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+          "sourcePointer": "/relations/46"
+        },
+        {
+          "source": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+          "sourcePointer": "/relations/47"
+        },
+        {
+          "source": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+          "sourcePointer": "/relations/48"
+        },
+        {
+          "source": "editorial:block:425bc51a-0dbd-57a2-975b-f8c9ab6ee23b",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+          "sourcePointer": "/relations/49"
+        },
+        {
+          "source": "editorial:flashcard:8e5ff31d-eca0-5b59-b2d4-7260eb11a846",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+          "sourcePointer": "/relations/50"
+        },
+        {
+          "source": "editorial:flashcard:8e5ff31d-eca0-5b59-b2d4-7260eb11a846",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+          "sourcePointer": "/relations/51"
+        },
+        {
+          "source": "editorial:flashcard:90c12a1f-0b24-52b0-84fe-3eda2ed25876",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+          "sourcePointer": "/relations/52"
+        },
+        {
+          "source": "editorial:flashcard:90c12a1f-0b24-52b0-84fe-3eda2ed25876",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+          "sourcePointer": "/relations/53"
+        },
+        {
+          "source": "editorial:flashcard:4bd720ee-485f-5486-8766-892c839cc7e0",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+          "sourcePointer": "/relations/54"
+        },
+        {
+          "source": "editorial:flashcard:4bd720ee-485f-5486-8766-892c839cc7e0",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+          "sourcePointer": "/relations/55"
+        },
+        {
+          "source": "editorial:flashcard:f3367a91-2e88-5039-834c-7c6613f73ecd",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+          "sourcePointer": "/relations/56"
+        },
+        {
+          "source": "editorial:flashcard:f3367a91-2e88-5039-834c-7c6613f73ecd",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+          "sourcePointer": "/relations/57"
+        },
+        {
+          "source": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+          "sourcePointer": "/relations/58"
+        },
+        {
+          "source": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+          "sourcePointer": "/relations/59"
+        },
+        {
+          "source": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+          "sourcePointer": "/relations/60"
+        },
+        {
+          "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+          "sourcePointer": "/relations/61"
+        },
+        {
+          "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+          "sourcePointer": "/relations/62"
+        },
+        {
+          "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+          "sourcePointer": "/relations/63"
+        },
+        {
+          "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+          "sourcePointer": "/relations/64"
+        },
+        {
+          "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+          "sourcePointer": "/relations/65"
+        },
+        {
+          "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+          "sourcePointer": "/relations/66"
+        },
+        {
+          "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+          "sourcePointer": "/relations/67"
+        },
+        {
+          "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+          "sourcePointer": "/relations/68"
+        },
+        {
+          "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+          "sourcePointer": "/relations/69"
+        },
+        {
+          "source": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+          "sourcePointer": "/relations/70"
+        },
+        {
+          "source": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+          "sourcePointer": "/relations/71"
+        },
+        {
+          "source": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+          "sourcePointer": "/relations/72"
+        },
+        {
+          "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+          "sourcePointer": "/relations/73"
+        },
+        {
+          "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+          "sourcePointer": "/relations/74"
+        },
+        {
+          "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+          "sourcePointer": "/relations/75"
+        },
+        {
+          "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+          "sourcePointer": "/relations/76"
+        },
+        {
+          "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+          "sourcePointer": "/relations/77"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+          "sourcePointer": "/relations/78"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+          "sourcePointer": "/relations/79"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+          "sourcePointer": "/relations/80"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+          "sourcePointer": "/relations/81"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+          "sourcePointer": "/relations/82"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+          "sourcePointer": "/relations/83"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+          "sourcePointer": "/relations/84"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+          "sourcePointer": "/relations/85"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+          "sourcePointer": "/relations/86"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+          "sourcePointer": "/relations/87"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dabdf2aa-c838-5715-92fe-dccc976036dc",
+          "sourcePointer": "/relations/88"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:2681370d-edb5-57d5-b1a8-0dc417326835",
+          "sourcePointer": "/relations/89"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:319d81f4-6464-552c-b6a5-d7fc9877d401",
+          "sourcePointer": "/relations/90"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:677ee247-4a95-53a7-92d5-e094033a51e0",
+          "sourcePointer": "/relations/91"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37193c27-f360-5125-9dc2-9e9dfeb16e0a",
+          "sourcePointer": "/relations/92"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:76f9d551-d91e-5a24-ad62-9129717f6fce",
+          "sourcePointer": "/relations/93"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:99b25e97-90da-5298-9735-fc50e11976dd",
+          "sourcePointer": "/relations/94"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:5c95033a-7c2d-5ae8-82e9-0e7ee57d720d",
+          "sourcePointer": "/relations/95"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:300225ad-6ab1-537e-8e32-37747ed24236",
+          "sourcePointer": "/relations/96"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:9b65bff4-2223-5543-b2d0-c3d7a153ca82",
+          "sourcePointer": "/relations/97"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:4484257f-20b5-5088-bbae-56787fc261ee",
+          "sourcePointer": "/relations/98"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:f80db8af-3cc4-55ee-83d0-f031d21930f8",
+          "sourcePointer": "/relations/99"
+        },
+        {
+          "source": "editorial:practice:d4b3e124-232a-5051-b7d8-88c78edb30b0",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:d238e101-f17d-5c9c-8eec-c86068ee0c96",
+          "sourcePointer": "/relations/100"
+        },
+        {
+          "source": "editorial:question:050e3496-f26b-5857-84ab-858901c481bb",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:2a76d833-8005-5201-9cf4-4dc68f6716a4",
+          "sourcePointer": "/relations/101"
+        },
+        {
+          "source": "editorial:question:1a45dfd3-55d8-55ee-8c8b-1362a7ef131c",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:68664d98-a8f3-5a82-bc7b-5289cbe20534",
+          "sourcePointer": "/relations/102"
+        },
+        {
+          "source": "editorial:question:77030bc5-e159-5f79-b867-5b1a5f1bcc58",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:58b557a4-53bd-52fd-9654-08e6dd28e235",
+          "sourcePointer": "/relations/103"
+        },
+        {
+          "source": "editorial:question:02568ac4-ff50-588f-aa40-0d423e0b2992",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:baf7047a-a5a0-571e-b0d2-421d7aa83b07",
+          "sourcePointer": "/relations/104"
+        },
+        {
+          "source": "editorial:question:ff4f0cd4-da10-5352-b1ca-2eb577783776",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:21f05c2a-859a-5e4c-a353-cc1873a4e1a8",
+          "sourcePointer": "/relations/105"
+        },
+        {
+          "source": "editorial:question:3e00d25e-11f5-5dd4-8f5d-f191436624f5",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:0c5f72f1-150b-55f3-9459-0fd841c30003",
+          "sourcePointer": "/relations/106"
+        },
+        {
+          "source": "editorial:block:eaa17af1-bee0-568b-ba55-e2cbfba72664",
+          "predicate": "citesPrimarySource",
+          "target": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+          "sourcePointer": "/relations/107"
+        },
+        {
+          "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+          "predicate": "citesPrimarySource",
+          "target": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+          "sourcePointer": "/relations/108"
+        },
+        {
+          "source": "editorial:block:3b4895a9-812a-5be0-a7ab-57b2ce159699",
+          "predicate": "citesPrimarySource",
+          "target": "editorial:reference:dd687638-3e7f-52ec-b820-425f99f91c05",
+          "sourcePointer": "/relations/109"
+        },
+        {
+          "source": "editorial:block:c7125164-8583-5a61-aad3-196c3b69f708",
+          "predicate": "citesPrimarySource",
+          "target": "editorial:reference:08922215-8555-5a28-b56b-07a900e56a78",
+          "sourcePointer": "/relations/110"
+        }
+      ]
+    },
+    "content/drafts/info-process-industrial-engineer/process-basics/learning-supplement.json": {
+      "counts": {
+        "entities": 38,
+        "relations": 120,
+        "objectivePaths": 4
+      },
+      "entityIds": [
+        "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+        "editorial:objective:d7f02d3e-fde9-567e-91d8-bbbfa9875d28",
+        "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27",
+        "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+        "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36",
+        "editorial:block:5c7a0a04-b4cc-5911-8be6-08a2963947f7",
+        "editorial:block:decc9540-cacf-571e-abfb-7e8fb88969e0",
+        "editorial:block:20941bdd-86b1-5a4b-a21e-67c010fa2ada",
+        "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+        "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+        "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+        "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+        "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+        "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16",
+        "editorial:question:2ba68691-7be8-559e-a2b1-926455a6413d",
+        "editorial:explanation:ec27b5a0-1254-5989-82c4-00e1a6d49053",
+        "editorial:question:f9222348-d051-5580-af1a-10614b6c74c7",
+        "editorial:explanation:cbe66493-6bfb-557e-95e8-4957ef21779b",
+        "editorial:question:7d7a0ce0-0c3d-55b5-b918-868ce8d25a36",
+        "editorial:explanation:7a7b6763-c1d5-5e3e-81e1-c44281a05385",
+        "editorial:question:ea201c02-e962-5e09-8ca9-bb56d03b9a9b",
+        "editorial:explanation:435eb87a-b91b-567b-b5ac-cdd1b67377db",
+        "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+        "editorial:explanation:aa166817-684c-54c9-9254-787c1e87e64e",
+        "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+        "editorial:explanation:028756b0-6bcf-528d-982b-6cf31b973378",
+        "editorial:flashcard:27f10b40-f55e-58fb-9e0b-7e734dc76d73",
+        "editorial:flashcard:81d081b3-3a35-5fc5-8bb3-6d2605e6322f",
+        "editorial:flashcard:a33eab27-be35-55d0-b51e-83ea55fc0e1b",
+        "editorial:flashcard:cdd1d866-cc60-5954-b731-411441ae5bb3",
+        "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+        "editorial:concept:17815796-f1a2-5972-a0e6-1046af90e227",
+        "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+        "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+        "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf",
+        "editorial:reference:cb1e8cd8-3ff4-5d28-a279-18a00f871579",
+        "editorial:reference:8fb126c5-c49b-5d7e-aef8-73c0ba088a52",
+        "editorial:reference:1c827507-b62f-562e-8486-e94ae7ac7f55"
+      ],
+      "relations": [
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:objective:d7f02d3e-fde9-567e-91d8-bbbfa9875d28",
+          "sourcePointer": "/relations/0"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27",
+          "sourcePointer": "/relations/1"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+          "sourcePointer": "/relations/2"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36",
+          "sourcePointer": "/relations/3"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:block:5c7a0a04-b4cc-5911-8be6-08a2963947f7",
+          "sourcePointer": "/relations/4"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:block:decc9540-cacf-571e-abfb-7e8fb88969e0",
+          "sourcePointer": "/relations/5"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:block:20941bdd-86b1-5a4b-a21e-67c010fa2ada",
+          "sourcePointer": "/relations/6"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+          "sourcePointer": "/relations/7"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+          "sourcePointer": "/relations/8"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+          "sourcePointer": "/relations/9"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+          "sourcePointer": "/relations/10"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+          "sourcePointer": "/relations/11"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16",
+          "sourcePointer": "/relations/12"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:question:2ba68691-7be8-559e-a2b1-926455a6413d",
+          "sourcePointer": "/relations/13"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:explanation:ec27b5a0-1254-5989-82c4-00e1a6d49053",
+          "sourcePointer": "/relations/14"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:question:f9222348-d051-5580-af1a-10614b6c74c7",
+          "sourcePointer": "/relations/15"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:explanation:cbe66493-6bfb-557e-95e8-4957ef21779b",
+          "sourcePointer": "/relations/16"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:question:7d7a0ce0-0c3d-55b5-b918-868ce8d25a36",
+          "sourcePointer": "/relations/17"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:explanation:7a7b6763-c1d5-5e3e-81e1-c44281a05385",
+          "sourcePointer": "/relations/18"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:question:ea201c02-e962-5e09-8ca9-bb56d03b9a9b",
+          "sourcePointer": "/relations/19"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:explanation:435eb87a-b91b-567b-b5ac-cdd1b67377db",
+          "sourcePointer": "/relations/20"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+          "sourcePointer": "/relations/21"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:explanation:aa166817-684c-54c9-9254-787c1e87e64e",
+          "sourcePointer": "/relations/22"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "sourcePointer": "/relations/23"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:explanation:028756b0-6bcf-528d-982b-6cf31b973378",
+          "sourcePointer": "/relations/24"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:flashcard:27f10b40-f55e-58fb-9e0b-7e734dc76d73",
+          "sourcePointer": "/relations/25"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:flashcard:81d081b3-3a35-5fc5-8bb3-6d2605e6322f",
+          "sourcePointer": "/relations/26"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:flashcard:a33eab27-be35-55d0-b51e-83ea55fc0e1b",
+          "sourcePointer": "/relations/27"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:flashcard:cdd1d866-cc60-5954-b731-411441ae5bb3",
+          "sourcePointer": "/relations/28"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "sourcePointer": "/relations/29"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:concept:17815796-f1a2-5972-a0e6-1046af90e227",
+          "sourcePointer": "/relations/30"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+          "sourcePointer": "/relations/31"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+          "sourcePointer": "/relations/32"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf",
+          "sourcePointer": "/relations/33"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:reference:cb1e8cd8-3ff4-5d28-a279-18a00f871579",
+          "sourcePointer": "/relations/34"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:reference:8fb126c5-c49b-5d7e-aef8-73c0ba088a52",
+          "sourcePointer": "/relations/35"
+        },
+        {
+          "source": "editorial:lesson:362983af-d411-5bae-8f2a-845055b7021f",
+          "predicate": "contains",
+          "target": "editorial:reference:1c827507-b62f-562e-8486-e94ae7ac7f55",
+          "sourcePointer": "/relations/36"
+        },
+        {
+          "source": "editorial:block:5c7a0a04-b4cc-5911-8be6-08a2963947f7",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:d7f02d3e-fde9-567e-91d8-bbbfa9875d28",
+          "sourcePointer": "/relations/37"
+        },
+        {
+          "source": "editorial:block:5c7a0a04-b4cc-5911-8be6-08a2963947f7",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:17815796-f1a2-5972-a0e6-1046af90e227",
+          "sourcePointer": "/relations/38"
+        },
+        {
+          "source": "editorial:block:5c7a0a04-b4cc-5911-8be6-08a2963947f7",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+          "sourcePointer": "/relations/39"
+        },
+        {
+          "source": "editorial:block:5c7a0a04-b4cc-5911-8be6-08a2963947f7",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+          "sourcePointer": "/relations/40"
+        },
+        {
+          "source": "editorial:block:5c7a0a04-b4cc-5911-8be6-08a2963947f7",
+          "predicate": "citesPrimarySource",
+          "target": "editorial:reference:cb1e8cd8-3ff4-5d28-a279-18a00f871579",
+          "sourcePointer": "/relations/41"
+        },
+        {
+          "source": "editorial:block:decc9540-cacf-571e-abfb-7e8fb88969e0",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27",
+          "sourcePointer": "/relations/42"
+        },
+        {
+          "source": "editorial:block:decc9540-cacf-571e-abfb-7e8fb88969e0",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+          "sourcePointer": "/relations/43"
+        },
+        {
+          "source": "editorial:block:decc9540-cacf-571e-abfb-7e8fb88969e0",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+          "sourcePointer": "/relations/44"
+        },
+        {
+          "source": "editorial:block:decc9540-cacf-571e-abfb-7e8fb88969e0",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+          "sourcePointer": "/relations/45"
+        },
+        {
+          "source": "editorial:block:decc9540-cacf-571e-abfb-7e8fb88969e0",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16",
+          "sourcePointer": "/relations/46"
+        },
+        {
+          "source": "editorial:block:decc9540-cacf-571e-abfb-7e8fb88969e0",
+          "predicate": "citesPrimarySource",
+          "target": "editorial:reference:cb1e8cd8-3ff4-5d28-a279-18a00f871579",
+          "sourcePointer": "/relations/47"
+        },
+        {
+          "source": "editorial:block:20941bdd-86b1-5a4b-a21e-67c010fa2ada",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+          "sourcePointer": "/relations/48"
+        },
+        {
+          "source": "editorial:block:20941bdd-86b1-5a4b-a21e-67c010fa2ada",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+          "sourcePointer": "/relations/49"
+        },
+        {
+          "source": "editorial:block:20941bdd-86b1-5a4b-a21e-67c010fa2ada",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf",
+          "sourcePointer": "/relations/50"
+        },
+        {
+          "source": "editorial:block:20941bdd-86b1-5a4b-a21e-67c010fa2ada",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+          "sourcePointer": "/relations/51"
+        },
+        {
+          "source": "editorial:block:20941bdd-86b1-5a4b-a21e-67c010fa2ada",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+          "sourcePointer": "/relations/52"
+        },
+        {
+          "source": "editorial:block:20941bdd-86b1-5a4b-a21e-67c010fa2ada",
+          "predicate": "citesPrimarySource",
+          "target": "editorial:reference:8fb126c5-c49b-5d7e-aef8-73c0ba088a52",
+          "sourcePointer": "/relations/53"
+        },
+        {
+          "source": "editorial:block:20941bdd-86b1-5a4b-a21e-67c010fa2ada",
+          "predicate": "citesPrimarySource",
+          "target": "editorial:reference:1c827507-b62f-562e-8486-e94ae7ac7f55",
+          "sourcePointer": "/relations/54"
+        },
+        {
+          "source": "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36",
+          "sourcePointer": "/relations/55"
+        },
+        {
+          "source": "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf",
+          "sourcePointer": "/relations/56"
+        },
+        {
+          "source": "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+          "sourcePointer": "/relations/57"
+        },
+        {
+          "source": "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+          "sourcePointer": "/relations/58"
+        },
+        {
+          "source": "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+          "sourcePointer": "/relations/59"
+        },
+        {
+          "source": "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+          "sourcePointer": "/relations/60"
+        },
+        {
+          "source": "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16",
+          "sourcePointer": "/relations/61"
+        },
+        {
+          "source": "editorial:block:6a0971c2-c5ab-5ce5-b8a3-b1c281bd7a23",
+          "predicate": "citesPrimarySource",
+          "target": "editorial:reference:8fb126c5-c49b-5d7e-aef8-73c0ba088a52",
+          "sourcePointer": "/relations/62"
+        },
+        {
+          "source": "editorial:question:2ba68691-7be8-559e-a2b1-926455a6413d",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:d7f02d3e-fde9-567e-91d8-bbbfa9875d28",
+          "sourcePointer": "/relations/63"
+        },
+        {
+          "source": "editorial:question:2ba68691-7be8-559e-a2b1-926455a6413d",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:17815796-f1a2-5972-a0e6-1046af90e227",
+          "sourcePointer": "/relations/64"
+        },
+        {
+          "source": "editorial:question:2ba68691-7be8-559e-a2b1-926455a6413d",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+          "sourcePointer": "/relations/65"
+        },
+        {
+          "source": "editorial:question:2ba68691-7be8-559e-a2b1-926455a6413d",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+          "sourcePointer": "/relations/66"
+        },
+        {
+          "source": "editorial:question:2ba68691-7be8-559e-a2b1-926455a6413d",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:ec27b5a0-1254-5989-82c4-00e1a6d49053",
+          "sourcePointer": "/relations/67"
+        },
+        {
+          "source": "editorial:question:f9222348-d051-5580-af1a-10614b6c74c7",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27",
+          "sourcePointer": "/relations/68"
+        },
+        {
+          "source": "editorial:question:f9222348-d051-5580-af1a-10614b6c74c7",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+          "sourcePointer": "/relations/69"
+        },
+        {
+          "source": "editorial:question:f9222348-d051-5580-af1a-10614b6c74c7",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+          "sourcePointer": "/relations/70"
+        },
+        {
+          "source": "editorial:question:f9222348-d051-5580-af1a-10614b6c74c7",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16",
+          "sourcePointer": "/relations/71"
+        },
+        {
+          "source": "editorial:question:f9222348-d051-5580-af1a-10614b6c74c7",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:cbe66493-6bfb-557e-95e8-4957ef21779b",
+          "sourcePointer": "/relations/72"
+        },
+        {
+          "source": "editorial:question:7d7a0ce0-0c3d-55b5-b918-868ce8d25a36",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27",
+          "sourcePointer": "/relations/73"
+        },
+        {
+          "source": "editorial:question:7d7a0ce0-0c3d-55b5-b918-868ce8d25a36",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+          "sourcePointer": "/relations/74"
+        },
+        {
+          "source": "editorial:question:7d7a0ce0-0c3d-55b5-b918-868ce8d25a36",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+          "sourcePointer": "/relations/75"
+        },
+        {
+          "source": "editorial:question:7d7a0ce0-0c3d-55b5-b918-868ce8d25a36",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:7a7b6763-c1d5-5e3e-81e1-c44281a05385",
+          "sourcePointer": "/relations/76"
+        },
+        {
+          "source": "editorial:question:ea201c02-e962-5e09-8ca9-bb56d03b9a9b",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27",
+          "sourcePointer": "/relations/77"
+        },
+        {
+          "source": "editorial:question:ea201c02-e962-5e09-8ca9-bb56d03b9a9b",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+          "sourcePointer": "/relations/78"
+        },
+        {
+          "source": "editorial:question:ea201c02-e962-5e09-8ca9-bb56d03b9a9b",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+          "sourcePointer": "/relations/79"
+        },
+        {
+          "source": "editorial:question:ea201c02-e962-5e09-8ca9-bb56d03b9a9b",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+          "sourcePointer": "/relations/80"
+        },
+        {
+          "source": "editorial:question:ea201c02-e962-5e09-8ca9-bb56d03b9a9b",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16",
+          "sourcePointer": "/relations/81"
+        },
+        {
+          "source": "editorial:question:ea201c02-e962-5e09-8ca9-bb56d03b9a9b",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:435eb87a-b91b-567b-b5ac-cdd1b67377db",
+          "sourcePointer": "/relations/82"
+        },
+        {
+          "source": "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+          "sourcePointer": "/relations/83"
+        },
+        {
+          "source": "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36",
+          "sourcePointer": "/relations/84"
+        },
+        {
+          "source": "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+          "sourcePointer": "/relations/85"
+        },
+        {
+          "source": "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf",
+          "sourcePointer": "/relations/86"
+        },
+        {
+          "source": "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+          "sourcePointer": "/relations/87"
+        },
+        {
+          "source": "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+          "sourcePointer": "/relations/88"
+        },
+        {
+          "source": "editorial:question:1eb2b8d0-613e-53ce-93fb-446b072cd91e",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:aa166817-684c-54c9-9254-787c1e87e64e",
+          "sourcePointer": "/relations/89"
+        },
+        {
+          "source": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+          "sourcePointer": "/relations/90"
+        },
+        {
+          "source": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36",
+          "sourcePointer": "/relations/91"
+        },
+        {
+          "source": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+          "sourcePointer": "/relations/92"
+        },
+        {
+          "source": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf",
+          "sourcePointer": "/relations/93"
+        },
+        {
+          "source": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+          "sourcePointer": "/relations/94"
+        },
+        {
+          "source": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+          "sourcePointer": "/relations/95"
+        },
+        {
+          "source": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+          "sourcePointer": "/relations/96"
+        },
+        {
+          "source": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+          "sourcePointer": "/relations/97"
+        },
+        {
+          "source": "editorial:question:d355baf2-b4db-563f-b699-825b051cc93b",
+          "predicate": "hasExplanation",
+          "target": "editorial:explanation:028756b0-6bcf-528d-982b-6cf31b973378",
+          "sourcePointer": "/relations/98"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:d7f02d3e-fde9-567e-91d8-bbbfa9875d28",
+          "sourcePointer": "/relations/99"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27",
+          "sourcePointer": "/relations/100"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+          "sourcePointer": "/relations/101"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36",
+          "sourcePointer": "/relations/102"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:17815796-f1a2-5972-a0e6-1046af90e227",
+          "sourcePointer": "/relations/103"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+          "sourcePointer": "/relations/104"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+          "sourcePointer": "/relations/105"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf",
+          "sourcePointer": "/relations/106"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:ce30dca2-c918-588e-9bed-573d5aa1c435",
+          "sourcePointer": "/relations/107"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:a562f338-4945-5788-8baf-193f263aebfb",
+          "sourcePointer": "/relations/108"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:3bbd3ab8-3522-5ef0-bdc2-a6f047f8d435",
+          "sourcePointer": "/relations/109"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:bda3029d-da5b-5def-bfee-9a1fb639277e",
+          "sourcePointer": "/relations/110"
+        },
+        {
+          "source": "editorial:practice:f1e73cdd-6934-5ad3-88d0-512cdb0f2c84",
+          "predicate": "usesEvidence",
+          "target": "editorial:scenario-evidence:686cd3a1-bbfc-5c28-8277-e047f5bdcb16",
+          "sourcePointer": "/relations/111"
+        },
+        {
+          "source": "editorial:flashcard:27f10b40-f55e-58fb-9e0b-7e734dc76d73",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:d7f02d3e-fde9-567e-91d8-bbbfa9875d28",
+          "sourcePointer": "/relations/112"
+        },
+        {
+          "source": "editorial:flashcard:27f10b40-f55e-58fb-9e0b-7e734dc76d73",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:17815796-f1a2-5972-a0e6-1046af90e227",
+          "sourcePointer": "/relations/113"
+        },
+        {
+          "source": "editorial:flashcard:81d081b3-3a35-5fc5-8bb3-6d2605e6322f",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:50d49df5-7255-5a90-85c2-79dfa7352b27",
+          "sourcePointer": "/relations/114"
+        },
+        {
+          "source": "editorial:flashcard:81d081b3-3a35-5fc5-8bb3-6d2605e6322f",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:7aa10dcc-effe-59a6-8b38-14d3fccd3d35",
+          "sourcePointer": "/relations/115"
+        },
+        {
+          "source": "editorial:flashcard:a33eab27-be35-55d0-b51e-83ea55fc0e1b",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:f04e990c-556a-57f0-8be5-7f67e3362317",
+          "sourcePointer": "/relations/116"
+        },
+        {
+          "source": "editorial:flashcard:a33eab27-be35-55d0-b51e-83ea55fc0e1b",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0",
+          "sourcePointer": "/relations/117"
+        },
+        {
+          "source": "editorial:flashcard:cdd1d866-cc60-5954-b731-411441ae5bb3",
+          "predicate": "targetsObjective",
+          "target": "editorial:objective:dc3f7c17-2f93-568e-ac79-b84460d32f36",
+          "sourcePointer": "/relations/118"
+        },
+        {
+          "source": "editorial:flashcard:cdd1d866-cc60-5954-b731-411441ae5bb3",
+          "predicate": "usesConcept",
+          "target": "editorial:concept:1b19d21a-b3d9-5dcb-86ff-b50d0ac951cf",
+          "sourcePointer": "/relations/119"
+        }
+      ]
+    }
+  },
+  "joinWorkbookAudit": {
+    "promotedReferenceOnlyIds": [
+      "editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0"
+    ],
+    "joinPreservedIds": [
+      "editorial:concept:10fc35b0-76f0-5eec-9d12-dd65c42abacd",
+      "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+      "editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6",
+      "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+      "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+      "editorial:concept:ab4ea2a7-8a11-53d6-874d-cc67c95c7512",
+      "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+      "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+      "editorial:sql-join-lab:b40986f8-4b37-5730-a644-62e42efcdee3",
+      "editorial:sql-join-query:21cc66ea-4f97-54e6-855f-05fcb6905c8b",
+      "editorial:sql-join-query:4c19fa13-b5a9-5115-a184-2f0ddb7bb745",
+      "editorial:sql-join-query:60ef9a39-f8cd-5b11-a232-32092d50051d",
+      "editorial:sql-join-query:8b537189-d396-5adc-a82a-c4ad9854a556",
+      "editorial:sql-join-query:c846b1ae-9ee5-57c7-be02-0ae40c15f56d",
+      "editorial:sql-join-query:d5a37ed9-53aa-5518-8394-ac0954410428",
+      "editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d",
+      "editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7",
+      "editorial:sql-join-question:5222d786-25c0-504d-b643-0806cbfc1816",
+      "editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411",
+      "editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712",
+      "editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d",
+      "editorial:sql-join-worksheet:c6f145f7-be60-5c30-b6a9-ad9d16d036c9"
+    ],
+    "joinDeclaredReferences": 33,
+    "joinDeclaredReferenceRows": [
+      {
+        "source": "editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d",
+        "predicate": "DECLARED_OBJECTIVE_REFERENCE",
+        "target": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourcePointer": "/sqlJoinLab/questions/0/objectiveIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+        "sourcePointer": "/sqlJoinLab/questions/0/conceptIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+        "sourcePointer": "/sqlJoinLab/questions/0/conceptIds/1"
+      },
+      {
+        "source": "editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+        "sourcePointer": "/sqlJoinLab/questions/0/conceptIds/2"
+      },
+      {
+        "source": "editorial:sql-join-question:362dfbca-64d0-5b95-b4cb-3ceadc2f289d",
+        "predicate": "DECLARED_QUERY_REFERENCE",
+        "target": "editorial:sql-join-query:21cc66ea-4f97-54e6-855f-05fcb6905c8b",
+        "sourcePointer": "/sqlJoinLab/questions/0/queryReferences/0"
+      },
+      {
+        "source": "editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411",
+        "predicate": "DECLARED_OBJECTIVE_REFERENCE",
+        "target": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "sourcePointer": "/sqlJoinLab/questions/1/objectiveIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+        "sourcePointer": "/sqlJoinLab/questions/1/conceptIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+        "sourcePointer": "/sqlJoinLab/questions/1/conceptIds/1"
+      },
+      {
+        "source": "editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+        "sourcePointer": "/sqlJoinLab/questions/1/conceptIds/2"
+      },
+      {
+        "source": "editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411",
+        "predicate": "DECLARED_QUERY_REFERENCE",
+        "target": "editorial:sql-join-query:8b537189-d396-5adc-a82a-c4ad9854a556",
+        "sourcePointer": "/sqlJoinLab/questions/1/queryReferences/0"
+      },
+      {
+        "source": "editorial:sql-join-question:60ce5b12-528b-56fd-96de-2514d069e411",
+        "predicate": "DECLARED_QUERY_REFERENCE",
+        "target": "editorial:sql-join-query:c846b1ae-9ee5-57c7-be02-0ae40c15f56d",
+        "sourcePointer": "/sqlJoinLab/questions/1/queryReferences/1"
+      },
+      {
+        "source": "editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7",
+        "predicate": "DECLARED_OBJECTIVE_REFERENCE",
+        "target": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "sourcePointer": "/sqlJoinLab/questions/2/objectiveIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+        "sourcePointer": "/sqlJoinLab/questions/2/conceptIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+        "sourcePointer": "/sqlJoinLab/questions/2/conceptIds/1"
+      },
+      {
+        "source": "editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+        "sourcePointer": "/sqlJoinLab/questions/2/conceptIds/2"
+      },
+      {
+        "source": "editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7",
+        "predicate": "DECLARED_QUERY_REFERENCE",
+        "target": "editorial:sql-join-query:8b537189-d396-5adc-a82a-c4ad9854a556",
+        "sourcePointer": "/sqlJoinLab/questions/2/queryReferences/0"
+      },
+      {
+        "source": "editorial:sql-join-question:4d45b3d3-3f17-5472-ad08-a3f4d4ebaea7",
+        "predicate": "DECLARED_QUERY_REFERENCE",
+        "target": "editorial:sql-join-query:60ef9a39-f8cd-5b11-a232-32092d50051d",
+        "sourcePointer": "/sqlJoinLab/questions/2/queryReferences/1"
+      },
+      {
+        "source": "editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712",
+        "predicate": "DECLARED_OBJECTIVE_REFERENCE",
+        "target": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "sourcePointer": "/sqlJoinLab/questions/3/objectiveIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:412b473b-05fc-53b9-9fea-1f3b6f0591c6",
+        "sourcePointer": "/sqlJoinLab/questions/3/conceptIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+        "sourcePointer": "/sqlJoinLab/questions/3/conceptIds/1"
+      },
+      {
+        "source": "editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+        "sourcePointer": "/sqlJoinLab/questions/3/conceptIds/2"
+      },
+      {
+        "source": "editorial:sql-join-question:b4894379-6274-504b-8abb-a75304d1d712",
+        "predicate": "DECLARED_QUERY_REFERENCE",
+        "target": "editorial:sql-join-query:d5a37ed9-53aa-5518-8394-ac0954410428",
+        "sourcePointer": "/sqlJoinLab/questions/3/queryReferences/0"
+      },
+      {
+        "source": "editorial:sql-join-question:5222d786-25c0-504d-b643-0806cbfc1816",
+        "predicate": "DECLARED_OBJECTIVE_REFERENCE",
+        "target": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "sourcePointer": "/sqlJoinLab/questions/4/objectiveIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:5222d786-25c0-504d-b643-0806cbfc1816",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+        "sourcePointer": "/sqlJoinLab/questions/4/conceptIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:5222d786-25c0-504d-b643-0806cbfc1816",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+        "sourcePointer": "/sqlJoinLab/questions/4/conceptIds/1"
+      },
+      {
+        "source": "editorial:sql-join-question:5222d786-25c0-504d-b643-0806cbfc1816",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+        "sourcePointer": "/sqlJoinLab/questions/4/conceptIds/2"
+      },
+      {
+        "source": "editorial:sql-join-question:5222d786-25c0-504d-b643-0806cbfc1816",
+        "predicate": "DECLARED_QUERY_REFERENCE",
+        "target": "editorial:sql-join-query:d5a37ed9-53aa-5518-8394-ac0954410428",
+        "sourcePointer": "/sqlJoinLab/questions/4/queryReferences/0"
+      },
+      {
+        "source": "editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d",
+        "predicate": "DECLARED_OBJECTIVE_REFERENCE",
+        "target": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "sourcePointer": "/sqlJoinLab/questions/5/objectiveIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:3ebf554a-ca91-5012-8576-3a4b071a20ab",
+        "sourcePointer": "/sqlJoinLab/questions/5/conceptIds/0"
+      },
+      {
+        "source": "editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:64507dd9-4352-51e5-9008-df07265efd0b",
+        "sourcePointer": "/sqlJoinLab/questions/5/conceptIds/1"
+      },
+      {
+        "source": "editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d",
+        "predicate": "DECLARED_CONCEPT_REFERENCE",
+        "target": "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+        "sourcePointer": "/sqlJoinLab/questions/5/conceptIds/2"
+      },
+      {
+        "source": "editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d",
+        "predicate": "DECLARED_QUERY_REFERENCE",
+        "target": "editorial:sql-join-query:c846b1ae-9ee5-57c7-be02-0ae40c15f56d",
+        "sourcePointer": "/sqlJoinLab/questions/5/queryReferences/0"
+      },
+      {
+        "source": "editorial:sql-join-question:c03e57eb-7550-5e43-b3bb-a013d435203d",
+        "predicate": "DECLARED_QUERY_REFERENCE",
+        "target": "editorial:sql-join-query:4c19fa13-b5a9-5115-a184-2f0ddb7bb745",
+        "sourcePointer": "/sqlJoinLab/questions/5/queryReferences/1"
+      }
+    ],
+    "joinReferencePredicates": {
+      "DECLARED_CONCEPT_REFERENCE": 18,
+      "DECLARED_OBJECTIVE_REFERENCE": 6,
+      "DECLARED_QUERY_REFERENCE": 9
+    },
+    "joinRdfRelationsAdded": 0,
+    "workbookReferencedIds": [
+      "editorial:block:03f235e2-2bff-57b1-8bff-d15764f45436",
+      "editorial:block:6a271b19-49ea-5cf5-a48d-605059294734",
+      "editorial:block:78101385-44c6-583a-9096-b34f794d1df3",
+      "editorial:block:87d7b5cc-355c-550a-a9fa-0f35ab1c3f97",
+      "editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2",
+      "editorial:concept:896e3d6a-e30f-5e5c-80e3-8b9bd952b710",
+      "editorial:concept:d33736c2-1e2a-5097-809b-58ea1e93c06f",
+      "editorial:explanation:3525eee6-1ed7-5455-afd1-0960d8cdffa8",
+      "editorial:explanation:3a9c6632-fc84-5342-af36-032e2d134a0e",
+      "editorial:explanation:6ceb8b6e-3115-5e0c-965f-edc43bdcd575",
+      "editorial:flashcard:10acca21-827d-5e70-a284-746627e5ca21",
+      "editorial:flashcard:445956e8-158d-549f-9dd9-045b9c37db36",
+      "editorial:flashcard:a419328f-c0bf-53ba-b209-fc4f6bd3a700",
+      "editorial:flashcard:cbce3343-a735-5982-94c7-4100dcd42e25",
+      "editorial:practice:6acd1b90-413b-5d36-8cff-543df67d402e",
+      "editorial:seven-track:364d97fb-eef0-5710-bb03-3a93d6b6d22f",
+      "editorial:seven-track:3bad99d8-eb30-5896-bfb1-7929addb2ebb",
+      "editorial:seven-track:4b033f45-62f5-562f-9653-f3b95b075fc4",
+      "editorial:seven-track:7ae2c1d3-fc87-54cf-867f-e3ac4f1b71e7",
+      "editorial:seven-track:88599fb7-bc47-5b64-8c5e-0e64bd5e6e83",
+      "editorial:seven-track:ca8392fd-1d3a-59ad-932d-f20268e32ff1",
+      "editorial:seven-track:e3a14ab9-fa71-53a4-b825-0aede70f0810"
+    ],
+    "workbookNewEditorialGraphEntities": 0,
+    "workbookRdfRelationsAdded": 0
+  },
+  "shaclConforms": true,
+  "violations": [],
+  "rdfNQuadsSha256": "9c50b73c65cad44e220146fa94196b240fed90c40abc67a0c11e5bdb0ee1eba4",
+  "canonicalApproval": "HOLD",
+  "expertApproval": "HOLD",
+  "semanticEquivalenceApproved": false,
+  "officialMappingApproval": "HOLD",
+  "rightsApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "NOT_RUN": [
+    "full repository CI",
+    "product/browser/HTTP",
+    "production projection/DB",
+    "expert semantic approval",
+    "official mapping",
+    "rights verification"
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/editorial_rdf_supplemental.py",
+    "--output",
+    "/tmp/securitylearning-expanded-rdf-final"
+  ],
+  "python": "3.12.14",
+  "startedAt": "2026-10-28T03:25:14.723446+00:00",
+  "completedAt": "2026-10-28T03:28:17.958404+00:00",
+  "exitCode": 0,
+  "stages": {
+    "sourcePreflight": "PASS",
+    "projection": "PASS",
+    "rdfParser": "PASS",
+    "datasetScope": "PASS",
+    "shapesParser": "PASS",
+    "SHACL": "PASS",
+    "roundTrip": "PASS"
+  },
+  "supplementalManifestSha256": "51d09c80a27604f8f3c32399f0a3b54d0e93a467bb699be13594fbdbb4068848",
+  "sourcePins": [
+    {
+      "path": "content/drafts/info-process-industrial-engineer/tables-keys/select-reading/learning-supplement.json",
+      "sha256": "bbab9b557c1d99b8b1f889d06cd2fd9ae9658c858b01313df2fdf294fc1938f9",
+      "gitBlobSha": "735b795af974b2711c2e78c7f8f6281c2ce0e8b1",
+      "mode": "100644"
+    },
+    {
+      "path": "content/drafts/info-process-industrial-engineer/process-basics/learning-supplement.json",
+      "sha256": "b9caf0b01b4a7471b90382d737fb3eb6c95c73724a3b815b187c6c7e2bcb0814",
+      "gitBlobSha": "393b14faa902a3fc3e2861e6e40ef7d8cd5ac23b",
+      "mode": "100644"
+    },
+    {
+      "path": "content/reused/handbook-v47/sql-join/reference-projection.json",
+      "sha256": "3f2b28e04c2353935df797376244dd094451fce67eb13b8251ec601fe19a3252",
+      "gitBlobSha": "55277f937e00ca1a6ca55a8f4aaffc8b692dde2d",
+      "mode": "100644"
+    },
+    {
+      "path": "content/drafts/sw-weakness/object-authorization/report-workbook/worksheet.json",
+      "sha256": "1ba3c819a078651a296c4c87b64030170188457831028c5e8bea35d1dee40004",
+      "gitBlobSha": "06f6cab8ea4b7675a7eceb47e10ffebc2619f137",
+      "mode": "100644"
+    }
+  ],
+  "validatorInputs": {
+    "scripts/editorial_rdf.py": "99fdf0ffed746e4ac719893a5a45f89271b601a8151e8845c47559911c4ad321",
+    "scripts/editorial_rdf_supplemental.py": "5bbf49c10b8e0cb94b36cd1f723758de7c1000b0a669e02df20cddb21765f5fa",
+    "ontology/editorial-rdf-v1/inputs.json": "5b188042468a79b070f8bf5c5713dc8564db3c514bc9f0306fc349cd7cf43334",
+    "ontology/editorial-rdf-v1/contract.json": "1d120ce8525e27bea461388d53b97c56ba315cab737efb03ecc0af1fec81a535",
+    "ontology/editorial-rdf-v1/shapes.ttl": "1f675a39743afde2d0b8782fb9df937999c284255edea6b75d1d11a2190c099f",
+    "ontology/editorial-rdf-v1/supplemental-inputs.json": "51d09c80a27604f8f3c32399f0a3b54d0e93a467bb699be13594fbdbb4068848"
+  }
+}

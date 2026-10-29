@@ -1,0 +1,56 @@
+@prefix d: <urn:securitylearning:declared-reference-rdf:v1:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The CLI also compiles mandatory, closed, source-bound shapes from pinned bytes.
+# This reusable template alone is NOT the complete provenance/coverage validator.
+d:ReferenceShape a sh:NodeShape ;
+    sh:targetClass d:DeclaredReference ;
+    sh:targetSubjectsOf d:source, d:target, d:declarationType ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path d:source ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class d:EndpointDescription ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path d:target ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class d:EndpointDescription ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path d:declarationType ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ; sh:in ("DECLARED_OBJECTIVE_REFERENCE"
+            "DECLARED_CONCEPT_REFERENCE" "DECLARED_QUERY_REFERENCE") ] ;
+    sh:property [ sh:path ( d:source d:kind ) ; sh:hasValue "question" ] ;
+    sh:or (
+        [ sh:property [ sh:path d:declarationType ; sh:hasValue "DECLARED_OBJECTIVE_REFERENCE" ] ;
+          sh:property [ sh:path ( d:target d:kind ) ; sh:hasValue "objective" ] ]
+        [ sh:property [ sh:path d:declarationType ; sh:hasValue "DECLARED_CONCEPT_REFERENCE" ] ;
+          sh:property [ sh:path ( d:target d:kind ) ; sh:hasValue "concept" ] ]
+        [ sh:property [ sh:path d:declarationType ; sh:hasValue "DECLARED_QUERY_REFERENCE" ] ;
+          sh:property [ sh:path ( d:target d:kind ) ; sh:hasValue "query" ] ]
+    ) ;
+    sh:property [ sh:path d:projectionState ; sh:hasValue "PROPOSED" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path d:semanticApproval ; sh:hasValue false ; sh:maxCount 1 ] ;
+    sh:property [ sh:path d:canonicalRelationIdIsNull ; sh:hasValue true ; sh:maxCount 1 ] ;
+    sh:property [ sh:path d:authority ; sh:hasValue "NON_AUTHORITATIVE" ; sh:maxCount 1 ] ;
+    sh:sparql [
+        sh:message "DUPLICATE_DECLARED_REFERENCE: same source/type/target under another resource" ;
+        sh:select """
+            PREFIX d: <urn:securitylearning:declared-reference-rdf:v1:>
+            SELECT $this WHERE {
+                $this d:source ?s ; d:declarationType ?k ; d:target ?t .
+                ?other d:source ?s ; d:declarationType ?k ; d:target ?t .
+                FILTER (?other != $this)
+            }
+        """
+    ] .
+
+d:EndpointShape a sh:NodeShape ;
+    sh:targetClass d:EndpointDescription ;
+    sh:targetSubjectsOf d:id ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path d:id ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path d:kind ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ("reading" "worksheet" "question" "query" "objective" "concept") ] ;
+    sh:sparql [
+        sh:message "ENDPOINT_ID_MISMATCH" ;
+        sh:select """
+            PREFIX d: <urn:securitylearning:declared-reference-rdf:v1:>
+            SELECT $this WHERE { $this d:id ?id . FILTER (STR($this) != STR(?id)) }
+        """
+    ] .

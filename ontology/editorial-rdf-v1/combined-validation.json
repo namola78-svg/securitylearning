@@ -1,0 +1,176 @@
+{
+  "status": "PASS_SCOPED",
+  "candidate": "isolated-combined-rdf-query",
+  "recordedAt": "2026-10-28T10:56:53.080616+00:00",
+  "startedAt": "2026-10-28T10:53:35.109218+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/editorial_rdf_combined.py",
+    "--output",
+    "/tmp/candidate-combined-rdf"
+  ],
+  "python": "3.12.14",
+  "engine": {
+    "rdflib": "7.1.4",
+    "pyshacl": "0.30.1"
+  },
+  "graphs": {
+    "editorial": "urn:securitylearning:editorial-rdf:v1:supplemental:graph:1e2c8106fdc2864c5bc4f09778705cefd9fc20fa",
+    "declaredReferences": "urn:securitylearning:declared-reference-rdf:v1:graph:0db097493472401737e1dbc0294d31f69611dd7e",
+    "defaultGraphTriples": 0,
+    "namedGraphCount": 2
+  },
+  "inputs": {
+    "editorialSourceHead": "7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
+    "declarationSourceHead": "7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
+    "declarationBaseHead": "0db097493472401737e1dbc0294d31f69611dd7e",
+    "editorialGraphTriples": 17761,
+    "declarationGraphTriples": 806,
+    "declarationEndpointDescriptions": 22,
+    "declarationReferences": 33
+  },
+  "query": {
+    "explicitGraphClauses": [
+      "editorial assertion count",
+      "declaration provenance rows",
+      "declaration absence from editorial graph"
+    ],
+    "rowCount": 33,
+    "typeCounts": {
+      "DECLARED_OBJECTIVE_REFERENCE": 6,
+      "DECLARED_CONCEPT_REFERENCE": 18,
+      "DECLARED_QUERY_REFERENCE": 9
+    },
+    "provenanceFieldsCompared": [
+      "source",
+      "target",
+      "declarationType",
+      "sourcePath",
+      "rowPointer",
+      "originalPointer",
+      "snapshotPath",
+      "snapshotPointer",
+      "originalValue",
+      "sourceHead",
+      "sourceFileSha256",
+      "sourceValueSha256",
+      "snapshotFileSha256",
+      "projectionState",
+      "semanticApproval",
+      "authority",
+      "canonicalRelationIdIsNull"
+    ],
+    "originalJsonComparison": "PASS"
+  },
+  "preservedPriorEvidence": {
+    "PR138": {
+      "status": "PASS_SCOPED",
+      "triples": 14246,
+      "assertions": 945,
+      "sha256": "e2b1d1bbaf74b66b4176a10ee3ec0ec8eff4173836708dd2829aa7a848257e24",
+      "regressions": "47/47 PASS (prior PR evidence)"
+    },
+    "PR139": {
+      "status": "PASS_SCOPED",
+      "triples": 17761,
+      "assertions": 1176,
+      "sha256": "9c50b73c65cad44e220146fa94196b240fed90c40abc67a0c11e5bdb0ee1eba4",
+      "regressions": "7/7 PASS (prior PR evidence)"
+    },
+    "PR140": {
+      "status": "PASS_SCOPED",
+      "triples": 806,
+      "endpointDescriptions": 22,
+      "declaredReferences": 33,
+      "sha256": "9870368dc7f0515d99749e92592e925068c78680c5051390f192068889f15187",
+      "regressions": "36/36 PASS (prior PR evidence)"
+    },
+    "basis": "Existing Draft PR evidence is carried forward as separate prior results."
+  },
+  "stages": {
+    "independentEditorialProjection": "PASS",
+    "independentDeclarationProjection": "PASS",
+    "namedGraphScope": "PASS",
+    "explicitGraphQueries": "PASS",
+    "sourceJsonComparison": "PASS",
+    "NQuadsRoundTrip": "PASS",
+    "negativeRegressions": "PASS",
+    "editorialSHACL": "PASS",
+    "declarationSHACL": "PASS"
+  },
+  "boundaries": {
+    "canonicalAuthority": "HOLD",
+    "expertSemanticReview": "HOLD",
+    "semanticEquivalenceApproved": false,
+    "officialMappings": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "rightsVerification": "HOLD",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0,
+    "sameAsGenerated": false,
+    "declaredReferencesPromoted": false,
+    "officialSourceVerification": "HOLD"
+  },
+  "remoteCI": {
+    "PR140": {
+      "status": "NOT_RUN",
+      "runner_id": 0,
+      "steps": [],
+      "runId": 40661709203,
+      "jobId": 122726076002
+    },
+    "PR141": {
+      "status": "NOT_RUN",
+      "validation": "VALIDATION_HOLD",
+      "observedRuns": [
+        {
+          "runId": 40676326191,
+          "jobId": 122775570814,
+          "head": "dbffebcea0e5bb9c868a22d42b174ba74bdf33ab",
+          "runner_id": 0,
+          "steps": []
+        },
+        {
+          "runId": 40676418144,
+          "jobId": 122775883737,
+          "head": "70a8a8dff2da6b106dff73493dff2903d9f3d642",
+          "runner_id": 0,
+          "steps": [],
+          "latestObserved": true
+        }
+      ],
+      "note": "GitHub workflow conclusion was failure; runner was not assigned and no step executed."
+    }
+  },
+  "NOT_RUN": [
+    "PR141 remote CI checkout/install/validation/regressions (runner_id=0; steps=[])",
+    "production/DB/browser",
+    "official source and mapping verification",
+    "rights verification",
+    "expert semantic approval"
+  ],
+  "combinedNQuadsSha256": "e88fcaae99627834343231f69d5f74afa49e6ccf0b2aa61872d34d30502aef67",
+  "exitCode": 0,
+  "negativeRegressionEvidence": {
+    "file": "combined-negative-results.json",
+    "totalCases": 9,
+    "positiveCases": 2,
+    "negativeCases": 7,
+    "negativeCasesMeaning": "Expected rejection observed for each boundary mutation."
+  },
+  "validatorInputs": {
+    "scripts/editorial_rdf.py": "99fdf0ffed746e4ac719893a5a45f89271b601a8151e8845c47559911c4ad321",
+    "scripts/editorial_rdf_supplemental.py": "5bbf49c10b8e0cb94b36cd1f723758de7c1000b0a669e02df20cddb21765f5fa",
+    "scripts/editorial_rdf_declared.py": "d705f2683e91ad506bcf8fde4bae629ab8773a9a65f560f344ee75fb3dfcf2c0",
+    "scripts/editorial_rdf_combined.py": "2fd104b7d498c30ed3b139026f1c5d62799e998c5ddce137911d63b2c42f83dc",
+    "tests/test_editorial_rdf_combined.py": "4ef07b16ed6ac018db7baceb478f60faebedd278c371405a1145af7cc4bb5a25",
+    "ontology/editorial-rdf-v1/declared-shapes.ttl": "ed14c7fb96b2c264505b8b860c9f80940edc865ebbc3a13a0070a8dbd5981cce",
+    "ontology/editorial-rdf-v1/inputs.json": "5b188042468a79b070f8bf5c5713dc8564db3c514bc9f0306fc349cd7cf43334",
+    "ontology/editorial-rdf-v1/contract.json": "1d120ce8525e27bea461388d53b97c56ba315cab737efb03ecc0af1fec81a535",
+    "ontology/editorial-rdf-v1/supplemental-inputs.json": "51d09c80a27604f8f3c32399f0a3b54d0e93a467bb699be13594fbdbb4068848",
+    "content/reused/handbook-v47/sql-join/reference-projection.json": "3f2b28e04c2353935df797376244dd094451fce67eb13b8251ec601fe19a3252",
+    "content/reused/handbook-v47/sql-join/source-values.json": "523445e15ba7c8a22bb585821c3b6f2582e82ab7d92227df0b234e3b51214d78"
+  }
+}
