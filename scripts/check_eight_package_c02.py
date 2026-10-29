@@ -6,7 +6,6 @@ JSON Schema, RDF/SHACL, full repository identity, or remote CI validation.
 """
 import json
 import sys
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +31,10 @@ def ids_of(package):
     return ids
 
 
+def counts_from_c02(index, key):
+    return index["c02Counts"][key]
+
+
 def main():
     index = load(INDEX_PATH)
     previous = load(ROOT / index["priorIndex"])
@@ -54,6 +57,8 @@ def main():
             "missing pinned upstream HEAD")
 
     all_ids = set()
+    total_entities = 0
+    total_relations = 0
     c02 = None
     for entry in packages:
         path = ROOT / entry["path"]
@@ -64,6 +69,8 @@ def main():
         require(package["programme"]["id"] == entry["programmeId"],
                 "programme mismatch: " + entry["path"])
         package_ids = set(ids_of(package))
+        total_entities += len(package_ids)
+        total_relations += len(package["relations"])
         collision = package_ids & all_ids
         require(not collision, "cross-package duplicate editorial ID: " + sorted(collision)[0])
         all_ids.update(package_ids)
@@ -82,6 +89,10 @@ def main():
         if entry["path"] == index["c02PackagePath"]:
             c02 = package
 
+    require(total_entities == preserved["entities"] + counts_from_c02(index, "entities"),
+            "total entity count mismatch")
+    require(total_relations == preserved["internalRelations"] + counts_from_c02(index, "internalRelations"),
+            "total relation count mismatch")
     require(c02 is not None and packages[-1]["path"] == index["c02PackagePath"],
             "C02 must be final package")
     require(c02["programme"]["id"] == "cred:info_process_engineer",
