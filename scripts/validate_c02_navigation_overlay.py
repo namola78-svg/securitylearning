@@ -15,8 +15,20 @@ def load(root, relative):
     return json.loads(path.read_text(encoding="utf-8"))
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+def git_blob_sha1(path):
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 def check(root):
     overlay = load(root, PREFIX / "index.json")
+    # Keep all source reads inside the supplied checkout; an overlay must not
+    # redirect validation to an unrelated file elsewhere on disk.
+    def source_path(key):
+        relative = Path(overlay[key])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(f"UNSAFE_SOURCE_PATH:{key}")
+        return root / relative
+    base_path = source_path("baseIndexPath")
+    c02_path = source_path("c02PackagePath")
     old = load(root, overlay["baseIndexPath"])
     source = load(root, overlay["c02PackagePath"])
     issues = []
@@ -27,6 +39,9 @@ def check(root):
     expect(len(old["preservedNavigation"]["packageObjectivePaths"]) == 26, "PRESERVED_OBJECTIVE_PATHS")
     expect(source["packageId"] == overlay["c02PackageId"], "PACKAGE_ID")
     expect(source["programme"]["id"] == overlay["programmeId"], "PROGRAMME_ID")
+    expect(overlay["c02SourceRef"] == overlay["sourceHeads"]["pr143"], "SOURCE_REF_DRIFT")
+    expect(git_blob_sha1(c02_path) == overlay["sourceBlobShas"]["c02Package"], "C02_SOURCE_BLOB_DRIFT")
+    expect(git_blob_sha1(base_path) == overlay["sourceBlobShas"]["priorIndex"], "BASE_INDEX_BLOB_DRIFT")
     expect(len(source["entities"]) == 53 and len(source["relations"]) == 95, "C02_COUNTS")
     nodes = {e["id"]: e for e in source["entities"]}
     expect(len(nodes) == len(source["entities"]), "DUPLICATE_C02_ID")
@@ -78,8 +93,8 @@ def check(root):
     expect(overlay["originalIndexMutation"] is False and overlay["canonicalWrites"] == 0
            and overlay["publishable"] is False, "OVERLAY_ESCALATION")
     return {"status":"PASS_SCOPED" if not issues else "FAIL", "issues":sorted(set(issues)),
-            "sourceSha256":sha256(root / overlay["c02PackagePath"]),
-            "indexSha256":sha256(root / overlay["baseIndexPath"]),
+            "sourceSha256":sha256(c02_path),
+            "indexSha256":sha256(base_path),
             "limitations":["Whole-repository ID audit not implied by objective-only collision check",
                            "Combined RDF/SHACL requires separate execution",
                            "Origin source-assets SHA audit requires all source files"]}
