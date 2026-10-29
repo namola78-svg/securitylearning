@@ -181,11 +181,24 @@ summary{cursor:pointer;padding:.25rem}h1,h2{line-height:1.3}a{color:#173c86}a:fo
 '''
 
 
+def parse_private_json(raw):
+    """Reject ambiguous duplicate keys/non-JSON numbers before validating authority."""
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, 'PREVIEW_DUPLICATE_JSON_KEY:' + key)
+            result[key] = value
+        return result
+    return json.loads(raw, object_pairs_hook=unique_pairs,
+                      parse_constant=lambda value: (_ for _ in ()).throw(
+                          ValueError('PREVIEW_NON_FINITE_JSON:' + value)))
+
+
 def run(input_path, output_path):
     source, target = input_path.resolve(), output_path.resolve()
     require(source.is_file() and not source.is_relative_to(ROOT), 'PREVIEW_INPUT_OUTSIDE_REPO_REQUIRED')
     require(not target.exists() and not target.is_relative_to(ROOT), 'PREVIEW_OUTPUT_MUST_BE_NEW_OUTSIDE_REPO')
-    report = json.loads(source.read_text(encoding='utf-8'))
+    report = parse_private_json(source.read_text(encoding='utf-8'))
     html = render(report)
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open('x', encoding='utf-8') as out:
