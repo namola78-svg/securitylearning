@@ -1,5 +1,5 @@
 """Negative contracts for C02 standards projection; no source files modified."""
-import copy, json, sys, unittest
+import copy, json, shutil, sys, tempfile, unittest
 from pathlib import Path
 from rdflib import Dataset, Graph, Literal, RDF, URIRef
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
@@ -8,7 +8,7 @@ import validate_c02_standards as m
 class C02StandardsTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.package=json.loads((ROOT/'content/drafts/info-process-engineer/c02/learning-package.json').read_text())
+  cls.package=json.loads((ROOT/'content/drafts/info-process-engineer/c02/learning-package.json').read_text(encoding='utf-8'))
   cls.contract=m.package_contract(cls.package)
   cls.shapes=Graph().parse(ROOT/'ontology/editorial-rdf-c02-v1/shapes.ttl',format='turtle')
   cls.ds=m.project(cls.package,'urn:fixture:c02')
@@ -47,7 +47,23 @@ class C02StandardsTests(unittest.TestCase):
   p=copy.deepcopy(self.package)
   next(x for x in p['files'] if x['path']=='lesson.ko.md')['sha256']='0'*64
   audit=m.source_hash_audit(ROOT/'content/drafts/info-process-engineer/c02',p)
-  self.assertFalse(next(x for x in audit if x['path'].endswith('/lesson.ko.md'))['matches'])
+  self.assertFalse(next(x for x in audit if Path(x['path']).name=='lesson.ko.md')['matches'])
+ def test_real_source_byte_mutation_is_detected(self):
+  base=ROOT/'content/drafts/info-process-engineer/c02'
+  with tempfile.TemporaryDirectory() as temp:
+   copied=Path(temp)
+   for item in self.package['files']:shutil.copyfile(base/item['path'],copied/item['path'])
+   path=copied/'module.json';path.write_bytes(path.read_bytes()+b' ')
+   audit=m.source_hash_audit(copied,self.package)
+   self.assertFalse(next(x for x in audit if Path(x['path']).name=='module.json')['matches'])
+ def test_source_hash_is_stable_across_checkout_line_endings(self):
+  self.assertEqual(m.source_sha(b'first\nsecond\n'),m.source_sha(b'first\r\nsecond\r\n'))
+ def test_unexpected_source_file_is_rejected(self):
+  p=copy.deepcopy(self.package);p['files'][0]['path']='../AGENTS.md'
+  with self.assertRaisesRegex(ValueError,'SOURCE_FILE_SET_DRIFT'):m.package_contract(p)
+ def test_missing_source_file_is_rejected(self):
+  p=copy.deepcopy(self.package);p['files'].pop()
+  with self.assertRaisesRegex(ValueError,'SOURCE_FILE_SET_DRIFT'):m.package_contract(p)
  def test_legacy_explanation_id_is_preserved_with_scoped_iri(self):
   node=self.find_id('Q1-EXPLANATION')
   self.assertEqual(str(node),'urn:securitylearning:editorial-id:Q1-EXPLANATION')

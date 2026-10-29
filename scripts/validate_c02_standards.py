@@ -20,6 +20,10 @@ CLASSES = {k: ''.join(w.title() for w in k.split('-')) for k in
 
 
 def sha(data): return hashlib.sha256(data).hexdigest()
+def source_sha(data):
+    # Git's pinned source files use LF. Normalize checkout CRLF so Windows
+    # core.autocrlf does not turn a byte-identical source revision into a mismatch.
+    return sha(data.replace(b'\r\n', b'\n'))
 def node_iri(source_id):
     # Keep valid editorial IRIs byte-for-byte; scope legacy local asset IDs reversibly.
     if source_id.startswith('editorial:'): return URIRef(source_id)
@@ -60,6 +64,9 @@ def check_dataset(dataset,graph_uri,shapes):
 
 def package_contract(package):
     entities=package['entities']; relations=package['relations']; ids=[e['id'] for e in entities]
+    expected_files={'module.json','lesson.ko.md','practice.ko.json','answers.ko.md','learning-guide.json','learning-guide.source.json'}
+    require({item['path'] for item in package['files']}==expected_files and len(package['files'])==len(expected_files),
+            'SOURCE_FILE_SET_DRIFT')
     require(len(ids)==len(set(ids)), 'DUPLICATE_ENTITY_ID')
     byid={e['id']:e for e in entities}
     triples=[(r['source'],r['predicate'],r['target']) for r in relations]
@@ -90,9 +97,13 @@ def package_contract(package):
 
 
 def source_hash_audit(base, package):
+    base=base.resolve(strict=True)
     rows=[]
     for item in package['files']:
-        path=base/item['path']; actual=sha(path.read_bytes())
+        candidate=base/item['path']
+        path=candidate.resolve(strict=True)
+        require(path.is_relative_to(base) and path.is_file() and not candidate.is_symlink(), 'UNSAFE_SOURCE_FILE:'+item['path'])
+        actual=source_sha(path.read_bytes())
         rows.append({'path':str(BASE/item['path']),'expectedSha256':item['sha256'],'actualSha256':actual,'matches':actual==item['sha256']})
     return rows
 
@@ -126,7 +137,7 @@ def project(package, graph_uri):
 
 def run(root=ROOT, output=None):
     root=root.resolve(); output=(output or Path('/tmp/c02-standard-validation')).resolve()
-    require(not output.is_relative_to(root),'OUTPUT_MUST_BE_OUTSIDE_REPOSITORY');output.mkdir(parents=True,exist_ok=False)
+    require(not output.is_relative_to(root),'OUTPUT_MUST_BE_OUTSIDE_REPOSITORY');output.mkdir(parents=True,exist_ok=True)
     base=root/BASE; profile=root/PROFILE
     stage={k:'NOT_RUN' for k in ['sourceManifest','jsonSchema','packageIntegrity','sourceHashes','projection','rdfParser','datasetScope','shapesParser','shacl']}
     result={'status':'FAIL','stages':stage,'startedAt':datetime.now(timezone.utc).isoformat(),'command':[sys.executable,*sys.argv],'pythonExecutable':sys.executable,'python':platform.python_version(),

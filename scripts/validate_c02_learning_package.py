@@ -10,6 +10,24 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "content/drafts/info-process-engineer/c02"
+SOURCE_FILES = {"module.json", "lesson.ko.md", "practice.ko.json", "answers.ko.md", "learning-guide.json", "learning-guide.source.json"}
+
+def source_sha(data: bytes) -> str:
+    # Git pins are for LF blobs; tolerate checkout CRLF while preserving every
+    # other byte so content drift still fails closed.
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+def source_hash_audit(base: Path, package):
+    base = base.resolve(strict=True)
+    fail({item["path"] for item in package["files"]} == SOURCE_FILES and len(package["files"]) == len(SOURCE_FILES), "source file set drift")
+    rows = []
+    for declared in package["files"]:
+        candidate = base / declared["path"]
+        path = candidate.resolve(strict=True)
+        fail(path.is_relative_to(base) and path.is_file() and not candidate.is_symlink(), "unsafe source file: " + declared["path"])
+        actual = source_sha(path.read_bytes())
+        rows.append({"path": declared["path"], "expectedSha256": declared["sha256"], "actualSha256": actual, "matches": actual == declared["sha256"]})
+    return rows
 
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -75,11 +93,8 @@ def validate(root: Path = ROOT, package=None):
         "question": 11, "explanation": 13, "practice": 2}), "entity-kind counts mismatch")
 
     # Pins preserve the input files as received from the stated Git source revision.
-    for declared in package["files"]:
-        path = (base / declared["path"]).resolve(strict=True)
-        path.relative_to(base.resolve())
-        fail(path.is_file() and not path.is_symlink(), "source file must be regular and local")
-        fail(hashlib.sha256(path.read_bytes()).hexdigest() == declared["sha256"], "source SHA-256 mismatch: " + declared["path"])
+    for audit in source_hash_audit(base, package):
+        fail(audit["matches"], "source SHA-256 mismatch: " + audit["path"])
 
     # Source IDs and local asset IDs are retained; no ID is silently reissued.
     objectives = {x["sourceEntityId"]: x["text"] for x in module["learningObjectives"]}
