@@ -67,6 +67,18 @@ def main():
         collision = package_ids & all_ids
         require(not collision, "cross-package duplicate editorial ID: " + sorted(collision)[0])
         all_ids.update(package_ids)
+        relation_signatures = set()
+        for relation in package["relations"]:
+            require(relation["source"] in package_ids and relation["target"] in package_ids,
+                    "dangling relation in " + entry["path"])
+            signature = (relation["source"], relation["predicate"], relation["target"])
+            require(signature not in relation_signatures,
+                    "duplicate relation in " + entry["path"])
+            relation_signatures.add(signature)
+            require(relation.get("state") == "PROPOSED"
+                    and relation.get("canonicalRelationId") is None
+                    and relation.get("officialMapping") is False,
+                    "unapproved relation promotion in " + entry["path"])
         if entry["path"] == index["c02PackagePath"]:
             c02 = package
 
@@ -106,7 +118,7 @@ def main():
             "integration authority/publication boundary violated")
     require(index["validationStatus"] == "NOT_RUN_NEW_INTEGRATION",
             "historical validation status must not be promoted by this script")
-    print("PASS_SCOPED: 8 packages, 7 programmes, C02 53 entities / 95 relations; "
+    print("PASS_SCOPED: 8 packages, 7 programmes, 303 entities / 911 relations; C02 53/95; "
           "local references and non-publication guards")
     print("NOT_CHECKED: pinned blob identity, source SHA, locator, relation typing, "
           "JSON Schema, RDF/SHACL, full-repository IDs, CI")
