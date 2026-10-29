@@ -102,6 +102,7 @@ def scan(roots):
     observations = []
     counts = {"filesSeen": 0, "htmlInspected": 0, "zipInspected": 0}
     issues = []
+    skipped_archives = []
     for root_arg in roots:
         root = Path(root_arg)
         if not root.is_dir() or root.is_symlink():
@@ -130,8 +131,12 @@ def scan(roots):
                         if record["claimedVersion"] in HISTORICAL or record["claimedVersion"] == 47:
                             observations.append({"localSource": str(file), **record})
                     elif name.lower().endswith(".zip"):
-                        if file.stat().st_size > MAX_ZIP:
+                        compressed_bytes = file.stat().st_size
+                        if compressed_bytes > MAX_ZIP:
                             issues.append("OVERSIZE_ZIP_SKIPPED")
+                            skipped_archives.append({"filename": name,
+                                                     "compressedBytes": compressed_bytes,
+                                                     "reason": "OVERSIZE_ZIP_SKIPPED"})
                             continue
                         counts["zipInspected"] += 1
                         with ZipFile(file) as archive:
@@ -164,6 +169,7 @@ def scan(roots):
             "candidateCountsByVersion": by_version,
             "observations": observations, "counts": counts,
             "issues": sorted(set(issues)),
+            "skippedArchives": skipped_archives,
             "historicalRawVersionsVerified": 0,
             "noFoundFileMeansGlobalAbsence": False,
             "semanticEquivalenceApproved": False,
