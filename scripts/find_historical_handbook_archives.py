@@ -22,6 +22,7 @@ MAX_HTML = 24 * 1024 * 1024
 MAX_ZIP = 100 * 1024 * 1024
 MAX_SCAN = 15000
 MAX_ENTRIES = 2000
+MAX_ZIP_UNCOMPRESSED = 128 * 1024 * 1024
 V47_SHA = "dee7c40b6e467103de6152ad33a4e63eeb55e21eb625fb0199dddf990bc79c47"
 
 
@@ -98,7 +99,32 @@ def relevant(name):
     return name.endswith(".html") and any(word in name for word in ("securitylearning", "handbook", "integrated"))
 
 
-def scan(roots):
+def candidate_name(name, content_signatures=False):
+    """Content mode expands HTML names only; it cannot expand input roots."""
+    return name.casefold().endswith(".html") and (content_signatures or relevant(name))
+
+
+def discovery_method(name):
+    return "FILENAME" if relevant(name) else "CONTENT_SIGNATURE"
+
+
+def has_signature(raw):
+    # Quick prefilter, never an authenticity or validity verdict.
+    return SCRIPT_ID.encode("ascii") in raw
+
+
+def append_candidate(observations, issues, location, raw, name):
+    if not has_signature(raw):
+        return
+    record = examine(raw)
+    if record["status"] == "V47_HASH_CONFLICT":
+        issues.append("KNOWN_V47_HASH_CONFLICT")
+    if record["claimedVersion"] in HISTORICAL or record["claimedVersion"] == 47:
+        observations.append({"localSource": location,
+                             "discoveryMethod": discovery_method(name), **record})
+
+
+def scan(roots, *, content_signatures=False):
     observations = []
     counts = {"filesSeen": 0, "htmlInspected": 0, "zipInspected": 0}
     issues = []
@@ -117,19 +143,13 @@ def scan(roots):
                 if file.is_symlink():
                     continue
                 try:
-                    if relevant(name):
+                    if candidate_name(name, content_signatures):
                         if file.stat().st_size > MAX_HTML:
                             issues.append("OVERSIZE_HTML_SKIPPED")
                             continue
                         counts["htmlInspected"] += 1
                         raw = file.read_bytes()
-                        if SCRIPT_ID.encode() not in raw:
-                            continue
-                        record = examine(raw)
-                        if record["status"] == "V47_HASH_CONFLICT":
-                            issues.append("KNOWN_V47_HASH_CONFLICT")
-                        if record["claimedVersion"] in HISTORICAL or record["claimedVersion"] == 47:
-                            observations.append({"localSource": str(file), **record})
+                        append_candidate(observations, issues, str(file), raw, name)
                     elif name.lower().endswith(".zip"):
                         compressed_bytes = file.stat().st_size
                         if compressed_bytes > MAX_ZIP:
@@ -144,28 +164,37 @@ def scan(roots):
                             if len(infos) > MAX_ENTRIES:
                                 issues.append("ZIP_ENTRY_LIMIT_EXCEEDED")
                                 continue
+                            # Bound aggregate declared inflation, not merely each member.
+                            if sum(entry.file_size for entry in infos) > MAX_ZIP_UNCOMPRESSED:
+                                issues.append("ZIP_UNCOMPRESSED_LIMIT_EXCEEDED")
+                                continue
+                            total_read = 0
                             for entry in infos:
-                                if not relevant(entry.filename) or entry.is_dir():
+                                if not candidate_name(entry.filename, content_signatures) or entry.is_dir():
                                     continue
                                 if entry.file_size > MAX_HTML or entry.flag_bits & 1:
                                     issues.append("ZIP_UNSAFE_ENTRY_SKIPPED")
                                     continue
+                                if total_read + entry.file_size > MAX_ZIP_UNCOMPRESSED:
+                                    issues.append("ZIP_UNCOMPRESSED_LIMIT_EXCEEDED")
+                                    break
                                 with archive.open(entry) as stream:
                                     raw = stream.read(MAX_HTML + 1)
-                                counts["htmlInspected"] += 1
-                                if SCRIPT_ID.encode() not in raw:
+                                total_read += len(raw)
+                                if len(raw) != entry.file_size or len(raw) > MAX_HTML:
+                                    issues.append("ZIP_SIZE_MISMATCH_OR_LIMIT")
                                     continue
-                                record = examine(raw)
-                                if record["status"] == "V47_HASH_CONFLICT":
-                                    issues.append("KNOWN_V47_HASH_CONFLICT")
-                                if record["claimedVersion"] in HISTORICAL or record["claimedVersion"] == 47:
-                                    observations.append({"localSource": str(file) + " :: " + entry.filename, **record})
+                                counts["htmlInspected"] += 1
+                                append_candidate(observations, issues,
+                                                 str(file) + " :: " + entry.filename,
+                                                 raw, entry.filename)
                 except (ValueError, OSError, UnicodeError, BadZipFile, RuntimeError, KeyError, TypeError) as exc:
                     issues.append(type(exc).__name__ + "_CANDIDATE_NOT_VERIFIED")
     by_version = {str(v): sum(x["claimedVersion"] == v for x in observations)
                   for v in sorted(HISTORICAL)}
     return {"status": "HOLD_PARTIAL" if issues else "SCANNED_READ_ONLY",
             "scope": "LOCAL_ARCHIVE_DISCOVERY_NOT_HISTORICAL_AUTHENTICATION",
+            "contentSignatureMode": content_signatures,
             "candidateCountsByVersion": by_version,
             "observations": observations, "counts": counts,
             "issues": sorted(set(issues)),
@@ -181,9 +210,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", action="append", required=True, type=Path,
                         help="Existing local directory; repeated roots accepted. No default whole-disk scan.")
+    parser.add_argument("--content-signatures", action="store_true",
+                        help="Opt in to inspecting generic .html names within explicit roots and bounded ZIPs.")
     args = parser.parse_args(argv)
     try:
-        result = scan(args.root)
+        result = scan(args.root, content_signatures=args.content_signatures)
     except Exception as exc:
         print(json.dumps({"status": "HOLD",
                           "reason": type(exc).__name__ + ": " + str(exc),
