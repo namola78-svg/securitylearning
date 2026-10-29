@@ -27,7 +27,7 @@ def load(path):
 def git_blob_sha(path):
     """Compute Git's SHA-1 blob identifier from the exact on-disk bytes."""
     data = path.read_bytes()
-    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\\0" + data).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + bytes([0]) + data).hexdigest()
 
 
 def ids_of(package):
