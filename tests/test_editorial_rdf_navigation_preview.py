@@ -16,6 +16,9 @@ def synthetic_report():
     objective = {'id':'editorial:objective:1','kind':'objective','labelKo':'학습목표','referenceOnly':False}
     question = {'id':'editorial:question:1','kind':'question','labelKo':'문항','referenceOnly':False}
     explanation = {'id':'editorial:explanation:1','kind':'explanation','labelKo':'해설','referenceOnly':False}
+    for node in (concept, objective, question, explanation):
+        node.update(sourcePath='fixture.json', sourcePointer='/entities/0',
+                    sourceValueSha256='a'*64)
     data = {'nodes':[concept,objective,question,explanation],
             'concepts':[{'id':concept['id'],'directObjectiveIds':[objective['id']], 'directMaterialIds':[question['id']]}],
             'objectives':[{'id':objective['id'],'directConceptIds':[concept['id']], 'directMaterialIds':[question['id']], 'containingLessonIds':[]}],
@@ -87,6 +90,28 @@ class PreviewTests(unittest.TestCase):
                                                   'predicate':'sameAs', 'target':'editorial:objective:1'})
         row['counts']['directLinks'] += 1
         with self.assertRaisesRegex(ValueError,'PREVIEW_UNSUPPORTED_RELATION'):
+            preview.render(row)
+
+    def test_missing_question_index_cannot_hide_direct_explanation(self):
+        row=synthetic_report()
+        row['navigation']['questionExplanations']=[]
+        row['counts']['questionExplanations']=0
+        with self.assertRaisesRegex(ValueError, 'PREVIEW_INDEX_INCOMPLETE:questionExplanations'):
+            preview.render(row)
+
+    def test_missing_one_concept_index_cannot_hide_graph_node(self):
+        row=synthetic_report()
+        first=row['navigation']['nodes'][0]
+        extra=dict(first, id='editorial:concept:second', labelKo='추가 개념')
+        row['navigation']['nodes'].append(extra)
+        row['counts']['nodes']+=1
+        with self.assertRaisesRegex(ValueError, 'PREVIEW_INDEX_INCOMPLETE:concepts'):
+            preview.render(row)
+
+    def test_missing_or_malformed_provenance_fails_closed(self):
+        row=synthetic_report()
+        row['navigation']['nodes'][0].pop('sourceValueSha256',None)
+        with self.assertRaisesRegex(ValueError, 'PREVIEW_NODE_PROVENANCE'):
             preview.render(row)
 
     def test_prevents_false_private_status(self):
