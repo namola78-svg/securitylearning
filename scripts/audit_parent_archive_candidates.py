@@ -185,14 +185,15 @@ def scan_roots(roots, max_files=3000, max_file_bytes=64*1024*1024,
                 yield str(p), p.suffix.lower(), p.read_bytes()
 
 
-def audit(inventory, roots, max_files=3000, report_oversize=False):
+def audit(inventory, roots, max_files=3000, report_oversize=False,
+          max_file_bytes=64*1024*1024):
     declared = validate_inventory(inventory)
     require(roots, 'EXPLICIT_ROOTS_REQUIRED')
     matches, digest_methods, seen = [], Counter(), set()
     skipped = []
     files = 0
     for location, extension, content in scan_roots(
-            roots, max_files=max_files,
+            roots, max_files=max_files, max_file_bytes=max_file_bytes,
             skipped_oversized=skipped if report_oversize else None):
         files += 1
         for method, digest in calculate(content, extension).items():
