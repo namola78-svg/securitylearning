@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "C02_EDITORIAL_PACKAGE_ONLY",
+  "sourceHead": "4265c5da4e536553b02feec81618cec5e65c513a",
+  "packageHead": "f2a0c287567e2fe06531e4035842b67916c4ceaf",
+  "packagePath": "content/drafts/info-process-engineer/c02/learning-package.json",
+  "namedGraph": "urn:securitylearning:editorial-rdf:c02:f2a0c287567e2fe06531e4035842b67916c4ceaf",
+  "counts": {"entities": 53, "relations": 95, "assertions": 95},
+  "classes": {
+    "lesson": "Lesson", "objective": "Objective", "block": "Block",
+    "scenario-evidence": "ScenarioEvidence", "question": "Question",
+    "explanation": "Explanation", "flashcard": "Flashcard", "practice": "Practice",
+    "concept": "Concept", "reference": "Reference"
+  },
+  "relationRules": {
+    "usesConcept": {"source": ["block", "question", "practice"], "target": "concept"},
+    "targetsObjective": {"source": ["block", "question", "practice"], "target": "objective"},
+    "hasExplanation": {"source": ["question"], "target": "explanation"}
+  },
+  "idProjection": {
+    "editorialIri": "Preserve the existing absolute editorial: IRI exactly.",
+    "legacyLocalId": "Use urn:securitylearning:editorial-id:<source-id> as the projection node; keep the exact source ID in e:id. This is a reversible projection mapping, not a canonical ID or approval."
+  },
+  "authority": {
+    "canonicalApproval": "HOLD", "expertApproval": "HOLD", "officialMappingApproval": "HOLD",
+    "rightsStatus": "UNKNOWN", "publicationDecision": "HOLD", "publishable": false,
+    "canonicalWrites": 0, "learnerEvidenceWrites": 0
+  },
+  "notIncluded": ["other programmes", "other modules", "learner data", "runtime DTO", "production DB", "canonical authority"]
+}

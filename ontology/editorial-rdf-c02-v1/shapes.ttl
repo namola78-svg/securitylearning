@@ -1,0 +1,186 @@
+@prefix e: <urn:securitylearning:editorial-rdf:v1:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+e:EntityShape a sh:NodeShape ; sh:targetClass e:Entity ; sh:targetSubjectsOf e:id ;
+ sh:property [ sh:path e:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^(editorial:[a-z-]+:[0-9a-f-]{36}|Q([1-9]|10|11)-EXPLANATION|EX[12]-EXPLANATION)$" ; sh:message "ENTITY_ID" ] ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("lesson" "objective" "block" "scenario-evidence" "question" "explanation" "flashcard" "practice" "concept" "reference") ; sh:message "ENTITY_KIND" ] ;
+ sh:property [ sh:path e:referenceOnly ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "REFERENCE_SCOPE" ] ;
+ sh:property [ sh:path e:reviewState ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "PROPOSED" ; sh:message "ENTITY_REVIEW_HOLD" ] ;
+ sh:property [ sh:path e:rightsStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "UNKNOWN" ; sh:message "RIGHTS_HOLD" ] ;
+ sh:property [ sh:path e:publicationDecision ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ; sh:message "PUBLICATION_HOLD" ] ;
+ sh:property [ sh:path e:publishable ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ; sh:message "PUBLICATION_HOLD" ] ;
+ sh:property [ sh:path e:sourcePath ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "SOURCE_PATH" ] ;
+ sh:property [ sh:path e:sourcePointer ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^/" ; sh:message "SOURCE_POINTER" ] ;
+ sh:property [ sh:path e:sourceValueSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9a-f]{64}$" ; sh:message "SOURCE_VALUE_HASH" ] ;
+ sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ("ko") ; sh:message "LABEL_LANGUAGE" ] ;
+ sh:property [ sh:path e:canonicalId ; sh:maxCount 0 ; sh:message "CANONICAL_HOLD" ] ;
+ sh:class e:Entity ;
+ sh:severity sh:Violation .
+
+e:LessonShape a sh:NodeShape ; sh:targetClass e:Lesson ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "lesson" ; sh:message "NODE_KIND_LESSON" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:Lesson) ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "NODE_TYPE_LESSON" ] ;
+ sh:severity sh:Violation .
+
+e:ObjectiveShape a sh:NodeShape ; sh:targetClass e:Objective ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "objective" ; sh:message "NODE_KIND_OBJECTIVE" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:Objective) ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "NODE_TYPE_OBJECTIVE" ] ;
+ sh:severity sh:Violation .
+
+e:BlockShape a sh:NodeShape ; sh:targetClass e:Block ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "block" ; sh:message "NODE_KIND_BLOCK" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:Block) ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "NODE_TYPE_BLOCK" ] ;
+ sh:severity sh:Violation .
+
+e:ScenarioEvidenceShape a sh:NodeShape ; sh:targetClass e:ScenarioEvidence ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "scenario-evidence" ; sh:message "NODE_KIND_SCENARIO-EVIDENCE" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:ScenarioEvidence) ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "NODE_TYPE_SCENARIO-EVIDENCE" ] ;
+ sh:severity sh:Violation .
+
+e:QuestionShape a sh:NodeShape ; sh:targetClass e:Question ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "question" ; sh:message "NODE_KIND_QUESTION" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:Question) ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "NODE_TYPE_QUESTION" ] ;
+ sh:severity sh:Violation .
+
+e:ExplanationShape a sh:NodeShape ; sh:targetClass e:Explanation ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "explanation" ; sh:message "NODE_KIND_EXPLANATION" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:Explanation) ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "NODE_TYPE_EXPLANATION" ] ;
+ sh:severity sh:Violation .
+
+e:FlashcardShape a sh:NodeShape ; sh:targetClass e:Flashcard ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "flashcard" ; sh:message "NODE_KIND_FLASHCARD" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:Flashcard) ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "NODE_TYPE_FLASHCARD" ] ;
+ sh:severity sh:Violation .
+
+e:PracticeShape a sh:NodeShape ; sh:targetClass e:Practice ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "practice" ; sh:message "NODE_KIND_PRACTICE" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:Practice) ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "NODE_TYPE_PRACTICE" ] ;
+ sh:severity sh:Violation .
+
+e:ConceptShape a sh:NodeShape ; sh:targetClass e:Concept ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "concept" ; sh:message "NODE_KIND_CONCEPT" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:Concept skos:Concept) ; sh:minCount 3 ; sh:maxCount 3 ; sh:message "NODE_TYPE_CONCEPT" ] ;
+ sh:property [ sh:path skos:inScheme ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue e:scheme ; sh:message "CONCEPT_SCHEME" ] ;
+ sh:severity sh:Violation .
+
+e:ReferenceShape a sh:NodeShape ; sh:targetClass e:Reference ;
+ sh:property [ sh:path e:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "reference" ; sh:message "NODE_KIND_REFERENCE" ] ;
+ sh:property [ sh:path rdf:type ; sh:in (e:Entity e:Reference) ; sh:minCount 2 ; sh:maxCount 2 ; sh:message "NODE_TYPE_REFERENCE" ] ;
+ sh:severity sh:Violation .
+
+e:KindClassShape a sh:NodeShape ; sh:targetClass e:Entity ;
+ sh:xone (
+ [ sh:class e:Lesson ; sh:property [ sh:path e:kind ; sh:hasValue "lesson" ] ]
+ [ sh:class e:Objective ; sh:property [ sh:path e:kind ; sh:hasValue "objective" ] ]
+ [ sh:class e:Block ; sh:property [ sh:path e:kind ; sh:hasValue "block" ] ]
+ [ sh:class e:ScenarioEvidence ; sh:property [ sh:path e:kind ; sh:hasValue "scenario-evidence" ] ]
+ [ sh:class e:Question ; sh:property [ sh:path e:kind ; sh:hasValue "question" ] ]
+ [ sh:class e:Explanation ; sh:property [ sh:path e:kind ; sh:hasValue "explanation" ] ]
+ [ sh:class e:Flashcard ; sh:property [ sh:path e:kind ; sh:hasValue "flashcard" ] ]
+ [ sh:class e:Practice ; sh:property [ sh:path e:kind ; sh:hasValue "practice" ] ]
+ [ sh:class e:Concept ; sh:property [ sh:path e:kind ; sh:hasValue "concept" ] ]
+ [ sh:class e:Reference ; sh:property [ sh:path e:kind ; sh:hasValue "reference" ] ]
+ ) ;
+ sh:severity sh:Violation .
+
+e:containsDirectionShape a sh:NodeShape ; sh:targetSubjectsOf e:contains ;
+ sh:property [ sh:path e:contains ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:or ([ sh:class e:Objective ] [ sh:class e:Block ] [ sh:class e:ScenarioEvidence ] [ sh:class e:Question ] [ sh:class e:Explanation ] [ sh:class e:Flashcard ] [ sh:class e:Practice ] [ sh:class e:Concept ] [ sh:class e:Reference ]) ; sh:message "RANGE_contains" ] ;
+ sh:class e:Entity ; sh:or ([ sh:class e:Lesson ]) ;
+ sh:severity sh:Violation .
+
+e:targetsObjectiveDirectionShape a sh:NodeShape ; sh:targetSubjectsOf e:targetsObjective ;
+ sh:property [ sh:path e:targetsObjective ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:or ([ sh:class e:Objective ]) ; sh:message "RANGE_targetsObjective" ] ;
+ sh:class e:Entity ; sh:or ([ sh:class e:Block ] [ sh:class e:Question ] [ sh:class e:Explanation ] [ sh:class e:Flashcard ] [ sh:class e:Practice ]) ;
+ sh:severity sh:Violation .
+
+e:usesConceptDirectionShape a sh:NodeShape ; sh:targetSubjectsOf e:usesConcept ;
+ sh:property [ sh:path e:usesConcept ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:or ([ sh:class e:Concept ]) ; sh:message "RANGE_usesConcept" ] ;
+ sh:class e:Entity ; sh:or ([ sh:class e:Objective ] [ sh:class e:Block ] [ sh:class e:Question ] [ sh:class e:Explanation ] [ sh:class e:Flashcard ] [ sh:class e:Practice ]) ;
+ sh:severity sh:Violation .
+
+e:usesEvidenceDirectionShape a sh:NodeShape ; sh:targetSubjectsOf e:usesEvidence ;
+ sh:property [ sh:path e:usesEvidence ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:or ([ sh:class e:ScenarioEvidence ]) ; sh:message "RANGE_usesEvidence" ] ;
+ sh:class e:Entity ; sh:or ([ sh:class e:Block ] [ sh:class e:Question ] [ sh:class e:Practice ]) ;
+ sh:severity sh:Violation .
+
+e:hasExplanationDirectionShape a sh:NodeShape ; sh:targetSubjectsOf e:hasExplanation ;
+ sh:property [ sh:path e:hasExplanation ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:or ([ sh:class e:Explanation ]) ; sh:message "RANGE_hasExplanation" ] ;
+ sh:class e:Entity ; sh:or ([ sh:class e:Question ]) ;
+ sh:severity sh:Violation .
+
+e:citesPrimarySourceDirectionShape a sh:NodeShape ; sh:targetSubjectsOf e:citesPrimarySource ;
+ sh:property [ sh:path e:citesPrimarySource ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:or ([ sh:class e:Reference ]) ; sh:message "RANGE_citesPrimarySource" ] ;
+ sh:class e:Entity ; sh:or ([ sh:class e:Lesson ] [ sh:class e:Block ]) ;
+ sh:severity sh:Violation .
+
+e:citesTechnicalSourceDirectionShape a sh:NodeShape ; sh:targetSubjectsOf e:citesTechnicalSource ;
+ sh:property [ sh:path e:citesTechnicalSource ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:or ([ sh:class e:Reference ]) ; sh:message "RANGE_citesTechnicalSource" ] ;
+ sh:class e:Entity ; sh:or ([ sh:class e:Block ]) ;
+ sh:severity sh:Violation .
+
+e:hasProgrammeContextSourceDirectionShape a sh:NodeShape ; sh:targetSubjectsOf e:hasProgrammeContextSource ;
+ sh:property [ sh:path e:hasProgrammeContextSource ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:or ([ sh:class e:Reference ]) ; sh:message "RANGE_hasProgrammeContextSource" ] ;
+ sh:class e:Entity ; sh:or ([ sh:class e:Lesson ]) ;
+ sh:severity sh:Violation .
+
+e:relatedEditorialContextDirectionShape a sh:NodeShape ; sh:targetSubjectsOf e:relatedEditorialContext ;
+ sh:property [ sh:path e:relatedEditorialContext ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:or ([ sh:class e:Concept ] [ sh:class e:Objective ]) ; sh:message "RANGE_relatedEditorialContext" ] ;
+ sh:class e:Entity ; sh:or ([ sh:class e:Concept ]) ;
+ sh:severity sh:Violation .
+
+e:QuestionPathShape a sh:NodeShape ; sh:targetClass e:Question ;
+ sh:property [ sh:path e:usesConcept ; sh:minCount 1 ; sh:message "QUESTION_CONCEPT_REQUIRED" ] ;
+ sh:property [ sh:path e:targetsObjective ; sh:minCount 1 ; sh:message "QUESTION_OBJECTIVE_REQUIRED" ] ;
+ sh:property [ sh:path e:hasExplanation ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "QUESTION_EXPLANATION_REQUIRED" ] ;
+ sh:severity sh:Violation .
+
+e:ExplanationPathShape a sh:NodeShape ; sh:targetClass e:Explanation ;
+ sh:sparql [ sh:message "EXPLANATION_QUESTION_REQUIRED" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> SELECT $this WHERE { $this e:id ?id . FILTER(?id NOT IN ("EX1-EXPLANATION", "EX2-EXPLANATION")) FILTER NOT EXISTS { ?question e:hasExplanation $this } }""" ] ;
+ sh:severity sh:Violation .
+
+e:ConceptIncomingShape a sh:NodeShape ; sh:targetClass e:Concept ;
+ sh:sparql [ sh:message "PRIMARY_CONCEPT_ORPHAN" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this WHERE { $this e:referenceOnly false . FILTER NOT EXISTS { ?s e:usesConcept $this } }""" ] ;
+ sh:severity sh:Violation .
+
+e:ObjectiveIncomingShape a sh:NodeShape ; sh:targetClass e:Objective ;
+ sh:sparql [ sh:message "PRIMARY_OBJECTIVE_ORPHAN" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this WHERE { $this e:referenceOnly false . FILTER NOT EXISTS { ?s e:targetsObjective $this } }""" ] ;
+ sh:severity sh:Violation .
+
+e:AssertionShape a sh:NodeShape ; sh:targetClass e:Assertion ; sh:targetSubjectsOf rdf:subject ;
+ sh:property [ sh:path rdf:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:message "ASSERTION_SUBJECT" ] ;
+ sh:property [ sh:path rdf:predicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:contains e:targetsObjective e:usesConcept e:usesEvidence e:hasExplanation e:citesPrimarySource e:citesTechnicalSource e:hasProgrammeContextSource e:relatedEditorialContext) ; sh:message "ASSERTION_PREDICATE" ] ;
+ sh:property [ sh:path rdf:object ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:message "ASSERTION_OBJECT" ] ;
+ sh:property [ sh:path e:reviewState ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "PROPOSED" ; sh:message "ASSERTION_REVIEW_HOLD" ] ;
+ sh:property [ sh:path e:officialMapping ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ; sh:message "OFFICIAL_MAPPING_HOLD" ] ;
+ sh:property [ sh:path e:sourcePath ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "SOURCE_PATH" ] ;
+ sh:property [ sh:path e:sourcePointer ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^/" ; sh:message "SOURCE_POINTER" ] ;
+ sh:property [ sh:path e:sourceValueSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ; sh:message "SOURCE_VALUE_HASH" ] ;
+ sh:property [ sh:path e:canonicalRelationId ; sh:maxCount 0 ; sh:message "CANONICAL_HOLD" ] ;
+ sh:nodeKind sh:IRI ; sh:class e:Assertion ;
+ sh:severity sh:Violation .
+
+e:ProjectionPolicyShape a sh:NodeShape ; sh:targetNode e:projection ;
+ sh:property [ sh:path e:sourceHead ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "4265c5da4e536553b02feec81618cec5e65c513a" ; sh:message "SOURCE_HEAD" ] ;
+ sh:property [ sh:path e:canonicalApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ; sh:message "CANONICAL_HOLD" ] ;
+ sh:property [ sh:path e:expertApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ; sh:message "EXPERT_HOLD" ] ;
+ sh:property [ sh:path e:officialMappingApproval ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ; sh:message "OFFICIAL_MAPPING_HOLD" ] ;
+ sh:property [ sh:path e:publicationDecision ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "HOLD" ; sh:message "PUBLICATION_HOLD" ] ;
+ sh:property [ sh:path e:semanticEquivalenceApproved ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ; sh:message "IDENTITY_HOLD" ] ;
+ sh:property [ sh:path e:publishable ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue false ; sh:message "PUBLICATION_HOLD" ] ;
+ sh:property [ sh:path e:canonicalWrites ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue 0 ; sh:message "CANONICAL_WRITES_ZERO" ] ;
+ sh:property [ sh:path e:learnerEvidenceWrites ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue 0 ; sh:message "LEARNER_WRITES_ZERO" ] ;
+ sh:sparql [ sh:message "ID_IRI_MISMATCH" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?node e:id ?id . FILTER(!((STRSTARTS(str(?id), "editorial:") && str(?node) = str(?id)) || (!STRSTARTS(str(?id), "editorial:") && str(?node) = CONCAT("urn:securitylearning:editorial-id:", ENCODE_FOR_URI(str(?id))))) ) BIND(?id AS ?value) }""" ] ;
+ sh:sparql [ sh:message "DUPLICATE_ID" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?value e:id ?id . ?other e:id ?id . FILTER(?other != ?value) }""" ] ;
+ sh:sparql [ sh:message "ASSERTION_EDGE_MISMATCH" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?value a e:Assertion ; rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o . FILTER NOT EXISTS { ?s ?p ?o } }""" ] ;
+ sh:sparql [ sh:message "DUPLICATE_ASSERTION" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?value a e:Assertion ; rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o . FILTER EXISTS { ?other rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o . FILTER(?other != ?value) } }""" ] ;
+ sh:sparql [ sh:message "UNKNOWN_RDF_TYPE" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?value a ?type . FILTER(?type NOT IN (e:Entity, e:Assertion, e:Projection, e:Lesson, e:Objective, e:Block, e:ScenarioEvidence, e:Question, e:Explanation, e:Flashcard, e:Practice, e:Concept, e:Reference, rdf:Statement, <http://www.w3.org/2004/02/skos/core#Concept>, <http://www.w3.org/2004/02/skos/core#ConceptScheme>)) }""" ] ;
+ sh:sparql [ sh:message "UNTYPED_SUBJECT" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?value ?p ?o . FILTER NOT EXISTS { ?value a ?type } }""" ] ;
+ sh:sparql [ sh:message "REFERENCE_SCOPE_ESCALATION" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?value e:referenceOnly true . FILTER(?value NOT IN (<editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0>, <editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb>, <editorial:objective:a7518683-42a0-5c1b-9906-7f4a80b0b47c>)) }""" ] ;
+ sh:sparql [ sh:message "CONTEXT_DIRECTION_OR_ID_DRIFT" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?s e:relatedEditorialContext ?o . FILTER(!((?s = <editorial:concept:3fc3f569-0ced-5090-a309-d5c9cffa6b5e> && ?o = <editorial:concept:37531393-db48-5e28-aa9e-90e9e7fdc8b0>) || (?s = <editorial:concept:cda97af6-e3f5-563b-a102-ed31e1eb0259> && ?o = <editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb>) || (?s = <editorial:concept:da8ff925-11eb-594f-94f0-4ee00d67b4b9> && ?o = <editorial:objective:a7518683-42a0-5c1b-9906-7f4a80b0b47c>) || (?s = <editorial:concept:5b3baa31-7b36-5151-be60-7b9279eb6773> && ?o = <editorial:concept:6ce5ba0e-9cbe-513f-a4ae-2ad40e13f4e2>))) BIND(?s AS ?value) }""" ] ;
+ sh:sparql [ sh:message "SOURCE_PROFILE_DOMAIN" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?value a e:Assertion ; e:sourcePath ?path ; rdf:subject ?s ; rdf:predicate ?p . ?s e:kind ?kind . FILTER((?path IN ("content/drafts/isms-p-auditor/control-evidence/learning-package.json", "content/drafts/cppg/purpose-retention/learning-package.json", "content/drafts/info-sec-engineer/log-evidence/learning-package.json", "content/drafts/info-sec-industrial-engineer/file-access/learning-package.json", "content/drafts/info-process-industrial-engineer/tables-keys/learning-package.json", "content/drafts/info-process-industrial-engineer/scheduling-basics/learning-supplement.json") && ((?p = e:usesConcept && ?kind IN ("objective", "explanation")) || (?p = e:targetsObjective && ?kind = "explanation") || (?p = e:citesPrimarySource && ?kind != "block"))) || (?path IN ("content/drafts/sw-weakness/object-authorization/learning-package.json", "content/drafts/sw-weakness/upload-metadata/learning-package.json") && ((?p = e:usesEvidence && ?kind = "block") || (?p = e:citesPrimarySource && ?kind != "lesson"))) || (?path = "content/drafts/info-process-engineer/c02/learning-package.json" && ((?p = e:usesConcept && ?kind NOT IN ("block", "question", "practice")) || (?p = e:targetsObjective && ?kind NOT IN ("block", "question", "practice")) || (?p = e:hasExplanation && ?kind != "question") || ?p NOT IN (e:usesConcept, e:targetsObjective, e:hasExplanation)))) }""" ] ;
+ sh:sparql [ sh:message "UNSUPPORTED_OR_SEMANTIC_PROMOTION_PREDICATE" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?s ?p ?o . FILTER(?p NOT IN (<urn:securitylearning:editorial-rdf:v1:id>, <urn:securitylearning:editorial-rdf:v1:kind>, <urn:securitylearning:editorial-rdf:v1:referenceOnly>, <urn:securitylearning:editorial-rdf:v1:reviewState>, <urn:securitylearning:editorial-rdf:v1:rightsStatus>, <urn:securitylearning:editorial-rdf:v1:publicationDecision>, <urn:securitylearning:editorial-rdf:v1:publishable>, <urn:securitylearning:editorial-rdf:v1:sourcePath>, <urn:securitylearning:editorial-rdf:v1:sourcePointer>, <urn:securitylearning:editorial-rdf:v1:sourceValueSha256>, <urn:securitylearning:editorial-rdf:v1:officialMapping>, <urn:securitylearning:editorial-rdf:v1:sourceHead>, <urn:securitylearning:editorial-rdf:v1:scope>, <urn:securitylearning:editorial-rdf:v1:canonicalApproval>, <urn:securitylearning:editorial-rdf:v1:expertApproval>, <urn:securitylearning:editorial-rdf:v1:officialMappingApproval>, <urn:securitylearning:editorial-rdf:v1:semanticEquivalenceApproved>, <urn:securitylearning:editorial-rdf:v1:canonicalWrites>, <urn:securitylearning:editorial-rdf:v1:learnerEvidenceWrites>, <urn:securitylearning:editorial-rdf:v1:readingOrderJson>, <urn:securitylearning:editorial-rdf:v1:inputManifestSha256>, <urn:securitylearning:editorial-rdf:v1:contains>, <urn:securitylearning:editorial-rdf:v1:targetsObjective>, <urn:securitylearning:editorial-rdf:v1:usesConcept>, <urn:securitylearning:editorial-rdf:v1:usesEvidence>, <urn:securitylearning:editorial-rdf:v1:hasExplanation>, <urn:securitylearning:editorial-rdf:v1:citesPrimarySource>, <urn:securitylearning:editorial-rdf:v1:citesTechnicalSource>, <urn:securitylearning:editorial-rdf:v1:hasProgrammeContextSource>, <urn:securitylearning:editorial-rdf:v1:relatedEditorialContext>, rdf:type, rdf:subject, rdf:predicate, rdf:object, <http://www.w3.org/2004/02/skos/core#prefLabel>, <http://www.w3.org/2004/02/skos/core#inScheme>)) BIND(?p AS ?value) }""" ] ;
+ sh:sparql [ sh:message "UNREIFIED_EDGE" ; sh:select """PREFIX e: <urn:securitylearning:editorial-rdf:v1:> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT $this ?value WHERE { ?s ?p ?o . FILTER(?p IN (<urn:securitylearning:editorial-rdf:v1:contains>, <urn:securitylearning:editorial-rdf:v1:targetsObjective>, <urn:securitylearning:editorial-rdf:v1:usesConcept>, <urn:securitylearning:editorial-rdf:v1:usesEvidence>, <urn:securitylearning:editorial-rdf:v1:hasExplanation>, <urn:securitylearning:editorial-rdf:v1:citesPrimarySource>, <urn:securitylearning:editorial-rdf:v1:citesTechnicalSource>, <urn:securitylearning:editorial-rdf:v1:hasProgrammeContextSource>, <urn:securitylearning:editorial-rdf:v1:relatedEditorialContext>)) FILTER NOT EXISTS { ?a a e:Assertion ; rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o } BIND(?s AS ?value) }""" ] ;
+ sh:severity sh:Violation .
+

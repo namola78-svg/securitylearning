@@ -1,0 +1,40 @@
+{
+  "observedAt": "2026-10-28T22:52:00+09:00",
+  "headSha": "a423298e37a350d83aa09e3a3fb5bd7eb0e8ecd4",
+  "status": "REMOTE_NOT_RUN",
+  "runs": [
+    {
+      "runId": 40700378606,
+      "name": "C02 schema, RDF and SHACL",
+      "conclusion": "failure",
+      "jobs": [{"name": "c02-standards", "runnerId": 0, "steps": [], "execution": "NOT_RUN"}]
+    },
+    {
+      "runId": 40700378633,
+      "name": "C02 editorial learning package",
+      "conclusion": "failure",
+      "jobs": [{"name": "c02-learning-package", "runnerId": 0, "steps": [], "execution": "NOT_RUN"}]
+    },
+    {
+      "runId": 40700378326,
+      "name": "PR CI",
+      "conclusion": "failure",
+      "jobs": [
+        {"name": "Web checks", "runnerId": 0, "steps": [], "execution": "NOT_RUN"},
+        {"name": "Browser regressions", "runnerId": 0, "steps": [], "execution": "NOT_RUN"},
+        {"name": "Flashcards (development)", "runnerId": 0, "steps": [], "execution": "NOT_RUN"},
+        {"name": "Flashcards (production)", "runnerId": 0, "steps": [], "execution": "NOT_RUN"}
+      ]
+    },
+    {
+      "runId": 40700379031,
+      "name": "Editorial content integrity",
+      "conclusion": "failure",
+      "jobs": [
+        {"name": "Editorial integrity and mutation regressions", "runnerId": 0, "steps": [], "execution": "NOT_RUN"},
+        {"name": "Full editorial schema engine", "runnerId": 0, "steps": [], "execution": "NOT_RUN"}
+      ]
+    }
+  ],
+  "limits": ["The returned records show no runner and no steps; the reason the jobs did not start is not established.", "Local validation evidence remains separate from these remote workflow states."]
+}
