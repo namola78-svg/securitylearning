@@ -54,6 +54,25 @@ class WindowsEditorialPathContract(unittest.TestCase):
         self.assertFalse(changes)
         self.assertTrue(issues)
 
+    def test_parent_directory_escape_rejected(self):
+        for stored in ("../secret", "content/../secret", "content/../../secret",
+                       "content/./secret", "content//secret"):
+            with self.subTest(stored=stored):
+                _, changes, issues = mod.canonicalize_and_compare(
+                    {"file": stored.replace("/", "\\")}, {"file": stored})
+                self.assertEqual(changes, [])
+                self.assertTrue(issues)
+
+    def test_allowed_roots_still_work(self):
+        for stored in ("content/a.json", "scripts/validate.py", "ontology/spec.md",
+                       "web/lib/a.ts", ".github/workflows/pr.yml"):
+            with self.subTest(stored=stored):
+                normalized, changes, issues = mod.canonicalize_and_compare(
+                    {"path": stored.replace("/", "\\")}, {"path": stored})
+                self.assertEqual(normalized, {"path": stored})
+                self.assertEqual(len(changes), 1)
+                self.assertEqual(issues, [])
+
     def test_missing_key_and_list_length_fail(self):
         _, _, issues = mod.canonicalize_and_compare({"v": [1]}, {"v": [1, 2], "publicationDecision": "HOLD"})
         self.assertGreaterEqual(len(issues), 2)

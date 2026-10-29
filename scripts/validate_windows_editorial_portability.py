@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
-RELATIVE_ROOTS = ("content/", "scripts/", "ontology/", "web/", ".github/", "../", "./")
+REPOSITORY_ROOTS = frozenset({"content", "scripts", "ontology", "web", ".github"})
 SEVEN_ALLOWED = {
     '$["osReading"]["path"]',
     '$["sqlSequence"][0]["path"]',
@@ -24,7 +24,15 @@ SEVEN_ALLOWED = {
 
 
 def _is_known_repo_path(saved: str) -> bool:
-    return saved.startswith(RELATIVE_ROOTS)
+    """Require a canonical repository-relative POSIX path; never accept traversal."""
+    if not isinstance(saved, str) or "\\" in saved or any(
+        control in saved for control in ("\x00", "\r", "\n")
+    ):
+        return False
+    segments = saved.split("/")
+    return len(segments) >= 2 and segments[0] in REPOSITORY_ROOTS and all(
+        segment not in ("", ".", "..") for segment in segments
+    )
 
 
 def _allowed_path(actual: Any, saved: Any, where: str, gate: str) -> bool:
