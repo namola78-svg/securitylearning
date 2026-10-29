@@ -1,11 +1,12 @@
 """Pure offline pin preflight regressions; never substitutes for SHACL."""
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -18,6 +19,8 @@ class PinnedSourceTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
+        # Fixture-only config: preserve LF bytes even on Windows/global autocrlf=true.
+        subprocess.run(['git', '-C', str(self.root), 'config', 'core.autocrlf', 'false'], check=True)
         self.rel = 'content/synthetic-source.json'
         self.input = self.root / self.rel
         self.input.parent.mkdir(parents=True)
@@ -43,6 +46,13 @@ class PinnedSourceTests(unittest.TestCase):
         self.assertEqual(report['uniqueFiles'],1)
         self.assertEqual(report['pyshacl'],'NOT_RUN')
         self.assertEqual(report['publicationDecision'],'HOLD')
+
+    def test_windows_profile_path_does_not_become_backslash_input(self):
+        # Emulate WindowsPath semantics on non-Windows CI as well.
+        with patch.object(pf, 'PROFILE', PureWindowsPath('ontology/editorial-rdf-v1')):
+            report = self.run_audit()
+        self.assertEqual(report['status'], 'PASS_SCOPED')
+        self.assertEqual(report['totalSourceRows'], 2)
 
     def test_crlf_or_raw_byte_drift_is_rejected(self):
         self.input.write_bytes(self.input.read_bytes().replace(b'\n', b'\r\n'))
