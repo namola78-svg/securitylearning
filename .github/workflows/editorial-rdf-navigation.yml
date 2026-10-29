@@ -1,0 +1,53 @@
+name: Private editorial RDF navigation
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/editorial_rdf_navigation.py'
+      - 'tests/test_editorial_rdf_navigation.py'
+      - 'ontology/editorial-rdf-v1/PRIVATE_NAVIGATION.ko.md'
+      - 'scripts/editorial_rdf.py'
+      - 'scripts/editorial_rdf_supplemental.py'
+      - 'scripts/editorial_rdf_declared.py'
+      - 'scripts/editorial_rdf_combined.py'
+      - 'ontology/editorial-rdf-v1/requirements.lock'
+      - '.github/workflows/editorial-rdf-navigation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  private-navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact candidate head
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Setup Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned RDF engines
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r ontology/editorial-rdf-v1/requirements.lock
+      - name: Test read-only navigation boundaries
+        run: python -m unittest discover -s tests -p test_editorial_rdf_navigation.py -v
+      - name: Validate full pinned graphs and build private index
+        run: |
+          python scripts/editorial_rdf_navigation.py --output "$RUNNER_TEMP/private-navigation.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ['RUNNER_TEMP']) / 'private-navigation.json'
+          result = json.loads(p.read_text(encoding='utf-8'))
+          assert result['status'] == 'PRIVATE_CANDIDATE'
+          assert result['declaredReferences']['count'] == 33
+          hold = result['authority']
+          assert hold['publicationDecision'] == 'HOLD' and hold['rightsStatus'] == 'UNKNOWN'
+          assert hold['publishable'] is False
+          assert hold['canonicalWrites'] == hold['learnerEvidenceWrites'] == 0
+          assert result['navigation']['concepts'] and result['navigation']['objectives']
+          PY
