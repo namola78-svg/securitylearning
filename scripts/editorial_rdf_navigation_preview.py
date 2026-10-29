@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from html import escape
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -47,9 +48,16 @@ def verify(report):
         require(isinstance(row, dict), 'PREVIEW_NODE_TYPE')
         ident, kind = row.get('id'), row.get('kind')
         require(isinstance(ident, str) and ident.startswith('editorial:')
-                and ident not in nodes and isinstance(kind, str)
-                and isinstance(row.get('labelKo'), str)
+                and ident not in nodes and kind in {'lesson', 'objective', 'block',
+                'scenario-evidence', 'question', 'explanation', 'flashcard',
+                'practice', 'concept', 'reference'}
+                and isinstance(row.get('labelKo'), str) and bool(row['labelKo'].strip())
                 and type(row.get('referenceOnly')) is bool, 'PREVIEW_NODE_INVALID')
+        require(isinstance(row.get('sourcePath'), str) and bool(row['sourcePath'])
+                and isinstance(row.get('sourcePointer'), str) and row['sourcePointer'].startswith('/')
+                and isinstance(row.get('sourceValueSha256'), str)
+                and re.fullmatch(r'[0-9a-f]{64}', row['sourceValueSha256']),
+                'PREVIEW_NODE_PROVENANCE')
         nodes[ident] = row
     def link_ids(ids, allowed):
         require(isinstance(ids, list) and len(ids) == len(set(map(str, ids))), 'PREVIEW_LINK_DUPLICATE')
@@ -73,6 +81,17 @@ def verify(report):
             for field, allowed in fields:
                 link_ids(row.get(field), allowed)
     require(len(data['concepts']) > 0 and len(data['objectives']) > 0, 'PREVIEW_EMPTY_INDEX')
+    # Index rows are a complete projection of all node types, not a selective
+    # allowlist. Otherwise a forged/malformed JSON could silently hide a node,
+    # its links, or a question's existing explanation without changing the graph.
+    for group, kind, id_key in (
+        ('concepts', 'concept', 'id'),
+        ('objectives', 'objective', 'id'),
+        ('questionExplanations', 'question', 'questionId'),
+    ):
+        expected_ids = {ident for ident, node in nodes.items() if node['kind'] == kind}
+        recorded_ids = {row[id_key] for row in data[group]}
+        require(recorded_ids == expected_ids, 'PREVIEW_INDEX_INCOMPLETE:' + group)
     allowed = {
         'contains': ({'lesson'}, {'objective', 'block', 'scenario-evidence', 'question',
                                    'explanation', 'flashcard', 'practice', 'concept', 'reference'}),
