@@ -109,10 +109,10 @@ class HistoricalArchiveCandidateTests(unittest.TestCase):
 
     def test_incomplete_scan_reports_oversized_files_without_approval(self):
         p = self.root/'huge.json'
-        with p.open('wb') as stream:
-            stream.truncate(64*1024*1024 + 1)
+        p.write_bytes(b'x'*101)
         (self.root/'small.json').write_text('{"hello":"world"}')
-        result = a.audit(self.report, [self.root], report_oversize=True)
+        result = a.audit(self.report, [self.root], report_oversize=True,
+                         max_file_bytes=100)
         self.assertEqual(
             result['status'],
             'PASS_SCOPED_ARCHIVE_SEARCH_PARTIAL_EXTERNAL_BYTES_HOLD')
