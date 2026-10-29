@@ -10,6 +10,7 @@ on:
       - 'scripts/check_eight_package_c02.py'
       - 'scripts/validate_c02_navigation_overlay.py'
       - 'tests/test_eight_package_c02_gate.py'
+      - 'tests/test_c02_navigation_overlay_regressions.py'
       - '.github/workflows/eight-package-c02-validation.yml'
   workflow_dispatch:
 
@@ -35,3 +36,5 @@ jobs:
         run: python scripts/validate_c02_navigation_overlay.py
       - name: Eight-package negative regressions
         run: python -m unittest discover -s tests -p 'test_eight_package_c02_gate.py' -v
+      - name: Navigation relation diagnostic regressions
+        run: python -m unittest discover -s tests -p 'test_c02_navigation_overlay_regressions.py' -v
