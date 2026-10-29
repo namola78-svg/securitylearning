@@ -34,3 +34,21 @@ Windows PowerShell에서는 예를 들어 `--output "$env:TEMP\sl-verified-previ
 - **NOT_RUN**: 실제 전체 고정 입력 재생성 및 pySHACL 0.30.1 실행(현재 격리 환경에 pySHACL 및 설치 가능한 패키지 접근 부재), 브라우저·Next.js·HTTP, 원격 CI 실제 job steps. 원격 실행 성공이 확인되지 않은 새 HEAD는 `VALIDATION_HOLD`.
 - 과거 PR #138~#147의 실행 근거를 새 HEAD의 성공으로 전용하지 않는다. 기존 코드·shapes·원본 입력·과거 검증 JSON을 변경하지 않는다.
 - 실제 사람 승인 미부여·권리 UNKNOWN·의미/공식 매핑 미승인·`canonicalApproval=HOLD`·`publicationDecision=HOLD`·`publishable=false`·canonical/learner Evidence 쓰기 0 유지. main 병합/운영 배포/공개 없음.
+
+## 의존성 없는 입력 사전검사 — 2026-10-29 후속
+
+실행 환경에 `pySHACL`이 없어도 **소스 무결성/Windows 줄바꿈 문제를 독립 진단**할 수 있도록 `scripts/editorial_rdf_source_preflight.py`를 추가한다. 이 명령은 표준 라이브러리와 기존 Git CLI만 이용하며 네트워크·DB·파일 쓰기·승인 상태 전이를 수행하지 않는다.
+
+```powershell
+# 반드시 전체 PR #148 작업 트리의 저장소 루트에서 실행
+python scripts/editorial_rdf_source_preflight.py
+python -m unittest discover -s tests -p test_editorial_rdf_source_preflight.py -v
+```
+
+- `inputs.json`의 고정 SHA-256 및 `supplemental-inputs.json`의 고정 SHA-256, source HEAD, 입력 파일의 원본 SHA-256·Git blob SHA-1·Git index mode를 서로 대조한다. 기본 20행 + 보충 4행의 총 **24개 pin 기록**을 검사하며, 중복 입력은 같은 pin인지 확인한다. 이 과정은 기존 RDF 생성기의 원본 검사를 **대체하지 않으며** 기존 생성기를 느슨하게 변경하지 않는다.
+- 실제 변경 바이트(CRLF 변환 포함)·누락 파일·manifest 변경·Git mode 불일치·JSON 중복 키·경로 이탈·부분 checkout을 각 오류로 구분한다. Windows에서도 Git index mode를 기준으로 검사하되, 이것을 POSIX 실파일 executable bit 검사나 SHACL 검사로 주장하지 않는다.
+- GitHub PR #148 HEAD `90b87c8cfc943aa3243cb822cfce315de98d121e`에서 API로 조회한 Git tree(1449 항목, truncated=false) 기준, manifest 두 개가 선언한 **24/24 Git blob/mode 일치**를 읽기 전용으로 확인했다. 이는 **원격 Git 트리 검증**이며 현 로컬 부분 작업본에서 위 CLI가 성공 실행됐다는 뜻이 아니다.
+- 로컬 격리 합성 회귀 **8/8 PASS**, Python 구문 검사 PASS. 현재 로컬에는 전체 Git checkout이 없어 직접 사전검사 실행은 명시적으로 `FULL_GIT_CHECKOUT_REQUIRED` / exit 1을 반환했다. 기존 탐색/미리보기 합성 회귀 24/24 PASS 기록은 별도 보존.
+- 전체 실제 RDF 파싱·pySHACL Core/SPARQL·JOIN 결합·HTML 생성의 신규 전체 PASS는 여전히 **NOT_RUN / ENVIRONMENT_UNAVAILABLE**. 권리 UNKNOWN·승인 미부여·publication HOLD·canonical/learner 쓰기 0 유지. 무결성 검사 PASS는 승인·공개 허가가 아니다.
+
+새 CI는 RDF 엔진 설치 **전에** 위 8개 회귀와 소스 사전검사를 수행하고, 그 다음 기존 pin된 엔진 설치·RDF 검증·HTML 생성으로 진입한다. 원격 runner에서 실제 명령이 실행되지 않으면 모두 `NOT_RUN`으로 기록한다.
