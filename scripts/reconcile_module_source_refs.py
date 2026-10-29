@@ -95,6 +95,10 @@ def resolve_module(root, tracked, path, local_ids=()):
                 require(claimed_id is None or claimed_id == sid,
                         "SOURCE_REFERENCE_ID_CONFLICT:" + path)
                 file_name = source.get("snapshotFile")
+                if source_name == "currentSourceReference":
+                    require(file_name is not None and
+                            source.get("entitySha256") is not None,
+                            "CURRENT_SOURCE_PIN_REQUIRED:" + path)
                 if file_name is not None:
                     require(isinstance(file_name, str) and
                             SNAPSHOT_NAME.fullmatch(file_name),
@@ -108,6 +112,8 @@ def resolve_module(root, tracked, path, local_ids=()):
                             "INVALID_SOURCE_POINTER:" + path)
                     pointer_claims += 1
                 entity_hash = source.get("entitySha256")
+                require(file_name is None or entity_hash is not None,
+                        "PINNED_SOURCE_HASH_MISSING:" + path)
                 if entity_hash is not None:
                     require(isinstance(entity_hash, str) and
                             SHA256.fullmatch(entity_hash),
@@ -118,18 +124,28 @@ def resolve_module(root, tracked, path, local_ids=()):
             candidates = by_id.get(sid, [])
             matched = [(candidate, claim) for candidate in candidates
                        for claim in claims if candidate["hash"] == claim["sha"]]
+            # Every explicit snapshot+hash claim must match that named
+            # snapshot. A successful hash match in another version must
+            # never hide drift in the version the module actually pinned.
+            def pinned_match(claim):
+                return any(
+                    cand["path"] == directory + "/" + claim["snapshot"]
+                    and cand["hash"] == claim["sha"]
+                    for cand in candidates
+                )
+
             current_claims = [c for c in claims
                               if c["source"] == "currentSourceReference"
                               and c["snapshot"] is not None]
-            current_ok = all(any(
-                cand["hash"] == claim["sha"] and
-                cand["path"] == directory + "/" + claim["snapshot"]
-                for cand in candidates
-            ) for claim in current_claims)
+            legacy_claims = [c for c in claims
+                             if c["source"] == "sourceReference"
+                             and c["snapshot"] is not None]
             if not candidates:
                 verdict = "MISSING_SNAPSHOT_ID"
-            elif not current_ok:
+            elif not all(pinned_match(c) for c in current_claims):
                 verdict = "CURRENT_SNAPSHOT_PIN_CONFLICT"
+            elif not all(pinned_match(c) for c in legacy_claims):
+                verdict = "LEGACY_SNAPSHOT_PIN_CONFLICT"
             elif not matched:
                 verdict = "SNAPSHOT_HASH_CONFLICT"
             else:
