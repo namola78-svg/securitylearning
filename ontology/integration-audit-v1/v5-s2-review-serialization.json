@@ -1,0 +1,59 @@
+{
+  "format": "securitylearning.v5-s2-review-serialization-source-contract",
+  "version": "5.2",
+  "stage": "ISOLATED_REVIEW_GENERATOR_CANDIDATE_NOT_APPROVED",
+  "parentHead180": "a652e41e69e1c8f7caf0578681e7b886cd823c63",
+  "sourceHead170": "2fdc4d28f11ca619463915d46009602494eff53a",
+  "carried": [
+    {
+      "path": "scripts/content_integrity.py",
+      "parentBlob": "87448a89ddd3fd8516a4629d3c531e59f8599647",
+      "sourceBlob": "ae46236df255e9a3c0b5ebf6723b961149be19b8"
+    },
+    {
+      "path": "scripts/editorial_review_handoff.py",
+      "parentBlob": "11b363e3dfe4f236ff77cce621ccb3e076ec0cd0",
+      "sourceBlob": "4a161e2e81c29e03f1d52f6abde6227493358e77"
+    },
+    {
+      "path": "scripts/security_annotation_review.py",
+      "parentBlob": "be0427d785450348537d7fc1b08fd07ceee9f8a3",
+      "sourceBlob": "f6f9e9524496264f4eca41f71f10d9e1ff09e9fb"
+    }
+  ],
+  "unchanged": {
+    "v5S1Manifest": "ontology/integration-audit-v1/v5-s1-input-stability.json",
+    "v5S1ManifestBlob": "3a030b7280c6384435664f4eb4c62dc6649f4d62",
+    "v5SelectionManifest": "ontology/integration-audit-v1/successor-v5-selection-hold.json",
+    "v5SelectionManifestBlob": "4fd72d34e7f91a8fd8030af2bf2c6c6eb566e1d8",
+    "sourceInputsModified": false,
+    "reviewArtifactsModified": false,
+    "v2v3ContractsCarried": false
+  },
+  "expectedChangedPaths": [
+    "ontology/integration-audit-v1/V5_S2_REVIEW_SERIALIZATION_CANDIDATE.ko.md",
+    "ontology/integration-audit-v1/v5-s2-review-serialization.json",
+    "scripts/content_integrity.py",
+    "scripts/editorial_review_handoff.py",
+    "scripts/security_annotation_review.py",
+    "scripts/verify_v5_s2_review_serialization.py",
+    "tests/test_v5_s2_review_consistency.py",
+    "tests/test_v5_s2_source_contract.py"
+  ],
+  "evidence": {
+    "ps19": "BASELINE_OBJECTIVE_AND_SECURITY_FAIL_INPUT_MUTATION_DETECTION_PASS",
+    "ps20": "OBJECTIVE_SEPARATOR_ONLY_SECURITY_JSON_SEPARATOR_SAMPLES_SECURITY_MARKDOWN_UNEXPLAINED",
+    "candidateWindows": "NOT_RUN",
+    "v5S2SourceAudit": "NOT_RUN",
+    "githubActions": "HOLD_QUOTA",
+    "publicationApproval": "HOLD"
+  },
+  "authority": {
+    "canonical": "HOLD",
+    "rights": "UNKNOWN",
+    "publication": "HOLD",
+    "publishable": false,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0
+  }
+}
