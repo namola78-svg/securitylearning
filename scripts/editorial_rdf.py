@@ -298,7 +298,7 @@ def run(root, output, data=None):
         stage = 'SHACL'
         conforms, report, txt, violations = check_dataset(parsed, contract, shapes)
         report.serialize(destination=str(output/'shacl-report.ttl'), format='turtle')
-        (output/'shacl-report.txt').write_text(txt)
+        (output/'shacl-report.txt').write_text(txt, encoding='utf-8')
         result['violations'] = violations
         stages[stage] = 'PASS' if conforms else 'FAIL'
         result['status'] = 'PASS_SCOPED' if conforms else 'FAIL'
@@ -307,7 +307,7 @@ def run(root, output, data=None):
         result['error'] = type(exc).__name__ + ': ' + str(exc)
     result['exitCode'] = 0 if result['status'] == 'PASS_SCOPED' else 1
     result['completedAt'] = datetime.now(timezone.utc).isoformat()
-    (output/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+    (output/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     return result
 
 
