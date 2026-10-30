@@ -36,7 +36,7 @@ class EditorialInputStabilityTests(unittest.TestCase):
         self.assertEqual(a, b)
         self.assertEqual(len(a["validators"]), 14)
         self.assertGreaterEqual(len(a["inputs"]), 200)
-        name = "content/drafts/info-process-engineer/c02/lesson.ko.md"
+        name = str(self.target.relative_to(self.root))
         result = compare_inputs(a, b, [("editorial", {name: a["inputs"][name]["sha256"]})])
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(before, self.target.read_bytes())
@@ -74,10 +74,10 @@ class EditorialInputStabilityTests(unittest.TestCase):
         a_file, b_file, link = [self.target.parent / n for n in ("a.txt", "b.txt", "alias.txt")]
         a_file.write_text("identical")
         b_file.write_text("identical")
-        link.symlink_to(a_file.name)
+        link.symlink_to(a_file)
         a = self.snapshot()
         link.unlink()
-        link.symlink_to(b_file.name)
+        link.symlink_to(b_file)
         self.assertEqual(compare_inputs(a, self.snapshot(), [])["status"], "FAIL")
 
     def test_broken_symlink_is_not_ignored(self):
@@ -109,7 +109,7 @@ class EditorialInputStabilityTests(unittest.TestCase):
 
     def test_observed_hash_cannot_disagree_with_initial_bytes(self):
         a = self.snapshot()
-        name = "content/drafts/info-process-engineer/c02/lesson.ko.md"
+        name = str(self.target.relative_to(self.root))
         result = compare_inputs(a, a, [("gate", {name: "0" * 64})])
         self.assertIn("GATE_INPUT_HASH_MISMATCH", result["errorCodes"])
 
