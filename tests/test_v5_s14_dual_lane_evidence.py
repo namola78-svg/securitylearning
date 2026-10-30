@@ -194,9 +194,11 @@ class V5S14SyntheticEvidenceTests(unittest.TestCase):
             gate.check_docker(p)
 
     def test_18_files_outside_runroot_are_forbidden(self):
-        outer=Path(self.temp.name).parent
-        with self.assertRaisesRegex(ValueError,"EVIDENCE_OUTSIDE_RUNROOT_OR_SYMLINK"):
-            gate.require_file_inside(self.base,str(outer/"nonexistent.json"))
+        with tempfile.TemporaryDirectory() as external:
+            outside=Path(external)/"unrelated.json"
+            outside.write_text("{}",encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"EVIDENCE_OUTSIDE_RUNROOT_OR_SYMLINK"):
+                gate.require_file_inside(self.base,str(outside))
 
 if __name__=="__main__":
     unittest.main()
