@@ -78,7 +78,7 @@ def parse_workflow_tree(raw):
         require(mode=="100644" and kind=="blob" and
                 re.fullmatch(r"[0-9a-f]{40}",sha) is not None and
                 path.startswith(".github/workflows/") and
-                "\" not in path and ".." not in path and
+                chr(92) not in path and ".." not in path and
                 path not in result,"S11_WORKFLOW_TREE_ENTRY_INVALID")
         result[path]=sha
     return result
