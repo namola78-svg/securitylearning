@@ -32,14 +32,14 @@ class EditorialDefinitionIntegrityTests(unittest.TestCase):
         return path, json.loads(path.read_text(encoding="utf-8"))
 
     def save_module(self, path, module):
-        path.write_text(json.dumps(module, ensure_ascii=False, indent=2) + '\n')
+        path.write_text(json.dumps(module, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         # Defects must survive the existing index byte guard to reach ownership.
         index_path = self.root / 'content/CANDIDATE_MODULE_INDEX.json'
         index = json.loads(index_path.read_text(encoding="utf-8"))
         row = next(r for r in index['modules'] if self.root / 'content' / r['files']['metadata']['path'] == path)
         raw = path.read_bytes()
         row['files']['metadata']['blobSha'] = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
-        index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
+        index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
     def bind_card(self, target_module='c12', target_id='FC2', source_module='c12'):
         source_path, source = self.module(source_module)
