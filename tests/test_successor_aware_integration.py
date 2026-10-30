@@ -145,6 +145,25 @@ class SuccessorAwareIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "NATIVE_VERIFIER_BYTES_CHANGED"):
             gate.verify_native_archive(ROOT, p)
 
+    def test_native_rejects_missing_full_committed_git_tree(self):
+        p = preflight_fixture()
+        p["candidateVerifierBlob"] = v3.blob_sha(
+            (ROOT / gate.SELF).read_bytes()
+        )
+        p["committedFiles"] = []
+        p["committedFileCount"] = 0
+        with self.assertRaisesRegex(
+            ValueError, "INCOMPLETE_COMMITTED_FILE_INVENTORY"
+        ):
+            gate.verify_native_archive(ROOT, p)
+
+    def test_native_gate_requires_full_tree_not_only_1230_pins(self):
+        script = (ROOT / gate.SELF).read_text(encoding="utf-8")
+        self.assertIn("NATIVE_COMMITTED_TREE_BLOB_CHANGED:", script)
+        self.assertIn("NATIVE_COMMITTED_TREE_MODE_CHANGED:", script)
+        self.assertIn("NATIVE_UNEXPECTED_OR_MISSING_FILES", script)
+        self.assertIn("UNPINNED_CANDIDATE_TREE_DRIFT:", script)
+
     def test_schema_and_render_are_never_waived_by_preflight_only(self):
         src = Path(__file__).read_text(encoding="utf-8")
         self.assertIn("SUCCESSOR_INDEX_DRIFT:", Path(ROOT / gate.SELF).read_text(encoding="utf-8"))
