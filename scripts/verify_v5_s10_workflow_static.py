@@ -21,6 +21,84 @@ DOC="ontology/integration-audit-v1/V5_S10_ACTIONS_WORKFLOW_STATIC_HOLD.ko.md"
 SCRIPT="scripts/verify_v5_s10_workflow_static.py"
 TEST="tests/test_v5_s10_workflow_static.py"
 CHANGED={MANIFEST,DOC,SCRIPT,TEST}
+S11_PARENT="dce8a518558d9719c230e6ddf95a1e413041b57a"
+S11_MANIFEST="ontology/integration-audit-v1/v5-s11-workflow-baseline.json"
+S11_DOC="ontology/integration-audit-v1/V5_S11_WORKFLOW_BASELINE_PRESERVATION_HOLD.ko.md"
+S11_TEST="tests/test_v5_s11_workflow_baseline.py"
+S11_CHANGED={SCRIPT,S11_MANIFEST,S11_DOC,S11_TEST}
+ORIGINAL_S10_GATE_BLOB="f6f9dbb8cf86f6bb021e0487f0f77c51a0a372a9"
+ORIGINAL_S10_MANIFEST_BLOB="9b616dd0a25614c34b4561ad23f57b1c38ee5195"
+MAIN_BASELINE=[
+ {"path":".github/workflows/pr-ci.yml",
+  "gitBlobSha":"6144fadaf740de3023934b8da5ca1399b8e5b41a"},
+ {"path":".github/workflows/pr10-evidence-archive.yml",
+  "gitBlobSha":"369678497b9883d554b95a190c800c1a1c427d08"}
+]
+S11_COUNTS={"originalExisting":2,"newAudited":24,
+            "parentWorkflowTotal":26,"currentWorkflowTotal":26}
+S11_EVIDENCE={"ps34Contract18":"PASS_18_OF_18",
+              "ps34StaticAudit":"HOLD_PR191_OR_MODERN_WORKFLOWS_CHANGED",
+              "newWindows":"NOT_RUN","newDocker":"NOT_RUN",
+              "remoteCI":"HOLD_QUOTA_EXHAUSTED",
+              "workflowRuntime":"NOT_EXECUTED"}
+S11_HOLDS={"mainMerge":"HOLD","workflowActivation":"HOLD","rights":"UNKNOWN",
+           "canonicalAuthority":"HOLD","publication":"HOLD","publishable":False,
+           "sourceWorkflowWrites":0,"sourceContentWrites":0}
+
+def validate_s11_contract(o):
+    require(set(o)=={"format","version","stage","parentHead193","mainSnapshot",
+                     "originalS10Source","baselineWorkflows","counts",
+                     "changeScope","evidence","holds"},
+            "S11_UNEXPECTED_CONTRACT_FIELDS")
+    require(o["format"]=="securitylearning.v5-s11-original-plus-new-actions-tree-audit"
+            and type(o["version"]) is int and o["version"]==1
+            and o["stage"]=="FIX_S10_FALSE_EMPTY_MAIN_ASSUMPTION_NO_WORKFLOW_EXECUTION"
+            and o["parentHead193"]==S11_PARENT and o["mainSnapshot"]==MAIN,
+            "S11_IDENTITY_DRIFT")
+    require(o["originalS10Source"]=={"gateGitBlob":ORIGINAL_S10_GATE_BLOB,
+            "manifestGitBlob":ORIGINAL_S10_MANIFEST_BLOB},"S11_SOURCE_REF_DRIFT")
+    require(o["baselineWorkflows"]==MAIN_BASELINE,"S11_ORIGINAL_WORKFLOW_BLOB_DRIFT")
+    require(o["counts"]==S11_COUNTS,"S11_COUNT_SCOPE_DRIFT")
+    require(o["changeScope"]==sorted(S11_CHANGED),"S11_CHANGED_SCOPE_DRIFT")
+    require(o["evidence"]==S11_EVIDENCE,"S11_FALSE_TEST_CLAIM")
+    require(o["holds"]==S11_HOLDS,"S11_APPROVAL_ESCALATION")
+
+def parse_workflow_tree(raw):
+    """Parse exact 'git ls-tree -r -z <rev> -- .github/workflows' blob records."""
+    result={}
+    for chunk in raw.split(b"\0"):
+        if not chunk:
+            continue
+        require(b"\t" in chunk,"S11_INVALID_TREE_ENTRY")
+        attrs,raw_path=chunk.split(b"\t",1)
+        components=attrs.decode("ascii").split(" ")
+        require(len(components)==3,"S11_INVALID_TREE_ATTRIBUTES")
+        mode,kind,sha=components
+        path=raw_path.decode("utf-8")
+        require(mode=="100644" and kind=="blob" and
+                re.fullmatch(r"[0-9a-f]{40}",sha) is not None and
+                path.startswith(".github/workflows/") and
+                "\" not in path and ".." not in path and
+                path not in result,"S11_WORKFLOW_TREE_ENTRY_INVALID")
+        result[path]=sha
+    return result
+
+def compare_workflow_tree_lineage(old_raw,parent_raw,current_raw,extra_rows):
+    old=parse_workflow_tree(old_raw)
+    parent=parse_workflow_tree(parent_raw)
+    current=parse_workflow_tree(current_raw)
+    required_old={r["path"]:r["gitBlobSha"] for r in MAIN_BASELINE}
+    require(old==required_old,"S11_MAIN_TWO_ORIGINAL_WORKFLOWS_DRIFT")
+    new={r["path"]:r["gitBlobSha"] for r in extra_rows}
+    require(len(new)==24 and not set(new)&set(old),
+            "S11_NEW_WORKFLOWS_COUNT_OR_OVERLAP")
+    expected={**old,**new}
+    require(parent==expected,"S11_PARENT_26_WORKFLOW_BLOBS_DRIFT")
+    require(current==parent,"S11_CANDIDATE_WORKFLOW_BLOBS_CHANGED")
+    return {"originalExisting":len(old),"newAudited":len(new),
+            "parentWorkflowTotal":len(parent),
+            "currentWorkflowTotal":len(current)}
+
 TOTALS={"workflows":24,"pullRequestEvents":24,"withoutPRPathFilter":3,
         "withPRPathFilter":21,"manualDispatch":2,"hostedJobs":26,
         "readOnlyContentsTopLevel":24,"workflowsWithNonSHAActionRefs":1,
@@ -176,9 +254,25 @@ def verify(root):
             "NOT_A_DESCENDANT_OF_PR192")
     require(not git(root,"status","--porcelain","--untracked-files=no").stdout.strip(),
             "WORKTREE_NOT_CLEAN")
+    require(head!=S11_PARENT and
+            git(root,"merge-base","--is-ancestor",S11_PARENT,head,checked=False).returncode==0,
+            "S11_PARENT_NOT_ANCESTOR")
+    baseline_changes={x.decode("utf-8") for x in
+        git(root,"diff","--name-only","-z",PARENT,S11_PARENT).stdout.split(b"\0") if x}
+    require(baseline_changes==CHANGED,"S10_ORIGINAL_CHANGED_SCOPE_DRIFT")
     changed={x.decode("utf-8") for x in
-             git(root,"diff","--name-only","-z",PARENT,head).stdout.split(b"\0") if x}
-    require(changed==CHANGED,"S10_CHANGED_PATH_SCOPE_DRIFT")
+             git(root,"diff","--name-only","-z",S11_PARENT,head).stdout.split(b"\0") if x}
+    require(changed==S11_CHANGED,"S11_CHANGED_PATH_SCOPE_DRIFT")
+    source_gate=git(root,"show",S11_PARENT+":"+SCRIPT).stdout
+    require(blob(source_gate)==ORIGINAL_S10_GATE_BLOB,
+            "S11_ORIGINAL_GATE_BLOB_CHANGED")
+    require(git(root,"rev-parse",S11_PARENT+":"+MANIFEST).stdout.decode().strip()
+            ==ORIGINAL_S10_MANIFEST_BLOB,
+            "S11_ORIGINAL_MANIFEST_BLOB_CHANGED")
+    source_s11=(root/S11_MANIFEST).read_bytes()
+    require(blob(source_s11)==git(root,"rev-parse","HEAD:"+S11_MANIFEST).stdout.decode().strip(),
+            "S11_MANIFEST_CHECKOUT_BYTES_DRIFT")
+    validate_s11_contract(strict_json(source_s11))
     manifest=(root/MANIFEST).read_bytes()
     require(blob(manifest)==git(root,"rev-parse","HEAD:"+MANIFEST).stdout.decode().strip(),
             "MANIFEST_NOT_GIT_BYTE_EQUAL")
@@ -187,8 +281,9 @@ def verify(root):
     old_workflows=git(root,"ls-tree","-r","-z",MAIN,"--",".github/workflows").stdout
     parent=git(root,"ls-tree","-r","-z",PARENT,"--",".github/workflows").stdout
     current=git(root,"ls-tree","-r","-z",head,"--",".github/workflows").stdout
-    require(not old_workflows and parent==current,
-            "PR191_OR_MODERN_WORKFLOWS_CHANGED")
+    workflow_lineage=compare_workflow_tree_lineage(
+        old_workflows,parent,current,m["workflows"])
+    require(workflow_lineage==S11_COUNTS,"S11_WORKFLOW_COUNTS_DRIFT")
     observed=[]
     for row in m["workflows"]:
         path=row["path"]
@@ -214,7 +309,10 @@ def verify(root):
     require(not git(root,"diff","--name-only",PARENT,head,"--","content","web",".github").stdout.strip(),
             "S10_RUNTIME_CONTENT_WORKFLOW_CHANGED")
     return {"status":"PASS_SCOPED_V5_S10_WORKFLOW_STATIC_INVENTORY_MERGE_HOLD",
-            "head":head,"parent":PARENT,"workflows":len(observed),
+            "head":head,"parent":PARENT,"parent193":S11_PARENT,
+            "historicalWorkflowsPreserved":workflow_lineage["originalExisting"],
+            "allCurrentWorkflows":workflow_lineage["currentWorkflowTotal"],
+            "workflows":len(observed),
             "jobs":sum(x["jobCount"] for x in observed),
             "pathUnfiltered":[x["path"] for x in observed if not x["pathsFiltered"]],
             "manualDispatch":[x["path"] for x in observed if x["manualDispatch"]],
