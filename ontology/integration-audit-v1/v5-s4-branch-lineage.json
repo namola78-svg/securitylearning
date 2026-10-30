@@ -1,0 +1,76 @@
+{
+  "format": "securitylearning.v5-s4-divergent-lineage-audit",
+  "revision": 1,
+  "stage": "INVENTORY_ONLY_LEGACY_VALIDATORS_HOLD",
+  "parentHead182": "de0e2b836383248fcb864b37a61453d7e6ccead6",
+  "sourceHead170": "2fdc4d28f11ca619463915d46009602494eff53a",
+  "s3Contract": {
+    "path": "ontology/integration-audit-v1/v5-s3-final-portability.json",
+    "blob": "9764b9316e8e5dac813218edf71ac6e3529b370b"
+  },
+  "nonV5Lineage": [
+    {
+      "path": "tests/test_editorial_definition_integrity.py",
+      "historicalBlob": "2d7fe3ec2698f2b9c51aa38eb695368867303edc",
+      "currentBlob": "67f05546deef6d752ff9ce84601ff0c84c7fd3c7",
+      "introducingCommit": "eba275c79835c39ab21f6cd4c05ddfe86743bfc0",
+      "purpose": "global_git_attribute_checkout_regression"
+    },
+    {
+      "path": "web/eslint.config.mjs",
+      "historicalBlob": "dcc6a689fa0ee0bcb68b94cfdd5e3edd1b3f3f0f",
+      "currentBlob": "32d688313cd8c4df25c804f3bb0d2dee5c671121",
+      "introducingCommit": "790e49045bafc759fb81b220f5961bc2d9c39105",
+      "purpose": "private_rdf_playwright_lint_browser_globals"
+    },
+    {
+      "path": "web/package-lock.json",
+      "historicalBlob": "e278ab3486aaf33faf67293b69b45b2fcd711c10",
+      "currentBlob": "eef3d1ff2242d687d07c6c2f6f11c1a25d859d7d",
+      "introducingCommit": "a2e01946eb7001824a605a82fc76c3faad3c098b",
+      "purpose": "dev_only_dependency_security_lock_update"
+    }
+  ],
+  "manifestExpectations": [
+    {
+      "label": "seven-package-1179",
+      "path": "content/integrations/seven-package-companions-20261026/inputs.json",
+      "total": 1179,
+      "historical": 1169,
+      "v5Successor": 7,
+      "branchLineage": 3,
+      "unclassified": 0
+    },
+    {
+      "label": "six-package-1080",
+      "path": "content/integrations/six-package-sql-20261026/inputs.json",
+      "total": 1080,
+      "historical": 1072,
+      "v5Successor": 5,
+      "branchLineage": 3,
+      "unclassified": 0
+    }
+  ],
+  "expectedChangedPaths": [
+    "ontology/integration-audit-v1/V5_S4_LINEAGE_CLASSIFICATION_HOLD.ko.md",
+    "ontology/integration-audit-v1/v5-s4-branch-lineage.json",
+    "scripts/verify_v5_s4_branch_lineage.py",
+    "tests/test_v5_s4_branch_lineage.py"
+  ],
+  "safeguards": {
+    "legacyValidatorsRewritten": false,
+    "legacyManifestsRepinned": false,
+    "contentSourceModified": false,
+    "existingContractsModified": false,
+    "numberOfV5SuccessorFiles": 9,
+    "numberOfNonV5LineageFiles": 3,
+    "fullLegacyGatePass": false,
+    "rightsStatus": "UNKNOWN",
+    "canonicalDecision": "HOLD",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "remoteCI": "HOLD_ACTIONS_QUOTA",
+    "windowsExecution": "NOT_RUN",
+    "dockerExecution": "NOT_RUN"
+  }
+}
