@@ -1,0 +1,51 @@
+{
+  "format": "securitylearning.v5-s11-original-plus-new-actions-tree-audit",
+  "version": 1,
+  "stage": "FIX_S10_FALSE_EMPTY_MAIN_ASSUMPTION_NO_WORKFLOW_EXECUTION",
+  "parentHead193": "dce8a518558d9719c230e6ddf95a1e413041b57a",
+  "mainSnapshot": "3d8985622cd61150a8f735eef23e7a58a9a49a4c",
+  "originalS10Source": {
+    "gateGitBlob": "f6f9dbb8cf86f6bb021e0487f0f77c51a0a372a9",
+    "manifestGitBlob": "9b616dd0a25614c34b4561ad23f57b1c38ee5195"
+  },
+  "baselineWorkflows": [
+    {
+      "path": ".github/workflows/pr-ci.yml",
+      "gitBlobSha": "6144fadaf740de3023934b8da5ca1399b8e5b41a"
+    },
+    {
+      "path": ".github/workflows/pr10-evidence-archive.yml",
+      "gitBlobSha": "369678497b9883d554b95a190c800c1a1c427d08"
+    }
+  ],
+  "counts": {
+    "originalExisting": 2,
+    "newAudited": 24,
+    "parentWorkflowTotal": 26,
+    "currentWorkflowTotal": 26
+  },
+  "changeScope": [
+    "ontology/integration-audit-v1/V5_S11_WORKFLOW_BASELINE_PRESERVATION_HOLD.ko.md",
+    "ontology/integration-audit-v1/v5-s11-workflow-baseline.json",
+    "scripts/verify_v5_s10_workflow_static.py",
+    "tests/test_v5_s11_workflow_baseline.py"
+  ],
+  "evidence": {
+    "ps34Contract18": "PASS_18_OF_18",
+    "ps34StaticAudit": "HOLD_PR191_OR_MODERN_WORKFLOWS_CHANGED",
+    "newWindows": "NOT_RUN",
+    "newDocker": "NOT_RUN",
+    "remoteCI": "HOLD_QUOTA_EXHAUSTED",
+    "workflowRuntime": "NOT_EXECUTED"
+  },
+  "holds": {
+    "mainMerge": "HOLD",
+    "workflowActivation": "HOLD",
+    "rights": "UNKNOWN",
+    "canonicalAuthority": "HOLD",
+    "publication": "HOLD",
+    "publishable": false,
+    "sourceWorkflowWrites": 0,
+    "sourceContentWrites": 0
+  }
+}
