@@ -1,0 +1,78 @@
+{
+  "format": "securitylearning.v5-s12-pr-impact-content-rights-triage",
+  "version": 1,
+  "scope": "SOURCE_ONLY_HOLD_NO_ACTIONS_OR_CONTENT_RIGHTS_APPROVAL",
+  "mainSnapshot": "3d8985622cd61150a8f735eef23e7a58a9a49a4c",
+  "parentHead194": "26bdee951e723ec97848423dcd9754318a14e7b1",
+  "contentNew": {
+    "count": 996,
+    "deleted": 0,
+    "modified": 0,
+    "classification": {
+      "top-level-other": 55,
+      "bridges": 23,
+      "drafts": 316,
+      "evidence": 12,
+      "integrations": 98,
+      "reused": 13,
+      "reviews": 54,
+      "validation/other": 33,
+      "validation/evidence": 392
+    },
+    "status": "RIGHTS_AND_ORIGINAL_SOURCES_NOT_REVIEWED"
+  },
+  "priorityWorkflows": [
+    {
+      "path": ".github/workflows/scheduling-navigation-integration.yml",
+      "gitBlobSha": "0b80bd0c22d8adccd52c5aac334468dd0173c246",
+      "observation": "UNFILTERED_PR",
+      "legacyTest": "test_seven_package_companion_integration.py",
+      "timeoutMinutes": 10
+    },
+    {
+      "path": ".github/workflows/seven-package-companions.yml",
+      "gitBlobSha": "4afb8408d6c267f39896cccb116ab68569f31500",
+      "observation": "UNFILTERED_PR",
+      "legacyTest": "test_seven_package_companion_integration.py",
+      "timeoutMinutes": 10
+    },
+    {
+      "path": ".github/workflows/six-package-sql-integration.yml",
+      "gitBlobSha": "df5a9565a3ea2a26d24effeaa099161f461e8809",
+      "observation": "UNFILTERED_PR",
+      "legacyTest": "test_six_package_sql_integration.py",
+      "timeoutMinutes": 10
+    },
+    {
+      "path": ".github/workflows/c02-navigation-overlay.yml",
+      "gitBlobSha": "228667eab4bca565ff62c2c5ae129e044ee313ac",
+      "observation": "NON_SHA_PINNED_CHECKOUT_TWICE",
+      "legacyTest": null,
+      "timeoutMinutes": 10
+    }
+  ],
+  "workflowProposal": {
+    "changeStrategy": "PROPOSAL_ONLY_NO_YAML_CHANGES",
+    "prFilterPolicy": "EXACT_DIRECT_AND_TRANSITIVE_DEPENDENCIES_REQUIRE_REVIEW",
+    "actionPinPolicy": "EXACT_CHECKOUT_V4_COMMIT_MUST_BE_VERIFIED_BEFORE_PROPOSAL_ACCEPTED",
+    "legacyCI": "HISTORICAL_FIXTURE_AND_MODERN_SUCCESSOR_TESTS_MUST_REMAIN_SEPARATE",
+    "newAutomatedPRExecution": "HOLD_QUOTA_EXHAUSTED"
+  },
+  "requiredGates": {
+    "workflowChanges": "AWAIT_EXPLICIT_APPROVAL",
+    "rightsStatus": "UNKNOWN",
+    "contentPublication": "HOLD",
+    "canonicalAuthority": "HOLD",
+    "mainMerge": "HOLD",
+    "remoteCI": "HOLD_QUOTA_EXHAUSTED",
+    "release": "HOLD",
+    "learnersEvidenceWrites": 0,
+    "workflowRuns": 0
+  },
+  "expectedAddedPaths": [
+    "ontology/integration-audit-v1/V5_S12_PR_IMPACT_CONTENT_TRIAGE_HOLD.ko.md",
+    "ontology/integration-audit-v1/v5-s12-pr-impact-content-triage.json",
+    "scripts/verify_v5_s12_pr_impact_triage.py",
+    "tests/test_v5_s12_pr_impact_triage.py"
+  ]
+}
