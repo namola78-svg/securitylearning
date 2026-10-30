@@ -31,7 +31,7 @@ def literal_assignment(path: Path, name: str) -> str:
 
 
 def git_blob(raw: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
 
 
 class WindowsBytePortabilityTests(unittest.TestCase):
