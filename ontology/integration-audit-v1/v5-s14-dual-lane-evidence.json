@@ -1,0 +1,77 @@
+{
+  "format": "securitylearning.v5-s14-independent-ci-lane-evidence-gate",
+  "version": 1,
+  "stage": "READ_ONLY_EXISTING_EVIDENCE_RECONCILIATION_NO_WORKFLOW_EXECUTION",
+  "parentHead196": "6318368f88ec092a8ded292b88c45020c0ed2f9c",
+  "lanes": {
+    "historical": {
+      "testHead": "1c6f84f51cd5cb8824fdec9338a34c4619191dfc",
+      "execution": "PS27",
+      "result": "PASS_SCOPED_HISTORICAL_INPUT_FIXTURE_BASELINE_REPLAY",
+      "fixtureResult": "PASS_SCOPED_HISTORICAL_INPUT_FIXTURE_CONSTRUCTED",
+      "sourceScope": "HISTORICAL_MANIFEST_BLOBS_WITH_PR185_TEST_HARNESS_NOT_FULL_OLD_COMMIT",
+      "uniqueHistoricalPaths": 1179,
+      "manifestCounts": {
+        "seven": 1179,
+        "six": 1080
+      },
+      "groupTests": {
+        "seven-package": 18,
+        "six-package-sql": 21
+      },
+      "totalCases": 39
+    },
+    "modernWindows": {
+      "testHead": "9d87e62d0fe34930c0831962e25e153299e2c835",
+      "execution": "PS30",
+      "result": "PASS_SCOPED_LOCAL_WINDOWS_V5_S7_PORTABLE_MODERN_LEGACY_HOLD",
+      "sourceScope": "MODERN_SUCCESSOR_REVIEW_FROM_PR189",
+      "groupTests": {
+        "s7-windows-markdown-contract": 14,
+        "s6-new-contract-and-modern-model": 16,
+        "s4-lineage-contract": 14,
+        "s2-exact-review": 7,
+        "s1-input-path-contract": 12
+      },
+      "totalCases": 63,
+      "gateResult": "PASS_SCOPED_V5_S6_MODERN_SUCCESSOR_INTEGRATION_LEGACY_HOLD"
+    },
+    "modernDocker": {
+      "testHead": "9d87e62d0fe34930c0831962e25e153299e2c835",
+      "execution": "PS31",
+      "result": "PASS_SCOPED_LOCAL_DOCKER_V5_S7_PORTABLE_MODERN_LEGACY_HOLD",
+      "sourceScope": "MODERN_SUCCESSOR_REVIEW_FROM_PR189",
+      "groupTests": {
+        "s7-exact-three-row-contract": 14,
+        "s6-modern-contract-and-model": 16,
+        "s4-lineage-contract": 14,
+        "s2-review-exact": 7,
+        "s1-input-path-contract": 12
+      },
+      "totalCases": 63,
+      "gateResult": "PASS_SCOPED_V5_S6_MODERN_SUCCESSOR_INTEGRATION_LEGACY_HOLD",
+      "imageId": "sha256:d26e94155264f7f4aef653c7ab336f117ca11e98e1a76b1f632d8972c1d876c8"
+    }
+  },
+  "authority": {
+    "legacyValidatorsModernTree": "HOLD_FOUR_PRIOR_ERRORS",
+    "historicalFixtureIsFullHistoricCommit": false,
+    "modernAndLegacyHeadsDifferent": true,
+    "remoteActions": "NOT_RUN_QUOTA_EXHAUSTED",
+    "workflowYAMLChanges": 0,
+    "contentSourceEdits": 0,
+    "rightsStatus": "UNKNOWN",
+    "canonicalAuthority": "HOLD",
+    "publication": "HOLD",
+    "publishable": false,
+    "mainMerge": "HOLD",
+    "deployment": "HOLD",
+    "evidenceRecomputeOnly": true
+  },
+  "expectedChangedPaths": [
+    "ontology/integration-audit-v1/V5_S14_DUAL_LANE_CI_EVIDENCE_HOLD.ko.md",
+    "ontology/integration-audit-v1/v5-s14-dual-lane-evidence.json",
+    "scripts/verify_v5_s14_dual_lane_evidence.py",
+    "tests/test_v5_s14_dual_lane_evidence.py"
+  ]
+}
