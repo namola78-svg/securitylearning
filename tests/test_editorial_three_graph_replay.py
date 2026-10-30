@@ -32,7 +32,7 @@ class ReplayGateTests(unittest.TestCase):
                         replay.check_environment()
 
     def test_wrong_head_fails_closed(self):
-        with patch.object(replay, "run", side_effect=[None, None, None, "0" * 40 + "\n"]):
+        with patch.object(replay, "run", side_effect=[None, None, None, None, "0" * 40 + "\n"]):
             with self.assertRaisesRegex(RuntimeError, "PINNED_HEAD_MISMATCH"):
                 replay.checkout(Path("/virtual/repo"), replay.P141)
 
