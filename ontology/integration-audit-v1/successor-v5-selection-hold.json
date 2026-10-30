@@ -1,0 +1,146 @@
+{
+  "format": "securitylearning.successor-v5-selection-preflight",
+  "version": 5,
+  "stage": "PROPOSED_SELECTION_ONLY_NOT_MERGED",
+  "mergeBase": "7d5f522302b7dd0f3a9e172cd0cc76d70c11f373",
+  "sourceHead170": "2fdc4d28f11ca619463915d46009602494eff53a",
+  "targetHead176": "5cd71c5de4ff688a8aa85c7f3a8b72f2c322fded",
+  "auditorHead178": "db1b7cc2a78e642a15d380853e3c8d871dd1758c",
+  "policy": "NO_DIRECT_COPY_NO_APPROVAL",
+  "counts": {
+    "sourceExclusivePaths": 13,
+    "reviewCandidates": 9,
+    "referenceOnly": 4,
+    "sharedIdentical": 3
+  },
+  "reviewCandidates": [
+    {
+      "path": "scripts/content_integrity.py",
+      "sourceBlobSha": "ae46236df255e9a3c0b5ebf6723b961149be19b8",
+      "targetBlobSha": "87448a89ddd3fd8516a4629d3c531e59f8599647",
+      "decision": "REVIEW_HOLD",
+      "carried": false
+    },
+    {
+      "path": "scripts/editorial_input_stability.py",
+      "sourceBlobSha": "994d1286fd3a11494bf559231c24563802f65939",
+      "targetBlobSha": "ff4d1d043b61c0c9ef233ace7fb16cf4c58067cf",
+      "decision": "REVIEW_HOLD",
+      "carried": false
+    },
+    {
+      "path": "scripts/editorial_review_handoff.py",
+      "sourceBlobSha": "4a161e2e81c29e03f1d52f6abde6227493358e77",
+      "targetBlobSha": "11b363e3dfe4f236ff77cce621ccb3e076ec0cd0",
+      "decision": "REVIEW_HOLD",
+      "carried": false
+    },
+    {
+      "path": "scripts/process_basics_review.py",
+      "sourceBlobSha": "68a53996119e51c7d156e0e3c80d4054c5c9cbf2",
+      "targetBlobSha": "62640d3fed1bfc6d6c4f7214fde8a07e7954b66d",
+      "decision": "REVIEW_HOLD",
+      "carried": false
+    },
+    {
+      "path": "scripts/scheduling_basics_review.py",
+      "sourceBlobSha": "ed3c77ac5b2548f2efdde2b287dc7498e33802e0",
+      "targetBlobSha": "61234448810607b61a050336b12ccd8740a38c93",
+      "decision": "REVIEW_HOLD",
+      "carried": false
+    },
+    {
+      "path": "scripts/security_annotation_review.py",
+      "sourceBlobSha": "f6f9e9524496264f4eca41f71f10d9e1ff09e9fb",
+      "targetBlobSha": "be0427d785450348537d7fc1b08fd07ceee9f8a3",
+      "decision": "REVIEW_HOLD",
+      "carried": false
+    },
+    {
+      "path": "scripts/seven_package_companion_integration.py",
+      "sourceBlobSha": "8d982c8350fe8cd4b3aab5bfeeb7e57163e26166",
+      "targetBlobSha": "dbc92123e9995c636285d137f739a669c99e166a",
+      "decision": "REVIEW_HOLD",
+      "carried": false
+    },
+    {
+      "path": "scripts/six_package_sql_integration.py",
+      "sourceBlobSha": "fcfe10e0978ad1f0cc8b06e7fbf23c2f1dfda2f6",
+      "targetBlobSha": "d4e9673ee2c1640cb0e08e241f5254bceb1650bb",
+      "decision": "REVIEW_HOLD",
+      "carried": false
+    },
+    {
+      "path": "tests/test_editorial_review_handoff.py",
+      "sourceBlobSha": "c32cb5654e7c76050c345922ab5e61c1ba6cee00",
+      "targetBlobSha": "d58570b4d2ffd1c716269e8e7d8d39ce7c4020fe",
+      "decision": "REVIEW_HOLD",
+      "carried": false
+    }
+  ],
+  "referenceOnly": [
+    {
+      "path": "ontology/successor-source-contract-v2/manifest.json",
+      "sourceBlobSha": "a7d080409dc255e5f5bef0253afb5939ffa601bf",
+      "decision": "REFERENCE_ONLY_DO_NOT_COPY",
+      "carried": false
+    },
+    {
+      "path": "ontology/successor-source-contract-v3/manifest.json",
+      "sourceBlobSha": "6ad3b7e04988312f8e48be02919454c883c97993",
+      "decision": "REFERENCE_ONLY_DO_NOT_COPY",
+      "carried": false
+    },
+    {
+      "path": "scripts/successor_source_contract_v2.py",
+      "sourceBlobSha": "c6f9615d3449c374ce736ad1b34c07fbc11c9f82",
+      "decision": "REFERENCE_ONLY_DO_NOT_COPY",
+      "carried": false
+    },
+    {
+      "path": "scripts/verify_portability_successor_v3.py",
+      "sourceBlobSha": "b979332e1a51229012956aa7a5af10210dd6e69b",
+      "decision": "REFERENCE_ONLY_DO_NOT_COPY",
+      "carried": false
+    }
+  ],
+  "sharedIdentical": [
+    {
+      "path": ".gitattributes",
+      "blobSha": "8a510e5f3e64b5fca23eabb26d187c2bec1ffa19",
+      "decision": "ALREADY_IDENTICAL"
+    },
+    {
+      "path": "scripts/scheduling_navigation_integration.py",
+      "blobSha": "cf4233eae760efd23b723e2d20fa88c6a7da2472",
+      "decision": "ALREADY_IDENTICAL"
+    },
+    {
+      "path": "tests/test_scheduling_navigation_integration.py",
+      "blobSha": "2fcd470ec3ab51b0848fb4c40aaf1b917ab8e80f",
+      "decision": "ALREADY_IDENTICAL"
+    }
+  ],
+  "historicalPins": {
+    "declaredCount": 1179,
+    "originalBaselineVerification": "SEPARATE_PS14_ONLY",
+    "verifiedOnIntegratedHead": false,
+    "modifiedHistoricalPins": 0
+  },
+  "evidence": {
+    "ps16": "PASS_SCOPED_INVENTORY_ONLY_HOLD_INTEGRATION",
+    "source": "USER_PROVIDED_WINDOWS_OUTPUT",
+    "actualCombinedHeadValidation": "NOT_RUN",
+    "remoteCI": "HOLD_USAGE_LIMIT"
+  },
+  "authority": {
+    "canonicalApproval": "HOLD",
+    "semanticApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0
+  }
+}
