@@ -1,0 +1,91 @@
+{
+  "format": "securitylearning.v5-s9-full-main-tree-diff-hold",
+  "version": 1,
+  "stage": "EXHAUSTIVE_GIT_TREE_SCOPE_ONLY_NOT_MAIN_MERGE_APPROVAL",
+  "mainSnapshot": "3d8985622cd61150a8f735eef23e7a58a9a49a4c",
+  "parentAudit191": "4e3bd1b343d1fc25a14b83881804dbce39ff4d2c",
+  "expectedTreeObjectCounts": {
+    "mainEntries": 240,
+    "mainBlobs": 201,
+    "candidateEntries": 1567,
+    "candidateBlobs": 1422
+  },
+  "fullDiff": {
+    "total": 1223,
+    "added": 1221,
+    "modified": 2,
+    "deleted": 0,
+    "categories": {
+      "other": 1,
+      ".github": 24,
+      "content": 996,
+      "ontology": 71,
+      "scripts": 57,
+      "tests": 71,
+      "web": 3
+    },
+    "priorV5RootTo189Changes": 34,
+    "priorV5CommitCount": 35,
+    "priorS8NewFiles": 4
+  },
+  "workflowsAdded": [
+    ".github/workflows/c02-navigation-overlay.yml",
+    ".github/workflows/c02-standards-validation.yml",
+    ".github/workflows/content-integrity.yml",
+    ".github/workflows/editorial-rdf-combined.yml",
+    ".github/workflows/editorial-rdf-declared.yml",
+    ".github/workflows/editorial-rdf-navigation.yml",
+    ".github/workflows/editorial-rdf-supplemental.yml",
+    ".github/workflows/editorial-rdf.yml",
+    ".github/workflows/eight-package-c02-validation.yml",
+    ".github/workflows/five-package-extension.yml",
+    ".github/workflows/five-package-schema-followup.yml",
+    ".github/workflows/four-package-ontology-review.yml",
+    ".github/workflows/process-basics.yml",
+    ".github/workflows/reused-join-reader.yml",
+    ".github/workflows/scheduling-basics.yml",
+    ".github/workflows/scheduling-navigation-integration.yml",
+    ".github/workflows/select-reading.yml",
+    ".github/workflows/seven-package-companions.yml",
+    ".github/workflows/six-package-navigation.yml",
+    ".github/workflows/six-package-sql-integration.yml",
+    ".github/workflows/sw-object-authorization.yml",
+    ".github/workflows/sw-report-workbook.yml",
+    ".github/workflows/sw-upload-metadata.yml",
+    ".github/workflows/three-reading-concepts.yml"
+  ],
+  "modifiedExisting": [
+    {
+      "path": "web/eslint.config.mjs",
+      "oldGitBlob": "dcc6a689fa0ee0bcb68b94cfdd5e3edd1b3f3f0f",
+      "currentGitBlob": "32d688313cd8c4df25c804f3bb0d2dee5c671121"
+    },
+    {
+      "path": "web/package-lock.json",
+      "oldGitBlob": "e278ab3486aaf33faf67293b69b45b2fcd711c10",
+      "currentGitBlob": "eef3d1ff2242d687d07c6c2f6f11c1a25d859d7d"
+    }
+  ],
+  "webNew": [
+    "web/scripts/verify-private-rdf-preview.mjs"
+  ],
+  "mainReleaseGates": {
+    "originalContentRightsReview": "NOT_RUN_996_NEW_FILES",
+    "actionWorkflowImpactReview": "NOT_RUN_24_NEW_WORKFLOWS",
+    "webDependencyLockReview": "NOT_RUN_TWO_MODIFIED_FILES",
+    "mainIntegrationBuild": "NOT_RUN",
+    "remoteCI": "HOLD_QUOTA_EXHAUSTED",
+    "mainMerge": "HOLD",
+    "publishable": false,
+    "rightsStatus": "UNKNOWN",
+    "canonicalAuthority": "HOLD",
+    "publication": "HOLD",
+    "productionDeployment": "HOLD"
+  },
+  "expectedAddedPaths": [
+    "ontology/integration-audit-v1/V5_S9_FULL_MAIN_TREE_DIFF_HOLD.ko.md",
+    "ontology/integration-audit-v1/v5-s9-main-tree-diff.json",
+    "scripts/verify_v5_s9_main_tree_diff.py",
+    "tests/test_v5_s9_main_tree_diff.py"
+  ]
+}
