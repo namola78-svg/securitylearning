@@ -1,0 +1,55 @@
+{
+  "format": "securitylearning.byte-preserving-checkout-and-utf8-successor",
+  "version": 3,
+  "baseHead": "99f6fb463fcca3e2d8a115a7309a7a8700f4c617",
+  "scope": "WINDOWS_PORTABILITY_RAW_BYTE_CHECKOUT_AND_EXPLICIT_UTF8",
+  "historicalPins": {
+    "count": 1179,
+    "source": "ORIGINAL_PR137_ONLY",
+    "modifiedHistoricalPinEntries": 0,
+    "supersedesV2": false
+  },
+  "sourceContractV2": {
+    "path": "ontology/successor-source-contract-v2/manifest.json",
+    "sha256": "51125d18cfce12be4c23827737b59e1033230bb88315369436c302755f755319",
+    "gitBlobSha": "a7d080409dc255e5f5bef0253afb5939ffa601bf"
+  },
+  "modifiedPaths": [
+    ".gitattributes",
+    "tests/test_editorial_review_handoff.py"
+  ],
+  "addedContractPaths": [
+    "ontology/successor-source-contract-v3/manifest.json",
+    "scripts/verify_portability_successor_v3.py"
+  ],
+  "newFileHashes": {
+    ".gitattributes": {
+      "sha256": "5e9928573c844fdb122450f16193a5c371ad1d0f553c74cd653e0944975c4406",
+      "gitBlobSha": "8a510e5f3e64b5fca23eabb26d187c2bec1ffa19"
+    },
+    "tests/test_editorial_review_handoff.py": {
+      "sha256": "7b28f07a003bea6765802dd2e366601c64d6add833b1c34ba1341acd4da42bff",
+      "gitBlobSha": "c32cb5654e7c76050c345922ab5e61c1ba6cee00",
+      "baselineGitBlobSha": "d58570b4d2ffd1c716269e8e7d8d39ce7c4020fe"
+    }
+  },
+  "verifier": {
+    "path": "scripts/verify_portability_successor_v3.py",
+    "sha256": "5e99013a235bc56a67d9c0a1185b34fc7b769fff9133135d8e4777631b71826b",
+    "gitBlobSha": "b979332e1a51229012956aa7a5af10210dd6e69b"
+  },
+  "authority": {
+    "semanticApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0
+  },
+  "execution": {
+    "windowsFreshCheckout": "NOT_VERIFIED",
+    "reviewHandoffWithoutPythonUtf8": "NOT_VERIFIED",
+    "remoteCI": "NOT_VERIFIED"
+  }
+}
