@@ -1,0 +1,124 @@
+{
+  "format": "securitylearning.v5-s3-final-portability-source-contract",
+  "version": "5.3",
+  "stage": "SCOPED_SOURCE_CARRY_NOT_AUTHORITATIVE",
+  "parentHead181": "81eea4a7a43338ee974a6f10628c60a1e2f8f651",
+  "sourceHead170": "2fdc4d28f11ca619463915d46009602494eff53a",
+  "carried": [
+    {
+      "path": "scripts/process_basics_review.py",
+      "parentGitBlobSha": "62640d3fed1bfc6d6c4f7214fde8a07e7954b66d",
+      "sourceGitBlobSha": "68a53996119e51c7d156e0e3c80d4054c5c9cbf2",
+      "changedLines": 2
+    },
+    {
+      "path": "scripts/scheduling_basics_review.py",
+      "parentGitBlobSha": "61234448810607b61a050336b12ccd8740a38c93",
+      "sourceGitBlobSha": "ed3c77ac5b2548f2efdde2b287dc7498e33802e0",
+      "changedLines": 2
+    },
+    {
+      "path": "scripts/seven_package_companion_integration.py",
+      "parentGitBlobSha": "dbc92123e9995c636285d137f739a669c99e166a",
+      "sourceGitBlobSha": "8d982c8350fe8cd4b3aab5bfeeb7e57163e26166",
+      "changedLines": 2
+    },
+    {
+      "path": "scripts/six_package_sql_integration.py",
+      "parentGitBlobSha": "d4e9673ee2c1640cb0e08e241f5254bceb1650bb",
+      "sourceGitBlobSha": "fcfe10e0978ad1f0cc8b06e7fbf23c2f1dfda2f6",
+      "changedLines": 2
+    },
+    {
+      "path": "tests/test_editorial_review_handoff.py",
+      "parentGitBlobSha": "d58570b4d2ffd1c716269e8e7d8d39ce7c4020fe",
+      "sourceGitBlobSha": "c32cb5654e7c76050c345922ab5e61c1ba6cee00",
+      "changedLines": 6
+    }
+  ],
+  "cumulativeSourceBlobs": [
+    {
+      "path": "scripts/content_integrity.py",
+      "sourceGitBlobSha": "ae46236df255e9a3c0b5ebf6723b961149be19b8"
+    },
+    {
+      "path": "scripts/editorial_input_stability.py",
+      "sourceGitBlobSha": "994d1286fd3a11494bf559231c24563802f65939"
+    },
+    {
+      "path": "scripts/editorial_review_handoff.py",
+      "sourceGitBlobSha": "4a161e2e81c29e03f1d52f6abde6227493358e77"
+    },
+    {
+      "path": "scripts/process_basics_review.py",
+      "sourceGitBlobSha": "68a53996119e51c7d156e0e3c80d4054c5c9cbf2"
+    },
+    {
+      "path": "scripts/scheduling_basics_review.py",
+      "sourceGitBlobSha": "ed3c77ac5b2548f2efdde2b287dc7498e33802e0"
+    },
+    {
+      "path": "scripts/security_annotation_review.py",
+      "sourceGitBlobSha": "f6f9e9524496264f4eca41f71f10d9e1ff09e9fb"
+    },
+    {
+      "path": "scripts/seven_package_companion_integration.py",
+      "sourceGitBlobSha": "8d982c8350fe8cd4b3aab5bfeeb7e57163e26166"
+    },
+    {
+      "path": "scripts/six_package_sql_integration.py",
+      "sourceGitBlobSha": "fcfe10e0978ad1f0cc8b06e7fbf23c2f1dfda2f6"
+    },
+    {
+      "path": "tests/test_editorial_review_handoff.py",
+      "sourceGitBlobSha": "c32cb5654e7c76050c345922ab5e61c1ba6cee00"
+    }
+  ],
+  "priorContracts": [
+    {
+      "path": "ontology/integration-audit-v1/successor-v5-selection-hold.json",
+      "gitBlobSha": "4fd72d34e7f91a8fd8030af2bf2c6c6eb566e1d8"
+    },
+    {
+      "path": "ontology/integration-audit-v1/v5-s1-input-stability.json",
+      "gitBlobSha": "3a030b7280c6384435664f4eb4c62dc6649f4d62"
+    },
+    {
+      "path": "ontology/integration-audit-v1/v5-s2-review-serialization.json",
+      "gitBlobSha": "e8343ca0717235be3f966c81decbc5f0b6b327ca"
+    }
+  ],
+  "expectedChangedPaths": [
+    "ontology/integration-audit-v1/V5_S3_FINAL_PORTABILITY_CANDIDATE.ko.md",
+    "ontology/integration-audit-v1/v5-s3-final-portability.json",
+    "scripts/process_basics_review.py",
+    "scripts/scheduling_basics_review.py",
+    "scripts/seven_package_companion_integration.py",
+    "scripts/six_package_sql_integration.py",
+    "scripts/verify_v5_s3_final_portability.py",
+    "tests/test_editorial_review_handoff.py",
+    "tests/test_v5_s3_final_portability.py"
+  ],
+  "preservation": {
+    "originalContentModified": false,
+    "reviewArtifactsModified": false,
+    "historical1179Files": "PREVIOUS_PS14_SEPARATE_BASELINE_NOT_RECHECKED_ON_S3",
+    "historicalSourcePinRewritten": false,
+    "previousV2V3ContractsCarried": false,
+    "indexedContent68": "MUST_VERIFY_ON_S3",
+    "currentSourceCount": 9,
+    "remainingV5ReviewSources": 0,
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "canonicalApproval": "HOLD",
+    "publishable": false
+  },
+  "execution": {
+    "newHeadWindows": "NOT_RUN",
+    "newHeadDocker": "NOT_RUN",
+    "fullFeatureIntegration": "NOT_RUN",
+    "remoteCI": "HOLD_ACTIONS_QUOTA",
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0
+  }
+}
