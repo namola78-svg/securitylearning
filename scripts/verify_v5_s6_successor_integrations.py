@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 
@@ -34,6 +34,69 @@ DOC="ontology/integration-audit-v1/V5_S6_MODERN_SUCCESSOR_EVALUATION_HOLD.ko.md"
 TEST="tests/test_v5_s6_successor_integrations.py"
 SCRIPT="scripts/verify_v5_s6_successor_integrations.py"
 EXPECTED={MANIFEST,DOC,TEST,SCRIPT}
+S7_PARENT="cb18053ea51845e1ce0cc30bfecae4e7d83a2fc1"
+S7_MANIFEST="ontology/integration-audit-v1/v5-s7-windows-markdown.json"
+S7_DOC="ontology/integration-audit-v1/V5_S7_SIX_READING_LINK_PORTABILITY.ko.md"
+S7_TEST="tests/test_v5_s7_six_reading_links.py"
+S7_CHANGED={SCRIPT,S7_MANIFEST,S7_DOC,S7_TEST}
+S6_GATE_BLOB="a6b6b0ff64981e211aae4adbfd3b442aed4943fd"
+S6_MANIFEST_BLOB="45c3d38a6dfbe2b54cad40631d1db51b679b49e1"
+S7_NORMALIZATION={"module":"six-package-sql","field":"sqlSequence","entries":3,
+    "pattern":"ONLY_EXACT_THREE_READING_MARKDOWN_TABLE_ROWS",
+    "allowGlobalSlashReplacement":False,"preserveOtherMarkdownExactly":True,
+    "sevenModuleUnmodified":True}
+S7_EVIDENCE={"windowsAtNewHead":"NOT_RUN","dockerAtNewHead":"NOT_RUN",
+    "historicalSevenSixOnModernTree":"HOLD_4_ERRORS",
+    "historicalFixture":"PS27_39_OF_39_PASS","rights":"UNKNOWN",
+    "canonical":"HOLD","publication":"HOLD","publishable":False,"ci":"HOLD_QUOTA"}
+S7_FORBIDDEN={"historicalPins":0,"priorV5Contracts":0,"content":0,
+    "legacyValidators":0,"production":0,"learnerEvidence":0}
+
+def check_s7_contract(m):
+    require(set(m)=={"format","version","parentHead187","priorS6GateBlob",
+        "priorS6ManifestBlob","sourceRef170","changedPaths",
+        "normalizationScope","expectedEvidence","forbiddenWrites"},
+        "S7_UNEXPECTED_MANIFEST_FIELDS")
+    require(m["format"]=="securitylearning.v5-s7-windows-reading-link-normalization"
+        and type(m["version"]) is int and m["version"]==1
+        and m["parentHead187"]==S7_PARENT and m["priorS6GateBlob"]==S6_GATE_BLOB
+        and m["priorS6ManifestBlob"]==S6_MANIFEST_BLOB and m["sourceRef170"]==SOURCE,
+        "S7_IDENTITY_OR_PARENT_BLOB_DRIFT")
+    require(m["changedPaths"]==sorted(S7_CHANGED),"S7_CHANGED_FILE_SCOPE_DRIFT")
+    require(m["normalizationScope"]==S7_NORMALIZATION,"S7_SCOPE_WIDENED")
+    require(m["expectedEvidence"]==S7_EVIDENCE,"S7_FALSE_PASS_CLAIM")
+    require(m["forbiddenWrites"]==S7_FORBIDDEN,"S7_FORBIDDEN_WRITE_OR_APPROVAL")
+
+def canonicalize_six_reading_rows(rendered,model,*,native_path_class=Path):
+    """Normalize ONLY the exact three table-row link prefixes used by six.render.
+
+    Intentionally not a global '\\' to '/' replacement. All other text remains
+    subject to the unrelaxed exact stored-Markdown comparison.
+    """
+    rows=model.get("sqlSequence")
+    require(isinstance(rendered,str) and isinstance(rows,list) and len(rows)==3,
+            "S7_THREE_SQL_READING_ROWS_REQUIRED")
+    normalized=rendered
+    seen=set()
+    for number,row in enumerate(rows,1):
+        require(isinstance(row,dict) and type(row.get("order")) is int
+                and row["order"]==number,"S7_SQL_ROW_ORDER_DRIFT")
+        path=history.safe_path(row.get("path"))
+        require(path.startswith("content/") and path.endswith(".md"),
+                "S7_SQL_PATH_OUTSIDE_CONTENT")
+        canonical=PurePosixPath(path).relative_to("content").as_posix()
+        native=str(native_path_class(path).relative_to("content"))
+        title=row.get("titleKo")
+        require(isinstance(title,str) and title and "\n" not in title
+                and "|" not in title and "]" not in title,
+                "S7_SQL_ROW_TITLE_UNSAFE")
+        require(path not in seen,"S7_SQL_DUPLICATE_PATH")
+        seen.add(path)
+        before=f"| {number} | [{title}](../../{native}) |"
+        after=f"| {number} | [{title}](../../{canonical}) |"
+        require(normalized.count(before)==1,"S7_SQL_READING_ROW_MISSING_OR_AMBIGUOUS")
+        normalized=normalized.replace(before,after,1)
+    return normalized
 SCOPES=[
  {"label":"seven-package","historicalManifest":"content/integrations/seven-package-companions-20261026/inputs.json",
   "total":1179,"historical":1169,"v5Successor":7,"branchLineage":3},
@@ -97,9 +160,24 @@ def check_source_tree(root):
     current=history.tree(root,head)
     base=history.tree(root,PARENT)
     old=history.tree(root,SOURCE)
+    require(head!=S7_PARENT and
+            git(root,"merge-base","--is-ancestor",S7_PARENT,head,checked=False).returncode==0,
+            "S7_PARENT_NOT_ANCESTOR")
+    original={p.decode("utf-8") for p in
+              git(root,"diff","--name-only","-z",PARENT,S7_PARENT).stdout.split(b"\0") if p}
+    require(original==EXPECTED,"S6_ORIGINAL_DIFF_DRIFT")
     changed={p.decode("utf-8") for p in
-             git(root,"diff","--name-only","-z",PARENT,head).stdout.split(b"\0") if p}
-    require(changed==EXPECTED,"UNEXPECTED_CHANGED_FILES:"+repr(sorted(changed)))
+             git(root,"diff","--name-only","-z",S7_PARENT,head).stdout.split(b"\0") if p}
+    require(changed==S7_CHANGED,"S7_UNEXPECTED_CHANGED_FILES:"+repr(sorted(changed)))
+    old_gate=git(root,"show",S7_PARENT+":"+SCRIPT).stdout
+    require(history.blob_bytes(old_gate)==S6_GATE_BLOB,
+            "S6_GATE_SOURCE_BLOB_DRIFT")
+    require(history.tree(root,S7_PARENT).get(MANIFEST,{}).get("blob")==S6_MANIFEST_BLOB,
+            "S6_MANIFEST_SOURCE_BLOB_DRIFT")
+    s7_bytes=(root/S7_MANIFEST).read_bytes()
+    require(history.blob_bytes(s7_bytes)==current[S7_MANIFEST]["blob"],
+            "S7_MANIFEST_WORKTREE_DRIFT")
+    check_s7_contract(history.strict_json(s7_bytes))
     require(git(root,"status","--porcelain","--untracked-files=no").stdout==b"",
             "DIRTY_TRACKED_WORKTREE")
     for path,sha in [(S3,S3_BLOB),(S4,S4_BLOB)]:
@@ -167,7 +245,10 @@ def validate_published_draft(root,label,module):
     errors=list(Draft202012Validator(schema,registry=Registry(retrieve=deny_retrieval)).iter_errors(index))
     require(not errors,label+":SCHEMA_INVALID")
     page=directory/"README.ko.md"
-    require(page.read_text(encoding="utf-8")==module.render(expected),label+":GENERATED_MARKDOWN_DRIFT")
+    rendered=module.render(expected)
+    if label=="six-package-sql":
+        rendered=canonicalize_six_reading_rows(rendered,expected)
+    require(page.read_text(encoding="utf-8")==rendered,label+":GENERATED_MARKDOWN_DRIFT")
     checker=Checker(root)
     links=markdown_links(page.read_text(encoding="utf-8"))
     for link in links:
