@@ -1,0 +1,148 @@
+{
+  "format": "securitylearning.v5-s15-ci-lane-transition-plan",
+  "version": 1,
+  "stage": "NON_EXECUTABLE_DUAL_LANE_CI_DESIGN_NO_ACTIONS_CHANGE",
+  "parentHead197": "e7968dc7630e6245a1c2db5222c4b201e7558222",
+  "referenceS14": {
+    "manifest": "ontology/integration-audit-v1/v5-s14-dual-lane-evidence.json",
+    "manifestGitBlob": "48be4d7830c3170f46bfee668e08cc4818d73e2b",
+    "verifier": "scripts/verify_v5_s14_dual_lane_evidence.py",
+    "verifierGitBlob": "01b64540893f052c49f2686950a9580970495be9"
+  },
+  "oldWorkflows": [
+    {
+      "path": ".github/workflows/scheduling-navigation-integration.yml",
+      "gitBlobSha": "0b80bd0c22d8adccd52c5aac334468dd0173c246",
+      "currentTrigger": "PULL_REQUEST_UNFILTERED",
+      "change": "HOLD"
+    },
+    {
+      "path": ".github/workflows/seven-package-companions.yml",
+      "gitBlobSha": "4afb8408d6c267f39896cccb116ab68569f31500",
+      "currentTrigger": "PULL_REQUEST_UNFILTERED",
+      "change": "HOLD"
+    },
+    {
+      "path": ".github/workflows/six-package-sql-integration.yml",
+      "gitBlobSha": "df5a9565a3ea2a26d24effeaa099161f461e8809",
+      "currentTrigger": "PULL_REQUEST_UNFILTERED",
+      "change": "HOLD"
+    }
+  ],
+  "lanes": {
+    "historical": {
+      "identity": "HISTORICAL_ISOLATED_FIXTURE",
+      "priorEvidenceHead": "1c6f84f51cd5cb8824fdec9338a34c4619191dfc",
+      "sourceBlobs": "SEVEN_1179_UNION_SIX_1080",
+      "fixtureHarnessOrigin": "PR185_NOT_FULL_HISTORIC_COMMIT",
+      "executionPlan": "PROVISION_ORIGINAL_BLOBS_IN_EPHEMERAL_ISOLATED_WORKTREE_THEN_RUN_PRESERVED_TESTS",
+      "runtimeEntry": "NOT_YET_PORTABLE_WORKFLOW_RUNNER",
+      "testGroups": {
+        "test_seven_package_companion_integration.py": 18,
+        "test_six_package_sql_integration.py": 21
+      },
+      "priorResult": "PASS_SCOPED_HISTORICAL_INPUT_FIXTURE_BASELINE_REPLAY",
+      "priorEvidence": "PS27_S14_RECONCILED",
+      "outputContract": [
+        "head",
+        "fixture_manifest_sha256",
+        "original_blob_count",
+        "harness_origin_head",
+        "test_cases",
+        "test_log_sha256",
+        "exit_code",
+        "isolation_declaration",
+        "pass_status"
+      ],
+      "onMissingEvidence": "HOLD",
+      "mustNotTestModernTreeLegacyEntrypoints": true,
+      "rightsStatus": "UNKNOWN"
+    },
+    "modern": {
+      "identity": "MODERN_SUCCESSOR_CURRENT_TREE",
+      "priorEvidenceHead": "9d87e62d0fe34930c0831962e25e153299e2c835",
+      "executionPlan": "BUILD_AND_COMPARE_SOURCE_CURRENT_BYTES_WITH_SEPARATE_SUCCESSOR_GATE",
+      "runtimeEntry": "scripts/verify_v5_s6_successor_integrations.py",
+      "runtimeEntryGitBlob": "9c34086fbcf74e752db4d97e7055e95bc84890ea",
+      "runtimeFlags": [
+        "--repo",
+        "--out"
+      ],
+      "testGroups": {
+        "s7-exact-markdown-regressions": 14,
+        "s6-successor-model-tests": 16,
+        "s4-source-lineage-tests": 14,
+        "s2-review-serialization-tests": 7,
+        "s1-source-pin-tests": 12
+      },
+      "totalCasesPerPlatform": 63,
+      "priorWindows": "PS30_PASS_SCOPE_ONLY",
+      "priorLinux": "PS31_PASS_SCOPE_ONLY",
+      "outputContract": [
+        "candidate_head",
+        "platform",
+        "source_tree_git_sha",
+        "successor_gate_json_sha256",
+        "test_log_sha256",
+        "test_cases",
+        "exit_code",
+        "pass_status"
+      ],
+      "onMissingEvidence": "HOLD",
+      "historicalValidatorStatus": "HOLD_4_ERRORS_PRESERVED",
+      "rightsStatus": "UNKNOWN"
+    }
+  },
+  "aggregation": {
+    "condition": "BOTH_FRESH_LANES_RECORDED_AND_SAME_CANDIDATE_INTEGRATION_CONTEXT",
+    "historicalInputSourceMayBeOlder": true,
+    "historicalHarnessIdentityMustBeExplicit": true,
+    "candidateHeadMustMatchModernSource": true,
+    "previousPS27PS30PS31NotFreshRunEvidence": true,
+    "allowedTestOutcome": [
+      "HOLD",
+      "DESIGN_SIMULATION_ONLY"
+    ],
+    "noPromotionToCI": true,
+    "missingOrConflictingLane": "HOLD",
+    "postApprovalTarget": "READ_ONLY_CI_ONLY_AFTER_QUOTA_AND_SECURITY_REVIEW"
+  },
+  "workflowMigration": {
+    "strategy": "STAGED_NEW_CI_PROPOSAL_ONLY",
+    "stepOrder": [
+      "PRESERVE_EXISTING_THREE_WORKFLOW_BLOBS",
+      "REPRODUCE_HISTORICAL_FIXTURE_RUNNER_OFFLINE",
+      "PROVE_MODERN_GATE_CURRENT_HEAD",
+      "CREATE_DUAL_LANE_DRY_RUN_CONTRACT",
+      "AUDIT_TRIGGER_PATHS_AND_ACTION_PIN",
+      "APPROVAL_BEFORE_WORKFLOW_YAML_EDIT",
+      "REMOTE_CI_AFTER_QUOTA_RESTORED_AND_EXPLICIT_AUTHORIZATION"
+    ],
+    "unsafeIfOnlyPathFiltersChanged": true,
+    "pathFilters": "DEFERRED_TRANSITIVE_INPUT_REVIEW",
+    "checkoutV4TagCandidate": "11d5960a326750d5838078e36cf38b85af677262",
+    "checkoutRuntimeVerification": "NOT_RUN",
+    "tokenPermissions": "CONTENTS_READ_ONLY_PROPOSAL",
+    "secrets": "NONE_PROPOSAL",
+    "runnerBudget": "NOT_MEASURED",
+    "releaseAuthority": "HOLD"
+  },
+  "gates": {
+    "sourcePinChanges": 0,
+    "workflowYamlChanges": 0,
+    "githubActionsRuns": 0,
+    "githubActionsQuota": "EXHAUSTED_HOLD",
+    "mainMerge": "HOLD",
+    "canonicalAuthority": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publication": "HOLD",
+    "deployment": "HOLD",
+    "publishable": false
+  },
+  "expectedAddedPaths": [
+    "ontology/integration-audit-v1/V5_S15_DUAL_LANE_CI_TRANSITION_HOLD.ko.md",
+    "ontology/integration-audit-v1/v5-s15-ci-lane-transition.json",
+    "scripts/verify_v5_s15_ci_lane_transition.py",
+    "tests/test_v5_s15_ci_lane_transition.py"
+  ]
+}
