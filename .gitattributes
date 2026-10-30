@@ -1,3 +1,4 @@
-# The ontology catalog is verified using its exact raw SHA-256 bytes.
-# Preserve Git blob bytes on Windows; do not convert its LF to CRLF.
-content/validation/ontology-catalog.json -text
+# Preserve source-authoritative content exactly as committed in Git.
+# The pinned ontology catalog and 68 indexed module files use raw SHA-256/Git blob checks.
+# Disable Windows autocrlf conversion for the content tree (including nested drafts).
+content/** -text
