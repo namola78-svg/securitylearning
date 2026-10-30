@@ -33,7 +33,7 @@ def build_packet(root=ROOT):
     entries = []
 
     def record(path):
-        relevant_inputs[str(path.relative_to(root))] = sha256(path)
+        relevant_inputs[path.relative_to(root).as_posix()] = sha256(path)
 
     for warning in sorted(validation["warnings"], key=lambda w: (w["file"], w["at"])):
         if warning["code"] != WARNING:
@@ -86,7 +86,7 @@ def build_packet(root=ROOT):
             "reviewId": "OV-" + candidate + "-" + local["id"],
             "candidateId": candidate, "moduleId": module["moduleId"], "moduleRevision": module["revision"],
             "questionId": local["id"], "sourceEntityId": local["sourceEntityId"],
-            "practiceFile": warning["file"], "moduleFile": str(module_path.relative_to(root)),
+            "practiceFile": warning["file"], "moduleFile": module_path.relative_to(root).as_posix(),
             "answerRef": local["answerRef"], "answerSection": anchor_section(answers, local["id"].lower()),
             "repositoryQuestion": local_text, "capturedSourceQuestion": source_text,
             "fieldNameCorrespondence": field_map,
@@ -99,7 +99,7 @@ def build_packet(root=ROOT):
             "objectives": objective_rows,
             "sourceReference": ref, "legacySourceReference": legacy_ref,
             "sourceEntitySha256": semantic_hash(source),
-            "reconciliationFile": str(reconcile_path.relative_to(root)),
+            "reconciliationFile": reconcile_path.relative_to(root).as_posix(),
             "reconciliationEntrySha256": semantic_hash(variant),
             "definitionContext": {k: module["conceptBinding"][k]
                                   for k in ("candidateId", "definitionRevision", "definitionKo", "commit", "path", "jsonPointer")},
@@ -178,7 +178,7 @@ def check_packet(root=ROOT, packet_path=PACKET_PATH, markdown_path=MARKDOWN_PATH
     inputs = dict(expected["relevantInputSha256"])
     for path in (Path(packet_path), Path(markdown_path)):
         resolved = path.resolve()
-        key = str(resolved.relative_to(Path(root).resolve())) if resolved.is_relative_to(Path(root).resolve()) else str(resolved)
+        key = resolved.relative_to(Path(root).resolve()).as_posix() if resolved.is_relative_to(Path(root).resolve()) else str(resolved)
         inputs[key] = sha256(path)
     return {"status": "FAIL" if errors else "PASS", "reviewEntries": len(expected["entries"]), "inputSha256": inputs,
             "errors": errors, "humanDecisionsRecorded": 0, "expertReview": "HOLD",
