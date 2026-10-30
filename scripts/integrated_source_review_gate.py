@@ -133,13 +133,21 @@ def compose(source_head: str, candidate_head: str, v3_result: dict,
         and v3_result.get("legacyIntegrationGatesClaimedPass") is False
         and v3_result.get("supersedesHistoricalPins") is False
         and v3_result.get("publishable") is False
+        and v3_result.get("canonicalApproval") == "HOLD"
+        and v3_result.get("expertApproval") == "HOLD"
+        and v3_result.get("officialMappingApproval") == "HOLD"
+        and v3_result.get("rightsStatus") == "UNKNOWN"
+        and v3_result.get("publicationDecision") == "HOLD"
+        and v3_result.get("canonicalWrites") == 0
+        and v3_result.get("learnerEvidenceWrites") == 0
     )
     historical = v3_result.get("historicalManifests")
-    source_ok = source_ok and type(historical) is list and [
-        x.get("historicalPinsVerified") for x in historical
-    ] == [1080, 1179, 1230]
+    source_ok = (source_ok and type(historical) is list and
+                 all(type(x) is dict for x in historical) and [
+                     x.get("historicalPinsVerified") for x in historical
+                 ] == [1080, 1179, 1230])
     all_blocked = set(legacy) == set(LEGACY_ERRORS) and all(
-        v.get("status") == "BLOCKED_HISTORICAL_PIN"
+        type(v) is dict and v.get("status") == "BLOCKED_HISTORICAL_PIN"
         and v.get("historicalOverride") is False
         and v.get("legacyDirectPass") is False for v in legacy.values()
     )
