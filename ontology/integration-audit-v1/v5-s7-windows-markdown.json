@@ -1,0 +1,42 @@
+{
+  "format": "securitylearning.v5-s7-windows-reading-link-normalization",
+  "version": 1,
+  "parentHead187": "cb18053ea51845e1ce0cc30bfecae4e7d83a2fc1",
+  "priorS6GateBlob": "a6b6b0ff64981e211aae4adbfd3b442aed4943fd",
+  "priorS6ManifestBlob": "45c3d38a6dfbe2b54cad40631d1db51b679b49e1",
+  "sourceRef170": "2fdc4d28f11ca619463915d46009602494eff53a",
+  "changedPaths": [
+    "ontology/integration-audit-v1/V5_S7_SIX_READING_LINK_PORTABILITY.ko.md",
+    "ontology/integration-audit-v1/v5-s7-windows-markdown.json",
+    "scripts/verify_v5_s6_successor_integrations.py",
+    "tests/test_v5_s7_six_reading_links.py"
+  ],
+  "normalizationScope": {
+    "module": "six-package-sql",
+    "field": "sqlSequence",
+    "entries": 3,
+    "pattern": "ONLY_EXACT_THREE_READING_MARKDOWN_TABLE_ROWS",
+    "allowGlobalSlashReplacement": false,
+    "preserveOtherMarkdownExactly": true,
+    "sevenModuleUnmodified": true
+  },
+  "expectedEvidence": {
+    "windowsAtNewHead": "NOT_RUN",
+    "dockerAtNewHead": "NOT_RUN",
+    "historicalSevenSixOnModernTree": "HOLD_4_ERRORS",
+    "historicalFixture": "PS27_39_OF_39_PASS",
+    "rights": "UNKNOWN",
+    "canonical": "HOLD",
+    "publication": "HOLD",
+    "publishable": false,
+    "ci": "HOLD_QUOTA"
+  },
+  "forbiddenWrites": {
+    "historicalPins": 0,
+    "priorV5Contracts": 0,
+    "content": 0,
+    "legacyValidators": 0,
+    "production": 0,
+    "learnerEvidence": 0
+  }
+}
