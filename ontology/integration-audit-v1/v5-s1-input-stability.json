@@ -1,0 +1,50 @@
+{
+  "format": "securitylearning.successor-v5-s1-input-stability",
+  "version": "5.1",
+  "stage": "ISOLATED_IMPLEMENTATION_CANDIDATE_NOT_APPROVED",
+  "parentHead179": "067d2767183327c0be248a319a5adb6dbe5bd658",
+  "sourceHead170": "2fdc4d28f11ca619463915d46009602494eff53a",
+  "carry": {
+    "path": "scripts/editorial_input_stability.py",
+    "previousGitBlobSha": "ff4d1d043b61c0c9ef233ace7fb16cf4c58067cf",
+    "sourceGitBlobSha": "994d1286fd3a11494bf559231c24563802f65939",
+    "candidateGitBlobSha": "994d1286fd3a11494bf559231c24563802f65939",
+    "reviewDecision": "CANDIDATE_FOR_LOCAL_VALIDATION_ONLY",
+    "canonicalApproval": "HOLD"
+  },
+  "changeScope": {
+    "carriedSourceFiles": 1,
+    "otherReviewSourcesCarried": 0,
+    "referenceOnlyContractsCarried": 0,
+    "expectedChangedPaths": [
+      "ontology/integration-audit-v1/V5_S1_INPUT_STABILITY_CANDIDATE.ko.md",
+      "ontology/integration-audit-v1/v5-s1-input-stability.json",
+      "scripts/editorial_input_stability.py",
+      "scripts/verify_v5_s1_input_stability.py",
+      "tests/test_input_stability_successor_s1.py",
+      "tests/test_v5_s1_manifest.py"
+    ]
+  },
+  "preserved": {
+    "oldV5SelectionManifest": "ontology/integration-audit-v1/successor-v5-selection-hold.json",
+    "oldV5SelectionGitBlobSha": "4fd72d34e7f91a8fd8030af2bf2c6c6eb566e1d8",
+    "originalSourcesRewritten": false,
+    "previousV2V3ManifestsChanged": false,
+    "historical1179": "PR170_PS14_PREVIOUS_SCOPED_LOCAL_PASS_NOT_RECHECKED_ON_THIS_HEAD",
+    "content68": "NOT_RECHECKED_ON_THIS_HEAD"
+  },
+  "testing": {
+    "newHeadWindows": "NOT_RUN",
+    "fullEditorial": "NOT_RUN",
+    "githubActions": "HOLD_QUOTA",
+    "mergedFeatureIntegration": "NOT_RUN"
+  },
+  "authority": {
+    "canonical": "HOLD",
+    "rights": "UNKNOWN",
+    "publication": "HOLD",
+    "publishable": false,
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0
+  }
+}
