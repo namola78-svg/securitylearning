@@ -82,7 +82,7 @@ def model(root):
     require(len(workbook['sections']) == 3
             and {p['objectiveId'] for p in ta_paths} == {s['objectiveId'] for s in workbook['sections']}
             and workbook['exerciseId'] in registry, 'WORKBOOK_TRACE_DRIFT')
-    binding = {'path': WORKBOOK, 'readerPath': str(Path(WORKBOOK).parent / 'workbook.ko.md'),
+    binding = {'path': WORKBOOK, 'readerPath': (Path(WORKBOOK).parent / 'workbook.ko.md').as_posix(),
                'programmeId': workbook['programmeId'], 'exerciseId': workbook['exerciseId'],
                'objectiveIds': [s['objectiveId'] for s in workbook['sections']],
                'questionIds': [s['questionId'] for s in workbook['sections']],
@@ -113,7 +113,7 @@ def model(root):
         'selectObjectivePaths': copy.deepcopy(old['selectObjectivePaths']),
         'osObjectivePaths': prior.objective_paths(os),
         'sqlSequence': copy.deepcopy(old['sqlSequence']),
-        'osReading': {'path': str(Path(OS).parent / 'lesson.ko.md'),
+        'osReading': {'path': (Path(OS).parent / 'lesson.ko.md').as_posix(),
                       'programmeId': prior.PROGRAMME, 'bindingKind': 'EDITORIAL_AUDIENCE_ONLY',
                       'sequenceStatus': 'PARALLEL_COMPANION_NOT_SQL_PREREQUISITE'},
         'workbook': binding, 'sqlBoundaryCandidateRefs': copy.deepcopy(old['boundaryCandidateRefs']),
