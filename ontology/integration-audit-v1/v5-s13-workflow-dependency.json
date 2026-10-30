@@ -1,0 +1,161 @@
+{
+  "format": "securitylearning.v5-s13-workflow-dependency-and-upstream-action-ref",
+  "version": 1,
+  "stage": "SOURCE_DEPENDENCY_BOUNDARY_ONLY_NO_CI_EDITS_OR_APPROVAL",
+  "parentHead195": "ad63bb7320fbcb47bfa9cc4a4ce1d6b916a1695d",
+  "mainSnapshot": "3d8985622cd61150a8f735eef23e7a58a9a49a4c",
+  "historicalInputManifests": [
+    {
+      "path": "content/integrations/scheduling-navigation-20261027/inputs.json",
+      "gitBlobSha": "0da401bf6720f73c4b41af0894c1434b2eca17ca",
+      "pins": 1230,
+      "pathsByCategory": {
+        ".github": 17,
+        "content": 955,
+        "ontology": 13,
+        "scripts": 28,
+        "tests": 36,
+        "web": 152,
+        "other": 29
+      }
+    },
+    {
+      "path": "content/integrations/seven-package-companions-20261026/inputs.json",
+      "gitBlobSha": "ff9a60c7c0d6c90114116f33320d3a40e1adbd55",
+      "pins": 1179,
+      "pathsByCategory": {
+        ".github": 15,
+        "content": 910,
+        "ontology": 13,
+        "scripts": 26,
+        "tests": 34,
+        "web": 152,
+        "other": 29
+      }
+    },
+    {
+      "path": "content/integrations/six-package-sql-20261026/inputs.json",
+      "gitBlobSha": "abf1106736831e1c3986515cc987959cdd60d65b",
+      "pins": 1080,
+      "pathsByCategory": {
+        ".github": 11,
+        "content": 823,
+        "ontology": 13,
+        "scripts": 22,
+        "tests": 30,
+        "web": 152,
+        "other": 29
+      }
+    }
+  ],
+  "expectedRelations": {
+    "schedulingContainsSeven": true,
+    "schedulingContainsSix": true,
+    "sevenContainsSix": true,
+    "unionCount": 1230,
+    "intersectionAllThree": 1080
+  },
+  "rootOtherPins": [
+    ".gitignore",
+    "AGENTS.md",
+    "CANONICAL_DATA_MODEL.md",
+    "CONCEPT_MAPPING_SPEC.md",
+    "CONTENT_RIGHTS_GATE.md",
+    "DEMO_DATA_CONTRACT.md",
+    "FLASHCARDS_CI.md",
+    "INDEPENDENT_IMPLEMENTATION_SPEC.md",
+    "ONTOLOGY_UI_CONTRACT.md",
+    "POSTGRES_SCHEMA_DRAFT.sql",
+    "PR37_PR39_INTEGRATION.md",
+    "PR40_PR38_INTEGRATION.md",
+    "PUBLICATION_BOUNDARY_REPORT.md",
+    "README.md",
+    "RELATION_TYPE_CONTRACT.md",
+    "ROUTE_MAP.md",
+    "SEVEN_CREDENTIAL_ONTOLOGY.md",
+    "SHACL_VALIDATION_PLAN.md",
+    "SKOS_PROJECTION_SPEC.md",
+    "TRANSPORT_DIAGNOSTICS.md",
+    "UI_COMPONENT_INVENTORY.md",
+    "UI_DATA_ADAPTER_PLAN.md",
+    "UI_INTEGRATION_CONTRACT.md",
+    "ci-evidence/pr10-ci60-ci62-expected.json",
+    "diagnostics/http-transport.mjs",
+    "diagnostics/preload.mjs",
+    "diagnostics/probe-fixture.mjs",
+    "diagnostics/run-search-transport.mjs",
+    "diagnostics/transport.test.mjs"
+  ],
+  "priorityWorkflowRefs": [
+    {
+      "path": ".github/workflows/scheduling-navigation-integration.yml",
+      "gitBlobSha": "0b80bd0c22d8adccd52c5aac334468dd0173c246",
+      "noPRFilter": true
+    },
+    {
+      "path": ".github/workflows/seven-package-companions.yml",
+      "gitBlobSha": "4afb8408d6c267f39896cccb116ab68569f31500",
+      "noPRFilter": true
+    },
+    {
+      "path": ".github/workflows/six-package-sql-integration.yml",
+      "gitBlobSha": "df5a9565a3ea2a26d24effeaa099161f461e8809",
+      "noPRFilter": true
+    },
+    {
+      "path": ".github/workflows/c02-navigation-overlay.yml",
+      "gitBlobSha": "228667eab4bca565ff62c2c5ae129e044ee313ac",
+      "noPRFilter": false
+    }
+  ],
+  "importChain": [
+    "scripts/scheduling_navigation_integration.py",
+    "scripts/seven_package_companion_integration.py",
+    "scripts/six_package_sql_integration.py"
+  ],
+  "conservativeCoveragePrefixes": [
+    ".github/workflows/",
+    "ci-evidence/",
+    "content/",
+    "diagnostics/",
+    "ontology/",
+    "scripts/",
+    "tests/",
+    "web/"
+  ],
+  "extraCheckoutIntegrityFile": ".gitattributes",
+  "upstreamCheckoutV4": {
+    "repository": "actions/checkout",
+    "ref": "refs/tags/v4",
+    "observedCommit": "11d5960a326750d5838078e36cf38b85af677262",
+    "type": "commit",
+    "commitAuthorDate": "2026-07-16T19:43:47Z",
+    "observedCommitMessage": "backport fixes to releases-v4 (#2524)",
+    "officialRefUrl": "https://api.github.com/repos/actions/checkout/git/ref/tags/v4",
+    "officialCommitUrl": "https://api.github.com/repos/actions/checkout/commits/11d5960a326750d5838078e36cf38b85af677262",
+    "tagMutable": true,
+    "compatibility": "NOT_RUN",
+    "actualYamlPin": "actions/checkout@v4",
+    "occurrences": 2
+  },
+  "guidance": {
+    "proposedPathFilter": "REQUIRES_SEPARATE_MODERN_LEGACY_CI_DESIGN",
+    "frozenPinsCoveredByConservativeSelectors": "TO_VERIFY",
+    "futureDynamicDependencies": "NOT_EXHAUSTIVELY_PROVEN",
+    "historicalValidatorsInModernTree": "HOLD",
+    "modernSuccessorGate": "SEPARATE_SCOPED_PASS_PRIOR_HEAD",
+    "workflowSourceEdits": "NONE",
+    "workflowsExecuted": 0,
+    "githubActionsQuota": "HOLD_EXHAUSTED",
+    "rightsStatus": "UNKNOWN",
+    "canonicalAuthority": "HOLD",
+    "publication": "HOLD",
+    "mainMerge": "HOLD"
+  },
+  "expectedChangedPaths": [
+    "ontology/integration-audit-v1/V5_S13_WORKFLOW_DEPENDENCY_AND_CHECKOUT_REF_HOLD.ko.md",
+    "ontology/integration-audit-v1/v5-s13-workflow-dependency.json",
+    "scripts/verify_v5_s13_workflow_dependency.py",
+    "tests/test_v5_s13_workflow_dependency.py"
+  ]
+}
