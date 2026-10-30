@@ -12,6 +12,7 @@ def require(ok,message):
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def blob(raw):return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
 def value_sha(v):return sha(json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())
+def portable_pin_path(path, root):return path.relative_to(root).as_posix()
 def read_local(root,path,json_value=False):
     p=root/path;require(not p.is_symlink(),'SYMLINK_FORBIDDEN');p=p.resolve(strict=True);p.relative_to(root);return strict_json(p) if json_value else p.read_text()
 
@@ -24,7 +25,7 @@ def run(root):
         errors=list(Draft202012Validator({**schema,'$ref':'#/$defs/'+kind},registry=Registry(retrieve=deny_retrieval)).iter_errors(value));require(not errors,'SCHEMA_INVALID:'+name)
     review=read_local(root,BASE/'source-review.json',True);observed={}
     require(review['baseHead']=='e5f66f17749bc5b220d89b4deb9d1fd0cfc9864e','SOURCE_BASE_CHANGED')
-    expected_paths={str(p.relative_to(root)) for p in (root/'content/drafts/info-process-engineer').glob('*/module.json')}|{'content/drafts/info-process-engineer/c06/lesson.ko.md','content/drafts/info-process-engineer/c01/lesson.ko.md','content/drafts/info-process-industrial-engineer/process-basics/learning-supplement.json','content/drafts/info-process-industrial-engineer/process-basics/lesson.ko.md','content/reused/handbook-v47/sql-join/source-values.json'}
+    expected_paths={portable_pin_path(p, root) for p in (root/'content/drafts/info-process-engineer').glob('*/module.json')}|{'content/drafts/info-process-engineer/c06/lesson.ko.md','content/drafts/info-process-engineer/c01/lesson.ko.md','content/drafts/info-process-industrial-engineer/process-basics/learning-supplement.json','content/drafts/info-process-industrial-engineer/process-basics/lesson.ko.md','content/reused/handbook-v47/sql-join/source-values.json'}
     pins=review['inputPins'];require(len(expected_paths)==len(pins)==22 and {p['path'] for p in pins}==expected_paths,'SOURCE_PIN_COVERAGE')
     for pin in pins:
         raw=(root/pin['path']).read_bytes();require(blob(raw)==pin['gitBlobSha'] and sha(raw)==pin['sha256'],'SOURCE_INPUT_CHANGED:'+pin['path']);observed[pin['path']]=sha(raw)
