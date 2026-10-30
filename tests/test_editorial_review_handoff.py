@@ -31,10 +31,10 @@ class EditorialReviewHandoffTests(unittest.TestCase):
         self.md_path = self.root / "review.md"
         self.packet = copy.deepcopy(self.expected)
         self.write_packet()
-        self.md_path.write_text(render_markdown(self.packet))
+        self.md_path.write_text(render_markdown(self.packet), encoding="utf-8")
 
     def write_packet(self):
-        self.packet_path.write_text(json.dumps(self.packet, ensure_ascii=False, indent=2) + "\n")
+        self.packet_path.write_text(json.dumps(self.packet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     def check(self):
         return check_packet(self.root, self.packet_path, self.md_path)
@@ -48,7 +48,7 @@ class EditorialReviewHandoffTests(unittest.TestCase):
     def change_json(self, path, callback):
         value = strict_json(path)
         callback(value)
-        path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+        path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     def test_normal_nine_pending_rows_are_complete_and_unapproved(self):
         result = self.check()
@@ -84,7 +84,7 @@ class EditorialReviewHandoffTests(unittest.TestCase):
         self.assertEqual(build_packet(self.root), self.expected)
         self.assertEqual(render_markdown(self.expected), render_markdown(copy.deepcopy(self.expected)))
         for row in self.packet["entries"]:
-            self.assertIn("## " + row["reviewId"], self.md_path.read_text())
+            self.assertIn("## " + row["reviewId"], self.md_path.read_text(encoding="utf-8"))
 
     def test_all_twelve_relevant_source_files_are_bound(self):
         inputs = self.packet["relevantInputSha256"]
@@ -113,7 +113,7 @@ class EditorialReviewHandoffTests(unittest.TestCase):
         row = next(r for r in index["modules"] if self.root / "content" / r["files"]["practice"]["path"] == path)
         raw = path.read_bytes()
         row["files"]["practice"]["blobSha"] = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
-        index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
+        index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         self.assertEqual(self.check()["status"], "FAIL")
 
     def test_alignment_change_cannot_silently_remove_pending_row(self):
@@ -179,7 +179,7 @@ class EditorialReviewHandoffTests(unittest.TestCase):
         self.reject_packet()
 
     def test_markdown_only_tamper_is_rejected(self):
-        self.md_path.write_text(self.md_path.read_text() + "\nAPPROVED\n")
+        self.md_path.write_text(self.md_path.read_text(encoding="utf-8") + "\nAPPROVED\n", encoding="utf-8")
         self.assertEqual(self.check()["errors"], ["REVIEW_MARKDOWN_MISMATCH"])
 
     def test_cli_missing_packet_is_nonzero_and_does_not_create_files(self):
