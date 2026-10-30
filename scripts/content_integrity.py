@@ -117,7 +117,7 @@ class Checker:
         self.catalog = strict_json(catalog_path)
 
     def error(self, code, file, at="", detail=""):
-        self.errors.append({"code": code, "file": str(Path(file).relative_to(self.root)),
+        self.errors.append({"code": code, "file": Path(file).relative_to(self.root).as_posix(),
                             "at": at, "detail": detail})
 
     def require(self, ok, code, file, at="", detail=""):
@@ -127,7 +127,7 @@ class Checker:
     def read(self, path):
         path.resolve().relative_to(self.content.resolve())
         if path not in self.cache:
-            self.inputs[str(path.relative_to(self.root))] = hashlib.sha256(path.read_bytes()).hexdigest()
+            self.inputs[path.relative_to(self.root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
             self.cache[path] = strict_json(path) if path.suffix == ".json" else path.read_text(encoding="utf-8")
         return self.cache[path]
 
@@ -321,7 +321,7 @@ class Checker:
         else:
             baseline_match = semantic_hash(source) == UNCAPTURED_TECHNICAL_SOURCE_PINS.get((module["moduleId"], source.get("id")))
             self.require(baseline_match, "TECHNICAL_SOURCE_CAPTURE_REQUIRED", file, at)
-            self.technical_capture_holds.append({"file": str(file.relative_to(self.root)), "at": at,
+            self.technical_capture_holds.append({"file": file.relative_to(self.root).as_posix(), "at": at,
                 "id": source.get("id"), "status": "HOLD", "snapshotValidation": "NOT_RUN",
                 "historicalBaselineMatch": baseline_match,
                 "reason": "NO_LOCAL_SNAPSHOT_NOT_SOURCE_OR_RIGHTS_APPROVAL"})
@@ -401,8 +401,8 @@ class Checker:
 
     def definition_coverage(self, module, practice, snapshot, owner, file):
         """Compare only the selected lesson's declared definitions with owners."""
-        origins = {str(file.relative_to(self.root)),
-                   str((file.parent / module["files"]["practice"]).relative_to(self.root))}
+        origins = {file.relative_to(self.root).as_posix(),
+                   (file.parent / module["files"]["practice"]).relative_to(self.root).as_posix()}
         if any(error["code"] == "SOURCE_ROLE_KIND_MISMATCH" and error["file"] in origins
                for error in self.errors):
             return  # Preserve the primary role failure; no coverage PASS is claimed.
@@ -628,7 +628,7 @@ class Checker:
                         self.require(recorded, "OBJECTIVE_SOURCE_MISMATCH", practice_path, at)
                         if recorded:
                             self.warnings.append({"code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
-                                                  "file": str(practice_path.relative_to(self.root)), "at": at})
+                                                  "file": practice_path.relative_to(self.root).as_posix(), "at": at})
                     self.require(all(x in objectives.values() for x in item["sourceObjectiveIds"]),
                                  "SOURCE_OBJECTIVE_REFERENCE_INVALID", practice_path, at)
             self.require(bool(item.get("prompt")) or (bool(item.get("scenario")) and bool(item.get("instructions"))),

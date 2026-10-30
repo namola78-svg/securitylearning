@@ -24,7 +24,7 @@ def run(root):
         errors=list(Draft202012Validator({**schema,'$ref':'#/$defs/'+kind},registry=Registry(retrieve=deny_retrieval)).iter_errors(value));require(not errors,'SCHEMA_INVALID:'+name)
     review=read_local(root,BASE/'source-review.json',True);observed={}
     require(review['baseHead']=='e5f66f17749bc5b220d89b4deb9d1fd0cfc9864e','SOURCE_BASE_CHANGED')
-    expected_paths={str(p.relative_to(root)) for p in (root/'content/drafts/info-process-engineer').glob('*/module.json')}|{'content/drafts/info-process-engineer/c06/lesson.ko.md','content/drafts/info-process-engineer/c01/lesson.ko.md','content/drafts/info-process-industrial-engineer/process-basics/learning-supplement.json','content/drafts/info-process-industrial-engineer/process-basics/lesson.ko.md','content/reused/handbook-v47/sql-join/source-values.json'}
+    expected_paths={p.relative_to(root).as_posix() for p in (root/'content/drafts/info-process-engineer').glob('*/module.json')}|{'content/drafts/info-process-engineer/c06/lesson.ko.md','content/drafts/info-process-engineer/c01/lesson.ko.md','content/drafts/info-process-industrial-engineer/process-basics/learning-supplement.json','content/drafts/info-process-industrial-engineer/process-basics/lesson.ko.md','content/reused/handbook-v47/sql-join/source-values.json'}
     pins=review['inputPins'];require(len(expected_paths)==len(pins)==22 and {p['path'] for p in pins}==expected_paths,'SOURCE_PIN_COVERAGE')
     for pin in pins:
         raw=(root/pin['path']).read_bytes();require(blob(raw)==pin['gitBlobSha'] and sha(raw)==pin['sha256'],'SOURCE_INPUT_CHANGED:'+pin['path']);observed[pin['path']]=sha(raw)
@@ -36,7 +36,7 @@ def run(root):
     require(review['officialCriterionVersion'] is None and review['officialMappings']==[] and review['expertApproval']=='HOLD' and review['rightsStatus']=='UNKNOWN' and review['publicationDecision']=='HOLD' and review['publishable'] is False,'SOURCE_APPROVAL_ESCALATION')
     parent_path='content/drafts/info-process-industrial-engineer/process-basics/learning-supplement.json';parent=read_local(root,parent_path,True);binding=package['parentBinding'];require(sha((root/parent_path).read_bytes())==binding['parentPackageSha256'] and parent['packageId']==binding['parentPackageId'] and parent['programme']==package['programme'],'PARENT_BINDING_DRIFT')
     for entry in package['files']:
-        rel=BASE/entry['path'];read_local(root,rel);raw=(root/rel).read_bytes();require(sha(raw)==entry['sha256'],'SUPPLEMENT_FILE_HASH:'+entry['path']);observed[str(rel)]=sha(raw)
+        rel=BASE/entry['path'];read_local(root,rel);raw=(root/rel).read_bytes();require(sha(raw)==entry['sha256'],'SUPPLEMENT_FILE_HASH:'+entry['path']);observed[rel.as_posix()]=sha(raw)
     require(len(package['files'])==9 and {e['path'] for e in package['files']}=={'lesson.ko.md','answers.ko.md','practice.ko.json','model-cases.json','scheduler_model.py','verify_model.py','concept-connections.json','source-review.json','supplement.schema.json'},'FILE_PIN_COVERAGE')
     nodes=package['entities'];by_id={n['id']:n for n in nodes};by_code={(n['kind'],n['code']):n for n in nodes}
     expected={'lesson':1,'objective':4,'block':4,'scenario-evidence':6,'question':6,'explanation':6,'flashcard':4,'practice':1,'concept':4,'reference':2}
