@@ -20,6 +20,16 @@ REF_KEYS = {'questionId', 'questionIds', 'otherQuestionsForSameDistinction', 'co
             'sourceUnitId', 'contentBlockId'}
 
 
+def serialized_relative(path, root):
+    """Stable POSIX paths in persisted read-only provenance records."""
+    return path.relative_to(root).as_posix()
+
+
+def normalized_source_keys(entries):
+    """Normalize Checker path keys only in persisted review JSON."""
+    return {str(name).replace("\\", "/"): digest for name, digest in entries.items()}
+
+
 def practice_evidence(checker, root, exercises):
     """Bind inherited records; do not import or execute the teaching harness."""
     directory = root / 'content/drafts/info-process-engineer/c15'
@@ -94,7 +104,7 @@ def practice_evidence(checker, root, exercises):
             'declaredExecutionRef': exercise['currentExecutionRef'],
             'declaredReferenceMeaning': 'GENERAL_CONTEXT_ONLY_NOT_RUNTIME_EVIDENCE_FOR_DESIGN_EXERCISE' if section is None else 'HISTORICAL_FUNCTION_RECORD_REFERENCE_ONLY',
             'historicalRunGroup': section,
-            'historicalReceipt': None if section is None else {'file': str(receipt_path.relative_to(root)),
+            'historicalReceipt': None if section is None else {'file': serialized_relative(receipt_path, root),
                 'jsonPointer': '/' + section, 'receiptSha256': hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
                 'recordStatus': receipt['status'], 'executedAt': receipt['executedAt'],
                 'scope': receipt['scope'], 'scenarioCount': 16 if section == 'booking' else 20,
@@ -148,7 +158,7 @@ def build(root=ROOT):
             if eid in entities and entities[eid] != entity:
                 raise ValueError('ambiguous repeated entity')
             entities[eid] = entity
-            locations.setdefault(eid, {'label': candidate + '/source', 'file': str((directory / 'source.snapshot.v13.json').relative_to(root)), 'fragment': '/entities/' + str(i)})
+            locations.setdefault(eid, {'label': candidate + '/source', 'file': serialized_relative((directory / 'source.snapshot.v13.json'), root), 'fragment': '/entities/' + str(i)})
         for item in module['assetReviewRecords']:
             if item['id'].endswith('-EXPLANATION') or 'sourceEntityId' not in item:
                 continue
@@ -156,16 +166,16 @@ def build(root=ROOT):
             if target is None:
                 raise ValueError('invalid registered asset location')
             eid = item['sourceEntityId']
-            locations[eid] = {'label': candidate + '/' + item['id'], 'file': str(target.relative_to(root)),
+            locations[eid] = {'label': candidate + '/' + item['id'], 'file': serialized_relative(target, root),
                               'fragment': item.get('fragment', item.get('jsonPointer', ''))}
             owners[eid] = unit_id
         for i, objective in enumerate(module['learningObjectives']):
             eid = objective['sourceEntityId']
-            locations[eid] = {'label': candidate + '/' + objective['id'], 'file': str((directory / 'module.json').relative_to(root)), 'fragment': '/learningObjectives/' + str(i)}
+            locations[eid] = {'label': candidate + '/' + objective['id'], 'file': serialized_relative((directory / 'module.json'), root), 'fragment': '/learningObjectives/' + str(i)}
             owners[eid] = unit_id
         for filename in sorted(directory.iterdir()):
             if filename.is_file():
-                checker.inputs[str(filename.relative_to(root))] = hashlib.sha256(filename.read_bytes()).hexdigest()
+                checker.inputs[serialized_relative(filename, root)] = hashlib.sha256(filename.read_bytes()).hexdigest()
         if [x['mappingCandidateId'] for x in module['mappingReferences']] != mappings:
             raise ValueError('official mapping candidate set changed')
         module_records.append({'candidateId': candidate, 'moduleId': module['moduleId'], 'editorialEntityId': unit_id,
@@ -193,7 +203,7 @@ def build(root=ROOT):
                 if semantic_hash(entity) != row['semanticSha256']:
                     raise ValueError('shared dependency source changed')
                 row['repositoryResolution'] = 'EXISTING_SHARED_CASE_REFERENCE_NOT_NEW_MODULE_ASSET'
-                row['localReference'] = {'label': 'shared/source', 'file': str(shared_path.relative_to(root)), 'fragment': '/entities/' + str(i)}
+                row['localReference'] = {'label': 'shared/source', 'file': serialized_relative(shared_path, root), 'fragment': '/entities/' + str(i)}
         external[eid] = row
     records = source['records']
     expected_counts = {'questionConceptAnnotations/annotations': 20, 'questionConceptAnnotations/boundaryAnnotations': 2,
@@ -268,13 +278,15 @@ def build(root=ROOT):
         raise ValueError('shared checker rejected source or local references')
     return {'format': 'securitylearning.security-annotation-review', 'revision': 2,
         'source': source['source'], 'sourceSnapshotSha256': SOURCE_SHA256,
-        'modules': module_records, 'inputSha256': dict(sorted(checker.inputs.items())),
+        'modules': module_records, 'inputSha256': dict(sorted(normalized_source_keys(checker.inputs).items())),
         'counts': {'assessmentQuestionAnnotations': 20, 'boundaryQuestionAnnotations': 2, 'activityAnnotations': 18,
                    'objectiveAnnotations': 8, 'blockIndexRecords': 32, 'editorialConcepts': 8, 'misconceptionDrafts': 19,
                    'selectedSourceRecords': 107, 'unchangedUniqueSourceEntities': 89},
         'annotations': rows, 'externalReferences': list(external.values()), 'sourceExecutionNotes': execution_notes,
         'practiceEvidence': practice_bindings,
-        'existingModuleReviewWarnings': common['warnings'], 'expertReview': 'HOLD', 'rightsStatus': 'UNKNOWN',
+        'existingModuleReviewWarnings': [
+            {**warning, 'file': warning['file'].replace('\\', '/')}
+            for warning in common['warnings']], 'expertReview': 'HOLD', 'rightsStatus': 'UNKNOWN',
         'officialMappingApproval': 'HOLD', 'canonicalOntologyApproval': 'HOLD', 'publicationDecision': 'HOLD',
         'publishable': False, 'canonicalWrites': 0, 'officialMappingPromotions': 0, 'learnerEvidenceWrites': 0,
         'learnerDiagnosisPerformed': False, 'learnerCompletionObserved': False, 'newRuntimeExecutions': 0}
@@ -333,7 +345,8 @@ def check(root=ROOT):
         if checker.read(root / MARKDOWN) != render(expected):
             raise ValueError('review Markdown is stale or altered')
         return {'status': 'PASS', 'scope': 'SELECTED_EXISTING_EDITORIAL_PROPOSALS_ONLY', 'counts': expected['counts'],
-                'inputSha256': {**expected['inputSha256'], **checker.inputs},
+                'inputSha256': {**{str(Path(name)): digest for name, digest in expected['inputSha256'].items()},
+                                **checker.inputs},
                 'sourceExecutionReviewHolds': len(expected['sourceExecutionNotes']), 'existingModuleReviewHolds': 9,
                 'practiceEvidenceBindings': 4, 'uniqueHistoricalFunctionCalls': 38,
                 'humanDecisions': 0, 'newRuntimeExecutions': 0, 'remoteCI': 'NOT_ASSESSED',
