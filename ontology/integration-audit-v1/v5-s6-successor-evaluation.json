@@ -1,0 +1,62 @@
+{
+  "format": "securitylearning.v5-s6-modern-successor-evaluation-v1",
+  "stage": "NEW_MODERN_INTEGRATION_GATE_LEGACY_BASELINES_REMAIN_SEPARATE",
+  "parentHead185": "1c6f84f51cd5cb8824fdec9338a34c4619191dfc",
+  "sourceHead170": "2fdc4d28f11ca619463915d46009602494eff53a",
+  "historicalEvidence": {
+    "ps26": "PASS_SCOPED_LOCAL_V5_S4_LINEAGE_CLASSIFIED_LEGACY_VALIDATORS_HOLD",
+    "ps27": "PASS_SCOPED_HISTORICAL_INPUT_FIXTURE_BASELINE_REPLAY",
+    "sevenFixtureTests": 18,
+    "sixFixtureTests": 21
+  },
+  "priorContracts": [
+    {
+      "path": "ontology/integration-audit-v1/v5-s3-final-portability.json",
+      "blob": "9764b9316e8e5dac813218edf71ac6e3529b370b"
+    },
+    {
+      "path": "ontology/integration-audit-v1/v5-s4-branch-lineage.json",
+      "blob": "720bd8c4773f651faf26e1f3789c0a7ff6a3ffa1"
+    }
+  ],
+  "scopes": [
+    {
+      "label": "seven-package",
+      "historicalManifest": "content/integrations/seven-package-companions-20261026/inputs.json",
+      "total": 1179,
+      "historical": 1169,
+      "v5Successor": 7,
+      "branchLineage": 3
+    },
+    {
+      "label": "six-package-sql",
+      "historicalManifest": "content/integrations/six-package-sql-20261026/inputs.json",
+      "total": 1080,
+      "historical": 1072,
+      "v5Successor": 5,
+      "branchLineage": 3
+    }
+  ],
+  "expectedChangedPaths": [
+    "ontology/integration-audit-v1/V5_S6_MODERN_SUCCESSOR_EVALUATION_HOLD.ko.md",
+    "ontology/integration-audit-v1/v5-s6-successor-evaluation.json",
+    "scripts/verify_v5_s6_successor_integrations.py",
+    "tests/test_v5_s6_successor_integrations.py"
+  ],
+  "limits": {
+    "modernWindows": "NOT_RUN",
+    "modernDocker": "NOT_RUN",
+    "modernSourceByteLineage": "TO_VERIFY",
+    "legacyModernTreeValidators": "HOLD_4_ERRORS_PRESERVED",
+    "historicalReplays": "PS27_SEPARATE_PINNED_HEAD",
+    "sourcePinsRewritten": false,
+    "contentModified": false,
+    "legacyValidatorsModified": false,
+    "fullSemanticApproval": false,
+    "rightsStatus": "UNKNOWN",
+    "canonicalAuthority": "HOLD",
+    "publication": "HOLD",
+    "publishable": false,
+    "remoteCI": "HOLD_ACTIONS_QUOTA"
+  }
+}
