@@ -1,4 +1,4 @@
-# Preserve source-authoritative content exactly as committed in Git.
-# The pinned ontology catalog and 68 indexed module files use raw SHA-256/Git blob checks.
-# Disable Windows autocrlf conversion for the content tree (including nested drafts).
-content/** -text
+# Preserve tracked Git blob bytes across Windows/Linux checkout and check-in.
+# Historical SHA-256 and Git Blob pins are raw-byte contracts; no CRLF conversion.
+# This does not alter any historical source file or authorize a new source version.
+* -text
