@@ -26,10 +26,10 @@ class SecurityAnnotationReviewTests(unittest.TestCase):
         self.temp.cleanup()
 
     def load(self, relative):
-        return json.loads((self.root / relative).read_text())
+        return json.loads((self.root / relative).read_text(encoding='utf-8'))
 
     def save(self, relative, value):
-        (self.root / relative).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+        (self.root / relative).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
     def mutate_ledger(self, change):
         value = self.load(review.LEDGER)
@@ -112,7 +112,7 @@ class SecurityAnnotationReviewTests(unittest.TestCase):
 
     def test_markdown_only_change_fails(self):
         path = self.root / review.MARKDOWN
-        path.write_text(path.read_text().replace('실행 상태 표기 검토 — 2건 HOLD', '실행 완료'))
+        path.write_text(path.read_text(encoding='utf-8').replace('실행 상태 표기 검토 — 2건 HOLD', '실행 완료'), encoding='utf-8')
         self.assertEqual(review.check(self.root)['status'], 'FAIL')
 
     def test_registered_question_answer_drift_fails(self):
@@ -163,7 +163,7 @@ class SecurityAnnotationReviewTests(unittest.TestCase):
 
     def test_historical_code_hash_drift_fails(self):
         path = self.root / 'content/drafts/info-process-engineer/c15/secure_read_example.py'
-        path.write_text(path.read_text() + '\n# changed after recorded execution\n')
+        path.write_text(path.read_text(encoding='utf-8') + '\n# changed after recorded execution\n', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'historical receipt input hash differs'):
             review.build(self.root)
 
