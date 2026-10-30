@@ -107,11 +107,22 @@ def verify_git_candidate(candidate: Path, source: Path) -> dict:
                 "NEW_GATE_FILE_MISSING:" + name)
         require(v3.blob_sha(v3.read_source(candidate, name)) == tree[name][2],
                 "NEW_GATE_FILE_UNCOMMITTED:" + name)
+    # The historic pin union omits some later integration modules and indexes.
+    # Seal every Git-tracked file, including those outside the original 1,230.
+    for name, (mode, kind, oid) in tree.items():
+        require(kind == "blob" and mode in ("100644", "100755"),
+                "UNSUPPORTED_GIT_FILE_MODE:" + name)
+        require(v3.blob_sha(v3.read_source(candidate, name)) == oid,
+                "UNPINNED_CANDIDATE_TREE_DRIFT:" + name)
+    committed = [{"path": name, "mode": tree[name][0], "gitBlobSha": tree[name][2]}
+                 for name in sorted(tree)]
     return {
         "status": "PASS_SCOPED_SUCCESSOR_GIT_PREFLIGHT",
         "sourceV3Head": V3_HEAD, "sourceHead": v3.SOURCE_HEAD,
         "candidateHead": git(candidate, "rev-parse", "HEAD").decode("ascii").strip(),
         "candidateVerifierBlob": tree[SELF][2],
+        "committedFiles": committed,
+        "committedFileCount": len(committed),
         "historicalPathsChecked": len(pins),
         "successorChangesChecked": len(v3.CANDIDATE_BLOBS),
         "manifestCounts": [1080, 1179, 1230],
@@ -144,6 +155,36 @@ def verify_native_archive(root: Path, preflight: dict) -> dict:
             all(c in "0123456789abcdef" for c in head), "BAD_CANDIDATE_HEAD")
     require(v3.blob_sha(v3.read_source(root, SELF)) == preflight.get("candidateVerifierBlob"),
             "NATIVE_VERIFIER_BYTES_CHANGED")
+    # Compare the native extraction to the entire pinned Git commit tree, not
+    # only to old manifests that predate Scheduling Navigation's own files.
+    files = preflight.get("committedFiles")
+    require(type(files) is list and len(files) == preflight.get("committedFileCount")
+            and len(files) > 1230, "INCOMPLETE_COMMITTED_FILE_INVENTORY")
+    paths = set()
+    for row in files:
+        require(type(row) is dict and set(row) == {"path", "mode", "gitBlobSha"},
+                "INVALID_COMMITTED_FILE_RECORD")
+        name = v3.safe_path(row["path"])
+        require(name not in paths, "DUPLICATE_COMMITTED_FILE:" + name)
+        paths.add(name)
+        require(row["mode"] in ("100644", "100755") and
+                type(row["gitBlobSha"]) is str and
+                len(row["gitBlobSha"]) == 40 and
+                all(c in "0123456789abcdef" for c in row["gitBlobSha"]),
+                "INVALID_COMMITTED_FILE_IDENTITY:" + name)
+        raw = v3.read_source(root, name)
+        require(v3.blob_sha(raw) == row["gitBlobSha"],
+                "NATIVE_COMMITTED_TREE_BLOB_CHANGED:" + name)
+        mode = "100755" if (root / name).stat().st_mode & 0o111 else "100644"
+        require(mode == row["mode"], "NATIVE_COMMITTED_TREE_MODE_CHANGED:" + name)
+    found = set()
+    for file in root.rglob("*"):
+        require(not file.is_symlink(), "NATIVE_EXTRA_SYMLINK:" + str(file))
+        if file.is_file():
+            rel = file.relative_to(root).as_posix()
+            require(rel not in found, "NATIVE_DUPLICATE_FILE:" + rel)
+            found.add(rel)
+    require(found == paths, "NATIVE_UNEXPECTED_OR_MISSING_FILES")
     pins = authoritative_pins(root)
     for name, original in pins.items():
         raw = v3.read_source(root, name)
