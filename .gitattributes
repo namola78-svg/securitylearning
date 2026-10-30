@@ -2,3 +2,11 @@
 # The pinned ontology catalog and 68 indexed module files use raw SHA-256/Git blob checks.
 # Disable Windows autocrlf conversion for the content tree (including nested drafts).
 content/** -text
+
+# RDF source pins and all other raw-byte-pinned source inputs must also avoid CRLF.
+ontology/editorial-rdf-v1/** -text
+ontology/INTEGRATION_CONTRACT_V1.md -text
+AGENTS.md -text
+RELATION_TYPE_CONTRACT.md -text
+SHACL_VALIDATION_PLAN.md -text
+SKOS_PROJECTION_SPEC.md -text
