@@ -1,0 +1,93 @@
+{
+  "format": "securitylearning.immutable-history-separated-successor-v3",
+  "version": 3,
+  "sourceHead": "fb50b59d882680cf81c3bb22d573ab106a94625d",
+  "historicalManifests": [
+    {
+      "path": "content/integrations/six-package-sql-20261026/inputs.json",
+      "pinCount": 1080,
+      "sha256": "7b24dacdb409995b31b84c4c3c38f9e72c820778dcfd28604244d19e5abcf097",
+      "gitBlobSha": "abf1106736831e1c3986515cc987959cdd60d65b"
+    },
+    {
+      "path": "content/integrations/seven-package-companions-20261026/inputs.json",
+      "pinCount": 1179,
+      "sha256": "ef77c0e127960c7988dd1f2ada5ba9690f68415683b9bc42f60b0e5aadb75e26",
+      "gitBlobSha": "ff9a60c7c0d6c90114116f33320d3a40e1adbd55"
+    },
+    {
+      "path": "content/integrations/scheduling-navigation-20261027/inputs.json",
+      "pinCount": 1230,
+      "sha256": "f3c26a706fd68a8f50346d4ff2e5d7df35cbafcff89d31bddca1011f332bfa13",
+      "gitBlobSha": "0da401bf6720f73c4b41af0894c1434b2eca17ca"
+    }
+  ],
+  "candidateChanges": [
+    {
+      "path": "scripts/editorial_review_handoff.py",
+      "candidateGitBlobSha": "51c5e5902a481001c4feb1fa21b345e67ce8facd"
+    },
+    {
+      "path": "scripts/process_basics_review.py",
+      "candidateGitBlobSha": "6391dc3d4dc15698b0b3695fcca368ccccc981eb"
+    },
+    {
+      "path": "scripts/scheduling_basics_review.py",
+      "candidateGitBlobSha": "367f4f88c42879bee75786e95b9dae4a6ac4bd5f"
+    },
+    {
+      "path": "scripts/security_annotation_review.py",
+      "candidateGitBlobSha": "d5709f5088c87077faecad16d266c08079c7124f"
+    },
+    {
+      "path": "tests/test_editorial_definition_integrity.py",
+      "candidateGitBlobSha": "5dd81bc6ef1ee5a04283e6606920155e4dc6176f"
+    },
+    {
+      "path": "tests/test_editorial_input_stability.py",
+      "candidateGitBlobSha": "915981dfee63336e84c7402b71a355c1ad3cce15"
+    },
+    {
+      "path": "tests/test_editorial_review_handoff.py",
+      "candidateGitBlobSha": "c5ff094b26e993879db6a385728bf8083d891536"
+    },
+    {
+      "path": "tests/test_security_annotation_review.py",
+      "candidateGitBlobSha": "23a0ee479e3242c620f853ec7270eeb61f491fe6"
+    },
+    {
+      "path": "web/eslint.config.mjs",
+      "candidateGitBlobSha": "32d688313cd8c4df25c804f3bb0d2dee5c671121"
+    },
+    {
+      "path": "web/package-lock.json",
+      "candidateGitBlobSha": "eef3d1ff2242d687d07c6c2f6f11c1a25d859d7d"
+    }
+  ],
+  "historyVerification": "GIT_CAT_FILE_BLOB_PLUS_SHA256_NO_REWRITE",
+  "unchangedVerification": "WORKTREE_BYTES_MATCH_EACH_HISTORICAL_PIN",
+  "candidateVerification": "WORKTREE_BYTES_MATCH_EXPLICIT_SUCCESSOR_GIT_BLOB",
+  "supersedesHistoricalPins": false,
+  "legacyIntegrationGatesBypassed": false,
+  "legacyIntegrationGatesClaimedPass": false,
+  "execution": {
+    "remoteCI": "NOT_ASSESSED",
+    "productTests": "NOT_RUN",
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0
+  },
+  "authority": {
+    "canonicalApproval": "HOLD",
+    "expertApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "publishable": false
+  },
+  "limitations": [
+    "No independent digital signature or approval is produced.",
+    "Git blob membership is checked against historical pins, not a fresh external acquisition.",
+    "This verifier does not amend or waive existing integration validators.",
+    "No semantic equivalence, learner result, source rights, or publication approval."
+  ]
+}
