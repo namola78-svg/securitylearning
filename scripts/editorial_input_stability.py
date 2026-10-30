@@ -20,7 +20,7 @@ def file_record(path, boundary):
         raise ValueError("regular input file required")
     return {"sha256": hashlib.sha256(resolved.read_bytes()).hexdigest(),
             "kind": "symlink" if path.is_symlink() else "file",
-            "resolvedPath": str(resolved.relative_to(boundary))}
+            "resolvedPath": resolved.relative_to(boundary).as_posix()}
 
 
 def capture_inputs(root, validator_root=ROOT):
@@ -40,10 +40,10 @@ def capture_inputs(root, validator_root=ROOT):
             if path.is_symlink() and path.is_dir():
                 raise ValueError("directory symlinks are not an inventoried input scope")
             if path.is_file() or path.is_symlink():
-                inputs[str(path.relative_to(root))] = file_record(path, content.resolve())
+                inputs[path.relative_to(root).as_posix()] = file_record(path, content.resolve())
     for path in sorted(content.iterdir()):
         if path.is_file() or (path.is_symlink() and not path.is_dir()):
-            inputs[str(path.relative_to(root))] = file_record(path, content.resolve())
+            inputs[path.relative_to(root).as_posix()] = file_record(path, content.resolve())
     trusted = Path(validator_root).resolve()
     validators = {name: file_record(trusted / name, trusted) for name in VALIDATOR_FILES}
     return {"inputs": inputs, "validators": validators,
@@ -60,9 +60,33 @@ def compare_inputs(before, after, observations):
         changes[key] = changed
         if changed:
             errors.append(code)
-    uncovered = sorted({name for _, mapping in observations for name in mapping if name not in before["inputs"]})
-    mismatches = sorted({name for _, mapping in observations for name, sha in mapping.items()
-                         if name in before["inputs"] and before["inputs"][name]["sha256"] != sha})
+    # A gate can emit Windows-native separators while the file inventory uses
+    # canonical repository-relative POSIX paths. Normalize only the key used
+    # to locate the same enumerated input; never skip hash or scope checking.
+    observed = {}
+    rejected = []
+    conflicting = []
+    for gate, mapping in observations:
+        for raw_name, sha in mapping.items():
+            if not isinstance(raw_name, str) or not raw_name or "\x00" in raw_name:
+                rejected.append(repr(raw_name))
+                continue
+            name = raw_name.replace("\\", "/")
+            parts = name.split("/")
+            if (name.startswith("/") or ":" in parts[0]
+                    or any(part in {"", ".", ".."} for part in parts)):
+                rejected.append(raw_name)
+                continue
+            if name in observed and observed[name] != sha:
+                conflicting.append(name)
+            observed[name] = sha
+    uncovered = sorted(name for name in observed if name not in before["inputs"])
+    mismatches = sorted(name for name, sha in observed.items()
+                        if name in before["inputs"] and before["inputs"][name]["sha256"] != sha)
+    if rejected:
+        errors.append("INVALID_OBSERVED_INPUT_PATH")
+    if conflicting:
+        errors.append("OBSERVED_INPUT_ALIAS_HASH_CONFLICT")
     if uncovered:
         errors.append("INPUT_COVERAGE_GAP")
     if mismatches:
