@@ -29,13 +29,13 @@ class EditorialDefinitionIntegrityTests(unittest.TestCase):
 
     def module(self, candidate='c12'):
         path = self.directory / candidate / 'module.json'
-        return path, json.loads(path.read_text())
+        return path, json.loads(path.read_text(encoding="utf-8"))
 
     def save_module(self, path, module):
         path.write_text(json.dumps(module, ensure_ascii=False, indent=2) + '\n')
         # Defects must survive the existing index byte guard to reach ownership.
         index_path = self.root / 'content/CANDIDATE_MODULE_INDEX.json'
-        index = json.loads(index_path.read_text())
+        index = json.loads(index_path.read_text(encoding="utf-8"))
         row = next(r for r in index['modules'] if self.root / 'content' / r['files']['metadata']['path'] == path)
         raw = path.read_bytes()
         row['files']['metadata']['blobSha'] = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
@@ -62,6 +62,10 @@ class EditorialDefinitionIntegrityTests(unittest.TestCase):
         self.assertIn(code, self.codes(result), result['errors'])
         self.assertFalse(any('HASH_MISMATCH' in e['code'] for e in result['errors']), result['errors'])
         return result
+
+    def test_pinned_catalog_has_byte_preserving_git_attribute(self):
+        attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
+        self.assertIn("content/validation/ontology-catalog.json -text", attrs)
 
     def test_normal_619_module_definitions_are_unique_read_only_and_offline(self):
         before = {p: p.read_bytes() for p in (self.root / 'content/drafts').rglob('*') if p.is_file()}
@@ -134,7 +138,7 @@ class EditorialDefinitionIntegrityTests(unittest.TestCase):
         for name in ('c02', 'c03'):
             path, module = self.module(name)
             self.assertNotIn('editorialEntityId', module)
-            snapshot = json.loads((path.parent / module['integratedSource']['snapshotFile']).read_text())
+            snapshot = json.loads((path.parent / module['integratedSource']['snapshotFile']).read_text(encoding="utf-8"))
             before = copy.deepcopy((module, snapshot))
             checker.lesson_identity(module, snapshot, path)
             self.assertEqual(before, (module, snapshot))
@@ -150,7 +154,7 @@ class EditorialDefinitionIntegrityTests(unittest.TestCase):
 
     def test_legacy_owner_is_not_guessed_from_multiple_lessons(self):
         path, module = self.module('c02')
-        snapshot = json.loads((path.parent / module['integratedSource']['snapshotFile']).read_text())
+        snapshot = json.loads((path.parent / module['integratedSource']['snapshotFile']).read_text(encoding="utf-8"))
         other = copy.deepcopy(next(e for e in snapshot['entities'] if e['kind'] == 'Lesson'))
         other['id'] = 'editorial:lesson:extra-context'
         snapshot['entities'].append(other)
@@ -160,7 +164,7 @@ class EditorialDefinitionIntegrityTests(unittest.TestCase):
 
     def test_explicit_owner_can_select_one_of_multiple_captured_lessons(self):
         path, module = self.module()
-        snapshot = json.loads((path.parent / module['integratedSource']['snapshotFile']).read_text())
+        snapshot = json.loads((path.parent / module['integratedSource']['snapshotFile']).read_text(encoding="utf-8"))
         other = copy.deepcopy(next(e for e in snapshot['entities'] if e['kind'] == 'Lesson'))
         other['id'] = 'editorial:lesson:extra-context'
         snapshot['entities'].append(other)
@@ -177,7 +181,7 @@ class EditorialDefinitionIntegrityTests(unittest.TestCase):
 
     def test_duplicate_lesson_definition_is_rejected_even_for_historical_metadata(self):
         path, module = self.module('c02')
-        snapshot = json.loads((path.parent / module['integratedSource']['snapshotFile']).read_text())
+        snapshot = json.loads((path.parent / module['integratedSource']['snapshotFile']).read_text(encoding="utf-8"))
         checker = Checker(self.root)
         checker.lesson_identity(module, snapshot, path)
         checker.lesson_identity(module, snapshot, path)
