@@ -67,7 +67,7 @@ class EditorialDefinitionIntegrityTests(unittest.TestCase):
         # The index contains byte-pinned module files across the draft subtree;
         # a catalog-only exception cannot protect these from core.autocrlf=true.
         attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
-        self.assertIn("content/** -text", attrs)
+        self.assertIn("* -text", attrs)
 
     def test_normal_619_module_definitions_are_unique_read_only_and_offline(self):
         before = {p: p.read_bytes() for p in (self.root / 'content/drafts').rglob('*') if p.is_file()}
