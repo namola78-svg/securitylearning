@@ -1,0 +1,129 @@
+{
+  "authority": {
+    "canonicalAuthority": "HOLD",
+    "canonicalWrites": 0,
+    "learnerEvidenceWrites": 0,
+    "officialMappingApproval": "HOLD",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "rightsStatus": "UNKNOWN",
+    "semanticApproval": "HOLD"
+  },
+  "baseContractV2": {
+    "eightSourceChanges": 8,
+    "path": "ontology/successor-source-contract-v2/manifest.json",
+    "sha256": "51125d18cfce12be4c23827737b59e1033230bb88315369436c302755f755319"
+  },
+  "baseContractV3": {
+    "exactFourPathDeltaOnlyOriginalPR170": true,
+    "path": "ontology/successor-source-contract-v3/manifest.json",
+    "sha256": "6a70e48793a1691fa4195a7fb1acde9e712510986157876ab2e12ab10aa6bb27"
+  },
+  "baseHead": "2fdc4d28f11ca619463915d46009602494eff53a",
+  "declaredBaseHeads": {
+    "161": "7a9c325c69544631c9dff7440ec96dedcc3436cb",
+    "167": "1cd9766a1d40bec8499da8c88838dfa353886a6f",
+    "170": "99f6fb463fcca3e2d8a115a7309a7a8700f4c617",
+    "175": "99f6fb463fcca3e2d8a115a7309a7a8700f4c617",
+    "176": "9d6fae44cf562200e296a7a44f7da352cdee01b4"
+  },
+  "format": "securitylearning.v5-cross-branch-local-source-contract",
+  "historical": {
+    "legacyPinGates": "HOLD_PRESERVED",
+    "pinEntries": 1179,
+    "rewrittenHistoricalPins": 0,
+    "schedulingPinEntries": 1230
+  },
+  "notices": [
+    "V5 is a local rehearsal commit with one #170 parent, NOT a graph merge of all PRs.",
+    "Historical raw-pin validators are not rewritten, suppressed, or claimed PASS.",
+    "Old #170 V3 exact four-path verifier applies only to #170 original HEAD, not this V5 local commit.",
+    "A passing local model suite does not grant Semantic, Credential, Rights, or Publication authority."
+  ],
+  "operations": {
+    "gitHubActions": "BILLING_GATE_HOLD",
+    "gitHubMerge": false,
+    "gitHubPush": false,
+    "productTests": "NOT_RUN",
+    "publicDeployment": false
+  },
+  "overlayFiles": [
+    {
+      "gitBlobSha": "3077b65ec546d61ccf075aafd8a0c42cceb517b4",
+      "path": "ontology/integration-audit-v1/V4_PORTABILITY_POLICY_CANDIDATE.ko.md",
+      "ref": 176,
+      "sha256": "5a9eebb0feed5eb38499a53b21e34c25fd37987ff4ef8a3a50897f0c371c4f88"
+    },
+    {
+      "gitBlobSha": "55504d8fdd4d0b3356129d2005fdeff1bf23f7c1",
+      "path": "scripts/audit_residual_editorial_json.py",
+      "ref": 176,
+      "sha256": "cfd10c728c862f6685dd83e8837dd73f673f85cb2e09f0247badae1049356541"
+    },
+    {
+      "gitBlobSha": "706721a7d7a6053d718fa8972d006f4ae8aa86e2",
+      "path": "scripts/repository_editorial_id_audit.py",
+      "ref": 176,
+      "sha256": "808c491e31975ac839033071b25256763fa7724cb31e071f5aaee2cdeae19e08"
+    },
+    {
+      "gitBlobSha": "a0d56937f9b97b3f54b3d8618ddc768a737d4c7e",
+      "path": "scripts/verify_portability_policy_v4.py",
+      "ref": 176,
+      "sha256": "93f7e9a7548583ce6a228a7630bc6fd783d601ea9a2c1680a8f4a3438713ac6a"
+    },
+    {
+      "gitBlobSha": "eb97ade1991f2856818894d90cd135a1e5bbece5",
+      "path": "tests/test_audit_residual_editorial_json.py",
+      "ref": 176,
+      "sha256": "cad4195ed26c28e795397f4c1ad2cf7db469074fb0511b4a1ec7a950fd60585a"
+    },
+    {
+      "gitBlobSha": "67f05546deef6d752ff9ce84601ff0c84c7fd3c7",
+      "path": "tests/test_editorial_definition_integrity.py",
+      "ref": 176,
+      "sha256": "4a66e7aef67d03058b5eb4227f0cb9193cef987cb792cc4e0d816f9ada8330b8"
+    },
+    {
+      "gitBlobSha": "265d235e6c3ac7caa1ea1b3547c58d7e744d74cc",
+      "path": "tests/test_portability_policy_v4.py",
+      "ref": 176,
+      "sha256": "7048599e048b96a75ac873f0e55e82fc1e1b29d0ed6111c1c838054d9a690bbb"
+    },
+    {
+      "gitBlobSha": "3048558130fb9a2a022a749b3872b63428e15db8",
+      "path": "tests/test_pr161_successor_models_v9.py",
+      "ref": 175,
+      "sha256": "6b52875bd841ce13f5560695366c8525ade60c153d8ac4ddd040e7acb5152201"
+    },
+    {
+      "gitBlobSha": "9864029f4a2e50c113302d35d6039bc17f447c78",
+      "path": "tests/test_repository_editorial_id_audit.py",
+      "ref": 176,
+      "sha256": "2cf890bd5c945ac60feb8ec251e8fc29684cee6027afca8e90c552eb111522a6"
+    }
+  ],
+  "priorLocalEvidence": {
+    "editorialGate": "PASS",
+    "final": "PASS_SCOPED_NINE_FILE_OVERLAY_70_TESTS_AND_EDITORIAL_NOT_MERGE",
+    "independentRemoteCI": "NOT_RUN",
+    "reportManifestSha256": "e07afffc680c6db5cd94704d4972360fc6dd3e0460a79ecec33089b5336974be",
+    "testCasesPass": 70
+  },
+  "requiredNewHeadTests": {
+    "crossBranchRegressions": 70,
+    "editorialAggregate": true,
+    "fullSchema": true,
+    "integrityMinimum": 450,
+    "status": "NOT_RUN_ON_NEW_LOCAL_HEAD"
+  },
+  "scope": "LOCAL_SYNTHETIC_CROSS_BRANCH_9_FILE_OVERLAY_PROVENANCE_NOT_MERGE_OR_AUTHORITY",
+  "sourceHeads": {
+    "161": "99f6fb463fcca3e2d8a115a7309a7a8700f4c617",
+    "167": "9d6fae44cf562200e296a7a44f7da352cdee01b4",
+    "170": "2fdc4d28f11ca619463915d46009602494eff53a",
+    "175": "e19387b9054dd377d193ff392dde034cbf00f5ea",
+    "176": "5cd71c5de4ff688a8aa85c7f3a8b72f2c322fded"
+  },
+  "version": 5
+}
