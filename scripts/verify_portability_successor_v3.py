@@ -46,7 +46,7 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 def blob(data: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 def json_strict(data: bytes):
     def pairs(rows):
@@ -77,7 +77,7 @@ def verify() -> None:
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0,
             "BASE_161_NOT_ANCESTOR")
     require(git("status", "--porcelain", "-z", "--untracked-files=no") == b"", "TRACKED_WORKTREE_DIRTY")
-    changed = {x.decode("utf-8") for x in git("diff", "--name-only", "-z", BASE, "HEAD", "--").split(b"\\0") if x}
+    changed = {x.decode("utf-8") for x in git("diff", "--name-only", "-z", BASE, "HEAD", "--").split(b"\0") if x}
     require(changed == EXPECTED, f"UNEXPECTED_SUCCESSOR_CHANGE_SCOPE:{sorted(changed)}")
     require(git("rev-parse", BASE + ":" + TEST).decode().strip() == HISTORICAL_TEST_BLOB,
             "HISTORICAL_TEST_BLOB_CHANGED")
