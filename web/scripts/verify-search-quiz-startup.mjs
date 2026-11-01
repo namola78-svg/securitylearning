@@ -11,6 +11,8 @@ function fixture(t, mode, failStartup = false, failClose = false) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const web = join(root, 'web'), scripts = join(web, 'scripts');
   mkdirSync(scripts, { recursive: true });
+  const diagnostics = join(root, 'diagnostics'); mkdirSync(diagnostics, { recursive: true });
+  writeFileSync(join(diagnostics, 'http-transport.mjs'), readFileSync(new URL('../../diagnostics/http-transport.mjs', import.meta.url)));
   for (const name of ['verify-search-quiz-recovery.mjs', 'body-lifecycle-source.mjs', 'next-cli-readiness.mjs', 'next-cli-ready-bridge.mjs', 'search-recovery-route-guard.mjs']) {
     writeFileSync(join(scripts, name), readFileSync(new URL(name, import.meta.url)));
   }
