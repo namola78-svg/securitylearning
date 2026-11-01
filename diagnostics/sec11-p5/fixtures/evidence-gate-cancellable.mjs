@@ -91,6 +91,15 @@ export function createCancellableEvidenceHandler({ verifyJwt, eligibility, timeo
 
     try {
       interrupted(controller.signal);
+      let user;
+      try {
+        user = await throughSignal(signal => verifyJwt(match[1], signal), controller.signal);
+      } catch (error) {
+        if (error === INTERRUPTED) throw error;
+        return reply(401, 'AUTH_INVALID');
+      }
+      if (!user || typeof user.id !== 'string' || !ID_KEY.test(user.id)) return reply(401, 'AUTH_INVALID');
+
       let raw;
       try {
         raw = await throughSignal(async signal => {
@@ -123,15 +132,6 @@ export function createCancellableEvidenceHandler({ verifyJwt, eligibility, timeo
       let data;
       try { data = JSON.parse(raw); } catch { return reply(400, 'REQUEST_INVALID'); }
       if (!validatePayload(data)) return reply(400, 'REQUEST_INVALID');
-
-      let user;
-      try {
-        user = await throughSignal(signal => verifyJwt(match[1], signal), controller.signal);
-      } catch (error) {
-        if (error === INTERRUPTED) throw error;
-        return reply(401, 'AUTH_INVALID');
-      }
-      if (!user || typeof user.id !== 'string' || !ID_KEY.test(user.id)) return reply(401, 'AUTH_INVALID');
 
       const target = Object.freeze({ userId: user.id, contentId: data.learningContentId, conceptId: data.conceptId });
       let decision;
