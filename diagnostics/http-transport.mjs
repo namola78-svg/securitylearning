@@ -137,13 +137,14 @@ export function installTransportProbe(directory, context, limit = 5000, ownedSer
         record('response-end', { requestId: id, socketId, status: response.statusCode, complete: response.complete });
       });
       response.once('aborted', () => record('response-aborted', { requestId: id, socketId,
-        failureStage: 'response-body', complete: response.complete }));
+        failureStage: 'response-body', complete: response.complete, ownedServerExitObserved: lifecycle.exited > 0 }));
       response.once('error', error => record('response-error', { requestId: id, socketId,
-        code: errorCode(error), failureStage: 'response-body', complete: response.complete }));
+        code: errorCode(error), failureStage: 'response-body', complete: response.complete,
+        ownedServerExitObserved: lifecycle.exited > 0 }));
     });
     request.once('error', error => record('request-error', { requestId: id, socketId, code: errorCode(error),
       failureStage: headersSeen ? 'after-headers' : 'before-headers', headersSeen, responseEnded,
-      requestFinished, reusedSocket: request.reusedSocket }));
+      requestFinished, reusedSocket: request.reusedSocket, ownedServerExitObserved: lifecycle.exited > 0 }));
     return request;
   };
   syncBuiltinESMExports();
