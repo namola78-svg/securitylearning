@@ -5,6 +5,18 @@ import { closeSync, openSync, writeSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import { isAbsolute, join, resolve } from 'node:path';
+import { AsyncLocalStorage } from 'node:async_hooks';
+
+const requestScenario = new AsyncLocalStorage();
+const allowedScenarios = new Set(['capacity-fill', 'capacity-overflow']);
+
+// Test-only local context; it adds no HTTP header or request option.
+export function withRequestScenario(scenario, callback) {
+  if (!allowedScenarios.has(scenario) || typeof callback !== 'function') {
+    throw new TypeError('Invalid diagnostic request scenario');
+  }
+  return requestScenario.run(scenario, callback);
+}
 
 // Observation only: never read response data or alter requests, agents or retries.
 export function installTransportProbe(directory, context, limit = 5000, ownedServer = null) {
@@ -99,7 +111,8 @@ export function installTransportProbe(directory, context, limit = 5000, ownedSer
     const id = ++requests;
     const endpoint = path === root ? 'create' : path.endsWith('/submit') ? 'submit' : 'attempt';
     let socketId = null, headersSeen = false, responseEnded = false, requestFinished = false;
-    record('request', { requestId: id, endpoint, method: ['GET', 'POST'].includes(request.method) ? request.method : 'OTHER' });
+    record('request', { requestId: id, endpoint, method: ['GET', 'POST'].includes(request.method) ? request.method : 'OTHER',
+      scenario: requestScenario.getStore() ?? 'unspecified' });
     request.once('socket', socket => {
       let state = sockets.get(socket);
       if (!state) {
@@ -121,13 +134,16 @@ export function installTransportProbe(directory, context, limit = 5000, ownedSer
       response.once('end', () => {
         responseEnded = true;
         const state = sockets.get(request.socket); if (state) state.endedAt = at();
-        record('response-end', { requestId: id, socketId });
+        record('response-end', { requestId: id, socketId, status: response.statusCode, complete: response.complete });
       });
-      response.once('aborted', () => record('response-aborted', { requestId: id, socketId }));
-      response.once('error', error => record('response-error', { requestId: id, socketId, code: errorCode(error) }));
+      response.once('aborted', () => record('response-aborted', { requestId: id, socketId,
+        failureStage: 'response-body', complete: response.complete }));
+      response.once('error', error => record('response-error', { requestId: id, socketId,
+        code: errorCode(error), failureStage: 'response-body', complete: response.complete }));
     });
     request.once('error', error => record('request-error', { requestId: id, socketId, code: errorCode(error),
-      headersSeen, responseEnded, requestFinished, reusedSocket: request.reusedSocket }));
+      failureStage: headersSeen ? 'after-headers' : 'before-headers', headersSeen, responseEnded,
+      requestFinished, reusedSocket: request.reusedSocket }));
     return request;
   };
   syncBuiltinESMExports();
