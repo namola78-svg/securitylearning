@@ -94,3 +94,17 @@ test('same CLI path with wrong mode, cwd, port or extra arguments remains outsid
     assert.equal(events.filter(e => e.event === 'server-exit').length, 1);
   });
 });
+
+test('request failure after owned CLI exit records the exit boundary without implying causation', () => {
+  run('post-exit-error', 'production', ({ events, cleaned }) => {
+    const exitIndex = events.findIndex(event => event.event === 'server-exit');
+    const errors = events.map((event, index) => ({ event, index }))
+      .filter(({ event }) => event.event === 'request-error');
+    assert.equal(errors.length, 2);
+    assert.equal(errors[1].event.code, 'ECONNREFUSED');
+    assert.equal(errors[1].event.failureStage, 'before-headers');
+    assert.equal(errors[1].event.ownedServerExitObserved, true);
+    assert.ok(exitIndex < errors[1].index);
+    assert.equal(cleaned.postExitOutcome, 'ECONNREFUSED');
+  });
+});
