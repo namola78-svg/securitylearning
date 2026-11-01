@@ -33,7 +33,7 @@ const child = namedSpawn(process.execPath, [cli, ...flags, '--hostname', '127.0.
   env: { ...process.env, PRIVATE_SCENARIO: scenario, PRIVATE_ENV: 'PRIVATE_ENV_SENTINEL' },
 });
 const closed = once(child, 'close');
-let request, outcome, killAccepted = null, invalidSignalCode = null;
+let request, outcome, postExitOutcome = null, killAccepted = null, invalidSignalCode = null;
 const originalWrite = fs.writeSync;
 try {
   const [ready] = await once(child, 'message');
@@ -85,6 +85,14 @@ try {
   else { assert.equal(killAccepted, true); assert.equal(exitCode, null); assert.equal(exitSignal, 'SIGTERM'); }
   assert.equal(outcome.headersSeen, scenario === 'after-headers');
   assert.equal(outcome.requestCode ?? outcome.responseCode, 'ECONNRESET');
+  if (scenario === 'post-exit-error') {
+    postExitOutcome = await new Promise(resolve => {
+      const request = http.request({ hostname: '127.0.0.1', port: ready.port,
+        path: '/api/demo/assessments/attempts', method: 'POST' });
+      request.once('error', error => resolve(error.code)); request.end('PRIVATE_POST_EXIT_BODY');
+    });
+    assert.equal(postExitOutcome, 'ECONNREFUSED');
+  }
   const killedAfterClose = child.kill('SIGTERM');
   assert.equal(killedAfterClose, false);
   fs.writeSync = originalWrite; syncBuiltinESMExports();
@@ -96,7 +104,7 @@ try {
     assert.equal(child.kill, childProcess.ChildProcess.prototype.kill);
   }
   fs.writeFileSync(join(directory, 'fixture-cleaned.json'), JSON.stringify({ serverClosed: true,
-    exitCode, exitSignal, killAccepted, killedAfterClose, invalidSignalCode, outcome }) + '\n');
+    exitCode, exitSignal, killAccepted, killedAfterClose, invalidSignalCode, outcome, postExitOutcome }) + '\n');
 } finally {
   fs.writeSync = originalWrite; syncBuiltinESMExports(); request?.destroy();
   if (child.exitCode === null && child.signalCode === null) { child.kill('SIGKILL'); await closed; }
