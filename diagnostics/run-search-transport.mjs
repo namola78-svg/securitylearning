@@ -27,9 +27,19 @@ try {
   assert.equal(summary.completion, 'beforeExit');
   assert.equal(summary.storageFailed, false);
   assert.equal(summary.limitReached, false);
+  assert.equal(summary.serverLifecycle?.enabled, true);
+  for (const field of ['created', 'spawned', 'exited', 'closed']) assert.equal(summary.serverLifecycle[field], 1, 'owned Next CLI lifecycle incomplete');
+  assert.equal(summary.serverLifecycle.errors, 0);
   assert.equal(summary.eventsSha256, hash('events.jsonl'));
   assert.equal(summary.contextSha256, hash('context.json'));
   const events = readFileSync(join(directory, 'events.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line));
+  for (const event of ['server-created', 'server-spawn', 'server-exit', 'server-close']) {
+    const matching = events.filter(item => item.event === event);
+    assert.equal(matching.length, 1, 'owned server lifecycle events incomplete');
+    assert.equal(matching[0].serverId, 1);
+  }
+  assert.ok(events.every((event, index) => Number.isFinite(event.atMs)
+    && (index === 0 || event.atMs >= events[index - 1].atMs)), 'monotonic event clock required');
   assert.equal(events.length, summary.events);
   assert.equal(readFileSync(join(directory, 'events.jsonl')).length, summary.bytes);
   assert.ok(summary.requests > 0, 'must observe actual API requests');

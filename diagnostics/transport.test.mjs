@@ -28,6 +28,7 @@ test('reset calibration observes reused socket before headers and excludes priva
     assert.equal(events.filter(event => event.event === 'request').length, 2);
     const failure = events.find(event => event.event === 'request-error');
     assert.equal(failure.code, 'ECONNRESET'); assert.equal(failure.reusedSocket, true);
+    assert.equal(failure.failureStage, 'before-headers');
     assert.equal(failure.headersSeen, false);
     assert.equal(events.find(event => event.event === 'socket-assigned' && event.requestId === failure.requestId).observedUses, 2);
     const summary = read(directory, 'probe-outcome.json');
@@ -38,6 +39,34 @@ test('reset calibration observes reused socket before headers and excludes priva
     assert.equal(summary.storageFailed, false); assert.equal(summary.limitReached, false);
     assert.equal(summary.completion, 'beforeExit');
     assert.equal(read(directory, 'fixture-cleaned.json').serverClosed, true);
+  });
+});
+test('capacity fill and overflow labels stay attached to their request IDs; HTTP 503 is a response', () => {
+  run('capacity', (directory, result) => {
+    assert.equal(result.status, 0, result.stderr);
+    const events = readFileSync(join(directory, 'events.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line));
+    const requests = events.filter(event => event.event === 'request' && event.endpoint === 'create');
+    const fill = requests.find(event => event.scenario === 'capacity-fill');
+    const overflow = requests.find(event => event.scenario === 'capacity-overflow');
+    assert.ok(fill?.requestId); assert.ok(overflow?.requestId); assert.notEqual(fill.requestId, overflow.requestId);
+    assert.ok(requests.every(event => event.requestId !== fill.requestId || event.scenario === 'capacity-fill'));
+    assert.ok(requests.every(event => event.requestId !== overflow.requestId || event.scenario === 'capacity-overflow'));
+    assert.equal(events.find(event => event.event === 'response' && event.requestId === overflow.requestId)?.status, 503);
+    assert.ok(events.some(event => event.event === 'response-end' && event.requestId === overflow.requestId && event.status === 503 && event.complete));
+    assert.equal(events.some(event => event.event === 'request-error' && event.requestId === overflow.requestId), false);
+    assert.equal(read(directory, 'probe-outcome.json').storageFailed, false);
+  });
+});
+test('interrupted response body is distinct from a pre-header connection reset', () => {
+  run('body-interrupted', (directory, result) => {
+    assert.equal(result.status, 0, result.stderr);
+    const events = readFileSync(join(directory, 'events.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line));
+    const request = events.find(event => event.event === 'request');
+    assert.equal(request.scenario, 'capacity-overflow');
+    assert.ok(events.some(event => event.event === 'response' && event.requestId === request.requestId && event.status === 200));
+    assert.ok(events.some(event => event.event === 'response-aborted' && event.requestId === request.requestId
+      && event.failureStage === 'response-body' && event.complete === false));
+    assert.equal(events.some(event => event.event === 'request-error' && event.requestId === request.requestId), false);
   });
 });
 test('event write failure cannot interrupt owned cleanup and fails the process', () => {
