@@ -1,0 +1,2292 @@
+{
+  "format": "securitylearning.editorial-learning-module",
+  "formatRevision": 1,
+  "schemaStatus": "PROPOSED_EDITORIAL_METADATA_NOT_RUNTIME_DTO",
+  "locale": "ko-KR",
+  "createdOn": "2026-10-24",
+  "timeZone": "Asia/Seoul",
+  "creator": "Codex AI",
+  "rightsholder": null,
+  "authoringKind": "EXISTING_MANUSCRIPT_REPOSITORY_PACKAGING_WITH_DERIVED_EXERCISE_AIDS",
+  "editorialOnly": true,
+  "scenarioDataKind": "SYNTHETIC",
+  "officialPastQuestionsUsed": false,
+  "thirdPartyBodyReproduced": false,
+  "originalityStatementStatus": "AUTHOR_STATEMENT_NOT_INDEPENDENT_RIGHTS_CLEARANCE",
+  "authorityBoundary": {
+    "expertReview": "HOLD",
+    "copyrightVerification": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "canonicalOntologyApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "reviewer": null,
+    "humanApprovalEvidence": null,
+    "canonicalWrites": 0,
+    "officialMappingsCreated": 0,
+    "mappingPromotions": 0,
+    "reusePermissionsGranted": 0,
+    "learnerEvidenceWrites": 0
+  },
+  "moduleId": "editorial:20261024:relational-math-model:1",
+  "editorialEntityId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+  "revision": "draft-1",
+  "titleKo": "관계형 데이터 모델",
+  "parentPr": 58,
+  "parentCommit": "cc727d56b6f3c6b0b5491206654f757fbe15d6c2",
+  "programme": {
+    "id": "cred:info_process_engineer",
+    "nameKo": "정보처리기사",
+    "type": "credential",
+    "primaryCriterionVersion": "2026",
+    "futureCriterionVersions": [
+      "2027-2029"
+    ],
+    "otherProgrammeMappings": []
+  },
+  "learningObjectives": [
+    {
+      "id": "LO1",
+      "text": "정의역에서 값을 고른 튜플과 튜플 집합인 관계를 설명한다.",
+      "sourceEntityId": "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/1",
+        "entityId": "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b",
+        "entitySha256": "fac8ff85e45078cefa4ff672e7fe42638f6ba004e1f1db423f55c6ade0161dd6",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/187"
+      },
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "LO2",
+      "text": "관계 원소의 순서와 튜플 내부 자리의 의미를 구분한다.",
+      "sourceEntityId": "editorial:objective:10fc27e7-a545-5e30-806b-0189f1be64cb",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/2",
+        "entityId": "editorial:objective:10fc27e7-a545-5e30-806b-0189f1be64cb",
+        "entitySha256": "2765329b44f9299439fa8dc49f5adb97f691e9cedc102e7e81a13c758901d5a0",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/188"
+      },
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "LO3",
+      "text": "SQL의 중복·정렬 동작과 수학적 관계를 자동 동일시하지 않는다.",
+      "sourceEntityId": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/3",
+        "entityId": "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
+        "entitySha256": "9ad0a28e33e6f74c09d200c87bec3beb7962b87a4fe90007db1d25f619e0ae5c",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/189"
+      },
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "id": "B1",
+      "sourceEntityId": "editorial:block:e5e67902-c9b5-58ea-a4e1-b8dce0f776a1",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/4",
+        "entityId": "editorial:block:e5e67902-c9b5-58ea-a4e1-b8dce0f776a1",
+        "entitySha256": "1277470bf676421f427eddf16abdb1255c20441edd03d2b28ca486a0186aa485",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/190"
+      },
+      "contentType": "prose",
+      "epistemicKind": "TECHNICAL_PARAPHRASE_WITH_ORIGINAL_NOTATION",
+      "referenceEntityIds": [
+        "editorial:reference:65f7bd91-1820-5f85-8571-244bd2d8ec99"
+      ],
+      "conceptCandidateRef": "C10",
+      "lessonAnchor": "block-1"
+    },
+    {
+      "id": "B2",
+      "sourceEntityId": "editorial:block:838ad063-3bcd-55d0-be42-674125b4b438",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/5",
+        "entityId": "editorial:block:838ad063-3bcd-55d0-be42-674125b4b438",
+        "entitySha256": "f53c4bac5a161593259754d56ecff7888587b8406005b3ca6b98986246605bb5",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/191"
+      },
+      "contentType": "prose",
+      "epistemicKind": "PARAPHRASE_WITH_ORIGINAL_EXAMPLE",
+      "referenceEntityIds": [
+        "editorial:reference:65f7bd91-1820-5f85-8571-244bd2d8ec99"
+      ],
+      "conceptCandidateRef": "C10",
+      "lessonAnchor": "block-2"
+    },
+    {
+      "id": "B3",
+      "sourceEntityId": "editorial:block:61a5febb-8ad9-52dd-b143-265e223c82c6",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/6",
+        "entityId": "editorial:block:61a5febb-8ad9-52dd-b143-265e223c82c6",
+        "entitySha256": "f2cba07f4177bf4ac59fd8082775ea17479c8029666f6ce6d7be9813b0af008f",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/192"
+      },
+      "contentType": "prose",
+      "epistemicKind": "ORIGINAL_PEDAGOGY",
+      "referenceEntityIds": [],
+      "conceptCandidateRef": "C10",
+      "lessonAnchor": "block-3"
+    },
+    {
+      "id": "B4",
+      "sourceEntityId": "editorial:block:5935286e-18ed-5ebe-9e56-31a114c5bf3a",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/7",
+        "entityId": "editorial:block:5935286e-18ed-5ebe-9e56-31a114c5bf3a",
+        "entitySha256": "104f28336008db7d247b6d606f18648c7247136423c8c39065c1e4f4728e65f4",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/193"
+      },
+      "contentType": "prose",
+      "epistemicKind": "IMPLEMENTATION_COMPARISON",
+      "referenceEntityIds": [
+        "editorial:reference:dbc57e65-d2c0-57ac-9c76-33d7b89347c4",
+        "editorial:reference:eeaa973c-b949-506b-b671-2fe3ab269ccc",
+        "editorial:reference:0b748bff-7cb8-50ca-9b10-0ff7e8f40309"
+      ],
+      "conceptCandidateRef": "C10",
+      "lessonAnchor": "block-4"
+    },
+    {
+      "id": "B5",
+      "sourceEntityId": "editorial:block:3c784173-5810-52f6-8eb3-6c4fdef86318",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/8",
+        "entityId": "editorial:block:3c784173-5810-52f6-8eb3-6c4fdef86318",
+        "entitySha256": "8e0571116dc365a59485ca70c7e1bc89fabb7cbd1497f00c3589159cbab71dde",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/194"
+      },
+      "contentType": "table",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "referenceEntityIds": [],
+      "conceptCandidateRef": "C10",
+      "lessonAnchor": "block-5"
+    },
+    {
+      "id": "B6",
+      "sourceEntityId": "editorial:block:8d972f25-e797-59ae-8395-4cfe97001525",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/9",
+        "entityId": "editorial:block:8d972f25-e797-59ae-8395-4cfe97001525",
+        "entitySha256": "3a0d1d7aac80faa814988932164faa82f45a1465d18381b09c6275ef82adbfcc",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/195"
+      },
+      "contentType": "table",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "referenceEntityIds": [],
+      "conceptCandidateRef": "C10",
+      "lessonAnchor": "block-6"
+    },
+    {
+      "id": "B7",
+      "sourceEntityId": "editorial:block:e5c51e15-2ed8-5f7c-b90b-b093798a6762",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/10",
+        "entityId": "editorial:block:e5c51e15-2ed8-5f7c-b90b-b093798a6762",
+        "entitySha256": "1b21a77c20b26cffc6b8b01b847e2b5f1fcf99e767643c923c8ebdf24daae74b",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/196"
+      },
+      "contentType": "table",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "referenceEntityIds": [],
+      "conceptCandidateRef": "C10",
+      "lessonAnchor": "block-7"
+    },
+    {
+      "id": "B8",
+      "sourceEntityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/11",
+        "entityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+        "entitySha256": "97ba4acc8d5baf4bea9228932dac8647ba6805fbe53221aa4c9dc46ebbd6cc6a",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/197"
+      },
+      "contentType": "code",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "referenceEntityIds": [],
+      "conceptCandidateRef": "C10",
+      "lessonAnchor": "block-8"
+    },
+    {
+      "id": "B9",
+      "sourceEntityId": "editorial:block:00e14252-e3aa-5a6a-8751-30f01ac38fb2",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/12",
+        "entityId": "editorial:block:00e14252-e3aa-5a6a-8751-30f01ac38fb2",
+        "entitySha256": "f10f61ff1be44213a86c43a50ee5b211fff4252a2ba77ee36bcdf1214166f97c",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/198"
+      },
+      "contentType": "historical-execution-record",
+      "epistemicKind": "HISTORICAL_RECORD",
+      "referenceEntityIds": [],
+      "conceptCandidateRef": "C10",
+      "lessonAnchor": "block-9"
+    }
+  ],
+  "scope": {
+    "included": [
+      "정의역에서 취한 값",
+      "튜플과 관계의 집합적 표현"
+    ],
+    "excluded": [
+      "SQL 테이블과 수학적 관계의 완전 동일시",
+      "중복 행·NULL·행 순서 등 SQL 동작의 일반화",
+      "키·무결성 제약·관계 연산·정규화의 전체 이론",
+      "데이터 모델링 활동 전체"
+    ],
+    "sourceManuscriptLimit": "키·무결성·관계 연산·정규화 전체 이론, 모든 SQL 중복·NULL 의미, 데이터 모델링 활동 전체는 제외한다.",
+    "currentEditorialCoverage": "정의역·튜플·관계의 집합 예제",
+    "wholeExamCoverageClaim": false,
+    "competenceClaimAllowed": false
+  },
+  "conceptBinding": {
+    "candidateId": "C10",
+    "definitionRevision": "draft-2",
+    "canonicalConceptId": null,
+    "definitionReviewState": "PROPOSED",
+    "bindingKind": "EDITORIAL_TARGET_ONLY_NOT_APPROVED_MAPPING",
+    "definitionKo": "데이터를 정의역에서 취한 값으로 이루어진 튜플의 집합인 관계들을 통해 표현하는 데이터 모델.",
+    "repository": "namola78-svg/securitylearning",
+    "commit": "014315756832f43234e0d24351c703edc502cb4a",
+    "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+    "blobSha": "39991e71476f53247f6335194806c80c72c50789",
+    "jsonPointer": "/conceptCandidates/10",
+    "reviewRef": {
+      "reviewId": "V3-CONCEPT-C10",
+      "commit": "014315756832f43234e0d24351c703edc502cb4a",
+      "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+      "subjectBindingSha256": "f6e2da9981ba2e546433deb467a30ecf1ddcd80146761b1d877aca2154020777",
+      "personalDirectReviewRecorded": false,
+      "canonicalApproval": null
+    },
+    "definitionEvidenceLimits": null,
+    "editorialDisposition": "REVISION_PREPARED_PENDING_REVIEW"
+  },
+  "integratedSource": {
+    "snapshotFile": "source.snapshot.json",
+    "jsonPointer": "/entities/0",
+    "entityId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+    "entitySha256": "57c96a01c3da05e3a4f4ba1df1f8ab23fee958c001fd034d6dc9d4790e7d0dc2",
+    "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "libraryVersionId": "3",
+    "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+    "capturedLibraryEntityPointer": "/entities/210",
+    "snapshotEntitiesSha256": "26ea010a76454938b4e00230a7474f83d39c101d6618916b6e3691cff98ebf5c",
+    "sourceBundleCountsAtCapture": {
+      "LearningObjective": 81,
+      "ContentBlock": 186,
+      "Question": 162,
+      "Flashcard": 102,
+      "PracticalExercise": 31,
+      "Lesson": 24,
+      "TechnicalReference": 45
+    },
+    "identityUse": "EDITORIAL_IDS_NOT_CANONICAL_IDS"
+  },
+  "files": {
+    "lesson": "lesson.ko.md",
+    "practice": "practice.ko.json",
+    "answers": "answers.ko.md",
+    "review": "AUTHORING_REVIEW.md",
+    "sourceSnapshot": "source.snapshot.json",
+    "example": "relation_example.py",
+    "executionReceipt": "execution.receipt.json"
+  },
+  "assetReviewRecords": [
+    {
+      "id": "LESSON",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/0",
+        "entityId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+        "entitySha256": "57c96a01c3da05e3a4f4ba1df1f8ab23fee958c001fd034d6dc9d4790e7d0dc2",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/210"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "B1",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:block:e5e67902-c9b5-58ea-a4e1-b8dce0f776a1",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/4",
+        "entityId": "editorial:block:e5e67902-c9b5-58ea-a4e1-b8dce0f776a1",
+        "entitySha256": "1277470bf676421f427eddf16abdb1255c20441edd03d2b28ca486a0186aa485",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/190"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "block-1"
+    },
+    {
+      "id": "B2",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:block:838ad063-3bcd-55d0-be42-674125b4b438",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/5",
+        "entityId": "editorial:block:838ad063-3bcd-55d0-be42-674125b4b438",
+        "entitySha256": "f53c4bac5a161593259754d56ecff7888587b8406005b3ca6b98986246605bb5",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/191"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "block-2"
+    },
+    {
+      "id": "B3",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:block:61a5febb-8ad9-52dd-b143-265e223c82c6",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/6",
+        "entityId": "editorial:block:61a5febb-8ad9-52dd-b143-265e223c82c6",
+        "entitySha256": "f2cba07f4177bf4ac59fd8082775ea17479c8029666f6ce6d7be9813b0af008f",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/192"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "block-3"
+    },
+    {
+      "id": "B4",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:block:5935286e-18ed-5ebe-9e56-31a114c5bf3a",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/7",
+        "entityId": "editorial:block:5935286e-18ed-5ebe-9e56-31a114c5bf3a",
+        "entitySha256": "104f28336008db7d247b6d606f18648c7247136423c8c39065c1e4f4728e65f4",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/193"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "block-4"
+    },
+    {
+      "id": "B5",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:block:3c784173-5810-52f6-8eb3-6c4fdef86318",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/8",
+        "entityId": "editorial:block:3c784173-5810-52f6-8eb3-6c4fdef86318",
+        "entitySha256": "8e0571116dc365a59485ca70c7e1bc89fabb7cbd1497f00c3589159cbab71dde",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/194"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "block-5"
+    },
+    {
+      "id": "B6",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:block:8d972f25-e797-59ae-8395-4cfe97001525",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/9",
+        "entityId": "editorial:block:8d972f25-e797-59ae-8395-4cfe97001525",
+        "entitySha256": "3a0d1d7aac80faa814988932164faa82f45a1465d18381b09c6275ef82adbfcc",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/195"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "block-6"
+    },
+    {
+      "id": "B7",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:block:e5c51e15-2ed8-5f7c-b90b-b093798a6762",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/10",
+        "entityId": "editorial:block:e5c51e15-2ed8-5f7c-b90b-b093798a6762",
+        "entitySha256": "1b21a77c20b26cffc6b8b01b847e2b5f1fcf99e767643c923c8ebdf24daae74b",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/196"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "block-7"
+    },
+    {
+      "id": "B8",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/11",
+        "entityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+        "entitySha256": "97ba4acc8d5baf4bea9228932dac8647ba6805fbe53221aa4c9dc46ebbd6cc6a",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/197"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "block-8"
+    },
+    {
+      "id": "B9",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:block:00e14252-e3aa-5a6a-8751-30f01ac38fb2",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/12",
+        "entityId": "editorial:block:00e14252-e3aa-5a6a-8751-30f01ac38fb2",
+        "entitySha256": "f10f61ff1be44213a86c43a50ee5b211fff4252a2ba77ee36bcdf1214166f97c",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/198"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "block-9"
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:question:3c0a26d2-114d-5316-923d-caa72d3183ef",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/13",
+        "entityId": "editorial:question:3c0a26d2-114d-5316-923d-caa72d3183ef",
+        "entitySha256": "009b7010f3a05dd77e0ca3b9a06241231ba5fd92341bd43c237288f51aba025b",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/199"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/questions/0"
+    },
+    {
+      "id": "Q1-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:question:3c0a26d2-114d-5316-923d-caa72d3183ef",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/13",
+        "entityId": "editorial:question:3c0a26d2-114d-5316-923d-caa72d3183ef",
+        "entitySha256": "009b7010f3a05dd77e0ca3b9a06241231ba5fd92341bd43c237288f51aba025b",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/199"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "q1"
+    },
+    {
+      "id": "Q2",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:question:3432e7c8-3e26-5cce-b054-81cdcfc51bad",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/14",
+        "entityId": "editorial:question:3432e7c8-3e26-5cce-b054-81cdcfc51bad",
+        "entitySha256": "8733359e8ba93673ba1eb8ab9ff0d8811c466ce13d811aeb1569f8b3b872e07d",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/200"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/questions/1"
+    },
+    {
+      "id": "Q2-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:question:3432e7c8-3e26-5cce-b054-81cdcfc51bad",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/14",
+        "entityId": "editorial:question:3432e7c8-3e26-5cce-b054-81cdcfc51bad",
+        "entitySha256": "8733359e8ba93673ba1eb8ab9ff0d8811c466ce13d811aeb1569f8b3b872e07d",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/200"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "q2"
+    },
+    {
+      "id": "Q3",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:question:222dc45f-1877-5d03-9fb0-6f6d565d0796",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/15",
+        "entityId": "editorial:question:222dc45f-1877-5d03-9fb0-6f6d565d0796",
+        "entitySha256": "68b43f13b13eaffcb2df799d696c9ef85244d924ede9011136767dea06e7b7d3",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/201"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/questions/2"
+    },
+    {
+      "id": "Q3-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:question:222dc45f-1877-5d03-9fb0-6f6d565d0796",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/15",
+        "entityId": "editorial:question:222dc45f-1877-5d03-9fb0-6f6d565d0796",
+        "entitySha256": "68b43f13b13eaffcb2df799d696c9ef85244d924ede9011136767dea06e7b7d3",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/201"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "q3"
+    },
+    {
+      "id": "Q4",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:question:2cf979b2-6bfd-5496-b0b5-8a683add5529",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/16",
+        "entityId": "editorial:question:2cf979b2-6bfd-5496-b0b5-8a683add5529",
+        "entitySha256": "0c243bcc340ca78e0c7ee80fded23005450c99c3dcc30429dbd2c4a01de33a7a",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/202"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/questions/3"
+    },
+    {
+      "id": "Q4-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:question:2cf979b2-6bfd-5496-b0b5-8a683add5529",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/16",
+        "entityId": "editorial:question:2cf979b2-6bfd-5496-b0b5-8a683add5529",
+        "entitySha256": "0c243bcc340ca78e0c7ee80fded23005450c99c3dcc30429dbd2c4a01de33a7a",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/202"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "q4"
+    },
+    {
+      "id": "Q5",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:question:d81962f8-a84d-593b-aa9d-816fcae1a579",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/17",
+        "entityId": "editorial:question:d81962f8-a84d-593b-aa9d-816fcae1a579",
+        "entitySha256": "099d86fed82405875cbdd2caa3bb2fe8a3352387f48fa43c22ed7ede79b797d4",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/203"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/questions/4"
+    },
+    {
+      "id": "Q5-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:question:d81962f8-a84d-593b-aa9d-816fcae1a579",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/17",
+        "entityId": "editorial:question:d81962f8-a84d-593b-aa9d-816fcae1a579",
+        "entitySha256": "099d86fed82405875cbdd2caa3bb2fe8a3352387f48fa43c22ed7ede79b797d4",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/203"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "q5"
+    },
+    {
+      "id": "Q6",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:question:8643ad64-2394-51ff-90a9-98e65447b97f",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/18",
+        "entityId": "editorial:question:8643ad64-2394-51ff-90a9-98e65447b97f",
+        "entitySha256": "54e07f683f2eedde602fe1aca0f00c77671228215036bacddf9139afeb9e3483",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/204"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/questions/5"
+    },
+    {
+      "id": "Q6-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:question:8643ad64-2394-51ff-90a9-98e65447b97f",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/18",
+        "entityId": "editorial:question:8643ad64-2394-51ff-90a9-98e65447b97f",
+        "entitySha256": "54e07f683f2eedde602fe1aca0f00c77671228215036bacddf9139afeb9e3483",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/204"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "q6"
+    },
+    {
+      "id": "EX1",
+      "kind": "practical_exercise",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:practice:be42f238-e7c5-5a9b-8d01-91b0d6a1b3a5",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/23",
+        "entityId": "editorial:practice:be42f238-e7c5-5a9b-8d01-91b0d6a1b3a5",
+        "entitySha256": "ad58bec1c2108561167069dc965e2e9f047f11d10b55ebfd59b70c09b6d6e811",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/209"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/exercises/0"
+    },
+    {
+      "id": "EX1-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:practice:be42f238-e7c5-5a9b-8d01-91b0d6a1b3a5",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/23",
+        "entityId": "editorial:practice:be42f238-e7c5-5a9b-8d01-91b0d6a1b3a5",
+        "entitySha256": "ad58bec1c2108561167069dc965e2e9f047f11d10b55ebfd59b70c09b6d6e811",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/209"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "ex1"
+    },
+    {
+      "id": "FC1",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:flashcard:95d916a6-2e8c-5dc7-a4fd-79d7b66731a7",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/19",
+        "entityId": "editorial:flashcard:95d916a6-2e8c-5dc7-a4fd-79d7b66731a7",
+        "entitySha256": "cf51d4bb567e2bd3ae6f895c9cf1ef06b558035c3604eb6218996769f49cc5c8",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/205"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "review-cards"
+    },
+    {
+      "id": "FC2",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:flashcard:9276a6d6-e661-53b4-94b1-1d9646c17689",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/20",
+        "entityId": "editorial:flashcard:9276a6d6-e661-53b4-94b1-1d9646c17689",
+        "entitySha256": "fe3936afb4adf27232e172bd34cb6c29cac58b3729dd6bbe83c032f5ba5b1835",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/206"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "review-cards"
+    },
+    {
+      "id": "FC3",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:flashcard:a479f403-8ed4-526e-b489-6f513aaac5ec",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/21",
+        "entityId": "editorial:flashcard:a479f403-8ed4-526e-b489-6f513aaac5ec",
+        "entitySha256": "ec204a7842b9fe95f2036b2b3d42fbb1a8badeb747fa02ced20aaa0e11f27bd6",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/207"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "review-cards"
+    },
+    {
+      "id": "FC4",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:flashcard:3b97c508-be64-57b1-a675-a471a79b12fe",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/22",
+        "entityId": "editorial:flashcard:3b97c508-be64-57b1-a675-a471a79b12fe",
+        "entitySha256": "0afae644fc42fae488e043517a59bf202353852e5702c5e1925df227990d1451",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/208"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "review-cards"
+    },
+    {
+      "id": "EXAMPLE",
+      "kind": "learning_content",
+      "file": "relation_example.py",
+      "sourceEntityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/11",
+        "entityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+        "entitySha256": "97ba4acc8d5baf4bea9228932dac8647ba6805fbe53221aa4c9dc46ebbd6cc6a",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/197"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_MANUSCRIPT_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "EXECUTION_RECEIPT",
+      "kind": "learning_content",
+      "file": "execution.receipt.json",
+      "sourceEntityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/11",
+        "entityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+        "entitySha256": "97ba4acc8d5baf4bea9228932dac8647ba6805fbe53221aa4c9dc46ebbd6cc6a",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/197"
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-1",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "REPOSITORY_EDITORIAL_DERIVATION",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning C10 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false
+    }
+  ],
+  "priorDraft": {
+    "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+    "name": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+    "editorialId": "editorial:20261024:relational-math-model:1",
+    "treatment": "CONTINUATION_NOT_NEW_INDEPENDENT_LESSON",
+    "originalLibraryFileModified": false
+  },
+  "publishable": false,
+  "publicationDecision": "HOLD",
+  "mappingReferences": [
+    {
+      "mappingCandidateId": "M10",
+      "candidateConceptRef": "C10",
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceVersion": "2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "1. 관계데이터베이스 모델",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "1. 관계 데이터 모델",
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 13
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "scopeComparisonNote": "구판 세부번호 1., 신판 번호 없음. 관계 모델과 데이터 모델링 활동은 별개 후보다.",
+      "publicationDecision": "HOLD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/mappingCandidates/9"
+      },
+      "reviewRef": {
+        "reviewId": "V3-MAPPING-M10",
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+        "subjectBindingSha256": "0cc840a5738935044d71bd4d9eaf5239c46d54d064e40ec373ae0eaf406fd1f4",
+        "personalDirectReviewRecorded": false,
+        "canonicalApproval": null
+      }
+    },
+    {
+      "mappingCandidateId": "M20",
+      "candidateConceptRef": "C10",
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceVersion": "2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "데이터베이스 구축",
+        "majorRaw": "3. 논리 데이터베이스설계",
+        "detailRaw": "관계데이터베이스 모델",
+        "detailPrintedOrdinalRaw": null,
+        "detailSiblingPosition": 1,
+        "leafRaw": "1. 관계 데이터 모델",
+        "pdfPhysicalPages": [
+          5
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 5,
+            "row": 6
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "scopeComparisonNote": "구판 세부번호 1., 신판 번호 없음. 관계 모델과 데이터 모델링 활동은 별개 후보다.",
+      "publicationDecision": "HOLD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/mappingCandidates/19"
+      },
+      "reviewRef": {
+        "reviewId": "V3-MAPPING-M20",
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+        "subjectBindingSha256": "0696da19684afe53348cbb2f3209a5fcd297fb468a73fb53c1354bc544abe591",
+        "personalDirectReviewRecorded": false,
+        "canonicalApproval": null
+      }
+    }
+  ],
+  "officialSourceRecords": [
+    {
+      "sourceId": "qnet-info-process-engineer-2026",
+      "version": "2026",
+      "reportId": 991,
+      "pages": 24,
+      "file": "qnet-info-process-engineer-2026.pdf",
+      "sha256": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+      "effectiveStartInclusive": "2026-01-01",
+      "effectiveEndInclusive": "2026-12-31",
+      "canonicalEndExclusiveProposal": "2027-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=991",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "provenanceKind": "INHERITED_SOURCE_VERIFICATION_RECORD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/officialSources/0"
+      },
+      "checkedInThisTask": {
+        "githubRecordRead": true,
+        "officialUrlAccessAttempted": false,
+        "pdfReacquired": false,
+        "pdfRehashed": false,
+        "pdfBodyRechecked": false
+      },
+      "sourceTextUse": "SHORT_LOCATOR_LABELS_ONLY_NO_BODY_OR_QUESTIONS"
+    },
+    {
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "version": "2027-2029",
+      "reportId": 1453,
+      "pages": 23,
+      "file": "qnet-info-process-engineer-2027-2029.pdf",
+      "sha256": "1fe8466be9b169a68cf87fdc27df66c931b8b84b041acab4a34b07bec1eccf4f",
+      "effectiveStartInclusive": "2027-01-01",
+      "effectiveEndInclusive": "2029-12-31",
+      "canonicalEndExclusiveProposal": "2030-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=1453",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "provenanceKind": "INHERITED_SOURCE_VERIFICATION_RECORD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/officialSources/1"
+      },
+      "checkedInThisTask": {
+        "githubRecordRead": true,
+        "officialUrlAccessAttempted": false,
+        "pdfReacquired": false,
+        "pdfRehashed": false,
+        "pdfBodyRechecked": false
+      },
+      "sourceTextUse": "SHORT_LOCATOR_LABELS_ONLY_NO_BODY_OR_QUESTIONS"
+    }
+  ],
+  "technicalSources": [
+    {
+      "id": "RM1",
+      "editorialEntityId": "editorial:reference:65f7bd91-1820-5f85-8571-244bd2d8ec99",
+      "title": "E. F. Codd, A Relational Model of Data for Large Shared Data Banks",
+      "url": "https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf",
+      "pinpoint": "§1.3, printed p.379 / PDF physical p.3",
+      "checkedOn": "2026-10-24",
+      "inspectionStatus": "RELEVANT_BODY_EXCERPT_READ",
+      "use": "TECHNICAL_REFERENCE_NOT_QNET_MAPPING_OR_FULL_DEFINITION_APPROVAL",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/24",
+        "entityId": "editorial:reference:65f7bd91-1820-5f85-8571-244bd2d8ec99",
+        "entitySha256": "79474b7b94158b1b04a36c4b4a6ae6d525cad0681c23c07aebd8f78f759fd03c",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/498"
+      },
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "PG1",
+      "editorialEntityId": "editorial:reference:dbc57e65-d2c0-57ac-9c76-33d7b89347c4",
+      "title": "PostgreSQL 18 — Concepts",
+      "url": "https://www.postgresql.org/docs/18/tutorial-concepts.html",
+      "pinpoint": "§2.2",
+      "checkedOn": "2026-10-24",
+      "inspectionStatus": "RELEVANT_BODY_EXCERPT_READ",
+      "use": "TECHNICAL_REFERENCE_NOT_QNET_MAPPING_OR_FULL_DEFINITION_APPROVAL",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/25",
+        "entityId": "editorial:reference:dbc57e65-d2c0-57ac-9c76-33d7b89347c4",
+        "entitySha256": "f2d90178f3985ea246d0b6745c7397be6bc4318fb2749cf7e423b52dd78f175f",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/499"
+      },
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "PG2",
+      "editorialEntityId": "editorial:reference:eeaa973c-b949-506b-b671-2fe3ab269ccc",
+      "title": "PostgreSQL 18 — Select Lists",
+      "url": "https://www.postgresql.org/docs/18/queries-select-lists.html",
+      "pinpoint": "§7.3.3 DISTINCT / ALL",
+      "checkedOn": "2026-10-24",
+      "inspectionStatus": "RELEVANT_BODY_EXCERPT_READ",
+      "use": "TECHNICAL_REFERENCE_NOT_QNET_MAPPING_OR_FULL_DEFINITION_APPROVAL",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/26",
+        "entityId": "editorial:reference:eeaa973c-b949-506b-b671-2fe3ab269ccc",
+        "entitySha256": "9a602f6950b98933324420813911e77f431069a009a4079b5206bd1ab4d79fd9",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/500"
+      },
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "PG3",
+      "editorialEntityId": "editorial:reference:0b748bff-7cb8-50ca-9b10-0ff7e8f40309",
+      "title": "PostgreSQL 18 — Sorting Rows",
+      "url": "https://www.postgresql.org/docs/18/queries-order.html",
+      "pinpoint": "§7.5",
+      "checkedOn": "2026-10-24",
+      "inspectionStatus": "RELEVANT_BODY_EXCERPT_READ",
+      "use": "TECHNICAL_REFERENCE_NOT_QNET_MAPPING_OR_FULL_DEFINITION_APPROVAL",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/27",
+        "entityId": "editorial:reference:0b748bff-7cb8-50ca-9b10-0ff7e8f40309",
+        "entitySha256": "8059a31377a368c4b47f7db12a7d395c16b86f73827aaeeb61062672061a9926",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "3",
+        "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+        "capturedLibraryEntityPointer": "/entities/501"
+      },
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "exampleArtifact": {
+    "file": "relation_example.py",
+    "sourceEntityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+    "sourceReference": {
+      "snapshotFile": "source.snapshot.json",
+      "jsonPointer": "/entities/11",
+      "entityId": "editorial:block:150017ce-ff90-5cc1-bfb6-b924c6e403fe",
+      "entitySha256": "97ba4acc8d5baf4bea9228932dac8647ba6805fbe53221aa4c9dc46ebbd6cc6a",
+      "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+      "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+      "libraryVersionId": "3",
+      "libraryModifiedAt": "2026-10-24T12:42:44.194625Z",
+      "capturedLibraryEntityPointer": "/entities/197"
+    },
+    "sha256Utf8WithoutAddedFinalNewline": "b2b555d8228da2acb746c1cfd38d84a81bbef27d83fec942d8f5503118e654aa",
+    "executionReceiptFile": "execution.receipt.json",
+    "automaticExecutionConfigured": false,
+    "productionDatabaseConnection": false,
+    "executionScope": "LOCAL_PYTHON_SET_EXAMPLE_ONLY",
+    "postgresqlExecuted": false,
+    "performanceMeasured": false
+  },
+  "validationLimits": [
+    "Editorial identity, source hashes, local educational examples only",
+    "No PostgreSQL, production DB, product build/browser or general normalization proof",
+    "C10 is not identical to SQL tables or C11 modeling activity",
+    "C11 draft-1 evidence deferral and unresolved M11/M21 remain despite worked examples",
+    "No official PDF/body re-verification, expert review or rights approval"
+  ]
+}

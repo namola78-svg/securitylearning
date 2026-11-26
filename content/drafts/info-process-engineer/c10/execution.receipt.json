@@ -1,0 +1,67 @@
+{
+  "format": "securitylearning.editorial-example-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASSED",
+  "executedAt": "2026-10-24T12:52:30.375955+00:00",
+  "pythonVersion": "3.12.14",
+  "scope": "C10_LOCAL_PYTHON_SET_EXAMPLE_ONLY",
+  "inputFilesSha256": {
+    "relation_example.py": "d8dea6a4ab2337b8a78bb4b97a3c6916e77695e14c5b871714a0a75b269ce736"
+  },
+  "checks": [
+    {
+      "name": "observed_rows",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "name": "relation_members",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "name": "cartesian_product_members",
+      "expected": 4,
+      "observed": 4,
+      "passed": true
+    },
+    {
+      "name": "repeat_does_not_change_set",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "name": "reorder_does_not_change_set",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "name": "all_members_in_domains",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "name": "swapped_pair_is_valid",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    }
+  ],
+  "checkCount": 7,
+  "stdout": "observed_rows 3\nrelation_members 2\ncartesian_product_members 4\nrepeat_does_not_change_set True\nreorder_does_not_change_set True\nall_members_in_domains True\nswapped_pair_is_valid False\n",
+  "sqlExecuted": false,
+  "currentExecutionDistinctFromInheritedRecord": true,
+  "limits": [
+    "Seven observations on the supplied synthetic set example only",
+    "No SQL, DBMS, production or product test",
+    "No full relational theory or normalization proof",
+    "No official mapping, expert, rights or publication approval"
+  ],
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
