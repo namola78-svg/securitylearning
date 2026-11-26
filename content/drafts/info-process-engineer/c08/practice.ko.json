@@ -1,0 +1,494 @@
+{
+  "format": "securitylearning.editorial-practice",
+  "formatRevision": 1,
+  "moduleId": "editorial:20261024:db-stored-procedure:1",
+  "moduleRevision": "draft-2",
+  "locale": "ko-KR",
+  "editorialOnly": true,
+  "publishable": false,
+  "publicationDecision": "HOLD",
+  "officialPastQuestionsUsed": false,
+  "questions": [
+    {
+      "id": "Q1",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:0cdfe4ca-eff2-53bd-9a67-497475c13a83",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/11",
+        "entityId": "editorial:question:0cdfe4ca-eff2-53bd-9a67-497475c13a83",
+        "entitySha256": "f3af9c1c91c7e047db84eb7046c559e2cd8d7b62138d54750078d1ba33cea88b",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/131"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:d4adb55c-7261-5a19-8269-78fabc2be339"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C08",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "이 예제에서 루틴을 등록하는 문장과 실행하는 문장은?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "등록은 CREATE PROCEDURE, 실행은 CALL이다.",
+      "rationale": "정의와 인자를 넣는 호출은 서로 다른 단계다.",
+      "answerRef": "answers.ko.md#q1",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q1-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q1-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q1",
+        "Q1-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:757a92fd-748c-5d2f-9670-7fab0345b7ad",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/12",
+        "entityId": "editorial:question:757a92fd-748c-5d2f-9670-7fab0345b7ad",
+        "entitySha256": "6525bf6d962c4a354897268ff8bf4ed64130ac58f4a6e7db4a40617dfd18ecc6",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/132"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:14a81d83-2dee-5e7e-9933-34a2f2c27768"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C08",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "초기 101번 수량이 3일 때 add_stock(101, 2)를 두 번 실행하면?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "중간 5, 최종 7을 예상한다.",
+      "rationale": "본문이 기존 수량에 더하도록 작성되었으며 중복 제거 로직이 없다.",
+      "answerRef": "answers.ko.md#q2",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q2-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q2-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q2",
+        "Q2-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:8a3cb4b9-f7b9-57ec-892f-87670c7ad993",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/13",
+        "entityId": "editorial:question:8a3cb4b9-f7b9-57ec-892f-87670c7ad993",
+        "entitySha256": "47dacb4ec477b1ad3dc0e266a38539a1dddda7118a7a3d740427d4b133e89dc9",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/133"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:d4adb55c-7261-5a19-8269-78fabc2be339"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C08",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "p_item_id와 p_delta의 역할은?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "p_item_id는 대상 행, p_delta는 더할 수량을 정한다.",
+      "rationale": "본문의 WHERE와 SET을 각각 따라 읽는다.",
+      "answerRef": "answers.ko.md#q3",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q3-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q3-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q3",
+        "Q3-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:c58cd3f8-f81b-512d-b1ed-b7e87582f469",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/14",
+        "entityId": "editorial:question:c58cd3f8-f81b-512d-b1ed-b7e87582f469",
+        "entitySha256": "16b587217d3654a168f70c794cd945b0a8d89b2d5651e75f776513a335008fcd",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/134"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:14a81d83-2dee-5e7e-9933-34a2f2c27768"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C08",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "999번 행이 없을 때 현재 본문은 그 행을 생성하는가?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "생성하지 않는다.",
+      "rationale": "예제는 UPDATE만 수행한다. 없는 상품을 오류로 표시하는 별도 구현도 없다.",
+      "answerRef": "answers.ko.md#q4",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:e5996aab-93c5-5b82-8939-ef65e5046e92",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/15",
+        "entityId": "editorial:question:e5996aab-93c5-5b82-8939-ef65e5046e92",
+        "entitySha256": "52833c3f6583eac65e7a5c73fa8d9382e096f4bcc116f75db314a08837dd6b2d",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/135"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:8cd3bd3d-084f-586f-b83b-92df87714f6b"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C08",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "'프로시저는 데이터를 전혀 반환할 수 없다'는 말은 PostgreSQL 18에서 맞는가?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "맞지 않는다. 출력 매개변수로 데이터를 돌려줄 수 있다.",
+      "rationale": "함수 값 반환과 출력 매개변수를 구분한다. 이번 예제에는 출력 매개변수가 없다.",
+      "answerRef": "answers.ko.md#q5",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q5-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q5-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q5",
+        "Q5-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:c00abe06-e4f0-524c-8327-d1ebbed38661",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/16",
+        "entityId": "editorial:question:c00abe06-e4f0-524c-8327-d1ebbed38661",
+        "entitySha256": "caf732f4ac5ba10354d94339ad872ced6e12e2e7306a891b4fadf240896f0403",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/136"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+        "filename": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "d023b74eac2dcea5521dd480ec54bd8dce71ad3a41703a51f2915f490bb8e51d"
+      },
+      "objectiveIds": [
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:8cd3bd3d-084f-586f-b83b-92df87714f6b"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C08",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "이 실습의 CALL을 감싼 BEGIN 때문에 본문에 COMMIT을 마음대로 넣어도 되는가?",
+      "contextRef": "lesson.ko.md#sql-example",
+      "modelAnswer": "안 된다.",
+      "rationale": "명시적 트랜잭션 블록 안의 CALL에 적용되는 PostgreSQL 제약을 확인해야 한다. 현재 본문에는 트랜잭션 제어문이 없다.",
+      "answerRef": "answers.ko.md#q6",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q6-R1",
+            "points": 1,
+            "text": "주어진 예제·버전·범위에 맞는 결론을 제시"
+          },
+          {
+            "id": "Q6-R2",
+            "points": 1,
+            "text": "본문·SQL·해당 속성에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q6",
+        "Q6-EXPLANATION"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "EX1",
+      "kind": "ORIGINAL_SQL_READING_EXERCISE",
+      "sourceEntityId": "editorial:practice:d604f7cf-74c4-578b-b4df-cd5e3f0e424c",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/21",
+        "entityId": "editorial:practice:d604f7cf-74c4-578b-b4df-cd5e3f0e424c",
+        "entitySha256": "7db6a5080d52bfad7b7fad653419376db1d91bd165623eb846bc7a88763059f0",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryModifiedAt": "2026-10-24T12:17:48.063958Z",
+        "capturedLibraryEntityPointer": "/entities/141"
+      },
+      "objectiveIds": [
+        "LO2",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:8cd3bd3d-084f-586f-b83b-92df87714f6b",
+        "editorial:objective:14a81d83-2dee-5e7e-9933-34a2f2c27768"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C08",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "title": "실습: 두 번 호출과 없는 대상 비교",
+      "prompt": "위 전체 SQL을 읽고 관찰 A·B의 두 행을 먼저 예측한다. 독립된 PostgreSQL 18 실습 DB가 있다면 스키마가 없는 새 세션에서 전체 스크립트를 순서대로 실행하여 예측과 비교한다. 999번 호출이 추가 행을 만들거나 변경량을 알려준다고 가정하지 않는다.",
+      "expectedColumns": [
+        "관찰",
+        "item_id",
+        "quantity 예상"
+      ],
+      "expectedRows": [
+        [
+          "A",
+          101,
+          5
+        ],
+        [
+          "A",
+          202,
+          5
+        ],
+        [
+          "B",
+          101,
+          7
+        ],
+        [
+          "B",
+          202,
+          5
+        ]
+      ],
+      "sourceRubric": [
+        "정의와 호출 단계가 다름을 설명한다.",
+        "반복 호출 후 7을 예측한다.",
+        "999가 자동 생성되지 않음을 확인 대상으로 적는다.",
+        "예상값과 실제 실행 결과가 있을 경우 그 로그를 구분해 기록한다."
+      ],
+      "sourceExecutionStatus": "NOT_RUN_NO_LOCAL_POSTGRESQL",
+      "currentExecutionStatus": "NOT_RUN_NO_LOCAL_POSTGRESQL",
+      "databaseExecutedInThisTask": false,
+      "sqlFile": "example.sql",
+      "answerRef": "answers.ko.md#ex1",
+      "submissionTemplate": {
+        "columns": [
+          "관찰",
+          "item_id",
+          "quantity 예상"
+        ],
+        "rows": [
+          [
+            "A",
+            "",
+            ""
+          ],
+          [
+            "A",
+            "",
+            ""
+          ],
+          [
+            "B",
+            "",
+            ""
+          ],
+          [
+            "B",
+            "",
+            ""
+          ]
+        ]
+      },
+      "rubric": {
+        "maxPoints": 8,
+        "authorship": "REPOSITORY_EDITORIAL_SCORING_ADDITION",
+        "criteria": [
+          {
+            "id": "EX1-R1",
+            "points": 2,
+            "text": "정의와 호출 단계가 다름을 설명한다."
+          },
+          {
+            "id": "EX1-R2",
+            "points": 2,
+            "text": "반복 호출 후 7을 예측한다."
+          },
+          {
+            "id": "EX1-R3",
+            "points": 2,
+            "text": "999가 자동 생성되지 않음을 확인 대상으로 적는다."
+          },
+          {
+            "id": "EX1-R4",
+            "points": 2,
+            "text": "예상값과 실제 실행 결과가 있을 경우 그 로그를 구분해 기록한다."
+          }
+        ],
+        "partialCreditRule": "각 기준 모두 충족 2점, 일부 근거만 제시 1점, 누락·반대 의미 0점.",
+        "equivalentWordingAccepted": true,
+        "use": "EDITORIAL_PRACTICE_ONLY_NOT_CREDENTIAL_COMPETENCE"
+      },
+      "assetIds": [
+        "EX1",
+        "EX1-EXPLANATION"
+      ]
+    }
+  ],
+  "scoring": {
+    "questionMaxPoints": 12,
+    "exerciseMaxPoints": 8,
+    "totalMaxPoints": 20,
+    "automaticGrading": false,
+    "passThreshold": null,
+    "learnerEvidenceWrites": false,
+    "competenceClaimAllowed": false
+  }
+}

@@ -27,6 +27,15 @@
 
 [자료구조 묶음의 재사용·검토 기록](DATA_STRUCTURES_AUTHORING_REVIEW.md)
 
+DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출·반환·데이터 상태를 구분한다. SQL은 독립 학습 자료이며 앱 migration이나 자동 실행에 연결하지 않았다.
+
+| 후보 | 본문 | 문제·실습 | 정답·해설 | SQL·원본 고정 | 메타데이터·검토 |
+| --- | --- | --- | --- | --- | --- |
+| C08 저장 프로시저 | [읽기](drafts/info-process-engineer/c08/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c08/practice.ko.json) | [답안](drafts/info-process-engineer/c08/answers.ko.md) | [SQL](drafts/info-process-engineer/c08/example.sql) · [출처](drafts/info-process-engineer/c08/source.snapshot.json) | [정보](drafts/info-process-engineer/c08/module.json) · [검토](drafts/info-process-engineer/c08/AUTHORING_REVIEW.md) |
+| C16 스칼라 사용자 정의 DB 함수 | [읽기](drafts/info-process-engineer/c16/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c16/practice.ko.json) | [답안](drafts/info-process-engineer/c16/answers.ko.md) | [SQL](drafts/info-process-engineer/c16/example.sql) · [출처](drafts/info-process-engineer/c16/source.snapshot.json) | [정보](drafts/info-process-engineer/c16/module.json) · [검토](drafts/info-process-engineer/c16/AUTHORING_REVIEW.md) |
+
+[DB 루틴 묶음의 재사용·검토 기록](DB_ROUTINES_AUTHORING_REVIEW.md)
+
 본문과 문항은 독자 집필한 교육 자료이며, 가상 사례만 SYNTHETIC이다. 공식 문항·기출문제·공식 교재가 아니다. `ORIGINAL_EDITORIAL_DRAFT`는 집필 성격만 표현하며 기존 DTO의 dataset lane이나 승인 enum에 새 값을 추가하지 않는다.
 
 모든 파일은 편집 검토 전용이다. 앱/API/검색/학습 evidence/RDF/운영 DB가 이 디렉터리를 읽도록 연결하지 않았다. `publishable=false`, 권리 UNKNOWN, 전문가·canonical·공식 매핑 승인 및 공개 HOLD를 유지한다. 작성자의 독창성 진술도 재이용 허가 증거를 대신하지 않는다.
