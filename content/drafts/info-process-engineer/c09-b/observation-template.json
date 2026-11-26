@@ -1,0 +1,44 @@
+{
+  "format": "securitylearning.editorial-query-observation-template",
+  "formatRevision": 1,
+  "moduleId": "editorial:20261024:query-execution-measurement:1",
+  "status": "NOT_RUN",
+  "sourceSql": {
+    "file": "example.sql",
+    "sha256Utf8WithoutFinalNewline": "0ba6880d8f60dea38245e04367240c5074b49339e57dad69943707c01bd1ff62"
+  },
+  "environment": {
+    "databaseVersion": null,
+    "environmentLabel": null,
+    "dataVersion": null,
+    "parameters": null,
+    "settings": null,
+    "cacheConditions": null,
+    "concurrentWork": null
+  },
+  "actualObservation": {
+    "executedAt": null,
+    "rawExplainOutput": null,
+    "planningTimeMs": null,
+    "executionTimeMs": null,
+    "perNodeStatistics": null,
+    "bufferStatistics": null,
+    "errors": null,
+    "transactionOutcome": null
+  },
+  "interpretation": {
+    "measurementScope": null,
+    "estimateVsObservedDifference": null,
+    "nextQuestion": null,
+    "performanceConclusion": null
+  },
+  "instructions": [
+    "미실행 관측값은 null로 유지한다.",
+    "합성 계획·12행·0.100ms를 실제 관찰 칸으로 복사하지 않는다.",
+    "실제 수행한 경우에만 버전·쿼리·데이터·환경·도구 범위와 실행 로그를 별도로 기록한다.",
+    "원문 SQL의 EXPLAIN 결과는 계획 출력이며 SELECT 결과 행의 직접 반환과 구분한다."
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
