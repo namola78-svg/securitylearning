@@ -1,0 +1,869 @@
+{
+  "format": "securitylearning.editorial-learning-module",
+  "formatRevision": 1,
+  "schemaStatus": "PROPOSED_EDITORIAL_METADATA_NOT_RUNTIME_DTO",
+  "moduleId": "editorial:20261024:queue:1",
+  "editorialEntityId": "editorial:lesson:acdd1701-bbc7-546c-88ac-b6c2d7fa606a",
+  "revision": "draft-2",
+  "titleKo": "큐: 먼저 넣은 값부터 꺼내기",
+  "locale": "ko-KR",
+  "createdOn": "2026-10-24",
+  "timeZone": "Asia/Seoul",
+  "creator": "Codex AI",
+  "rightsholder": null,
+  "authoringKind": "ORIGINAL_EDITORIAL_DRAFT",
+  "editorialOnly": true,
+  "scenarioDataKind": "SYNTHETIC",
+  "officialPastQuestionsUsed": false,
+  "thirdPartyBodyReproduced": false,
+  "originalityStatementStatus": "AUTHOR_STATEMENT_NOT_INDEPENDENT_RIGHTS_CLEARANCE",
+  "programme": {
+    "id": "cred:info_process_engineer",
+    "nameKo": "정보처리기사",
+    "type": "credential",
+    "primaryCriterionVersion": "2026",
+    "futureCriterionVersions": [],
+    "otherProgrammeMappings": []
+  },
+  "learningObjectives": [
+    {
+      "id": "LO1",
+      "text": "FIFO를 설명한다.",
+      "sourceEntityId": "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/93",
+        "entityId": "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "LO2",
+      "text": "enqueue·dequeue·front의 결과를 추적한다.",
+      "sourceEntityId": "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/94",
+        "entityId": "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "LO3",
+      "text": "일반 큐와 다른 처리 규칙을 구분한다.",
+      "sourceEntityId": "editorial:objective:a572d683-983c-5cd6-ab3c-cbc8af9a44a7",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/95",
+        "entityId": "editorial:objective:a572d683-983c-5cd6-ab3c-cbc8af9a44a7",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    }
+  ],
+  "scope": {
+    "included": [
+      "추가·제거 연산",
+      "선입선출 순서"
+    ],
+    "excluded": [
+      "우선순위 큐의 우선순위 규칙",
+      "분산 메시지 브로커 전체",
+      "LIFO 스택"
+    ],
+    "introductoryManuscriptLimit": "우선순위 큐·덱·원형 큐 구현·분산 메시지 전달 보장은 후속 범위다.",
+    "wholeExamCoverageClaim": false,
+    "competenceClaimAllowed": false
+  },
+  "conceptBinding": {
+    "candidateId": "C06",
+    "definitionRevision": "draft-1",
+    "canonicalConceptId": null,
+    "definitionReviewState": "PROPOSED",
+    "bindingKind": "EDITORIAL_TARGET_ONLY_NOT_APPROVED_MAPPING",
+    "definitionKo": "먼저 추가한 요소를 먼저 제거하는 FIFO 규칙의 자료구조.",
+    "repository": "namola78-svg/securitylearning",
+    "commit": "014315756832f43234e0d24351c703edc502cb4a",
+    "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+    "blobSha": "39991e71476f53247f6335194806c80c72c50789",
+    "jsonPointer": "/conceptCandidates/5",
+    "reviewRef": {
+      "reviewId": "V3-CONCEPT-C06",
+      "commit": "014315756832f43234e0d24351c703edc502cb4a",
+      "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+      "subjectBindingSha256": "564f2ff7c4334c0c9c2e2187a780d5acb6826448b1599871d3d18fa92cfde43b",
+      "personalDirectReviewRecorded": false,
+      "canonicalApproval": null
+    }
+  },
+  "mappingReferences": [
+    {
+      "mappingCandidateId": "M06",
+      "candidateConceptRef": "C06",
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceVersion": "2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어개발",
+        "majorRaw": "1. 데이터 입출력 구현",
+        "detailRaw": "1. 자료구조",
+        "detailPrintedOrdinalRaw": "1.",
+        "detailSiblingPosition": 1,
+        "leafRaw": "2. 큐",
+        "pdfPhysicalPages": [
+          2
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 2,
+            "row": 21
+          }
+        ],
+        "locatorScope": "LEAF"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "scopeComparisonNote": "구판의 명시적 열거다. 신판 자료구조 상위 표기에서 이 하위 연결을 자동 생성하지 않는다.",
+      "publicationDecision": "HOLD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/mappingCandidates/5"
+      },
+      "reviewRef": {
+        "reviewId": "V3-MAPPING-M06",
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+        "subjectBindingSha256": "484fd30803dc62e683e15364390b9d69a05283ba1c1665cb3283f0c84af74f27",
+        "personalDirectReviewRecorded": false,
+        "canonicalApproval": null
+      }
+    }
+  ],
+  "officialSourceRecords": [
+    {
+      "sourceId": "qnet-info-process-engineer-2026",
+      "version": "2026",
+      "reportId": 991,
+      "pages": 24,
+      "file": "qnet-info-process-engineer-2026.pdf",
+      "sha256": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+      "effectiveStartInclusive": "2026-01-01",
+      "effectiveEndInclusive": "2026-12-31",
+      "canonicalEndExclusiveProposal": "2027-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=991",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "provenanceKind": "INHERITED_SOURCE_VERIFICATION_RECORD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/officialSources/0"
+      },
+      "checkedInThisTask": {
+        "githubRecordRead": true,
+        "officialUrlAccessAttempted": false,
+        "pdfReacquired": false,
+        "pdfRehashed": false,
+        "pdfBodyRechecked": false
+      },
+      "sourceTextUse": "SHORT_LOCATOR_LABELS_ONLY_NO_BODY_OR_QUESTIONS"
+    }
+  ],
+  "technicalSources": [
+    {
+      "id": "T-NIST-3",
+      "editorialEntityId": "editorial:reference:fd19bb7f-ab32-5f47-aa47-1cf08b39af50",
+      "title": "NIST DADS: queue",
+      "url": "https://xlinux.nist.gov/dads/HTML/queue.html",
+      "pinpoint": "Definition and Note; no full cited works or linked implementations inspected",
+      "checkedOn": "2026-10-24",
+      "inspectionStatus": "BODY_READ_RELEVANT_ENTRY",
+      "use": "TECHNICAL_CONCEPT_REFERENCE_NOT_QNET_MAPPING_APPROVAL",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/490",
+        "entityId": "editorial:reference:fd19bb7f-ab32-5f47-aa47-1cf08b39af50",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "priorDraft": {
+    "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+    "name": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+    "fragment": "lesson-C06",
+    "editorialId": "editorial:20261024:queue:1",
+    "treatment": "CONTINUATION_NOT_NEW_INDEPENDENT_LESSON",
+    "sourceUnchanged": true,
+    "currentSourceReadOn": "2026-10-24"
+  },
+  "integratedSource": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "embeddedScriptId": "editorial-learning-bundle",
+    "jsonPointer": "/entities/106",
+    "entityId": "editorial:lesson:acdd1701-bbc7-546c-88ac-b6c2d7fa606a",
+    "capturedOn": "2026-10-24",
+    "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+    "rawFileByteHashVerified": false,
+    "sourceBaseline": {
+      "repo": "namola78-svg/securitylearning",
+      "candidateCommit": "1c283b5485600c9af33a450a320af83ba3409564",
+      "bundleRevision": "revision-3",
+      "bundlePath": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+      "inventoryLibraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+      "previousBatchLibraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+      "mode": "PINNED_AUTHORING_DATA_NOT_CURRENT_REPOSITORY_VERIFICATION"
+    },
+    "identityUse": "EXISTING_EDITORIAL_IDS_PRESERVED_NOT_CANONICAL_IDS",
+    "sourceProvenanceHashUse": "INHERITED_READ_TEXT_HASH_NOT_RAW_LIBRARY_FILE_HASH"
+  },
+  "files": {
+    "lesson": "lesson.ko.md",
+    "practice": "practice.ko.json",
+    "answers": "answers.ko.md",
+    "review": "AUTHORING_REVIEW.md"
+  },
+  "assetReviewRecords": [
+    {
+      "id": "LESSON",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:lesson:acdd1701-bbc7-546c-88ac-b6c2d7fa606a",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/106",
+        "entityId": "editorial:lesson:acdd1701-bbc7-546c-88ac-b6c2d7fa606a",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:question:e470b4fb-4540-59e1-9cd3-db0cf8a91dd1",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/100",
+        "entityId": "editorial:question:e470b4fb-4540-59e1-9cd3-db0cf8a91dd1",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/questions/0"
+    },
+    {
+      "id": "Q1-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:question:e470b4fb-4540-59e1-9cd3-db0cf8a91dd1",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/100",
+        "entityId": "editorial:question:e470b4fb-4540-59e1-9cd3-db0cf8a91dd1",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "q1"
+    },
+    {
+      "id": "Q2",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:question:98f3f693-0625-5d06-902b-9e2c8b7c4633",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/101",
+        "entityId": "editorial:question:98f3f693-0625-5d06-902b-9e2c8b7c4633",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/questions/1"
+    },
+    {
+      "id": "Q2-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:question:98f3f693-0625-5d06-902b-9e2c8b7c4633",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/101",
+        "entityId": "editorial:question:98f3f693-0625-5d06-902b-9e2c8b7c4633",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "q2"
+    },
+    {
+      "id": "Q3",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:question:b3bfe92e-54b9-5169-b82c-7dc426b7440e",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/102",
+        "entityId": "editorial:question:b3bfe92e-54b9-5169-b82c-7dc426b7440e",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/questions/2"
+    },
+    {
+      "id": "Q3-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:question:b3bfe92e-54b9-5169-b82c-7dc426b7440e",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/102",
+        "entityId": "editorial:question:b3bfe92e-54b9-5169-b82c-7dc426b7440e",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "q3"
+    },
+    {
+      "id": "EX1",
+      "kind": "practical_exercise",
+      "file": "practice.ko.json",
+      "sourceEntityId": "editorial:practice:809c9d7f-47d5-5cf4-9d48-4c037bd517a9",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/105",
+        "entityId": "editorial:practice:809c9d7f-47d5-5cf4-9d48-4c037bd517a9",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "jsonPointer": "/exercises/0"
+    },
+    {
+      "id": "EX1-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "sourceEntityId": "editorial:practice:809c9d7f-47d5-5cf4-9d48-4c037bd517a9",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/105",
+        "entityId": "editorial:practice:809c9d7f-47d5-5cf4-9d48-4c037bd517a9",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "ex1"
+    },
+    {
+      "id": "FC1",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:flashcard:10fa3482-31b7-5060-a284-986336031c6b",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/103",
+        "entityId": "editorial:flashcard:10fa3482-31b7-5060-a284-986336031c6b",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "review-cards"
+    },
+    {
+      "id": "FC2",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "sourceEntityId": "editorial:flashcard:2e6b065d-1562-578c-86a6-ac043abbf402",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/104",
+        "entityId": "editorial:flashcard:2e6b065d-1562-578c-86a6-ac043abbf402",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "workVersion": "draft-2",
+      "acquiredOn": "2026-10-24",
+      "sourceProvenance": "EXISTING_EDITORIAL_ENTITY_REUSED_WITH_REPOSITORY_PACKAGING",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "allowedActionsMeaning": "null means no permission decision; editorial drafting is not a publication license",
+        "territory": null,
+        "attributionText": "SecurityLearning 편집 원고 / Codex AI / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "fragment": "review-cards"
+    }
+  ],
+  "authorityBoundary": {
+    "expertReview": "HOLD",
+    "copyrightVerification": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "canonicalOntologyApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "reviewer": null,
+    "humanApprovalEvidence": null,
+    "canonicalWrites": 0,
+    "officialMappingsCreated": 0,
+    "mappingPromotions": 0,
+    "reusePermissionsGranted": 0,
+    "learnerEvidenceWrites": 0
+  },
+  "validationLimits": [
+    "Editorial structure, source binding and symbolic trace review only",
+    "No real product, runtime library, performance, concurrency or distributed-delivery test",
+    "No independent expert, legal or official-mapping approval",
+    "No new Q-net PDF/body verification"
+  ],
+  "parentPr": 55,
+  "parentCommit": "823f0adcc71f40f57e09c6a04e02f513f22ba719"
+}

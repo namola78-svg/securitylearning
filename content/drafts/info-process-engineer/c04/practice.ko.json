@@ -1,0 +1,380 @@
+{
+  "format": "securitylearning.editorial-practice",
+  "formatRevision": 1,
+  "moduleId": "editorial:20261024:data-structure:1",
+  "moduleRevision": "draft-2",
+  "locale": "ko-KR",
+  "editorialOnly": true,
+  "publishable": false,
+  "publicationDecision": "HOLD",
+  "officialPastQuestionsUsed": false,
+  "questions": [
+    {
+      "id": "Q1",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:4900286b-e575-581e-9984-07ed878ff5cb",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/72",
+        "entityId": "editorial:question:4900286b-e575-581e-9984-07ed878ff5cb",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/0/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "objectiveIds": [
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:a6627bd5-57e4-5b9a-ab49-c456745006a7"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C04",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "위 표에서 조회 뒤에도 [A, B]가 남는 이유는?",
+      "contextRef": "lesson.ko.md#example",
+      "answerRef": "answers.ko.md#q1",
+      "modelAnswer": "이 사례의 조회 계약은 첫 값을 읽기만 하고 제거하지 않기 때문이다.",
+      "rationale": "반환값과 저장 상태를 따로 기록하면 조회와 삭제를 구분할 수 있다.",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q1-R1",
+            "points": 1,
+            "text": "주어진 조건에 맞는 결론 또는 반환값/상태를 제시"
+          },
+          {
+            "id": "Q1-R2",
+            "points": 1,
+            "text": "해당 연산 규칙 또는 범위에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q1",
+        "Q1-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:1d6575ed-5e9d-5327-9db8-05ca00af4b7f",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/73",
+        "entityId": "editorial:question:1d6575ed-5e9d-5327-9db8-05ca00af4b7f",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/0/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "objectiveIds": [
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:05b226d7-c6af-5afe-a79f-3714c9283cfb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C04",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "'먼저 접수한 항목을 먼저 처리한다'와 '배열을 사용한다' 중 처리 순서를 규정하는 것은?",
+      "contextRef": "lesson.ko.md#example",
+      "answerRef": "answers.ko.md#q2",
+      "modelAnswer": "먼저 접수한 항목을 먼저 처리한다.",
+      "rationale": "전자는 연산 규칙, 후자는 구현 선택이다.",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q2-R1",
+            "points": 1,
+            "text": "주어진 조건에 맞는 결론 또는 반환값/상태를 제시"
+          },
+          {
+            "id": "Q2-R2",
+            "points": 1,
+            "text": "해당 연산 규칙 또는 범위에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q2",
+        "Q2-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:7f661521-2ee0-5e53-ab23-1ee6298adc7c",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/74",
+        "entityId": "editorial:question:7f661521-2ee0-5e53-ab23-1ee6298adc7c",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/0/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "objectiveIds": [
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:a6627bd5-57e4-5b9a-ab49-c456745006a7"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C04",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "빈 목록의 첫 항목을 삭제하려 한다. 명세에 무엇을 추가해야 하는가?",
+      "contextRef": "lesson.ko.md#example",
+      "answerRef": "answers.ko.md#q3",
+      "modelAnswer": "실패를 알리는 방법과 실패 뒤 상태를 명시한다.",
+      "rationale": "예외·특별한 반환값 등 정책을 정해야 한다. 특정 방법을 보편 규칙으로 가정하지 않는다.",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q3-R1",
+            "points": 1,
+            "text": "주어진 조건에 맞는 결론 또는 반환값/상태를 제시"
+          },
+          {
+            "id": "Q3-R2",
+            "points": 1,
+            "text": "해당 연산 규칙 또는 범위에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q3",
+        "Q3-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:6f2ee79d-e0f4-5207-a81b-70b359ee1e43",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/520",
+        "entityId": "editorial:question:6f2ee79d-e0f4-5207-a81b-70b359ee1e43",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "sourceProvenance": {
+        "authoredOn": "2026-10-24",
+        "author": "Codex AI",
+        "kind": "NEW_ORIGINAL_PEDAGOGY",
+        "derivedFromLessonId": "editorial:lesson:0798995d-afe4-55dc-990a-d457c8fb9b73",
+        "sourceAuthoringLibraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "sourceQuestionId": null
+      },
+      "objectiveIds": [
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:2ce26d0a-e5d8-5132-b789-1b8539799874"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C04",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "가상 목록 X=[A,B], Y=[B,A]는 같은 값들을 포함한다. 각 목록의 첫 항목을 읽으면 무엇이 나오며, 값의 존재만으로 결과를 설명할 수 있는가?",
+      "contextRef": "lesson.ko.md#example",
+      "answerRef": "answers.ko.md#q4",
+      "modelAnswer": "X는 A, Y는 B를 반환한다. 같은 값들이 있어도 순서라는 조직 방식이 달라 결과가 달라진다.",
+      "rationale": "첫 항목을 읽는다는 이 사례의 규칙에서는 값과 그 값의 배치를 함께 보아야 한다.",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "주어진 조건에 맞는 결론 또는 반환값/상태를 제시"
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "해당 연산 규칙 또는 범위에 근거한 이유를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "EX1",
+      "kind": "ORIGINAL_DOCUMENT_TRACE_EXERCISE",
+      "sourceEntityId": "editorial:practice:4ef96065-a654-5be1-9062-fa1779ba838d",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "embeddedScriptId": "editorial-learning-bundle",
+        "jsonPointer": "/entities/77",
+        "entityId": "editorial:practice:4ef96065-a654-5be1-9062-fa1779ba838d",
+        "capturedOn": "2026-10-24",
+        "captureMode": "LIBRARY_FULL_TEXT_READ_EMBEDDED_JSON",
+        "rawFileByteHashVerified": false
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/0/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "objectiveIds": [
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:a6627bd5-57e4-5b9a-ab49-c456745006a7"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C04",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "title": "미니 실습: 목록 계약 작성",
+      "prompt": "가상 접수 목록을 [K, L]에서 시작한다. readFirst는 첫 값을 읽기만 한다. addLast(M)는 M을 끝에 넣는다. removeFirst는 첫 값을 제거해 반환한다. 세 연산을 순서대로 수행한 표를 작성한다. 빈 목록에서 removeFirst가 호출되면 ERROR를 반환하고 상태를 유지한다고 명시한다.",
+      "expectedColumns": [
+        "연산",
+        "반환값",
+        "연산 뒤 상태"
+      ],
+      "expectedRows": [
+        [
+          "readFirst",
+          "K",
+          "[K, L]"
+        ],
+        [
+          "addLast(M)",
+          "없음",
+          "[K, L, M]"
+        ],
+        [
+          "removeFirst",
+          "K",
+          "[L, M]"
+        ]
+      ],
+      "sourceRubric": [
+        "세 단계의 반환값을 정확히 기록한다.",
+        "조회가 상태를 바꾸지 않음을 보인다.",
+        "빈 목록의 오류 정책을 별도로 적는다."
+      ],
+      "executionStatus": "SOURCE_DRAFT_EXERCISE_NOT_EXECUTION_EVIDENCE",
+      "runtimeExecutedInThisTask": false,
+      "boundaryChecks": [
+        {
+          "id": "BC1",
+          "initialState": [],
+          "operation": "removeFirst",
+          "expectedReturn": "ERROR",
+          "expectedState": [],
+          "rationale": "이 실습에서 정한 빈 목록 삭제 오류 정책이며 일반 API 규칙이 아니다."
+        }
+      ],
+      "boundaryChecksAuthorship": "REPOSITORY_EDITORIAL_ADDITION_BASED_ON_EXISTING_EXAMPLE_CONTRACT",
+      "boundaryChecksUse": "MODEL_ANSWER_NOT_RUNTIME_OBSERVATION",
+      "submissionTemplate": {
+        "columns": [
+          "연산",
+          "반환값",
+          "연산 뒤 상태"
+        ],
+        "rows": [
+          [
+            "readFirst",
+            "",
+            ""
+          ],
+          [
+            "addLast(M)",
+            "",
+            ""
+          ],
+          [
+            "removeFirst",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answerRef": "answers.ko.md#ex1",
+      "rubric": {
+        "maxPoints": 6,
+        "authorship": "REPOSITORY_EDITORIAL_SCORING_ADDITION",
+        "criteria": [
+          {
+            "id": "EX1-R1",
+            "points": 2,
+            "text": "세 단계의 반환값을 정확히 기록한다."
+          },
+          {
+            "id": "EX1-R2",
+            "points": 2,
+            "text": "조회가 상태를 바꾸지 않음을 보인다."
+          },
+          {
+            "id": "EX1-R3",
+            "points": 2,
+            "text": "빈 목록의 오류 정책을 별도로 적는다."
+          }
+        ],
+        "partialCreditRule": "각 기준 모두 충족 2점, 일부 근거만 제시 1점, 누락·반대 의미 0점.",
+        "equivalentWordingAccepted": true,
+        "use": "EDITORIAL_PRACTICE_ONLY_NOT_CREDENTIAL_COMPETENCE"
+      },
+      "assetIds": [
+        "EX1",
+        "EX1-EXPLANATION"
+      ]
+    }
+  ],
+  "scoring": {
+    "questionMaxPoints": 8,
+    "exerciseMaxPoints": 6,
+    "totalMaxPoints": 14,
+    "automaticGrading": false,
+    "passThreshold": null,
+    "learnerEvidenceWrites": false,
+    "competenceClaimAllowed": false
+  }
+}
