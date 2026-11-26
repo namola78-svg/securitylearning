@@ -1,0 +1,1400 @@
+{
+  "format": "securitylearning.editorial-learning-module",
+  "formatRevision": 1,
+  "schemaStatus": "PROPOSED_EDITORIAL_METADATA_NOT_RUNTIME_DTO",
+  "moduleId": "editorial:20261024:analysis-model-review:1",
+  "revision": "draft-2",
+  "titleKo": "분석모델 검토",
+  "locale": "ko-KR",
+  "createdOn": "2026-10-24",
+  "timeZone": "Asia/Seoul",
+  "creator": "Codex AI",
+  "rightsholder": null,
+  "authoringKind": "ORIGINAL_EDITORIAL_DRAFT",
+  "editorialOnly": true,
+  "scenarioDataKind": "SYNTHETIC",
+  "officialPastQuestionsUsed": false,
+  "thirdPartyBodyReproduced": false,
+  "originalityStatementStatus": "AUTHOR_STATEMENT_NOT_INDEPENDENT_RIGHTS_CLEARANCE",
+  "programme": {
+    "id": "cred:info_process_engineer",
+    "nameKo": "정보처리기사",
+    "type": "credential",
+    "primaryCriterionVersion": "2026",
+    "futureCriterionVersions": [
+      "2027-2029"
+    ],
+    "otherProgrammeMappings": []
+  },
+  "learningObjectives": [
+    {
+      "id": "LO1",
+      "text": "요구 ID와 상태·행위자·사건·조건·결과를 대응시킨다."
+    },
+    {
+      "id": "LO2",
+      "text": "조건 누락·행위자/결과 불일치·허용하지 않은 동작을 구분한다."
+    },
+    {
+      "id": "LO3",
+      "text": "보완 제안·미확정 사항·개발/시험 영향 후보를 기록한다."
+    }
+  ],
+  "scope": {
+    "included": [
+      "모델과 요구의 대응 검토",
+      "모델의 적절성·일관성 및 개발 영향 검토",
+      "보완 의견 기록"
+    ],
+    "excluded": [
+      "모델 작성 활동 전체",
+      "모델링·요구사항 도구 숙련 전체",
+      "UML·모든 모델링 기법 전체",
+      "모델의 수학적 형식 검증 전체"
+    ],
+    "wholeExamCoverageClaim": false,
+    "competenceClaimAllowed": false
+  },
+  "conceptBinding": {
+    "candidateId": "C03",
+    "definitionRevision": "draft-2",
+    "canonicalConceptId": null,
+    "definitionReviewState": "PROPOSED",
+    "bindingKind": "EDITORIAL_TARGET_ONLY_NOT_APPROVED_MAPPING",
+    "definitionKo": "요구와 업무를 표현한 분석모델의 적절성·일관성과 개발 영향을 검토하고 보완 의견을 기록하는 활동.",
+    "repository": "namola78-svg/securitylearning",
+    "commit": "014315756832f43234e0d24351c703edc502cb4a",
+    "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+    "blobSha": "39991e71476f53247f6335194806c80c72c50789",
+    "jsonPointer": "/conceptCandidates/2",
+    "reviewRef": {
+      "reviewId": "V3-CONCEPT-C03",
+      "commit": "014315756832f43234e0d24351c703edc502cb4a",
+      "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+      "subjectBindingSha256": "30bfff3f6cecb53c52be7f3439b031cd69108044f9e548600e72c037c13a82b7",
+      "personalDirectReviewRecorded": false,
+      "canonicalApproval": null
+    }
+  },
+  "mappingReferences": [
+    {
+      "mappingCandidateId": "M03",
+      "candidateConceptRef": "C03",
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceVersion": "2026",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어설계",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "3. 분석모델 확인",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 10
+          },
+          {
+            "page": 1,
+            "row": 11
+          },
+          {
+            "page": 1,
+            "row": 12
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "scopeComparisonNote": "기법·분석자동화·요구사항 관리 도구까지 포괄하는 원문과 검토 활동 초안의 범위 차이를 검토한다.",
+      "publicationDecision": "HOLD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/mappingCandidates/2"
+      },
+      "reviewRef": {
+        "reviewId": "V3-MAPPING-M03",
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+        "subjectBindingSha256": "060ca69308bfa032d003fd58e798895162a4b607a634014a4443bedd43953a8f",
+        "personalDirectReviewRecorded": false,
+        "canonicalApproval": null
+      }
+    },
+    {
+      "mappingCandidateId": "M18",
+      "candidateConceptRef": "C03",
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceVersion": "2027-2029",
+      "sourceLocator": {
+        "examMode": "WRITTEN",
+        "subjectRaw": "소프트웨어 개발",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "2. 분석모델 확인",
+        "detailPrintedOrdinalRaw": "2.",
+        "detailSiblingPosition": 2,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          1
+        ],
+        "extractedLeafTableRows": [
+          {
+            "page": 1,
+            "row": 4
+          },
+          {
+            "page": 1,
+            "row": 5
+          },
+          {
+            "page": 1,
+            "row": 6
+          }
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "scopeComparisonNote": "기법·분석자동화·요구사항 관리 도구까지 포괄하는 원문과 검토 활동 초안의 범위 차이를 검토한다.",
+      "publicationDecision": "HOLD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/mappingCandidates/17"
+      },
+      "reviewRef": {
+        "reviewId": "V3-MAPPING-M18",
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+        "subjectBindingSha256": "d20de5ab06b13dd9e8b3c3f6a09b7bc5eb14d350e1542ff6cf8b9b3f246372d9",
+        "personalDirectReviewRecorded": false,
+        "canonicalApproval": null
+      }
+    },
+    {
+      "mappingCandidateId": "M29",
+      "candidateConceptRef": "C03",
+      "sourceId": "qnet-info-process-engineer-2026",
+      "sourceVersion": "2026",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "3. 분석모델 확인하기",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          12
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "scopeComparisonNote": "모델 확인·영향·타당성과 보완 의견의 문맥. 필기 도구 범위와 각각 비교해야 한다.",
+      "publicationDecision": "HOLD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/mappingCandidates/28"
+      },
+      "reviewRef": {
+        "reviewId": "V3-MAPPING-M29",
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+        "subjectBindingSha256": "57c894d35317f50d2d4a2fcaab5c285e1a20f27ebdcf7cbb89d7bf36ea82e80d",
+        "personalDirectReviewRecorded": false,
+        "canonicalApproval": null
+      }
+    },
+    {
+      "mappingCandidateId": "M35",
+      "candidateConceptRef": "C03",
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "sourceVersion": "2027-2029",
+      "sourceLocator": {
+        "examMode": "PRACTICAL",
+        "subjectRaw": "정보처리실무",
+        "majorRaw": "1. 요구사항 확인",
+        "detailRaw": "3. 분석모델 확인하기",
+        "detailPrintedOrdinalRaw": "3.",
+        "detailSiblingPosition": 3,
+        "performanceOrdinal": null,
+        "leafRaw": null,
+        "pdfPhysicalPages": [
+          11
+        ],
+        "locatorScope": "DETAIL"
+      },
+      "mappingStage": "PROPOSED",
+      "matchKind": "UNRESOLVED",
+      "canonicalConceptId": null,
+      "officialExamItemId": null,
+      "scopeComparisonNote": "모델 확인·영향·타당성과 보완 의견의 문맥. 필기 도구 범위와 각각 비교해야 한다.",
+      "publicationDecision": "HOLD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/mappingCandidates/34"
+      },
+      "reviewRef": {
+        "reviewId": "V3-MAPPING-M35",
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json",
+        "subjectBindingSha256": "40f51d602f05c043c9072fb34c6ae88e666c87c70ff97eec47e7788f75c81ba1",
+        "personalDirectReviewRecorded": false,
+        "canonicalApproval": null
+      }
+    }
+  ],
+  "officialSourceRecords": [
+    {
+      "sourceId": "qnet-info-process-engineer-2026",
+      "version": "2026",
+      "reportId": 991,
+      "pages": 24,
+      "file": "qnet-info-process-engineer-2026.pdf",
+      "sha256": "b101e42b1736790ef9df54b10f2900bf933c3d68348675a5e1ef37843291c91b",
+      "effectiveStartInclusive": "2026-01-01",
+      "effectiveEndInclusive": "2026-12-31",
+      "canonicalEndExclusiveProposal": "2027-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=991",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "provenanceKind": "INHERITED_SOURCE_VERIFICATION_RECORD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/officialSources/0"
+      },
+      "checkedInThisTask": {
+        "githubRecordRead": true,
+        "officialUrlAccessAttempted": false,
+        "pdfReacquired": false,
+        "pdfRehashed": false,
+        "pdfBodyRechecked": false
+      },
+      "sourceTextUse": "SHORT_LOCATOR_LABELS_ONLY_NO_BODY_OR_QUESTIONS"
+    },
+    {
+      "sourceId": "qnet-info-process-engineer-2027-2029",
+      "version": "2027-2029",
+      "reportId": 1453,
+      "pages": 23,
+      "file": "qnet-info-process-engineer-2027-2029.pdf",
+      "sha256": "1fe8466be9b169a68cf87fdc27df66c931b8b84b041acab4a34b07bec1eccf4f",
+      "effectiveStartInclusive": "2027-01-01",
+      "effectiveEndInclusive": "2029-12-31",
+      "canonicalEndExclusiveProposal": "2030-01-01",
+      "url": "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=1453",
+      "documentVerificationState": "SOURCE_DOCUMENT_VERIFIED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "provenanceKind": "INHERITED_SOURCE_VERIFICATION_RECORD",
+      "record": {
+        "commit": "014315756832f43234e0d24351c703edc502cb4a",
+        "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+        "jsonPointer": "/officialSources/1"
+      },
+      "checkedInThisTask": {
+        "githubRecordRead": true,
+        "officialUrlAccessAttempted": false,
+        "pdfReacquired": false,
+        "pdfRehashed": false,
+        "pdfBodyRechecked": false
+      },
+      "sourceTextUse": "SHORT_LOCATOR_LABELS_ONLY_NO_BODY_OR_QUESTIONS"
+    }
+  ],
+  "technicalSources": [
+    {
+      "id": "N3",
+      "issuer": "NASA",
+      "title": "Systems Engineering Handbook 4.3 Logical Decomposition",
+      "edition": "Web chapter; no full handbook edition verification in this task",
+      "url": "https://www.nasa.gov/reference/4-3-logical-decomposition/",
+      "pinpoint": "4.3.1.2.1–4.3.1.2.3",
+      "checkedOn": "2026-10-24",
+      "inspectionStatus": "BODY_EXCERPT_READ",
+      "use": "REQUIREMENT_FUNCTION_RELATIONSHIP_AND_WORK_PRODUCT_CONTEXT_ONLY_NOT_QNET_SCOPE_OR_WHOLE_C03_VALIDATION",
+      "reproducedBody": false,
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    }
+  ],
+  "inheritedDefinitionBasis": {
+    "basisId": "B05",
+    "record": {
+      "commit": "014315756832f43234e0d24351c703edc502cb4a",
+      "path": "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json",
+      "jsonPointer": "/technicalDefinitionReferences/4"
+    },
+    "use": "EXISTING_C03_PROVENANCE_ONLY",
+    "recheckedInThisTask": false,
+    "notEquivalentToN3": true,
+    "rightsStatus": "UNKNOWN"
+  },
+  "priorDraft": {
+    "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
+    "name": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
+    "fragment": "lesson-C03",
+    "editorialId": "editorial:20261024:analysis-model-review:1",
+    "treatment": "CONTINUATION_NOT_NEW_INDEPENDENT_LESSON",
+    "sourceUnchanged": true,
+    "currentSourceReadOn": "2026-10-24",
+    "originalFileCreatedAt": "2026-10-24T10:59:49.653544Z",
+    "versionId": null
+  },
+  "files": {
+    "lesson": "lesson.ko.md",
+    "practice": "practice.ko.json",
+    "answers": "answers.ko.md",
+    "review": "AUTHORING_REVIEW.md"
+  },
+  "assetReviewRecords": [
+    {
+      "id": "LESSON",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "fragment": null,
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        },
+        {
+          "kind": "TECHNICAL_PRINCIPLES",
+          "sourceIds": [
+            "N3"
+          ],
+          "pinpoint": "module.technicalSources; lesson section 1"
+        }
+      ]
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "jsonPointer": "/questions/-1",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q1-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "fragment": "q1",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "jsonPointer": "/questions/-1",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q2-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "fragment": "q2",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "jsonPointer": "/questions/-1",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q3-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "fragment": "q3",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "jsonPointer": "/questions/-1",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q4-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "fragment": "q4",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "jsonPointer": "/questions/-1",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q5-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "fragment": "q5",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "question",
+      "file": "practice.ko.json",
+      "jsonPointer": "/questions/-1",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "Q6-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "fragment": "q6",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "EX1",
+      "kind": "practical_exercise",
+      "file": "practice.ko.json",
+      "jsonPointer": "/exercises/0",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "EX1-EXPLANATION",
+      "kind": "explanation",
+      "file": "answers.ko.md",
+      "fragment": "ex1",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "FC1",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "fragment": "review-cards",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "FC2",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "fragment": "review-cards",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "FC3",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "fragment": "review-cards",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "FC4",
+      "kind": "learning_content",
+      "file": "lesson.ko.md",
+      "fragment": "review-cards",
+      "creator": "Codex AI",
+      "rightsholder": null,
+      "createdOn": "2026-10-24",
+      "workVersion": "draft-2",
+      "sourceProvenance": "PRIOR_C03_AI_DRAFT_CONTINUED_WITH_ORIGINAL_EDITORIAL_ADDITIONS",
+      "rights": {
+        "status": "UNKNOWN",
+        "verificationDecision": "HOLD",
+        "licenseOrPermissionBasis": null,
+        "allowedActions": {
+          "store": null,
+          "transform": null,
+          "display": null,
+          "redistribute": null,
+          "commercialUse": null
+        },
+        "territory": null,
+        "attributionText": "SecurityLearning C03 편집 원고 draft-2 / Codex AI 작성 / 검토 전",
+        "restrictions": [
+          "EDITORIAL_REVIEW_ONLY",
+          "NO_OPERATIONAL_PUBLICATION"
+        ],
+        "expiryOrReviewDate": null,
+        "reviewer": null,
+        "decision": null,
+        "evidenceDocument": null,
+        "allowedActionsMeaning": "null means no permission decision; authorized editorial drafting is not a publication license"
+      },
+      "expertReview": {
+        "decision": "HOLD",
+        "reviewer": null,
+        "evidence": null
+      },
+      "publicationDecision": "HOLD",
+      "publishable": false,
+      "conceptBindingRef": "#/conceptBinding",
+      "programmeRef": "#/programme",
+      "mappingReferenceScope": "MODULE_REFERENCES_ONLY_NOT_APPROVED_EXAM_ALIGNMENT",
+      "sourceReferences": [
+        {
+          "kind": "PRIOR_EDITORIAL_DRAFT",
+          "url": "https://chatgpt.com/library?file_id=libfile_955c9f273f408191a31a2f10b9e72549&account_id=personal",
+          "pinpoint": "lesson-C03",
+          "acquiredOn": "2026-10-24"
+        }
+      ]
+    }
+  ],
+  "authorityBoundary": {
+    "expertReview": "HOLD",
+    "copyrightVerification": "HOLD",
+    "rightsStatus": "UNKNOWN",
+    "canonicalOntologyApproval": "HOLD",
+    "officialMappingApproval": "HOLD",
+    "publicationDecision": "HOLD",
+    "publishable": false,
+    "reviewer": null,
+    "humanApprovalEvidence": null,
+    "canonicalWrites": 0,
+    "officialMappingsCreated": 0,
+    "mappingPromotions": 0,
+    "reusePermissionsGranted": 0,
+    "learnerEvidenceWrites": 0
+  },
+  "validationLimits": [
+    "Editorial JSON/reference/consistency review only",
+    "No independent human expert review or legal clearance",
+    "No new Q-net URL/PDF/body verification",
+    "Scenario expected answers are editorial proposals, not runtime authorization or grading",
+    "No app import/API/DB/operational deployment",
+    "Existing C02 module and app fixture remain unchanged"
+  ],
+  "editorialContext": {
+    "indexLibraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+    "indexName": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+    "recordedEditorialManuscriptCount": 24,
+    "countMeaning": "INDEX_REPORTED_MANUSCRIPTS_NOT_APPROVED_OR_PUBLISHED_LESSONS",
+    "precedingModuleId": "editorial:20261024:requirements-review:1",
+    "precedenceKind": "EDITORIAL_READING_RECOMMENDATION_NOT_CANONICAL_RELATION",
+    "parentPr": 53,
+    "parentCommit": "100b797953a6579b8571a1beedd8f38d89cb327b"
+  }
+}
+
