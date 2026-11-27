@@ -1,0 +1,885 @@
+{
+  "format": "securitylearning.editorial-practice",
+  "formatRevision": 1,
+  "moduleId": "draft:foundations.input-validation.v0.2",
+  "moduleRevision": "draft-1",
+  "locale": "ko-KR",
+  "editorialOnly": true,
+  "publishable": false,
+  "publicationDecision": "HOLD",
+  "officialPastQuestionsUsed": false,
+  "questions": [
+    {
+      "id": "Q1",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:4f497f80-dbb5-55f8-b858-4a71a24ae9ba",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/21",
+        "entityId": "editorial:question:4f497f80-dbb5-55f8-b858-4a71a24ae9ba",
+        "entitySha256": "0bc0686a9abfd2a04e27b6696b4c6ef0a7502df4427cc754c853ac15631c3c67",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/311"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "objectiveIds": [
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:793373aa-4424-5513-80e3-72625922a113"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "날짜 표기가 맞는데 종료가 시작보다 이르면 어떤 문제인가?",
+      "modelAnswer": "이 학습 계약의 업무 의미 규칙 위반이다.",
+      "rationale": "날짜 각각의 형식·존재 여부와 두 값의 관계를 나눈다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q1",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q1-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q1-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q1",
+        "Q1-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:c8ccd836-7db4-5432-afb2-18d0bd73e239",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/22",
+        "entityId": "editorial:question:c8ccd836-7db4-5432-afb2-18d0bd73e239",
+        "entitySha256": "44df0334901c4520470441c1af72e513459b7fded1f90f3a49ebd7ec915659cd",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/312"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "objectiveIds": [
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:793373aa-4424-5513-80e3-72625922a113"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "문자열 '2'가 seats로 오면 예제는 어떻게 처리하는가?",
+      "modelAnswer": "정수로 변환하지 않고 TYPE으로 거부한다.",
+      "rationale": "이 예제의 허용 자료형을 명시적으로 정했기 때문이다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q2",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q2-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q2-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q2",
+        "Q2-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:50eee7b8-8bbd-5dda-ae02-c4fff95b0f64",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/23",
+        "entityId": "editorial:question:50eee7b8-8bbd-5dda-ae02-c4fff95b0f64",
+        "entitySha256": "8c34a6ddbb7c6ac4566259a6801f62af526ea28f543db998dcf3074cfa8eb79f",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/313"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "objectiveIds": [
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:793373aa-4424-5513-80e3-72625922a113"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "start_date와 end_date가 같으면 허용하는가?",
+      "modelAnswer": "거부한다.",
+      "rationale": "이번 계약은 종료가 시작보다 늦어야 하므로 DATE_ORDER다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q3",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q3-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q3-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q3",
+        "Q3-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:2c338203-7ca3-539f-965b-3869afe49c9d",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/24",
+        "entityId": "editorial:question:2c338203-7ca3-539f-965b-3869afe49c9d",
+        "entitySha256": "2e77b5ecf89a6175d4758a499854b1ed010fd45954f127f40d8a3790efc074cc",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/314"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "objectiveIds": [
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:793373aa-4424-5513-80e3-72625922a113"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "알 수 없는 role 필드를 조용히 버려도 현재 함수와 같은 계약인가?",
+      "modelAnswer": "아니다. 현재 함수는 알 수 없는 필드를 거부한다.",
+      "rationale": "조용히 버리기를 택하려면 별도 계약 변경이 필요하다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q4",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:67057064-a24e-5d14-a9fa-d3daa614223d",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/25",
+        "entityId": "editorial:question:67057064-a24e-5d14-a9fa-d3daa614223d",
+        "entitySha256": "2f5f53ce105e92a2c052426eb8a49dee9c803e810ec1cd37d8ae88c8243975a3",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/315"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "objectiveIds": [
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:76725e37-be3d-517a-8525-be58241d1d40"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "반환값이 ACCEPTED이면 예약 저장과 권한 확인도 끝났는가?",
+      "modelAnswer": "아니다.",
+      "rationale": "이 함수는 검증 결과만 반환하며 저장·인가를 수행하지 않는다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q5",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q5-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q5-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q5",
+        "Q5-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:b715575f-2fb8-5b90-bf11-e7c43a91f99d",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/26",
+        "entityId": "editorial:question:b715575f-2fb8-5b90-bf11-e7c43a91f99d",
+        "entitySha256": "d34e2664d21a761f765b7fc2290077884c364eddb85db398f6cdbfa8fa8bedc7",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/316"
+      },
+      "sourceProvenance": {
+        "libraryFileId": "libfile_bad40fed1b80819185b3951175ead27e",
+        "filename": "SecurityLearning-Security-Relational-OSI-Lessons-20261024.html",
+        "sourceJsonPointer": "/lessons/1/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "c35d6daacaf81a59ce3a12b2b57b50ad80ec5fe65a5d8e52ddf33caa5ce3ab43"
+      },
+      "objectiveIds": [],
+      "sourceObjectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "로컬 사례 실행으로 확인할 수 없는 요청 경계 조건 두 가지는?",
+      "modelAnswer": "예를 들어 파싱 전 크기·중첩 제한과 서버 경로가 실제로 이 함수를 호출하는지 여부.",
+      "rationale": "함수 입력은 이미 파싱된 객체이므로 웹 요청 전체를 검사한 것은 아니다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q6",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q6-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q6-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q6",
+        "Q6-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q7",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:6bccc15e-0583-5a23-9514-ee6957174dbe",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/27",
+        "entityId": "editorial:question:6bccc15e-0583-5a23-9514-ee6957174dbe",
+        "entitySha256": "35a6162ed45f72308eb430cc2b95dd972595d1c5fe4cfdc2cab4cf453c049d31",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/656"
+      },
+      "sourceProvenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C15/q1",
+        "existingSourceFileModified": false
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+        "editorial:objective:793373aa-4424-5513-80e3-72625922a113"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "DOC-0001과 DOC-０００１은 화면상 비슷하다. 이번 입력 계약에서 둘의 결과와 그 이유는?",
+      "modelAnswer": "전자는 입력 형식 통과, 후자는 INVALID_INPUT이다. 계약이 ASCII 숫자 네 자리의 전체 일치이며 자동 변환을 하지 않기 때문이다.",
+      "rationale": "형식 통과는 문서 읽기 권한 허용과 다르다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q7",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q7-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q7-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q7",
+        "Q7-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q8",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:62731fd5-1c71-55ac-87b0-772ce46890af",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/28",
+        "entityId": "editorial:question:62731fd5-1c71-55ac-87b0-772ce46890af",
+        "entitySha256": "4a0ad926b39259887feb0f12886c0e48f9dc9ea226ca6ac58eb210440cf9e529",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/657"
+      },
+      "sourceProvenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C15/q2",
+        "existingSourceFileModified": false
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+        "editorial:objective:76725e37-be3d-517a-8525-be58241d1d40"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "정상 ID에 role: owner를 추가한 payload가 거절되면 신뢰된 주체의 인증도 검증한 것인가?",
+      "modelAnswer": "아니다. 추가 필드 계약 위반을 확인한 것이다. 실제 주체 인증은 별도 경계의 전제다.",
+      "rationale": "입력 스키마 거절과 인증·인가의 정합성을 혼동하지 않는다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q8",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q8-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q8-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q8",
+        "Q8-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q9",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:076b2896-6d2a-5d96-817d-3f52c8c00e46",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/29",
+        "entityId": "editorial:question:076b2896-6d2a-5d96-817d-3f52c8c00e46",
+        "entitySha256": "63aa758c5ae2ff337c18953d5537696ddc2838375076e98f09061525f370c287",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/658"
+      },
+      "sourceProvenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C15/q3",
+        "existingSourceFileModified": false
+      },
+      "objectiveIds": [
+        "LO4"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "입력은 통과했지만 permission_lookup이 정수 1을 돌려주었다. Python에서 truthy라는 이유로 본문을 읽어도 이 예제와 같은가?",
+      "modelAnswer": "아니다. 정확한 bool True만 허용하므로 NOT_AVAILABLE이며 본문 조회는 0회다.",
+      "rationale": "반환 타입까지 포함한 의존성 계약을 확인한다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q9",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q9-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q9-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q9",
+        "Q9-EXPLANATION"
+      ]
+    },
+    {
+      "id": "Q10",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:fef95a18-f044-5d9b-acab-355cbddfc39d",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/30",
+        "entityId": "editorial:question:fef95a18-f044-5d9b-acab-355cbddfc39d",
+        "entitySha256": "212c3fb686d17ad9c9607c691de4c6f600d797b16674e2bb853459ce7d3ad6a6",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/659"
+      },
+      "sourceProvenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C15/q4",
+        "existingSourceFileModified": false
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+        "editorial:objective:a941444a-2c25-5c97-b016-c8f0ce77a4b5"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "INVALID_INPUT 응답만 확인하고 검사를 끝냈다. 실패 경로의 중단을 확인하려면 무엇을 더 대조해야 하는가?",
+      "modelAnswer": "인가·본문 조회가 모두 0회인지, 원래 payload가 유지되는지 등을 대조한다.",
+      "rationale": "응답 코드가 맞더라도 그 전에 보호 데이터에 접근했는지는 별도 관찰이 필요하다.",
+      "contextRef": "lesson.ko.md#concept",
+      "answerRef": "answers.ko.md#q10",
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_PROPOSAL",
+        "criteria": [
+          {
+            "id": "Q10-R1",
+            "points": 1,
+            "text": "본문에 제시된 값 또는 판단을 정확히 제시한다."
+          },
+          {
+            "id": "Q10-R2",
+            "points": 1,
+            "text": "명시된 가정·범위·제약을 근거로 설명한다."
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "assetIds": [
+        "Q10",
+        "Q10-EXPLANATION"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "EX1",
+      "kind": "ORIGINAL_SYNTHETIC_SECURITY_DESIGN_OR_VALIDATION_EXERCISE",
+      "sourceEntityId": "editorial:practice:02fdf17f-991d-5864-831d-599c2c95d8da",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/37",
+        "entityId": "editorial:practice:02fdf17f-991d-5864-831d-599c2c95d8da",
+        "entitySha256": "5bf08417f12620db2a4b5c2d831a563b02af2f0b8f1e229b39174cf3c2220636",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/321"
+      },
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "objectiveIds": [
+        "LO1",
+        "LO2",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:793373aa-4424-5513-80e3-72625922a113",
+        "editorial:objective:a941444a-2c25-5c97-b016-c8f0ce77a4b5",
+        "editorial:objective:76725e37-be3d-517a-8525-be58241d1d40"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "title": "실습: 입력 판정과 실제 출력 비교",
+      "prompt": "16개 사례 표에서 최소·최대 좌석, 같은 날짜, 잘못된 달력 날짜, 알 수 없는 필드의 결과를 먼저 예측한다. 함수 반환의 ok·field·reason을 비교하고, 이 결과가 파싱 전 제한·인가·저장을 검증하지 않는 이유를 적는다.",
+      "tasks": [],
+      "expectedColumns": [
+        "사례",
+        "답안 예시"
+      ],
+      "expectedRows": [
+        [
+          "V01·V02",
+          "허용"
+        ],
+        [
+          "V10",
+          "start_date / CALENDAR_DATE"
+        ],
+        [
+          "V12",
+          "end_date / DATE_ORDER"
+        ],
+        [
+          "V13",
+          "payload / FIELDS"
+        ],
+        [
+          "검증 한계",
+          "이미 파싱된 객체의 함수 결과이며 실제 서버·DB·인가 증거가 아님"
+        ]
+      ],
+      "sourceRubric": [
+        "구문·의미 실패를 나눈다.",
+        "최소·최대와 바깥 값을 구분한다.",
+        "예측값과 로컬 관측값의 차이를 확인한다.",
+        "함수 검증 범위 밖의 조건을 남긴다."
+      ],
+      "sourceExecutionStatus": "16_LOCAL_CASES_PASSED_NOT_SERVER_TEST",
+      "sourceExecutionStatusUse": "HISTORICAL_AUTHORING_RECORD_NOT_CURRENT_PRODUCT_TEST",
+      "answerRef": "answers.ko.md#ex1",
+      "submissionTemplate": {
+        "columns": [
+          "사례",
+          "답안 예시"
+        ],
+        "rows": [
+          [
+            "V01·V02",
+            ""
+          ],
+          [
+            "V10",
+            ""
+          ],
+          [
+            "V12",
+            ""
+          ],
+          [
+            "V13",
+            ""
+          ],
+          [
+            "검증 한계",
+            ""
+          ]
+        ]
+      },
+      "rubric": {
+        "maxPoints": 8,
+        "criteria": [
+          {
+            "id": "EX1-R1",
+            "points": 2,
+            "text": "구문·의미 실패를 나눈다."
+          },
+          {
+            "id": "EX1-R2",
+            "points": 2,
+            "text": "최소·최대와 바깥 값을 구분한다."
+          },
+          {
+            "id": "EX1-R3",
+            "points": 2,
+            "text": "예측값과 로컬 관측값의 차이를 확인한다."
+          },
+          {
+            "id": "EX1-R4",
+            "points": 2,
+            "text": "함수 검증 범위 밖의 조건을 남긴다."
+          }
+        ],
+        "authorship": "REPOSITORY_EDITORIAL_SCORING_PROPOSAL",
+        "equivalentWordingAccepted": true,
+        "partialCreditRule": "근거의 충족 정도를 사람이 검토한다. 자동 판정·합격선 없음."
+      },
+      "currentExecutionRef": "execution.receipt.json",
+      "assetIds": [
+        "EX1",
+        "EX1-EXPLANATION"
+      ]
+    },
+    {
+      "id": "EX2",
+      "kind": "ORIGINAL_SYNTHETIC_SECURITY_DESIGN_OR_VALIDATION_EXERCISE",
+      "sourceEntityId": "editorial:practice:8ff6cdbc-9b60-51c1-b2a2-3d06350bda97",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.json",
+        "jsonPointer": "/entities/38",
+        "entityId": "editorial:practice:8ff6cdbc-9b60-51c1-b2a2-3d06350bda97",
+        "entitySha256": "f67198ef70d14cd1878daf9830f072d7b5a0d3921ddbf036fbcf1ca4f0422b4e",
+        "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "libraryVersionId": "5",
+        "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+        "capturedLibraryEntityPointer": "/entities/662"
+      },
+      "conceptCandidateRef": "C15",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "objectiveIds": [
+        "LO4",
+        "LO1",
+        "LO2",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+        "editorial:objective:793373aa-4424-5513-80e3-72625922a113",
+        "editorial:objective:a941444a-2c25-5c97-b016-c8f0ce77a4b5",
+        "editorial:objective:76725e37-be3d-517a-8525-be58241d1d40"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "title": "문서 ID의 허용·거절과 다음 단계 호출 예측",
+      "prompt": "코드를 실행하기 전에 S01~S20의 결과 코드와 인가·본문 호출 수를 예상한다. 그 뒤 제공한 검증기를 실행해 원래 기대값과 대조한다.",
+      "tasks": [
+        "정상·전각 숫자·null·누락·추가 role·뒤 공백의 입력 결과를 구분한다.",
+        "미배정·인가 예외·잘못된 인가 타입의 본문 호출 수를 예상한다.",
+        "본문 예외에 내부 오류 문자열을 반환하지 않는지 본다.",
+        "20개 시나리오·22호출의 실행 범위와 파서·인증·HTTP의 미검증 범위를 적는다."
+      ],
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "입력 거절",
+          "S05~S11·S16~S18: INVALID_INPUT, 인가/본문 0회"
+        ],
+        [
+          "인가 실패",
+          "S03·S12~S14: 본문 0회"
+        ],
+        [
+          "본문 실패",
+          "S15: SERVICE_ERROR, 인가/본문 각 1회, 원문 예외 없음"
+        ],
+        [
+          "연속 호출",
+          "S19 대상별 인가, S20 다음 요청에 배정 철회 반영"
+        ],
+        [
+          "범위",
+          "가상 콜백·순수 함수. 실제 인증·HTTP·DB·동시성 검증 아님"
+        ]
+      ],
+      "sourceRubric": [
+        [
+          "입력 규칙과 경계를 정확히 분류",
+          4
+        ],
+        [
+          "호출 수·실패 중단을 대조",
+          3
+        ],
+        [
+          "입력 보존·오류 응답을 확인",
+          1
+        ],
+        [
+          "실행 범위를 명시",
+          2
+        ]
+      ],
+      "sourceExecutionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "sourceExecutionStatusUse": "HISTORICAL_AUTHORING_RECORD_NOT_CURRENT_PRODUCT_TEST",
+      "answerRef": "answers.ko.md#ex2",
+      "submissionTemplate": {
+        "columns": [
+          "점검",
+          "해답 예시"
+        ],
+        "rows": [
+          [
+            "입력 거절",
+            ""
+          ],
+          [
+            "인가 실패",
+            ""
+          ],
+          [
+            "본문 실패",
+            ""
+          ],
+          [
+            "연속 호출",
+            ""
+          ],
+          [
+            "범위",
+            ""
+          ]
+        ]
+      },
+      "rubric": {
+        "maxPoints": 10,
+        "criteria": [
+          {
+            "id": "EX2-R1",
+            "points": 4,
+            "text": "입력 규칙과 경계를 정확히 분류"
+          },
+          {
+            "id": "EX2-R2",
+            "points": 3,
+            "text": "호출 수·실패 중단을 대조"
+          },
+          {
+            "id": "EX2-R3",
+            "points": 1,
+            "text": "입력 보존·오류 응답을 확인"
+          },
+          {
+            "id": "EX2-R4",
+            "points": 2,
+            "text": "실행 범위를 명시"
+          }
+        ],
+        "authorship": "EXISTING_EDITORIAL_POINTS_PRESERVED",
+        "equivalentWordingAccepted": true,
+        "partialCreditRule": "근거의 충족 정도를 사람이 검토한다. 자동 판정·합격선 없음."
+      },
+      "currentExecutionRef": "execution.receipt.json",
+      "assetIds": [
+        "EX2",
+        "EX2-EXPLANATION"
+      ]
+    }
+  ],
+  "scoring": {
+    "questionMaxPoints": 20,
+    "exerciseMaxPoints": 18,
+    "totalMaxPoints": 38,
+    "automaticGrading": false,
+    "passThreshold": null,
+    "learnerEvidenceWrites": false,
+    "competenceClaimAllowed": false
+  }
+}

@@ -63,6 +63,15 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 [셸·OSI 묶음의 재사용·검토 기록](SHELL_OSI_AUTHORING_REVIEW.md)
 
+보안 설계·입력 검증 묶음은 설계 근거, 입력 계약, 대상별 인가와 본문 접근의 경계를 구분한다. 같은 문서 읽기 실행은 C15에 한 번 저장하고 C14가 참조한다.
+
+| 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·검토 범위 | 메타데이터·출처 |
+| --- | --- | --- | --- | --- | --- |
+| C14 소프트웨어 보안 설계 | [읽기](drafts/info-process-engineer/c14/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c14/practice.ko.json) | [답안](drafts/info-process-engineer/c14/answers.ko.md) | [공유 예제](drafts/info-process-engineer/c15/secure_read_example.py) · [미수행 범위](drafts/info-process-engineer/c14/verification.scope.json) | [정보](drafts/info-process-engineer/c14/module.json) · [출처](drafts/info-process-engineer/c14/source.snapshot.json) · [검토](drafts/info-process-engineer/c14/AUTHORING_REVIEW.md) |
+| C15 입력값 검증 | [읽기](drafts/info-process-engineer/c15/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c15/practice.ko.json) | [답안](drafts/info-process-engineer/c15/answers.ko.md) | [예약 검증](drafts/info-process-engineer/c15/booking_example.py) · [16사례](drafts/info-process-engineer/c15/booking-cases.json) · [문서 읽기](drafts/info-process-engineer/c15/secure_read_example.py) · [재구성 fixture](drafts/info-process-engineer/c15/flow-scenarios.json) · [실행기](drafts/info-process-engineer/c15/verify_security_examples.py) · [현재 관찰](drafts/info-process-engineer/c15/execution.receipt.json) | [정보](drafts/info-process-engineer/c15/module.json) · [출처](drafts/info-process-engineer/c15/source.snapshot.json) · [검토](drafts/info-process-engineer/c15/AUTHORING_REVIEW.md) |
+
+[보안 설계·입력 검증 묶음의 재사용·검토 기록](SECURITY_DESIGN_VALIDATION_AUTHORING_REVIEW.md)
+
 본문과 문항은 독자 집필한 교육 자료이며, 가상 사례만 SYNTHETIC이다. 공식 문항·기출문제·공식 교재가 아니다. `ORIGINAL_EDITORIAL_DRAFT`는 집필 성격만 표현하며 기존 DTO의 dataset lane이나 승인 enum에 새 값을 추가하지 않는다.
 
 모든 파일은 편집 검토 전용이다. 앱/API/검색/학습 evidence/RDF/운영 DB가 이 디렉터리를 읽도록 연결하지 않았다. `publishable=false`, 권리 UNKNOWN, 전문가·canonical·공식 매핑 승인 및 공개 HOLD를 유지한다. 작성자의 독창성 진술도 재이용 허가 증거를 대신하지 않는다.

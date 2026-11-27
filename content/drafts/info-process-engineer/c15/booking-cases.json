@@ -1,0 +1,241 @@
+{
+  "format": "securitylearning.editorial-booking-cases",
+  "formatRevision": 1,
+  "sourceReference": {
+    "snapshotFile": "source.snapshot.json",
+    "jsonPointer": "/entities/13",
+    "entityId": "editorial:block:4414b151-6218-54ba-934d-275b1ec54899",
+    "entitySha256": "21c837786c944d6b021fb3382931f5b8e3970393bd8635963f3d5267f84dd51f",
+    "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "libraryVersionId": "5",
+    "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+    "capturedLibraryEntityPointer": "/entities/310"
+  },
+  "cases": [
+    {
+      "caseId": "V01",
+      "label": "최소 좌석",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-02",
+        "seats": 1
+      },
+      "expected": {
+        "ok": true,
+        "field": null,
+        "reason": null
+      }
+    },
+    {
+      "caseId": "V02",
+      "label": "최대 좌석",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-02",
+        "seats": 5
+      },
+      "expected": {
+        "ok": true,
+        "field": null,
+        "reason": null
+      }
+    },
+    {
+      "caseId": "V03",
+      "label": "하한 아래",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-02",
+        "seats": 0
+      },
+      "expected": {
+        "ok": false,
+        "field": "seats",
+        "reason": "RANGE"
+      }
+    },
+    {
+      "caseId": "V04",
+      "label": "상한 위",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-02",
+        "seats": 6
+      },
+      "expected": {
+        "ok": false,
+        "field": "seats",
+        "reason": "RANGE"
+      }
+    },
+    {
+      "caseId": "V05",
+      "label": "문자열 숫자",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-02",
+        "seats": "2"
+      },
+      "expected": {
+        "ok": false,
+        "field": "seats",
+        "reason": "TYPE"
+      }
+    },
+    {
+      "caseId": "V06",
+      "label": "불리언",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-02",
+        "seats": true
+      },
+      "expected": {
+        "ok": false,
+        "field": "seats",
+        "reason": "TYPE"
+      }
+    },
+    {
+      "caseId": "V07",
+      "label": "실수 객체",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-02",
+        "seats": 2.5
+      },
+      "expected": {
+        "ok": false,
+        "field": "seats",
+        "reason": "TYPE"
+      }
+    },
+    {
+      "caseId": "V08",
+      "label": "null 좌석",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-02",
+        "seats": null
+      },
+      "expected": {
+        "ok": false,
+        "field": "seats",
+        "reason": "TYPE"
+      }
+    },
+    {
+      "caseId": "V09",
+      "label": "짧은 날짜 표기",
+      "input": {
+        "start_date": "2026-1-01",
+        "end_date": "2026-11-02",
+        "seats": 1
+      },
+      "expected": {
+        "ok": false,
+        "field": "start_date",
+        "reason": "DATE_FORMAT"
+      }
+    },
+    {
+      "caseId": "V10",
+      "label": "없는 날짜",
+      "input": {
+        "start_date": "2026-02-30",
+        "end_date": "2026-11-02",
+        "seats": 1
+      },
+      "expected": {
+        "ok": false,
+        "field": "start_date",
+        "reason": "CALENDAR_DATE"
+      }
+    },
+    {
+      "caseId": "V11",
+      "label": "날짜 역전",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-10-31",
+        "seats": 1
+      },
+      "expected": {
+        "ok": false,
+        "field": "end_date",
+        "reason": "DATE_ORDER"
+      }
+    },
+    {
+      "caseId": "V12",
+      "label": "같은 날짜",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-01",
+        "seats": 1
+      },
+      "expected": {
+        "ok": false,
+        "field": "end_date",
+        "reason": "DATE_ORDER"
+      }
+    },
+    {
+      "caseId": "V13",
+      "label": "알 수 없는 필드",
+      "input": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-02",
+        "seats": 1,
+        "role": "reviewer"
+      },
+      "expected": {
+        "ok": false,
+        "field": "payload",
+        "reason": "FIELDS"
+      }
+    },
+    {
+      "caseId": "V14",
+      "label": "필수 필드 누락",
+      "input": {
+        "start_date": "2026-11-01",
+        "seats": 1
+      },
+      "expected": {
+        "ok": false,
+        "field": "payload",
+        "reason": "FIELDS"
+      }
+    },
+    {
+      "caseId": "V15",
+      "label": "null 날짜",
+      "input": {
+        "start_date": null,
+        "end_date": "2026-11-02",
+        "seats": 1
+      },
+      "expected": {
+        "ok": false,
+        "field": "start_date",
+        "reason": "DATE_FORMAT"
+      }
+    },
+    {
+      "caseId": "V16",
+      "label": "배열 입력",
+      "input": [],
+      "expected": {
+        "ok": false,
+        "field": "payload",
+        "reason": "OBJECT_REQUIRED"
+      }
+    }
+  ],
+  "expectedMeaning": "ORIGINAL_OK_FIELD_REASON_PROJECTION_NOT_FULL_RETURN_DICT",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

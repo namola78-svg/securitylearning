@@ -1,0 +1,721 @@
+{
+  "format": "securitylearning.editorial-reconstructed-flow-scenarios",
+  "formatRevision": 1,
+  "sourceReference": {
+    "snapshotFile": "source.snapshot.json",
+    "jsonPointer": "/entities/20",
+    "entityId": "editorial:block:93cd7e41-d5e0-53de-a199-02ac78d47746",
+    "entitySha256": "d9a2d60fcf1dec2877a4c0f4139e897d841869769563661866f5fe2e94757d3b",
+    "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "libraryVersionId": "5",
+    "libraryModifiedAt": "2026-10-24T13:00:34.670354Z",
+    "capturedLibraryEntityPointer": "/entities/655"
+  },
+  "authorship": "REPOSITORY_HARNESS_RECONSTRUCTION_FROM_EXISTING_CONTRACT_TABLE_AND_RECORD",
+  "sourceHarnessRecovered": false,
+  "sourceCaseHashReproduced": false,
+  "originalHistoricalCaseHash": "b5b3cae99b28643f8bed892832df1e785809fe690ed11b310d705b1fb69fe88f",
+  "sourceExpectedRecords": [
+    {
+      "caseId": "S01",
+      "label": "소유자 정상",
+      "steps": [
+        {
+          "result": {
+            "ok": true,
+            "code": "CONTENT",
+            "content": "SYNTHETIC-DOC-ALPHA"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 1,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S02",
+      "label": "현재 배정 검토자 정상",
+      "steps": [
+        {
+          "result": {
+            "ok": true,
+            "code": "CONTENT",
+            "content": "SYNTHETIC-DOC-ALPHA"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 1,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S03",
+      "label": "미배정자 거절",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "NOT_AVAILABLE"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S04",
+      "label": "미인증 주체",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "NOT_AVAILABLE"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S05",
+      "label": "요청의 role 필드 거절",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S06",
+      "label": "빈 ID",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S07",
+      "label": "길이 초과 ID",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S08",
+      "label": "전각 숫자 ID",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S09",
+      "label": "정수 ID",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S10",
+      "label": "필수 필드 누락",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S11",
+      "label": "배열 입력",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S12",
+      "label": "권한 조회 예외",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "SERVICE_ERROR"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S13",
+      "label": "문자열 허용 응답 거절",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "NOT_AVAILABLE"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S14",
+      "label": "정수 허용 응답 거절",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "NOT_AVAILABLE"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S15",
+      "label": "본문 조회 예외",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "SERVICE_ERROR"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 1,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S16",
+      "label": "null ID",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S17",
+      "label": "소문자 접두어",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S18",
+      "label": "뒤 공백 거절",
+      "steps": [
+        {
+          "result": {
+            "ok": false,
+            "code": "INVALID_INPUT"
+          },
+          "permissionCalls": 0,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S19",
+      "label": "문서 ID 변경은 별도 인가",
+      "steps": [
+        {
+          "result": {
+            "ok": true,
+            "code": "CONTENT",
+            "content": "SYNTHETIC-DOC-ALPHA"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 1,
+          "inputUnchanged": true,
+          "passed": true
+        },
+        {
+          "result": {
+            "ok": false,
+            "code": "NOT_AVAILABLE"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "caseId": "S20",
+      "label": "요청 사이 검토자 배정 철회",
+      "steps": [
+        {
+          "result": {
+            "ok": true,
+            "code": "CONTENT",
+            "content": "SYNTHETIC-DOC-ALPHA"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 1,
+          "inputUnchanged": true,
+          "passed": true
+        },
+        {
+          "result": {
+            "ok": false,
+            "code": "NOT_AVAILABLE"
+          },
+          "permissionCalls": 1,
+          "contentCalls": 0,
+          "inputUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "scenarios": [
+    {
+      "caseId": "S01",
+      "label": "소유자 정상",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S02",
+      "label": "현재 배정 검토자 정상",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "reviewer-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S03",
+      "label": "미배정자 거절",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "outsider-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S04",
+      "label": "미인증 주체",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": null,
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S05",
+      "label": "요청의 role 필드 거절",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001",
+            "role": "owner"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S06",
+      "label": "빈 ID",
+      "steps": [
+        {
+          "payload": {
+            "document_id": ""
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S07",
+      "label": "길이 초과 ID",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-00001"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S08",
+      "label": "전각 숫자 ID",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-０００１"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S09",
+      "label": "정수 ID",
+      "steps": [
+        {
+          "payload": {
+            "document_id": 1
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S10",
+      "label": "필수 필드 누락",
+      "steps": [
+        {
+          "payload": {},
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S11",
+      "label": "배열 입력",
+      "steps": [
+        {
+          "payload": [],
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S12",
+      "label": "권한 조회 예외",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "raise",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S13",
+      "label": "문자열 허용 응답 거절",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "allow_string",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S14",
+      "label": "정수 허용 응답 거절",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "allow_integer",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S15",
+      "label": "본문 조회 예외",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "raise"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S16",
+      "label": "null ID",
+      "steps": [
+        {
+          "payload": {
+            "document_id": null
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S17",
+      "label": "소문자 접두어",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "doc-0001"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S18",
+      "label": "뒤 공백 거절",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001 "
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S19",
+      "label": "문서 ID 변경은 별도 인가",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        },
+        {
+          "payload": {
+            "document_id": "DOC-0002"
+          },
+          "trustedSubject": "owner-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": null
+    },
+    {
+      "caseId": "S20",
+      "label": "요청 사이 검토자 배정 철회",
+      "steps": [
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "reviewer-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        },
+        {
+          "payload": {
+            "document_id": "DOC-0001"
+          },
+          "trustedSubject": "reviewer-a",
+          "permissionBehavior": "lookup",
+          "contentBehavior": "lookup"
+        }
+      ],
+      "afterFirstStepAction": "REVOKE_REVIEWER_DOC_0001"
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "fixtureAssumptions": {
+    "owners": {
+      "DOC-0001": "owner-a",
+      "DOC-0002": "owner-b"
+    },
+    "reviewers": {
+      "DOC-0001": [
+        "reviewer-a"
+      ],
+      "DOC-0002": []
+    },
+    "contents": {
+      "DOC-0001": "SYNTHETIC-DOC-ALPHA",
+      "DOC-0002": "SYNTHETIC-DOC-BETA"
+    },
+    "authentication": "ASSUMED_NOT_IMPLEMENTED",
+    "permissionSourceCorrectness": "ASSUMED_NOT_TESTED"
+  }
+}
