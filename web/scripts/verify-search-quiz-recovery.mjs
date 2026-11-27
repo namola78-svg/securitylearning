@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { collectBodyLifecycleSource } from './body-lifecycle-source.mjs';
 import { developmentCliEnvironment, observeNextCliReadiness } from './next-cli-readiness.mjs';
 import { createRouteFailureGuard } from './search-recovery-route-guard.mjs';
+import { withRequestScenario } from '../../diagnostics/http-transport.mjs';
 const web = process.env.WEB_DIR ?? fileURLToPath(new URL('../', import.meta.url));
 if (process.env.CI) assert.equal(process.env.WEB_DIR, undefined, 'CI checks its own checkout');
 const require = createRequire(`${web}/package.json`);
@@ -47,8 +48,9 @@ async function gotoQuiz(page) {
   await page.getByRole('link',{name:'합성 퀴즈 풀기',exact:true}).click();
   await expect(page.locator('.quiz-panel')).toHaveAttribute('data-canonical-question','question:demo.q-2');
 }
-async function post(context,path,body) {
-  return context.request.post(base+root+path,{data:body,headers:{origin:base}});
+async function post(context,path,body,scenario=null) {
+  const send=()=>context.request.post(base+root+path,{data:body,headers:{origin:base}});
+  return scenario ? withRequestScenario(scenario,send) : send();
 }
 try {
   Object.assign(report, await collectBodyLifecycleSource(web));
@@ -82,14 +84,14 @@ try {
     page.on('pageerror', e=>errors.push(e.message)); let creates=0,submits=0;
     page.on('request',r=>{ if(r.method()==='POST'&&r.url()===base+root) creates++; if(r.method()==='POST'&&r.url().endsWith('/submit')) submits++; });
     let first;
-    for(let i=0;i<16;i++){const r=await post(context,'',{assessmentId:'quiz-q-2'});assert.equal(r.status(),201); const a=await r.json();if(!first)first=a;}
+    for(let i=0;i<16;i++){const r=await post(context,'',{assessmentId:'quiz-q-2'},'capacity-fill');assert.equal(r.status(),201); const a=await r.json();if(!first)first=a;}
     await gotoQuiz(page);assert.equal(creates,0);assert.equal(submits,0);
     const radio=page.getByRole('radio',{name:/식별/});await radio.check();
     const response=page.waitForResponse(r=>r.url()===base+root&&r.request().method()==='POST');
     await page.getByRole('button',{name:'답안 제출',exact:true}).click();const rejected=await response;
     assert.equal(rejected.status(),503);
     // The client deliberately aborts unread error bodies; inspect an independent API response instead.
-    const overflow=await post(context,'',{assessmentId:'quiz-q-2'});assert.equal(overflow.status(),503);assert.equal((await overflow.json()).error,'DEMO_CAPACITY_REACHED');
+    const overflow=await post(context,'',{assessmentId:'quiz-q-2'},'capacity-overflow');assert.equal(overflow.status(),503);assert.equal((await overflow.json()).error,'DEMO_CAPACITY_REACHED');
     await expect(page.locator('p[role="alert"]')).toBeVisible();await expect(radio).toBeChecked();await returnLink(page);
     assert.equal(creates,1);assert.equal(submits,0);assert.equal(await page.evaluate(()=>localStorage.getItem('security-learning-state')),null);
     const unchanged=await context.request.get(`${base}${root}/${first.attemptId}`);assert.equal(unchanged.status(),200);assert.deepEqual(await unchanged.json(),first);
@@ -142,7 +144,7 @@ try {
     const resultLink=new URL(await page.getByRole('link',{name:'제출 결과 보기'}).getAttribute('href'),base);
     const attemptId=resultLink.pathname.split('/').at(-1);
     const beforeResponse=await context.request.get(`${base}${root}/${attemptId}`);assert.equal(beforeResponse.status(),200);const before=await beforeResponse.json();
-    for(let i=0;i<15;i++){const r=await post(context,'',{assessmentId:'quiz-q-2'});assert.equal(r.status(),201);}
+    for(let i=0;i<15;i++){const r=await post(context,'',{assessmentId:'quiz-q-2'},'capacity-fill');assert.equal(r.status(),201);}
     await gotoQuiz(page);await page.getByRole('radio',{name:/식별/}).check();await page.getByRole('button',{name:'답안 제출',exact:true}).click();
     await expect(page.locator('p[role="alert"]')).toContainText('한도에 도달');
     const recent=page.getByRole('link',{name:'최근 제출 기록 보기',exact:true});

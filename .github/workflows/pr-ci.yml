@@ -32,11 +32,14 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
+      - name: SEC-11 request cancellation regression
+        run: node --test ../diagnostics/sec11-p5/fail-closed-cancellation.test.mjs
+
       - name: Install locked dependencies
         run: npm ci
 
       - name: Transport observer calibration and failure preservation
-        run: node --test ../diagnostics/transport.test.mjs
+        run: node --test ../diagnostics/transport.test.mjs ../diagnostics/server-lifecycle.test.mjs
 
       - name: ESLint
         run: npm run lint
