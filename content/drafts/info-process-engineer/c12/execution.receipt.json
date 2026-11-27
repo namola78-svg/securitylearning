@@ -1,0 +1,218 @@
+{
+  "format": "securitylearning.editorial-example-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASSED",
+  "executedAt": "2026-10-24T13:02:29.086128+00:00",
+  "pythonVersion": "3.12.14",
+  "hostSystem": "Linux",
+  "scope": "C12_LOCAL_SHELL_EXERCISE_ONLY",
+  "childEnvironment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8"
+  },
+  "environmentPolicy": "EXPLICIT_MINIMAL_NO_INHERITED_STARTUP_VARIABLES",
+  "bashVersion": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+  "dashPackageVersion": "0.5.12-6ubuntu5",
+  "inputFilesSha256": {
+    "lesson.sh": "70a78f63a242140c61764760910421e315116ae89674fa06ae1cdf08fcf14257",
+    "shell-cases.json": "a2a4f3bdc0d9b027b92d864fa76a3505d9148fb84a4c8580c8d873d935cb7e9b",
+    "verify_shell_example.py": "4669548ef7420bac192a8577902d72759efbc221458cc4cf2363cd965a77dbfd"
+  },
+  "syntaxChecks": [
+    {
+      "invoked": "/bin/sh",
+      "resolved": "/usr/bin/dash",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "invoked": "/bin/bash",
+      "resolved": "/usr/bin/bash",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "cases": [
+    {
+      "invoked": "/bin/sh",
+      "resolved": "/usr/bin/dash",
+      "caseId": "S01",
+      "fileMode": "0600",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "사용법: sh lesson.sh NAME\n",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/sh",
+      "resolved": "/usr/bin/dash",
+      "caseId": "S02",
+      "fileMode": "0600",
+      "exit": 0,
+      "stdout": "안녕하세요, 온톨로지\n",
+      "stderr": "",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/sh",
+      "resolved": "/usr/bin/dash",
+      "caseId": "S03",
+      "fileMode": "0600",
+      "exit": 0,
+      "stdout": "안녕하세요, A B\n",
+      "stderr": "",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/sh",
+      "resolved": "/usr/bin/dash",
+      "caseId": "S04",
+      "fileMode": "0600",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "사용법: sh lesson.sh NAME\n",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/sh",
+      "resolved": "/usr/bin/dash",
+      "caseId": "S05",
+      "fileMode": "0600",
+      "exit": 0,
+      "stdout": "안녕하세요, -n\n",
+      "stderr": "",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/sh",
+      "resolved": "/usr/bin/dash",
+      "caseId": "S06",
+      "fileMode": "0600",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "사용법: sh lesson.sh NAME\n",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/sh",
+      "resolved": "/usr/bin/dash",
+      "caseId": "S07",
+      "fileMode": "0600",
+      "exit": 0,
+      "stdout": "안녕하세요, *\n",
+      "stderr": "",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/bash",
+      "resolved": "/usr/bin/bash",
+      "caseId": "S01",
+      "fileMode": "0600",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "사용법: sh lesson.sh NAME\n",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/bash",
+      "resolved": "/usr/bin/bash",
+      "caseId": "S02",
+      "fileMode": "0600",
+      "exit": 0,
+      "stdout": "안녕하세요, 온톨로지\n",
+      "stderr": "",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/bash",
+      "resolved": "/usr/bin/bash",
+      "caseId": "S03",
+      "fileMode": "0600",
+      "exit": 0,
+      "stdout": "안녕하세요, A B\n",
+      "stderr": "",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/bash",
+      "resolved": "/usr/bin/bash",
+      "caseId": "S04",
+      "fileMode": "0600",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "사용법: sh lesson.sh NAME\n",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/bash",
+      "resolved": "/usr/bin/bash",
+      "caseId": "S05",
+      "fileMode": "0600",
+      "exit": 0,
+      "stdout": "안녕하세요, -n\n",
+      "stderr": "",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/bash",
+      "resolved": "/usr/bin/bash",
+      "caseId": "S06",
+      "fileMode": "0600",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "사용법: sh lesson.sh NAME\n",
+      "expectedMatched": true
+    },
+    {
+      "invoked": "/bin/bash",
+      "resolved": "/usr/bin/bash",
+      "caseId": "S07",
+      "fileMode": "0600",
+      "exit": 0,
+      "stdout": "안녕하세요, *\n",
+      "stderr": "",
+      "expectedMatched": true
+    }
+  ],
+  "directInvocationChecks": [
+    {
+      "fileMode": "0600",
+      "invocation": "DIRECT",
+      "observed": "PermissionError",
+      "errno": 13,
+      "expectedMatched": true
+    },
+    {
+      "fileMode": "0700",
+      "invocation": "DIRECT_VIA_SHEBANG",
+      "shebang": "#!/bin/sh",
+      "resolvedInterpreter": "/usr/bin/dash",
+      "exit": 0,
+      "stdout": "안녕하세요, 온톨로지\n",
+      "stderr": "",
+      "expectedMatched": true
+    }
+  ],
+  "caseRunCount": 14,
+  "syntaxCheckCount": 2,
+  "directInvocationCheckCount": 2,
+  "checkCount": 18,
+  "temporaryCopyRemoved": true,
+  "repositoryScriptModeChanged": false,
+  "currentExecutionDistinctFromInheritedRecord": true,
+  "posixCertification": false,
+  "networkExecution": "NOT_RUN",
+  "productTests": "NOT_RUN",
+  "limits": [
+    "Only these two local interpreters, seven original argument cases and two invocation modes",
+    "Not all POSIX, Bash extensions, operating systems or exam scope",
+    "No ontology, mapping, expert, rights or publication approval"
+  ],
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

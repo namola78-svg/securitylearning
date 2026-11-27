@@ -1,0 +1,90 @@
+{
+  "format": "securitylearning.editorial-shell-cases",
+  "formatRevision": 1,
+  "sourceReference": {
+    "snapshotFile": "source.snapshot.json",
+    "jsonPointer": "/entities/12",
+    "entityId": "editorial:block:a3f3e41e-bd4c-5248-b313-20584f130a08",
+    "entitySha256": "369eba851bfeb5fd866e0ee6e60ce74fc2b75c0f06cfdf911da3a3540301369b",
+    "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "libraryVersionId": "4",
+    "libraryModifiedAt": "2026-10-24T12:52:10.947496Z",
+    "capturedLibraryEntityPointer": "/entities/243"
+  },
+  "cases": [
+    {
+      "caseId": "S01",
+      "label": "인자 없음",
+      "args": [],
+      "expectedExit": 2,
+      "expectedStdout": "",
+      "expectedStderr": "사용법: sh lesson.sh NAME\n"
+    },
+    {
+      "caseId": "S02",
+      "label": "한글 인자",
+      "args": [
+        "온톨로지"
+      ],
+      "expectedExit": 0,
+      "expectedStdout": "안녕하세요, 온톨로지\n",
+      "expectedStderr": ""
+    },
+    {
+      "caseId": "S03",
+      "label": "공백을 가진 인자 하나",
+      "args": [
+        "A B"
+      ],
+      "expectedExit": 0,
+      "expectedStdout": "안녕하세요, A B\n",
+      "expectedStderr": ""
+    },
+    {
+      "caseId": "S04",
+      "label": "빈 인자",
+      "args": [
+        ""
+      ],
+      "expectedExit": 2,
+      "expectedStdout": "",
+      "expectedStderr": "사용법: sh lesson.sh NAME\n"
+    },
+    {
+      "caseId": "S05",
+      "label": "대시로 시작한 인자",
+      "args": [
+        "-n"
+      ],
+      "expectedExit": 0,
+      "expectedStdout": "안녕하세요, -n\n",
+      "expectedStderr": ""
+    },
+    {
+      "caseId": "S06",
+      "label": "두 인자",
+      "args": [
+        "A",
+        "B"
+      ],
+      "expectedExit": 2,
+      "expectedStdout": "",
+      "expectedStderr": "사용법: sh lesson.sh NAME\n"
+    },
+    {
+      "caseId": "S07",
+      "label": "별표 문자열 인자",
+      "args": [
+        "*"
+      ],
+      "expectedExit": 0,
+      "expectedStdout": "안녕하세요, *\n",
+      "expectedStderr": ""
+    }
+  ],
+  "scenarioDataKind": "SYNTHETIC",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
