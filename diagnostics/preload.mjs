@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { installTransportProbe } from './http-transport.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -29,12 +30,17 @@ if (requestedHead !== checkedOutCommit && !checkedOutParents.includes(requestedH
   git('merge-base', '--is-ancestor', requestedHead, checkedOutCommit);
 }
 if (process.env.CI) assert.equal(process.env.GITHUB_SHA, checkedOutCommit);
+const web = join(root, 'web');
+// The fallback keeps source-identity-only calibration independent of installed Next.
+// A real runner still needs Next; the wrapper rejects a missing lifecycle trace.
+let nextCli = join(web, 'node_modules/next/dist/bin/next');
+try { nextCli = createRequire(join(web, 'package.json')).resolve('next/dist/bin/next'); } catch {}
 installTransportProbe(directory, {
   schema: 1, mode, requestedHead, checkedOutCommit, checkedOutTree,
   checkedOutParents,
   runId: process.env.GITHUB_RUN_ID ?? null, runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null,
   nodeVersion: process.version, sourceSha256,
   command: 'node --import diagnostics/preload.mjs web/scripts/verify-search-quiz-recovery.mjs',
-  scope: 'runner Node http.request loopback demo assessment API only; browser transport is not observed',
-  limitations: 'Synchronous observation may affect timing. Abrupt process/runner termination may leave a partial trace. No historical cause is established.'
-});
+  scope: 'runner Node http.request loopback demo assessment API and its matched owned Next CLI lifecycle; browser transport and Next descendants are not observed',
+  limitations: 'Shared monotonic time establishes event order, not causality or listener readiness. Synchronous observation may affect timing. Abrupt process/runner termination may leave a partial trace. No historical cause is established.'
+}, 5000, { cwd: web, nextCli });
