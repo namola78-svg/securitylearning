@@ -2,7 +2,7 @@
   "format": "securitylearning.editorial-practice",
   "formatRevision": 1,
   "moduleId": "editorial:20261024:list:1",
-  "moduleRevision": "draft-2",
+  "moduleRevision": "draft-3",
   "locale": "ko-KR",
   "editorialOnly": true,
   "publishable": false,
@@ -64,7 +64,21 @@
       "assetIds": [
         "Q1",
         "Q1-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/114",
+        "entityId": "editorial:question:86c92993-76f3-58a0-b791-2a0b0b487754",
+        "entitySha256": "a09d1852d987856cfb290e504efbbcaf88d36f66743ce10c5a56f57514eb5ede",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
     },
     {
       "id": "Q2",
@@ -121,7 +135,21 @@
       "assetIds": [
         "Q2",
         "Q2-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/115",
+        "entityId": "editorial:question:9d8552c9-3fe4-5ded-9249-e6cdb0b863d4",
+        "entitySha256": "4ac68c220ff77be68a5633a9002bc6ba09397cb93585bf1d5a69041b7ae19e45",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
     },
     {
       "id": "Q3",
@@ -178,7 +206,241 @@
       "assetIds": [
         "Q3",
         "Q3-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/116",
+        "entityId": "editorial:question:d4a8c9a0-b549-5165-bfa0-96331fabe75e",
+        "entitySha256": "5d1bf9ba917b7aef97588683671b61dc7c7304fc7a007239b1cf29d66358d353",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
+    },
+    {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:66420be0-bd7d-5689-8bb5-9cb6b8e9139d",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/592",
+        "entityId": "editorial:question:66420be0-bd7d-5689-8bb5-9cb6b8e9139d",
+        "entitySha256": "5ce2b46cc7d160332cde282a0a6a4ccaee2d23cd54e95621dff9e029690da536",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:01e41faa-e882-5f19-8273-26064ef4679b"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C07",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "시작 [A, B, A]에서 TeachingList.removeAt(2)와 Python list.remove(A)의 결과를 각각 적어라.",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q4",
+      "modelAnswer": "removeAt(2)는 A를 반환하고 [A, B]를 남긴다. Python remove(A)는 첫 A를 제거해 [B, A]를 남기고 None을 반환한다.",
+      "rationale": "같은 값이 두 개면 위치 기반 삭제와 값 기반 삭제가 다른 항목을 선택할 수 있다.",
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "위치 2 삭제의 반환 A와 [A, B]"
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "값 삭제의 None 반환과 [B, A]를 대조"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    },
+    {
+      "id": "Q5",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:23f643fd-b04c-5eb7-b000-6afbc75e2c18",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/593",
+        "entityId": "editorial:question:23f643fd-b04c-5eb7-b000-6afbc75e2c18",
+        "entitySha256": "85d8e587433f814f3a257dfd512f63322401f55b4d87c49f5ae7274ab39d0924",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:01e41faa-e882-5f19-8273-26064ef4679b"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C07",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "길이 3인 TeachingList에서 get(3)과 insert(3, None)이 서로 다른 성공 여부를 갖는 이유는?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q5",
+      "modelAnswer": "get은 존재하는 0·1·2 위치만 읽으므로 실패한다. insert는 0부터 길이까지 허용하므로 위치 3에 끝 삽입한다.",
+      "rationale": "읽을 항목 위치와 새 항목을 넣을 경계를 구분한다.",
+      "assetIds": [
+        "Q5",
+        "Q5-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q5-R1",
+            "points": 1,
+            "text": "get(3) 실패와 insert(3, None) 성공"
+          },
+          {
+            "id": "Q5-R2",
+            "points": 1,
+            "text": "읽기 0≤i<n과 삽입 0≤i≤n을 구분"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    },
+    {
+      "id": "Q6",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:03441ee7-f16d-59c9-af88-e669f4253d1d",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/594",
+        "entityId": "editorial:question:03441ee7-f16d-59c9-af88-e669f4253d1d",
+        "entitySha256": "75a5cdaa040f8c84f723ab06715e60fe89e27922309989fc3a5d2786932d982c",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:01e41faa-e882-5f19-8273-26064ef4679b",
+        "editorial:objective:2873b465-abf6-5ff7-b1e6-9e6fb6e9b0d3"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C07",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "[A, B]의 B를 위치 1로 기억한 뒤 insert(1, X)를 실행했다. 이후 get(1)과 B의 새 위치는?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q6",
+      "modelAnswer": "get(1)은 X이고, B의 새 위치는 2다.",
+      "rationale": "삽입·삭제로 논리적 위치가 달라질 수 있다.",
+      "assetIds": [
+        "Q6",
+        "Q6-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q6-R1",
+            "points": 1,
+            "text": "get(1)=X와 B의 새 위치 2"
+          },
+          {
+            "id": "Q6-R2",
+            "points": 1,
+            "text": "삽입으로 논리적 위치가 변함을 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    },
+    {
+      "id": "Q7",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:e87484e4-7ce1-5c67-b759-8d69ad9c5eab",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/595",
+        "entityId": "editorial:question:e87484e4-7ce1-5c67-b759-8d69ad9c5eab",
+        "entitySha256": "a46a7870742321ff7361ae64665a5db8d004459ec7e1f6023a8f6cabb97d5aca",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:01e41faa-e882-5f19-8273-26064ef4679b",
+        "editorial:objective:3cc1be5f-f8f3-5af1-9c36-737a0a602a50"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C07",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "TeachingList의 removeAt(-1) 실패를 Python list도 음수 인덱스를 금지한다는 근거로 삼아도 되는가?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q7",
+      "modelAnswer": "안 된다. TeachingList는 자체 범위 검사로 거절한다. Python list의 음수 인덱스는 뒤에서 센다.",
+      "rationale": "개념의 연산 계약, 교육용 래퍼, 언어 기본 API의 규칙을 분리한다.",
+      "assetIds": [
+        "Q7",
+        "Q7-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q7-R1",
+            "points": 1,
+            "text": "TeachingList와 Python 기본 규칙을 구분"
+          },
+          {
+            "id": "Q7-R2",
+            "points": 1,
+            "text": "자체 거절과 기본 음수 인덱스의 차이"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
     }
   ],
   "exercises": [
@@ -324,13 +586,242 @@
       "assetIds": [
         "EX1",
         "EX1-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/119",
+        "entityId": "editorial:practice:82bd0cd5-1d4e-59c9-bd2d-009d8bcb29d8",
+        "entitySha256": "f1e28a0e5046eebc971b43491437db2d865e2157d61e80b17c9dd17d0f466ebc",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
+    },
+    {
+      "id": "EX2",
+      "kind": "ORIGINAL_CODE_TRACE_EXERCISE",
+      "sourceEntityId": "editorial:practice:6f97c178-6e5b-5e92-a0a0-9dd424318a34",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/598",
+        "entityId": "editorial:practice:6f97c178-6e5b-5e92-a0a0-9dd424318a34",
+        "entitySha256": "3eff07f515acaa9f37da14be047e91dce61d1aa7a03a7cfb83c2223eb8264f8e",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO1",
+        "LO2",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:01e41faa-e882-5f19-8273-26064ef4679b",
+        "editorial:objective:a3b4e54b-2f4e-5e5a-a094-c846bc3e4d89",
+        "editorial:objective:2873b465-abf6-5ff7-b1e6-9e6fb6e9b0d3",
+        "editorial:objective:3cc1be5f-f8f3-5af1-9c36-737a0a602a50"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C07",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "title": "중복값과 위치 경계의 변경 추적",
+      "prompt": "[A, B, A]에서 시작해 보강 표 12행을 손으로 작성한다. 같은 값이라도 어느 위치를 선택했는지 설명한다.",
+      "tasks": [
+        "각 행의 반환과 남은 목록을 작성한다.",
+        "첫 A를 값으로 지운 별도 결과와 위치 2 삭제 결과를 비교한다.",
+        "음수·큰 위치·길이 경계·True 인덱스의 허용 여부를 적는다.",
+        "Python 기본 동작과 TeachingList의 검사 정책을 대조한다."
+      ],
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "초기 삭제",
+          "위치 2의 A 제거 → [A, B]"
+        ],
+        [
+          "B 이동",
+          "X를 위치 1에 넣으면 B는 위치 2"
+        ],
+        [
+          "잘못된 위치",
+          "-1, 99, True는 INDEX_ERROR, 상태 유지"
+        ],
+        [
+          "길이 경계",
+          "길이 3일 때 get(3) 실패, insert(3, None) 성공"
+        ],
+        [
+          "끝 상태",
+          "12번째 removeAt(0) 뒤 [X, B]"
+        ]
+      ],
+      "sourceExecutionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "executionStatus": "PASS_SCOPED_NEW_TRACE_ONLY",
+      "executionReceipt": "../c04/execution.receipt.json",
+      "runtimeExecutedInThisTask": true,
+      "executionScope": "Only corresponding new source trace; learner performance and prior EX1 not executed",
+      "submissionTemplate": {
+        "columns": [
+          "연산",
+          "예상 반환",
+          "예상 상태",
+          "관찰 반환",
+          "관찰 상태",
+          "차이·근거"
+        ],
+        "rows": [
+          [
+            "get(1)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "removeAt(2)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "insert(1, 'X')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "get(2)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "removeAt(-1)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "insert(99, 'Z')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "get(3)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "insert(3, None)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "get(3)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "removeAt(3)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "insert(True, 'Z')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "removeAt(0)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answerRef": "answers.ko.md#ex2",
+      "assetIds": [
+        "EX2",
+        "EX2-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 10,
+        "authorship": "SOURCE_EDITORIAL_RUBRIC_REUSED",
+        "criteria": [
+          {
+            "id": "EX2-R1",
+            "text": "위치·중복값 삭제를 추적",
+            "points": 4
+          },
+          {
+            "id": "EX2-R2",
+            "text": "정상·실패 경계를 구분",
+            "points": 3
+          },
+          {
+            "id": "EX2-R3",
+            "text": "실패 뒤 상태 보존을 확인",
+            "points": 2
+          },
+          {
+            "id": "EX2-R4",
+            "text": "파이썬 기본 동작과 구분",
+            "points": 1
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "observedTraceSteps": 12,
+      "receiptCaseId": "list"
     }
   ],
   "scoring": {
-    "questionMaxPoints": 6,
-    "exerciseMaxPoints": 6,
-    "totalMaxPoints": 12,
+    "questionMaxPoints": 14,
+    "exerciseMaxPoints": 16,
+    "totalMaxPoints": 30,
     "automaticGrading": false,
     "passThreshold": null,
     "learnerEvidenceWrites": false,

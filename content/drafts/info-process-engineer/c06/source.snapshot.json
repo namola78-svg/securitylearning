@@ -1,0 +1,1188 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-25",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "9",
+    "modifiedAt": "2026-10-24T21:36:00.294585Z",
+    "contentRevision": "1.9-cross-unit-case-draft",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "counts": {
+      "ContentBlock": 264,
+      "Flashcard": 128,
+      "LearningObjective": 92,
+      "Lesson": 24,
+      "PracticalExercise": 42,
+      "Question": 208,
+      "TechnicalReference": 71
+    },
+    "entityPointers": {
+      "editorial:lesson:acdd1701-bbc7-546c-88ac-b6c2d7fa606a": "/entities/106",
+      "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb": "/entities/93",
+      "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3": "/entities/94",
+      "editorial:objective:a572d683-983c-5cd6-ab3c-cbc8af9a44a7": "/entities/95",
+      "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f": "/entities/575",
+      "editorial:block:fe5238cc-8738-5e9b-a3e7-babfb4522c0f": "/entities/96",
+      "editorial:block:442ccb5f-e28f-5569-86ed-be6370810714": "/entities/97",
+      "editorial:block:50c9c7e5-12bf-554b-b1c4-3fdf9aa50e93": "/entities/98",
+      "editorial:block:287ceeee-8eec-5f0f-97c0-3c410482c04c": "/entities/99",
+      "editorial:block:53e5971c-8231-57fe-b7be-18078b5029b5": "/entities/576",
+      "editorial:block:c4249ba4-dc28-59dd-a545-7eb262bf1538": "/entities/577",
+      "editorial:block:f3ed840e-ee18-5681-a8ef-992db9a98399": "/entities/578",
+      "editorial:block:f7a043ad-f677-5e44-a896-151c35f375a3": "/entities/579",
+      "editorial:question:e470b4fb-4540-59e1-9cd3-db0cf8a91dd1": "/entities/100",
+      "editorial:question:98f3f693-0625-5d06-902b-9e2c8b7c4633": "/entities/101",
+      "editorial:question:b3bfe92e-54b9-5169-b82c-7dc426b7440e": "/entities/102",
+      "editorial:question:fa7debc2-1239-50e1-9037-683c115be8cd": "/entities/580",
+      "editorial:question:dfdce24e-1b22-5f90-b7f4-b9b1c7ef66c3": "/entities/581",
+      "editorial:question:10f51237-8edb-58b4-96e0-fe80f8aaa5a7": "/entities/582",
+      "editorial:question:4ca3d8eb-dc96-53f9-b600-6ab04d3d99b3": "/entities/583",
+      "editorial:flashcard:10fa3482-31b7-5060-a284-986336031c6b": "/entities/103",
+      "editorial:flashcard:2e6b065d-1562-578c-86a6-ac043abbf402": "/entities/104",
+      "editorial:flashcard:16a23c0f-fb5d-59b3-b76e-98813efa7f28": "/entities/584",
+      "editorial:flashcard:bc1b73ae-e2d3-5425-aff4-2cf47a04a977": "/entities/585",
+      "editorial:practice:809c9d7f-47d5-5cf4-9d48-4c037bd517a9": "/entities/105",
+      "editorial:practice:348cd51c-a3bd-52b6-9e22-2652a2e23d48": "/entities/586",
+      "editorial:reference:fd19bb7f-ab32-5f47-aa47-1cf08b39af50": "/entities/490",
+      "editorial:reference:336fa3f1-3d1b-576b-94bd-48f134e40fb5": "/entities/559"
+    }
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_COMPLETE_LIBRARY_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "8d1dab1f39a2725863edfe483b3b6361d932b6235501625e93381a152d3d9d0e",
+  "entities": [
+    {
+      "id": "editorial:lesson:acdd1701-bbc7-546c-88ac-b6c2d7fa606a",
+      "kind": "Lesson",
+      "order": 6,
+      "title": "큐: 먼저 넣은 값부터 꺼내기",
+      "sourceTitle": "큐: 먼저 넣은 값부터 꺼내기",
+      "subtitle": "",
+      "sourceLessonId": "editorial:20261024:queue:1",
+      "candidateTarget": {
+        "candidateId": "C06",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2",
+        "sourceAssetId": "editorial:20261024:queue:1",
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "objectiveIds": [
+        "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb",
+        "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3",
+        "editorial:objective:a572d683-983c-5cd6-ab3c-cbc8af9a44a7",
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f"
+      ],
+      "contentBlockIds": [
+        "editorial:block:fe5238cc-8738-5e9b-a3e7-babfb4522c0f",
+        "editorial:block:442ccb5f-e28f-5569-86ed-be6370810714",
+        "editorial:block:50c9c7e5-12bf-554b-b1c4-3fdf9aa50e93",
+        "editorial:block:287ceeee-8eec-5f0f-97c0-3c410482c04c",
+        "editorial:block:53e5971c-8231-57fe-b7be-18078b5029b5",
+        "editorial:block:c4249ba4-dc28-59dd-a545-7eb262bf1538",
+        "editorial:block:f3ed840e-ee18-5681-a8ef-992db9a98399",
+        "editorial:block:f7a043ad-f677-5e44-a896-151c35f375a3"
+      ],
+      "questionIds": [
+        "editorial:question:e470b4fb-4540-59e1-9cd3-db0cf8a91dd1",
+        "editorial:question:98f3f693-0625-5d06-902b-9e2c8b7c4633",
+        "editorial:question:b3bfe92e-54b9-5169-b82c-7dc426b7440e",
+        "editorial:question:fa7debc2-1239-50e1-9037-683c115be8cd",
+        "editorial:question:dfdce24e-1b22-5f90-b7f4-b9b1c7ef66c3",
+        "editorial:question:10f51237-8edb-58b4-96e0-fe80f8aaa5a7",
+        "editorial:question:4ca3d8eb-dc96-53f9-b600-6ab04d3d99b3"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:10fa3482-31b7-5060-a284-986336031c6b",
+        "editorial:flashcard:2e6b065d-1562-578c-86a6-ac043abbf402",
+        "editorial:flashcard:16a23c0f-fb5d-59b3-b76e-98813efa7f28",
+        "editorial:flashcard:bc1b73ae-e2d3-5425-aff4-2cf47a04a977"
+      ],
+      "practiceIds": [
+        "editorial:practice:809c9d7f-47d5-5cf4-9d48-4c037bd517a9",
+        "editorial:practice:348cd51c-a3bd-52b6-9e22-2652a2e23d48"
+      ],
+      "referenceIds": [
+        "editorial:reference:fd19bb7f-ab32-5f47-aa47-1cf08b39af50",
+        "editorial:reference:336fa3f1-3d1b-576b-94bd-48f134e40fb5"
+      ],
+      "misconceptions": [
+        "최근에 넣은 항목을 먼저 꺼내는 구조라는 오해.",
+        "큐를 쓰면 업무의 모든 우선순위 요구가 자동으로 해결된다는 오해.",
+        "FIFO만으로 분산 시스템의 전달 보장이 결정된다는 오해."
+      ],
+      "scopeLimit": "용량 2에서 새 항목을 거절하는 FIFO 사례와 deque 구현 차이를 추가했다. 덱 전체·우선순위 큐·원형 버퍼·동시성·분산 전달 보장은 별도 범위다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_CANONICAL_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "AI_ASSISTED_ORIGINAL_EDUCATIONAL_DRAFT",
+        "lessonId": "editorial:20261024:queue:1",
+        "candidateId": "C06",
+        "title": "큐: 먼저 넣은 값부터 꺼내기",
+        "sourceRefs": [
+          "T-NIST-3"
+        ],
+        "objectives": [
+          "FIFO를 설명한다.",
+          "enqueue·dequeue·front의 결과를 추적한다.",
+          "일반 큐와 다른 처리 규칙을 구분한다."
+        ],
+        "sections": [
+          {
+            "heading": "추가는 뒤, 제거는 앞",
+            "text": "큐에서는 먼저 들어온 항목이 먼저 제거된다. 이를 FIFO라고 한다. 이 단원의 enqueue는 뒤에 항목을 넣고, dequeue는 앞 항목을 제거해 반환한다. front는 앞 값을 읽기만 하는 연산으로 정한다."
+          },
+          {
+            "heading": "새로 들어와도 앞선 항목을 추월하지 않는다",
+            "text": "가상 접수 A, B가 대기하는 중 A를 꺼내고 C를 넣으면 남은 순서는 B, C다. 다음에 꺼내는 값은 B다. 이 예제는 도착 순서만 사용한다. 중요도나 마감 시각에 따라 순서를 바꾸고 싶다면 다른 규칙을 별도로 정의해야 한다."
+          },
+          {
+            "heading": "큐 개념과 서비스 보장을 구분한다",
+            "text": "FIFO를 안다고 메시지 전달 횟수, 재시도, 서버 간 순서 보장을 알 수 있는 것은 아니다. 이 원고는 단일 큐의 연산 순서만 다룬다. 빈 큐의 dequeue와 front는 예제 계약상 ERROR를 반환하고 상태를 유지한다."
+          }
+        ],
+        "example": {
+          "heading": "자체 작성 추적: 왼쪽은 front, 오른쪽은 rear",
+          "columns": [
+            "연산",
+            "반환값",
+            "연산 뒤 상태"
+          ],
+          "rows": [
+            [
+              "enqueue(A)",
+              "없음",
+              "[A]"
+            ],
+            [
+              "enqueue(B)",
+              "없음",
+              "[A, B]"
+            ],
+            [
+              "dequeue()",
+              "A",
+              "[B]"
+            ],
+            [
+              "enqueue(C)",
+              "없음",
+              "[B, C]"
+            ],
+            [
+              "front()",
+              "B",
+              "[B, C]"
+            ],
+            [
+              "dequeue()",
+              "B",
+              "[C]"
+            ],
+            [
+              "dequeue()",
+              "C",
+              "[]"
+            ]
+          ],
+          "note": "배열 인덱스나 원형 버퍼의 내부 위치를 의미하지 않는 논리적 순서다."
+        },
+        "misconceptions": [
+          "최근에 넣은 항목을 먼저 꺼내는 구조라는 오해.",
+          "큐를 쓰면 업무의 모든 우선순위 요구가 자동으로 해결된다는 오해.",
+          "FIFO만으로 분산 시스템의 전달 보장이 결정된다는 오해."
+        ],
+        "questions": [
+          {
+            "question": "enqueue(2), enqueue(5), dequeue()의 반환값과 남은 상태는?",
+            "answer": "반환값 2, 남은 상태 [5].",
+            "explanation": "먼저 넣은 2가 먼저 제거된다."
+          },
+          {
+            "question": "상태 [B, C]에서 front() 뒤 enqueue(D)를 수행하면?",
+            "answer": "front 반환값은 B, 최종 상태는 [B, C, D].",
+            "explanation": "front는 제거하지 않고 새 항목은 뒤로 들어간다."
+          },
+          {
+            "question": "'긴급' 표시가 붙은 항목을 항상 먼저 꺼내면 단순 FIFO 설명만으로 충분한가?",
+            "answer": "충분하지 않다. 긴급도에 따른 선택 규칙을 별도로 정의해야 한다.",
+            "explanation": "도착 순서와 우선순위는 서로 다른 선택 조건이다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "일반 큐의 제거 순서?",
+            "back": "FIFO: 가장 먼저 들어온 항목부터 제거."
+          },
+          {
+            "front": "이 단원의 enqueue와 dequeue 위치?",
+            "back": "뒤에 추가하고 앞에서 제거한다."
+          }
+        ],
+        "practice": {
+          "title": "미니 실습: 가상 인쇄 대기열",
+          "prompt": "빈 큐에 A, B를 순서대로 넣는다. 한 항목을 꺼내고 C를 넣는다. 남은 항목을 모두 꺼낸 뒤 한 번 더 dequeue한다. 오류 정책은 ERROR 반환이다. 문서 출력 시간·실패·재시도는 이 사례의 범위 밖이다.",
+          "expected": [
+            [
+              "enqueue(A)",
+              "없음",
+              "[A]"
+            ],
+            [
+              "enqueue(B)",
+              "없음",
+              "[A, B]"
+            ],
+            [
+              "dequeue",
+              "A",
+              "[B]"
+            ],
+            [
+              "enqueue(C)",
+              "없음",
+              "[B, C]"
+            ],
+            [
+              "dequeue",
+              "B",
+              "[C]"
+            ],
+            [
+              "dequeue",
+              "C",
+              "[]"
+            ],
+            [
+              "dequeue",
+              "ERROR",
+              "[]"
+            ]
+          ],
+          "rubric": [
+            "반환 순서 A→B→C를 보인다.",
+            "C가 B보다 먼저 나오지 않음을 설명한다.",
+            "빈 상태의 오류 처리를 기록한다."
+          ]
+        },
+        "remaining": "우선순위 큐·덱·원형 큐 구현·분산 메시지 전달 보장은 후속 범위다."
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb",
+      "kind": "LearningObjective",
+      "text": "FIFO를 설명한다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3",
+      "kind": "LearningObjective",
+      "text": "enqueue·dequeue·front의 결과를 추적한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:a572d683-983c-5cd6-ab3c-cbc8af9a44a7",
+      "kind": "LearningObjective",
+      "text": "일반 큐와 다른 처리 규칙을 구분한다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f",
+      "kind": "LearningObjective",
+      "text": "용량 2의 FIFO에서 가득 찬 삽입을 거절하고 기존 대기 순서를 보존하는지 추적한다.",
+      "order": 4,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/goal",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:fe5238cc-8738-5e9b-a3e7-babfb4522c0f",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "추가는 뒤, 제거는 앞",
+        "paragraphs": [
+          "큐에서는 먼저 들어온 항목이 먼저 제거된다. 이를 FIFO라고 한다. 이 단원의 enqueue는 뒤에 항목을 넣고, dequeue는 앞 항목을 제거해 반환한다. front는 앞 값을 읽기만 하는 연산으로 정한다."
+        ],
+        "epistemicKind": "SOURCE_AUTHORING_TEXT_KIND_NOT_EXPLICIT"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:442ccb5f-e28f-5569-86ed-be6370810714",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "새로 들어와도 앞선 항목을 추월하지 않는다",
+        "paragraphs": [
+          "가상 접수 A, B가 대기하는 중 A를 꺼내고 C를 넣으면 남은 순서는 B, C다. 다음에 꺼내는 값은 B다. 이 예제는 도착 순서만 사용한다. 중요도나 마감 시각에 따라 순서를 바꾸고 싶다면 다른 규칙을 별도로 정의해야 한다."
+        ],
+        "epistemicKind": "SOURCE_AUTHORING_TEXT_KIND_NOT_EXPLICIT"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:50c9c7e5-12bf-554b-b1c4-3fdf9aa50e93",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "큐 개념과 서비스 보장을 구분한다",
+        "paragraphs": [
+          "FIFO를 안다고 메시지 전달 횟수, 재시도, 서버 간 순서 보장을 알 수 있는 것은 아니다. 이 원고는 단일 큐의 연산 순서만 다룬다. 빈 큐의 dequeue와 front는 예제 계약상 ERROR를 반환하고 상태를 유지한다."
+        ],
+        "epistemicKind": "SOURCE_AUTHORING_TEXT_KIND_NOT_EXPLICIT"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:287ceeee-8eec-5f0f-97c0-3c410482c04c",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "table",
+        "title": "자체 작성 추적: 왼쪽은 front, 오른쪽은 rear",
+        "columns": [
+          "연산",
+          "반환값",
+          "연산 뒤 상태"
+        ],
+        "rows": [
+          [
+            "enqueue(A)",
+            "없음",
+            "[A]"
+          ],
+          [
+            "enqueue(B)",
+            "없음",
+            "[A, B]"
+          ],
+          [
+            "dequeue()",
+            "A",
+            "[B]"
+          ],
+          [
+            "enqueue(C)",
+            "없음",
+            "[B, C]"
+          ],
+          [
+            "front()",
+            "B",
+            "[B, C]"
+          ],
+          [
+            "dequeue()",
+            "B",
+            "[C]"
+          ],
+          [
+            "dequeue()",
+            "C",
+            "[]"
+          ]
+        ],
+        "note": "배열 인덱스나 원형 버퍼의 내부 위치를 의미하지 않는 논리적 순서다."
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:53e5971c-8231-57fe-b7be-18078b5029b5",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "prose",
+        "title": "접수 대기열 두 칸: 가득 차면 무엇을 할까",
+        "paragraphs": [
+          "새 가상 접수 규칙은 용량 2, 뒤에서 접수하고 앞에서 처리, 가득 차면 새 접수를 FULL로 거절하는 것이다. 기존 항목은 버리지 않는다. A와 B가 기다릴 때 C의 첫 접수는 실패한다. A를 처리해 한 칸이 생긴 뒤 C를 다시 접수하면 B 다음에 놓인다. 실패한 C가 이미 접수되었다고 계산하면 처리 건수가 틀어진다.",
+          "구현은 상한을 설정하지 않은 deque를 내부에 두고 enqueue 전에 길이를 검사한다. front는 맨 앞 값을 읽되 제거하지 않는다. 이 코드는 한 스레드에서 순서대로 호출하는 연습이다. 길이 검사와 추가가 분리되어 있으므로 동시 생산자 환경의 용량 보장을 이 코드로 주장하지 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:336fa3f1-3d1b-576b-94bd-48f134e40fb5"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/capacity",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:c4249ba4-dc28-59dd-a545-7eb262bf1538",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "table",
+        "title": "반환 상태와 내용의 단계별 대조",
+        "columns": [
+          "순서",
+          "연산",
+          "반환 (상태, 값)",
+          "연산 뒤 상태"
+        ],
+        "rows": [
+          [
+            "1",
+            "enqueue('A')",
+            "('OK', None)",
+            "['A']"
+          ],
+          [
+            "2",
+            "enqueue('B')",
+            "('OK', None)",
+            "['A', 'B']"
+          ],
+          [
+            "3",
+            "enqueue('C')",
+            "('FULL', None)",
+            "['A', 'B']"
+          ],
+          [
+            "4",
+            "dequeue()",
+            "('OK', 'A')",
+            "['B']"
+          ],
+          [
+            "5",
+            "enqueue('C')",
+            "('OK', None)",
+            "['B', 'C']"
+          ],
+          [
+            "6",
+            "front()",
+            "('OK', 'B')",
+            "['B', 'C']"
+          ],
+          [
+            "7",
+            "dequeue()",
+            "('OK', 'B')",
+            "['C']"
+          ],
+          [
+            "8",
+            "dequeue()",
+            "('OK', 'C')",
+            "[]"
+          ],
+          [
+            "9",
+            "dequeue()",
+            "('EMPTY', None)",
+            "[]"
+          ],
+          [
+            "10",
+            "front()",
+            "('EMPTY', None)",
+            "[]"
+          ],
+          [
+            "11",
+            "enqueue(None)",
+            "('OK', None)",
+            "[None]"
+          ],
+          [
+            "12",
+            "front()",
+            "('OK', None)",
+            "[None]"
+          ],
+          [
+            "13",
+            "dequeue()",
+            "('OK', None)",
+            "[]"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "queue/trace",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:f3ed840e-ee18-5681-a8ef-992db9a98399",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "prose",
+        "title": "maxlen을 지정하는 것과 신규 거절은 다르다",
+        "paragraphs": [
+          "Python deque(maxlen=2)에 A와 B가 들어 있을 때 append(C)를 실행하면 왼쪽 A가 버려지고 [B, C]가 된다. 이것은 이번 접수 계약의 FULL·[A, B] 결과와 다르다. 용량이 있다는 공통점만 보고 구현을 바꾸지 않는다. 라이브러리의 각 연산을 확인한다. 특히 bounded deque의 insert는 가득 찬 append와 다른 오류 동작을 갖는다.",
+          "이 접수 큐의 선착순은 이 단일 객체 안의 성공한 삽입과 제거 순서다. 서버 간 순서, 전달 횟수, 재시도 중복, 긴급 항목 우선 처리나 영구 저장까지 보장하는 설명으로 확장하지 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:336fa3f1-3d1b-576b-94bd-48f134e40fb5"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/deque-policy",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:f7a043ad-f677-5e44-a896-151c35f375a3",
+      "kind": "ContentBlock",
+      "order": 8,
+      "content": {
+        "type": "code",
+        "title": "직접 실행할 수 있는 교육용 구현",
+        "dialect": "Python 3.12 · 자체 반환 계약",
+        "text": "from collections import deque\n\nclass TeachingQueue:\n    \"\"\"Capacity is fixed at two for this example; reject new items when full.\"\"\"\n    def __init__(self):\n        self._items = deque()\n\n    def snapshot(self):\n        return list(self._items)\n\n    def enqueue(self, value):\n        if len(self._items) == 2:\n            return ('FULL', None)\n        self._items.append(value)\n        return ('OK', None)\n\n    def front(self):\n        if not self._items:\n            return ('EMPTY', None)\n        return ('OK', self._items[0])\n\n    def dequeue(self):\n        if not self._items:\n            return ('EMPTY', None)\n        return ('OK', self._items.popleft())",
+        "notes": [
+          "패키지 structure_examples.py의 같은 클래스 정의다.",
+          "공개 snapshot은 평탄한 값 목록의 복사본이다. 중첩 객체 복사·동시 접근·성능을 검증한 예제가 아니다."
+        ]
+      },
+      "referenceIds": [
+        "editorial:reference:336fa3f1-3d1b-576b-94bd-48f134e40fb5"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/code",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:e470b4fb-4540-59e1-9cd3-db0cf8a91dd1",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "enqueue(2), enqueue(5), dequeue()의 반환값과 남은 상태는?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "반환값 2, 남은 상태 [5].",
+      "explanation": "먼저 넣은 2가 먼저 제거된다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb",
+        "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:98f3f693-0625-5d06-902b-9e2c8b7c4633",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "상태 [B, C]에서 front() 뒤 enqueue(D)를 수행하면?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "front 반환값은 B, 최종 상태는 [B, C, D].",
+      "explanation": "front는 제거하지 않고 새 항목은 뒤로 들어간다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:b3bfe92e-54b9-5169-b82c-7dc426b7440e",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "'긴급' 표시가 붙은 항목을 항상 먼저 꺼내면 단순 FIFO 설명만으로 충분한가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "충분하지 않다. 긴급도에 따른 선택 규칙을 별도로 정의해야 한다.",
+      "explanation": "도착 순서와 우선순위는 서로 다른 선택 조건이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:a572d683-983c-5cd6-ab3c-cbc8af9a44a7"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:fa7debc2-1239-50e1-9037-683c115be8cd",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "용량 2의 TeachingQueue에 A와 B가 있을 때 enqueue(C)의 반환과 직후 상태를 적어라.",
+      "answer": "(FULL, None), [A, B]다.",
+      "explanation": "이번 규칙은 새로운 접수를 거절하고 기존 항목을 유지한다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/q1",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:dfdce24e-1b22-5f90-b7f4-b9b1c7ef66c3",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "보강 접수 표에서 C의 첫 접수는 실패하고 A 처리 뒤 두 번째 접수는 성공한다. 실제로 성공한 세 dequeue의 값은?",
+      "answer": "A, B, C 순서다.",
+      "explanation": "실패한 첫 C 삽입을 처리 항목 수에 포함하지 않는다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f",
+        "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/q2",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:10f51237-8edb-58b4-96e0-fe80f8aaa5a7",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "접수 상태 [B, C]에서 front를 두 번 호출하고 dequeue를 한 번 호출했다. 각 반환값과 마지막 상태는?",
+      "answer": "front 두 번은 모두 (OK, B), dequeue도 (OK, B), 마지막은 [C]다.",
+      "explanation": "조회는 B를 남기고 제거만 대기열을 줄인다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f",
+        "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/q3",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:4ca3d8eb-dc96-53f9-b600-6ab04d3d99b3",
+      "kind": "Question",
+      "order": 7,
+      "prompt": "신규 접수를 거절하려는 구현을 deque([A, B], maxlen=2)의 append(C)로 바꿨다. 어떤 계약 차이가 있는가?",
+      "answer": "기본 bounded deque append는 A를 버리고 [B, C]가 된다. 이번 계약은 FULL을 반환하고 [A, B]를 유지해야 한다.",
+      "explanation": "용량 제한만 같다고 실패 정책까지 같지는 않다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/q4",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:10fa3482-31b7-5060-a284-986336031c6b",
+      "kind": "Flashcard",
+      "front": "일반 큐의 제거 순서?",
+      "back": "FIFO: 가장 먼저 들어온 항목부터 제거.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:2e6b065d-1562-578c-86a6-ac043abbf402",
+      "kind": "Flashcard",
+      "front": "이 단원의 enqueue와 dequeue 위치?",
+      "back": "뒤에 추가하고 앞에서 제거한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:16a23c0f-fb5d-59b3-b76e-98813efa7f28",
+      "kind": "Flashcard",
+      "front": "이번 접수 큐의 FULL 뒤에도 보존할 것은?",
+      "back": "기존 항목과 순서. 거절된 새 접수는 처리 대기 건수에 포함하지 않는다.",
+      "order": 3,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/card1",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:bc1b73ae-e2d3-5425-aff4-2cf47a04a977",
+      "kind": "Flashcard",
+      "front": "deque의 maxlen이 신규 거절 정책을 자동 구현하는가?",
+      "back": "아니다. 가득 찬 deque의 append는 반대쪽 항목을 버린다. 계약에 맞는 처리가 필요하다.",
+      "order": 4,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/card2",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:practice:809c9d7f-47d5-5cf4-9d48-4c037bd517a9",
+      "kind": "PracticalExercise",
+      "title": "미니 실습: 가상 인쇄 대기열",
+      "prompt": "빈 큐에 A, B를 순서대로 넣는다. 한 항목을 꺼내고 C를 넣는다. 남은 항목을 모두 꺼낸 뒤 한 번 더 dequeue한다. 오류 정책은 ERROR 반환이다. 문서 출력 시간·실패·재시도는 이 사례의 범위 밖이다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "연산",
+        "반환값",
+        "연산 뒤 상태"
+      ],
+      "expectedRows": [
+        [
+          "enqueue(A)",
+          "없음",
+          "[A]"
+        ],
+        [
+          "enqueue(B)",
+          "없음",
+          "[A, B]"
+        ],
+        [
+          "dequeue",
+          "A",
+          "[B]"
+        ],
+        [
+          "enqueue(C)",
+          "없음",
+          "[B, C]"
+        ],
+        [
+          "dequeue",
+          "B",
+          "[C]"
+        ],
+        [
+          "dequeue",
+          "C",
+          "[]"
+        ],
+        [
+          "dequeue",
+          "ERROR",
+          "[]"
+        ]
+      ],
+      "rubric": [
+        "반환 순서 A→B→C를 보인다.",
+        "C가 B보다 먼저 나오지 않음을 설명한다.",
+        "빈 상태의 오류 처리를 기록한다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "SOURCE_DRAFT_EXERCISE_NOT_EXECUTION_EVIDENCE",
+      "provenance": {
+        "libraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+        "filename": "SecurityLearning-Content-Ontology-Authoring-Inventory-20261024.html",
+        "sourceJsonPointer": "/newLessons/2/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "cd12a0b4fea9b2d986b2315812639d63543042fec73d0269de31de591ab0e421"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb",
+        "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:practice:348cd51c-a3bd-52b6-9e22-2652a2e23d48",
+      "kind": "PracticalExercise",
+      "title": "접수 실패와 재접수를 구분하기",
+      "prompt": "용량 2의 보강 표를 따라 접수 성공·거절·제거·조회 건수를 따로 기록한다.",
+      "tasks": [
+        "enqueue(C)의 첫·두 번째 시도 직후 반환과 상태를 비교한다.",
+        "성공한 접수만 세어 A·B·C의 처리 순서를 설명한다.",
+        "front와 dequeue, EMPTY와 저장된 None을 구분한다.",
+        "동일한 입력의 deque(maxlen=2) 결과와 이번 정책의 차이를 설명한다."
+      ],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "첫 C",
+          "FULL, [A, B] 유지"
+        ],
+        [
+          "두 번째 C",
+          "A 제거 후 성공, [B, C]"
+        ],
+        [
+          "처리 순서",
+          "A → B → C"
+        ],
+        [
+          "빈 값 조회",
+          "12번째 front는 (OK, None), 상태 [None]"
+        ],
+        [
+          "구현 비교",
+          "기본 bounded deque append는 반대쪽 항목을 버림"
+        ]
+      ],
+      "rubric": [
+        [
+          "거절·재접수 상태를 정확히 기록",
+          4
+        ],
+        [
+          "FIFO·조회와 제거를 구분",
+          3
+        ],
+        [
+          "None과 EMPTY를 구분",
+          1
+        ],
+        [
+          "기본 라이브러리와 계약 차이를 설명",
+          2
+        ]
+      ],
+      "sourceTables": [],
+      "executionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "objectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f",
+        "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb",
+        "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3",
+        "editorial:objective:a572d683-983c-5cd6-ab3c-cbc8af9a44a7"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "C06/practice",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:reference:fd19bb7f-ab32-5f47-aa47-1cf08b39af50",
+      "kind": "TechnicalReference",
+      "sourceCode": "T-NIST-3",
+      "sourceLibraryFileId": "libfile_cded8ad48b408191bc0daa6fbb92da1e",
+      "originalReference": {
+        "id": "T-NIST-3",
+        "title": "NIST DADS: queue",
+        "url": "https://xlinux.nist.gov/dads/HTML/queue.html",
+        "inspection": "2026-10-24 정의·주석 본문 읽음; 기술 개념 근거이며 출제 매핑 승인 아님"
+      },
+      "title": "NIST DADS: queue",
+      "url": "https://xlinux.nist.gov/dads/HTML/queue.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:336fa3f1-3d1b-576b-94bd-48f134e40fb5",
+      "kind": "TechnicalReference",
+      "sourceCode": "DS-PY-DEQUE",
+      "sourceLibraryFileId": null,
+      "title": "Python 3.12 — collections.deque",
+      "url": "https://docs.python.org/3.12/library/collections.html#collections.deque",
+      "originalReference": {
+        "sourceId": "DS-PY-DEQUE",
+        "title": "Python 3.12 — collections.deque",
+        "url": "https://docs.python.org/3.12/library/collections.html#collections.deque",
+        "pinpoint": "deque maxlen 설명, append, popleft",
+        "checkedOn": "2026-10-24",
+        "inspection": "RELEVANT_BODY_READ",
+        "versionNote": "Python 3.12 문서 페이지의 표시 판본 3.12.15; 로컬 실행은 별도 기록의 Python 3.12.14. 동일 패치 판본으로 주장하지 않는다.",
+        "scopeLimit": "deque API의 참고. 용량 2에서 신규 항목을 거절하는 정책은 자체 구현이다. 단일 스레드 예제이며 서비스 전달 보장을 검증하지 않는다."
+      },
+      "inspectionInThisCompilation": "FRESH_RELEVANT_WEB_BODY_READ",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "STRUCTURE_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "0a280b9bb3117b4b0a2e773af5e6a05fa9b3e8c9d15a22fdcd583d8f5b33c146",
+        "expansionKey": "DS-PY-DEQUE",
+        "existingSourceFileModified": false
+      }
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected editorial entity values; not the whole HTML or a raw byte hash",
+    "Historical executionRecord and executedInThisRevision are source claims, not current execution evidence",
+    "Module text includes preserved repository rubrics and additional current execution framing; no whole-text identity or expert approval"
+  ]
+}

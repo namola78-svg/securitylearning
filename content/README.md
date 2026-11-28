@@ -23,9 +23,9 @@
 | 후보 | 본문 | 문제·실습 | 정답·해설 | 메타데이터·검토 |
 | --- | --- | --- | --- | --- |
 | C04 자료구조 | [읽기](drafts/info-process-engineer/c04/lesson.ko.md) | [4문항·실습](drafts/info-process-engineer/c04/practice.ko.json) | [답안](drafts/info-process-engineer/c04/answers.ko.md) | [정보](drafts/info-process-engineer/c04/module.json) · [검토](drafts/info-process-engineer/c04/AUTHORING_REVIEW.md) |
-| C05 스택 | [읽기](drafts/info-process-engineer/c05/lesson.ko.md) | [3문항·실습](drafts/info-process-engineer/c05/practice.ko.json) | [답안](drafts/info-process-engineer/c05/answers.ko.md) | [정보](drafts/info-process-engineer/c05/module.json) · [검토](drafts/info-process-engineer/c05/AUTHORING_REVIEW.md) |
-| C06 큐 | [읽기](drafts/info-process-engineer/c06/lesson.ko.md) | [3문항·실습](drafts/info-process-engineer/c06/practice.ko.json) | [답안](drafts/info-process-engineer/c06/answers.ko.md) | [정보](drafts/info-process-engineer/c06/module.json) · [검토](drafts/info-process-engineer/c06/AUTHORING_REVIEW.md) |
-| C07 리스트 | [읽기](drafts/info-process-engineer/c07/lesson.ko.md) | [3문항·실습](drafts/info-process-engineer/c07/practice.ko.json) | [답안](drafts/info-process-engineer/c07/answers.ko.md) | [정보](drafts/info-process-engineer/c07/module.json) · [검토](drafts/info-process-engineer/c07/AUTHORING_REVIEW.md) |
+| C05 스택 | [읽기](drafts/info-process-engineer/c05/lesson.ko.md) | [7문항·2실습](drafts/info-process-engineer/c05/practice.ko.json) | [답안](drafts/info-process-engineer/c05/answers.ko.md) | [정보](drafts/info-process-engineer/c05/module.json) · [검토](drafts/info-process-engineer/c05/AUTHORING_REVIEW.md) |
+| C06 큐 | [읽기](drafts/info-process-engineer/c06/lesson.ko.md) | [7문항·2실습](drafts/info-process-engineer/c06/practice.ko.json) | [답안](drafts/info-process-engineer/c06/answers.ko.md) | [정보](drafts/info-process-engineer/c06/module.json) · [검토](drafts/info-process-engineer/c06/AUTHORING_REVIEW.md) |
+| C07 리스트 | [읽기](drafts/info-process-engineer/c07/lesson.ko.md) | [7문항·2실습](drafts/info-process-engineer/c07/practice.ko.json) | [답안](drafts/info-process-engineer/c07/answers.ko.md) | [정보](drafts/info-process-engineer/c07/module.json) · [검토](drafts/info-process-engineer/c07/AUTHORING_REVIEW.md) |
 
 [자료구조 묶음의 재사용·검토 기록](DATA_STRUCTURES_AUTHORING_REVIEW.md)
 
@@ -98,3 +98,9 @@ C01은 현행의 관찰 근거·가설·목표 요구를 나누어 기록하는 
 - [C02 원고 고정](drafts/info-process-engineer/c02/source.snapshot.json) · [표현 차이](drafts/info-process-engineer/c02/source.reconciliation.json)
 - [C03 원고 고정](drafts/info-process-engineer/c03/source.snapshot.json) · [표현 차이](drafts/info-process-engineer/c03/source.reconciliation.json)
 - [신청 업무 공유 사례와 미실행 계획](drafts/info-process-engineer/review-case-enrollment-v1.json)
+
+## C04–C07 자료구조 원고 추가 반영 — draft-3
+
+[보존·추가·실행 검토 기록](DATA_STRUCTURES_SOURCE_SYNC_REVIEW.md). C04는 4문항·2카드·1실습, C05–C07은 각각 7문항·4카드·2실습이다. 기존 문제·실습·루브릭을 보존하고 스택 취소 기록·접수 큐·위치 리스트 사례를 추가했다.
+
+[공유 코드](drafts/info-process-engineer/c04/structure_examples.py) · [추적 37단계](drafts/info-process-engineer/c04/trace-cases.json) · [실행기](drafts/info-process-engineer/c04/verify_structure_examples.py) · [현재 실행 결과](drafts/info-process-engineer/c04/execution.receipt.json). 41개 비교 PASS는 새 단일 스레드 가상 예제의 결과이며 이전 EX1·제품 검증·공식 출제범위·공개 승인이 아니다.

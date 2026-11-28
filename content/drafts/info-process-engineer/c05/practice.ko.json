@@ -2,7 +2,7 @@
   "format": "securitylearning.editorial-practice",
   "formatRevision": 1,
   "moduleId": "editorial:20261024:stack:1",
-  "moduleRevision": "draft-2",
+  "moduleRevision": "draft-3",
   "locale": "ko-KR",
   "editorialOnly": true,
   "publishable": false,
@@ -66,7 +66,21 @@
       "assetIds": [
         "Q1",
         "Q1-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/86",
+        "entityId": "editorial:question:995cd5ca-ebf0-553c-9884-fea2566bbc34",
+        "entitySha256": "844a6e8b8b589cdae74d0f40f0d6f5cd7d27c13a36c8dccf629cda4d6c9d344f",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
     },
     {
       "id": "Q2",
@@ -123,7 +137,21 @@
       "assetIds": [
         "Q2",
         "Q2-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/87",
+        "entityId": "editorial:question:da85cefd-4d2e-5cda-9bbb-51c8c3907713",
+        "entitySha256": "1539e700fc907cb928c827c196bd2af6322e1a603f01e445983b07258da44387",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
     },
     {
       "id": "Q3",
@@ -180,7 +208,241 @@
       "assetIds": [
         "Q3",
         "Q3-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/88",
+        "entityId": "editorial:question:34a9f416-1f0d-53ad-b4e7-e1cbe8dac01a",
+        "entitySha256": "7774f588748e7b1d4f87789d8fe472b24d8a572b82a66269f3366b65dbdca702",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
+    },
+    {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:5e6e377a-b1be-5c5d-8c1e-bed1fc92da07",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/568",
+        "entityId": "editorial:question:5e6e377a-b1be-5c5d-8c1e-bed1fc92da07",
+        "entitySha256": "20e294c52812b98e0f2a9aea115dd7abee719eba10f0073b408ab26af7eab934",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:bb564dbb-bf49-50b7-b3c3-04cab71b8944",
+        "editorial:objective:c310ba01-ce11-54cd-83c1-21aabb0df328"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C05",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "A=제목 변경, B=굵게 표시를 기록하고 B를 취소한 뒤 C=색상 변경을 기록했다. 다음 두 취소 기록의 순서는?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q4",
+      "modelAnswer": "C, A 순서다.",
+      "rationale": "B는 이미 제거되었고 C가 남은 기록 중 가장 최근이다. 기록 꺼내기와 문서 역연산 구현은 별개다.",
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "C, A 순서를 제시"
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "B는 제거되었고 C가 최신이라는 근거"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    },
+    {
+      "id": "Q5",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:3282e4fb-6248-548c-8142-e0c3a75abf4b",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/569",
+        "entityId": "editorial:question:3282e4fb-6248-548c-8142-e0c3a75abf4b",
+        "entitySha256": "b2cffcf7d3b8441f36e12a704fca5b04f16a3350ddc6a9fd10ebfaa65a682aa8",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:bb564dbb-bf49-50b7-b3c3-04cab71b8944"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C05",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "보강 표의 11번째 top 결과 (OK, None)을 빈 스택이라고 판정하면 왜 잘못인가?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q5",
+      "modelAnswer": "저장된 None 항목을 성공적으로 읽었기 때문이다. 상태는 [None]이고 EMPTY가 아니다.",
+      "rationale": "값 칸만으로 성공·실패를 판단하지 않고 상태 코드와 내용도 본다.",
+      "assetIds": [
+        "Q5",
+        "Q5-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q5-R1",
+            "points": 1,
+            "text": "성공한 None 조회와 [None] 상태를 제시"
+          },
+          {
+            "id": "Q5-R2",
+            "points": 1,
+            "text": "EMPTY와 상태 코드를 구분"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    },
+    {
+      "id": "Q6",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:6a13003d-71e1-5ca1-adf5-c52e1b8db1cd",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/570",
+        "entityId": "editorial:question:6a13003d-71e1-5ca1-adf5-c52e1b8db1cd",
+        "entitySha256": "e8dc3a6c1377f0156fadb07e320f6750761ad1f2ef141f73da8a741ff2d9e7e0",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:bb564dbb-bf49-50b7-b3c3-04cab71b8944",
+        "editorial:objective:e4c2b32a-db4d-593b-b72f-12ca02421ac9"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C05",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "빈 스택에 top과 pop을 연이어 요청한 뒤 push(None)을 실행한다. 세 연산 직후의 상태는 각각 무엇인가?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q6",
+      "modelAnswer": "[], [], [None]이다.",
+      "rationale": "앞의 두 요청은 EMPTY로 실패하며 빈 상태를 유지한다. 삽입 성공 후에는 항목 하나가 있다.",
+      "assetIds": [
+        "Q6",
+        "Q6-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q6-R1",
+            "points": 1,
+            "text": "세 상태 [], [], [None]을 제시"
+          },
+          {
+            "id": "Q6-R2",
+            "points": 1,
+            "text": "앞의 두 실패가 상태를 보존함을 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    },
+    {
+      "id": "Q7",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:d7043ce2-718c-559c-8570-550c94b319e4",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/571",
+        "entityId": "editorial:question:d7043ce2-718c-559c-8570-550c94b319e4",
+        "entitySha256": "80bf3af2fc69629286ee0be3979f27b2566dd3af71c40fe9cc973d218b5c764a",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:bb564dbb-bf49-50b7-b3c3-04cab71b8944"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C05",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "스택에서 취소할 기록 하나를 꺼내는 기능만 만들면 redo와 문서 복원도 완성되는가?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q7",
+      "modelAnswer": "아니다. 꺼낸 기록에 맞는 역연산과 redo용 기록·새 변경의 처리 규칙 등이 추가로 필요하다.",
+      "rationale": "이 사례가 구현한 것은 기록의 LIFO 보관·조회·제거다.",
+      "assetIds": [
+        "Q7",
+        "Q7-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q7-R1",
+            "points": 1,
+            "text": "redo·문서 복원이 완성되지 않았다고 판단"
+          },
+          {
+            "id": "Q7-R2",
+            "points": 1,
+            "text": "역연산·redo 기록 또는 새 변경 규칙 필요를 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
     }
   ],
   "exercises": [
@@ -365,13 +627,238 @@
       "assetIds": [
         "EX1",
         "EX1-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/91",
+        "entityId": "editorial:practice:c35ca17d-0d4d-5144-8f79-1608cef7e552",
+        "entitySha256": "533c2a370b8ae1cbbfb58b5f3d17b8970932a9c664062920b45ae5ba3b995074",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
+    },
+    {
+      "id": "EX2",
+      "kind": "ORIGINAL_CODE_TRACE_EXERCISE",
+      "sourceEntityId": "editorial:practice:4db1e53e-db4a-5a5b-ab17-815f18f3734b",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/574",
+        "entityId": "editorial:practice:4db1e53e-db4a-5a5b-ab17-815f18f3734b",
+        "entitySha256": "41d82f936e60a8793b5c725372716fc68a8bf471b34acf3a098697797ab2fd3d",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO1",
+        "LO2",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:bb564dbb-bf49-50b7-b3c3-04cab71b8944",
+        "editorial:objective:c310ba01-ce11-54cd-83c1-21aabb0df328",
+        "editorial:objective:abf164b5-a084-5b64-a035-add7edf6a411",
+        "editorial:objective:e4c2b32a-db4d-593b-b72f-12ca02421ac9"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C05",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "title": "취소 기록과 빈 상태를 손으로 추적하기",
+      "prompt": "빈 TeachingStack에서 표의 12개 연산을 순서대로 추적한다. A·B·C는 변경 기록이며 문서 자체가 아니다.",
+      "tasks": [
+        "코드를 보기 전에 각 연산의 상태 코드·반환값·남은 항목을 쓴다.",
+        "취소 기록 B·C·A의 제거 순서를 설명한다.",
+        "None을 넣기 전·후의 top 결과를 비교한다.",
+        "코드를 실행하고 손으로 쓴 표와 모든 행을 대조한다."
+      ],
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "제거 순서",
+          "4·6·7번째 pop의 값은 B, C, A"
+        ],
+        [
+          "빈 상태",
+          "8번째 pop과 9번째 top은 EMPTY, 상태 []"
+        ],
+        [
+          "None",
+          "11번째 top은 (OK, None), 상태 [None]"
+        ],
+        [
+          "경계",
+          "문서 역연산·redo는 구현하지 않음"
+        ]
+      ],
+      "sourceExecutionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "executionStatus": "PASS_SCOPED_NEW_TRACE_ONLY",
+      "executionReceipt": "../c04/execution.receipt.json",
+      "runtimeExecutedInThisTask": true,
+      "executionScope": "Only corresponding new source trace; learner performance and prior EX1 not executed",
+      "submissionTemplate": {
+        "columns": [
+          "연산",
+          "예상 반환",
+          "예상 상태",
+          "관찰 반환",
+          "관찰 상태",
+          "차이·근거"
+        ],
+        "rows": [
+          [
+            "push('A')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "push('B')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "top()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "pop()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "push('C')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "pop()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "pop()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "pop()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "top()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "push(None)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "top()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "pop()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answerRef": "answers.ko.md#ex2",
+      "assetIds": [
+        "EX2",
+        "EX2-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 10,
+        "authorship": "SOURCE_EDITORIAL_RUBRIC_REUSED",
+        "criteria": [
+          {
+            "id": "EX2-R1",
+            "text": "LIFO 순서와 상태를 함께 추적",
+            "points": 4
+          },
+          {
+            "id": "EX2-R2",
+            "text": "None과 EMPTY를 구분",
+            "points": 3
+          },
+          {
+            "id": "EX2-R3",
+            "text": "조회가 상태를 유지함을 설명",
+            "points": 2
+          },
+          {
+            "id": "EX2-R4",
+            "text": "구현 범위를 구분",
+            "points": 1
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "observedTraceSteps": 12,
+      "receiptCaseId": "stack"
     }
   ],
   "scoring": {
-    "questionMaxPoints": 6,
-    "exerciseMaxPoints": 6,
-    "totalMaxPoints": 12,
+    "questionMaxPoints": 14,
+    "exerciseMaxPoints": 16,
+    "totalMaxPoints": 30,
     "automaticGrading": false,
     "passThreshold": null,
     "learnerEvidenceWrites": false,
