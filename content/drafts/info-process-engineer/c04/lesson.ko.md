@@ -90,3 +90,54 @@ ERROR·없음은 이 원고의 표시용 결과다. ERROR는 문자열 데이터
 - [NIST DADS: dataStructure](https://xlinux.nist.gov/dads/HTML/dataStructure.html), 정의·주석 관련 본문 확인 2026-10-24. 링크된 구현·논문 전체는 확인하지 않았다.
 
 기존 원고·통합 교재의 ID·개별 권리와 고정 커밋은 [module.json](module.json), 재사용·보강·미해결 검토는 [AUTHORING_REVIEW.md](AUTHORING_REVIEW.md)를 따른다.
+
+
+---
+
+## draft-3 추가 사례 — 2026-10-25
+
+위 원문은 draft-2를 보존했다. 그 안의 시점·문항 수·총점·미실행 설명은 이전 집필 단계 기록이다. 기존 문제·실습의 내용과 루브릭은 유지하며 현재 추가분과 module.json을 함께 읽는다. 신규 코드는 기존 종이 실습 EX1을 실행했다는 증거가 아니다.
+
+이번 보강은 성공·실패의 상태 코드와 반환값·남은 내용을 함께 추적한다. 이전 표의 ERROR는 추상 오류 표현이고, 새 구현은 EMPTY·FULL·INDEX_ERROR를 구분하는 별도 교육 계약이다. None도 정상 항목이므로 값 칸만으로 실패를 판단하지 않는다.
+
+<a id="source-block-5"></a>
+
+### 연산 계약을 비교하면 같은 값도 다른 결과를 낸다
+
+가상 자료 A와 B를 넣었다고 하자. 스택에서 다음 제거는 B, 큐에서 다음 제거는 A다. 리스트에서는 제거할 위치를 지정해야 결과가 정해진다. 값의 목록에 더해 선택 규칙·성공 결과·실패 상태를 같이 적는다. 다음 표는 구현 속도나 메모리 배치를 비교하는 표가 아니다.
+
+기존 입문 표의 ERROR는 오류가 있다는 추상 표현이다. 이번 보강 코드에서는 EMPTY·FULL·INDEX_ERROR로 원인을 나눈다. 모든 메서드는 (상태, 값)을 반환한다. 삽입 성공의 값 칸은 None이며, 조회·제거 성공의 값 칸은 실제 항목이다. None도 저장 가능하므로 값 칸만 보고 성공과 실패를 판단하지 않는다. 예를 들어 (OK, None)은 성공이고 (EMPTY, None)은 빈 상태다.
+
+원고 ID: `editorial:block:02d66fb5-2c1a-5c7e-b226-63431d830dfe`. 참고: 독자 교육 사례.
+
+<a id="source-block-6"></a>
+
+### 새 사례의 세 가지 계약
+
+| 구조 | 항목을 선택하는 규칙 | 실패 시 정책 |
+| --- | --- | --- |
+| 스택 | 오른쪽 top에서 조회·제거 | 빈 상태 EMPTY, 변화 없음 |
+| 큐 | 왼쪽 front에서 조회·제거, 오른쪽에 추가 | 용량 2. 가득 차면 FULL, 기존 항목 유지 |
+| 리스트 | 0부터 세는 명시적 위치 | 거절할 위치는 INDEX_ERROR, 변화 없음 |
+
+자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다.
+
+원고 ID: `editorial:block:835d42ee-d200-55dc-84e4-bfa81074dc02`. 참고: 독자 교육 사례.
+
+<a id="source-block-7"></a>
+
+### 이번 자료구조 사례의 실행 기록
+
+**이전 기록 — 현재 실행 근거와 분리.** 원고는 2026-10-24 Python 3.12.14에서 단계 37개·기본 API 대조 4개의 통과를 기록했다. source.snapshot.json에는 원형을 보존했다. executedInThisRevision=true는 원고 당시의 표기다. 이번 실행 결과는 [별도 receipt](execution.receipt.json)를 따른다. 이전 기록의 codeSha256/traceSha256을 현재 포장 파일의 해시로 사용하지 않는다.
+
+원고 ID: `editorial:block:5f810485-2913-5b43-9f77-0769cd91d802`. 참고: 독자 교육 사례.
+
+### 실행과 기술 원천의 경계
+
+공유 [예제 코드](structure_examples.py)·[기대 추적](trace-cases.json)·[실행기](verify_structure_examples.py)·[현재 관찰](execution.receipt.json)을 사용한다. 새 스택 12단계·큐 13단계·리스트 12단계와 기본 API 대조 4개를 한 번의 공유 실행으로 확인한다. 이 수를 각 모듈에 반복 합산하지 않는다. 현재 실행 환경과 파일 해시는 receipt에 기록하며 이전 원고 실행과 구분한다.
+
+공식 기준·기출문제는 복제하지 않았다. 정의·API 동작은 아래 기술 원천의 한정된 참고이고, 용량 2·FULL 거절·엄격한 위치 검사·상태 튜플은 독자 교육 계약이다. Python 문서 표시 판본 3.12.15와 현재 실행 Python 3.12.14를 동일 패치 판본으로 표시하지 않는다.
+
+- `editorial:reference:2078b005-60d6-55cb-b3a2-ffe06de896b4` / T-NIST-1: [NIST DADS: dataStructure](https://xlinux.nist.gov/dads/HTML/dataStructure.html) — Definition and Note. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
+
+출제기준 참조는 module.json의 programme·conceptBinding·mappingReferences에 연결했다. 이전 고정 기록의 버전·PDF 위치를 승계했으며 이번에 공식 PDF를 재판독하지 않았다. PROPOSED/UNRESOLVED를 확정 출제범위로 승격하지 않는다. 전문가·저작권·정식 온톨로지/매핑·운영 공개는 HOLD다.

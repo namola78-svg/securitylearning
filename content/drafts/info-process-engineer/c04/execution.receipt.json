@@ -1,0 +1,1118 @@
+{
+  "format": "securitylearning.editorial-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASS",
+  "executedAt": "2026-10-25T06:51:17.606796+09:00",
+  "timeZone": "Asia/Seoul",
+  "pythonVersion": "3.12.14",
+  "scope": "SINGLE_THREADED_SYNTHETIC_STRUCTURE_TRACES_AND_FOUR_NATIVE_CONTRASTS",
+  "sourceAtCapture": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "9",
+    "modifiedAt": "2026-10-24T21:36:00.294585Z",
+    "contentRevision": "1.9-cross-unit-case-draft",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "counts": {
+      "ContentBlock": 264,
+      "Flashcard": 128,
+      "LearningObjective": 92,
+      "Lesson": 24,
+      "PracticalExercise": 42,
+      "Question": 208,
+      "TechnicalReference": 71
+    }
+  },
+  "filesSha256": {
+    "structure_examples.py": "6472e0e8be117db59fb87ab13462c648f75edfa93d1168c3f569411dc9acfa45",
+    "trace-cases.json": "c6f016a83569edbe4f1f83f768bdffe01f97908e9a3787aa75435c05e86dd2bf",
+    "verify_structure_examples.py": "1bdb604b8914f37c2e125f85fb412591c81caec94d1a932a4f279bc10d786383"
+  },
+  "traceStepChecks": 37,
+  "nativeContrastChecks": 4,
+  "checkCount": 41,
+  "records": [
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 1,
+      "operation": "push('A')",
+      "before": [],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "A"
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "A"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 2,
+      "operation": "push('B')",
+      "before": [
+        "A"
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "A",
+        "B"
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 3,
+      "operation": "top()",
+      "before": [
+        "A",
+        "B"
+      ],
+      "actualReturn": [
+        "OK",
+        "B"
+      ],
+      "actualState": [
+        "A",
+        "B"
+      ],
+      "expectedReturn": [
+        "OK",
+        "B"
+      ],
+      "expectedState": [
+        "A",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 4,
+      "operation": "pop()",
+      "before": [
+        "A",
+        "B"
+      ],
+      "actualReturn": [
+        "OK",
+        "B"
+      ],
+      "actualState": [
+        "A"
+      ],
+      "expectedReturn": [
+        "OK",
+        "B"
+      ],
+      "expectedState": [
+        "A"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 5,
+      "operation": "push('C')",
+      "before": [
+        "A"
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "A",
+        "C"
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "C"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 6,
+      "operation": "pop()",
+      "before": [
+        "A",
+        "C"
+      ],
+      "actualReturn": [
+        "OK",
+        "C"
+      ],
+      "actualState": [
+        "A"
+      ],
+      "expectedReturn": [
+        "OK",
+        "C"
+      ],
+      "expectedState": [
+        "A"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 7,
+      "operation": "pop()",
+      "before": [
+        "A"
+      ],
+      "actualReturn": [
+        "OK",
+        "A"
+      ],
+      "actualState": [],
+      "expectedReturn": [
+        "OK",
+        "A"
+      ],
+      "expectedState": [],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 8,
+      "operation": "pop()",
+      "before": [],
+      "actualReturn": [
+        "EMPTY",
+        null
+      ],
+      "actualState": [],
+      "expectedReturn": [
+        "EMPTY",
+        null
+      ],
+      "expectedState": [],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 9,
+      "operation": "top()",
+      "before": [],
+      "actualReturn": [
+        "EMPTY",
+        null
+      ],
+      "actualState": [],
+      "expectedReturn": [
+        "EMPTY",
+        null
+      ],
+      "expectedState": [],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 10,
+      "operation": "push(None)",
+      "before": [],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        null
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        null
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 11,
+      "operation": "top()",
+      "before": [
+        null
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        null
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        null
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "stack",
+      "candidateId": "C05",
+      "step": 12,
+      "operation": "pop()",
+      "before": [
+        null
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 1,
+      "operation": "enqueue('A')",
+      "before": [],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "A"
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "A"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 2,
+      "operation": "enqueue('B')",
+      "before": [
+        "A"
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "A",
+        "B"
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 3,
+      "operation": "enqueue('C')",
+      "before": [
+        "A",
+        "B"
+      ],
+      "actualReturn": [
+        "FULL",
+        null
+      ],
+      "actualState": [
+        "A",
+        "B"
+      ],
+      "expectedReturn": [
+        "FULL",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 4,
+      "operation": "dequeue()",
+      "before": [
+        "A",
+        "B"
+      ],
+      "actualReturn": [
+        "OK",
+        "A"
+      ],
+      "actualState": [
+        "B"
+      ],
+      "expectedReturn": [
+        "OK",
+        "A"
+      ],
+      "expectedState": [
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 5,
+      "operation": "enqueue('C')",
+      "before": [
+        "B"
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "B",
+        "C"
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "B",
+        "C"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 6,
+      "operation": "front()",
+      "before": [
+        "B",
+        "C"
+      ],
+      "actualReturn": [
+        "OK",
+        "B"
+      ],
+      "actualState": [
+        "B",
+        "C"
+      ],
+      "expectedReturn": [
+        "OK",
+        "B"
+      ],
+      "expectedState": [
+        "B",
+        "C"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 7,
+      "operation": "dequeue()",
+      "before": [
+        "B",
+        "C"
+      ],
+      "actualReturn": [
+        "OK",
+        "B"
+      ],
+      "actualState": [
+        "C"
+      ],
+      "expectedReturn": [
+        "OK",
+        "B"
+      ],
+      "expectedState": [
+        "C"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 8,
+      "operation": "dequeue()",
+      "before": [
+        "C"
+      ],
+      "actualReturn": [
+        "OK",
+        "C"
+      ],
+      "actualState": [],
+      "expectedReturn": [
+        "OK",
+        "C"
+      ],
+      "expectedState": [],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 9,
+      "operation": "dequeue()",
+      "before": [],
+      "actualReturn": [
+        "EMPTY",
+        null
+      ],
+      "actualState": [],
+      "expectedReturn": [
+        "EMPTY",
+        null
+      ],
+      "expectedState": [],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 10,
+      "operation": "front()",
+      "before": [],
+      "actualReturn": [
+        "EMPTY",
+        null
+      ],
+      "actualState": [],
+      "expectedReturn": [
+        "EMPTY",
+        null
+      ],
+      "expectedState": [],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 11,
+      "operation": "enqueue(None)",
+      "before": [],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        null
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        null
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 12,
+      "operation": "front()",
+      "before": [
+        null
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        null
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        null
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "queue",
+      "candidateId": "C06",
+      "step": 13,
+      "operation": "dequeue()",
+      "before": [
+        null
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 1,
+      "operation": "get(1)",
+      "before": [
+        "A",
+        "B",
+        "A"
+      ],
+      "actualReturn": [
+        "OK",
+        "B"
+      ],
+      "actualState": [
+        "A",
+        "B",
+        "A"
+      ],
+      "expectedReturn": [
+        "OK",
+        "B"
+      ],
+      "expectedState": [
+        "A",
+        "B",
+        "A"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 2,
+      "operation": "removeAt(2)",
+      "before": [
+        "A",
+        "B",
+        "A"
+      ],
+      "actualReturn": [
+        "OK",
+        "A"
+      ],
+      "actualState": [
+        "A",
+        "B"
+      ],
+      "expectedReturn": [
+        "OK",
+        "A"
+      ],
+      "expectedState": [
+        "A",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 3,
+      "operation": "insert(1, 'X')",
+      "before": [
+        "A",
+        "B"
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 4,
+      "operation": "get(2)",
+      "before": [
+        "A",
+        "X",
+        "B"
+      ],
+      "actualReturn": [
+        "OK",
+        "B"
+      ],
+      "actualState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "expectedReturn": [
+        "OK",
+        "B"
+      ],
+      "expectedState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 5,
+      "operation": "removeAt(-1)",
+      "before": [
+        "A",
+        "X",
+        "B"
+      ],
+      "actualReturn": [
+        "INDEX_ERROR",
+        null
+      ],
+      "actualState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "expectedReturn": [
+        "INDEX_ERROR",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 6,
+      "operation": "insert(99, 'Z')",
+      "before": [
+        "A",
+        "X",
+        "B"
+      ],
+      "actualReturn": [
+        "INDEX_ERROR",
+        null
+      ],
+      "actualState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "expectedReturn": [
+        "INDEX_ERROR",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 7,
+      "operation": "get(3)",
+      "before": [
+        "A",
+        "X",
+        "B"
+      ],
+      "actualReturn": [
+        "INDEX_ERROR",
+        null
+      ],
+      "actualState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "expectedReturn": [
+        "INDEX_ERROR",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 8,
+      "operation": "insert(3, None)",
+      "before": [
+        "A",
+        "X",
+        "B"
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "A",
+        "X",
+        "B",
+        null
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "X",
+        "B",
+        null
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 9,
+      "operation": "get(3)",
+      "before": [
+        "A",
+        "X",
+        "B",
+        null
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "A",
+        "X",
+        "B",
+        null
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "X",
+        "B",
+        null
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 10,
+      "operation": "removeAt(3)",
+      "before": [
+        "A",
+        "X",
+        "B",
+        null
+      ],
+      "actualReturn": [
+        "OK",
+        null
+      ],
+      "actualState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "expectedReturn": [
+        "OK",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 11,
+      "operation": "insert(True, 'Z')",
+      "before": [
+        "A",
+        "X",
+        "B"
+      ],
+      "actualReturn": [
+        "INDEX_ERROR",
+        null
+      ],
+      "actualState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "expectedReturn": [
+        "INDEX_ERROR",
+        null
+      ],
+      "expectedState": [
+        "A",
+        "X",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    },
+    {
+      "caseId": "list",
+      "candidateId": "C07",
+      "step": 12,
+      "operation": "removeAt(0)",
+      "before": [
+        "A",
+        "X",
+        "B"
+      ],
+      "actualReturn": [
+        "OK",
+        "A"
+      ],
+      "actualState": [
+        "X",
+        "B"
+      ],
+      "expectedReturn": [
+        "OK",
+        "A"
+      ],
+      "expectedState": [
+        "X",
+        "B"
+      ],
+      "returnMatches": true,
+      "stateMatches": true,
+      "passed": true
+    }
+  ],
+  "nativeContrasts": [
+    {
+      "id": "native_bounded_deque_discards_opposite_end",
+      "actualReturn": null,
+      "actualState": [
+        "B",
+        "C"
+      ],
+      "expectedReturn": null,
+      "expectedState": [
+        "B",
+        "C"
+      ],
+      "passed": true
+    },
+    {
+      "id": "native_list_large_insert_appends",
+      "actualReturn": null,
+      "actualState": [
+        "A",
+        "B",
+        "Z"
+      ],
+      "expectedReturn": null,
+      "expectedState": [
+        "A",
+        "B",
+        "Z"
+      ],
+      "passed": true
+    },
+    {
+      "id": "native_list_accepts_negative_index",
+      "actualReturn": "B",
+      "actualState": [
+        "A",
+        "B"
+      ],
+      "expectedReturn": "B",
+      "expectedState": [
+        "A",
+        "B"
+      ],
+      "passed": true
+    },
+    {
+      "id": "native_remove_value_removes_first_match",
+      "actualReturn": null,
+      "actualState": [
+        "B",
+        "A"
+      ],
+      "expectedReturn": null,
+      "expectedState": [
+        "B",
+        "A"
+      ],
+      "passed": true
+    }
+  ],
+  "sourceHistoricalRecordReusedAsCurrent": false,
+  "priorExercisesExecuted": false,
+  "learnerEvidenceWrites": 0,
+  "canonicalWrites": 0,
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "New original traces only; prior EX1 and historical runs not rerun",
+    "No concurrency, memory layout, performance benchmark, networking, service delivery or production test",
+    "Reading stored undo records does not implement editor undo/redo",
+    "No learner competence, official exam alignment or rights approval"
+  ]
+}

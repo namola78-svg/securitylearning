@@ -2,7 +2,7 @@
   "format": "securitylearning.editorial-practice",
   "formatRevision": 1,
   "moduleId": "editorial:20261024:queue:1",
-  "moduleRevision": "draft-2",
+  "moduleRevision": "draft-3",
   "locale": "ko-KR",
   "editorialOnly": true,
   "publishable": false,
@@ -66,7 +66,21 @@
       "assetIds": [
         "Q1",
         "Q1-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/100",
+        "entityId": "editorial:question:e470b4fb-4540-59e1-9cd3-db0cf8a91dd1",
+        "entitySha256": "32c5a9aed800278b4722b9c7b64a7e3bb9de5770e769f6100b1b39e3edac8dcf",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
     },
     {
       "id": "Q2",
@@ -123,7 +137,21 @@
       "assetIds": [
         "Q2",
         "Q2-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/101",
+        "entityId": "editorial:question:98f3f693-0625-5d06-902b-9e2c8b7c4633",
+        "entitySha256": "3d8ff619aa0097749920cd396d908ee050ec94f0e20d3aa357be17e275f1b3c8",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
     },
     {
       "id": "Q3",
@@ -180,7 +208,241 @@
       "assetIds": [
         "Q3",
         "Q3-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/102",
+        "entityId": "editorial:question:b3bfe92e-54b9-5169-b82c-7dc426b7440e",
+        "entitySha256": "d0ba4f97acfbfb902a925522e85d52e371ff41feed5d984bf81774c47d285394",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
+    },
+    {
+      "id": "Q4",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:fa7debc2-1239-50e1-9037-683c115be8cd",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/580",
+        "entityId": "editorial:question:fa7debc2-1239-50e1-9037-683c115be8cd",
+        "entitySha256": "b66f05aa62055cd900de41ae9dac52e83f9cae4a1bdd084aba180d84bcbfb00a",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C06",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "용량 2의 TeachingQueue에 A와 B가 있을 때 enqueue(C)의 반환과 직후 상태를 적어라.",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q4",
+      "modelAnswer": "(FULL, None), [A, B]다.",
+      "rationale": "이번 규칙은 새로운 접수를 거절하고 기존 항목을 유지한다.",
+      "assetIds": [
+        "Q4",
+        "Q4-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q4-R1",
+            "points": 1,
+            "text": "FULL, None 반환을 제시"
+          },
+          {
+            "id": "Q4-R2",
+            "points": 1,
+            "text": "기존 [A, B] 상태 보존을 설명"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    },
+    {
+      "id": "Q5",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:dfdce24e-1b22-5f90-b7f4-b9b1c7ef66c3",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/581",
+        "entityId": "editorial:question:dfdce24e-1b22-5f90-b7f4-b9b1c7ef66c3",
+        "entitySha256": "b7bb6cfb9885dd269aabb27a88aa923176526770908565c353b2d1aaf915c8e3",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO1"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f",
+        "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C06",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "보강 접수 표에서 C의 첫 접수는 실패하고 A 처리 뒤 두 번째 접수는 성공한다. 실제로 성공한 세 dequeue의 값은?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q5",
+      "modelAnswer": "A, B, C 순서다.",
+      "rationale": "실패한 첫 C 삽입을 처리 항목 수에 포함하지 않는다.",
+      "assetIds": [
+        "Q5",
+        "Q5-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q5-R1",
+            "points": 1,
+            "text": "A, B, C 처리 순서를 제시"
+          },
+          {
+            "id": "Q5-R2",
+            "points": 1,
+            "text": "실패한 첫 C를 접수 건수에서 제외"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    },
+    {
+      "id": "Q6",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:10f51237-8edb-58b4-96e0-fe80f8aaa5a7",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/582",
+        "entityId": "editorial:question:10f51237-8edb-58b4-96e0-fe80f8aaa5a7",
+        "entitySha256": "9aa5e2af0f2c49a05f1b957fc85f1b91d6c65003fa392b7696fa8051dac43444",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO2"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f",
+        "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C06",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "접수 상태 [B, C]에서 front를 두 번 호출하고 dequeue를 한 번 호출했다. 각 반환값과 마지막 상태는?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q6",
+      "modelAnswer": "front 두 번은 모두 (OK, B), dequeue도 (OK, B), 마지막은 [C]다.",
+      "rationale": "조회는 B를 남기고 제거만 대기열을 줄인다.",
+      "assetIds": [
+        "Q6",
+        "Q6-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q6-R1",
+            "points": 1,
+            "text": "조회 두 번·제거 한 번의 반환 B를 제시"
+          },
+          {
+            "id": "Q6-R2",
+            "points": 1,
+            "text": "최종 [C]와 조회/제거의 차이"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    },
+    {
+      "id": "Q7",
+      "kind": "ORIGINAL_SHORT_ANSWER",
+      "sourceEntityId": "editorial:question:4ca3d8eb-dc96-53f9-b600-6ab04d3d99b3",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/583",
+        "entityId": "editorial:question:4ca3d8eb-dc96-53f9-b600-6ab04d3d99b3",
+        "entitySha256": "6a3cdcdfd2ea618f6c82127338cc665cb59b4974ff5f49a3a09ae7e412d3e9a3",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C06",
+      "epistemicKind": "ORIGINAL_EDITORIAL",
+      "prompt": "신규 접수를 거절하려는 구현을 deque([A, B], maxlen=2)의 append(C)로 바꿨다. 어떤 계약 차이가 있는가?",
+      "contextRef": "lesson.ko.md#source-block-6",
+      "answerRef": "answers.ko.md#q7",
+      "modelAnswer": "기본 bounded deque append는 A를 버리고 [B, C]가 된다. 이번 계약은 FULL을 반환하고 [A, B]를 유지해야 한다.",
+      "rationale": "용량 제한만 같다고 실패 정책까지 같지는 않다.",
+      "assetIds": [
+        "Q7",
+        "Q7-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 2,
+        "authorship": "REPOSITORY_EDITORIAL_ADDITION",
+        "criteria": [
+          {
+            "id": "Q7-R1",
+            "points": 1,
+            "text": "기본 deque의 [B, C] 결과를 제시"
+          },
+          {
+            "id": "Q7-R2",
+            "points": 1,
+            "text": "자체 계약의 FULL·[A, B] 유지와 대조"
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
     }
   ],
   "exercises": [
@@ -351,13 +613,250 @@
       "assetIds": [
         "EX1",
         "EX1-EXPLANATION"
-      ]
+      ],
+      "currentSourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/105",
+        "entityId": "editorial:practice:809c9d7f-47d5-5cf4-9d48-4c037bd517a9",
+        "entitySha256": "166d3378b7a99a6d1ca62f85b29a5a5aecae69a106c6ec6ad0ec52a469e356d5",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "SOURCE_CONTENT_WITH_PRESERVED_REPOSITORY_RUBRIC"
+      }
+    },
+    {
+      "id": "EX2",
+      "kind": "ORIGINAL_CODE_TRACE_EXERCISE",
+      "sourceEntityId": "editorial:practice:348cd51c-a3bd-52b6-9e22-2652a2e23d48",
+      "sourceReference": {
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "versionId": "9",
+        "modifiedAt": "2026-10-24T21:36:00.294585Z",
+        "jsonPointer": "/entities/586",
+        "entityId": "editorial:practice:348cd51c-a3bd-52b6-9e22-2652a2e23d48",
+        "entitySha256": "cce7ede60c38056bd45971c6cdd40a45af57dc3c82266c691b4366339c8b2f60",
+        "snapshotFile": "source.snapshot.json",
+        "capturedOn": "2026-10-25",
+        "captureMode": "COMPLETE_LIBRARY_TEXT_EMBEDDED_JSON_VALUE",
+        "rawFileByteHashVerified": false,
+        "renderingRelationship": "EXACT_SOURCE_TEXT"
+      },
+      "objectiveIds": [
+        "LO4",
+        "LO1",
+        "LO2",
+        "LO3"
+      ],
+      "sourceObjectiveIds": [
+        "editorial:objective:e626a4de-2e7e-535c-86e5-fef76f0aa59f",
+        "editorial:objective:83d4e637-a83b-5599-b01a-9d25363741fb",
+        "editorial:objective:2191ea15-e039-5a18-925e-82ae325d74a3",
+        "editorial:objective:a572d683-983c-5cd6-ab3c-cbc8af9a44a7"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "conceptCandidateRef": "C06",
+      "epistemicKind": "SYNTHETIC_SCENARIO",
+      "title": "접수 실패와 재접수를 구분하기",
+      "prompt": "용량 2의 보강 표를 따라 접수 성공·거절·제거·조회 건수를 따로 기록한다.",
+      "tasks": [
+        "enqueue(C)의 첫·두 번째 시도 직후 반환과 상태를 비교한다.",
+        "성공한 접수만 세어 A·B·C의 처리 순서를 설명한다.",
+        "front와 dequeue, EMPTY와 저장된 None을 구분한다.",
+        "동일한 입력의 deque(maxlen=2) 결과와 이번 정책의 차이를 설명한다."
+      ],
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "첫 C",
+          "FULL, [A, B] 유지"
+        ],
+        [
+          "두 번째 C",
+          "A 제거 후 성공, [B, C]"
+        ],
+        [
+          "처리 순서",
+          "A → B → C"
+        ],
+        [
+          "빈 값 조회",
+          "12번째 front는 (OK, None), 상태 [None]"
+        ],
+        [
+          "구현 비교",
+          "기본 bounded deque append는 반대쪽 항목을 버림"
+        ]
+      ],
+      "sourceExecutionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "executionStatus": "PASS_SCOPED_NEW_TRACE_ONLY",
+      "executionReceipt": "../c04/execution.receipt.json",
+      "runtimeExecutedInThisTask": true,
+      "executionScope": "Only corresponding new source trace; learner performance and prior EX1 not executed",
+      "submissionTemplate": {
+        "columns": [
+          "연산",
+          "예상 반환",
+          "예상 상태",
+          "관찰 반환",
+          "관찰 상태",
+          "차이·근거"
+        ],
+        "rows": [
+          [
+            "enqueue('A')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "enqueue('B')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "enqueue('C')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "dequeue()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "enqueue('C')",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "front()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "dequeue()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "dequeue()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "dequeue()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "front()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "enqueue(None)",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "front()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "dequeue()",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answerRef": "answers.ko.md#ex2",
+      "assetIds": [
+        "EX2",
+        "EX2-EXPLANATION"
+      ],
+      "rubric": {
+        "maxPoints": 10,
+        "authorship": "SOURCE_EDITORIAL_RUBRIC_REUSED",
+        "criteria": [
+          {
+            "id": "EX2-R1",
+            "text": "거절·재접수 상태를 정확히 기록",
+            "points": 4
+          },
+          {
+            "id": "EX2-R2",
+            "text": "FIFO·조회와 제거를 구분",
+            "points": 3
+          },
+          {
+            "id": "EX2-R3",
+            "text": "None과 EMPTY를 구분",
+            "points": 1
+          },
+          {
+            "id": "EX2-R4",
+            "text": "기본 라이브러리와 계약 차이를 설명",
+            "points": 2
+          }
+        ],
+        "equivalentWordingAccepted": true
+      },
+      "observedTraceSteps": 13,
+      "receiptCaseId": "queue"
     }
   ],
   "scoring": {
-    "questionMaxPoints": 6,
-    "exerciseMaxPoints": 6,
-    "totalMaxPoints": 12,
+    "questionMaxPoints": 14,
+    "exerciseMaxPoints": 16,
+    "totalMaxPoints": 30,
     "automaticGrading": false,
     "passThreshold": null,
     "learnerEvidenceWrites": false,

@@ -93,3 +93,112 @@ ERROR·없음은 이 원고의 표시용 결과다. ERROR는 문자열 데이터
 - [NIST DADS: stack](https://xlinux.nist.gov/dads/HTML/stack.html), 정의·주석 관련 본문 확인 2026-10-24. 링크된 구현·논문 전체는 확인하지 않았다.
 
 기존 원고·통합 교재의 ID·개별 권리와 고정 커밋은 [module.json](module.json), 재사용·보강·미해결 검토는 [AUTHORING_REVIEW.md](AUTHORING_REVIEW.md)를 따른다.
+
+
+---
+
+## draft-3 추가 사례 — 2026-10-25
+
+위 원문은 draft-2를 보존했다. 그 안의 시점·문항 수·총점·미실행 설명은 이전 집필 단계 기록이다. 기존 문제·실습의 내용과 루브릭은 유지하며 현재 추가분과 module.json을 함께 읽는다. 신규 코드는 기존 종이 실습 EX1을 실행했다는 증거가 아니다.
+
+이번 보강은 성공·실패의 상태 코드와 반환값·남은 내용을 함께 추적한다. 이전 표의 ERROR는 추상 오류 표현이고, 새 구현은 EMPTY·FULL·INDEX_ERROR를 구분하는 별도 교육 계약이다. None도 정상 항목이므로 값 칸만으로 실패를 판단하지 않는다.
+
+### 추가 목표 LO4
+
+취소 기록을 LIFO로 추적하고 빈 상태와 None 항목의 성공을 구분한다.
+
+<a id="source-block-5"></a>
+
+### 실행 취소 기록: 가장 최근 변경부터 꺼낸다
+
+A는 제목 변경, B는 굵게 표시, C는 색상 변경의 기록이라고 하자. A와 B를 기록한 뒤 취소할 기록을 꺼내면 B다. 그 뒤 C를 기록하고 다시 취소하면 C가 먼저 나온다. 아래 표는 기록을 보관하고 꺼내는 순서만 구현한다. 편집기 문서를 실제로 되돌리는 역연산·재실행(redo)·분기 이력은 별도로 설계해야 한다.
+
+파이썬 list의 append와 마지막 pop을 스택 저장에 사용한다. top은 마지막 항목을 읽고 남긴다. 원래 list.pop이 빈 목록에 내는 예외 대신 이번 구현은 EMPTY를 반환하도록 먼저 검사한다. Python 표준 API 자체가 이 상태 튜플을 반환한다는 뜻은 아니다.
+
+원고 ID: `editorial:block:f5e1e9f1-d27c-5af5-9527-34260c67e4a3`. 참고: `editorial:reference:fe7fcf8f-b807-5002-8e7d-39a53fcdd2ca`.
+
+<a id="source-block-6"></a>
+
+### 반환 상태와 내용의 단계별 대조
+
+| 순서 | 연산 | 반환 (상태, 값) | 연산 뒤 상태 |
+| --- | --- | --- | --- |
+| 1 | push('A') | ('OK', None) | ['A'] |
+| 2 | push('B') | ('OK', None) | ['A', 'B'] |
+| 3 | top() | ('OK', 'B') | ['A', 'B'] |
+| 4 | pop() | ('OK', 'B') | ['A'] |
+| 5 | push('C') | ('OK', None) | ['A', 'C'] |
+| 6 | pop() | ('OK', 'C') | ['A'] |
+| 7 | pop() | ('OK', 'A') | [] |
+| 8 | pop() | ('EMPTY', None) | [] |
+| 9 | top() | ('EMPTY', None) | [] |
+| 10 | push(None) | ('OK', None) | [None] |
+| 11 | top() | ('OK', None) | [None] |
+| 12 | pop() | ('OK', None) | [] |
+
+자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다.
+
+원고 ID: `editorial:block:3d045f22-9e8e-54f4-a5a6-d9ea29e1172d`. 참고: 독자 교육 사례.
+
+<a id="source-block-7"></a>
+
+### None이라는 데이터와 빈 스택은 다르다
+
+표의 9번째 행까지는 빈 스택이다. 10번째에서 None을 넣으면 항목이 하나 존재한다. 11번째 top의 반환은 (OK, None)이며 상태는 [None]이다. 다음 pop은 성공해 실제 항목을 제거한다. EMPTY의 값 칸도 None이지만 상태 코드와 남은 항목 수가 다르다.
+
+조회 후 내용이 같아야 하고, 성공한 pop은 정확히 한 항목을 제거해야 한다. 빈 pop 실패는 다른 기록을 만들거나 기존 내용을 바꾸지 않아야 한다. 반환값만 맞는지 보지 말고 남은 상태까지 대조한다.
+
+원고 ID: `editorial:block:e0402710-19e4-592d-8c1f-d3da3f59dc00`. 참고: 독자 교육 사례.
+
+<a id="source-block-8"></a>
+
+### 직접 실행할 수 있는 교육용 구현
+
+```python
+class TeachingStack:
+    def __init__(self):
+        self._items = []
+
+    def snapshot(self):
+        return list(self._items)
+
+    def push(self, value):
+        self._items.append(value)
+        return ('OK', None)
+
+    def top(self):
+        if not self._items:
+            return ('EMPTY', None)
+        return ('OK', self._items[-1])
+
+    def pop(self):
+        if not self._items:
+            return ('EMPTY', None)
+        return ('OK', self._items.pop())
+```
+
+- 패키지 structure_examples.py의 같은 클래스 정의다.
+- 공개 snapshot은 평탄한 값 목록의 복사본이다. 중첩 객체 복사·동시 접근·성능을 검증한 예제가 아니다.
+
+원고 ID: `editorial:block:2bf1176c-5dc7-5143-b106-db17c83b13fa`. 참고: `editorial:reference:fe7fcf8f-b807-5002-8e7d-39a53fcdd2ca`.
+
+<a id="additional-cards"></a>
+
+### 추가 복습 카드
+
+| ID | 앞면 | 뒷면 |
+| --- | --- | --- |
+| FC3 | 스택의 (OK, None)과 (EMPTY, None)의 차이는? | 전자는 저장 항목을 성공적으로 읽거나 제거한 결과일 수 있다. 후자는 빈 상태로 실패했다. 상태 코드를 함께 본다. |
+| FC4 | 실행 취소 예제에서 검사할 두 결과는? | 꺼낸 기록과 남은 기록의 순서. 문서 역연산·redo까지 자동 구현되지는 않는다. |
+
+### 실행과 기술 원천의 경계
+
+공유 [예제 코드](../c04/structure_examples.py)·[기대 추적](../c04/trace-cases.json)·[실행기](../c04/verify_structure_examples.py)·[현재 관찰](../c04/execution.receipt.json)을 사용한다. 새 스택 12단계·큐 13단계·리스트 12단계와 기본 API 대조 4개를 한 번의 공유 실행으로 확인한다. 이 수를 각 모듈에 반복 합산하지 않는다. 현재 실행 환경과 파일 해시는 receipt에 기록하며 이전 원고 실행과 구분한다.
+
+공식 기준·기출문제는 복제하지 않았다. 정의·API 동작은 아래 기술 원천의 한정된 참고이고, 용량 2·FULL 거절·엄격한 위치 검사·상태 튜플은 독자 교육 계약이다. Python 문서 표시 판본 3.12.15와 현재 실행 Python 3.12.14를 동일 패치 판본으로 표시하지 않는다.
+
+- `editorial:reference:8dce5f85-969a-554c-aed8-56e06d3f3626` / T-NIST-2: [NIST DADS: stack](https://xlinux.nist.gov/dads/HTML/stack.html) — Definition and Note. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
+
+- `editorial:reference:fe7fcf8f-b807-5002-8e7d-39a53fcdd2ca` / DS-PY-TUTORIAL: [Python 3.12 — Data Structures](https://docs.python.org/3.12/tutorial/datastructures.html) — §5.1, §5.1.1, §5.1.2. 2026-10-25 관련 본문 재확인. Q-Net 범위·매핑 승인 근거가 아니다.
+
+출제기준 참조는 module.json의 programme·conceptBinding·mappingReferences에 연결했다. 이전 고정 기록의 버전·PDF 위치를 승계했으며 이번에 공식 PDF를 재판독하지 않았다. PROPOSED/UNRESOLVED를 확정 출제범위로 승격하지 않는다. 전문가·저작권·정식 온톨로지/매핑·운영 공개는 HOLD다.
