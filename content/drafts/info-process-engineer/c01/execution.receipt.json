@@ -1,0 +1,67 @@
+{
+  "format": "securitylearning.editorial-example-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASSED",
+  "executedAt": "2026-10-25T06:24:06.525783+09:00",
+  "pythonVersion": "3.12.14",
+  "scope": "C01_SYNTHETIC_ARITHMETIC_ONLY_NOT_SYSTEM_MEASUREMENT",
+  "successfulCount": 20,
+  "failureCount": 1,
+  "attemptCount": 21,
+  "successMeanMs": "152.5",
+  "percentileMethod": "NEAREST_RANK_CEILING",
+  "p95Rank": 19,
+  "successP95Ms": 250,
+  "maximumSuccessMs": 900,
+  "errorFraction": "1/21",
+  "errorPercentDecimal": "4.761904761904761904761904762",
+  "errorPercentTwoDecimals": "4.76",
+  "sampleVsProposedGoals": {
+    "latencyGoalMetInSyntheticSample": true,
+    "errorGoalMetInSyntheticSample": false
+  },
+  "checks": [
+    {
+      "name": "success_mean",
+      "passed": true
+    },
+    {
+      "name": "nearest_rank_p95",
+      "passed": true
+    },
+    {
+      "name": "maximum_success_latency",
+      "passed": true
+    },
+    {
+      "name": "failure_over_all_attempts",
+      "passed": true
+    },
+    {
+      "name": "proposed_goals_evaluated_separately",
+      "passed": true
+    }
+  ],
+  "checkCount": 5,
+  "inputFilesSha256": {
+    "synthetic-data.json": "883e9625fb2e490d9aada730d52367d2dd31bc05527337c1f450b19fd15c37ef",
+    "verify_synthetic_statistics.py": "a98ae8fe8d5b1fdb699e96be5bc882f252fda60aa3f2dd8cf90e6f3f9b89debb"
+  },
+  "actualSystemMeasured": false,
+  "bottleneckIdentified": false,
+  "operationalTargetApproval": false,
+  "notExecuted": [
+    "REAL_LOG_ANALYSIS",
+    "LOAD_GENERATION",
+    "DATABASE_MEASUREMENT",
+    "TUNING",
+    "PRODUCT_TESTS"
+  ],
+  "limits": [
+    "Synthetic inputs transcribed from existing original prose",
+    "Proposed future conditions do not describe an observed environment",
+    "No general C01 evidence, official mapping, expert, rights or publication approval"
+  ],
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

@@ -1,0 +1,62 @@
+{
+  "format": "securitylearning.editorial-synthetic-statistics-input",
+  "formatRevision": 1,
+  "sourceReference": {
+    "snapshotFile": "source.snapshot.json",
+    "jsonPointer": "/entities/13",
+    "entityId": "editorial:block:0b36224b-c1e4-5720-8b3f-be794b397e89",
+    "entitySha256": "a32b3be5871004d1b9ce78065ad558c4a016ee7caf9b9096d4a2443bfd56c448",
+    "hashMeaning": "CANONICAL_SEMANTIC_JSON_NOT_RAW_LIBRARY_BYTES",
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "libraryVersionId": "7",
+    "libraryModifiedAt": "2026-10-24T21:21:16.958346Z",
+    "capturedLibraryEntityPointer": "/entities/547"
+  },
+  "derivation": "VALUES_TRANSCRIBED_FROM_EXISTING_ORIGINAL_TEACHING_PROSE_NOT_LOGS",
+  "successfulLatenciesMs": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    200,
+    250,
+    900
+  ],
+  "failureCount": 1,
+  "percentileMethod": "NEAREST_RANK_CEILING",
+  "percentile": "0.95",
+  "proposedThresholds": {
+    "successP95MaxMs": 300,
+    "errorRateMaxPercent": "1"
+  },
+  "proposedFutureConditions": {
+    "apiVersion": "vNext",
+    "dataRows": 100000,
+    "requestsPerSecond": 10,
+    "warmupThenDurationMinutes": 5
+  },
+  "actualConditions": {
+    "apiVersion": null,
+    "dataRows": null,
+    "requestsPerSecond": null,
+    "cacheState": null,
+    "failureClassification": null
+  },
+  "scope": "SYNTHETIC_ARITHMETIC_NOT_MEASUREMENT",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

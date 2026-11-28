@@ -1,5 +1,7 @@
 # 학습 콘텐츠 편집 초안
 
+[정보처리기사 17개 개념 후보 모듈 색인](CANDIDATE_MODULE_INDEX.md) · [동기화 차이·기계 판독 메타데이터](CANDIDATE_MODULE_INDEX.json). 후보마다 원고 경로가 있다는 뜻이며 최신 반영·교재 완성·공식 범위/공개 승인을 뜻하지 않는다.
+
 이 디렉터리는 실제 교재 집필을 위한 편집 원고다. 앱용 SYNTHETIC fixture나 canonical 온톨로지를 대체하지 않는다. 현재 main에는 별도 집필 파일 규약이 없어, 기존 `CANONICAL_DATA_MODEL.md`의 learning_content/question/explanation/practical_exercise 구분과 `CONTENT_RIGHTS_GATE.md`의 개별 권리 메타데이터를 따르는 추가 구조를 제안한다.
 
 - [C02 모듈 메타데이터](drafts/info-process-engineer/c02/module.json)
@@ -71,6 +73,16 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 | C15 입력값 검증 | [읽기](drafts/info-process-engineer/c15/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c15/practice.ko.json) | [답안](drafts/info-process-engineer/c15/answers.ko.md) | [예약 검증](drafts/info-process-engineer/c15/booking_example.py) · [16사례](drafts/info-process-engineer/c15/booking-cases.json) · [문서 읽기](drafts/info-process-engineer/c15/secure_read_example.py) · [재구성 fixture](drafts/info-process-engineer/c15/flow-scenarios.json) · [실행기](drafts/info-process-engineer/c15/verify_security_examples.py) · [현재 관찰](drafts/info-process-engineer/c15/execution.receipt.json) | [정보](drafts/info-process-engineer/c15/module.json) · [출처](drafts/info-process-engineer/c15/source.snapshot.json) · [검토](drafts/info-process-engineer/c15/AUTHORING_REVIEW.md) |
 
 [보안 설계·입력 검증 묶음의 재사용·검토 기록](SECURITY_DESIGN_VALIDATION_AUTHORING_REVIEW.md)
+
+C01은 현행의 관찰 근거·가설·목표 요구를 나누어 기록하는 입문 원고다. 가상 통계 계산과 실제 시스템 계측을 구분한다.
+
+- [C01 학습 본문](drafts/info-process-engineer/c01/lesson.ko.md)
+- [C01 10문항·2실습](drafts/info-process-engineer/c01/practice.ko.json)
+- [C01 정답·해설](drafts/info-process-engineer/c01/answers.ko.md)
+- [C01 모듈 정보](drafts/info-process-engineer/c01/module.json) · [원본 고정](drafts/info-process-engineer/c01/source.snapshot.json) · [검토 인계](drafts/info-process-engineer/c01/AUTHORING_REVIEW.md)
+- [가상 수치](drafts/info-process-engineer/c01/synthetic-data.json) · [산술 실행기](drafts/info-process-engineer/c01/verify_synthetic_statistics.py) · [현재 계산 결과](drafts/info-process-engineer/c01/execution.receipt.json)
+
+[C01 집필·17후보 연결 점검 기록](AS_IS_ANALYSIS_AUTHORING_REVIEW.md)
 
 본문과 문항은 독자 집필한 교육 자료이며, 가상 사례만 SYNTHETIC이다. 공식 문항·기출문제·공식 교재가 아니다. `ORIGINAL_EDITORIAL_DRAFT`는 집필 성격만 표현하며 기존 DTO의 dataset lane이나 승인 enum에 새 값을 추가하지 않는다.
 
