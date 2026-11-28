@@ -10,41 +10,42 @@
     "bundleRevision": "revision-3"
   },
   "repositoryParent": {
-    "pr": 61,
-    "head": "b86d4d49a62d5724b7c74939aa70183a0b09e0b9",
-    "tree": "d81a3c5e3f14878e8d46768428d1647693ca239b"
+    "pr": 62,
+    "head": "1ce7d924a98fbce5f81d5139a32e9e54e5c03071",
+    "tree": "807d22cd7f3de0ce1153be237498ebc63fefd3f4"
   },
   "latestHandbookAtCapture": {
     "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
     "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
-    "modifiedAt": "2026-10-24T21:21:16.958346Z",
-    "versionId": "7",
+    "modifiedAt": "2026-10-24T21:28:44.813594Z",
+    "versionId": "8",
     "format": "SecurityLearning.EditorialLearningBundle",
-    "contentRevision": "1.7-routine-cases-draft",
+    "contentRevision": "1.8-relation-sql-draft",
     "counts": {
-      "LearningObjective": 89,
-      "ContentBlock": 238,
-      "Question": 194,
-      "Flashcard": 118,
-      "PracticalExercise": 39,
+      "LearningObjective": 91,
+      "ContentBlock": 250,
+      "Question": 202,
+      "Flashcard": 122,
+      "PracticalExercise": 41,
       "Lesson": 24,
-      "TechnicalReference": 63
+      "TechnicalReference": 68
     }
   },
   "counts": {
     "candidateModules": 17,
     "unresolvedMappingCandidates": 38,
-    "repositoryQuestions": 108,
-    "repositoryCards": 68,
-    "repositoryExercises": 21,
-    "repositoryObjectives": 57,
-    "assetHoldRecords": 449,
-    "syncReviewRequired": 12,
+    "repositoryQuestions": 116,
+    "repositoryCards": 72,
+    "repositoryExercises": 23,
+    "repositoryObjectives": 59,
+    "assetHoldRecords": 502,
+    "preservedVariantReviewRequired": 2,
+    "syncReviewRequired": 11,
     "latestHandbookCandidateSubset": {
-      "questions": 152,
-      "cards": 90,
-      "exercises": 32,
-      "objectives": 68
+      "questions": 160,
+      "cards": 94,
+      "exercises": 34,
+      "objectives": 70
     }
   },
   "modules": [
@@ -55,8 +56,8 @@
       "moduleId": "editorial:20261024:as-is-analysis:1",
       "moduleRevision": "draft-1",
       "programmeId": "cred:info_process_engineer",
-      "originDraftPr": null,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originDraftPr": 62,
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c01/lesson.ko.md",
@@ -201,6 +202,7 @@
       },
       "freshness": {
         "status": "SELECTED_ENTITIES_MATCH_AT_CAPTURE",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [],
         "assetLinkComparisons": {
@@ -286,33 +288,33 @@
       "titleKo": "소프트웨어 요구사항 검토",
       "definitionRevision": "draft-1",
       "moduleId": "editorial:20261024:requirements-review:1",
-      "moduleRevision": "draft-2",
+      "moduleRevision": "draft-3",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 53,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c02/lesson.ko.md",
-          "blobSha": "4cb64df771e58c6e878660067a7888ffa69ba672"
+          "blobSha": "8a6033155b4004b33ca5c809950ba1a3f85fe452"
         },
         "practice": {
           "path": "drafts/info-process-engineer/c02/practice.ko.json",
-          "blobSha": "2f191d0a9619cecb796aaa84d7ff31108f0a4766"
+          "blobSha": "79f660e4addbdbcb6e235bee17cfe185069c23f4"
         },
         "answers": {
           "path": "drafts/info-process-engineer/c02/answers.ko.md",
-          "blobSha": "c1f8b92755eaf916da5b3a633604d20132608f45"
+          "blobSha": "cc2b2719704b45a5c55aeaf5b6284c95a5f01f3b"
         },
         "metadata": {
           "path": "drafts/info-process-engineer/c02/module.json",
-          "blobSha": "de628a4c7ea9079ef0b0f15cfd987002f6ec034d"
+          "blobSha": "5d50a9b2573b66e2c8813804d2582d3095ea7630"
         }
       },
       "repositoryCounts": {
-        "objectives": 3,
-        "questions": 6,
-        "cards": 4,
-        "exercises": 1
+        "objectives": 4,
+        "questions": 10,
+        "cards": 6,
+        "exercises": 2
       },
       "latestHandbookCounts": {
         "objectives": 4,
@@ -320,7 +322,7 @@
         "cards": 6,
         "exercises": 2
       },
-      "assetHoldRecords": 19,
+      "assetHoldRecords": 44,
       "mappingCandidates": [
         {
           "id": "M02",
@@ -430,52 +432,60 @@
         }
       ],
       "sourceCaptureRecord": {
-        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
-        "name": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
-        "fragment": "lesson-C02",
-        "editorialId": "editorial:20261024:requirements-review:1",
-        "treatment": "CONTINUATION_NOT_NEW_INDEPENDENT_LESSON",
-        "sourceUnchanged": true,
-        "currentSourceReadOn": "2026-10-24",
-        "originalFileCreatedAt": "2026-10-24T10:59:49.653544Z",
-        "versionId": null
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "versionId": "8",
+        "format": "SecurityLearning.EditorialLearningBundle",
+        "contentRevision": "1.8-relation-sql-draft",
+        "counts": {
+          "LearningObjective": 91,
+          "ContentBlock": 250,
+          "Question": 202,
+          "Flashcard": 122,
+          "PracticalExercise": 41,
+          "Lesson": 24,
+          "TechnicalReference": 68
+        },
+        "snapshotFile": "source.snapshot.json",
+        "entitiesSha256": "5c00c51936d5657662acd755bff78ad198a2a9a3e3ef63e443399e77b1c34a2d",
+        "reconciliationFile": "source.reconciliation.json",
+        "syncState": "ADDITIONS_LINKED_LEGACY_VARIANTS_REQUIRE_REVIEW",
+        "previousCaptureMeaning": "priorDraft and earlier checkedOn dates remain historical records"
       },
       "freshness": {
-        "status": "SYNC_REVIEW_REQUIRED",
-        "method": "LIMITED_COUNTS_AND_EXACT_PROMPT_COMPARISON_NO_FROZEN_SOURCE_ENTITY_SNAPSHOT",
+        "status": "ADDITIONS_LINKED_PRESERVED_VARIANTS_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": true,
+        "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
           "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
-          "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
-          "editorial:question:89871c7e-b65b-5b8f-bc2c-91b8141afdca",
-          "editorial:question:ae90d1fd-49a8-5011-bcb1-418e4f7ff577",
-          "editorial:question:e5e5be8b-43b5-5df7-a696-270e17ade653",
-          "editorial:question:7fa7db3b-e7bf-54b3-949d-b821e830d9ac"
+          "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454"
         ],
         "assetLinkComparisons": {
           "objectives": {
-            "method": "COUNTS_ONLY_NO_COMPLETE_PRIOR_EDITORIAL_IDS",
-            "latestMinusRepositoryCount": 1,
-            "missingLatestIds": null,
-            "repositoryIdsAbsentFromLatest": null
+            "method": "EDITORIAL_ID_SET_COMPARISON",
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
+            "repositoryIdsAbsentFromLatest": []
           },
           "questions": {
-            "method": "COUNTS_ONLY_NO_COMPLETE_PRIOR_EDITORIAL_IDS",
-            "latestMinusRepositoryCount": 4,
-            "missingLatestIds": null,
-            "repositoryIdsAbsentFromLatest": null
+            "method": "EDITORIAL_ID_SET_COMPARISON",
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
+            "repositoryIdsAbsentFromLatest": []
           },
           "cards": {
-            "method": "COUNTS_ONLY_NO_COMPLETE_PRIOR_EDITORIAL_IDS",
-            "latestMinusRepositoryCount": 2,
-            "missingLatestIds": null,
-            "repositoryIdsAbsentFromLatest": null
+            "method": "EDITORIAL_ID_SET_COMPARISON",
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
+            "repositoryIdsAbsentFromLatest": []
           },
           "exercises": {
-            "method": "COUNTS_ONLY_NO_COMPLETE_PRIOR_EDITORIAL_IDS",
-            "latestMinusRepositoryCount": 1,
-            "missingLatestIds": null,
-            "repositoryIdsAbsentFromLatest": null
+            "method": "EDITORIAL_ID_SET_COMPARISON",
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
+            "repositoryIdsAbsentFromLatest": []
           }
         },
         "unmatchedRepositoryQuestionPrompts": [
@@ -484,15 +494,51 @@
           "이 모듈을 학습하면 UML·애자일·요구 도출 전체를 다루고 완성품 시험도 통과한 것으로 볼 수 있는가?"
         ],
         "snapshotComparison": {
-          "available": false,
-          "capturedEntries": null,
-          "unchangedIds": [],
+          "available": true,
+          "capturedEntries": 38,
+          "unchangedIds": [
+            "editorial:lesson:de843af8-6cc1-5d81-8664-16eda0926661",
+            "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+            "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+            "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+            "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+            "editorial:block:70682dff-991e-5cc8-bdf3-7c58ed6283f6",
+            "editorial:block:1ce23eb0-2373-543e-952d-d81fa68a91a1",
+            "editorial:block:a1bc004f-ad8d-50e3-90c6-e7bf15476feb",
+            "editorial:block:f911e09a-342f-5177-9ba6-d50969778891",
+            "editorial:block:22d49618-cc34-51f3-b728-fb44eea6b462",
+            "editorial:block:a5d55709-2929-5f4b-8027-5f3c5d54ab65",
+            "editorial:block:c1463f15-457d-587e-886a-20b2274f1c70",
+            "editorial:block:0973527d-d011-550e-bc21-bcf9362c8e7d",
+            "editorial:block:db211032-b028-5088-af48-4a62c3cdf7fb",
+            "editorial:block:9d8c607e-3800-5376-a3a1-776ded97a3cd",
+            "editorial:block:1013d8de-5124-5a31-9a9d-1206f341fb3c",
+            "editorial:block:a8dc2b5a-e3ce-55c1-af19-ae2829040b35",
+            "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790",
+            "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
+            "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
+            "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5",
+            "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793",
+            "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
+            "editorial:question:89871c7e-b65b-5b8f-bc2c-91b8141afdca",
+            "editorial:question:ae90d1fd-49a8-5011-bcb1-418e4f7ff577",
+            "editorial:question:e5e5be8b-43b5-5df7-a696-270e17ade653",
+            "editorial:question:7fa7db3b-e7bf-54b3-949d-b821e830d9ac",
+            "editorial:flashcard:9484983a-7f48-5718-8b36-8c34c3e01a75",
+            "editorial:flashcard:363fe538-f316-59e3-a39f-665fb9fc9725",
+            "editorial:flashcard:0730b3d6-2746-515e-895b-c9d32e992ceb",
+            "editorial:flashcard:878a834d-8361-51e1-9f81-d7792dc0883e",
+            "editorial:flashcard:d82383fd-622c-5115-b9a8-817159d1b319",
+            "editorial:flashcard:cdd2e095-2c88-52e8-a20c-a51a57b7655e",
+            "editorial:practice:05d68df2-cb92-5cf0-bf64-cce34a309287",
+            "editorial:practice:2e5646e6-1027-596b-86f6-8491853b6eea",
+            "editorial:reference:3073682e-f6f8-52d3-914f-26c358243445",
+            "editorial:reference:a2b02d5e-71d0-589a-8fbc-87b89cebbcb5",
+            "editorial:reference:c6f13916-de4a-510d-bcc7-d69f05b865f5"
+          ],
           "changedIds": [],
           "absentFromLatestIds": [],
-          "limits": [
-            "No full prior entity-value comparison possible from a local source snapshot",
-            "Matching prompts/counts do not establish lesson, answer or objective text identity"
-          ]
+          "limits": []
         },
         "meaning": "Editorial synchronization review only; no automatic source rewrite or semantic approval"
       },
@@ -504,33 +550,33 @@
       "titleKo": "분석모델 검토",
       "definitionRevision": "draft-2",
       "moduleId": "editorial:20261024:analysis-model-review:1",
-      "moduleRevision": "draft-2",
+      "moduleRevision": "draft-3",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 55,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c03/lesson.ko.md",
-          "blobSha": "fe18a3c479f04d6bd94b0721aeecfdf5ef0a20ac"
+          "blobSha": "1a0b78950b3f1b904c95a6a1bba3e9d6e9882ab5"
         },
         "practice": {
           "path": "drafts/info-process-engineer/c03/practice.ko.json",
-          "blobSha": "7c12324de9475bdeed40530558889c661865b6ca"
+          "blobSha": "e5706a9f553b241ae3afaeeedd879e4fb8c2ff85"
         },
         "answers": {
           "path": "drafts/info-process-engineer/c03/answers.ko.md",
-          "blobSha": "e3ece8d1424ed82a61eb61d01a931f31d217154e"
+          "blobSha": "a0b81f96f1ed74992173a4c1fb32867e216ffaed"
         },
         "metadata": {
           "path": "drafts/info-process-engineer/c03/module.json",
-          "blobSha": "4dab8d96472f0650f3e8edb62e5b927978561f52"
+          "blobSha": "7adbd57e1f22f44a681dd02e9b7dd9ef68f75979"
         }
       },
       "repositoryCounts": {
-        "objectives": 3,
-        "questions": 6,
-        "cards": 4,
-        "exercises": 1
+        "objectives": 4,
+        "questions": 10,
+        "cards": 6,
+        "exercises": 2
       },
       "latestHandbookCounts": {
         "objectives": 4,
@@ -538,7 +584,7 @@
         "cards": 6,
         "exercises": 2
       },
-      "assetHoldRecords": 19,
+      "assetHoldRecords": 47,
       "mappingCandidates": [
         {
           "id": "M03",
@@ -648,55 +694,63 @@
         }
       ],
       "sourceCaptureRecord": {
-        "libraryFileId": "libfile_955c9f273f408191a31a2f10b9e72549",
-        "name": "SecurityLearning-Review-and-DB-Routine-Lessons-20261024.html",
-        "fragment": "lesson-C03",
-        "editorialId": "editorial:20261024:analysis-model-review:1",
-        "treatment": "CONTINUATION_NOT_NEW_INDEPENDENT_LESSON",
-        "sourceUnchanged": true,
-        "currentSourceReadOn": "2026-10-24",
-        "originalFileCreatedAt": "2026-10-24T10:59:49.653544Z",
-        "versionId": null
+        "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+        "modifiedAt": "2026-10-24T21:28:44.813594Z",
+        "versionId": "8",
+        "format": "SecurityLearning.EditorialLearningBundle",
+        "contentRevision": "1.8-relation-sql-draft",
+        "counts": {
+          "LearningObjective": 91,
+          "ContentBlock": 250,
+          "Question": 202,
+          "Flashcard": 122,
+          "PracticalExercise": 41,
+          "Lesson": 24,
+          "TechnicalReference": 68
+        },
+        "snapshotFile": "source.snapshot.json",
+        "entitiesSha256": "1c3d0e8a353b21a39a3ca4b69886d2caf1f9d5482be38094791424959ae998d5",
+        "reconciliationFile": "source.reconciliation.json",
+        "syncState": "ADDITIONS_LINKED_LEGACY_VARIANTS_REQUIRE_REVIEW",
+        "previousCaptureMeaning": "priorDraft and earlier checkedOn dates remain historical records"
       },
       "freshness": {
-        "status": "SYNC_REVIEW_REQUIRED",
-        "method": "LIMITED_COUNTS_AND_EXACT_PROMPT_COMPARISON_NO_FROZEN_SOURCE_ENTITY_SNAPSHOT",
+        "status": "ADDITIONS_LINKED_PRESERVED_VARIANTS_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": true,
+        "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:78b95a97-8ed9-5877-9726-9b0e6d46d0e2",
           "editorial:question:06a9e0bf-ff59-58ee-a8c4-5b2298d06bb0",
           "editorial:question:517de228-a431-5529-b295-e2cf60d94fd8",
           "editorial:question:81d8bf80-1dc7-5a0c-9639-9cc4854a9415",
           "editorial:question:65426e06-aae4-522a-9da4-28b9e50382e5",
-          "editorial:question:ca3f2108-5841-5732-8a33-5cd8c597163e",
-          "editorial:question:9363f7bf-1059-530b-8db9-e1b7f71437db",
-          "editorial:question:090c207e-a546-56d6-b6f6-a4645a36fa0f",
-          "editorial:question:fcc93619-bd7d-593f-a716-47fe199e0789",
-          "editorial:question:2d8d4ddd-0877-5fab-b48c-04aad3d98a90"
+          "editorial:question:ca3f2108-5841-5732-8a33-5cd8c597163e"
         ],
         "assetLinkComparisons": {
           "objectives": {
-            "method": "COUNTS_ONLY_NO_COMPLETE_PRIOR_EDITORIAL_IDS",
-            "latestMinusRepositoryCount": 1,
-            "missingLatestIds": null,
-            "repositoryIdsAbsentFromLatest": null
+            "method": "EDITORIAL_ID_SET_COMPARISON",
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
+            "repositoryIdsAbsentFromLatest": []
           },
           "questions": {
-            "method": "COUNTS_ONLY_NO_COMPLETE_PRIOR_EDITORIAL_IDS",
-            "latestMinusRepositoryCount": 4,
-            "missingLatestIds": null,
-            "repositoryIdsAbsentFromLatest": null
+            "method": "EDITORIAL_ID_SET_COMPARISON",
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
+            "repositoryIdsAbsentFromLatest": []
           },
           "cards": {
-            "method": "COUNTS_ONLY_NO_COMPLETE_PRIOR_EDITORIAL_IDS",
-            "latestMinusRepositoryCount": 2,
-            "missingLatestIds": null,
-            "repositoryIdsAbsentFromLatest": null
+            "method": "EDITORIAL_ID_SET_COMPARISON",
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
+            "repositoryIdsAbsentFromLatest": []
           },
           "exercises": {
-            "method": "COUNTS_ONLY_NO_COMPLETE_PRIOR_EDITORIAL_IDS",
-            "latestMinusRepositoryCount": 1,
-            "missingLatestIds": null,
-            "repositoryIdsAbsentFromLatest": null
+            "method": "EDITORIAL_ID_SET_COMPARISON",
+            "latestMinusRepositoryCount": 0,
+            "missingLatestIds": [],
+            "repositoryIdsAbsentFromLatest": []
           }
         },
         "unmatchedRepositoryQuestionPrompts": [
@@ -708,15 +762,54 @@
           "M-v2와 다섯 시나리오를 대조하면 UML 전체 검토와 제품 보안 시험이 끝났는가?"
         ],
         "snapshotComparison": {
-          "available": false,
-          "capturedEntries": null,
-          "unchangedIds": [],
+          "available": true,
+          "capturedEntries": 41,
+          "unchangedIds": [
+            "editorial:lesson:4543ab72-a02b-5178-9829-7d0c240e5343",
+            "editorial:objective:a3c1dd90-888a-57a7-bb0f-3e893ed2da69",
+            "editorial:objective:67941294-79b1-5c8a-8f0c-b6919d7a5baa",
+            "editorial:objective:9a3fb6e7-cb52-5cfb-8613-03a75931a1dc",
+            "editorial:objective:8504aa32-a82b-5974-9df5-ef192035d493",
+            "editorial:block:06bf8657-99f5-5d49-a575-deeca63ac7cd",
+            "editorial:block:44d9b5c4-fb65-5968-907d-453bc91c6e19",
+            "editorial:block:8648a1c6-9ff1-504b-b414-157392e49e35",
+            "editorial:block:03f81e3b-d3ff-5723-881d-887316d8b8ff",
+            "editorial:block:7041a4ff-3d2f-5b4e-bb16-3075945c1636",
+            "editorial:block:c9f5ffd5-9d82-54b0-aab9-121ca9f477ed",
+            "editorial:block:3836d157-bcf8-5557-996b-7d1a182104d6",
+            "editorial:block:64aeeba0-4838-548d-a8b9-69f71ef4b01d",
+            "editorial:block:ff08ba94-385d-5ac9-a2e2-2a173e25a67c",
+            "editorial:block:f32aa6ca-81ab-5c16-894f-9c2cdbc95c4e",
+            "editorial:block:e7c8d13a-bc25-5d6c-bdb0-6dad35dc4c52",
+            "editorial:block:7d7d467d-6b77-5033-9634-ded40115102c",
+            "editorial:block:720c1e11-1a3b-53d3-93cd-b8964d5ba4c2",
+            "editorial:block:36950af2-d07d-5eb4-8f6f-51ab2e98790e",
+            "editorial:block:4ec112e4-b4ba-5be2-81dd-5ce57996f8fe",
+            "editorial:question:78b95a97-8ed9-5877-9726-9b0e6d46d0e2",
+            "editorial:question:06a9e0bf-ff59-58ee-a8c4-5b2298d06bb0",
+            "editorial:question:517de228-a431-5529-b295-e2cf60d94fd8",
+            "editorial:question:81d8bf80-1dc7-5a0c-9639-9cc4854a9415",
+            "editorial:question:65426e06-aae4-522a-9da4-28b9e50382e5",
+            "editorial:question:ca3f2108-5841-5732-8a33-5cd8c597163e",
+            "editorial:question:9363f7bf-1059-530b-8db9-e1b7f71437db",
+            "editorial:question:090c207e-a546-56d6-b6f6-a4645a36fa0f",
+            "editorial:question:fcc93619-bd7d-593f-a716-47fe199e0789",
+            "editorial:question:2d8d4ddd-0877-5fab-b48c-04aad3d98a90",
+            "editorial:flashcard:db347c25-0229-5167-8faf-6a220758adb3",
+            "editorial:flashcard:f6e6e4c1-52c5-5087-bfb9-f706f5fd9a83",
+            "editorial:flashcard:c8167731-d8fd-5c61-9792-7917dbfc55bc",
+            "editorial:flashcard:46bee7c4-5793-50d2-8c76-cd9fe7abae71",
+            "editorial:flashcard:6b6cd9e1-74f6-53c3-afa7-ec5d7122cf31",
+            "editorial:flashcard:9ec37a10-0400-5bc6-860c-1b2de806535d",
+            "editorial:practice:eff1eb0e-7d3f-5d0d-b02b-42fd7d6352c9",
+            "editorial:practice:a22ee2d0-1ba7-5487-9e23-13a0777c6c82",
+            "editorial:reference:79bdf387-9562-57cc-b544-96c0e9c1932e",
+            "editorial:reference:3073682e-f6f8-52d3-914f-26c358243445",
+            "editorial:reference:55b18ae4-5bf0-5900-a1c8-c1a4c49e7710"
+          ],
           "changedIds": [],
           "absentFromLatestIds": [],
-          "limits": [
-            "No full prior entity-value comparison possible from a local source snapshot",
-            "Matching prompts/counts do not establish lesson, answer or objective text identity"
-          ]
+          "limits": []
         },
         "meaning": "Editorial synchronization review only; no automatic source rewrite or semantic approval"
       },
@@ -731,7 +824,7 @@
       "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 56,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c04/lesson.ko.md",
@@ -847,6 +940,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "LIMITED_COUNTS_AND_EXACT_PROMPT_COMPARISON_NO_FROZEN_SOURCE_ENTITY_SNAPSHOT",
         "missingLatestQuestionIdsByExactPromptComparison": [],
         "assetLinkComparisons": {
@@ -900,7 +994,7 @@
       "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 56,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c05/lesson.ko.md",
@@ -982,6 +1076,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "LIMITED_COUNTS_AND_EXACT_PROMPT_COMPARISON_NO_FROZEN_SOURCE_ENTITY_SNAPSHOT",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:5e6e377a-b1be-5c5d-8c1e-bed1fc92da07",
@@ -1052,7 +1147,7 @@
       "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 56,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c06/lesson.ko.md",
@@ -1134,6 +1229,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "LIMITED_COUNTS_AND_EXACT_PROMPT_COMPARISON_NO_FROZEN_SOURCE_ENTITY_SNAPSHOT",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:fa7debc2-1239-50e1-9037-683c115be8cd",
@@ -1204,7 +1300,7 @@
       "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 56,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c07/lesson.ko.md",
@@ -1286,6 +1382,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "LIMITED_COUNTS_AND_EXACT_PROMPT_COMPARISON_NO_FROZEN_SOURCE_ENTITY_SNAPSHOT",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:66420be0-bd7d-5689-8bb5-9cb6b8e9139d",
@@ -1356,7 +1453,7 @@
       "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 57,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c08/lesson.ko.md",
@@ -1478,6 +1575,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:eb5d67b1-ebfd-5056-807d-7f8d53122128",
@@ -1573,7 +1671,7 @@
       "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 58,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c09-a/lesson.ko.md",
@@ -1629,6 +1727,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:52a1e97b-dc0b-50c1-b702-13160c0f8b82",
@@ -1721,7 +1820,7 @@
       "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 58,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c09-b/lesson.ko.md",
@@ -1803,6 +1902,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:5f7617d9-4a30-555a-b778-4a3748b033a3",
@@ -1897,7 +1997,7 @@
       "moduleRevision": "draft-1",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 59,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c10/lesson.ko.md",
@@ -1923,10 +2023,10 @@
         "exercises": 1
       },
       "latestHandbookCounts": {
-        "objectives": 3,
-        "questions": 6,
-        "cards": 4,
-        "exercises": 1
+        "objectives": 5,
+        "questions": 14,
+        "cards": 8,
+        "exercises": 3
       },
       "assetHoldRecords": 30,
       "mappingCandidates": [
@@ -2004,32 +2104,62 @@
         "identityUse": "EDITORIAL_IDS_NOT_CANONICAL_IDS"
       },
       "freshness": {
-        "status": "SELECTED_ENTITIES_MATCH_AT_CAPTURE",
+        "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
-        "missingLatestQuestionIdsByExactPromptComparison": [],
+        "missingLatestQuestionIdsByExactPromptComparison": [
+          "editorial:question:9a62cb6c-0856-52cc-a994-6a2242b7c94b",
+          "editorial:question:f027938e-c365-5ce9-8e9f-cc935fdcb372",
+          "editorial:question:387ce679-1c8b-52d6-9639-3348d541712b",
+          "editorial:question:54dbd50f-830e-59fc-9052-bc1c971152df",
+          "editorial:question:f5ec44c2-b599-5bac-ae12-ba40118cac00",
+          "editorial:question:d418a019-6fc3-5192-89a2-116bb1fe037c",
+          "editorial:question:f2f9f2a2-c6a3-5b2f-922f-1e463b4cf368",
+          "editorial:question:900bd971-0f87-5f3e-ab62-792e0bd49a2b"
+        ],
         "assetLinkComparisons": {
           "objectives": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
-            "latestMinusRepositoryCount": 0,
-            "missingLatestIds": [],
+            "latestMinusRepositoryCount": 2,
+            "missingLatestIds": [
+              "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+              "editorial:objective:8fcc0483-5421-572c-ab9b-f9aac11b1280"
+            ],
             "repositoryIdsAbsentFromLatest": []
           },
           "questions": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
-            "latestMinusRepositoryCount": 0,
-            "missingLatestIds": [],
+            "latestMinusRepositoryCount": 8,
+            "missingLatestIds": [
+              "editorial:question:387ce679-1c8b-52d6-9639-3348d541712b",
+              "editorial:question:54dbd50f-830e-59fc-9052-bc1c971152df",
+              "editorial:question:900bd971-0f87-5f3e-ab62-792e0bd49a2b",
+              "editorial:question:9a62cb6c-0856-52cc-a994-6a2242b7c94b",
+              "editorial:question:d418a019-6fc3-5192-89a2-116bb1fe037c",
+              "editorial:question:f027938e-c365-5ce9-8e9f-cc935fdcb372",
+              "editorial:question:f2f9f2a2-c6a3-5b2f-922f-1e463b4cf368",
+              "editorial:question:f5ec44c2-b599-5bac-ae12-ba40118cac00"
+            ],
             "repositoryIdsAbsentFromLatest": []
           },
           "cards": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
-            "latestMinusRepositoryCount": 0,
-            "missingLatestIds": [],
+            "latestMinusRepositoryCount": 4,
+            "missingLatestIds": [
+              "editorial:flashcard:0efb553c-ade7-5d47-b178-392a7eff4a0f",
+              "editorial:flashcard:4eb62420-08d1-53d5-8324-cb1e856ed3f3",
+              "editorial:flashcard:c167a1bf-4e3b-56bf-ab3c-b6c1d1099776",
+              "editorial:flashcard:d7713570-f281-5862-9f28-9c837c3fd8aa"
+            ],
             "repositoryIdsAbsentFromLatest": []
           },
           "exercises": {
             "method": "EDITORIAL_ID_SET_COMPARISON",
-            "latestMinusRepositoryCount": 0,
-            "missingLatestIds": [],
+            "latestMinusRepositoryCount": 2,
+            "missingLatestIds": [
+              "editorial:practice:72e01ba2-b5e7-5a00-b481-2a1072a38943",
+              "editorial:practice:e56aeb2e-ff36-5082-9623-5cd633581fd3"
+            ],
             "repositoryIdsAbsentFromLatest": []
           }
         },
@@ -2038,7 +2168,6 @@
           "available": true,
           "capturedEntries": 28,
           "unchangedIds": [
-            "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
             "editorial:objective:2c66c43a-c426-5ada-817c-967abdc6464b",
             "editorial:objective:10fc27e7-a545-5e30-806b-0189f1be64cb",
             "editorial:objective:97d60594-5389-52d0-ae02-c24d74d62efe",
@@ -2067,7 +2196,9 @@
             "editorial:reference:eeaa973c-b949-506b-b671-2fe3ab269ccc",
             "editorial:reference:0b748bff-7cb8-50ca-9b10-0ff7e8f40309"
           ],
-          "changedIds": [],
+          "changedIds": [
+            "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f"
+          ],
           "absentFromLatestIds": [],
           "limits": []
         },
@@ -2084,7 +2215,7 @@
       "moduleRevision": "draft-1",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 59,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c11/lesson.ko.md",
@@ -2224,6 +2355,7 @@
       },
       "freshness": {
         "status": "SELECTED_ENTITIES_MATCH_AT_CAPTURE",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [],
         "assetLinkComparisons": {
@@ -2319,7 +2451,7 @@
       "moduleRevision": "draft-1",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 60,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c12/lesson.ko.md",
@@ -2427,6 +2559,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:49edf262-8143-5dc8-aef5-395670d072eb",
@@ -2522,7 +2655,7 @@
       "moduleRevision": "draft-1",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 60,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c13/lesson.ko.md",
@@ -2630,6 +2763,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:1d4c25fe-4d10-59ff-b712-f2ce924cf8b1",
@@ -2722,7 +2856,7 @@
       "moduleRevision": "draft-1",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 61,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c14/lesson.ko.md",
@@ -2903,6 +3037,7 @@
       },
       "freshness": {
         "status": "SELECTED_ENTITIES_MATCH_AT_CAPTURE",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [],
         "assetLinkComparisons": {
@@ -2992,7 +3127,7 @@
       "moduleRevision": "draft-1",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 61,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c15/lesson.ko.md",
@@ -3100,6 +3235,7 @@
       },
       "freshness": {
         "status": "SELECTED_ENTITIES_MATCH_AT_CAPTURE",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [],
         "assetLinkComparisons": {
@@ -3194,7 +3330,7 @@
       "moduleRevision": "draft-2",
       "programmeId": "cred:info_process_engineer",
       "originDraftPr": 57,
-      "originPrMeaning": "null denotes the new C01 module in this change, not an approved module",
+      "originPrMeaning": "Origin Draft PR only; no merged or approval claim",
       "files": {
         "lesson": {
           "path": "drafts/info-process-engineer/c16/lesson.ko.md",
@@ -3341,6 +3477,7 @@
       },
       "freshness": {
         "status": "SYNC_REVIEW_REQUIRED",
+        "preservedVariantReviewRequired": false,
         "method": "EXACT_SELECTED_SNAPSHOT_ENTITY_VALUE_COMPARISON_PLUS_CURRENT_COUNTS_AND_PROMPTS",
         "missingLatestQuestionIdsByExactPromptComparison": [
           "editorial:question:2a173227-e438-5f5f-aabf-29bc7d69a173",
@@ -3441,7 +3578,7 @@
   "limits": [
     "Module existence is not a completed, current, approved textbook or full exam coverage",
     "Full 24-lesson handbook and seven tracks are not exhausted by this 17-candidate index",
-    "Earlier modules were preserved; synchronization differences require a separate editorial change",
+    "C02/C03 additions linked with preserved wording variants; other modules unchanged and remaining synchronization gaps require separate editorial work",
     "Runtime exercise results are per-module scoped records, not one product test suite"
   ],
   "rightsStatus": "UNKNOWN",

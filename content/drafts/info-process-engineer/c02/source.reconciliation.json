@@ -1,0 +1,273 @@
+{
+  "format": "securitylearning.editorial-source-reconciliation",
+  "formatRevision": 1,
+  "preparedOn": "2026-10-25",
+  "moduleId": "editorial:20261024:requirements-review:1",
+  "priorRevision": "draft-2",
+  "currentRevision": "draft-3",
+  "parentCommit": "1ce7d924a98fbce5f81d5139a32e9e54e5c03071",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "modifiedAt": "2026-10-24T21:28:44.813594Z",
+    "versionId": "8",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "contentRevision": "1.8-relation-sql-draft",
+    "counts": {
+      "LearningObjective": 91,
+      "ContentBlock": 250,
+      "Question": 202,
+      "Flashcard": 122,
+      "PracticalExercise": 41,
+      "Lesson": 24,
+      "TechnicalReference": 68
+    }
+  },
+  "priorFiles": [
+    {
+      "path": "content/drafts/info-process-engineer/c02/answers.ko.md",
+      "blobSha": "c1f8b92755eaf916da5b3a633604d20132608f45",
+      "textSha256": "e8a9b801960a17e80fea378098b3172a74b228df08cedaa7bcaee9cb863c406b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/practice.ko.json",
+      "blobSha": "2f191d0a9619cecb796aaa84d7ff31108f0a4766",
+      "textSha256": "5099f8481bb56ad4ddb82315cd24a1f2856cf5f492ff78fefe4e36ce86b94201"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/module.json",
+      "blobSha": "de628a4c7ea9079ef0b0f15cfd987002f6ec034d",
+      "textSha256": "0dca49d096447795ca87610774a670ecabfdaf516ef77fb8f3052c0ce2c1a22d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/AUTHORING_REVIEW.md",
+      "blobSha": "769377b131c9815b6554ea44371588d16b6a23e5",
+      "textSha256": "802747a7e6a2e52f23bc781e49a9896fa086b1fe1d0a7a66db3473cabff7b6fa"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c02/lesson.ko.md",
+      "blobSha": "4cb64df771e58c6e878660067a7888ffa69ba672",
+      "textSha256": "7bff69520208da7cda426ce252b19198134056c818faaefa3970a21a26a65b07"
+    }
+  ],
+  "preservedVariants": [
+    {
+      "repositoryId": "LO1",
+      "sourceEntityId": "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+      "kind": "objective",
+      "priorRepositoryValue": {
+        "id": "LO1",
+        "text": "명확성·일관성·검증 가능성을 구분해 점검한다."
+      },
+      "sourceText": "명확성·일관성·검증 가능성을 각각 다른 질문으로 확인한다.",
+      "textDiffers": true,
+      "treatment": "PRESERVED_REPOSITORY_WORDING_REVIEW_REQUIRED"
+    },
+    {
+      "repositoryId": "LO2",
+      "sourceEntityId": "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb",
+      "kind": "objective",
+      "priorRepositoryValue": {
+        "id": "LO2",
+        "text": "개별 문장·요구사항 집합의 결함을 ID와 연결한다."
+      },
+      "sourceText": "단일 문장과 요구사항 집합의 문제를 구분한다.",
+      "textDiffers": true,
+      "treatment": "PRESERVED_REPOSITORY_WORDING_REVIEW_REQUIRED"
+    },
+    {
+      "repositoryId": "LO3",
+      "sourceEntityId": "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa",
+      "kind": "objective",
+      "priorRepositoryValue": {
+        "id": "LO3",
+        "text": "제안·가정·미확정 결정·개발 영향을 구분해 기록한다."
+      },
+      "sourceText": "근거·수정 제안·미확정 사항·개발 영향을 검토 기록으로 남긴다.",
+      "textDiffers": true,
+      "treatment": "PRESERVED_REPOSITORY_WORDING_REVIEW_REQUIRED"
+    },
+    {
+      "repositoryId": "Q1",
+      "sourceEntityId": "editorial:question:4d77e738-b098-5d99-b988-dcf14df8a790",
+      "kind": "question",
+      "priorRepositoryValueSha256": "8d23da01ea8e4512cae4bfff4d427f784c79d0dc8e226a9ceea6aea4ae048d5d",
+      "sourceEntitySha256": "392d3e561ee9799a4ee175648224a6f1b685b18bf2ae8ebaeee6daa9a9648c64",
+      "differentTextFields": [
+        "modelAnswer",
+        "rationale"
+      ],
+      "repositoryRubricPreserved": true,
+      "sourceObjectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456"
+      ],
+      "repositoryObjectiveIdsPreserved": [
+        "LO1",
+        "LO3"
+      ],
+      "treatment": "PRESERVED_REPOSITORY_VARIANT_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "Q2",
+      "sourceEntityId": "editorial:question:ca0b2c28-5a72-52e4-9ec7-d277f4e2f610",
+      "kind": "question",
+      "priorRepositoryValueSha256": "232be3ecbf17488f0f6c9335ba62b81351129ab888b01b740b5b87fcd36d9a88",
+      "sourceEntitySha256": "d4a6ebebdc1e0fac704ce588719f142b1b75aac7040daf7b09482feaff0f1eea",
+      "differentTextFields": [
+        "prompt",
+        "modelAnswer",
+        "rationale"
+      ],
+      "repositoryRubricPreserved": true,
+      "sourceObjectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456",
+        "editorial:objective:02fa6e56-ef9b-520a-a325-153c598389bb"
+      ],
+      "repositoryObjectiveIdsPreserved": [
+        "LO1",
+        "LO2"
+      ],
+      "treatment": "PRESERVED_REPOSITORY_VARIANT_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "Q3",
+      "sourceEntityId": "editorial:question:099eb581-4349-5995-8581-1edb9656269f",
+      "kind": "question",
+      "priorRepositoryValueSha256": "c89a6639c049bff05e450a82d663ecb13b1ff8f7870e15c42d66b58a9b802d6d",
+      "sourceEntitySha256": "a1e552eccd9f6c8470b7ca1a7b4a333da7f519b42df82d2ba63b67524e0ad520",
+      "differentTextFields": [
+        "prompt",
+        "modelAnswer",
+        "rationale"
+      ],
+      "repositoryRubricPreserved": true,
+      "sourceObjectiveIds": [
+        "editorial:objective:7ba23a47-ab27-5df6-aa11-3bc0ebb2b456"
+      ],
+      "repositoryObjectiveIdsPreserved": [
+        "LO1",
+        "LO3"
+      ],
+      "treatment": "PRESERVED_REPOSITORY_VARIANT_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "Q4",
+      "sourceEntityId": "editorial:question:6ef631e5-2963-5664-b6e0-76509a3e4ab5",
+      "kind": "question",
+      "priorRepositoryValueSha256": "0c9a1e65ccf799dd8e9e2235993bf0c7d9449c48a0c3792343252437ca68382d",
+      "sourceEntitySha256": "9c76c8056d7a8a4224071cd7bec32e813acabfc681c3f5c0178b4e1e74da4fcc",
+      "differentTextFields": [
+        "modelAnswer",
+        "rationale"
+      ],
+      "repositoryRubricPreserved": true,
+      "sourceObjectiveIds": [
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "repositoryObjectiveIdsPreserved": [
+        "LO3"
+      ],
+      "treatment": "PRESERVED_REPOSITORY_VARIANT_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "Q5",
+      "sourceEntityId": "editorial:question:beb2cb4f-c1bb-5a62-a3a1-aa61e4c4a793",
+      "kind": "question",
+      "priorRepositoryValueSha256": "9c4b3671c748e55c8deffdb0616ed6fb82cda2fc86330dfe3116d2c04d834ff9",
+      "sourceEntitySha256": "64c4beb1ff14cf1d0b5ea3a86950126794321ddc6eb2f27a8f51415e30e5b694",
+      "differentTextFields": [
+        "modelAnswer",
+        "rationale"
+      ],
+      "repositoryRubricPreserved": true,
+      "sourceObjectiveIds": [
+        "editorial:objective:97876a3d-41c2-5d09-a83d-e085200014fa"
+      ],
+      "repositoryObjectiveIdsPreserved": [
+        "LO2",
+        "LO3"
+      ],
+      "treatment": "PRESERVED_REPOSITORY_VARIANT_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "Q6",
+      "sourceEntityId": "editorial:question:bda0bc32-40a4-5787-b161-9f1749a8f454",
+      "kind": "question",
+      "priorRepositoryValueSha256": "972fe243474f367ce655565657655e441a2d02f43422d886475b78788a3d8d81",
+      "sourceEntitySha256": "48b158aa13539f5e67ff17cbf07b11c95145b5ed0d5ba97816ccd36d01be06bf",
+      "differentTextFields": [
+        "prompt",
+        "modelAnswer",
+        "rationale"
+      ],
+      "repositoryRubricPreserved": true,
+      "sourceObjectiveIds": [],
+      "repositoryObjectiveIdsPreserved": [
+        "LO1",
+        "LO3"
+      ],
+      "treatment": "PRESERVED_REPOSITORY_VARIANT_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "EX1",
+      "sourceEntityId": "editorial:practice:05d68df2-cb92-5cf0-bf64-cce34a309287",
+      "kind": "exercise",
+      "priorRepositoryValueSha256": "3d17cdb547b9ee92f9a0b8ae1aea836ccb57d11042c38be911d5ba1a5ba2a015",
+      "sourceEntitySha256": "ae553763cd9353138d0f44de787b71d534cb8776d0a5cc1619d93eef0b0f5dc2",
+      "repositoryRubricPreserved": true,
+      "treatment": "PRESERVED_RICHER_REPOSITORY_SCENARIO_AND_RUBRIC_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "FC1",
+      "sourceEntityId": "editorial:flashcard:9484983a-7f48-5718-8b36-8c34c3e01a75",
+      "kind": "flashcard",
+      "repositoryLocation": "lesson.ko.md#review-cards",
+      "sourceEntitySha256": "4e2181f4368cd2620a4780a81c59eabe90e8fb6c9788cd1d3aadffbb9d248dff",
+      "treatment": "PRESERVED_REPOSITORY_CARD_TABLE_REVIEW_REQUIRED_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "FC2",
+      "sourceEntityId": "editorial:flashcard:363fe538-f316-59e3-a39f-665fb9fc9725",
+      "kind": "flashcard",
+      "repositoryLocation": "lesson.ko.md#review-cards",
+      "sourceEntitySha256": "e8a75de3ebb2687df9493f9656dfe69cad890db4d27b4208eed3b106cb7db241",
+      "treatment": "PRESERVED_REPOSITORY_CARD_TABLE_REVIEW_REQUIRED_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "FC3",
+      "sourceEntityId": "editorial:flashcard:0730b3d6-2746-515e-895b-c9d32e992ceb",
+      "kind": "flashcard",
+      "repositoryLocation": "lesson.ko.md#review-cards",
+      "sourceEntitySha256": "626f3d3da9c4d3c36c7c94150759934ab38a1f1399422722386be999fa607591",
+      "treatment": "PRESERVED_REPOSITORY_CARD_TABLE_REVIEW_REQUIRED_NOT_EXACT_SOURCE_RENDER"
+    },
+    {
+      "repositoryId": "FC4",
+      "sourceEntityId": "editorial:flashcard:878a834d-8361-51e1-9f81-d7792dc0883e",
+      "kind": "flashcard",
+      "repositoryLocation": "lesson.ko.md#review-cards",
+      "sourceEntitySha256": "38068be736217b1c14b9f7ca02691369c093cb0ec44b40060b0730f59fe0385f",
+      "treatment": "PRESERVED_REPOSITORY_CARD_TABLE_REVIEW_REQUIRED_NOT_EXACT_SOURCE_RENDER"
+    }
+  ],
+  "legacyLessonAndAnswers": "EXACT_PREFIX_PRESERVED",
+  "legacyBaseBlocks": "SOURCE_ENTITIES_CAPTURED_RELATED_REPOSITORY_PARAPHRASES_PRESERVED_NOT_EXACT_RENDER",
+  "additions": {
+    "objectives": 1,
+    "contentBlocks": 6,
+    "questions": 4,
+    "cards": 2,
+    "exercises": 1
+  },
+  "reviewDecision": "HOLD",
+  "semanticEquivalenceApproved": false,
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "openReviewItems": [
+    "Compare preserved wording, objective alignment and rubrics with integrated source",
+    "Resolve rights and subject expert review separately",
+    "Do not treat historical source execution label as execution evidence",
+    "Official mappings remain proposed/unresolved; source references are not exam scope approval"
+  ]
+}

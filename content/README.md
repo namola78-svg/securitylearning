@@ -90,3 +90,11 @@ C01은 현행의 관찰 근거·가설·목표 요구를 나누어 기록하는 
 
 후속 트랙은 독립 programmeId·버전·원천 위치·매핑 검토를 갖춰 추가한다. 동일 제목이나 이 모듈의 존재만으로 다른 6개 트랙과 연결하지 않는다.
 
+
+## C02·C03 원고 추가 반영 — draft-3
+
+[동기화·보존·검토 기록](REQUIREMENTS_MODEL_SYNC_AUTHORING_REVIEW.md). 두 모듈은 각각 10문항·6카드·2실습·4목표다. 기존 문항·답안·실습의 표현과 배점을 보존하고 추가분을 반영했다. 표현 차이는 전문가 검토 전이며 공유 사례의 검증 계획 6개는 미실행이다.
+
+- [C02 원고 고정](drafts/info-process-engineer/c02/source.snapshot.json) · [표현 차이](drafts/info-process-engineer/c02/source.reconciliation.json)
+- [C03 원고 고정](drafts/info-process-engineer/c03/source.snapshot.json) · [표현 차이](drafts/info-process-engineer/c03/source.reconciliation.json)
+- [신청 업무 공유 사례와 미실행 계획](drafts/info-process-engineer/review-case-enrollment-v1.json)
