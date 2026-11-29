@@ -1,0 +1,130 @@
+{
+  "format": "securitylearning.editorial-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASS",
+  "executedAt": "2026-10-25T07:11:12.389653+09:00",
+  "timeZone": "Asia/Seoul",
+  "pythonVersion": "3.12.14",
+  "scope": "SYNTHETIC_ARITHMETIC_ONLY_NO_DATABASE_EXECUTION",
+  "sourceAtCapture": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "11",
+    "modifiedAt": "2026-10-24T22:03:59.392337Z",
+    "contentRevision": "1.11-question-concepts-draft",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "counts": {
+      "ContentBlock": 264,
+      "Flashcard": 128,
+      "LearningObjective": 92,
+      "Lesson": 24,
+      "PracticalExercise": 42,
+      "Question": 208,
+      "TechnicalReference": 71
+    }
+  },
+  "filesSha256": {
+    "synthetic-nodes.json": "c1e33442ca68a740cf57da97cd794e265861c1ed5ff8cd4e43f00f8d0f97e9aa",
+    "verify_synthetic_query.py": "405c302802aa8040a8011cd6240e46dbe436f15537ea29f9af218e1117370bd9"
+  },
+  "checkCount": 13,
+  "checks": [
+    {
+      "name": "inner_accumulated_rows",
+      "actual": "12",
+      "expected": "12",
+      "passed": true
+    },
+    {
+      "name": "inner_accumulated_ms",
+      "actual": "0.450",
+      "expected": "0.450",
+      "passed": true
+    },
+    {
+      "name": "inner_same_basis_actual_to_estimate",
+      "actual": "2",
+      "expected": "2",
+      "passed": true
+    },
+    {
+      "name": "parent_actual_to_estimate",
+      "actual": "2",
+      "expected": "2",
+      "passed": true
+    },
+    {
+      "name": "simple_join_cardinality",
+      "actual": "12",
+      "expected": "12",
+      "passed": true
+    },
+    {
+      "name": "inclusive_parent_ms_is_not_all_node_sum",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "parent_shared_hit_matches_children_in_this_fixture",
+      "actual": 18,
+      "expected": 18,
+      "passed": true
+    },
+    {
+      "name": "parent_shared_read_matches_children_in_this_fixture",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "synthetic_A_median_ms",
+      "actual": "10",
+      "expected": "10",
+      "passed": true
+    },
+    {
+      "name": "synthetic_B_median_ms",
+      "actual": "9",
+      "expected": "9",
+      "passed": true
+    },
+    {
+      "name": "synthetic_relative_median_decrease_percent",
+      "actual": "10.0",
+      "expected": "10.0",
+      "passed": true
+    },
+    {
+      "name": "not_executed_is_not_zero_time_sample",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "zero_estimate_ratio_not_computed",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    }
+  ],
+  "sourceHistoricalPassedFlagsReused": false,
+  "postgresqlExecuted": false,
+  "postgresParserExecuted": false,
+  "performanceMeasured": false,
+  "previousExamplesRerun": false,
+  "statisticalSignificanceEvaluated": false,
+  "causalAttributionVerified": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Not PostgreSQL EXPLAIN output or measured latency/buffers/rows",
+    "Synthetic assumptions do not establish general timing/cardinality/buffer laws",
+    "A smaller synthetic median does not establish real improvement or statistical significance",
+    "No original SQL/plan examples, runtime permissions, production workload or learner assessment executed"
+  ]
+}

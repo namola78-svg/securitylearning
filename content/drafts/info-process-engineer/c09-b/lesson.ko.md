@@ -154,3 +154,134 @@ PostgreSQL 18 공식 문서의 관련 절은 기술 참고로 읽었다. 수치�
 - [PostgreSQL 18 — EXPLAIN command](https://www.postgresql.org/docs/18/sql-explain.html), ANALYZE, TIMING, SUMMARY; execution and instrumentation caveats / 관련 절 확인 2026-10-24.
 
 선택한 원본 엔티티는 [source.snapshot.json](source.snapshot.json)에 고정했다. [module.json](module.json)에 의미 해시·후보 binding·개별 권리를, [AUTHORING_REVIEW.md](AUTHORING_REVIEW.md)에 남은 검토를 기록했다.
+
+
+---
+
+## draft-3 보완 — 2026-10-25
+
+위 본문은 draft-2의 원문이다. 이전 시점·문항 수·배점·실행 표기는 당시 기록으로 보존했다. 기존 문제·실습·루브릭·출처·계획/SQL/관찰 대장은 유지하고 아래 추가분과 현재 메타데이터를 함께 읽는다.
+
+### 추가 목표 LO4
+
+포함된 노드 시간·버퍼와 반복 자료의 요약값을 중복 계산하지 않고 관찰 범위와 개선 주장의 한계를 기록한다.
+
+다음 P1–P3는 직접 정한 합성 자료다. 표의 실제/actual 항목명도 실측 결과가 아니라 교육용 가정값이다. 원래의 sample_items 계획·이전 반복 노드 값·SQL 예제와 서로 다른 자료이므로 하나의 실제 실행 결과로 합치지 않는다.
+
+<a id="source-block-9"></a>
+
+### 평균 시간의 누적과 상위 포함 시간을 나눈다
+
+P3의 합성 평균 총시간 0.150ms에 loops 3을 곱하면 0.450ms다. 이 값은 해당 내부 노드의 누적 시간 해석이다. P1의 0.800ms는 하위 작업을 포함한 상위 노드 시간으로 주어졌다. 따라서 0.800+0.200+0.450=1.450ms를 전체 지연으로 쓰지 않는다.
+
+노드 시간은 전체 사용자 응답과도 다르다. PostgreSQL 문서는 계측 오버헤드와 클라이언트 전송 범위의 차이를 설명한다. 이번 자료는 시간 계측을 실행하지 않았고 SQL·서버·브라우저 응답을 관찰하지 않았다.
+
+원고 ID: `editorial:block:98343a28-af0b-5e00-92a9-dc3dc08ae59a`. 참고: `editorial:reference:b60095e2-6dbd-5b43-907e-635a2f0f0e43`.
+
+<a id="source-block-10"></a>
+
+### 자체 합성 버퍼 집계: 이 표에서는 이미 누적된 값
+
+| 노드 | shared hit | shared read | 해석 |
+| --- | --- | --- | --- |
+| P1 | 18 | 3 | 상위에 하위 활동이 포함됨 |
+| P2 | 6 | 1 | 외부 스캔 집계 |
+| P3 | 12 | 2 | 내부 반복을 포함한 합성 집계 |
+| 피할 합산 | 36 | 6 | P1까지 자식과 다시 더하면 중복 |
+
+자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다.
+
+원고 ID: `editorial:block:f8d64891-0cf4-5e2c-981a-0610bfb730e0`. 참고: 독자 합성 사례.
+
+<a id="source-block-11"></a>
+
+### 반복 자료: 중앙값이 작아진 것과 개선 검증은 다르다
+
+다음 A·B 자료도 직접 정한 합성 지연시간이다. A를 정렬하면 8·9·10·11·12, B는 7·8·9·10·11이므로 중앙값은 10ms와 9ms다. A 중앙값을 기준으로 (10−9)÷10×100=10% 감소라는 산술 표현은 가능하다.
+
+이 계산은 실제 시스템의 개선 성공·통계적 유의성·모든 인자의 우월성을 입증하지 않는다. 값이 합성 자료인 데다 환경·자료·실행 순서·캐시·동시 부하·결과의 동등성을 관찰하지 않았다. 쿼리 결과 행 수가 같아도 내용이 같은지까지 자동으로 보장되지는 않는다.
+
+원고 ID: `editorial:block:271b91da-a900-52c3-be51-fbc3b219857c`. 참고: 독자 합성 사례.
+
+<a id="source-block-12"></a>
+
+### 자체 합성 반복 값: 실제 측정 아님
+
+| 회차 | A 값(ms) | B 값(ms) |
+| --- | --- | --- |
+| 1 | 8 | 7 |
+| 2 | 10 | 8 |
+| 3 | 9 | 9 |
+| 4 | 11 | 10 |
+| 5 | 12 | 11 |
+| 중앙값 | 10 | 9 |
+| 중앙값 기준 감소율 | 기준 | 10% (합성 산술) |
+
+자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다.
+
+원고 ID: `editorial:block:591df321-b037-5957-a025-8748b03ee0eb`. 참고: 독자 합성 사례.
+
+<a id="source-block-13"></a>
+
+### 버퍼·실행 옵션·미실행 표기를 관찰 범위에 맞춘다
+
+BUFFERS의 hit·read는 시간값이 아니다. 상위 버퍼 수에는 하위 사용량이 포함되므로 모든 노드의 수를 전체 사용량처럼 합하지 않는다. 이 합성 표의 18=6+12 관계를 실제 모든 노드의 필수 등식으로 일반화하지 않는다. 같은 블록의 반복 접근을 포함할 수 있는 집계와 고유 블록 수·실제 I/O 지연을 구분해 확인한다.
+
+EXPLAIN의 ANALYZE 옵션은 문장을 실제로 실행한다. 이것을 단순 계획 보기와 혼동하지 않는다. 실제 관찰을 한다면 먼저 실행할 문장과 환경·범위를 정해야 한다. 이번에는 명령을 실행하지 않고 공식 문서의 의미와 합성 산술만 점검했다.
+
+별도 P0의 loops=0·시간 없음은 0ms 측정 표본이 아니다. 미실행 값을 0으로 넣으면 반복 지연시간 요약을 왜곡할 수 있다. 실제 출력의 표현·반올림·미실행 표기를 원문과 함께 보존하고 병렬 계획 등 이 예제 밖의 상황은 따로 읽는다.
+
+원고 ID: `editorial:block:b5ec8781-caf0-5cc0-b131-7320e373092f`. 참고: `editorial:reference:8171c5f9-3742-5a9f-817e-2c507ae91b3c`.
+
+<a id="source-block-14"></a>
+
+### 실측 전에 채울 비교 기록표
+
+| 항목 | 필요한 기록 | 이번 상태 |
+| --- | --- | --- |
+| 문장·인자·자료 | 원문·인자·자료 버전·결과 동등성 | 합성 수치만 있어 미확인 |
+| DBMS·설정 | 버전·인덱스·계획 영향 설정 | 18판 문서만 참조, 서버 미실행 |
+| 실행 조건 | 실행 순서·예열·캐시·동시 부하·반복 방법 | 미관찰 |
+| 통계 범위 | 노드/전체·계획/실행·도구 오버헤드·전송 범위 | 기록할 질문만 제시 |
+| 판정 | 요약값·편차·자료 한계·다음 조사 | 일반적 성능 개선은 미판정 |
+
+자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다.
+
+원고 ID: `editorial:block:891c86bf-3c59-5e7d-b05f-4c673ff919a6`. 참고: 독자 합성 사례.
+
+<a id="source-block-15"></a>
+
+### 이번 합성 자료의 산술 점검 기록
+
+**이전 합성 산술 기록.** 원고는 2026-10-24 Python 3.12.14에서 산술 13개 통과를 기록했다. source.snapshot.v11.json에 원형을 남겼으며 executedInThisRevision=true는 원고 당시 표기다. 이전 dataSha256을 이번 포장 데이터의 해시로 쓰지 않는다. 이번 계산의 결과·파일 해시는 [별도 receipt](execution.receipt.json)를 따른다. DB·성능 실측 근거는 아니다.
+
+원고 ID: `editorial:block:9c60c33e-60ca-5593-a18e-27942819ae00`. 참고: 독자 합성 사례.
+
+<a id="additional-cards"></a>
+
+### 추가 복습 카드
+
+| ID | 앞면 | 뒷면 |
+| --- | --- | --- |
+| FC5 | 평균 노드 시간×loops 뒤에도 주의할 것은? | 상위 시간이 하위를 포함하는지 확인한다. 노드별 누적을 모두 더하면 중복될 수 있다. |
+| FC6 | 합성 반복 자료의 중앙값 10% 감소가 의미하는 것은? | 그 합성 수치의 산술 요약이다. 실측·통계적 유의성·일반적 성능 개선을 증명하지 않는다. |
+
+### 공유 합성 계산과 비어 있는 실측 대장
+
+합성 [수치](synthetic-nodes.json)·[산술 실행기](verify_synthetic_query.py)·[현재 계산 결과](execution.receipt.json)를 C09-B에 한 번 저장한다. 원고 표를 정규화한 새 포장 파일이므로 이전 원고의 데이터 바이트 해시와 동일하다고 주장하지 않는다.
+
+[비교 관찰 대장](comparison-observations.json)과 [검증 범위](verification.scope.json)의 실제 DB 칸은 비어 있다. 산술 13개를 한 공유 계산으로 참조하며 모듈별 DB 시험 수로 합산하지 않는다. 이전 SQL·합성 계획·snapshot·관찰 대장은 바꾸지 않았다.
+
+### 확인한 기술 원천과 교육 해석
+
+PostgreSQL 18의 필드·실행 옵션·계측 한계에 대한 관련 본문을 다시 읽었다. 아래 자료는 한정된 기술 참고이며 P1–P3의 수치·관계·반복과 A/B 값은 독자 합성 사례다.
+
+- `editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee` / PG1: [PostgreSQL 18 — Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html) — §14.1.1 estimated costs/rows; §14.1.2 actual time/rows/loops. 2026-10-25 관련 본문 재확인. 공식 출제범위·매핑 승인 근거가 아니다.
+
+- `editorial:reference:b5d7aa46-341e-5916-98a2-3a9e0feefd3f` / PG2: [PostgreSQL 18 — EXPLAIN command](https://www.postgresql.org/docs/18/sql-explain.html) — ANALYZE, TIMING, SUMMARY; execution and instrumentation caveats. 2026-10-25 관련 본문 재확인. 공식 출제범위·매핑 승인 근거가 아니다.
+
+- `editorial:reference:b60095e2-6dbd-5b43-907e-635a2f0f0e43` / QUERY-PG18-PLAN: [PostgreSQL 18 — Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html) — §14.1.1, §14.1.2, §14.1.3. 2026-10-25 관련 본문 재확인. 공식 출제범위·매핑 승인 근거가 아니다.
+
+- `editorial:reference:8171c5f9-3742-5a9f-817e-2c507ae91b3c` / QUERY-PG18-OPTIONS: [PostgreSQL 18 — EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html) — Description; ANALYZE; BUFFERS; TIMING; SERIALIZE. 2026-10-25 관련 본문 재확인. 공식 출제범위·매핑 승인 근거가 아니다.
+
+C09-A에는 고정 번들의 공식 연결 후보가 없다. M09는 C09-B의 2026 필기 PDF 3쪽 참조로 유지하며 PROPOSED/UNRESOLVED다. 이를 C09-A로 옮기지 않는다. 공식 PDF 재판독·재해시·매핑 승인 없이 기존 위치를 승계했다. 전문가·저작권·정식 온톨로지/매핑·운영 공개 HOLD.

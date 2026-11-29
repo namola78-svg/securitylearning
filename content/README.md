@@ -42,8 +42,8 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 | 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·출처 | 메타데이터·검토 |
 | --- | --- | --- | --- | --- | --- |
-| C09-A 실행계획 분석 | [읽기](drafts/info-process-engineer/c09-a/lesson.ko.md) | [7문항·실습](drafts/info-process-engineer/c09-a/practice.ko.json) | [답안](drafts/info-process-engineer/c09-a/answers.ko.md) | [합성 계획](drafts/info-process-engineer/c09-a/synthetic-plan.txt) · [출처](drafts/info-process-engineer/c09-a/source.snapshot.json) | [정보](drafts/info-process-engineer/c09-a/module.json) · [검토](drafts/info-process-engineer/c09-a/AUTHORING_REVIEW.md) |
-| C09-B 실행 성능 측정 | [읽기](drafts/info-process-engineer/c09-b/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c09-b/practice.ko.json) | [답안](drafts/info-process-engineer/c09-b/answers.ko.md) | [SQL](drafts/info-process-engineer/c09-b/example.sql) · [빈 관찰 대장](drafts/info-process-engineer/c09-b/observation-template.json) · [출처](drafts/info-process-engineer/c09-b/source.snapshot.json) | [정보](drafts/info-process-engineer/c09-b/module.json) · [검토](drafts/info-process-engineer/c09-b/AUTHORING_REVIEW.md) |
+| C09-A 실행계획 분석 | [읽기](drafts/info-process-engineer/c09-a/lesson.ko.md) | [11문항·2실습](drafts/info-process-engineer/c09-a/practice.ko.json) | [답안](drafts/info-process-engineer/c09-a/answers.ko.md) | [합성 계획](drafts/info-process-engineer/c09-a/synthetic-plan.txt) · [초기 출처](drafts/info-process-engineer/c09-a/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c09-a/source.snapshot.v11.json) | [정보](drafts/info-process-engineer/c09-a/module.json) · [검토](drafts/info-process-engineer/c09-a/AUTHORING_REVIEW.md) |
+| C09-B 실행 성능 측정 | [읽기](drafts/info-process-engineer/c09-b/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c09-b/practice.ko.json) | [답안](drafts/info-process-engineer/c09-b/answers.ko.md) | [SQL](drafts/info-process-engineer/c09-b/example.sql) · [빈 관찰 대장](drafts/info-process-engineer/c09-b/observation-template.json) · [초기 출처](drafts/info-process-engineer/c09-b/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c09-b/source.snapshot.v11.json) | [정보](drafts/info-process-engineer/c09-b/module.json) · [검토](drafts/info-process-engineer/c09-b/AUTHORING_REVIEW.md) |
 
 [쿼리 묶음의 재사용·검토 기록](QUERY_ANALYSIS_AUTHORING_REVIEW.md)
 
@@ -110,3 +110,9 @@ C01은 현행의 관찰 근거·가설·목표 요구를 나누어 기록하는 
 [보존·추가·미실행 범위 검토](DB_ROUTINES_SOURCE_SYNC_REVIEW.md). 각 모듈을 10문항·6카드·2실습·4목표로 보완했다. 기존 SQL과 초기 snapshot은 그대로 보존하고 새 출처·공유 비교 SQL을 별도로 구성했다.
 
 [비교 SQL](drafts/info-process-engineer/c08/routine-comparison-lab.sql) · [미실행 관찰 계획](drafts/info-process-engineer/c08/observation-plan.json) · [검증 범위](drafts/info-process-engineer/c08/verification.scope.json). 모든 DB 호출·SQL 파서·오류·롤백·권한·성능 실행은 NOT_RUN이며 전문가·권리·정식 온톨로지·공개 HOLD다.
+
+## C09-A·C09-B 원고 추가 반영 — draft-3
+
+[보존·추가·산술 검증 범위](QUERY_SOURCE_SYNC_REVIEW.md). C09-A는 11문항·6카드·2실습, C09-B는 10문항·6카드·2실습이다. 기존 원고·계획·SQL·출처·관찰 대장을 보존하고 중첩 루프·포함 집계·합성 반복 자료를 추가했다.
+
+[합성 수치](drafts/info-process-engineer/c09-b/synthetic-nodes.json) · [산술 실행기](drafts/info-process-engineer/c09-b/verify_synthetic_query.py) · [현재 산술 결과](drafts/info-process-engineer/c09-b/execution.receipt.json) · [빈 실측 대장](drafts/info-process-engineer/c09-b/comparison-observations.json) · [검증 범위](drafts/info-process-engineer/c09-b/verification.scope.json). 13개 PASS는 합성 산술이며 실제 DB·계획·성능 개선 검증이 아니다. 모든 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.

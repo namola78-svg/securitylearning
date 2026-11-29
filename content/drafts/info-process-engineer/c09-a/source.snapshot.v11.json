@@ -1,0 +1,1463 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-25",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "11",
+    "modifiedAt": "2026-10-24T22:03:59.392337Z",
+    "contentRevision": "1.11-question-concepts-draft",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "counts": {
+      "ContentBlock": 264,
+      "Flashcard": 128,
+      "LearningObjective": 92,
+      "Lesson": 24,
+      "PracticalExercise": 42,
+      "Question": 208,
+      "TechnicalReference": 71
+    },
+    "entityPointers": {
+      "editorial:lesson:17dd931a-b5ac-591f-af5d-8fc044b44e9e": "/entities/163",
+      "editorial:objective:5b5a2bd0-8f4d-5e2e-aef2-5d240dc90625": "/entities/143",
+      "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae": "/entities/144",
+      "editorial:objective:9ac60f1f-3c52-55f0-b718-5da2172d4873": "/entities/145",
+      "editorial:objective:18aae45a-2eeb-5513-a11f-b31ab6483973": "/entities/665",
+      "editorial:block:25f30ad9-a8a3-5a30-a2a6-a9f6ec3112b3": "/entities/146",
+      "editorial:block:c32146c8-0ba0-5bf1-8857-b86495761722": "/entities/147",
+      "editorial:block:d39d843c-f65d-5556-a4ca-e15442bfa407": "/entities/148",
+      "editorial:block:689d072b-613a-5640-a006-eefefe2f0067": "/entities/149",
+      "editorial:block:755d02d4-35e3-530d-ab0e-f9b46699fce0": "/entities/150",
+      "editorial:block:e7c8530e-1579-5a75-9205-c3fc0b52bc17": "/entities/151",
+      "editorial:block:2e4abf31-f816-5d18-bbfd-639c580b2c14": "/entities/666",
+      "editorial:block:c948dbe6-447a-5e88-b309-1153908565eb": "/entities/667",
+      "editorial:block:66b4667a-3925-52fe-80c6-327a889001e2": "/entities/668",
+      "editorial:block:21ad3723-91f7-5017-8f42-8873e1214cec": "/entities/669",
+      "editorial:block:d23c6e1e-9c71-592e-910f-96dcb7630293": "/entities/670",
+      "editorial:block:29d6e08c-e6da-5704-83f0-1a42310710fe": "/entities/671",
+      "editorial:question:a85c59c1-9754-52d5-a1fe-c5f78a323b81": "/entities/152",
+      "editorial:question:800508b1-92ec-5637-95e9-b52ed884a640": "/entities/153",
+      "editorial:question:e24252fe-6afa-5c5f-951a-efb5858292dc": "/entities/154",
+      "editorial:question:e2f48581-213c-5cfd-acb9-8ed4c33b3360": "/entities/155",
+      "editorial:question:a3e68442-4e70-5991-858c-cd8808418c34": "/entities/156",
+      "editorial:question:b7f0562b-733f-56ac-aa97-8fc8310e2386": "/entities/157",
+      "editorial:question:cf502cde-357c-5b56-b5ac-727597669d82": "/entities/521",
+      "editorial:question:52a1e97b-dc0b-50c1-b702-13160c0f8b82": "/entities/672",
+      "editorial:question:831ff341-cbc1-52a4-9106-3d10a12015fb": "/entities/673",
+      "editorial:question:745aef36-6013-5d7a-b038-830353325a11": "/entities/674",
+      "editorial:question:d8b0de86-6d50-5482-9180-7d5d7b8cab30": "/entities/675",
+      "editorial:flashcard:692d8e72-5a44-563d-a235-1da670289cd6": "/entities/158",
+      "editorial:flashcard:d93f71ae-e20d-56ce-bbd0-34b3abc5187f": "/entities/159",
+      "editorial:flashcard:90d1e22f-e435-54df-8035-86f4fd993f3b": "/entities/160",
+      "editorial:flashcard:6954dfb2-05a3-52e6-ab02-2804742ad959": "/entities/161",
+      "editorial:flashcard:cdf019dc-a738-5646-a991-864e9d26f07c": "/entities/676",
+      "editorial:flashcard:6725904a-5eeb-5a43-8b67-607273632d7c": "/entities/677",
+      "editorial:practice:79c0618d-115c-5d38-a861-22d29d73aa80": "/entities/162",
+      "editorial:practice:a868ae02-75b7-56c5-9fe8-1258ca105f2e": "/entities/678",
+      "editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee": "/entities/496",
+      "editorial:reference:b60095e2-6dbd-5b43-907e-635a2f0f0e43": "/entities/663"
+    }
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_COMPLETE_LIBRARY_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "fd9e2d1ca42aa1b0481941331bd77e0aba8043698e5c1e2aa3f58a8d5a4d9743",
+  "entities": [
+    {
+      "id": "editorial:lesson:17dd931a-b5ac-591f-af5d-8fc044b44e9e",
+      "kind": "Lesson",
+      "order": 9,
+      "title": "쿼리 실행계획 분석",
+      "sourceTitle": "쿼리 실행계획 분석",
+      "subtitle": "처리 경로와 추정값을 읽되 실측으로 바꾸지 않기",
+      "sourceLessonId": "editorial:20261024:query-plan-analysis:1",
+      "candidateTarget": {
+        "candidateId": "C09-A",
+        "kind": "EDITORIAL_TARGET_ONLY_NOT_OFFICIAL_MAPPING",
+        "canonicalConceptId": null
+      },
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2",
+        "sourceAssetId": "editorial:20261024:query-plan-analysis:1",
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "objectiveIds": [
+        "editorial:objective:5b5a2bd0-8f4d-5e2e-aef2-5d240dc90625",
+        "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae",
+        "editorial:objective:9ac60f1f-3c52-55f0-b718-5da2172d4873",
+        "editorial:objective:18aae45a-2eeb-5513-a11f-b31ab6483973"
+      ],
+      "contentBlockIds": [
+        "editorial:block:25f30ad9-a8a3-5a30-a2a6-a9f6ec3112b3",
+        "editorial:block:c32146c8-0ba0-5bf1-8857-b86495761722",
+        "editorial:block:d39d843c-f65d-5556-a4ca-e15442bfa407",
+        "editorial:block:689d072b-613a-5640-a006-eefefe2f0067",
+        "editorial:block:755d02d4-35e3-530d-ab0e-f9b46699fce0",
+        "editorial:block:e7c8530e-1579-5a75-9205-c3fc0b52bc17",
+        "editorial:block:2e4abf31-f816-5d18-bbfd-639c580b2c14",
+        "editorial:block:c948dbe6-447a-5e88-b309-1153908565eb",
+        "editorial:block:66b4667a-3925-52fe-80c6-327a889001e2",
+        "editorial:block:21ad3723-91f7-5017-8f42-8873e1214cec",
+        "editorial:block:d23c6e1e-9c71-592e-910f-96dcb7630293",
+        "editorial:block:29d6e08c-e6da-5704-83f0-1a42310710fe"
+      ],
+      "questionIds": [
+        "editorial:question:a85c59c1-9754-52d5-a1fe-c5f78a323b81",
+        "editorial:question:800508b1-92ec-5637-95e9-b52ed884a640",
+        "editorial:question:e24252fe-6afa-5c5f-951a-efb5858292dc",
+        "editorial:question:e2f48581-213c-5cfd-acb9-8ed4c33b3360",
+        "editorial:question:a3e68442-4e70-5991-858c-cd8808418c34",
+        "editorial:question:b7f0562b-733f-56ac-aa97-8fc8310e2386",
+        "editorial:question:cf502cde-357c-5b56-b5ac-727597669d82",
+        "editorial:question:52a1e97b-dc0b-50c1-b702-13160c0f8b82",
+        "editorial:question:831ff341-cbc1-52a4-9106-3d10a12015fb",
+        "editorial:question:745aef36-6013-5d7a-b038-830353325a11",
+        "editorial:question:d8b0de86-6d50-5482-9180-7d5d7b8cab30"
+      ],
+      "flashcardIds": [
+        "editorial:flashcard:692d8e72-5a44-563d-a235-1da670289cd6",
+        "editorial:flashcard:d93f71ae-e20d-56ce-bbd0-34b3abc5187f",
+        "editorial:flashcard:90d1e22f-e435-54df-8035-86f4fd993f3b",
+        "editorial:flashcard:6954dfb2-05a3-52e6-ab02-2804742ad959",
+        "editorial:flashcard:cdf019dc-a738-5646-a991-864e9d26f07c",
+        "editorial:flashcard:6725904a-5eeb-5a43-8b67-607273632d7c"
+      ],
+      "practiceIds": [
+        "editorial:practice:79c0618d-115c-5d38-a861-22d29d73aa80",
+        "editorial:practice:a868ae02-75b7-56c5-9fe8-1258ca105f2e"
+      ],
+      "referenceIds": [
+        "editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee",
+        "editorial:reference:b60095e2-6dbd-5b43-907e-635a2f0f0e43"
+      ],
+      "misconceptions": [
+        "cost를 밀리초로 읽기.",
+        "예상 출력 rows를 검사한 전체 행 수로 읽기.",
+        "부모·자식의 포함 비용을 다시 합산하기.",
+        "계획 노드 이름만으로 최적화 성공을 단정하기."
+      ],
+      "scopeLimit": "중첩 루프의 실행당·누적 출력과 추정 차이 사례를 추가했다. 실제 계획 선택·DB 성능·원인 확정·최적화 보장은 검증하지 않았다. C09-A의 공식 연결 후보 없는 상태를 유지한다.",
+      "sourcePayload": {
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD",
+        "canonicalConceptId": null,
+        "alignmentKind": "EDITORIAL_TARGET_NOT_APPROVED_MAPPING",
+        "depth": "INTRODUCTORY_DRAFT",
+        "authorship": "ORIGINAL_AI_ASSISTED",
+        "lessonId": "editorial:20261024:query-plan-analysis:1",
+        "editorialSlotId": "editorial:query-plan-analysis",
+        "candidateId": "C09-A",
+        "title": "쿼리 실행계획 분석",
+        "subtitle": "처리 경로와 추정값을 읽되 실측으로 바꾸지 않기",
+        "sourceRefs": [
+          "PG1"
+        ],
+        "objectives": [
+          "계획의 처리 순서와 노드 역할을 읽는다.",
+          "추정 비용·예상 출력 행 수·폭의 의미를 구분한다.",
+          "계획만으로 확정할 수 없는 성능 주장을 찾는다."
+        ],
+        "sections": [
+          {
+            "heading": "계획은 처리 경로와 추정의 표현이다",
+            "text": "PostgreSQL EXPLAIN은 계획 노드와 추정값을 보여준다. 이 단원의 cost는 실제 밀리초가 아니고 rows는 노드가 출력할 것으로 예상한 행 수다. 필터 앞에서 검사하는 전체 행 수와 구분한다.",
+            "sourceRefs": [
+              "PG1"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE"
+          },
+          {
+            "heading": "합성 계획을 아래에서 위로 읽는다",
+            "text": "아래 자체 예제는 sample_items를 순차 읽고 group_id 조건을 적용한 뒤 item_id로 정렬하는 형식을 연습하도록 구성했다. 수치와 이름은 합성 자료이며 PostgreSQL 실행 출력이 아니다. 이 자료에서 예상 출력 행 수는 6이지만 검사한 전체 행 수는 주어지지 않았다.",
+            "sourceRefs": [],
+            "kind": "ORIGINAL_SYNTHETIC_EXAMPLE"
+          },
+          {
+            "heading": "상위 비용을 다시 더하지 않는다",
+            "text": "PostgreSQL의 상위 노드 비용은 자식 노드 비용을 포함한다. 예제의 총 추정값 24.10에 자식의 24.00을 더해 48.10이라고 쓰지 않는다. 또한 이를 24.10ms라고 바꿔 적지 않는다.",
+            "sourceRefs": [
+              "PG1"
+            ],
+            "kind": "TECHNICAL_PARAPHRASE_WITH_ORIGINAL_NUMBERS"
+          },
+          {
+            "heading": "다음 확인을 질문으로 남긴다",
+            "text": "데이터 분포·통계·인덱스·설정이 바뀌면 계획을 다시 관찰할 수 있다. 현재 자료만으로 '인덱스를 추가하면 반드시 더 빠르다'고 결론 내리지 않는다. 실제 시간과 행 수를 관찰하는 일은 C09-B 단원으로 구분한다.",
+            "sourceRefs": [],
+            "kind": "EDITORIAL_LIMIT"
+          }
+        ],
+        "tables": [
+          {
+            "title": "자체 합성 계획의 필드 해석",
+            "columns": [
+              "표현",
+              "읽는 뜻",
+              "뜻하지 않는 것"
+            ],
+            "rows": [
+              [
+                "Seq Scan → Sort",
+                "읽기·필터 뒤 정렬하는 처리 경로",
+                "실제 이 경로가 실행됐다는 로그"
+              ],
+              [
+                "cost=24.08..24.10",
+                "시작·전체의 추정 비용 값",
+                "24.10ms의 측정"
+              ],
+              [
+                "rows=6",
+                "노드의 예상 출력 행 수",
+                "검사한 모든 행 수"
+              ],
+              [
+                "width=8",
+                "예상 평균 출력 행 폭 8바이트",
+                "전체 테이블 크기"
+              ]
+            ]
+          }
+        ],
+        "code": {
+          "language": "text",
+          "dialect": "PostgreSQL 18 형식을 닮은 자체 합성 자료",
+          "title": "연습용 계획 — 실제 출력 아님",
+          "text": "Sort  (cost=24.08..24.10 rows=6 width=8)\n  Sort Key: item_id\n  ->  Seq Scan on sample_items  (cost=0.00..24.00 rows=6 width=8)\n        Filter: (group_id = 2)",
+          "status": "SYNTHETIC_NOT_EXECUTED",
+          "notes": [
+            "이 수치에서 실제 실행 시간·검사 행 수·최적화 성공 여부를 만들지 않는다.",
+            "공식 매핑 후보가 없는 기술 보충 대상 C09-A다. M09를 이 단원으로 옮기지 않았다."
+          ]
+        },
+        "misconceptions": [
+          "cost를 밀리초로 읽기.",
+          "예상 출력 rows를 검사한 전체 행 수로 읽기.",
+          "부모·자식의 포함 비용을 다시 합산하기.",
+          "계획 노드 이름만으로 최적화 성공을 단정하기."
+        ],
+        "questions": [
+          {
+            "question": "합성 계획에서 필터 뒤 예상 출력 행 수는?",
+            "answer": "6행.",
+            "explanation": "rows=6은 예상 출력 값이다."
+          },
+          {
+            "question": "cost의 끝값 24.10은 24.10ms 실측인가?",
+            "answer": "아니다.",
+            "explanation": "플래너의 비용 단위다."
+          },
+          {
+            "question": "24.10과 24.00을 더해 전체 비용을 만들면 되는가?",
+            "answer": "그렇게 계산하지 않는다.",
+            "explanation": "상위 비용에 자식 비용이 포함된다."
+          },
+          {
+            "question": "rows=6만으로 테이블에서 검사한 전체 행 수를 알 수 있는가?",
+            "answer": "알 수 없다.",
+            "explanation": "필터로 제거된 행 등의 정보가 주어지지 않았다."
+          },
+          {
+            "question": "이 합성 계획만으로 인덱스 추가의 속도 개선을 보장할 수 있는가?",
+            "answer": "보장할 수 없다.",
+            "explanation": "새 계획·데이터·실행 조건과 실제 관찰이 필요하다."
+          },
+          {
+            "question": "기존 공식 연결 M09를 이 단원에도 자동 적용하는가?",
+            "answer": "적용하지 않는다.",
+            "explanation": "M09의 대상은 C09-B이고 C09-A에는 기존 연결 후보가 없다."
+          }
+        ],
+        "cards": [
+          {
+            "front": "계획 cost와 실제 시간의 차이?",
+            "back": "cost는 추정 비용 단위이며 실측 밀리초가 아니다."
+          },
+          {
+            "front": "계획 rows의 의미?",
+            "back": "해당 노드가 출력할 것으로 예상한 행 수."
+          },
+          {
+            "front": "상위·하위 비용을 읽을 때 주의?",
+            "back": "포함 관계를 보고 중복 합산하지 않는다."
+          },
+          {
+            "front": "실측과 연결할 다음 단계?",
+            "back": "조건을 기록하고 실제 실행 통계를 별도 관찰한다."
+          }
+        ],
+        "practice": {
+          "title": "실습: 계획에서 알 수 있는 것 표시",
+          "type": "SYNTHETIC_PLAN_READING",
+          "prompt": "합성 계획을 읽고 '예상 출력 6행', '전체 검사 6행', '실제 24.10ms', '필터 뒤 정렬', '전체 추정 비용 끝값 24.10'을 자료가 뒷받침하는지 분류한다.",
+          "expectedColumns": [
+            "문장",
+            "판단"
+          ],
+          "expectedRows": [
+            [
+              "예상 출력 6행",
+              "자료에 있음"
+            ],
+            [
+              "전체 검사 6행",
+              "자료만으로 모름"
+            ],
+            [
+              "실제 24.10ms",
+              "추정 비용을 실측으로 오독"
+            ],
+            [
+              "필터 뒤 정렬",
+              "합성 처리 경로에 있음"
+            ],
+            [
+              "전체 추정 비용 끝값 24.10",
+              "자료에 있음"
+            ]
+          ],
+          "rubric": [
+            "추정과 실측을 구분한다.",
+            "출력 행 수와 검사 행 수를 구분한다.",
+            "포함 비용을 중복 계산하지 않는다."
+          ],
+          "executionStatus": "SYNTHETIC_READING_ONLY"
+        },
+        "remaining": "실제 실행 성능 측정·쿼리 변경·성능 개선 보장은 포함하지 않는다. 공식 연결 후보 없는 상태를 유지한다."
+      },
+      "historicalExecutionRecordUse": "CARRIED_FORWARD_NOT_REEXECUTED",
+      "indexNote": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:5b5a2bd0-8f4d-5e2e-aef2-5d240dc90625",
+      "kind": "LearningObjective",
+      "text": "계획의 처리 순서와 노드 역할을 읽는다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/objectives/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae",
+      "kind": "LearningObjective",
+      "text": "추정 비용·예상 출력 행 수·폭의 의미를 구분한다.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/objectives/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:9ac60f1f-3c52-55f0-b718-5da2172d4873",
+      "kind": "LearningObjective",
+      "text": "계획만으로 확정할 수 없는 성능 주장을 찾는다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:18aae45a-2eeb-5513-a11f-b31ab6483973",
+      "kind": "LearningObjective",
+      "text": "중첩 루프 합성 자료에서 같은 실행 기준의 추정·실제 행 수를 비교하고 추가 조사 범위를 제시한다.",
+      "order": 4,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/goal",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:25f30ad9-a8a3-5a30-a2a6-a9f6ec3112b3",
+      "kind": "ContentBlock",
+      "order": 1,
+      "content": {
+        "type": "prose",
+        "title": "계획은 처리 경로와 추정의 표현이다",
+        "paragraphs": [
+          "PostgreSQL EXPLAIN은 계획 노드와 추정값을 보여준다. 이 단원의 cost는 실제 밀리초가 아니고 rows는 노드가 출력할 것으로 예상한 행 수다. 필터 앞에서 검사하는 전체 행 수와 구분한다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:c32146c8-0ba0-5bf1-8857-b86495761722",
+      "kind": "ContentBlock",
+      "order": 2,
+      "content": {
+        "type": "prose",
+        "title": "합성 계획을 아래에서 위로 읽는다",
+        "paragraphs": [
+          "아래 자체 예제는 sample_items를 순차 읽고 group_id 조건을 적용한 뒤 item_id로 정렬하는 형식을 연습하도록 구성했다. 수치와 이름은 합성 자료이며 PostgreSQL 실행 출력이 아니다. 이 자료에서 예상 출력 행 수는 6이지만 검사한 전체 행 수는 주어지지 않았다."
+        ],
+        "epistemicKind": "ORIGINAL_SYNTHETIC_EXAMPLE"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:d39d843c-f65d-5556-a4ca-e15442bfa407",
+      "kind": "ContentBlock",
+      "order": 3,
+      "content": {
+        "type": "prose",
+        "title": "상위 비용을 다시 더하지 않는다",
+        "paragraphs": [
+          "PostgreSQL의 상위 노드 비용은 자식 노드 비용을 포함한다. 예제의 총 추정값 24.10에 자식의 24.00을 더해 48.10이라고 쓰지 않는다. 또한 이를 24.10ms라고 바꿔 적지 않는다."
+        ],
+        "epistemicKind": "TECHNICAL_PARAPHRASE_WITH_ORIGINAL_NUMBERS"
+      },
+      "referenceIds": [
+        "editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee"
+      ],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:689d072b-613a-5640-a006-eefefe2f0067",
+      "kind": "ContentBlock",
+      "order": 4,
+      "content": {
+        "type": "prose",
+        "title": "다음 확인을 질문으로 남긴다",
+        "paragraphs": [
+          "데이터 분포·통계·인덱스·설정이 바뀌면 계획을 다시 관찰할 수 있다. 현재 자료만으로 '인덱스를 추가하면 반드시 더 빠르다'고 결론 내리지 않는다. 실제 시간과 행 수를 관찰하는 일은 C09-B 단원으로 구분한다."
+        ],
+        "epistemicKind": "EDITORIAL_LIMIT"
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/sections/3",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:755d02d4-35e3-530d-ab0e-f9b46699fce0",
+      "kind": "ContentBlock",
+      "order": 5,
+      "content": {
+        "type": "table",
+        "title": "자체 합성 계획의 필드 해석",
+        "columns": [
+          "표현",
+          "읽는 뜻",
+          "뜻하지 않는 것"
+        ],
+        "rows": [
+          [
+            "Seq Scan → Sort",
+            "읽기·필터 뒤 정렬하는 처리 경로",
+            "실제 이 경로가 실행됐다는 로그"
+          ],
+          [
+            "cost=24.08..24.10",
+            "시작·전체의 추정 비용 값",
+            "24.10ms의 측정"
+          ],
+          [
+            "rows=6",
+            "노드의 예상 출력 행 수",
+            "검사한 모든 행 수"
+          ],
+          [
+            "width=8",
+            "예상 평균 출력 행 폭 8바이트",
+            "전체 테이블 크기"
+          ]
+        ],
+        "note": null
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/tables/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:e7c8530e-1579-5a75-9205-c3fc0b52bc17",
+      "kind": "ContentBlock",
+      "order": 6,
+      "content": {
+        "type": "code",
+        "language": "text",
+        "dialect": "PostgreSQL 18 형식을 닮은 자체 합성 자료",
+        "title": "연습용 계획 — 실제 출력 아님",
+        "text": "Sort  (cost=24.08..24.10 rows=6 width=8)\n  Sort Key: item_id\n  ->  Seq Scan on sample_items  (cost=0.00..24.00 rows=6 width=8)\n        Filter: (group_id = 2)",
+        "status": "SYNTHETIC_NOT_EXECUTED",
+        "notes": [
+          "이 수치에서 실제 실행 시간·검사 행 수·최적화 성공 여부를 만들지 않는다.",
+          "공식 매핑 후보가 없는 기술 보충 대상 C09-A다. M09를 이 단원으로 옮기지 않았다."
+        ]
+      },
+      "referenceIds": [],
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/code",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:block:2e4abf31-f816-5d18-bbfd-639c580b2c14",
+      "kind": "ContentBlock",
+      "order": 7,
+      "content": {
+        "type": "prose",
+        "title": "보강 자료: 노드 세 개를 같은 기준으로 비교한다",
+        "paragraphs": [
+          "아래는 실제 EXPLAIN 문자열을 복사한 것이 아니라 직접 만든 정규화 표다. 병렬 실행이 없는 단순 중첩 루프를 가정한다. P2는 외부 입력 3행을 내고 P3는 외부 행마다 한 번, 총 3회 실행된다. 매 실행의 P3 출력은 정확히 4행이고 추가 조인 필터는 없다고 가정한다.",
+          "이 가정에서 P1은 총 12행을 낸다. 세 노드는 원고 안의 로컬 참조이며 공식 개념 ID가 아니다. PostgreSQL 18의 필드 해석을 연습하지만 실제 서버가 이런 계획을 선택하거나 이런 시간을 보였다는 증거는 아니다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/setup",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:c948dbe6-447a-5e88-b309-1153908565eb",
+      "kind": "ContentBlock",
+      "order": 8,
+      "content": {
+        "type": "table",
+        "title": "자체 합성 노드 자료: 모두 실측 아님",
+        "columns": [
+          "노드·역할",
+          "상위",
+          "예상 출력/실행",
+          "평균 실제 출력/실행",
+          "loops",
+          "평균 노드 총시간"
+        ],
+        "rows": [
+          [
+            "P1 Nested Loop",
+            "없음",
+            "6",
+            "12",
+            "1",
+            "0.800ms"
+          ],
+          [
+            "P2 Outer Seq Scan",
+            "P1",
+            "3",
+            "3",
+            "1",
+            "0.200ms"
+          ],
+          [
+            "P3 Inner Index Scan",
+            "P1",
+            "2",
+            "4",
+            "3",
+            "0.150ms"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/nodes",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:66b4667a-3925-52fe-80c6-327a889001e2",
+      "kind": "ContentBlock",
+      "order": 9,
+      "content": {
+        "type": "prose",
+        "title": "P3의 예상 2행은 실제 4행과 비교한다",
+        "paragraphs": [
+          "반복 노드의 actual rows와 시간은 실행당 평균으로 읽는다. 따라서 P3의 예상 출력 2행과 비교할 값은 평균 실제 출력 4행이다. 이 사례의 실제/예상 비는 4÷2=2다. 총 출력 4×3=12를 예상 2와 직접 나눠 6배 오차라고 쓰면 실행 기준이 달라진다.",
+          "P1은 예상 6행·실제 12행으로 역시 2배다. P2의 외부 3행과 P3의 누적 12행을 더한 15를 최종 결과 행 수로 쓰지 않는다. 서로 다른 노드의 출력이며 이 가상 조인의 최종 결과는 P1의 12행이다. 실제 표시값에 반올림이 있다면 표시 평균×반복 횟수도 근삿값이 될 수 있다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:b60095e2-6dbd-5b43-907e-635a2f0f0e43"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/same-basis",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:21ad3723-91f7-5017-8f42-8873e1214cec",
+      "kind": "ContentBlock",
+      "order": 10,
+      "content": {
+        "type": "table",
+        "title": "같은 자료의 맞는 계산과 피할 계산",
+        "columns": [
+          "질문",
+          "이 사례의 해석",
+          "피할 해석"
+        ],
+        "rows": [
+          [
+            "P3의 추정 차이",
+            "4÷2=2배, 실행당 비교",
+            "12÷2=6배라고 비교"
+          ],
+          [
+            "P3의 누적 출력",
+            "4×3=12행",
+            "실행당 4행과 누적 12행을 혼용"
+          ],
+          [
+            "최종 출력",
+            "P1의 12행",
+            "모든 노드 출력 12+3+12를 합산"
+          ],
+          [
+            "추정 0행·실제 2행의 별도 가정",
+            "비율 계산하지 않고 불일치와 조건 기록",
+            "0으로 나누거나 무한대 배수로 단정"
+          ],
+          [
+            "loops=0의 별도 가정",
+            "그 노드는 실행 관측이 없음",
+            "실제 성능이 0ms라고 순위 비교"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/interpret",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:d23c6e1e-9c71-592e-910f-96dcb7630293",
+      "kind": "ContentBlock",
+      "order": 11,
+      "content": {
+        "type": "prose",
+        "title": "추정 차이는 원인 확정이 아니라 조사 출발점이다",
+        "paragraphs": [
+          "2배 차이를 발견했다면 쿼리·인자·자료 분포·통계 갱신 시점·계획 조건을 더 확인할 질문으로 남긴다. 이 표에는 실제 통계나 인덱스 정의가 없으므로 원인이 오래된 통계라고 확정하거나 특정 인덱스 추가가 정답이라고 결정하지 않는다.",
+          "외부 입력과 내부 반복을 구분해 어느 단계에서 예상과 출력이 달라졌는지 본다. 조인 필터·LIMIT·병렬 처리·다른 노드가 추가되면 이 단순 곱셈의 가정도 다시 확인한다. 이번 사례의 식을 모든 조인 계획의 결과 산식으로 일반화하지 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/investigate",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:29d6e08c-e6da-5704-83f0-1a42310710fe",
+      "kind": "ContentBlock",
+      "order": 12,
+      "content": {
+        "type": "table",
+        "title": "추가 확인 대장: 아직 확보하지 않은 근거",
+        "columns": [
+          "확인할 것",
+          "기록할 내용",
+          "이번 상태"
+        ],
+        "rows": [
+          [
+            "쿼리·인자",
+            "동일 쿼리와 조건 값인지",
+            "합성 자료만 있음"
+          ],
+          [
+            "노드 역할·실행 횟수",
+            "외부 입력·내부 반복·추가 조인 필터",
+            "단순 가정만 명시"
+          ],
+          [
+            "자료·통계",
+            "자료 버전·분포·통계 시점",
+            "실제 DB 자료 미확보"
+          ],
+          [
+            "인덱스·설정",
+            "정의·비용 설정·계획에 영향 주는 조건",
+            "미확인"
+          ],
+          [
+            "관찰 방법",
+            "EXPLAIN만인지 ANALYZE 실행 통계인지",
+            "이 표는 둘 다 아닌 자체 합성 자료"
+          ]
+        ],
+        "note": "자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/questions",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:a85c59c1-9754-52d5-a1fe-c5f78a323b81",
+      "kind": "Question",
+      "order": 1,
+      "prompt": "합성 계획에서 필터 뒤 예상 출력 행 수는?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "6행.",
+      "explanation": "rows=6은 예상 출력 값이다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:800508b1-92ec-5637-95e9-b52ed884a640",
+      "kind": "Question",
+      "order": 2,
+      "prompt": "cost의 끝값 24.10은 24.10ms 실측인가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "아니다.",
+      "explanation": "플래너의 비용 단위다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:e24252fe-6afa-5c5f-951a-efb5858292dc",
+      "kind": "Question",
+      "order": 3,
+      "prompt": "24.10과 24.00을 더해 전체 비용을 만들면 되는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "그렇게 계산하지 않는다.",
+      "explanation": "상위 비용에 자식 비용이 포함된다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:e2f48581-213c-5cfd-acb9-8ed4c33b3360",
+      "kind": "Question",
+      "order": 4,
+      "prompt": "rows=6만으로 테이블에서 검사한 전체 행 수를 알 수 있는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "알 수 없다.",
+      "explanation": "필터로 제거된 행 등의 정보가 주어지지 않았다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/3",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:a3e68442-4e70-5991-858c-cd8808418c34",
+      "kind": "Question",
+      "order": 5,
+      "prompt": "이 합성 계획만으로 인덱스 추가의 속도 개선을 보장할 수 있는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "보장할 수 없다.",
+      "explanation": "새 계획·데이터·실행 조건과 실제 관찰이 필요하다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:9ac60f1f-3c52-55f0-b718-5da2172d4873"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/4",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:b7f0562b-733f-56ac-aa97-8fc8310e2386",
+      "kind": "Question",
+      "order": 6,
+      "prompt": "기존 공식 연결 M09를 이 단원에도 자동 적용하는가?",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "적용하지 않는다.",
+      "explanation": "M09의 대상은 C09-B이고 C09-A에는 기존 연결 후보가 없다.",
+      "misconception": null,
+      "objectiveIds": [],
+      "alignmentState": "SCOPE_BOUNDARY_CHECK_NO_OBJECTIVE_FORCED",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/questions/5",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:cf502cde-357c-5b56-b5ac-727597669d82",
+      "kind": "Question",
+      "order": 7,
+      "prompt": "이 합성 계획에서 Sort가 입력받는 행은 어느 노드의 결과인가? Filter와 Sort Key의 역할도 나누어 설명하라.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "answer": "Sort는 아래 Seq Scan의 필터 적용 결과를 입력받는다. Filter는 통과할 행의 조건이고, Sort Key는 그 행들을 정렬할 기준이다.",
+      "explanation": "합성 예의 group_id 조건과 item_id 정렬 기준을 나누어 읽는다. 이는 실제 실행 로그나 시간 측정이 아니다.",
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:5b5a2bd0-8f4d-5e2e-aef2-5d240dc90625"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "additionKind": "NEW_ORIGINAL_SUPPLEMENT_THIS_COMPILATION",
+      "provenance": {
+        "authoredOn": "2026-10-24",
+        "author": "Codex AI",
+        "kind": "NEW_ORIGINAL_PEDAGOGY",
+        "derivedFromLessonId": "editorial:lesson:17dd931a-b5ac-591f-af5d-8fc044b44e9e",
+        "sourceAuthoringLibraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "sourceQuestionId": null
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:question:52a1e97b-dc0b-50c1-b702-13160c0f8b82",
+      "kind": "Question",
+      "order": 8,
+      "prompt": "P3의 예상 출력 2, 평균 실제 출력 4, loops 3이다. 추정과 같은 기준의 비와 누적 출력은 각각 얼마인가?",
+      "answer": "실행당 실제/예상 비는 2배, 누적 출력은 12행이다.",
+      "explanation": "누적 12를 실행당 예상 2로 나눈 6배는 비교 기준이 다르다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:18aae45a-2eeb-5513-a11f-b31ab6483973",
+        "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/q1",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:831ff341-cbc1-52a4-9106-3d10a12015fb",
+      "kind": "Question",
+      "order": 9,
+      "prompt": "가상 P2가 외부 3행을 내고 P3가 각 외부 행에서 4행을 내며 추가 조인 필터가 없다. 최종 12행에 외부 3행을 더해야 하는가?",
+      "answer": "아니다. 제시한 가정에서 최종 출력은 P1의 12행이다.",
+      "explanation": "서로 다른 노드의 출력 행 수를 결과 행 수처럼 합치지 않는다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:18aae45a-2eeb-5513-a11f-b31ab6483973"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/q2",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:745aef36-6013-5d7a-b038-830353325a11",
+      "kind": "Question",
+      "order": 10,
+      "prompt": "별도 자료에서 예상 0행·평균 실제 2행이면 실제/예상 비율을 어떤 값으로 기록해야 하는가?",
+      "answer": "0으로 나눌 수 없으므로 비율은 미계산으로 두고 값과 조건의 불일치를 기록한다.",
+      "explanation": "임의의 무한대 수치나 2배로 바꾸지 않는다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:18aae45a-2eeb-5513-a11f-b31ab6483973"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/q3",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:d8b0de86-6d50-5482-9180-7d5d7b8cab30",
+      "kind": "Question",
+      "order": 11,
+      "prompt": "P3의 두 배 차이만 보고 원인을 오래된 통계로 확정할 수 있는가? 추가 확인 두 가지를 제시하라.",
+      "answer": "확정할 수 없다. 예를 들어 실제 쿼리·인자와 자료 분포·통계 갱신 시점을 확인한다.",
+      "explanation": "원인 가설과 실제 근거를 구분한다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:18aae45a-2eeb-5513-a11f-b31ab6483973",
+        "editorial:objective:9ac60f1f-3c52-55f0-b718-5da2172d4873"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/q4",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:692d8e72-5a44-563d-a235-1da670289cd6",
+      "kind": "Flashcard",
+      "front": "계획 cost와 실제 시간의 차이?",
+      "back": "cost는 추정 비용 단위이며 실측 밀리초가 아니다.",
+      "order": 1,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/0",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:d93f71ae-e20d-56ce-bbd0-34b3abc5187f",
+      "kind": "Flashcard",
+      "front": "계획 rows의 의미?",
+      "back": "해당 노드가 출력할 것으로 예상한 행 수.",
+      "order": 2,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/1",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:90d1e22f-e435-54df-8035-86f4fd993f3b",
+      "kind": "Flashcard",
+      "front": "상위·하위 비용을 읽을 때 주의?",
+      "back": "포함 관계를 보고 중복 합산하지 않는다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:6954dfb2-05a3-52e6-ab02-2804742ad959",
+      "kind": "Flashcard",
+      "front": "실측과 연결할 다음 단계?",
+      "back": "조건을 기록하고 실제 실행 통계를 별도 관찰한다.",
+      "order": 4,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/cards/3",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:flashcard:cdf019dc-a738-5646-a991-864e9d26f07c",
+      "kind": "Flashcard",
+      "front": "반복 노드의 예상 행 수와 비교할 실제 값은?",
+      "back": "같은 실행 기준의 평균 실제 출력 행 수다. 누적 출력과 섞지 않는다.",
+      "order": 5,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/card1",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:6725904a-5eeb-5a43-8b67-607273632d7c",
+      "kind": "Flashcard",
+      "front": "노드별 출력 행 수를 더하면 최종 결과 행 수인가?",
+      "back": "아니다. 계획에서 각 노드의 역할·관계와 최상위 출력을 구분한다.",
+      "order": 6,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/card2",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:practice:79c0618d-115c-5d38-a861-22d29d73aa80",
+      "kind": "PracticalExercise",
+      "title": "실습: 계획에서 알 수 있는 것 표시",
+      "prompt": "합성 계획을 읽고 '예상 출력 6행', '전체 검사 6행', '실제 24.10ms', '필터 뒤 정렬', '전체 추정 비용 끝값 24.10'을 자료가 뒷받침하는지 분류한다.",
+      "tasks": [],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "문장",
+        "판단"
+      ],
+      "expectedRows": [
+        [
+          "예상 출력 6행",
+          "자료에 있음"
+        ],
+        [
+          "전체 검사 6행",
+          "자료만으로 모름"
+        ],
+        [
+          "실제 24.10ms",
+          "추정 비용을 실측으로 오독"
+        ],
+        [
+          "필터 뒤 정렬",
+          "합성 처리 경로에 있음"
+        ],
+        [
+          "전체 추정 비용 끝값 24.10",
+          "자료에 있음"
+        ]
+      ],
+      "rubric": [
+        "추정과 실측을 구분한다.",
+        "출력 행 수와 검사 행 수를 구분한다.",
+        "포함 비용을 중복 계산하지 않는다."
+      ],
+      "sourceTables": [],
+      "executionStatus": "SYNTHETIC_READING_ONLY",
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/2/practice",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "objectiveIds": [
+        "editorial:objective:5b5a2bd0-8f4d-5e2e-aef2-5d240dc90625",
+        "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+    },
+    {
+      "id": "editorial:practice:a868ae02-75b7-56c5-9fe8-1258ca105f2e",
+      "kind": "PracticalExercise",
+      "title": "중첩 루프의 행 수와 조사 질문 작성",
+      "prompt": "P1~P3 표의 가정을 사용해 예상·평균 실제·반복·누적을 다른 칸에 적는다. 실제 DB 실행 기록으로 제출하지 않는다.",
+      "tasks": [
+        "P3의 실행당 추정 차이와 누적 출력을 각각 계산한다.",
+        "P1의 최종 행 수와 외부 노드의 행 수를 구분한다.",
+        "추정 0·미실행 사례를 비율·측정값으로 강제 변환하지 않는다.",
+        "가정이 달라질 조건과 필요한 실제 관찰 근거를 쓴다."
+      ],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "P3",
+          "실행당 예상 2 / 실제 4 / 반복 3 / 누적 12"
+        ],
+        [
+          "P1",
+          "예상 6 / 실제 12 / 비율 2배"
+        ],
+        [
+          "별도 경계",
+          "추정 0 비율 미계산, loops 0은 미실행"
+        ],
+        [
+          "추가 조사",
+          "쿼리·인자·통계·자료 분포·조인 필터·설정 확인"
+        ]
+      ],
+      "rubric": [
+        [
+          "같은 기준의 행 수를 비교",
+          4
+        ],
+        [
+          "최종 출력과 노드 출력을 구분",
+          2
+        ],
+        [
+          "경계 사례를 정확히 표시",
+          2
+        ],
+        [
+          "원인·자료 한계를 기록",
+          2
+        ]
+      ],
+      "sourceTables": [],
+      "executionStatus": "NEW_SYNTHETIC_TRACE_EXECUTED_SEE_STRUCTURE_RECEIPT",
+      "objectiveIds": [
+        "editorial:objective:18aae45a-2eeb-5513-a11f-b31ab6483973",
+        "editorial:objective:5b5a2bd0-8f4d-5e2e-aef2-5d240dc90625",
+        "editorial:objective:05f57685-d9db-5a73-863b-eb2add84e3ae",
+        "editorial:objective:9ac60f1f-3c52-55f0-b718-5da2172d4873"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "C09A/practice",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:reference:72a5c911-4449-5b46-8da9-2c8600c4e3ee",
+      "kind": "TechnicalReference",
+      "sourceCode": "PG1",
+      "sourceLibraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+      "originalReference": {
+        "sourceId": "PG1",
+        "title": "PostgreSQL 18 — Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/18/using-explain.html",
+        "pinpoint": "§14.1.1 estimated costs/rows; §14.1.2 actual time/rows/loops",
+        "inspection": "SELECTED_SECTIONS_READ",
+        "checkedOn": "2026-10-24",
+        "role": "VERSIONED_TECHNICAL_REFERENCE",
+        "limit": "아래 수치·노드는 자체 합성 예제이며 공식 문서의 실행 결과를 복제하지 않았다. PostgreSQL 실행은 미실시다."
+      },
+      "title": "PostgreSQL 18 — Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "inspectionInThisCompilation": "SOURCE_AUTHORING_RECORD_READ_NOT_FRESH_WEB_VERIFICATION",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:reference:b60095e2-6dbd-5b43-907e-635a2f0f0e43",
+      "kind": "TechnicalReference",
+      "sourceCode": "QUERY-PG18-PLAN",
+      "sourceLibraryFileId": null,
+      "title": "PostgreSQL 18 — Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "originalReference": {
+        "sourceId": "QUERY-PG18-PLAN",
+        "title": "PostgreSQL 18 — Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/18/using-explain.html",
+        "pinpoint": "§14.1.1, §14.1.2, §14.1.3",
+        "checkedOn": "2026-10-24",
+        "inspection": "RELEVANT_BODY_READ",
+        "scopeLimit": "노드·추정·반복 평균·계측 한계 참고. 자체 P1~P3 수치와 반복 자료는 PostgreSQL 실행 출력이 아니다."
+      },
+      "inspectionInThisCompilation": "FRESH_RELEVANT_WEB_BODY_READ",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "QUERY_READING_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "a4b572f1d142cb24e12241eb42f5cd56af7b0df265524ca027daca65b1d4ac91",
+        "expansionKey": "QUERY-PG18-PLAN",
+        "existingSourceFileModified": false
+      }
+    }
+  ],
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Selected JSON values only; not whole HTML bytes",
+    "Old snapshot preserved to keep initial pointers and hashes valid",
+    "Historical source passed flags and executedInThisRevision are not current execution evidence"
+  ]
+}

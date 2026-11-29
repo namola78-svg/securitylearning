@@ -1,0 +1,290 @@
+{
+  "format": "securitylearning.editorial-synthetic-query-fixture",
+  "formatRevision": 1,
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "11",
+    "modifiedAt": "2026-10-24T22:03:59.392337Z",
+    "contentRevision": "1.11-question-concepts-draft",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "counts": {
+      "ContentBlock": 264,
+      "Flashcard": 128,
+      "LearningObjective": 92,
+      "Lesson": 24,
+      "PracticalExercise": 42,
+      "Question": 208,
+      "TechnicalReference": 71
+    }
+  },
+  "dataKind": "SYNTHETIC_NORMALIZED_TEACHING_TABLES_NOT_POSTGRESQL_OUTPUT",
+  "transcriptionMethod": "SOURCE_TABLE_ROWS_AND_SOURCE_EXPECTED_ARITHMETIC_WITH_NEW_PACKAGING",
+  "assumptions": [
+    "Nonparallel simple nested loop",
+    "P2 emits exactly three outer rows",
+    "P3 emits exactly four rows for each outer row, with no further join filter",
+    "Buffer values are already accumulated for this fixture and parent includes child activity",
+    "Repetition A/B values are invented, not measured observations"
+  ],
+  "sourceTables": {
+    "nodes": {
+      "sourceEntityId": "editorial:block:c948dbe6-447a-5e88-b309-1153908565eb",
+      "capturedLibraryEntityPointer": "/entities/667",
+      "columns": [
+        "노드·역할",
+        "상위",
+        "예상 출력/실행",
+        "평균 실제 출력/실행",
+        "loops",
+        "평균 노드 총시간"
+      ],
+      "rows": [
+        [
+          "P1 Nested Loop",
+          "없음",
+          "6",
+          "12",
+          "1",
+          "0.800ms"
+        ],
+        [
+          "P2 Outer Seq Scan",
+          "P1",
+          "3",
+          "3",
+          "1",
+          "0.200ms"
+        ],
+        [
+          "P3 Inner Index Scan",
+          "P1",
+          "2",
+          "4",
+          "3",
+          "0.150ms"
+        ]
+      ],
+      "rowsSha256": "3f766ba34a3b48b27ca9c63ef4eef69cb45beff04c4bd6d6d0076003687c3372"
+    },
+    "buffers": {
+      "sourceEntityId": "editorial:block:f8d64891-0cf4-5e2c-981a-0610bfb730e0",
+      "capturedLibraryEntityPointer": "/entities/681",
+      "columns": [
+        "노드",
+        "shared hit",
+        "shared read",
+        "해석"
+      ],
+      "rows": [
+        [
+          "P1",
+          18,
+          3,
+          "상위에 하위 활동이 포함됨"
+        ],
+        [
+          "P2",
+          6,
+          1,
+          "외부 스캔 집계"
+        ],
+        [
+          "P3",
+          12,
+          2,
+          "내부 반복을 포함한 합성 집계"
+        ],
+        [
+          "피할 합산",
+          36,
+          6,
+          "P1까지 자식과 다시 더하면 중복"
+        ]
+      ],
+      "rowsSha256": "2d5dfb88df18f46e486b1fff9527624623d298e55ecb699e2f51274c82fdd4a1"
+    },
+    "repetitions": {
+      "sourceEntityId": "editorial:block:591df321-b037-5957-a025-8748b03ee0eb",
+      "capturedLibraryEntityPointer": "/entities/683",
+      "columns": [
+        "회차",
+        "A 값(ms)",
+        "B 값(ms)"
+      ],
+      "rows": [
+        [
+          "1",
+          "8",
+          "7"
+        ],
+        [
+          "2",
+          "10",
+          "8"
+        ],
+        [
+          "3",
+          "9",
+          "9"
+        ],
+        [
+          "4",
+          "11",
+          "10"
+        ],
+        [
+          "5",
+          "12",
+          "11"
+        ],
+        [
+          "중앙값",
+          "10",
+          "9"
+        ],
+        [
+          "중앙값 기준 감소율",
+          "기준",
+          "10% (합성 산술)"
+        ]
+      ],
+      "rowsSha256": "d3b5f59c25bddace484560188808b116eaf1ee47186d93c25557d97221d2f246"
+    }
+  },
+  "nodes": [
+    {
+      "id": "P1",
+      "role": "Nested Loop",
+      "parent": null,
+      "estimatedRowsPerExecution": "6",
+      "syntheticMeanActualRowsPerExecution": "12",
+      "loops": 1,
+      "syntheticMeanTotalMs": "0.800"
+    },
+    {
+      "id": "P2",
+      "role": "Outer Seq Scan",
+      "parent": "P1",
+      "estimatedRowsPerExecution": "3",
+      "syntheticMeanActualRowsPerExecution": "3",
+      "loops": 1,
+      "syntheticMeanTotalMs": "0.200"
+    },
+    {
+      "id": "P3",
+      "role": "Inner Index Scan",
+      "parent": "P1",
+      "estimatedRowsPerExecution": "2",
+      "syntheticMeanActualRowsPerExecution": "4",
+      "loops": 3,
+      "syntheticMeanTotalMs": "0.150"
+    }
+  ],
+  "buffers": {
+    "P1": {
+      "sharedHit": 18,
+      "sharedRead": 3
+    },
+    "P2": {
+      "sharedHit": 6,
+      "sharedRead": 1
+    },
+    "P3": {
+      "sharedHit": 12,
+      "sharedRead": 2
+    }
+  },
+  "repetitionsMs": {
+    "A": [
+      "8",
+      "10",
+      "9",
+      "11",
+      "12"
+    ],
+    "B": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ]
+  },
+  "boundaries": {
+    "P0": {
+      "loops": 0,
+      "syntheticMeanTotalMs": null,
+      "meaning": "NOT_EXECUTED_NOT_A_ZERO_TIME_SAMPLE"
+    },
+    "zeroEstimate": {
+      "estimatedRowsPerExecution": "0",
+      "syntheticMeanActualRowsPerExecution": "2",
+      "ratio": null
+    }
+  },
+  "expectedArithmetic": [
+    {
+      "name": "inner_accumulated_rows",
+      "expected": "12"
+    },
+    {
+      "name": "inner_accumulated_ms",
+      "expected": "0.450"
+    },
+    {
+      "name": "inner_same_basis_actual_to_estimate",
+      "expected": "2"
+    },
+    {
+      "name": "parent_actual_to_estimate",
+      "expected": "2"
+    },
+    {
+      "name": "simple_join_cardinality",
+      "expected": "12"
+    },
+    {
+      "name": "inclusive_parent_ms_is_not_all_node_sum",
+      "expected": true
+    },
+    {
+      "name": "parent_shared_hit_matches_children_in_this_fixture",
+      "expected": 18
+    },
+    {
+      "name": "parent_shared_read_matches_children_in_this_fixture",
+      "expected": 3
+    },
+    {
+      "name": "synthetic_A_median_ms",
+      "expected": "10"
+    },
+    {
+      "name": "synthetic_B_median_ms",
+      "expected": "9"
+    },
+    {
+      "name": "synthetic_relative_median_decrease_percent",
+      "expected": "10.0"
+    },
+    {
+      "name": "not_executed_is_not_zero_time_sample",
+      "expected": true
+    },
+    {
+      "name": "zero_estimate_ratio_not_computed",
+      "expected": null
+    }
+  ],
+  "expectedArithmeticSource": {
+    "entityId": "editorial:block:9c60c33e-60ca-5593-a18e-27942819ae00",
+    "capturedLibraryEntityPointer": "/entities/686",
+    "treatment": "Historical source values used as expectations only; historical passed flags are not current execution evidence"
+  },
+  "postgresqlExecuted": false,
+  "performanceMeasured": false,
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}
