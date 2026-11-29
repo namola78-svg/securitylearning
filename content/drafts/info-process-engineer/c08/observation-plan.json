@@ -1,0 +1,345 @@
+{
+  "format": "securitylearning.editorial-routine-observation-plan",
+  "formatRevision": 1,
+  "preparedOn": "2026-10-25",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "10",
+    "modifiedAt": "2026-10-24T21:54:23.162703Z",
+    "contentRevision": "1.10-concept-index-draft",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "counts": {
+      "ContentBlock": 264,
+      "Flashcard": 128,
+      "LearningObjective": 92,
+      "Lesson": 24,
+      "PracticalExercise": 42,
+      "Question": 208,
+      "TechnicalReference": 71
+    }
+  },
+  "sqlFile": "routine-comparison-lab.sql",
+  "sqlSourceEntityId": "editorial:block:1a9ac262-c3da-5f36-9e72-b594b6d90909",
+  "sourceSqlTextSha256": "6a883d90d9bdd5de8b0475f5771ec08fa7e496ec332a7d48d3fb8e93ff7a96cd",
+  "schema": "sl_routine_lab_20261025",
+  "initialStock": [
+    [
+      101,
+      3
+    ],
+    [
+      202,
+      8
+    ]
+  ],
+  "assumptions": [
+    "Fresh named schema, no preexisting objects",
+    "No triggers or concurrent writes",
+    "ENV must be checked before any DB execution",
+    "RP4/RP5 are separate plans with independent fresh setup, not part of normal SQL flow"
+  ],
+  "plans": [
+    {
+      "id": "RP1",
+      "candidateId": "C08",
+      "kind": "NORMAL_SEQUENCE_CALL",
+      "group": "NORMAL_SHARED_SQL",
+      "orderInGroup": 1,
+      "input": {
+        "itemId": 101,
+        "quantity": 5,
+        "initialOutputArgument": 0
+      },
+      "expected": {
+        "pRows": 1,
+        "stock": [
+          [
+            101,
+            5
+          ],
+          [
+            202,
+            8
+          ]
+        ],
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "RP2",
+      "candidateId": "C08",
+      "kind": "NORMAL_SEQUENCE_CALL",
+      "group": "NORMAL_SHARED_SQL",
+      "orderInGroup": 2,
+      "input": {
+        "itemId": 101,
+        "quantity": 5,
+        "initialOutputArgument": 0
+      },
+      "expected": {
+        "pRows": 1,
+        "stock": [
+          [
+            101,
+            5
+          ],
+          [
+            202,
+            8
+          ]
+        ],
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "RP3",
+      "candidateId": "C08",
+      "kind": "NORMAL_SEQUENCE_CALL",
+      "group": "NORMAL_SHARED_SQL",
+      "orderInGroup": 3,
+      "input": {
+        "itemId": 999,
+        "quantity": 5,
+        "initialOutputArgument": 0
+      },
+      "expected": {
+        "pRows": 0,
+        "stock": [
+          [
+            101,
+            5
+          ],
+          [
+            202,
+            8
+          ]
+        ],
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "RP4",
+      "candidateId": "C08",
+      "kind": "SEPARATE_ERROR_PLAN",
+      "group": "FRESH_SETUP_RP4",
+      "input": {
+        "itemId": 101,
+        "quantity": null,
+        "initialOutputArgument": 0
+      },
+      "expected": {
+        "kind": "MATCHING_ROW_NOT_NULL_CONSTRAINT_ERROR_EXPECTED_NOT_OBSERVED"
+      },
+      "recoveryNote": "Record transaction state after error; end/recover that separate transaction before ordinary observation queries. Do not insert into the normal sequence.",
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "RP5",
+      "candidateId": "C08",
+      "kind": "SEPARATE_BOUNDARY_PLAN",
+      "group": "FRESH_SETUP_RP5",
+      "input": {
+        "itemId": 999,
+        "quantity": null,
+        "initialOutputArgument": 0
+      },
+      "expected": {
+        "pRows": 0,
+        "stock": [
+          [
+            101,
+            3
+          ],
+          [
+            202,
+            8
+          ]
+        ],
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "FP-A",
+      "candidateId": "C16",
+      "kind": "FUNCTION_RESULT_ROW",
+      "group": "NORMAL_SHARED_SQL",
+      "input": {
+        "a": 1,
+        "b": 2
+      },
+      "expected": {
+        "plusStrict": {
+          "sqlNull": false,
+          "numericValue": 3
+        },
+        "plusZero": {
+          "sqlNull": false,
+          "numericValue": 3
+        },
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "bodyInvocationCount": "NOT_MEASURED_NOT_DERIVED_FROM_RESULT_ROW_COUNT",
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "FP-B",
+      "candidateId": "C16",
+      "kind": "FUNCTION_RESULT_ROW",
+      "group": "NORMAL_SHARED_SQL",
+      "input": {
+        "a": null,
+        "b": 2
+      },
+      "expected": {
+        "plusStrict": {
+          "sqlNull": true,
+          "numericValue": null
+        },
+        "plusZero": {
+          "sqlNull": false,
+          "numericValue": 2
+        },
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "bodyInvocationCount": "NOT_MEASURED_NOT_DERIVED_FROM_RESULT_ROW_COUNT",
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "FP-C",
+      "candidateId": "C16",
+      "kind": "FUNCTION_RESULT_ROW",
+      "group": "NORMAL_SHARED_SQL",
+      "input": {
+        "a": 1,
+        "b": null
+      },
+      "expected": {
+        "plusStrict": {
+          "sqlNull": true,
+          "numericValue": null
+        },
+        "plusZero": {
+          "sqlNull": false,
+          "numericValue": 1
+        },
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "bodyInvocationCount": "NOT_MEASURED_NOT_DERIVED_FROM_RESULT_ROW_COUNT",
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "FP-D",
+      "candidateId": "C16",
+      "kind": "FUNCTION_RESULT_ROW",
+      "group": "NORMAL_SHARED_SQL",
+      "input": {
+        "a": null,
+        "b": null
+      },
+      "expected": {
+        "plusStrict": {
+          "sqlNull": true,
+          "numericValue": null
+        },
+        "plusZero": {
+          "sqlNull": false,
+          "numericValue": 0
+        },
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "bodyInvocationCount": "NOT_MEASURED_NOT_DERIVED_FROM_RESULT_ROW_COUNT",
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "FP-E",
+      "candidateId": "C16",
+      "kind": "FUNCTION_RESULT_ROW",
+      "group": "NORMAL_SHARED_SQL",
+      "input": {
+        "a": 0,
+        "b": 2
+      },
+      "expected": {
+        "plusStrict": {
+          "sqlNull": false,
+          "numericValue": 2
+        },
+        "plusZero": {
+          "sqlNull": false,
+          "numericValue": 2
+        },
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "bodyInvocationCount": "NOT_MEASURED_NOT_DERIVED_FROM_RESULT_ROW_COUNT",
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "ENV",
+      "kind": "ENVIRONMENT_AND_PRIVILEGE_PREFLIGHT",
+      "candidateId": null,
+      "expected": {
+        "postgresMajor": 18,
+        "practiceDatabase": "INDEPENDENT_DISPOSABLE_DATABASE",
+        "schemaInitiallyAbsent": "sl_routine_lab_20261025",
+        "privileges": "Schema creation, language usage and routine/table access must be checked"
+      },
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    },
+    {
+      "id": "CLEANUP",
+      "kind": "OUTER_TRANSACTION_ROLLBACK_OBSERVATION",
+      "candidateId": null,
+      "expected": {
+        "newSchemaExists": false,
+        "newSchema": "sl_routine_lab_20261025",
+        "status": "EXPECTED_ONLY_NOT_OBSERVED"
+      },
+      "observation": null,
+      "executionState": "NOT_RUN",
+      "resultEvidence": null
+    }
+  ],
+  "observationMeaning": "null observation means no observation, not an observed SQL NULL value",
+  "manualWorkflow": [
+    "Use only a new independent practice database; verify server version and privileges, and confirm the schema is absent.",
+    "Run the normal SQL only after preflight; capture each CALL output separately and SELECT the stock to compare with RP1-RP3. RP2 quantity is observed separately from its output row count.",
+    "Compare the five returned function rows with FP-A through FP-E; do not infer body invocation counts.",
+    "Observe final ROLLBACK and object absence. RP4/RP5 require independent setup and separate error/recovery observations.",
+    "Keep actual output, session/transaction state and expected values separate; never fill observation fields from this plan."
+  ],
+  "databaseExecution": "NOT_RUN",
+  "sqlParserExecution": "NOT_RUN",
+  "rightsStatus": "UNKNOWN",
+  "expertReview": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0
+}

@@ -33,8 +33,8 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 | 후보 | 본문 | 문제·실습 | 정답·해설 | SQL·원본 고정 | 메타데이터·검토 |
 | --- | --- | --- | --- | --- | --- |
-| C08 저장 프로시저 | [읽기](drafts/info-process-engineer/c08/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c08/practice.ko.json) | [답안](drafts/info-process-engineer/c08/answers.ko.md) | [SQL](drafts/info-process-engineer/c08/example.sql) · [출처](drafts/info-process-engineer/c08/source.snapshot.json) | [정보](drafts/info-process-engineer/c08/module.json) · [검토](drafts/info-process-engineer/c08/AUTHORING_REVIEW.md) |
-| C16 스칼라 사용자 정의 DB 함수 | [읽기](drafts/info-process-engineer/c16/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c16/practice.ko.json) | [답안](drafts/info-process-engineer/c16/answers.ko.md) | [SQL](drafts/info-process-engineer/c16/example.sql) · [출처](drafts/info-process-engineer/c16/source.snapshot.json) | [정보](drafts/info-process-engineer/c16/module.json) · [검토](drafts/info-process-engineer/c16/AUTHORING_REVIEW.md) |
+| C08 저장 프로시저 | [읽기](drafts/info-process-engineer/c08/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c08/practice.ko.json) | [답안](drafts/info-process-engineer/c08/answers.ko.md) | [초기 SQL](drafts/info-process-engineer/c08/example.sql) · [초기 출처](drafts/info-process-engineer/c08/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c08/source.snapshot.v10.json) | [정보](drafts/info-process-engineer/c08/module.json) · [검토](drafts/info-process-engineer/c08/AUTHORING_REVIEW.md) |
+| C16 스칼라 사용자 정의 DB 함수 | [읽기](drafts/info-process-engineer/c16/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c16/practice.ko.json) | [답안](drafts/info-process-engineer/c16/answers.ko.md) | [초기 SQL](drafts/info-process-engineer/c16/example.sql) · [초기 출처](drafts/info-process-engineer/c16/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c16/source.snapshot.v10.json) | [정보](drafts/info-process-engineer/c16/module.json) · [검토](drafts/info-process-engineer/c16/AUTHORING_REVIEW.md) |
 
 [DB 루틴 묶음의 재사용·검토 기록](DB_ROUTINES_AUTHORING_REVIEW.md)
 
@@ -104,3 +104,9 @@ C01은 현행의 관찰 근거·가설·목표 요구를 나누어 기록하는 
 [보존·추가·실행 검토 기록](DATA_STRUCTURES_SOURCE_SYNC_REVIEW.md). C04는 4문항·2카드·1실습, C05–C07은 각각 7문항·4카드·2실습이다. 기존 문제·실습·루브릭을 보존하고 스택 취소 기록·접수 큐·위치 리스트 사례를 추가했다.
 
 [공유 코드](drafts/info-process-engineer/c04/structure_examples.py) · [추적 37단계](drafts/info-process-engineer/c04/trace-cases.json) · [실행기](drafts/info-process-engineer/c04/verify_structure_examples.py) · [현재 실행 결과](drafts/info-process-engineer/c04/execution.receipt.json). 41개 비교 PASS는 새 단일 스레드 가상 예제의 결과이며 이전 EX1·제품 검증·공식 출제범위·공개 승인이 아니다.
+
+## C08·C16 DB 루틴 원고 추가 반영 — draft-3
+
+[보존·추가·미실행 범위 검토](DB_ROUTINES_SOURCE_SYNC_REVIEW.md). 각 모듈을 10문항·6카드·2실습·4목표로 보완했다. 기존 SQL과 초기 snapshot은 그대로 보존하고 새 출처·공유 비교 SQL을 별도로 구성했다.
+
+[비교 SQL](drafts/info-process-engineer/c08/routine-comparison-lab.sql) · [미실행 관찰 계획](drafts/info-process-engineer/c08/observation-plan.json) · [검증 범위](drafts/info-process-engineer/c08/verification.scope.json). 모든 DB 호출·SQL 파서·오류·롤백·권한·성능 실행은 NOT_RUN이며 전문가·권리·정식 온톨로지·공개 HOLD다.
