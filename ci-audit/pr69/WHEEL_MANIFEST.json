@@ -1,0 +1,74 @@
+{
+  "status": "VERIFIED_APPROVED_WHEELHOUSE",
+  "target": "CPython 3.14.5 (GIL), Ubuntu 24.04 x86-64",
+  "wheels": [
+    {
+      "name": "jsonschema",
+      "version": "4.25.1",
+      "file": "jsonschema-4.25.1-py3-none-any.whl",
+      "sha256": "3fba0169e345c7175110351d456342c364814cfcf3b964ba4587f22915230a63",
+      "publisher": "python-jsonschema/jsonschema",
+      "signature": "PASS",
+      "identity": "https://github.com/python-jsonschema/jsonschema/.github/workflows/ci.yml@refs/tags/v4.25.1",
+      "sourceCommit": "331c38425519b69118d22ebe467ad230fb83a010",
+      "bytes": 90040
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "file": "attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "publisher": "python-attrs/attrs",
+      "signature": "PASS",
+      "identity": "https://github.com/python-attrs/attrs/.github/workflows/pypi-package.yml@refs/tags/26.1.0",
+      "sourceCommit": "7bfc49e9b22d5ba25b6e429524c3d49fee27cb36",
+      "bytes": 67548
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "file": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "publisher": "python-jsonschema/jsonschema-specifications",
+      "signature": "PASS",
+      "identity": "https://github.com/python-jsonschema/jsonschema-specifications/.github/workflows/ci.yml@refs/tags/v2025.9.1",
+      "sourceCommit": "3b846010c34ce254d8ced23023451d1d64de37f5",
+      "bytes": 18437
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "file": "referencing-0.37.0-py3-none-any.whl",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "publisher": "python-jsonschema/referencing",
+      "signature": "PASS",
+      "identity": "https://github.com/python-jsonschema/referencing/.github/workflows/ci.yml@refs/tags/v0.37.0",
+      "sourceCommit": "944ed5a20bc5125f2349156cbdc365daac0e67e6",
+      "bytes": 26766
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "file": "rpds_py-2026.9.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "eac2f5dbafd585dfe31f86a23ebf0d3ba480a9d49ebc87947267b5608d4ea0cd",
+      "publisher": "crate-py/rpds",
+      "signature": "PASS",
+      "identity": "https://github.com/crate-py/rpds/.github/workflows/CI.yml@refs/tags/v2026.9.1",
+      "sourceCommit": "fc7a1853152f23ee056c07fc97bb2a63557553ed",
+      "bytes": 371623
+    }
+  ],
+  "lockSha256": "07bc67aa305bab33a29415d41b4a84c779624eb0dcab91f45bc06f28438e8197",
+  "advisoryScope": "Five Python pins and publisher Rust lock only",
+  "native": {
+    "sbomCrates": 17,
+    "sourceLockOnly": [
+      [
+        "portable-atomic",
+        "1.11.1"
+      ]
+    ],
+    "publisherCargoLockSha256": "b192e1f95bae7419b4b83186d168e9ee1fc4d9622db236311318be6d6f52b5ee",
+    "independentReproducibleBuild": "UNVERIFIED_NOT_PERFORMED"
+  }
+}

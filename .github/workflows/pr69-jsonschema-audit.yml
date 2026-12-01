@@ -1,0 +1,88 @@
+name: PR 69 independent Draft 2020-12 audit
+
+on:
+  push:
+    branches:
+      - audit/pr69-jsonschema202012-20261201
+
+permissions:
+  contents: read
+
+jobs:
+  schema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Initialize private evidence
+        run: mkdir -m 700 "$RUNNER_TEMP/pr69-schema-evidence"
+      - name: Check out audit harness
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check out fixed subject separately
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 560cfd4c03fbcebb4918732b49525ca4a25e754e
+          fetch-depth: 2
+          path: ci-audit/pr69/repo
+          persist-credentials: false
+      - name: Select fixed CPython
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14.5'
+          architecture: x64
+          check-latest: false
+      - name: Bind audit and target identities
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/pr69-schema-evidence"
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/audit/pr69-jsonschema202012-20261201
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'repository=%s\nref=%s\nrun_id=%s\nattempt=%s\nevent_sha=%s\nworkflow_sha=%s\nrunner_arch=%s\nimage_version=%s\n' \
+            "$GITHUB_REPOSITORY" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$GITHUB_WORKFLOW_SHA" "$RUNNER_ARCH" "${ImageVersion:-unknown}" > "$output/run-context.txt"
+          git show -s --format='%H%n%T%n%P' HEAD > "$output/audit-commit.txt"
+          sha256sum .github/workflows/pr69-jsonschema-audit.yml ci-audit/pr69/*.py ci-audit/pr69/*.json ci-audit/pr69/requirements.lock > "$output/audit-inputs.sha256"
+          python -B ci-audit/pr69/verify_audit.py checkout > "$output/subject-before.json"
+      - name: Install offline and execute in a separate network namespace
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/pr69-schema-evidence"
+          python_path="$(command -v python)"
+          printf '%s\n' 'CPython pinned wheelhouse install, full_schema_check.py, synthetic_controls.py, and receipt verification under unshare --net' > "$output/command.txt"
+          date -u +%FT%TZ > "$output/start-utc.txt"
+          rc=0
+          sudo -n unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/env -i PATH=/usr/bin:/bin HOME="$output" LC_ALL=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
+            /bin/bash -euo pipefail -c '
+              cd "$1"
+              output="$2"
+              python_path="$3"
+              test "$(id -u)" -ne 0
+              test "$(cut -s -d: -f1 /proc/net/dev | tr -d "[:space:]")" = lo
+              "$python_path" -B verify_audit.py wheels > "$output/wheels.json"
+              "$python_path" -m venv "$output/venv"
+              venv="$output/venv/bin/python"
+              "$venv" -m pip --isolated --disable-pip-version-check install --no-index \
+                --find-links "$PWD/wheelhouse" --require-hashes --only-binary=:all: -r requirements.lock
+              "$venv" -m pip --isolated --disable-pip-version-check check
+              "$venv" -B full_schema_check.py > "$output/schema.stdout.json" 2> "$output/schema.stderr.log"
+              "$venv" -B synthetic_controls.py > "$output/synthetic.stdout.json" 2> "$output/synthetic.stderr.log"
+              "$venv" -B verify_audit.py result "$output" > "$output/verified-result.json"
+            ' _ "$GITHUB_WORKSPACE/ci-audit/pr69" "$output" "$python_path" > "$output/runner.stdout.log" 2> "$output/runner.stderr.log" || rc=$?
+          printf '%s\n' "$rc" > "$output/exit-code.txt"
+          date -u +%FT%TZ > "$output/end-utc.txt"
+          exit "$rc"
+      - name: Preserve original evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: pr69-schema-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pr69-schema-evidence/*.json
+            ${{ runner.temp }}/pr69-schema-evidence/*.log
+            ${{ runner.temp }}/pr69-schema-evidence/*.txt
+            ${{ runner.temp }}/pr69-schema-evidence/*.sha256
+          retention-days: 7
+          if-no-files-found: error
