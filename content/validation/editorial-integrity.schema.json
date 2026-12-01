@@ -1,0 +1,1003 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed editorial integrity checks; not a runtime DTO",
+  "$defs": {
+    "review": {
+      "type": "object",
+      "required": [
+        "reviewId",
+        "commit",
+        "path",
+        "personalDirectReviewRecorded",
+        "canonicalApproval"
+      ],
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "personalDirectReviewRecorded": {
+          "type": "boolean",
+          "const": false
+        },
+        "canonicalApproval": {
+          "type": "null"
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "status",
+        "verificationDecision",
+        "licenseOrPermissionBasis",
+        "allowedActions",
+        "reviewer",
+        "decision",
+        "evidenceDocument"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "UNKNOWN"
+        },
+        "verificationDecision": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "licenseOrPermissionBasis": {
+          "type": "null"
+        },
+        "allowedActions": {
+          "type": "object",
+          "required": [
+            "store",
+            "transform",
+            "display",
+            "redistribute",
+            "commercialUse"
+          ],
+          "properties": {
+            "store": {
+              "type": "null"
+            },
+            "transform": {
+              "type": "null"
+            },
+            "display": {
+              "type": "null"
+            },
+            "redistribute": {
+              "type": "null"
+            },
+            "commercialUse": {
+              "type": "null"
+            }
+          }
+        },
+        "reviewer": {
+          "type": "null"
+        },
+        "decision": {
+          "type": "null"
+        },
+        "evidenceDocument": {
+          "type": "null"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "file",
+        "rights",
+        "expertReview",
+        "publicationDecision",
+        "publishable"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "learning_content",
+            "question",
+            "explanation",
+            "practical_exercise"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rights": {
+          "$ref": "#/$defs/rights"
+        },
+        "expertReview": {
+          "type": "object",
+          "required": [
+            "decision",
+            "reviewer",
+            "evidence"
+          ],
+          "properties": {
+            "decision": {
+              "type": "string",
+              "const": "HOLD"
+            },
+            "reviewer": {
+              "type": "null"
+            },
+            "evidence": {
+              "type": "null"
+            }
+          }
+        },
+        "publicationDecision": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "publishable": {
+          "type": "boolean",
+          "const": false
+        }
+      }
+    },
+    "objective": {
+      "type": "object",
+      "required": [
+        "id",
+        "sourceEntityId",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceEntityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "id",
+        "sourceEntityId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceEntityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "candidateId",
+        "definitionRevision",
+        "definitionKo",
+        "canonicalConceptId",
+        "definitionReviewState",
+        "bindingKind",
+        "repository",
+        "commit",
+        "path",
+        "blobSha",
+        "jsonPointer",
+        "reviewRef"
+      ],
+      "properties": {
+        "candidateId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definitionRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definitionKo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonicalConceptId": {
+          "type": "null"
+        },
+        "definitionReviewState": {
+          "type": "string",
+          "const": "PROPOSED"
+        },
+        "bindingKind": {
+          "type": "string",
+          "const": "EDITORIAL_TARGET_ONLY_NOT_APPROVED_MAPPING"
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blobSha": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jsonPointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewRef": {
+          "$ref": "#/$defs/review"
+        }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "required": [
+        "mappingCandidateId",
+        "candidateConceptRef",
+        "sourceId",
+        "sourceVersion",
+        "sourceLocator",
+        "mappingStage",
+        "matchKind",
+        "canonicalConceptId",
+        "officialExamItemId",
+        "publicationDecision",
+        "record",
+        "reviewRef"
+      ],
+      "properties": {
+        "mappingCandidateId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidateConceptRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceLocator": {
+          "type": "object"
+        },
+        "mappingStage": {
+          "type": "string",
+          "const": "PROPOSED"
+        },
+        "matchKind": {
+          "type": "string",
+          "const": "UNRESOLVED"
+        },
+        "canonicalConceptId": {
+          "type": "null"
+        },
+        "officialExamItemId": {
+          "type": "null"
+        },
+        "publicationDecision": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "record": {
+          "type": "object"
+        },
+        "reviewRef": {
+          "$ref": "#/$defs/review"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "sourceId",
+        "version",
+        "sha256",
+        "rightsStatus",
+        "publicationDecision"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        },
+        "rightsStatus": {
+          "type": "string",
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "type": "string",
+          "const": "HOLD"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "required": [
+        "expertReview",
+        "copyrightVerification",
+        "canonicalOntologyApproval",
+        "officialMappingApproval",
+        "publicationDecision",
+        "rightsStatus",
+        "publishable",
+        "reviewer",
+        "humanApprovalEvidence"
+      ],
+      "properties": {
+        "expertReview": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "copyrightVerification": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "canonicalOntologyApproval": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "officialMappingApproval": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "publicationDecision": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "rightsStatus": {
+          "type": "string",
+          "const": "UNKNOWN"
+        },
+        "publishable": {
+          "type": "boolean",
+          "const": false
+        },
+        "reviewer": {
+          "type": "null"
+        },
+        "humanApprovalEvidence": {
+          "type": "null"
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "format",
+        "formatRevision",
+        "schemaStatus",
+        "moduleId",
+        "revision",
+        "locale",
+        "editorialOnly",
+        "programme",
+        "learningObjectives",
+        "scope",
+        "conceptBinding",
+        "mappingReferences",
+        "officialSourceRecords",
+        "technicalSources",
+        "integratedSource",
+        "files",
+        "assetReviewRecords",
+        "authorityBoundary"
+      ],
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "securitylearning.editorial-learning-module"
+        },
+        "formatRevision": {
+          "type": "integer",
+          "const": 1
+        },
+        "schemaStatus": {
+          "type": "string",
+          "const": "PROPOSED_EDITORIAL_METADATA_NOT_RUNTIME_DTO"
+        },
+        "moduleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locale": {
+          "type": "string",
+          "const": "ko-KR"
+        },
+        "editorialOnly": {
+          "type": "boolean",
+          "const": true
+        },
+        "programme": {
+          "type": "object",
+          "required": [
+            "id",
+            "type",
+            "primaryCriterionVersion",
+            "futureCriterionVersions",
+            "otherProgrammeMappings"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "primaryCriterionVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "futureCriterionVersions": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "otherProgrammeMappings": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "learningObjectives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/objective"
+          }
+        },
+        "contentBlocks": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "wholeExamCoverageClaim",
+            "competenceClaimAllowed"
+          ],
+          "properties": {
+            "wholeExamCoverageClaim": {
+              "type": "boolean",
+              "const": false
+            },
+            "competenceClaimAllowed": {
+              "type": "boolean",
+              "const": false
+            }
+          }
+        },
+        "conceptBinding": {
+          "$ref": "#/$defs/binding"
+        },
+        "mappingReferences": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/mapping"
+          }
+        },
+        "officialSourceRecords": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "technicalSources": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "required": [
+              "rightsStatus",
+              "publicationDecision"
+            ],
+            "properties": {
+              "rightsStatus": {
+                "type": "string",
+                "const": "UNKNOWN"
+              },
+              "publicationDecision": {
+                "type": "string",
+                "const": "HOLD"
+              }
+            }
+          }
+        },
+        "integratedSource": {
+          "type": "object",
+          "required": [
+            "snapshotFile"
+          ],
+          "properties": {
+            "snapshotFile": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "files": {
+          "type": "object",
+          "required": [
+            "lesson",
+            "practice",
+            "answers",
+            "review"
+          ],
+          "properties": {
+            "lesson": {
+              "type": "string",
+              "minLength": 1
+            },
+            "practice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "answers": {
+              "type": "string",
+              "minLength": 1
+            },
+            "review": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "assetReviewRecords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "authorityBoundary": {
+          "$ref": "#/$defs/authority"
+        }
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "required": [
+        "maxPoints",
+        "criteria"
+      ],
+      "properties": {
+        "maxPoints": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "points",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "sourceEntityId",
+        "objectiveIds",
+        "sourceObjectiveIds",
+        "conceptCandidateRef",
+        "prompt",
+        "answerRef",
+        "assetIds",
+        "rubric",
+        "modelAnswer",
+        "rationale"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceEntityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectiveIds": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "sourceObjectiveIds": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "conceptCandidateRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answerRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetIds": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "rubric": {
+          "$ref": "#/$defs/rubric"
+        },
+        "modelAnswer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "required": [
+        "id",
+        "sourceEntityId",
+        "objectiveIds",
+        "conceptCandidateRef",
+        "answerRef",
+        "assetIds",
+        "rubric"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceEntityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectiveIds": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "sourceObjectiveIds": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "conceptCandidateRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answerRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetIds": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "rubric": {
+          "$ref": "#/$defs/rubric"
+        }
+      }
+    },
+    "practice": {
+      "type": "object",
+      "required": [
+        "format",
+        "formatRevision",
+        "moduleId",
+        "moduleRevision",
+        "locale",
+        "editorialOnly",
+        "publishable",
+        "publicationDecision",
+        "questions",
+        "exercises",
+        "scoring"
+      ],
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "securitylearning.editorial-practice"
+        },
+        "formatRevision": {
+          "type": "integer",
+          "const": 1
+        },
+        "moduleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "moduleRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "editorialOnly": {
+          "type": "boolean",
+          "const": true
+        },
+        "publishable": {
+          "type": "boolean",
+          "const": false
+        },
+        "publicationDecision": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        },
+        "exercises": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exercise"
+          }
+        },
+        "scoring": {
+          "type": "object",
+          "required": [
+            "questionMaxPoints",
+            "exerciseMaxPoints",
+            "totalMaxPoints",
+            "automaticGrading",
+            "passThreshold",
+            "learnerEvidenceWrites",
+            "competenceClaimAllowed"
+          ],
+          "properties": {
+            "questionMaxPoints": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "exerciseMaxPoints": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "totalMaxPoints": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "automaticGrading": {
+              "type": "boolean",
+              "const": false
+            },
+            "passThreshold": {
+              "type": "null"
+            },
+            "learnerEvidenceWrites": {
+              "type": "boolean",
+              "const": false
+            },
+            "competenceClaimAllowed": {
+              "type": "boolean",
+              "const": false
+            }
+          }
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "format",
+        "formatRevision",
+        "source",
+        "entitiesSha256",
+        "entities",
+        "rightsStatus",
+        "publicationDecision",
+        "publishable"
+      ],
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "securitylearning.editorial-source-snapshot"
+        },
+        "formatRevision": {
+          "type": "integer",
+          "const": 1
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "libraryFileId",
+            "modifiedAt",
+            "entityPointers"
+          ],
+          "properties": {
+            "libraryFileId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "modifiedAt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entityPointers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "entitiesSha256": {
+          "type": "string",
+          "pattern": "[0-9a-f]{64}"
+        },
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "rightsStatus",
+              "publicationDecision"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rightsStatus": {
+                "type": "string",
+                "const": "UNKNOWN"
+              },
+              "publicationDecision": {
+                "type": "string",
+                "const": "HOLD"
+              }
+            }
+          }
+        },
+        "rightsStatus": {
+          "type": "string",
+          "const": "UNKNOWN"
+        },
+        "publicationDecision": {
+          "type": "string",
+          "const": "HOLD"
+        },
+        "publishable": {
+          "type": "boolean",
+          "const": false
+        }
+      }
+    }
+  }
+}
