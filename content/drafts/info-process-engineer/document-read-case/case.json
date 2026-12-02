@@ -1,0 +1,313 @@
+{
+  "format": "securitylearning.editorial-shared-case",
+  "formatRevision": 1,
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "12",
+    "modifiedAt": "2026-10-24T22:17:36.436187Z",
+    "contentRevision": "1.12-all-question-classification-draft",
+    "format": "SecurityLearning.EditorialLearningBundle"
+  },
+  "caseStudy": {
+    "id": "editorial:case:CAP-DOCREAD-01",
+    "title": "수강생의 교육 자료 열람",
+    "purpose": "CROSS_UNIT_ORIGINAL_EDUCATIONAL_CASE_NOT_PRODUCT_POLICY",
+    "canonicalId": null,
+    "reviewState": "NOT_REVIEWED",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "requirements": [
+      {
+        "id": "CR1",
+        "text": "파싱된 입력은 document_id 하나만 포함한 dict, 값은 ASCII DOC-숫자4자리의 길이 8 문자열이어야 한다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR2",
+        "text": "학습자 식별자는 입력 필드가 아니라 별도의 신뢰된 경계에서 전달받는다. 이 예제는 로그인 구현을 제공하지 않는다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR3",
+        "text": "문서가 속한 개설반의 ACTIVE 수강과 그 학습자·문서의 allowed=1 배정이 함께 있어야 읽는다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR4",
+        "text": "정상 입력에서 미존재·미허용 문서는 동일한 NOT_AVAILABLE이며 본문을 조회하지 않는다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR5",
+        "text": "입력·주체·권한 조회 실패 뒤 본문을 조회하지 않는다. 내부 실패 응답은 ok와 code만 가진다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR6",
+        "text": "각 요청에서 현재 배정을 조회한다. 두 요청 사이 철회 뒤의 다음 요청은 거절한다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      }
+    ],
+    "stages": [
+      {
+        "id": "CAP-C02",
+        "candidateRef": "C02",
+        "unitId": "editorial:lesson:de843af8-6cc1-5d81-8664-16eda0926661",
+        "objectiveIds": [
+          "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c"
+        ],
+        "contentBlockId": "editorial:block:3b2575ff-09d0-5224-92e9-fc96a118384b",
+        "questionId": "editorial:question:dfd9e6c9-eb21-5fd8-869f-06752375d9e3"
+      },
+      {
+        "id": "CAP-C11",
+        "candidateRef": "C11",
+        "unitId": "editorial:lesson:cd64ac43-8508-5095-9804-63a9554aa98d",
+        "objectiveIds": [
+          "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c"
+        ],
+        "contentBlockId": "editorial:block:71d6347e-d7b8-5c27-b339-8ff7667152b2",
+        "questionId": "editorial:question:f3ffb9ef-b3cf-5a38-bcb7-7f528ea685ce"
+      },
+      {
+        "id": "CAP-C10",
+        "candidateRef": "C10",
+        "unitId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+        "objectiveIds": [
+          "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547"
+        ],
+        "contentBlockId": "editorial:block:a204e8cc-c823-5114-a61b-7a3acf5ad7a3",
+        "questionId": "editorial:question:9f00615f-42f4-59a3-afbf-c8e6f476ddf8"
+      },
+      {
+        "id": "CAP-C15",
+        "candidateRef": "C15",
+        "unitId": "editorial:lesson:656c4855-d999-5e8c-8946-ae668c53e518",
+        "objectiveIds": [
+          "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5"
+        ],
+        "contentBlockId": "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e",
+        "questionId": "editorial:question:a8934811-5e5a-5f41-abbb-219db2fa07b9"
+      },
+      {
+        "id": "CAP-C14",
+        "candidateRef": "C14",
+        "unitId": "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543",
+        "objectiveIds": [
+          "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2"
+        ],
+        "contentBlockId": "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+        "questionId": "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c"
+      },
+      {
+        "id": "CAP-C03",
+        "candidateRef": "C03",
+        "unitId": "editorial:lesson:4543ab72-a02b-5178-9829-7d0c240e5343",
+        "objectiveIds": [
+          "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e"
+        ],
+        "contentBlockId": "editorial:block:73996cb0-a323-5206-baef-e1908a4c8566",
+        "questionId": "editorial:question:9834717a-a762-5f72-8556-8de84531523b"
+      }
+    ],
+    "crossUnitProposals": [
+      {
+        "id": "CAP-L1",
+        "sourceObjectiveId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "targetObjectiveId": "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CAP-L2",
+        "sourceObjectiveId": "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c",
+        "targetObjectiveId": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CAP-L3",
+        "sourceObjectiveId": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "targetObjectiveId": "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CAP-L4",
+        "sourceObjectiveId": "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+        "targetObjectiveId": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CAP-L5",
+        "sourceObjectiveId": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+        "targetObjectiveId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      }
+    ],
+    "coverage": [
+      {
+        "requirementRef": "CR1",
+        "requestEvidenceIds": [
+          "T01",
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "T16"
+        ]
+      },
+      {
+        "requirementRef": "CR2",
+        "requestEvidenceIds": [
+          "T01",
+          "T06",
+          "T11"
+        ]
+      },
+      {
+        "requirementRef": "CR3",
+        "requestEvidenceIds": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T15"
+        ]
+      },
+      {
+        "requirementRef": "CR4",
+        "requestEvidenceIds": [
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T15"
+        ]
+      },
+      {
+        "requirementRef": "CR5",
+        "requestEvidenceIds": [
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T16"
+        ]
+      },
+      {
+        "requirementRef": "CR6",
+        "requestEvidenceIds": [
+          "T17/1",
+          "T17/2"
+        ]
+      }
+    ],
+    "practicalExerciseId": "editorial:practice:29fd1c2d-d4bc-5547-8478-adf2df5c0a3b",
+    "executionReceiptFile": "capstone-validation.json",
+    "executionScope": {
+      "requestCount": 18,
+      "constraintRejections": 6,
+      "authenticationImplemented": false,
+      "httpExecuted": false,
+      "atomicRevocationTested": false
+    },
+    "limits": [
+      "교육용 신뢰된 주체는 테스트가 전달한다. 실제 로그인·세션 검증 아님.",
+      "요청 사이 철회만 대조한다. 인가 SQL과 본문 조회 사이 동시 철회의 원자적 차단은 보장하지 않는다.",
+      "HTTP·운영 DB·직접 저장소 URL·캐시·출력 인코딩은 실행하지 않았다."
+    ]
+  },
+  "sourceCasePointer": "/crossUnitCases/0",
+  "caseStudySha256": "1539d0ce686a499ceb50c39622231cfed7802c1ef47fe121993e10d18d1b0475",
+  "adoption": {
+    "moduleAdditionsSynchronized": [
+      "C02",
+      "C03",
+      "C10",
+      "C11",
+      "C14",
+      "C15"
+    ],
+    "remainingModuleAdditions": [],
+    "canonicalRelationsImported": 0,
+    "sourceCoverageMeaning": "Source trace proposals only; current runtime evidence is separate"
+  },
+  "rightsStatus": "UNKNOWN",
+  "expertReview": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "adoptionHistory": [
+    {
+      "parentCommit": "09d5803be3425f20bcf869e67e4ab6f95b116c19",
+      "adoption": {
+        "moduleAdditionsSynchronized": [
+          "C10",
+          "C11"
+        ],
+        "remainingModuleAdditions": [
+          "C02",
+          "C03",
+          "C14",
+          "C15"
+        ],
+        "canonicalRelationsImported": 0,
+        "sourceCoverageMeaning": "Source trace proposals only; current runtime evidence is separate"
+      }
+    },
+    {
+      "parentCommit": "2c1c22c262ad558cb3465c466eae791e3a1335a4",
+      "adoption": {
+        "moduleAdditionsSynchronized": [
+          "C10",
+          "C11",
+          "C14",
+          "C15"
+        ],
+        "remainingModuleAdditions": [
+          "C02",
+          "C03"
+        ],
+        "canonicalRelationsImported": 0,
+        "sourceCoverageMeaning": "Source trace proposals only; current runtime evidence is separate"
+      }
+    }
+  ]
+}

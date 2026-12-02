@@ -1,0 +1,1847 @@
+{
+  "format": "securitylearning.editorial-source-snapshot",
+  "formatRevision": 1,
+  "capturedOn": "2026-10-25",
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "12",
+    "modifiedAt": "2026-10-24T22:17:36.436187Z",
+    "contentRevision": "1.12-all-question-classification-draft",
+    "format": "SecurityLearning.EditorialLearningBundle",
+    "entityPointers": {
+      "editorial:reference:49288e44-4077-58bf-920f-44c1c435c5d7": "/entities/798",
+      "editorial:reference:2d30d2ba-4f41-55b1-9314-889bad3306d0": "/entities/799",
+      "editorial:reference:7fd94bb3-537c-5bd6-8f36-61ee1a0725ba": "/entities/800",
+      "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e": "/entities/801",
+      "editorial:block:3b2575ff-09d0-5224-92e9-fc96a118384b": "/entities/802",
+      "editorial:block:3b8c3594-37e3-5c39-bc59-9bccfbdbe244": "/entities/803",
+      "editorial:block:71d6347e-d7b8-5c27-b339-8ff7667152b2": "/entities/804",
+      "editorial:block:5606a38b-2270-5559-b765-1b9767c4800e": "/entities/805",
+      "editorial:block:a204e8cc-c823-5114-a61b-7a3acf5ad7a3": "/entities/806",
+      "editorial:block:8d7dceab-d723-5cc2-b5ab-624306c293aa": "/entities/807",
+      "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e": "/entities/808",
+      "editorial:block:696c4ad7-ba2e-5301-a2e8-c9ee31b9a409": "/entities/809",
+      "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa": "/entities/810",
+      "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b": "/entities/811",
+      "editorial:block:73996cb0-a323-5206-baef-e1908a4c8566": "/entities/812",
+      "editorial:block:d729905c-9277-58d6-96e7-da7639458568": "/entities/813",
+      "editorial:block:dc9d7cbd-f3d8-52b4-8c7b-c8dcd5a4eaea": "/entities/814",
+      "editorial:block:68a9e794-1ef6-5caf-9e11-619c536f88c6": "/entities/815",
+      "editorial:question:dfd9e6c9-eb21-5fd8-869f-06752375d9e3": "/entities/816",
+      "editorial:flashcard:af7fb2ef-0d51-5ae8-8277-42ac23679fdf": "/entities/817",
+      "editorial:question:f3ffb9ef-b3cf-5a38-bcb7-7f528ea685ce": "/entities/818",
+      "editorial:flashcard:130ffd5f-20f7-5e24-9f47-4ae9678c4c79": "/entities/819",
+      "editorial:question:9f00615f-42f4-59a3-afbf-c8e6f476ddf8": "/entities/820",
+      "editorial:flashcard:70ceb12d-621d-5cdc-8161-7fae908e7c3b": "/entities/821",
+      "editorial:question:a8934811-5e5a-5f41-abbb-219db2fa07b9": "/entities/822",
+      "editorial:flashcard:30940483-e017-5ca0-b78e-4f9a497d28e7": "/entities/823",
+      "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c": "/entities/824",
+      "editorial:flashcard:d98faf9a-48b0-55ab-8079-a5e35e919088": "/entities/825",
+      "editorial:question:9834717a-a762-5f72-8556-8de84531523b": "/entities/826",
+      "editorial:flashcard:9762c2f6-17e6-5ae1-a7c6-c3f073e411cc": "/entities/827",
+      "editorial:practice:29fd1c2d-d4bc-5547-8478-adf2df5c0a3b": "/entities/828",
+      "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c": "/entities/602",
+      "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c": "/entities/213",
+      "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547": "/entities/771",
+      "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5": "/entities/648",
+      "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2": "/entities/634"
+    },
+    "crossUnitCasePointer": "/crossUnitCases/0"
+  },
+  "snapshotMethod": "SEMANTIC_JSON_EXTRACTED_FROM_COMPLETE_LIBRARY_TEXT_READ_NOT_RAW_FILE_COPY",
+  "canonicalHashEncoding": "UTF-8 JSON sort_keys=true ensure_ascii=false separators=comma-colon",
+  "entitiesSha256": "59b283806e35d14075ed87a4397cebe81ca7aba17d1db2dc418055a9db7b6dea",
+  "entities": [
+    {
+      "id": "editorial:reference:49288e44-4077-58bf-920f-44c1c435c5d7",
+      "kind": "TechnicalReference",
+      "sourceCode": "CAP-OWASP-AUTHORIZATION",
+      "sourceLibraryFileId": null,
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "originalReference": {
+        "sourceId": "CAP-OWASP-AUTHORIZATION",
+        "title": "OWASP — Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "pinpoint": "Deny by Default; Validate Permissions on Every Request",
+        "checkedOn": "2026-10-25",
+        "inspection": "RELEVANT_BODY_READ",
+        "scopeLimit": "원칙의 참고다. 이 사례의 수강 상태·배정·응답 코드는 자체 교육 계약이며 OWASP 인증 구현이 아니다."
+      },
+      "inspectionInThisCompilation": "FRESH_RELEVANT_WEB_BODY_READ",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP-OWASP-AUTHORIZATION",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:reference:2d30d2ba-4f41-55b1-9314-889bad3306d0",
+      "kind": "TechnicalReference",
+      "sourceCode": "CAP-OWASP-VALIDATION",
+      "sourceLibraryFileId": null,
+      "title": "OWASP — Input Validation Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "originalReference": {
+        "sourceId": "CAP-OWASP-VALIDATION",
+        "title": "OWASP — Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+        "pinpoint": "Validate Structured Data; Regular Expressions",
+        "checkedOn": "2026-10-25",
+        "inspection": "RELEVANT_BODY_READ",
+        "scopeLimit": "필드 제한·전체 일치 검사의 참고다. 인증·인가·출력 인코딩을 대체하지 않는다."
+      },
+      "inspectionInThisCompilation": "FRESH_RELEVANT_WEB_BODY_READ",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP-OWASP-VALIDATION",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:reference:7fd94bb3-537c-5bd6-8f36-61ee1a0725ba",
+      "kind": "TechnicalReference",
+      "sourceCode": "CAP-SQLITE-FK",
+      "sourceLibraryFileId": null,
+      "title": "SQLite — Foreign Key Support",
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "originalReference": {
+        "sourceId": "CAP-SQLITE-FK",
+        "title": "SQLite — Foreign Key Support",
+        "url": "https://www.sqlite.org/foreignkeys.html",
+        "pinpoint": "§2 Enabling Foreign Key Support",
+        "checkedOn": "2026-10-25",
+        "inspection": "RELEVANT_BODY_READ",
+        "scopeLimit": "교육용 연결에서 외래 키를 켜고 값을 조회했다. 운영 데이터·PostgreSQL 제약 검증은 아니다."
+      },
+      "inspectionInThisCompilation": "FRESH_RELEVANT_WEB_BODY_READ",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP-SQLITE-FK",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+      "kind": "LearningObjective",
+      "text": "한 통합 사례에서 요구·모델·데이터·입력·인가·시험 근거를 추적하고 부분 검증과 운영 보장을 구분한다.",
+      "order": 5,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/goal",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:3b2575ff-09d0-5224-92e9-fc96a118384b",
+      "kind": "ContentBlock",
+      "order": 13,
+      "content": {
+        "type": "prose",
+        "title": "통합 사례 1: “수강생은 자료를 볼 수 있다”를 검토 가능한 규칙으로",
+        "paragraphs": [
+          "“수강생”이 어떤 개설반과 어떤 상태를 뜻하는지, 자료별 추가 허용이 필요한지 정하지 않으면 구현이 서로 달라질 수 있다. 이 사례는 가상의 교육 자료 열람이며 아래 CR1~CR6을 자체 실습 계약으로 정했다. 기존 제품 정책이나 이전 취소 모델의 요구를 바꾸는 결정은 아니다.",
+          "수강 중이라는 조건과 자료별 허용 배정을 분리했다. s2는 O1 수강이 ACTIVE여도 DOC-0001의 allowed가 0이라 거절한다. s1은 DOC-0002의 배정이 1이어도 O2 수강이 CANCELLED라 거절한다. “수강 또는 허용”이라는 OR로 바꾸면 다른 규칙이다.",
+          "미존재·미허용 응답을 같게 정해도 응답 시간·로그·다른 조회 경로가 같다고 시험한 것은 아니다. 요구의 판정 기준과 이번에 실제로 대조한 범위를 나누어 적는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C02/teaching",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:3b8c3594-37e3-5c39-bc59-9bccfbdbe244",
+      "kind": "ContentBlock",
+      "order": 14,
+      "content": {
+        "type": "table",
+        "title": "자체 교육 계약 CR1~CR6",
+        "columns": [
+          "규칙",
+          "내용"
+        ],
+        "rows": [
+          [
+            "CR1",
+            "파싱된 입력은 document_id 하나만 포함한 dict, 값은 ASCII DOC-숫자4자리의 길이 8 문자열이어야 한다."
+          ],
+          [
+            "CR2",
+            "학습자 식별자는 입력 필드가 아니라 별도의 신뢰된 경계에서 전달받는다. 이 예제는 로그인 구현을 제공하지 않는다."
+          ],
+          [
+            "CR3",
+            "문서가 속한 개설반의 ACTIVE 수강과 그 학습자·문서의 allowed=1 배정이 함께 있어야 읽는다."
+          ],
+          [
+            "CR4",
+            "정상 입력에서 미존재·미허용 문서는 동일한 NOT_AVAILABLE이며 본문을 조회하지 않는다."
+          ],
+          [
+            "CR5",
+            "입력·주체·권한 조회 실패 뒤 본문을 조회하지 않는다. 내부 실패 응답은 ok와 code만 가진다."
+          ],
+          [
+            "CR6",
+            "각 요청에서 현재 배정을 조회한다. 두 요청 사이 철회 뒤의 다음 요청은 거절한다."
+          ]
+        ],
+        "note": "통합 교육 사례의 자체 규칙·입력·관찰값이다. 운영 정책·정식 온톨로지 승인이 아니다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/requirements",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:71d6347e-d7b8-5c27-b339-8ff7667152b2",
+      "kind": "ContentBlock",
+      "order": 15,
+      "content": {
+        "type": "prose",
+        "title": "통합 사례 2: 수강 관계와 자료별 배정을 별도 표로",
+        "paragraphs": [
+          "offering은 개설반, enrollment는 학습자·개설반의 수강 상태, document는 자료·개설반 연결, document_grant는 학습자·자료의 허용 값을 담는다. “배정 있음”과 “수강 중”을 한 열이나 한 관계로 합치지 않는다. 자료 본문은 이 DB에 넣지 않고 별도의 교육용 콜백에서만 반환한다.",
+          "수강 키는 (learner_id,offering_id), 배정 키는 (learner_id,document_id)로 정했다. 관련 ID는 NOT NULL이며 개설반·자료에 외래 키를 둔다. 상태는 ACTIVE/CANCELLED, 허용 값은 0/1로 제한했다. 이 계약에서 대기 상태 WAITING은 정의하지 않았다.",
+          "각 메모리 연결에서 PRAGMA foreign_keys를 켜고 1인지 확인한 뒤 검사했다. 중복 수강·중복 배정·없는 참조·정의 밖 상태·허용 값의 여섯 입력이 거절됐다. 학습자 신원 원장과 실제 계정 연결은 구현하지 않았으며 DB 구조가 사용자의 인증을 증명하지 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:7fd94bb3-537c-5bd6-8f36-61ee1a0725ba"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C11/teaching",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:5606a38b-2270-5559-b765-1b9767c4800e",
+      "kind": "ContentBlock",
+      "order": 16,
+      "content": {
+        "type": "code",
+        "title": "실행한 교육용 표 정의와 초기 자료",
+        "dialect": "SQLite 3.53.1 · 메모리 DB",
+        "text": "-- 자체 작성 교육 자료. SQLite 메모리 DB에서만 검증한다.\nPRAGMA foreign_keys = ON;\nCREATE TABLE offering(offering_id TEXT PRIMARY KEY NOT NULL);\nCREATE TABLE enrollment(\n learner_id TEXT NOT NULL,\n offering_id TEXT NOT NULL REFERENCES offering(offering_id),\n status TEXT NOT NULL CHECK(status IN ('ACTIVE','CANCELLED')),\n PRIMARY KEY(learner_id,offering_id)\n);\nCREATE TABLE document(\n document_id TEXT PRIMARY KEY NOT NULL,\n offering_id TEXT NOT NULL REFERENCES offering(offering_id)\n);\nCREATE TABLE document_grant(\n learner_id TEXT NOT NULL,\n document_id TEXT NOT NULL REFERENCES document(document_id),\n allowed INTEGER NOT NULL CHECK(allowed IN (0,1)),\n PRIMARY KEY(learner_id,document_id)\n);\nINSERT INTO offering VALUES ('O1'),('O2');\nINSERT INTO enrollment VALUES ('s1','O1','ACTIVE'),('s1','O2','CANCELLED'),('s2','O1','ACTIVE');\nINSERT INTO document VALUES ('DOC-0001','O1'),('DOC-0002','O2');\nINSERT INTO document_grant VALUES ('s1','DOC-0001',1),('s1','DOC-0002',1),('s2','DOC-0001',0);\n",
+        "notes": [
+          "실제 검증과 같은 SQL이다. 영구 DB를 만들지 않는다.",
+          "수강·배정 키와 개설반·자료 참조를 분리한다. 이 작은 모델의 전체 업무 적합성·일반 정규화 증명은 아니다."
+        ]
+      },
+      "referenceIds": [
+        "editorial:reference:7fd94bb3-537c-5bd6-8f36-61ee1a0725ba"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/schema",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:a204e8cc-c823-5114-a61b-7a3acf5ad7a3",
+      "kind": "ContentBlock",
+      "order": 22,
+      "content": {
+        "type": "prose",
+        "title": "통합 사례 3: 결합의 매칭 결과로 허용 후보를 읽기",
+        "paragraphs": [
+          "권한 SQL은 document의 개설반에 enrollment를 연결하고, 같은 학습자와 같은 자료의 document_grant를 연결한다. 요청 문서 ID·신뢰된 학습자 ID·ACTIVE·allowed=1을 모두 제한한다. ID 두 값은 SQL 문자열에 이어 붙이지 않고 ? 매개변수로 전달한다.",
+          "이 표의 키 제약 아래에서는 한 학습자·자료 요청에 여러 허용 행이 생기지 않도록 구성했다. 읽기 함수도 결과가 정확히 한 행일 때만 본문을 조회한다. DISTINCT로 여러 행을 감춰 허용 판단을 맞추는 구성은 쓰지 않는다. SELECT에서 본문이나 타인의 학습 자료를 가져오지 않는다.",
+          "s1·DOC-0001은 한 매칭 행, s1·DOC-0002와 s2·DOC-0001은 0행이다. 거절 원인이 수강 취소인지 배정 값인지 설명하는 것은 교육 표의 내부 분석이며 외부 실패 응답에는 이 상세 이유를 추가하지 않았다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C10/teaching",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:8d7dceab-d723-5cc2-b5ab-624306c293aa",
+      "kind": "ContentBlock",
+      "order": 23,
+      "content": {
+        "type": "table",
+        "title": "조건을 AND로 읽는 세 요청",
+        "columns": [
+          "학습자·자료",
+          "해당 개설반 수강",
+          "자료 허용 값",
+          "매칭 행 / 응답"
+        ],
+        "rows": [
+          [
+            "s1 / DOC-0001",
+            "O1 ACTIVE",
+            "1",
+            "1행 / OK"
+          ],
+          [
+            "s1 / DOC-0002",
+            "O2 CANCELLED",
+            "1",
+            "0행 / NOT_AVAILABLE"
+          ],
+          [
+            "s2 / DOC-0001",
+            "O1 ACTIVE",
+            "0",
+            "0행 / NOT_AVAILABLE"
+          ]
+        ],
+        "note": "통합 교육 사례의 자체 규칙·입력·관찰값이다. 운영 정책·정식 온톨로지 승인이 아니다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/decision",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e",
+      "kind": "ContentBlock",
+      "order": 17,
+      "content": {
+        "type": "prose",
+        "title": "통합 사례 4: 본문 입력에서 학습자 ID를 받지 않는다",
+        "paragraphs": [
+          "이번 입력은 이미 파싱된 Python dict이며 document_id 필드 하나만 허용한다. 숫자로 변환하거나 공백을 잘라 문법을 맞춰 주지 않는다. 학습자 ID를 추가한 dict는 BAD_INPUT으로 끝나고 권한 SQL·본문 조회가 모두 0회다. 실제 HTTP JSON 파서·본문 크기 제한을 시험한 것은 아니다.",
+          "문서 ID는 길이 8인 str이고 전체가 DOC-[0-9]{4}와 일치해야 한다. 소문자 접두사·정수·뒤 개행·전각 숫자의 경계 입력을 각각 거절했다. 문법을 통과한 DOC-9999도 실제로 존재하거나 허용됐다는 뜻은 아니다.",
+          "신뢰된 주체는 함수의 별도 인자로 전달된다. 테스트에서 s1을 인자로 넣은 것은 로그인이나 세션 검증의 실행 근거가 아니다. 제품에서는 그 인자가 어떤 경계에서 나온 것인지 별도로 구현·검증해야 한다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:2d30d2ba-4f41-55b1-9314-889bad3306d0"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C15/teaching",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:696c4ad7-ba2e-5301-a2e8-c9ee31b9a409",
+      "kind": "ContentBlock",
+      "order": 18,
+      "content": {
+        "type": "table",
+        "title": "실제 입력 경계 사례",
+        "columns": [
+          "사례",
+          "입력 요약",
+          "응답 / 권한·본문 호출"
+        ],
+        "rows": [
+          [
+            "T06",
+            "클라이언트 학습자 필드 끼워 넣기",
+            "BAD_INPUT / 0·0"
+          ],
+          [
+            "T07",
+            "객체 대신 배열",
+            "BAD_INPUT / 0·0"
+          ],
+          [
+            "T08",
+            "문서 ID 정수",
+            "BAD_INPUT / 0·0"
+          ],
+          [
+            "T09",
+            "ID 대소문자 경계",
+            "BAD_INPUT / 0·0"
+          ],
+          [
+            "T10",
+            "ID 뒤 개행",
+            "BAD_INPUT / 0·0"
+          ],
+          [
+            "T11",
+            "신뢰된 주체 없음",
+            "NO_SUBJECT / 0·0"
+          ],
+          [
+            "T16",
+            "ASCII 밖 숫자",
+            "BAD_INPUT / 0·0"
+          ]
+        ],
+        "note": "통합 교육 사례의 자체 규칙·입력·관찰값이다. 운영 정책·정식 온톨로지 승인이 아니다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/input",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+      "kind": "ContentBlock",
+      "order": 13,
+      "content": {
+        "type": "prose",
+        "title": "통합 사례 5: 정상 입력 다음에도 자료별 인가가 필요하다",
+        "paragraphs": [
+          "유효한 문서 ID만으로 본문을 읽지 않는다. 신뢰된 주체가 있는지 확인한 다음 수강·문서별 배정을 DB에서 조회한다. 정상 입력의 미허용·미존재 사례는 NOT_AVAILABLE, 권한 조회 또는 본문 의존성의 내부 오류는 SERVICE_ERROR라는 자체 코드로 반환한다.",
+          "거절 경로에서는 본문 콜백이 호출되지 않는지, 실패 응답이 ok·code만 가지는지, 가상 본문과 내부 예외 표시 문자열이 포함되지 않는지 대조했다. 인가 SQL은 SQLite에서 실행했고 본문 의존성은 가상 콜백이다. SQL 오류·본문 오류는 고의로 주입한 실패다.",
+          "배정 철회 T17은 첫 요청 OK 뒤 allowed를 0으로 바꾸고 두 번째 요청을 새로 실행해 NOT_AVAILABLE을 확인했다. 인가와 본문 읽기 사이의 동시 철회를 시험하거나 원자적으로 막는 구현은 아니다. 직접 저장소 URL·캐시·로그인·브라우저 경로도 다루지 않는다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [
+        "editorial:reference:49288e44-4077-58bf-920f-44c1c435c5d7"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C14/teaching",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:2fac0161-c8ad-51f0-94ea-a4749d09997b",
+      "kind": "ContentBlock",
+      "order": 14,
+      "content": {
+        "type": "table",
+        "title": "열람 요청 18회의 관찰 요약",
+        "columns": [
+          "사례",
+          "상황",
+          "응답",
+          "권한·본문 호출"
+        ],
+        "rows": [
+          [
+            "T01",
+            "정상 열람",
+            "OK",
+            "1·1"
+          ],
+          [
+            "T02",
+            "수강 중이나 명시적 허용 없음",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T03",
+            "허용 배정이 있어도 수강 취소",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T04",
+            "타 개설반·배정 없음",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T05",
+            "존재하지 않는 자료",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T06",
+            "클라이언트 학습자 필드 끼워 넣기",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T07",
+            "객체 대신 배열",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T08",
+            "문서 ID 정수",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T09",
+            "ID 대소문자 경계",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T10",
+            "ID 뒤 개행",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T11",
+            "신뢰된 주체 없음",
+            "NO_SUBJECT",
+            "0·0"
+          ],
+          [
+            "T12",
+            "권한 SQL 예외",
+            "SERVICE_ERROR",
+            "1·0"
+          ],
+          [
+            "T13",
+            "본문 의존성 예외",
+            "SERVICE_ERROR",
+            "1·1"
+          ],
+          [
+            "T14",
+            "본문 값 None",
+            "SERVICE_ERROR",
+            "1·1"
+          ],
+          [
+            "T15",
+            "매개변수의 따옴표는 SQL로 합치지 않음",
+            "NOT_AVAILABLE",
+            "1·0"
+          ],
+          [
+            "T16",
+            "ASCII 밖 숫자",
+            "BAD_INPUT",
+            "0·0"
+          ],
+          [
+            "T17/1",
+            "철회 전",
+            "OK",
+            "1·1"
+          ],
+          [
+            "T17/2",
+            "요청 사이 철회 후",
+            "NOT_AVAILABLE",
+            "1·0"
+          ]
+        ],
+        "note": "통합 교육 사례의 자체 규칙·입력·관찰값이다. 운영 정책·정식 온톨로지 승인이 아니다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/executions",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:73996cb0-a323-5206-baef-e1908a4c8566",
+      "kind": "ContentBlock",
+      "order": 16,
+      "content": {
+        "type": "prose",
+        "title": "통합 사례 6: 요구에서 검증 근거까지 연결하기",
+        "paragraphs": [
+          "이 사례는 C02 요구 검토 → C11 데이터 모델 → C10 결합 결과 → C15 입력 경계 → C14 인가 흐름 → C03 근거 검토 순서로 읽는다. 한 사례를 푸는 편집 순서이며 전체 교육 과정의 선수 학습 관계를 승인한 것은 아니다.",
+          "원인 설명·규칙·코드·실행 근거가 서로 같은 주장을 하는지 검토한다. 예를 들어 CR3의 AND 조건이 모델에서 OR로 바뀌었다면 누락된 조건을 지적한다. T03은 수강 취소와 허용 배정을 분리해 이 오류를 드러내며, T02는 수강만으로 충분하다는 오류를 드러낸다.",
+          "Python 3.12.14와 SQLite 3.53.1에서 요청 18회와 제약 거절 6건을 대조했다. 기존 코드와 비교 자료는 재실행하지 않았다. 모든 요구가 어떤 테스트에 연결된다는 사실은 운영 환경의 모든 경로·동시성·인증이 검증됐다는 뜻이 아니다.",
+          "아래 통합 실습에서 규칙별로 입력·기대 응답·실제 관찰·미검증 항목을 적는다. 공개 교재나 공식 출제 연결의 승인 없이도 편집용 ID와 검토 제안 관계를 보존해 다음 작성·검토에 사용할 수 있다."
+        ],
+        "epistemicKind": "ORIGINAL_TEACHING_CASE_WITH_LIMITED_API_PARAPHRASE"
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C03/teaching",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:d729905c-9277-58d6-96e7-da7639458568",
+      "kind": "ContentBlock",
+      "order": 17,
+      "content": {
+        "type": "table",
+        "title": "규칙별 근거를 찾는 검토표",
+        "columns": [
+          "규칙",
+          "해당 요청 또는 변경",
+          "관찰·남은 범위"
+        ],
+        "rows": [
+          [
+            "CR1",
+            "T01, T06~T10, T16",
+            "엄격한 필드·형식. HTTP 파서 미검증"
+          ],
+          [
+            "CR2",
+            "T06, T11",
+            "별도 주체 인자. 실제 인증 미구현"
+          ],
+          [
+            "CR3",
+            "T01~T04, T15",
+            "활성 수강 AND 자료별 배정. 운영 정책 검증 아님"
+          ],
+          [
+            "CR4",
+            "T02~T05, T15",
+            "동일 코드·본문 미조회. 시간 차이 미측정"
+          ],
+          [
+            "CR5",
+            "T06~T14, T16",
+            "실패 모양·의존성 호출 수. 실제 장애 종류 전체 아님"
+          ],
+          [
+            "CR6",
+            "T17/1~T17/2",
+            "요청 사이 철회. 동시 철회 원자성 미검증"
+          ]
+        ],
+        "note": "통합 교육 사례의 자체 규칙·입력·관찰값이다. 운영 정책·정식 온톨로지 승인이 아니다."
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/trace",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:dc9d7cbd-f3d8-52b4-8c7b-c8dcd5a4eaea",
+      "kind": "ContentBlock",
+      "order": 18,
+      "content": {
+        "type": "code",
+        "title": "실행한 통합 읽기 함수",
+        "dialect": "Python 3.12.14 + SQLite 3.53.1",
+        "text": "\"\"\"Educational composition only; caller supplies a trusted identity and dependencies.\n\nNo HTTP/authentication, concurrency guarantee, production DB or rendering layer.\n\"\"\"\nimport re\n\nPERMISSION_SQL = \"\"\"SELECT d.document_id\nFROM document AS d\nJOIN enrollment AS e ON e.offering_id = d.offering_id\nJOIN document_grant AS g\n ON g.document_id = d.document_id AND g.learner_id = e.learner_id\nWHERE d.document_id = ? AND e.learner_id = ?\n AND e.status = 'ACTIVE' AND g.allowed = 1\"\"\"\n\ndef read_material(payload, trusted_learner, connection, body_lookup):\n    def failure(code):\n        return {'ok': False, 'code': code}\n    if type(payload) is not dict or set(payload) != {'document_id'}:\n        return failure('BAD_INPUT')\n    document_id = payload['document_id']\n    if type(document_id) is not str or len(document_id) != 8:\n        return failure('BAD_INPUT')\n    if re.fullmatch(r'DOC-[0-9]{4}', document_id) is None:\n        return failure('BAD_INPUT')\n    if type(trusted_learner) is not str or not trusted_learner:\n        return failure('NO_SUBJECT')\n    try:\n        matches = connection.execute(\n            PERMISSION_SQL, (document_id, trusted_learner)\n        ).fetchall()\n    except Exception:\n        return failure('SERVICE_ERROR')\n    if len(matches) != 1:\n        return failure('NOT_AVAILABLE')\n    try:\n        body = body_lookup(document_id)\n    except Exception:\n        return failure('SERVICE_ERROR')\n    if type(body) is not str:\n        return failure('SERVICE_ERROR')\n    return {'ok': True, 'code': 'OK', 'body': body}\n",
+        "notes": [
+          "교육용 신뢰된 주체는 테스트가 전달한다. 실제 로그인·세션 검증 아님.",
+          "요청 사이 철회만 대조한다. 인가 SQL과 본문 조회 사이 동시 철회의 원자적 차단은 보장하지 않는다.",
+          "HTTP·운영 DB·직접 저장소 URL·캐시·출력 인코딩은 실행하지 않았다."
+        ]
+      },
+      "referenceIds": [
+        "editorial:reference:49288e44-4077-58bf-920f-44c1c435c5d7",
+        "editorial:reference:2d30d2ba-4f41-55b1-9314-889bad3306d0"
+      ],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/code",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:block:68a9e794-1ef6-5caf-9e11-619c536f88c6",
+      "kind": "ContentBlock",
+      "order": 19,
+      "content": {
+        "type": "execution-record",
+        "title": "이번 통합 사례 실행 기록",
+        "record": {
+          "status": "PASSED",
+          "pythonVersion": "3.12.14",
+          "sqliteVersion": "3.53.1",
+          "scenarioCount": 17,
+          "requestCount": 18,
+          "constraintRejections": 6,
+          "checkCount": 24,
+          "postgresqlExecuted": false,
+          "httpExecuted": false,
+          "authenticationImplemented": false,
+          "atomicRevocationTested": false,
+          "records": [
+            {
+              "id": "T01",
+              "result": {
+                "ok": true,
+                "code": "OK",
+                "body": "LESSON_ONE_SENTINEL"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 1,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T02",
+              "result": {
+                "ok": false,
+                "code": "NOT_AVAILABLE"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T03",
+              "result": {
+                "ok": false,
+                "code": "NOT_AVAILABLE"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T04",
+              "result": {
+                "ok": false,
+                "code": "NOT_AVAILABLE"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T05",
+              "result": {
+                "ok": false,
+                "code": "NOT_AVAILABLE"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T06",
+              "result": {
+                "ok": false,
+                "code": "BAD_INPUT"
+              },
+              "permissionCalls": 0,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T07",
+              "result": {
+                "ok": false,
+                "code": "BAD_INPUT"
+              },
+              "permissionCalls": 0,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T08",
+              "result": {
+                "ok": false,
+                "code": "BAD_INPUT"
+              },
+              "permissionCalls": 0,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T09",
+              "result": {
+                "ok": false,
+                "code": "BAD_INPUT"
+              },
+              "permissionCalls": 0,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T10",
+              "result": {
+                "ok": false,
+                "code": "BAD_INPUT"
+              },
+              "permissionCalls": 0,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T11",
+              "result": {
+                "ok": false,
+                "code": "NO_SUBJECT"
+              },
+              "permissionCalls": 0,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T12",
+              "result": {
+                "ok": false,
+                "code": "SERVICE_ERROR"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T13",
+              "result": {
+                "ok": false,
+                "code": "SERVICE_ERROR"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 1,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T14",
+              "result": {
+                "ok": false,
+                "code": "SERVICE_ERROR"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 1,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T15",
+              "result": {
+                "ok": false,
+                "code": "NOT_AVAILABLE"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T16",
+              "result": {
+                "ok": false,
+                "code": "BAD_INPUT"
+              },
+              "permissionCalls": 0,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            }
+          ],
+          "revocationRecords": [
+            {
+              "id": "T17/1",
+              "result": {
+                "ok": true,
+                "code": "OK",
+                "body": "LESSON_ONE_SENTINEL"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 1,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            },
+            {
+              "id": "T17/2",
+              "result": {
+                "ok": false,
+                "code": "NOT_AVAILABLE"
+              },
+              "permissionCalls": 1,
+              "bodyCalls": 0,
+              "inputUnchanged": true,
+              "databaseUnchanged": true,
+              "failureShapeValid": true,
+              "sentinelsNotLeakedOnFailure": true,
+              "passed": true
+            }
+          ],
+          "constraintRecords": [
+            {
+              "id": "D01",
+              "exception": "IntegrityError",
+              "databaseUnchanged": true,
+              "passed": true
+            },
+            {
+              "id": "D02",
+              "exception": "IntegrityError",
+              "databaseUnchanged": true,
+              "passed": true
+            },
+            {
+              "id": "D03",
+              "exception": "IntegrityError",
+              "databaseUnchanged": true,
+              "passed": true
+            },
+            {
+              "id": "D04",
+              "exception": "IntegrityError",
+              "databaseUnchanged": true,
+              "passed": true
+            },
+            {
+              "id": "D05",
+              "exception": "IntegrityError",
+              "databaseUnchanged": true,
+              "passed": true
+            },
+            {
+              "id": "D06",
+              "exception": "IntegrityError",
+              "databaseUnchanged": true,
+              "passed": true
+            }
+          ],
+          "fileHashes": {
+            "capstone_reader.py": "f508d1c8c6317f0b70be9fbc1b873c14ff3adb0f27cb33b794adc2c1ef0f3366",
+            "capstone-schema.sql": "88db2c76457aec00fa650308af6a65d1ffc386a32288ecd384a7727dbc1a9085",
+            "capstone-cases.json": "9cccb1f8bb10742d0a9fd69aafe1d0d81faf8939ccfc8f60e23b30c1f84aec03",
+            "verify_capstone.py": "9c81b72db20afd3bb65acecbe1055cd3684783cfb470eaf7a2986eb20fe16a93"
+          },
+          "limits": [
+            "교육용 신뢰된 주체는 테스트가 전달한다. 실제 로그인·세션 검증 아님.",
+            "요청 사이 철회만 대조한다. 인가 SQL과 본문 조회 사이 동시 철회의 원자적 차단은 보장하지 않는다.",
+            "HTTP·운영 DB·직접 저장소 URL·캐시·출력 인코딩은 실행하지 않았다."
+          ]
+        }
+      },
+      "referenceIds": [],
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/receipt",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:dfd9e6c9-eb21-5fd8-869f-06752375d9e3",
+      "kind": "Question",
+      "order": 11,
+      "prompt": "CR3을 “수강 ACTIVE 또는 자료 배정 allowed=1”로 구현하면 T02와 T03의 판단은 어떻게 달라지는가?",
+      "answer": "둘 다 허용될 수 있어 CR3의 AND 계약과 불일치한다.",
+      "explanation": "두 조건을 따로 기록한 이유와 반례를 연결한다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C02/question",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:af7fb2ef-0d51-5ae8-8277-42ac23679fdf",
+      "kind": "Flashcard",
+      "front": "CR3을 “수강 ACTIVE 또는 자료 배정 allowed=1”로 구현하면 T02와 T03의 판단은 어떻게 달라지는가?",
+      "back": "둘 다 허용될 수 있어 CR3의 AND 계약과 불일치한다.",
+      "order": 7,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C02/card",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:f3ffb9ef-b3cf-5a38-bcb7-7f528ea685ce",
+      "kind": "Question",
+      "order": 11,
+      "prompt": "CAP 모델에서 document_grant의 중복 키를 막으면 그 학습자가 해당 개설반을 수강 중이라는 사실까지 보장되는가?",
+      "answer": "아니다. 배정 키의 유일성과 개설반 수강 상태는 별도 조건이다.",
+      "explanation": "권한 SQL에서 문서의 개설반과 학습자의 수강을 추가로 대응시킨다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C11/question",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:130ffd5f-20f7-5e24-9f47-4ae9678c4c79",
+      "kind": "Flashcard",
+      "front": "CAP 모델에서 document_grant의 중복 키를 막으면 그 학습자가 해당 개설반을 수강 중이라는 사실까지 보장되는가?",
+      "back": "아니다. 배정 키의 유일성과 개설반 수강 상태는 별도 조건이다.",
+      "order": 7,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C11/card",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:9f00615f-42f4-59a3-afbf-c8e6f476ddf8",
+      "kind": "Question",
+      "order": 15,
+      "prompt": "CAP 권한 결합이 의도와 달리 여러 행을 반환할 때 DISTINCT를 붙여 한 행으로 만들면 원래 제약 문제가 해결됐다고 볼 수 있는가?",
+      "answer": "없다. 제약·매칭 조건의 원인을 검토해야 하며 이 읽기 함수는 정확히 한 행일 때만 본문을 조회한다.",
+      "explanation": "수강·문서·배정의 키와 결합 조건을 함께 읽는다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C10/question",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:70ceb12d-621d-5cdc-8161-7fae908e7c3b",
+      "kind": "Flashcard",
+      "front": "CAP 권한 결합이 의도와 달리 여러 행을 반환할 때 DISTINCT를 붙여 한 행으로 만들면 원래 제약 문제가 해결됐다고 볼 수 있는가?",
+      "back": "없다. 제약·매칭 조건의 원인을 검토해야 하며 이 읽기 함수는 정확히 한 행일 때만 본문을 조회한다.",
+      "order": 9,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C10/card",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:a8934811-5e5a-5f41-abbb-219db2fa07b9",
+      "kind": "Question",
+      "order": 11,
+      "prompt": "T06에서 입력 dict에 learner_id=s1을 추가했는데 별도 신뢰된 주체는 s2다. 어느 ID로 읽기를 계속하는가?",
+      "answer": "어느 ID로도 계속하지 않는다. 추가 필드를 거절해 BAD_INPUT으로 끝나며 권한·본문 호출은 모두 0회다.",
+      "explanation": "사용자 입력을 신뢰된 주체와 혼합하지 않는 계약을 확인한다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C15/question",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:30940483-e017-5ca0-b78e-4f9a497d28e7",
+      "kind": "Flashcard",
+      "front": "T06에서 입력 dict에 learner_id=s1을 추가했는데 별도 신뢰된 주체는 s2다. 어느 ID로 읽기를 계속하는가?",
+      "back": "어느 ID로도 계속하지 않는다. 추가 필드를 거절해 BAD_INPUT으로 끝나며 권한·본문 호출은 모두 0회다.",
+      "order": 7,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C15/card",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c",
+      "kind": "Question",
+      "order": 11,
+      "prompt": "T17의 두 번째 요청이 거절됐으므로 권한 SQL 직후 본문을 읽기 직전에 일어나는 동시 철회도 원자적으로 차단됐다고 말할 수 있는가?",
+      "answer": "없다. 이번 검증은 두 요청 사이 변경과 다음 요청 재확인에 한정된다.",
+      "explanation": "동시성·트랜잭션·외부 본문 경계는 별도 설계와 검증이 필요하다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C14/question",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:d98faf9a-48b0-55ab-8079-a5e35e919088",
+      "kind": "Flashcard",
+      "front": "T17의 두 번째 요청이 거절됐으므로 권한 SQL 직후 본문을 읽기 직전에 일어나는 동시 철회도 원자적으로 차단됐다고 말할 수 있는가?",
+      "back": "없다. 이번 검증은 두 요청 사이 변경과 다음 요청 재확인에 한정된다.",
+      "order": 7,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C14/card",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:question:9834717a-a762-5f72-8556-8de84531523b",
+      "kind": "Question",
+      "order": 11,
+      "prompt": "CAP의 모든 규칙에 테스트 ID가 연결되고 24건이 일치했다. 실제 로그인과 HTTP 열람 경로까지 통과한 것으로 보고해도 되는가?",
+      "answer": "안 된다. 실제 인증·HTTP·운영 저장소·동시 철회는 실행 범위에 없었다.",
+      "explanation": "추적 연결·부분 실행 결과·운영 보장을 구분한다.",
+      "questionType": "SHORT_ANSWER",
+      "choices": null,
+      "correctIndex": null,
+      "misconception": null,
+      "objectiveIds": [
+        "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C03/question",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:flashcard:9762c2f6-17e6-5ae1-a7c6-c3f073e411cc",
+      "kind": "Flashcard",
+      "front": "CAP의 모든 규칙에 테스트 ID가 연결되고 24건이 일치했다. 실제 로그인과 HTTP 열람 경로까지 통과한 것으로 보고해도 되는가?",
+      "back": "안 된다. 실제 인증·HTTP·운영 저장소·동시 철회는 실행 범위에 없었다.",
+      "order": 7,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/C03/card",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:practice:29fd1c2d-d4bc-5547-8478-adf2df5c0a3b",
+      "kind": "PracticalExercise",
+      "title": "여섯 단원을 잇는 자료 열람 검토",
+      "prompt": "CR1~CR6과 표·코드·실행 기록을 대조해 요구 추적표와 반례 설명을 작성한다.",
+      "tasks": [
+        "T02와 T03에서 수강·배정 조건을 각각 제거하면 어떤 오류가 생기는지 쓴다.",
+        "T06·T11·T12에서 실패 뒤 호출 수와 신뢰 경계를 표시한다.",
+        "D01~D06의 키·참조·값 제약과 CR3의 업무 인가 조건을 구분한다.",
+        "T17의 관찰 범위와 미검증 동시성·인증·HTTP 항목을 적는다."
+      ],
+      "modelAnswer": null,
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "업무 조건",
+          "CR3은 활성 수강 AND 해당 자료의 명시적 허용"
+        ],
+        [
+          "실패 경계",
+          "T06·T11은 권한·본문 0회, T12는 권한 1회·본문 0회"
+        ],
+        [
+          "자료 제약",
+          "키·참조·값 거절 6건은 인가나 인증 전체의 보장이 아님"
+        ],
+        [
+          "증거",
+          "요청 18회·제약 거절 6건. 인증·HTTP·동시 철회 미검증"
+        ]
+      ],
+      "rubric": [
+        [
+          "조건과 반례 대응",
+          3
+        ],
+        [
+          "입력·주체·인가 경계",
+          3
+        ],
+        [
+          "자료 제약과 업무 규칙 구분",
+          2
+        ],
+        [
+          "증거·미검증 범위 명시",
+          2
+        ]
+      ],
+      "sourceTables": [],
+      "executionStatus": "PYTHON_SQLITE_CAPSTONE_EXECUTED",
+      "objectiveIds": [
+        "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+        "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c",
+        "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+        "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5"
+      ],
+      "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW",
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "CROSS_UNIT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "8d52bce241d5aabe61aee0400b6d6feb03d9bf52ce591bad2a0496524c723082",
+        "expansionKey": "CAP/practice",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+      "kind": "LearningObjective",
+      "text": "상충하는 요구를 수정 제안·가정·미확정 항목으로 나누고 측정 조건과 판정 기준을 기록한다.",
+      "order": 4,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "REQUIREMENT_CASE_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "9f6d42c464af58c5719d57fea4d4d2c46036d3f040692a2938bfd4305e0ad39f",
+        "expansionKey": "C02/goal",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c",
+      "kind": "LearningObjective",
+      "text": "모델의 가정·제약과 변경 영향을 기록한다.",
+      "order": 3,
+      "provenance": {
+        "libraryFileId": "libfile_040efeccb0048191a4fd5173c5751c30",
+        "filename": "SecurityLearning-Remaining-Concept-Lessons-and-Index-20261024.html",
+        "sourceJsonPointer": "/lessons/1/objectives/2",
+        "sourceAssetId": null,
+        "readTextSha256": "2e7f77bfb9a1cb20ae1d8c191daebaf8983bdc8638eb9f91e6910fa895779852"
+      },
+      "sourceLocalId": null,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD"
+    },
+    {
+      "id": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+      "kind": "LearningObjective",
+      "text": "일반 비교·IS NULL·WHERE·DISTINCT의 NULL 처리 문맥을 구분하고 표본 유일성을 키 제약으로 단정하지 않는다.",
+      "order": 5,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "RELATION_SQL_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-25",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "e5ba7ccaacb78b43f7897ffc3ffe6aa4b5c0666d4cdfe686c0f6ddb3967f2ee9",
+        "expansionKey": "C10/null-goal",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+      "kind": "LearningObjective",
+      "text": "문서 ID의 엄격한 입력 계약으로 정상·경계·누락·추가 필드를 대조하고 인가 단계와의 차이를 설명한다.",
+      "order": 4,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C15/goal",
+        "existingSourceFileModified": false
+      }
+    },
+    {
+      "id": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+      "kind": "LearningObjective",
+      "text": "문서 읽기 흐름에서 입력 검사·신뢰된 주체·대상별 인가·본문 조회의 경계를 나누고 실패 뒤 호출을 확인한다.",
+      "order": 4,
+      "canonicalId": null,
+      "reviewState": "NOT_REVIEWED",
+      "rightsStatus": "UNKNOWN",
+      "publicationDecision": "HOLD",
+      "additionKind": "SECURITY_FLOW_EXPANSION",
+      "provenance": {
+        "kind": "ORIGINAL_EDITORIAL_EXPANSION",
+        "createdOn": "2026-10-24",
+        "parentLibraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+        "parentBundleSha256": "928e56a0ccac334f698eda773e38bd02e46d41c03265a3427829baa48105839e",
+        "expansionKey": "C14/goal",
+        "existingSourceFileModified": false
+      }
+    }
+  ],
+  "caseStudy": {
+    "id": "editorial:case:CAP-DOCREAD-01",
+    "title": "수강생의 교육 자료 열람",
+    "purpose": "CROSS_UNIT_ORIGINAL_EDUCATIONAL_CASE_NOT_PRODUCT_POLICY",
+    "canonicalId": null,
+    "reviewState": "NOT_REVIEWED",
+    "rightsStatus": "UNKNOWN",
+    "publicationDecision": "HOLD",
+    "requirements": [
+      {
+        "id": "CR1",
+        "text": "파싱된 입력은 document_id 하나만 포함한 dict, 값은 ASCII DOC-숫자4자리의 길이 8 문자열이어야 한다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR2",
+        "text": "학습자 식별자는 입력 필드가 아니라 별도의 신뢰된 경계에서 전달받는다. 이 예제는 로그인 구현을 제공하지 않는다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR3",
+        "text": "문서가 속한 개설반의 ACTIVE 수강과 그 학습자·문서의 allowed=1 배정이 함께 있어야 읽는다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR4",
+        "text": "정상 입력에서 미존재·미허용 문서는 동일한 NOT_AVAILABLE이며 본문을 조회하지 않는다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR5",
+        "text": "입력·주체·권한 조회 실패 뒤 본문을 조회하지 않는다. 내부 실패 응답은 ok와 code만 가진다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CR6",
+        "text": "각 요청에서 현재 배정을 조회한다. 두 요청 사이 철회 뒤의 다음 요청은 거절한다.",
+        "canonicalId": null,
+        "reviewState": "NOT_REVIEWED",
+        "rightsStatus": "UNKNOWN",
+        "publicationDecision": "HOLD"
+      }
+    ],
+    "stages": [
+      {
+        "id": "CAP-C02",
+        "candidateRef": "C02",
+        "unitId": "editorial:lesson:de843af8-6cc1-5d81-8664-16eda0926661",
+        "objectiveIds": [
+          "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c"
+        ],
+        "contentBlockId": "editorial:block:3b2575ff-09d0-5224-92e9-fc96a118384b",
+        "questionId": "editorial:question:dfd9e6c9-eb21-5fd8-869f-06752375d9e3"
+      },
+      {
+        "id": "CAP-C11",
+        "candidateRef": "C11",
+        "unitId": "editorial:lesson:cd64ac43-8508-5095-9804-63a9554aa98d",
+        "objectiveIds": [
+          "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c"
+        ],
+        "contentBlockId": "editorial:block:71d6347e-d7b8-5c27-b339-8ff7667152b2",
+        "questionId": "editorial:question:f3ffb9ef-b3cf-5a38-bcb7-7f528ea685ce"
+      },
+      {
+        "id": "CAP-C10",
+        "candidateRef": "C10",
+        "unitId": "editorial:lesson:eaa41636-88b5-519e-aee5-dcd74d6a268f",
+        "objectiveIds": [
+          "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547"
+        ],
+        "contentBlockId": "editorial:block:a204e8cc-c823-5114-a61b-7a3acf5ad7a3",
+        "questionId": "editorial:question:9f00615f-42f4-59a3-afbf-c8e6f476ddf8"
+      },
+      {
+        "id": "CAP-C15",
+        "candidateRef": "C15",
+        "unitId": "editorial:lesson:656c4855-d999-5e8c-8946-ae668c53e518",
+        "objectiveIds": [
+          "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5"
+        ],
+        "contentBlockId": "editorial:block:85157d4e-403a-5276-9ed2-942631992e4e",
+        "questionId": "editorial:question:a8934811-5e5a-5f41-abbb-219db2fa07b9"
+      },
+      {
+        "id": "CAP-C14",
+        "candidateRef": "C14",
+        "unitId": "editorial:lesson:00bffd1d-378e-5013-925a-1ef8136c3543",
+        "objectiveIds": [
+          "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2"
+        ],
+        "contentBlockId": "editorial:block:647b311c-5f6f-5175-9ae1-81f5551279aa",
+        "questionId": "editorial:question:814272f6-27ed-557a-ba60-657a77a6403c"
+      },
+      {
+        "id": "CAP-C03",
+        "candidateRef": "C03",
+        "unitId": "editorial:lesson:4543ab72-a02b-5178-9829-7d0c240e5343",
+        "objectiveIds": [
+          "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e"
+        ],
+        "contentBlockId": "editorial:block:73996cb0-a323-5206-baef-e1908a4c8566",
+        "questionId": "editorial:question:9834717a-a762-5f72-8556-8de84531523b"
+      }
+    ],
+    "crossUnitProposals": [
+      {
+        "id": "CAP-L1",
+        "sourceObjectiveId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+        "targetObjectiveId": "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CAP-L2",
+        "sourceObjectiveId": "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c",
+        "targetObjectiveId": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CAP-L3",
+        "sourceObjectiveId": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+        "targetObjectiveId": "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CAP-L4",
+        "sourceObjectiveId": "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+        "targetObjectiveId": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      },
+      {
+        "id": "CAP-L5",
+        "sourceObjectiveId": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+        "targetObjectiveId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+        "relationKind": "EXAMPLE_TRACE",
+        "state": "PROPOSED",
+        "canonicalRelationId": null,
+        "publicationDecision": "HOLD"
+      }
+    ],
+    "coverage": [
+      {
+        "requirementRef": "CR1",
+        "requestEvidenceIds": [
+          "T01",
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "T16"
+        ]
+      },
+      {
+        "requirementRef": "CR2",
+        "requestEvidenceIds": [
+          "T01",
+          "T06",
+          "T11"
+        ]
+      },
+      {
+        "requirementRef": "CR3",
+        "requestEvidenceIds": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T15"
+        ]
+      },
+      {
+        "requirementRef": "CR4",
+        "requestEvidenceIds": [
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T15"
+        ]
+      },
+      {
+        "requirementRef": "CR5",
+        "requestEvidenceIds": [
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T16"
+        ]
+      },
+      {
+        "requirementRef": "CR6",
+        "requestEvidenceIds": [
+          "T17/1",
+          "T17/2"
+        ]
+      }
+    ],
+    "practicalExerciseId": "editorial:practice:29fd1c2d-d4bc-5547-8478-adf2df5c0a3b",
+    "executionReceiptFile": "capstone-validation.json",
+    "executionScope": {
+      "requestCount": 18,
+      "constraintRejections": 6,
+      "authenticationImplemented": false,
+      "httpExecuted": false,
+      "atomicRevocationTested": false
+    },
+    "limits": [
+      "교육용 신뢰된 주체는 테스트가 전달한다. 실제 로그인·세션 검증 아님.",
+      "요청 사이 철회만 대조한다. 인가 SQL과 본문 조회 사이 동시 철회의 원자적 차단은 보장하지 않는다.",
+      "HTTP·운영 DB·직접 저장소 URL·캐시·출력 인코딩은 실행하지 않았다."
+    ]
+  },
+  "caseStudySha256": "1539d0ce686a499ceb50c39622231cfed7802c1ef47fe121993e10d18d1b0475",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Source execution receipts and scope counts are historical; current receipt is separate",
+    "Only C10/C11 module additions are synchronized in this PR; source stage proposals do not approve canonical edges"
+  ]
+}

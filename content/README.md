@@ -6,13 +6,13 @@
 
 - [C02 모듈 메타데이터](drafts/info-process-engineer/c02/module.json)
 - [C02 학습 본문](drafts/info-process-engineer/c02/lesson.ko.md)
-- [C02 연습문제·실습](drafts/info-process-engineer/c02/practice.ko.json)
+- [C02 11문항·2실습](drafts/info-process-engineer/c02/practice.ko.json)
 - [C02 정답·해설·실습 평가](drafts/info-process-engineer/c02/answers.ko.md)
 - [기존 원고 재사용 및 검토 인계](drafts/info-process-engineer/c02/AUTHORING_REVIEW.md)
 
 - [C03 모듈 메타데이터](drafts/info-process-engineer/c03/module.json)
 - [C03 학습 본문](drafts/info-process-engineer/c03/lesson.ko.md)
-- [C03 연습문제·실습](drafts/info-process-engineer/c03/practice.ko.json)
+- [C03 11문항·2모듈 실습·공유 실습 참조](drafts/info-process-engineer/c03/practice.ko.json)
 - [C03 정답·해설·실습 평가](drafts/info-process-engineer/c03/answers.ko.md)
 - [C03 기존 원고 재사용 및 검토 인계](drafts/info-process-engineer/c03/AUTHORING_REVIEW.md)
 
@@ -51,8 +51,8 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 | 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·관찰 | 메타데이터·출처 |
 | --- | --- | --- | --- | --- | --- |
-| C10 관계형 데이터 모델 | [읽기](drafts/info-process-engineer/c10/lesson.ko.md) | [6문항·1실습](drafts/info-process-engineer/c10/practice.ko.json) | [답안](drafts/info-process-engineer/c10/answers.ko.md) | [Python 집합](drafts/info-process-engineer/c10/relation_example.py) · [현재 관찰](drafts/info-process-engineer/c10/execution.receipt.json) | [정보](drafts/info-process-engineer/c10/module.json) · [출처](drafts/info-process-engineer/c10/source.snapshot.json) · [검토](drafts/info-process-engineer/c10/AUTHORING_REVIEW.md) |
-| C11 데이터 모델링 | [읽기](drafts/info-process-engineer/c11/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c11/practice.ko.json) | [답안](drafts/info-process-engineer/c11/answers.ko.md) | [SQLite 조각](drafts/info-process-engineer/c11/schema.fragment.sql) · [표본](drafts/info-process-engineer/c11/sample-data.json) · [실행기](drafts/info-process-engineer/c11/verify_worked_examples.py) · [현재 관찰](drafts/info-process-engineer/c11/execution.receipt.json) | [정보](drafts/info-process-engineer/c11/module.json) · [출처](drafts/info-process-engineer/c11/source.snapshot.json) · [검토](drafts/info-process-engineer/c11/AUTHORING_REVIEW.md) |
+| C10 관계형 데이터 모델 | [읽기](drafts/info-process-engineer/c10/lesson.ko.md) | [15문항·3실습](drafts/info-process-engineer/c10/practice.ko.json) | [답안](drafts/info-process-engineer/c10/answers.ko.md) | [Python 집합](drafts/info-process-engineer/c10/relation_example.py) · [현재 관찰](drafts/info-process-engineer/c10/execution.receipt.json) | [정보](drafts/info-process-engineer/c10/module.json) · [초기 출처](drafts/info-process-engineer/c10/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c10/source.snapshot.v12.json) · [검토](drafts/info-process-engineer/c10/AUTHORING_REVIEW.md) |
+| C11 데이터 모델링 | [읽기](drafts/info-process-engineer/c11/lesson.ko.md) | [11문항·2실습](drafts/info-process-engineer/c11/practice.ko.json) | [답안](drafts/info-process-engineer/c11/answers.ko.md) | [SQLite 조각](drafts/info-process-engineer/c11/schema.fragment.sql) · [표본](drafts/info-process-engineer/c11/sample-data.json) · [실행기](drafts/info-process-engineer/c11/verify_worked_examples.py) · [현재 관찰](drafts/info-process-engineer/c11/execution.receipt.json) | [정보](drafts/info-process-engineer/c11/module.json) · [초기 출처](drafts/info-process-engineer/c11/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c11/source.snapshot.v12.json) · [검토](drafts/info-process-engineer/c11/AUTHORING_REVIEW.md) |
 
 [관계 모델·모델링 묶음의 재사용·검토 기록](RELATIONAL_MODELING_AUTHORING_REVIEW.md)
 
@@ -60,8 +60,8 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 | 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·검토 범위 | 메타데이터·출처 |
 | --- | --- | --- | --- | --- | --- |
-| C12 셸 스크립트 | [읽기](drafts/info-process-engineer/c12/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c12/practice.ko.json) | [답안](drafts/info-process-engineer/c12/answers.ko.md) | [스크립트](drafts/info-process-engineer/c12/lesson.sh) · [7사례](drafts/info-process-engineer/c12/shell-cases.json) · [실행기](drafts/info-process-engineer/c12/verify_shell_example.py) · [현재 관찰](drafts/info-process-engineer/c12/execution.receipt.json) | [정보](drafts/info-process-engineer/c12/module.json) · [출처](drafts/info-process-engineer/c12/source.snapshot.json) · [검토](drafts/info-process-engineer/c12/AUTHORING_REVIEW.md) |
-| C13 OSI 기본참조모델 | [읽기](drafts/info-process-engineer/c13/lesson.ko.md) | [6문항·실습](drafts/info-process-engineer/c13/practice.ko.json) | [답안](drafts/info-process-engineer/c13/answers.ko.md) | [독자 도식](drafts/info-process-engineer/c13/diagram.svg) · [미수행 범위](drafts/info-process-engineer/c13/verification.scope.json) | [정보](drafts/info-process-engineer/c13/module.json) · [출처](drafts/info-process-engineer/c13/source.snapshot.json) · [검토](drafts/info-process-engineer/c13/AUTHORING_REVIEW.md) |
+| C12 셸 스크립트 | [읽기](drafts/info-process-engineer/c12/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c12/practice.ko.json) | [답안](drafts/info-process-engineer/c12/answers.ko.md) | [스크립트](drafts/info-process-engineer/c12/lesson.sh) · [7사례](drafts/info-process-engineer/c12/shell-cases.json) · [실행기](drafts/info-process-engineer/c12/verify_shell_example.py) · [현재 관찰](drafts/info-process-engineer/c12/execution.receipt.json) | [정보](drafts/info-process-engineer/c12/module.json) · [초기 출처](drafts/info-process-engineer/c12/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c12/source.snapshot.v13.json) · [검토](drafts/info-process-engineer/c12/AUTHORING_REVIEW.md) |
+| C13 OSI 기본참조모델 | [읽기](drafts/info-process-engineer/c13/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c13/practice.ko.json) | [답안](drafts/info-process-engineer/c13/answers.ko.md) | [독자 도식](drafts/info-process-engineer/c13/diagram.svg) · [미수행 범위](drafts/info-process-engineer/c13/verification.scope.json) | [정보](drafts/info-process-engineer/c13/module.json) · [초기 출처](drafts/info-process-engineer/c13/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c13/source.snapshot.v13.json) · [검토](drafts/info-process-engineer/c13/AUTHORING_REVIEW.md) |
 
 [셸·OSI 묶음의 재사용·검토 기록](SHELL_OSI_AUTHORING_REVIEW.md)
 
@@ -69,8 +69,8 @@ DB 루틴 두 모듈은 PostgreSQL 18의 개별 예제를 통해 정의·호출�
 
 | 후보 | 본문 | 문제·실습 | 정답·해설 | 예제·검토 범위 | 메타데이터·출처 |
 | --- | --- | --- | --- | --- | --- |
-| C14 소프트웨어 보안 설계 | [읽기](drafts/info-process-engineer/c14/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c14/practice.ko.json) | [답안](drafts/info-process-engineer/c14/answers.ko.md) | [공유 예제](drafts/info-process-engineer/c15/secure_read_example.py) · [미수행 범위](drafts/info-process-engineer/c14/verification.scope.json) | [정보](drafts/info-process-engineer/c14/module.json) · [출처](drafts/info-process-engineer/c14/source.snapshot.json) · [검토](drafts/info-process-engineer/c14/AUTHORING_REVIEW.md) |
-| C15 입력값 검증 | [읽기](drafts/info-process-engineer/c15/lesson.ko.md) | [10문항·2실습](drafts/info-process-engineer/c15/practice.ko.json) | [답안](drafts/info-process-engineer/c15/answers.ko.md) | [예약 검증](drafts/info-process-engineer/c15/booking_example.py) · [16사례](drafts/info-process-engineer/c15/booking-cases.json) · [문서 읽기](drafts/info-process-engineer/c15/secure_read_example.py) · [재구성 fixture](drafts/info-process-engineer/c15/flow-scenarios.json) · [실행기](drafts/info-process-engineer/c15/verify_security_examples.py) · [현재 관찰](drafts/info-process-engineer/c15/execution.receipt.json) | [정보](drafts/info-process-engineer/c15/module.json) · [출처](drafts/info-process-engineer/c15/source.snapshot.json) · [검토](drafts/info-process-engineer/c15/AUTHORING_REVIEW.md) |
+| C14 소프트웨어 보안 설계 | [읽기](drafts/info-process-engineer/c14/lesson.ko.md) | [11문항·2실습](drafts/info-process-engineer/c14/practice.ko.json) | [답안](drafts/info-process-engineer/c14/answers.ko.md) | [공유 예제](drafts/info-process-engineer/c15/secure_read_example.py) · [미수행 범위](drafts/info-process-engineer/c14/verification.scope.json) | [정보](drafts/info-process-engineer/c14/module.json) · [초기 출처](drafts/info-process-engineer/c14/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c14/source.snapshot.v13.json) · [검토](drafts/info-process-engineer/c14/AUTHORING_REVIEW.md) |
+| C15 입력값 검증 | [읽기](drafts/info-process-engineer/c15/lesson.ko.md) | [11문항·2실습](drafts/info-process-engineer/c15/practice.ko.json) | [답안](drafts/info-process-engineer/c15/answers.ko.md) | [예약 검증](drafts/info-process-engineer/c15/booking_example.py) · [16사례](drafts/info-process-engineer/c15/booking-cases.json) · [문서 읽기](drafts/info-process-engineer/c15/secure_read_example.py) · [재구성 fixture](drafts/info-process-engineer/c15/flow-scenarios.json) · [실행기](drafts/info-process-engineer/c15/verify_security_examples.py) · [현재 관찰](drafts/info-process-engineer/c15/execution.receipt.json) | [정보](drafts/info-process-engineer/c15/module.json) · [초기 출처](drafts/info-process-engineer/c15/source.snapshot.json) · [현재 출처](drafts/info-process-engineer/c15/source.snapshot.v13.json) · [검토](drafts/info-process-engineer/c15/AUTHORING_REVIEW.md) |
 
 [보안 설계·입력 검증 묶음의 재사용·검토 기록](SECURITY_DESIGN_VALIDATION_AUTHORING_REVIEW.md)
 
@@ -116,3 +116,47 @@ C01은 현행의 관찰 근거·가설·목표 요구를 나누어 기록하는 
 [보존·추가·산술 검증 범위](QUERY_SOURCE_SYNC_REVIEW.md). C09-A는 11문항·6카드·2실습, C09-B는 10문항·6카드·2실습이다. 기존 원고·계획·SQL·출처·관찰 대장을 보존하고 중첩 루프·포함 집계·합성 반복 자료를 추가했다.
 
 [합성 수치](drafts/info-process-engineer/c09-b/synthetic-nodes.json) · [산술 실행기](drafts/info-process-engineer/c09-b/verify_synthetic_query.py) · [현재 산술 결과](drafts/info-process-engineer/c09-b/execution.receipt.json) · [빈 실측 대장](drafts/info-process-engineer/c09-b/comparison-observations.json) · [검증 범위](drafts/info-process-engineer/c09-b/verification.scope.json). 13개 PASS는 합성 산술이며 실제 DB·계획·성능 개선 검증이 아니다. 모든 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.
+
+
+## C10·C11 원고 추가 반영 — draft-2
+
+[보존·추가·실행 범위 검토](RELATIONAL_SOURCE_SYNC_REVIEW.md). C10은 15문항·9카드·3실습·5목표, C11은 11문항·7카드·2실습·6목표다. 기존 집합·정규화 예제와 실행 결과를 보존하고 집합/SQL의 중복·NULL·결합 비교를 추가했다.
+
+[비교 SQL](drafts/info-process-engineer/c10/relation-comparison.sql) · [새 실행 결과](drafts/info-process-engineer/c10/relation-sql.receipt.json). 집합 8개·SQLite SELECT 12개의 비교가 통과했다. PostgreSQL 실행 결과가 아니다.
+
+[공유 자료 열람 사례](drafts/info-process-engineer/document-read-case/lesson.ko.md) · [실습 1개](drafts/info-process-engineer/document-read-case/practice.ko.json) · [정답·해설](drafts/info-process-engineer/document-read-case/answers.ko.md) · [메타데이터](drafts/info-process-engineer/document-read-case/metadata.json) · [현재 실행 결과](drafts/info-process-engineer/document-read-case/execution.receipt.json). 요청 18회·제약 거절 6건을 별도 메모리 DB에서 확인했다. 이 공유 실습은 17모듈 합계와 중복 집계하지 않는다. C02/C03/C14/C15의 추가 반영, 인증·HTTP·동시 철회·운영 DB 검증은 남아 있다. 모든 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.
+
+
+## C12·C13 원고 추가 반영 — draft-2
+
+[보존·추가·실행 범위](SHELL_OSI_SOURCE_SYNC_REVIEW.md). 각 모듈은 10문항·6카드·2실습·4목표다. 기존 셸 예제·실행 결과와 OSI 도식·미실행 범위를 보존했다.
+
+C12 [파일 읽기 코드](drafts/info-process-engineer/c12/read_one_file.sh) · [재구성 입력](drafts/info-process-engineer/c12/file-read-cases.json) · [실행기](drafts/info-process-engineer/c12/verify_file_read.py) · [새 관찰](drafts/info-process-engineer/c12/file-read.receipt.json). 읽기 20회·구문 2회·기본 파이프라인 관찰 2회가 통과했다. 실제 권한/디스크 장애·직접 실행·POSIX 적합성 검증은 아니다.
+
+C13 [독립 가상 관측 5개](drafts/info-process-engineer/c13/network-observations.json) · [현재 미실행 범위](drafts/info-process-engineer/c13/network-verification.scope.json). DNS·TCP·TLS·HTTP·패킷 캡처·장비 검사는 NOT_RUN이며 원고의 과거 실행 라벨과 구분한다.
+
+독립 PR69가 보고한 C02/C03 포인터 오류 12개는 해결로 표시하지 않았다. 전문가·권리·정식 온톨로지/매핑·공개 HOLD.
+
+
+동시 진행된 [Draft PR70](https://github.com/namola78-svg/securitylearning/pull/70)은 PR69 위에서 포인터 12개를 정정한 별도 후보(HEAD 90a09d697b2f5b6e33c378be600d094c7fa3d708)다. PR68 기반의 이번 브랜치에는 그 정정·검증기·workflow를 합치지 않았다. PR70의 700자산 통과를 이번 803자산 입력의 통과로 전용하지 않는다.
+
+
+## C14·C15 공유 열람 사례 추가 반영 — draft-2
+
+[통합·보존·검증 범위](CONTENT_SYNC_INTEGRATION_REVIEW.md). 각 모듈은 11문항·7카드·2실습·4목표다. 기존 문항·실습·배점·코드·실행기·receipt를 보존하고 추가 본문·문항 1개·카드 1개씩을 연결했다.
+
+[공유 실습](drafts/info-process-engineer/document-read-case/practice.ko.json) · [공유 해설](drafts/info-process-engineer/document-read-case/answers.ko.md) · [기존 실행 근거](drafts/info-process-engineer/document-read-case/execution.receipt.json). C10/C11/C14/C15에 추가 원고를 연결했고 C02/C03은 남아 있다. 공유 실습·기존 24개 비교는 한 번만 집계하며 이번 신규 실행 0회다. 실제 인증·HTTP·동시 철회·운영 DB 검증으로 확대하지 않는다.
+
+[현재 편집 정합성](CONTENT_SYNC_INTEGRATION_INTEGRITY.json): 전체 FAIL, C02/C03 기존 포인터 오류 12개. 독립 PR70의 정정은 아직 이 브랜치에 포함하지 않았다. 전문가·권리·정식 온톨로지/매핑·공개 HOLD.
+
+
+이번 C14/C15 원고는 동시 제출된 PR72의 파일을 그대로 재사용했다. [PR72 원래 검토 기록](SECURITY_SOURCE_SYNC_REVIEW.md)·[현재 통합 기록](CONTENT_SYNC_INTEGRATION_REVIEW.md)을 구분한다. PR71/72 원본 브랜치는 수정하지 않았으며 통합 후보는 별도 Draft다.
+
+
+## C02·C03 공유 사례 추가 반영 — draft-4
+
+[원고 보존·포인터 정정·실습 연결 검토](REQUIREMENTS_CAPSTONE_REVIEW.md). 각 11문항·7카드·2모듈 실습이며 목표는 C02 4개, C03 5개다. 기존 문항·배점·초기 snapshot·표현 차이 대장을 보존했다. PR75에 포함된 PR70의 Q1~Q6 포인터 정정을 승계했다.
+
+[공유 CAP-EX1](drafts/info-process-engineer/document-read-case/practice.ko.json) · [정답·10점 루브릭](drafts/info-process-engineer/document-read-case/answers.ko.md). C03은 이 실습을 참조하며 EX3/모듈 점수로 복제하지 않는다. 여섯 단계의 추가 원고 연결은 갖췄고 기존 표현·별도 개념/목표/맥락 컬렉션·교육 정확성 검토는 남아 있다. 새 runtime 0회이며 기존 실행 근거를 반복 합산하지 않는다.
+
+이전 PR73 및 SHELL_OSI/CONTENT_SYNC_INTEGRATION의 FAIL 기록은 당시 입력의 역사다. 현재 입력은 [새 검사 결과](REQUIREMENTS_CAPSTONE_INTEGRITY.json)를 따른다. 전문가·권리·정식 온톨로지/매핑·운영 공개 HOLD.

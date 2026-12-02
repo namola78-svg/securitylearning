@@ -195,3 +195,67 @@ C14는 설계 DETAIL, C15는 입력데이터 검증 및 표현 LEAF의 미승인
 | [SEC-OWASP-ERROR](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html) | Introduction; Objective; Proposition | 제한된 기술 참고 / 공식 매핑 승인 아님 |
 
 단원·내용 블록·문제·카드·실습별 원본 편집 ID·snapshot 포인터·해시는 [module.json](module.json)과 [source.snapshot.json](source.snapshot.json)에 연결했다. 학습목표 연결은 AI 편집 제안이다.
+
+
+---
+
+<a id="source-sync-v13"></a>
+## 추가 원고: 공유 자료 열람 사례
+
+기존 본문과 과거 실행 표현은 이전 집필 회차 기록으로 보존한다. 아래 내용은 통합 교재 version 13의 기존 추가 원고다. [공유 사례](../document-read-case/lesson.ko.md)의 코드·입력·실행 기록을 참조하며 이 모듈에서 다시 저장하거나 실행 수를 중복 합산하지 않는다.
+
+공유 사례의 수강·배정 조건은 자체 가상 교육 계약이다. 실제 인증·HTTP·운영 DB·저장소 직접 접근·캐시·동시 철회 원자성은 미검증이다. 입력 검증·대상별 인가·질의 매개변수화·출력 인코딩은 별도 통제다.
+
+<a id="source-block-13"></a>
+### 통합 사례 5: 정상 입력 다음에도 자료별 인가가 필요하다
+
+유효한 문서 ID만으로 본문을 읽지 않는다. 신뢰된 주체가 있는지 확인한 다음 수강·문서별 배정을 DB에서 조회한다. 정상 입력의 미허용·미존재 사례는 NOT_AVAILABLE, 권한 조회 또는 본문 의존성의 내부 오류는 SERVICE_ERROR라는 자체 코드로 반환한다.
+
+거절 경로에서는 본문 콜백이 호출되지 않는지, 실패 응답이 ok·code만 가지는지, 가상 본문과 내부 예외 표시 문자열이 포함되지 않는지 대조했다. 인가 SQL은 SQLite에서 실행했고 본문 의존성은 가상 콜백이다. SQL 오류·본문 오류는 고의로 주입한 실패다.
+
+배정 철회 T17은 첫 요청 OK 뒤 allowed를 0으로 바꾸고 두 번째 요청을 새로 실행해 NOT_AVAILABLE을 확인했다. 인가와 본문 읽기 사이의 동시 철회를 시험하거나 원자적으로 막는 구현은 아니다. 직접 저장소 URL·캐시·로그인·브라우저 경로도 다루지 않는다.
+
+<a id="source-block-14"></a>
+### 열람 요청 18회의 관찰 요약
+
+| 사례 | 상황 | 응답 | 권한·본문 호출 |
+| --- | --- | --- | --- |
+| T01 | 정상 열람 | OK | 1·1 |
+| T02 | 수강 중이나 명시적 허용 없음 | NOT_AVAILABLE | 1·0 |
+| T03 | 허용 배정이 있어도 수강 취소 | NOT_AVAILABLE | 1·0 |
+| T04 | 타 개설반·배정 없음 | NOT_AVAILABLE | 1·0 |
+| T05 | 존재하지 않는 자료 | NOT_AVAILABLE | 1·0 |
+| T06 | 클라이언트 학습자 필드 끼워 넣기 | BAD_INPUT | 0·0 |
+| T07 | 객체 대신 배열 | BAD_INPUT | 0·0 |
+| T08 | 문서 ID 정수 | BAD_INPUT | 0·0 |
+| T09 | ID 대소문자 경계 | BAD_INPUT | 0·0 |
+| T10 | ID 뒤 개행 | BAD_INPUT | 0·0 |
+| T11 | 신뢰된 주체 없음 | NO_SUBJECT | 0·0 |
+| T12 | 권한 SQL 예외 | SERVICE_ERROR | 1·0 |
+| T13 | 본문 의존성 예외 | SERVICE_ERROR | 1·1 |
+| T14 | 본문 값 None | SERVICE_ERROR | 1·1 |
+| T15 | 매개변수의 따옴표는 SQL로 합치지 않음 | NOT_AVAILABLE | 1·0 |
+| T16 | ASCII 밖 숫자 | BAD_INPUT | 0·0 |
+| T17/1 | 철회 전 | OK | 1·1 |
+| T17/2 | 요청 사이 철회 후 | NOT_AVAILABLE | 1·0 |
+
+통합 교육 사례의 자체 규칙·입력·관찰값이다. 운영 정책·정식 온톨로지 승인이 아니다.
+
+### 추가 연습문제 Q11
+
+T17의 두 번째 요청이 거절됐으므로 권한 SQL 직후 본문을 읽기 직전에 일어나는 동시 철회도 원자적으로 차단됐다고 말할 수 있는가?
+
+[정답·해설·평가 기준](answers.ko.md#q11)
+
+<a id="source-card-7"></a>
+### 추가 복습 카드
+
+| 앞면 | 뒷면 |
+| --- | --- |
+| T17의 두 번째 요청이 거절됐으므로 권한 SQL 직후 본문을 읽기 직전에 일어나는 동시 철회도 원자적으로 차단됐다고 말할 수 있는가? | 없다. 이번 검증은 두 요청 사이 변경과 다음 요청 재확인에 한정된다. |
+
+참고: [OWASP — Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) — Deny by Default; Validate Permissions on Every Request. 관련 본문만 확인했으며 가상 데이터·코드·문항은 원고의 독자 교육 자료다. 원문 본문·예제는 복제하지 않았다.
+
+현재 배점 제안: 문항 22점 + 실습 16점 = 38점. 기존 EX1·EX2와 루브릭은 보존했다. 합격선·자동 채점·학습자 evidence 쓰기는 없다.
+
+전문가·권리 확인·정식 매핑 승인·운영 공개 HOLD, publishable=false.

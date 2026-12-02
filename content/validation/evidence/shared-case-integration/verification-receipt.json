@@ -1,0 +1,78 @@
+{
+  "checkedOn": "2026-10-25",
+  "timeZone": "Asia/Seoul",
+  "basePr": 76,
+  "baseHead": "9bd0e46420c3b3759686672a64fde5a93a98fb9d",
+  "earlierBase75Preflight": "PRESERVED_SEPARATELY_NOT_CURRENT_RESULT",
+  "reusedEnginePr": 74,
+  "reusedEngineHead": "a427f3e5dca355416335296d6a2fb1dbf4c5e0d9",
+  "python": "3.12.14",
+  "fullEngine": "PASS",
+  "combinedIntegrity": "PASS",
+  "schemaDocuments": 67,
+  "modules": 17,
+  "moduleAssetRecords": 837,
+  "sharedCases": 1,
+  "sharedAssetRecords": 11,
+  "sharedExercises": 1,
+  "sourceSnapshotEntities": 36,
+  "pendingModuleCaseAdoptions": [],
+  "existingObjectiveVariantWarnings": 9,
+  "runtimeExecutionsInThisTask": 0,
+  "tests": {
+    "total": 171,
+    "passed": 171,
+    "skipped": 0,
+    "base76": 107,
+    "engine": 21,
+    "newShared": 43
+  },
+  "stdlibControl": {
+    "passed": 149,
+    "skippedNotRun": 22
+  },
+  "initialTestAttempt": {
+    "total": 168,
+    "errors": 25,
+    "failures": 1,
+    "reason": "Workspace ontology fixtures and root authoring links omitted in test copy",
+    "resolution": "Materialize unchanged inputs and copy full content fixture; no checks removed or bypass added"
+  },
+  "parentLocalBlobsChecked": 260,
+  "parentLocalBlobsChanged": [
+    ".github/workflows/content-integrity.yml",
+    "scripts/content_integrity.py"
+  ],
+  "draftBlobsBytePreserved": 194,
+  "indexBlobLinksVerified": 68,
+  "yamlSyntax": "PASS_PYYAML_6.0.3",
+  "editorialIdsRightsMappingsManuscripts": "UNCHANGED",
+  "schemaScopeExclusions": [],
+  "sharedReceiptMeaning": "HASH_AND_REFERENCE_CHECK_ONLY_NOT_A_FRESH_EXECUTION",
+  "remoteCI": "NOT_RUN_AT_LOCAL_VERIFICATION",
+  "productBuildBrowserSqlDatabase": "NOT_RUN",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publishable": false,
+  "filesSha256": {
+    "scripts/content_integrity.py": "43d96becab2defb9e40cb40657720bc4f87cd0cf6e4156783be5c59c247b00b1",
+    "scripts/shared_case_integrity.py": "08a29454b234ddcfb4887addae5a26a10ca00755f0599c8d95b0f32033e77575",
+    "scripts/content_schema_validation.py": "e207926099c6a8f9224c0d443d28732ea1a78d2bc274fc7ff8bb834eb081830a",
+    "tests/test_content_schema_engine.py": "afc27db5f4ba9ead1c28bdf4f8b94e29af1520f00264b035565246517575375b",
+    "tests/test_shared_case_integrity.py": "fe23432b657f8a926f383c24eda9b70b5ecfa6ee3e25fc5bee18d4e073cd3e25",
+    "content/validation/shared-case.schema.json": "89647313935e9e87d8811ede8a86a197f57cb851910fcef366e6e291af96839b",
+    ".github/workflows/content-integrity.yml": "e6a06b0884b40ee413cb98a03d4cabb11aea53b8ee1fd9e3616e1d3d3e9cc64e"
+  },
+  "evidenceSha256": {
+    "current-full-engine.json": "bb88543995359be859fea574b19158331ee9e7ff3132b75e9fda550ef2086a01",
+    "initial-test-environment-failure.txt": "306e270d11a29c1b6ec40901f91588dbabe693eb26fc61c09405ff68bfc21a74",
+    "python-tests.txt": "8e57a4359899bb8264e2ea64822dc70da713d4f6f3bfe485675f326092202214",
+    "preflight-pr75-verification-receipt.json": "7484439794b0143867cee08006dc38aeb5b786f834ce027abcca663014dc596b",
+    "current-integrity.json": "d6a9a9861e8a87dbac453a1f2d8d9bc7ea09186b5b06d84455e7863d6ff2e3af",
+    "preflight-pr75-current-integrity.json": "e96e0bb00a4c7cead5d8a60fc405d0f37fbbbcd0ff5608b8b37666e8f8eb821e",
+    "preflight-pr75-stdlib-tests-with-not-run.txt": "ecdf44806a7d9d182801f7a7780d99a0c079214d6592a8fdca5f87e767297a50",
+    "preflight-pr75-current-full-engine.json": "ff2d7565ddc0d95257c34941c1d39c19a732004f5a6072704f3d366c48224edc",
+    "preflight-pr75-python-tests.txt": "75db210224a36763b310d9304ec36d1a584d5d2d2d889d2008506dd4a2ea9b5d",
+    "stdlib-tests-with-not-run.txt": "e8b2c610383d8c241ca0bc652ad49cea515a339d38de4555b8296a160e963e8c"
+  }
+}
