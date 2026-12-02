@@ -28,14 +28,22 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: CPython 3.12 for isolated standard-library checks
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Create dependency-free editorial environment
+        run: |
+          python -m venv --without-pip "$RUNNER_TEMP/editorial-stdlib"
+          "$RUNNER_TEMP/editorial-stdlib/bin/python" -E -s -B -c 'import importlib.util; assert importlib.util.find_spec("jsonschema") is None, "full engine leaked into stdlib lane"'
       - name: Regressions (standard library only)
-        run: python3 -m unittest discover -s tests -p 'test_*integrity.py' -v
+        run: '"$RUNNER_TEMP/editorial-stdlib/bin/python" -E -s -B -m unittest discover -s tests -p "test_*integrity.py" -v'
       - name: Validate current editorial files (read only)
-        run: python3 scripts/content_integrity.py > content-integrity-result.json
+        run: '"$RUNNER_TEMP/editorial-stdlib/bin/python" -E -s -B scripts/content_integrity.py > content-integrity-result.json'
       - name: Review handoff mutation regressions (standard library only)
-        run: python3 -m unittest discover -s tests -p 'test_editorial_review_handoff.py' -v
+        run: '"$RUNNER_TEMP/editorial-stdlib/bin/python" -E -s -B -m unittest discover -s tests -p "test_editorial_review_handoff.py" -v'
       - name: Check pending review evidence and rendered handoff
-        run: python3 scripts/editorial_review_handoff.py --check > editorial-review-handoff-result.json
+        run: '"$RUNNER_TEMP/editorial-stdlib/bin/python" -E -s -B scripts/editorial_review_handoff.py --check > editorial-review-handoff-result.json'
       - name: Preserve result even when content is invalid
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
