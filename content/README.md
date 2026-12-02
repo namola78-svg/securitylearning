@@ -1,5 +1,13 @@
 # 학습 콘텐츠 편집 초안
 
+## 현재 통합 입력과 C14·C15 검토 위치
+
+현재 기준은 Draft #78 HEAD `bee3cc45f494bf6a1060dd52cd865bc2c119f517`이다. [C14·C15 인계 문서](SECURITY_MODULE_HANDOFF_20261025.md)에서 기존 집필·편집 ID·학습/평가 파일·정의 개정·공식 판별 연결 후보와 근거를 찾을 수 있다. 각 11문항·7카드·2실습·4목표이며 원고를 추가 집필하지 않았다.
+
+현재 로컬 검증은 정식 schema JSON67개, 모듈17·837자산, 공유1사례·11자산·1실습 및 회귀171개 PASS다. 기존 목표 표현 차이9건과 전문가·권리·정식 매핑·공개는 HOLD, 원격 실제 CI는 NOT_RUN이다. [현재 검증 안내](validation/SHARED_CASE_INTEGRATION_20261025.md)와 [이번 고정 입력 결과](evidence/security-handoff/current-result.json)를 따른다.
+
+아래 후속 절들은 각 원래 PR의 변경 이력이다. 당시의 C02/C03 미반영·포인터12개 FAIL·정식 엔진 NOT_RUN을 현재 상태로 읽지 않는다. 과거 결과는 보존하고 최신 범위와 구분한다.
+
 [정보처리기사 17개 개념 후보 모듈 색인](CANDIDATE_MODULE_INDEX.md) · [동기화 차이·기계 판독 메타데이터](CANDIDATE_MODULE_INDEX.json). 후보마다 원고 경로가 있다는 뜻이며 최신 반영·교재 완성·공식 범위/공개 승인을 뜻하지 않는다.
 
 이 디렉터리는 실제 교재 집필을 위한 편집 원고다. 앱용 SYNTHETIC fixture나 canonical 온톨로지를 대체하지 않는다. 현재 main에는 별도 집필 파일 규약이 없어, 기존 `CANONICAL_DATA_MODEL.md`의 learning_content/question/explanation/practical_exercise 구분과 `CONTENT_RIGHTS_GATE.md`의 개별 권리 메타데이터를 따르는 추가 구조를 제안한다.
