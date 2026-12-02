@@ -1,0 +1,506 @@
+{
+  "format": "securitylearning.editorial-integration-verification",
+  "formatRevision": 1,
+  "checkedOn": "2026-10-25",
+  "timeZone": "Asia/Seoul",
+  "pythonVersion": "3.12.14",
+  "parentPr": 73,
+  "parentCommit": "3f67dba1641ebefee0775fb67f4164a1e88790b4",
+  "reusedFromPr": 70,
+  "reusedCommit": "90a09d697b2f5b6e33c378be600d094c7fa3d708",
+  "registeredModules": 17,
+  "moduleAssetRecords": 819,
+  "before": {
+    "status": "FAIL",
+    "errors": 12,
+    "errorCodes": [
+      "ASSET_POINTER_INVALID"
+    ],
+    "warnings": 9
+  },
+  "after": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 9,
+    "warningDisposition": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD"
+  },
+  "pointerChanges": [
+    {
+      "candidate": "c02",
+      "jsonPaths": [
+        "/assetReviewRecords/1/jsonPointer",
+        "/assetReviewRecords/3/jsonPointer",
+        "/assetReviewRecords/5/jsonPointer",
+        "/assetReviewRecords/7/jsonPointer",
+        "/assetReviewRecords/9/jsonPointer",
+        "/assetReviewRecords/11/jsonPointer"
+      ],
+      "beforeGitBlob": "605921e74ffe4c9523762a99525b6e9a3c9b07e7",
+      "afterGitBlob": "5d50a9b2573b66e2c8813804d2582d3095ea7630",
+      "matchesPr70ExactBytes": true
+    },
+    {
+      "candidate": "c03",
+      "jsonPaths": [
+        "/assetReviewRecords/1/jsonPointer",
+        "/assetReviewRecords/3/jsonPointer",
+        "/assetReviewRecords/5/jsonPointer",
+        "/assetReviewRecords/7/jsonPointer",
+        "/assetReviewRecords/9/jsonPointer",
+        "/assetReviewRecords/11/jsonPointer"
+      ],
+      "beforeGitBlob": "14d5574d145d81ab6f7d7a8f387b6dc36f491220",
+      "afterGitBlob": "7adbd57e1f22f44a681dd02e9b7dd9ef68f75979",
+      "matchesPr70ExactBytes": true
+    }
+  ],
+  "indexFileLinksVerified": 68,
+  "c14C15AndSharedFilesPreserved": [
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/answers.ko.md",
+      "gitBlob": "76a20aee5f4ce492a619933f174379fb073d9d8b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+      "gitBlob": "d0a680e1f7c669497e9469b43ecd5d0238a39751"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/verify_capstone.py",
+      "gitBlob": "7d92af4da81efbcb9f486428886d19b850183e43"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/practice.ko.json",
+      "gitBlob": "2facd2a95f0dc13cc29a393c42bbb8a44c8dd3cb"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/execution.receipt.json",
+      "gitBlob": "0c5515233c1cc2cc3cf4dcbc3c619bc8a30c438a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/capstone_reader.py",
+      "gitBlob": "b4edebb3c6b1c5b313542a93bbfa43b94c7943fd"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/capstone-schema.sql",
+      "gitBlob": "a9a62c2568bf2028b9dedb58117e96c0a7af613e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/AUTHORING_REVIEW.md",
+      "gitBlob": "ee20715b4fda98a391677cbb00f2c364fa53d5e5"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/capstone-cases.json",
+      "gitBlob": "cb033a75301480802933fe22dc9f7b1fd3cb37a7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/case.json",
+      "gitBlob": "cbae8bec3195a31b51192efc84b77e2ee49f1c83"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/lesson.ko.md",
+      "gitBlob": "c44601c25fe47bcedf2bc87f861460187dc0b63d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/metadata.json",
+      "gitBlob": "af4cd247f763b884b299c6f3f9dcf79c44531c61"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/answers.ko.md",
+      "gitBlob": "83b77ef18b48a64f2b9292a4c66e3285465316e3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/verify_security_examples.py",
+      "gitBlob": "ed71a86bdc02542101d6f56d94bed0aed6d164a8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/practice.ko.json",
+      "gitBlob": "fd884fa12ff33a07a4ceed35d96ebf5af732572b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+      "gitBlob": "64f0d3fbec51adde3bb7ee80ffe5d9bddcb4dd36"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.snapshot.v13.json",
+      "gitBlob": "11539e9c6212b9d61b1e97a6b8d37401091dc43d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/module.json",
+      "gitBlob": "aa07ca75d220597bf13c4cac9dcb8bb15e5f4fec"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.snapshot.json",
+      "gitBlob": "628f6afb0ed919c7e1d21fe4992c080bf5b0003f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/AUTHORING_REVIEW.md",
+      "gitBlob": "256ba507b1dca8d7f3ced7fd7a4a5b255deade5d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/flow-scenarios.json",
+      "gitBlob": "c8e075d15409f1fa13e788b1dc5b71adefdd2f4b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+      "gitBlob": "2f7904f82b265312c1b89bc0abe9432af8533b0a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/secure_read_example.py",
+      "gitBlob": "dd2d1740383755846715e276a07c64c2d29a202f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/booking-cases.json",
+      "gitBlob": "eacecc8e9ce7311f28e1b5e6dd7dae69cafadb9f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.reconciliation.json",
+      "gitBlob": "e33fb0b2913ee3a50bf05a90cde46cd7aca59c3f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/booking_example.py",
+      "gitBlob": "cce8d71ccbcc527d974c6ca52943c6bbc73b677f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/answers.ko.md",
+      "gitBlob": "6924d8d91fa05b451ad9052829746b123fb913e4"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/practice.ko.json",
+      "gitBlob": "e498ca495bdc8a21a06eeb68db987e39a690f49e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.snapshot.v13.json",
+      "gitBlob": "e51f1108b59d6ebce551490afd28bf05eca59ab8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/module.json",
+      "gitBlob": "7dcff28ddc33c8f19e617f78ce9c4ffe9f0dabc7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.snapshot.json",
+      "gitBlob": "40539f441076b6dab7392f8420b4aa77fe806f63"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/verification.scope.json",
+      "gitBlob": "988b5e7b378506884636e71f1cc8833548a9f9b6"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/AUTHORING_REVIEW.md",
+      "gitBlob": "35fd0a482ed58ed67f1751cc39885e9464bcad63"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+      "gitBlob": "9d39402bdd341cef6fc9c1430d83ed9007dfead3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.reconciliation.json",
+      "gitBlob": "e4dc30c9f76083d5de67e8aefc95ed4ac10f2a3c"
+    }
+  ],
+  "pythonRegressions": {
+    "content": 68,
+    "ontologyAndDTO": 39,
+    "total": 107,
+    "status": "PASS"
+  },
+  "testChange": "Full fixture count 700 -> 819; missing-source mutation removes all alternate references; one current-reference fallback acceptance regression added; rejection expectations unchanged",
+  "sourceManuscriptsModified": false,
+  "runtimeExamplesExecuted": false,
+  "runtimeCallsAdded": 0,
+  "sharedAssetCountExcluded": 11,
+  "fullSchemaEngine": "NOT_RUN",
+  "productTests": "NOT_RUN",
+  "remoteCI": "NOT_ASSESSED",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "officialMappingApproval": "HOLD",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "evidenceSha256": {
+    "content/validation/evidence/c14-c15-integration-before.json": "e6e8238e90fa64f166be749ffd1f1fc4b8c1ebe261d3f8f4b3e25394f96b395e",
+    "content/validation/evidence/c14-c15-integration-current.json": "de7a6cf4aefd91704c31e7bfade319cddfc2f22a3c8de0416348aa501f184350",
+    "content/validation/evidence/c14-c15-integration-python-tests.txt": "b2c665394f96f28571d3e779816fd9b3182f9ba0bd87bff4433810fac41710b4",
+    "content/validation/evidence/c14-c15-integration-initial-test-failure.txt": "28c4e154360b7b03e09d9da4dec23848c7bfad49069ae798ef4e4ef8f33fcce7"
+  },
+  "c12C13C14C15AndSharedFilesPreserved": [
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/answers.ko.md",
+      "gitBlob": "76a20aee5f4ce492a619933f174379fb073d9d8b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/source.snapshot.v12.json",
+      "gitBlob": "d0a680e1f7c669497e9469b43ecd5d0238a39751"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/verify_capstone.py",
+      "gitBlob": "7d92af4da81efbcb9f486428886d19b850183e43"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/practice.ko.json",
+      "gitBlob": "2facd2a95f0dc13cc29a393c42bbb8a44c8dd3cb"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/execution.receipt.json",
+      "gitBlob": "0c5515233c1cc2cc3cf4dcbc3c619bc8a30c438a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/capstone_reader.py",
+      "gitBlob": "b4edebb3c6b1c5b313542a93bbfa43b94c7943fd"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/capstone-schema.sql",
+      "gitBlob": "a9a62c2568bf2028b9dedb58117e96c0a7af613e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/AUTHORING_REVIEW.md",
+      "gitBlob": "ee20715b4fda98a391677cbb00f2c364fa53d5e5"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/capstone-cases.json",
+      "gitBlob": "cb033a75301480802933fe22dc9f7b1fd3cb37a7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/case.json",
+      "gitBlob": "cbae8bec3195a31b51192efc84b77e2ee49f1c83"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/lesson.ko.md",
+      "gitBlob": "c44601c25fe47bcedf2bc87f861460187dc0b63d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/document-read-case/metadata.json",
+      "gitBlob": "af4cd247f763b884b299c6f3f9dcf79c44531c61"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/answers.ko.md",
+      "gitBlob": "c95c470abe812af86728fe7c2e4aa5215db36af1"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/network-verification.scope.json",
+      "gitBlob": "aa6e6cfa5d8a417420ebfe04245c5980f6db1d59"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/practice.ko.json",
+      "gitBlob": "4273bc427314c8196eeed3fedcbb09b659aa7a88"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/source.snapshot.v13.json",
+      "gitBlob": "83c69f294aab523d86b0a765b981501cbba6a362"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/network-observations.json",
+      "gitBlob": "f6a9b87a0d2c5306e8c9fc99eed4fb1ac47d6dab"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/module.json",
+      "gitBlob": "48fd8f6ad8081f1103fa09f4bbc687b6985b59a9"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/diagram.svg",
+      "gitBlob": "712f169d2371c98e6481934fb89478325ce700f1"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/source.snapshot.json",
+      "gitBlob": "0b90a427f42673c180edae9446e78c4b37ea3534"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/verification.scope.json",
+      "gitBlob": "53a1479e3a77746fd496a924041ae81ca6029dd9"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/AUTHORING_REVIEW.md",
+      "gitBlob": "98556706a6c48ef2494ed9f18e7c1288987140e9"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/lesson.ko.md",
+      "gitBlob": "6aee8e0d5e3b4e3486fc1563414ffdb96de43631"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c13/source.reconciliation.json",
+      "gitBlob": "d493a779f66557b3aa28961502affd13d96d1fb7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/answers.ko.md",
+      "gitBlob": "83b77ef18b48a64f2b9292a4c66e3285465316e3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/verify_security_examples.py",
+      "gitBlob": "ed71a86bdc02542101d6f56d94bed0aed6d164a8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/practice.ko.json",
+      "gitBlob": "fd884fa12ff33a07a4ceed35d96ebf5af732572b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/execution.receipt.json",
+      "gitBlob": "64f0d3fbec51adde3bb7ee80ffe5d9bddcb4dd36"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.snapshot.v13.json",
+      "gitBlob": "11539e9c6212b9d61b1e97a6b8d37401091dc43d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/module.json",
+      "gitBlob": "aa07ca75d220597bf13c4cac9dcb8bb15e5f4fec"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.snapshot.json",
+      "gitBlob": "628f6afb0ed919c7e1d21fe4992c080bf5b0003f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/AUTHORING_REVIEW.md",
+      "gitBlob": "256ba507b1dca8d7f3ced7fd7a4a5b255deade5d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/flow-scenarios.json",
+      "gitBlob": "c8e075d15409f1fa13e788b1dc5b71adefdd2f4b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/lesson.ko.md",
+      "gitBlob": "2f7904f82b265312c1b89bc0abe9432af8533b0a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/secure_read_example.py",
+      "gitBlob": "dd2d1740383755846715e276a07c64c2d29a202f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/booking-cases.json",
+      "gitBlob": "eacecc8e9ce7311f28e1b5e6dd7dae69cafadb9f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/source.reconciliation.json",
+      "gitBlob": "e33fb0b2913ee3a50bf05a90cde46cd7aca59c3f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c15/booking_example.py",
+      "gitBlob": "cce8d71ccbcc527d974c6ca52943c6bbc73b677f"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/answers.ko.md",
+      "gitBlob": "841f0b984aca0babcd45a6b4596f1d0a17fd00b0"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/shell-cases.json",
+      "gitBlob": "e1232b9f7f92e0a04b9d545d64590b1d916f2f70"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/verify_shell_example.py",
+      "gitBlob": "3458ff3387584ddf06f885d9ac0930f67fc62c70"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/practice.ko.json",
+      "gitBlob": "438b87547056d6ab6fef7b4fd4c14197a8aa9058"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/execution.receipt.json",
+      "gitBlob": "a15b7a2ed06859311a0e50da6952ccd594ff89e3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/source.snapshot.v13.json",
+      "gitBlob": "2b0b6a3af252a227e1449410ec3a3be7ae1cd8fa"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/module.json",
+      "gitBlob": "79e2ab3fe949697a87bc60402fe48ee291381dad"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/verify_file_read.py",
+      "gitBlob": "b6c3827a18fd5aa87d28589720bba9ec772fab0b"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/source.snapshot.json",
+      "gitBlob": "5c36bfe04ffbafc22d199b9e571b1f2bfaea1f06"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/AUTHORING_REVIEW.md",
+      "gitBlob": "0edfb41dcb5777a8a98ed82a434a836d7f9502a8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/read_one_file.sh",
+      "gitBlob": "241302afa84bfc23316a9d54f7123b62edccefc3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/file-read-cases.json",
+      "gitBlob": "3cdbad6d0ca0eae76b118b265f4a24a65830e30a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/lesson.sh",
+      "gitBlob": "2ce77bc81238ed814c5bcdaae5e5dac131d23859"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/lesson.ko.md",
+      "gitBlob": "e805b112e946edde137a9d3d66fe684e3718346d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/file-read.receipt.json",
+      "gitBlob": "6c77f1c5670076b6ac1c2323e9cd32c26af5b07a"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c12/source.reconciliation.json",
+      "gitBlob": "96d52f0c72224d4c512f928630d4dd870833c38d"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/answers.ko.md",
+      "gitBlob": "6924d8d91fa05b451ad9052829746b123fb913e4"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/practice.ko.json",
+      "gitBlob": "e498ca495bdc8a21a06eeb68db987e39a690f49e"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.snapshot.v13.json",
+      "gitBlob": "e51f1108b59d6ebce551490afd28bf05eca59ab8"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/module.json",
+      "gitBlob": "7dcff28ddc33c8f19e617f78ce9c4ffe9f0dabc7"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.snapshot.json",
+      "gitBlob": "40539f441076b6dab7392f8420b4aa77fe806f63"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/verification.scope.json",
+      "gitBlob": "988b5e7b378506884636e71f1cc8833548a9f9b6"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/AUTHORING_REVIEW.md",
+      "gitBlob": "35fd0a482ed58ed67f1751cc39885e9464bcad63"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/lesson.ko.md",
+      "gitBlob": "9d39402bdd341cef6fc9c1430d83ed9007dfead3"
+    },
+    {
+      "path": "content/drafts/info-process-engineer/c14/source.reconciliation.json",
+      "gitBlob": "e4dc30c9f76083d5de67e8aefc95ed4ac10f2a3c"
+    }
+  ],
+  "preliminaryInput": {
+    "pr": 72,
+    "assetRecords": 772,
+    "status": "PASS",
+    "use": "PRELIMINARY_ONLY_NOT_FINAL_INPUT_EVIDENCE"
+  },
+  "initialCurrentFixtureTestRun": {
+    "total": 106,
+    "failures": 1,
+    "test": "test_reject_missing_entity_reference",
+    "cause": "Removing only the historical reference leaves a valid independently bound current reference",
+    "disposition": "Test mutation corrected to remove all references; checker not changed"
+  },
+  "validationToolFilesSha256": {
+    "scripts/content_integrity.py": "b6fff6220f9862ecc31e0bf4054a3babceb8240dc936dcebd3649fc7c4011262",
+    "scripts/integration_contract_validation.py": "07eeac7d0ee64ae163e4c6a580ad816678ac31c5bb55957dfe9e2196ef837439",
+    "tests/test_content_integrity.py": "6927698ad27ba1404b70a0317f0171d10085595844b56184211ad2df35348e2f",
+    "content/validation/editorial-integrity.schema.json": "e456c5b889deb42a56d16e3f0fc26791de4152be9d6d5e9e19830a4370983f7d",
+    "content/validation/ontology-catalog.json": "f3176948554a07dd5323f19a6444e3532541aa953d5a9842aaf2d4c9d0e8f6a9",
+    ".github/workflows/content-integrity.yml": "69f0e7e44bea5d6178b6fd4540db70aff953aea6228190dee4a1f4260c51ed43"
+  },
+  "relatedFullSchemaWork": {
+    "pr": 74,
+    "commit": "a427f3e5dca355416335296d6a2fb1dbf4c5e0d9",
+    "scope": "Separate 700-asset and 803-asset inputs; its full-engine PASS not transferred to this 819-asset input",
+    "implementationDuplicated": false
+  }
+}

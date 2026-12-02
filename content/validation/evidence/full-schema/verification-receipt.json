@@ -1,0 +1,76 @@
+{
+  "checkedOn": "2026-10-25",
+  "timeZone": "Asia/Seoul",
+  "basePr": 70,
+  "baseHead": "90a09d697b2f5b6e33c378be600d094c7fa3d708",
+  "python": "3.12.14",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "dependencyInstallation": "PASS_OFFLINE_FROM_SIX_LOCALLY_DOWNLOADED_WHEELS_WITH_REQUIRE_HASHES",
+  "sourceValidation": {
+    "status": "PASS",
+    "engine": "PASS",
+    "jsonDocuments": 55,
+    "modules": 17,
+    "assetRecords": 700,
+    "reviewHoldWarnings": 9
+  },
+  "allRegressionTests": {
+    "executed": 127,
+    "passed": 127,
+    "skipped": 0,
+    "newEngineTests": 21,
+    "previousTests": 106
+  },
+  "stdlibOnlyControl": {
+    "passed": 106,
+    "engineNotRunSkipped": 21,
+    "engineCliWithoutSitePackagesExitCode": 2
+  },
+  "latestContentReadOnlyProbe": {
+    "pr": 71,
+    "head": "09d5803be3425f20bcf869e67e4ab6f95b116c19",
+    "contentBlobsByteVerified": 203,
+    "schemaEngine": "PASS",
+    "jsonDocuments": 59,
+    "modules": 17,
+    "moduleAssetRecords": 803,
+    "combinedIntegrity": "FAIL",
+    "existingNegativeQuestionPointers": 12,
+    "sharedMetadata": "NOT_VALIDATED_NO_SCHEMA",
+    "relationshipToSubmittedBranch": "SEPARATE_SIBLING_NOT_MERGED_OR_MODIFIED"
+  },
+  "parentLocalBlobsChecked": 204,
+  "parentLocalBlobsChanged": [
+    ".github/workflows/content-integrity.yml"
+  ],
+  "manuscriptFilesAndEditorialIdsAndRightsAndMappings": "UNCHANGED",
+  "schemaAndPinnedOntologyCatalogAndExistingIntegrityImplementation": "UNCHANGED",
+  "remoteChecks": "NOT_RUN_AT_LOCAL_VERIFICATION",
+  "productBuildBrowserSqlDatabase": "NOT_RUN",
+  "expertApproval": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publishable": false,
+  "evidenceSha256": {
+    "dependency-wheels.json": "73a4cdf2d192b5a28715ae997e7a822e19d52027b0bdd4013d2c02096084a4d0",
+    "local-full-schema-result.json": "3d9be59f49abfa3de1ef6f6594276b368f5a6ebcc53999be3f399b20eb906bc7",
+    "local-python-tests.txt": "24231772cda159fdb4e856a12166373bf54f7138fa0dcb005ecedf8c0b43fd28",
+    "pr71-readonly-probe.json": "ffb204eae688acc005d067774859b100d410f6689bce6ee8f2d8f9956f5bbb98",
+    "stdlib-tests-with-not-run.txt": "2c2786672b2165734d75377fabeccd9f39449aa9dea0b9f0f9a9db28af3e55f3",
+    "workflow-syntax-and-initial-failure.json": "0b762e985a246bb9d47addb4957279ef5c372592a733937d2c4f5bae537e7b69"
+  },
+  "implementationSha256": {
+    "scripts/content_schema_validation.py": "a23fccf0603f46cb9cc27588a86acf419380ed7dc38e98e04cccd4cc351e637b",
+    "tests/test_content_schema_engine.py": "c3ffdfb5a97f08c60c2c15efbd269245f0729568b8b2c5b5a6b2e654848e04b5",
+    ".github/workflows/content-integrity.yml": "ef73de71c7a89ac0547fcad4254ac480ad25668972baa07d7fd0d34d510e2773",
+    "content/validation/schema-engine-linux-cp312.lock": "fa2f97f114c4a7d3d6d0bfb5a92813d404268d0c5d04538917155299a9318c59",
+    "content/validation/editorial-integrity.schema.json": "e456c5b889deb42a56d16e3f0fc26791de4152be9d6d5e9e19830a4370983f7d",
+    "scripts/content_integrity.py": "b6fff6220f9862ecc31e0bf4054a3babceb8240dc936dcebd3649fc7c4011262",
+    "content/validation/ontology-catalog.json": "f3176948554a07dd5323f19a6444e3532541aa953d5a9842aaf2d4c9d0e8f6a9"
+  },
+  "workflowSyntaxValidation": {
+    "status": "PASS",
+    "parser": "PyYAML 6.0.3",
+    "initialFailureRecorded": true
+  }
+}

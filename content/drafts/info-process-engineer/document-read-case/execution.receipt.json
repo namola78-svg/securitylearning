@@ -1,0 +1,547 @@
+{
+  "format": "securitylearning.editorial-execution-receipt",
+  "formatRevision": 1,
+  "status": "PASS",
+  "executedAt": "2026-10-25T07:24:09.120166+09:00",
+  "timeZone": "Asia/Seoul",
+  "pythonVersion": "3.12.14",
+  "sqliteVersion": "3.53.1",
+  "scope": "RECONSTRUCTED_SYNTHETIC_READER_HARNESS_WITH_SQLITE_MEMORY_DATABASES",
+  "sourceAtCapture": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "12",
+    "modifiedAt": "2026-10-24T22:17:36.436187Z",
+    "contentRevision": "1.12-all-question-classification-draft",
+    "format": "SecurityLearning.EditorialLearningBundle"
+  },
+  "scenarioCount": 17,
+  "requestCount": 18,
+  "constraintRejections": 6,
+  "checkCount": 24,
+  "records": [
+    {
+      "id": "T01",
+      "result": {
+        "ok": true,
+        "code": "OK",
+        "body": "LESSON_ONE_SENTINEL"
+      },
+      "expected": {
+        "result": {
+          "ok": true,
+          "code": "OK",
+          "body": "LESSON_ONE_SENTINEL"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 1
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 1,
+      "permissionRows": [
+        [
+          "DOC-0001"
+        ]
+      ],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T02",
+      "result": {
+        "ok": false,
+        "code": "NOT_AVAILABLE"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T03",
+      "result": {
+        "ok": false,
+        "code": "NOT_AVAILABLE"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T04",
+      "result": {
+        "ok": false,
+        "code": "NOT_AVAILABLE"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T05",
+      "result": {
+        "ok": false,
+        "code": "NOT_AVAILABLE"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T06",
+      "result": {
+        "ok": false,
+        "code": "BAD_INPUT"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 0,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T07",
+      "result": {
+        "ok": false,
+        "code": "BAD_INPUT"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 0,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T08",
+      "result": {
+        "ok": false,
+        "code": "BAD_INPUT"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 0,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T09",
+      "result": {
+        "ok": false,
+        "code": "BAD_INPUT"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 0,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T10",
+      "result": {
+        "ok": false,
+        "code": "BAD_INPUT"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 0,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T11",
+      "result": {
+        "ok": false,
+        "code": "NO_SUBJECT"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NO_SUBJECT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 0,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T12",
+      "result": {
+        "ok": false,
+        "code": "SERVICE_ERROR"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "SERVICE_ERROR"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T13",
+      "result": {
+        "ok": false,
+        "code": "SERVICE_ERROR"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "SERVICE_ERROR"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 1
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 1,
+      "permissionRows": [
+        [
+          "DOC-0001"
+        ]
+      ],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T14",
+      "result": {
+        "ok": false,
+        "code": "SERVICE_ERROR"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "SERVICE_ERROR"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 1
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 1,
+      "permissionRows": [
+        [
+          "DOC-0001"
+        ]
+      ],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T15",
+      "result": {
+        "ok": false,
+        "code": "NOT_AVAILABLE"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T16",
+      "result": {
+        "ok": false,
+        "code": "BAD_INPUT"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "BAD_INPUT"
+        },
+        "permissionCalls": 0,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 0,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T17/1",
+      "result": {
+        "ok": true,
+        "code": "OK",
+        "body": "LESSON_ONE_SENTINEL"
+      },
+      "expected": {
+        "result": {
+          "ok": true,
+          "code": "OK",
+          "body": "LESSON_ONE_SENTINEL"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 1
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 1,
+      "permissionRows": [
+        [
+          "DOC-0001"
+        ]
+      ],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "T17/2",
+      "result": {
+        "ok": false,
+        "code": "NOT_AVAILABLE"
+      },
+      "expected": {
+        "result": {
+          "ok": false,
+          "code": "NOT_AVAILABLE"
+        },
+        "permissionCalls": 1,
+        "bodyCalls": 0
+      },
+      "permissionCalls": 1,
+      "bodyCalls": 0,
+      "permissionRows": [],
+      "inputUnchanged": true,
+      "databaseUnchanged": true,
+      "failureShapeValid": true,
+      "sentinelsNotLeakedOnFailure": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    }
+  ],
+  "constraintRecords": [
+    {
+      "id": "D01",
+      "exception": "IntegrityError",
+      "databaseUnchanged": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "D02",
+      "exception": "IntegrityError",
+      "databaseUnchanged": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "D03",
+      "exception": "IntegrityError",
+      "databaseUnchanged": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "D04",
+      "exception": "IntegrityError",
+      "databaseUnchanged": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "D05",
+      "exception": "IntegrityError",
+      "databaseUnchanged": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    },
+    {
+      "id": "D06",
+      "exception": "IntegrityError",
+      "databaseUnchanged": true,
+      "foreignKeysEnabled": true,
+      "passed": true
+    }
+  ],
+  "filesSha256": {
+    "capstone_reader.py": "f508d1c8c6317f0b70be9fbc1b873c14ff3adb0f27cb33b794adc2c1ef0f3366",
+    "capstone-schema.sql": "88db2c76457aec00fa650308af6a65d1ffc386a32288ecd384a7727dbc1a9085",
+    "capstone-cases.json": "ddbcfc48f7a190d8345b824ed315921c1c07d5ae428f22ed0a77b7fbd7cf8b86",
+    "verify_capstone.py": "80147a0c2bdc8ba7bb11fe4b65c3ffc629f51cb8bc0755e38cde539700e1bbfa"
+  },
+  "sourceHistoricalPassedFlagsReused": false,
+  "originalHarnessByteIdentityClaimed": false,
+  "previousExamplesRerun": false,
+  "postgresqlExecuted": false,
+  "httpExecuted": false,
+  "authenticationImplemented": false,
+  "atomicRevocationTested": false,
+  "productionDataUsed": false,
+  "persistentDatabaseCreated": false,
+  "canonicalWrites": 0,
+  "learnerEvidenceWrites": 0,
+  "expertReview": "HOLD",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "limits": [
+    "Trusted learner is supplied by the harness; no real login or session validation",
+    "Revocation only between two sequential requests; no atomic concurrent revocation guarantee",
+    "No HTTP, PostgreSQL, direct storage URL, cache, output encoding, real authorization policy or performance validation",
+    "Reconstructed explicit fixtures are not the original unseen source harness bytes"
+  ]
+}

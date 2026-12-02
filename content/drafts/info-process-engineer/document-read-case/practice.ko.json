@@ -1,0 +1,179 @@
+{
+  "format": "securitylearning.editorial-shared-case-practice",
+  "formatRevision": 1,
+  "schemaStatus": "PROPOSED_EDITORIAL_STRUCTURE_NOT_CANONICAL_DTO",
+  "caseId": "editorial:case:CAP-DOCREAD-01",
+  "editorialOnly": true,
+  "programmeId": "cred:info_process_engineer",
+  "publicationDecision": "HOLD",
+  "publishable": false,
+  "officialPastQuestionsUsed": false,
+  "exercises": [
+    {
+      "id": "CAP-EX1",
+      "sourceEntityId": "editorial:practice:29fd1c2d-d4bc-5547-8478-adf2df5c0a3b",
+      "sourceReference": {
+        "snapshotFile": "source.snapshot.v12.json",
+        "jsonPointer": "/entities/30",
+        "entityId": "editorial:practice:29fd1c2d-d4bc-5547-8478-adf2df5c0a3b",
+        "capturedLibraryEntityPointer": "/entities/828",
+        "entitySha256": "024ef9ff3a3837e625ddb5d9575dad03c41a75ad3ee880658aa84259dce34c02"
+      },
+      "title": "여섯 단원을 잇는 자료 열람 검토",
+      "prompt": "CR1~CR6과 표·코드·실행 기록을 대조해 요구 추적표와 반례 설명을 작성한다.",
+      "tasks": [
+        "T02와 T03에서 수강·배정 조건을 각각 제거하면 어떤 오류가 생기는지 쓴다.",
+        "T06·T11·T12에서 실패 뒤 호출 수와 신뢰 경계를 표시한다.",
+        "D01~D06의 키·참조·값 제약과 CR3의 업무 인가 조건을 구분한다.",
+        "T17의 관찰 범위와 미검증 동시성·인증·HTTP 항목을 적는다."
+      ],
+      "expectedColumns": [
+        "점검",
+        "해답 예시"
+      ],
+      "expectedRows": [
+        [
+          "업무 조건",
+          "CR3은 활성 수강 AND 해당 자료의 명시적 허용"
+        ],
+        [
+          "실패 경계",
+          "T06·T11은 권한·본문 0회, T12는 권한 1회·본문 0회"
+        ],
+        [
+          "자료 제약",
+          "키·참조·값 거절 6건은 인가나 인증 전체의 보장이 아님"
+        ],
+        [
+          "증거",
+          "요청 18회·제약 거절 6건. 인증·HTTP·동시 철회 미검증"
+        ]
+      ],
+      "objectiveReferences": [
+        {
+          "sourceObjectiveId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+          "sourceReference": {
+            "snapshotFile": "source.snapshot.v12.json",
+            "jsonPointer": "/entities/31",
+            "entityId": "editorial:objective:2a735ab7-6bc0-54f3-9884-da0a11d8f20c",
+            "capturedLibraryEntityPointer": "/entities/602",
+            "entitySha256": "186d7eb4c275d53bcc1f4065c514c9a15f02f6b06e966d49a2a955e5b9adcc7f"
+          },
+          "candidateRef": "C02",
+          "bindingRef": "../c02/module.json#/conceptBinding",
+          "moduleAdditionSynchronized": true,
+          "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+        },
+        {
+          "sourceObjectiveId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+          "sourceReference": {
+            "snapshotFile": "source.snapshot.v12.json",
+            "jsonPointer": "/entities/3",
+            "entityId": "editorial:objective:5d13100a-8259-5794-b1fb-b17db546278e",
+            "capturedLibraryEntityPointer": "/entities/801",
+            "entitySha256": "59e739511e39fa2365338ce92c5b1b6a2854701ce02f19122670e464581a83ce"
+          },
+          "candidateRef": "C03",
+          "bindingRef": "../c03/module.json#/conceptBinding",
+          "moduleAdditionSynchronized": true,
+          "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+        },
+        {
+          "sourceObjectiveId": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+          "sourceReference": {
+            "snapshotFile": "source.snapshot.v12.json",
+            "jsonPointer": "/entities/33",
+            "entityId": "editorial:objective:4c10da3a-015e-563d-bb65-41d3b425f547",
+            "capturedLibraryEntityPointer": "/entities/771",
+            "entitySha256": "cbd02122e412f812fbe4eecc33902857d667ad8f532524839343654590c5623f"
+          },
+          "candidateRef": "C10",
+          "bindingRef": "../c10/module.json#/conceptBinding",
+          "moduleAdditionSynchronized": true,
+          "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+        },
+        {
+          "sourceObjectiveId": "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c",
+          "sourceReference": {
+            "snapshotFile": "source.snapshot.v12.json",
+            "jsonPointer": "/entities/32",
+            "entityId": "editorial:objective:6085299c-5ff2-5dd2-9673-54732001031c",
+            "capturedLibraryEntityPointer": "/entities/213",
+            "entitySha256": "414d82b7407c6be2eea3fb80780e0d24d3cfb3e304733c0bd15d00db3319f977"
+          },
+          "candidateRef": "C11",
+          "bindingRef": "../c11/module.json#/conceptBinding",
+          "moduleAdditionSynchronized": true,
+          "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+        },
+        {
+          "sourceObjectiveId": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+          "sourceReference": {
+            "snapshotFile": "source.snapshot.v12.json",
+            "jsonPointer": "/entities/35",
+            "entityId": "editorial:objective:68517aef-472a-5a99-ab1f-191389e006e2",
+            "capturedLibraryEntityPointer": "/entities/634",
+            "entitySha256": "869f25ae5646ce29933fe6377d4fc9caebc6216b2f65bb8978d2adeaeeb3aafe"
+          },
+          "candidateRef": "C14",
+          "bindingRef": "../c14/module.json#/conceptBinding",
+          "moduleAdditionSynchronized": true,
+          "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+        },
+        {
+          "sourceObjectiveId": "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+          "sourceReference": {
+            "snapshotFile": "source.snapshot.v12.json",
+            "jsonPointer": "/entities/34",
+            "entityId": "editorial:objective:1747493a-e4c6-5547-a3d8-73b2d0e16ab5",
+            "capturedLibraryEntityPointer": "/entities/648",
+            "entitySha256": "5b36c446a1c93af346973e331c34d02d6571b5dc7836c05d9d51f9f1c4d8807a"
+          },
+          "candidateRef": "C15",
+          "bindingRef": "../c15/module.json#/conceptBinding",
+          "moduleAdditionSynchronized": true,
+          "alignmentState": "AI_EDITORIAL_PROPOSAL_REQUIRES_REVIEW"
+        }
+      ],
+      "sourceExecutionStatus": "PYTHON_SQLITE_CAPSTONE_EXECUTED",
+      "sourceExecutionStatusUse": "HISTORICAL_SOURCE_CLAIM_NOT_CURRENT_RECEIPT",
+      "currentExecutionRef": "execution.receipt.json",
+      "currentExecutionStatus": "PASS_SCOPED_RECONSTRUCTED_MEMORY_HARNESS",
+      "answerRef": "answers.ko.md#cap-ex1",
+      "rubric": {
+        "maxPoints": 10,
+        "authorship": "SOURCE_EDITORIAL_RUBRIC_REUSED",
+        "criteria": [
+          {
+            "id": "CAP-R1",
+            "text": "조건과 반례 대응",
+            "points": 3
+          },
+          {
+            "id": "CAP-R2",
+            "text": "입력·주체·인가 경계",
+            "points": 3
+          },
+          {
+            "id": "CAP-R3",
+            "text": "자료 제약과 업무 규칙 구분",
+            "points": 2
+          },
+          {
+            "id": "CAP-R4",
+            "text": "증거·미검증 범위 명시",
+            "points": 2
+          }
+        ],
+        "equivalentWordingAccepted": true
+      }
+    }
+  ],
+  "scoring": {
+    "totalMaxPoints": 10,
+    "automaticGrading": false,
+    "passThreshold": null,
+    "learnerEvidenceWrites": false,
+    "competenceClaimAllowed": false
+  }
+}

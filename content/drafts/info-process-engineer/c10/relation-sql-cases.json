@@ -1,0 +1,377 @@
+{
+  "format": "securitylearning.editorial-relation-sql-cases",
+  "formatRevision": 1,
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "12",
+    "modifiedAt": "2026-10-24T22:17:36.436187Z",
+    "contentRevision": "1.12-all-question-classification-draft",
+    "format": "SecurityLearning.EditorialLearningBundle"
+  },
+  "sqlSourceEntityId": "editorial:block:1fad11b3-ba7f-5007-90f5-23065c61d0cd",
+  "sourceSqlSha256": "1ac0eb34e1288017340fd48372124c4c9eb0c84fce7a162e528470ca88a153c7",
+  "expectationSourceEntityId": "editorial:block:f432504f-bd62-564d-a91c-4af4a1472afe",
+  "expectationMeaning": "Historical source outputs used only as expected results, not current observations",
+  "setInputs": {
+    "students": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "courses": [
+      "A",
+      "B"
+    ],
+    "relation": [
+      [
+        "s1",
+        "A"
+      ],
+      [
+        "s1",
+        "B"
+      ],
+      [
+        "s2",
+        "A"
+      ],
+      [
+        "s3",
+        "B"
+      ]
+    ],
+    "states": [
+      "active",
+      "cancelled"
+    ],
+    "courseTitles": [
+      [
+        "A",
+        "DB"
+      ],
+      [
+        "B",
+        "NET"
+      ]
+    ],
+    "repositoryCounterexamples": {
+      "S7": [
+        "s4",
+        "A"
+      ],
+      "S8": [
+        "A",
+        "s1"
+      ]
+    },
+    "counterexampleMeaning": "Explicit new domain counterexamples; original unseen S7/S8 harness inputs are not claimed identical"
+  },
+  "setExpected": {
+    "S1": 2,
+    "S2": 4,
+    "S3": [
+      [
+        "A"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "S4": [
+      [
+        "s1",
+        "A"
+      ],
+      [
+        "s2",
+        "A"
+      ]
+    ],
+    "S5": [
+      [
+        "s1",
+        "A",
+        "active"
+      ],
+      [
+        "s1",
+        "A",
+        "cancelled"
+      ],
+      [
+        "s1",
+        "B",
+        "active"
+      ],
+      [
+        "s1",
+        "B",
+        "cancelled"
+      ],
+      [
+        "s2",
+        "A",
+        "active"
+      ],
+      [
+        "s2",
+        "A",
+        "cancelled"
+      ],
+      [
+        "s3",
+        "B",
+        "active"
+      ],
+      [
+        "s3",
+        "B",
+        "cancelled"
+      ]
+    ],
+    "S6": [
+      [
+        "s1",
+        "A",
+        "DB"
+      ],
+      [
+        "s1",
+        "B",
+        "NET"
+      ],
+      [
+        "s2",
+        "A",
+        "DB"
+      ],
+      [
+        "s3",
+        "B",
+        "NET"
+      ]
+    ],
+    "S7": false,
+    "S8": false
+  },
+  "queries": [
+    {
+      "id": "Q1",
+      "title": "일반 SELECT는 중복을 유지",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B')) SELECT course FROM r ORDER BY course;",
+      "expectedRows": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "Q2",
+      "title": "DISTINCT 투영",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B')) SELECT DISTINCT course FROM r ORDER BY course;",
+      "expectedRows": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "Q3",
+      "title": "중복 튜플을 포함한 SQL 입력",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B'),('s2','A')) SELECT student,course FROM r ORDER BY student,course;",
+      "expectedRows": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s1",
+          "B"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s3",
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "Q4",
+      "title": "전체 출력 열로 DISTINCT",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B'),('s2','A')) SELECT DISTINCT student,course FROM r ORDER BY student,course;",
+      "expectedRows": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s1",
+          "B"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s3",
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "Q5",
+      "title": "다중 매칭 JOIN",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B')), c(course,title) AS (VALUES ('A','DB'),('A','DB2'),('B','NET')) SELECT r.student,r.course,c.title FROM r JOIN c ON r.course=c.course ORDER BY r.student,r.course,c.title;",
+      "expectedRows": [
+        [
+          "s1",
+          "A",
+          "DB"
+        ],
+        [
+          "s1",
+          "A",
+          "DB2"
+        ],
+        [
+          "s1",
+          "B",
+          "NET"
+        ],
+        [
+          "s2",
+          "A",
+          "DB"
+        ],
+        [
+          "s2",
+          "A",
+          "DB2"
+        ],
+        [
+          "s3",
+          "B",
+          "NET"
+        ]
+      ]
+    },
+    {
+      "id": "Q6",
+      "title": "제목을 버리고 DISTINCT하면 매칭 차이가 숨겨짐",
+      "sql": "WITH r(student,course) AS (VALUES ('s1','A'),('s1','B'),('s2','A'),('s3','B')), c(course,title) AS (VALUES ('A','DB'),('A','DB2'),('B','NET')) SELECT DISTINCT r.student,r.course FROM r JOIN c ON r.course=c.course ORDER BY r.student,r.course;",
+      "expectedRows": [
+        [
+          "s1",
+          "A"
+        ],
+        [
+          "s1",
+          "B"
+        ],
+        [
+          "s2",
+          "A"
+        ],
+        [
+          "s3",
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "Q7",
+      "title": "= NULL은 NULL 찾기가 아님",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT student FROM g WHERE score = NULL ORDER BY student;",
+      "expectedRows": []
+    },
+    {
+      "id": "Q8",
+      "title": "IS NULL로 NULL 검사",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT student FROM g WHERE score IS NULL ORDER BY student;",
+      "expectedRows": [
+        [
+          "s2"
+        ],
+        [
+          "s4"
+        ]
+      ]
+    },
+    {
+      "id": "Q9",
+      "title": "NOT도 UNKNOWN을 TRUE로 만들지 않음",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT student FROM g WHERE NOT(score = 90) ORDER BY student;",
+      "expectedRows": [
+        [
+          "s3"
+        ]
+      ]
+    },
+    {
+      "id": "Q10",
+      "title": "p OR NOT p가 NULL 행을 포함하지 않음",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT student FROM g WHERE score = 90 OR NOT(score = 90) ORDER BY student;",
+      "expectedRows": [
+        [
+          "s1"
+        ],
+        [
+          "s3"
+        ]
+      ]
+    },
+    {
+      "id": "Q11",
+      "title": "DISTINCT의 NULL 중복 판정",
+      "sql": "WITH g(student,score) AS (VALUES ('s1',90),('s2',NULL),('s3',0),('s4',NULL)) SELECT DISTINCT score FROM g ORDER BY CASE WHEN score IS NULL THEN 0 ELSE 1 END,score;",
+      "expectedRows": [
+        [
+          null
+        ],
+        [
+          0
+        ],
+        [
+          90
+        ]
+      ]
+    },
+    {
+      "id": "Q12",
+      "title": "값 비교와 NULL 검사 구분",
+      "sql": "SELECT NULL = NULL, NULL IS NULL, NOT(NULL = 90), (NULL = 90) OR NOT(NULL = 90);",
+      "expectedRows": [
+        [
+          null,
+          1,
+          null,
+          null
+        ]
+      ]
+    }
+  ],
+  "dataKind": "SYNTHETIC_EDUCATIONAL_INPUTS",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

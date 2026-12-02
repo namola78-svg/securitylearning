@@ -67,3 +67,10 @@
 source.snapshot.json은 선택 원고 엔티티의 정확한 JSON 값을, source.reconciliation.json은 기존 저장소 표현과의 차이를 기록한다. 기존 표현의 의미 동등성·목표 연결은 검토 전이며 원고 ID나 해시가 동일 문구를 뜻하지 않는다.
 
 공유 사례 검증 계획 6개는 모두 NOT_RUN/resultEvidence=null. 원고의 실행 표기를 현재 실행 증거로 채택하지 않았다. 공식 PDF 재판독·실서비스 검증·학습 evidence 쓰기 없음. 전문가·권리·canonical·공식 매핑·공개 HOLD.
+
+
+## draft-4 공유 사례 연결 — 2026-10-25
+
+현재 11문항·7카드·2모듈 실습·5목표다. 기존 원고·배점·초기 source snapshot·표현 차이 대장은 보존했다. source.snapshot.v15.json과 source.capstone-reconciliation.json에 추가분·포인터 정정 근거를 따로 기록했다.
+
+PR75에 포함된 PR70의 Q1~Q6 포인터 정정을 승계했고 콘텐츠·목표·권리 의미는 바꾸지 않았다. 기존 목표 차이 9건과 의미 검토는 HOLD다. 공유 CAP-EX1은 한 번만 저장하고 C03 EX3/모듈 총점으로 복제하지 않았다. 기존 24개 비교는 재실행하지 않았으며 새 runtime 0회다. 전문가·권리·정식 온톨로지/매핑·공개 HOLD.

@@ -227,3 +227,80 @@ C10의 LEAF와 C11의 DETAIL 연결을 합치지 않는다. 2026년 두 세부�
 | [EXP-SQLITE-TABLE](https://www.sqlite.org/lang_createtable.html) | §3.5–3.8 PRIMARY KEY, UNIQUE, CHECK, NOT NULL | 제한된 기술 참고 / 공식 매핑 승인 아님 |
 
 단원·내용 블록·문제·카드·실습별 원본 편집 ID·snapshot 포인터·해시는 [module.json](module.json)과 [source.snapshot.json](source.snapshot.json)에 연결했다. 학습목표 연결은 AI 편집 제안이다.
+
+
+---
+
+## draft-2 원고 보완 — 2026-10-25
+
+위 본문은 draft-1의 원문이다. 이전 시점·문항 수·배점·실행 표기는 당시 기록으로 남겼다. 기존 코드·SQL·데이터·실행기·실행 receipt·source snapshot과 문항/실습/루브릭은 보존하고 아래 추가분과 현재 메타데이터를 함께 읽는다.
+
+<a id="source-block-15"></a>
+
+### 통합 사례 2: 수강 관계와 자료별 배정을 별도 표로
+
+offering은 개설반, enrollment는 학습자·개설반의 수강 상태, document는 자료·개설반 연결, document_grant는 학습자·자료의 허용 값을 담는다. “배정 있음”과 “수강 중”을 한 열이나 한 관계로 합치지 않는다. 자료 본문은 이 DB에 넣지 않고 별도의 교육용 콜백에서만 반환한다.
+
+수강 키는 (learner_id,offering_id), 배정 키는 (learner_id,document_id)로 정했다. 관련 ID는 NOT NULL이며 개설반·자료에 외래 키를 둔다. 상태는 ACTIVE/CANCELLED, 허용 값은 0/1로 제한했다. 이 계약에서 대기 상태 WAITING은 정의하지 않았다.
+
+각 메모리 연결에서 PRAGMA foreign_keys를 켜고 1인지 확인한 뒤 검사했다. 중복 수강·중복 배정·없는 참조·정의 밖 상태·허용 값의 여섯 입력이 거절됐다. 학습자 신원 원장과 실제 계정 연결은 구현하지 않았으며 DB 구조가 사용자의 인증을 증명하지 않는다.
+
+원고 ID: `editorial:block:71d6347e-d7b8-5c27-b339-8ff7667152b2`.
+
+<a id="source-block-16"></a>
+
+### 실행한 교육용 표 정의와 초기 자료
+
+```sql
+-- 자체 작성 교육 자료. SQLite 메모리 DB에서만 검증한다.
+PRAGMA foreign_keys = ON;
+CREATE TABLE offering(offering_id TEXT PRIMARY KEY NOT NULL);
+CREATE TABLE enrollment(
+ learner_id TEXT NOT NULL,
+ offering_id TEXT NOT NULL REFERENCES offering(offering_id),
+ status TEXT NOT NULL CHECK(status IN ('ACTIVE','CANCELLED')),
+ PRIMARY KEY(learner_id,offering_id)
+);
+CREATE TABLE document(
+ document_id TEXT PRIMARY KEY NOT NULL,
+ offering_id TEXT NOT NULL REFERENCES offering(offering_id)
+);
+CREATE TABLE document_grant(
+ learner_id TEXT NOT NULL,
+ document_id TEXT NOT NULL REFERENCES document(document_id),
+ allowed INTEGER NOT NULL CHECK(allowed IN (0,1)),
+ PRIMARY KEY(learner_id,document_id)
+);
+INSERT INTO offering VALUES ('O1'),('O2');
+INSERT INTO enrollment VALUES ('s1','O1','ACTIVE'),('s1','O2','CANCELLED'),('s2','O1','ACTIVE');
+INSERT INTO document VALUES ('DOC-0001','O1'),('DOC-0002','O2');
+INSERT INTO document_grant VALUES ('s1','DOC-0001',1),('s1','DOC-0002',1),('s2','DOC-0001',0);
+
+```
+
+- 실제 검증과 같은 SQL이다. 영구 DB를 만들지 않는다.
+- 수강·배정 키와 개설반·자료 참조를 분리한다. 이 작은 모델의 전체 업무 적합성·일반 정규화 증명은 아니다.
+
+원고 ID: `editorial:block:5606a38b-2270-5559-b765-1b9767c4800e`.
+
+<a id="additional-cards"></a>
+
+### 추가 복습 카드
+
+| ID | 앞면 | 뒷면 |
+| --- | --- | --- |
+| FC7 | CAP 모델에서 document_grant의 중복 키를 막으면 그 학습자가 해당 개설반을 수강 중이라는 사실까지 보장되는가? | 아니다. 배정 키의 유일성과 개설반 수강 상태는 별도 조건이다. |
+
+### 통합 사례와 현재 실행의 경계
+
+[공유 학습 본문](../document-read-case/lesson.ko.md)·[공유 실습](../document-read-case/practice.ko.json)·[공유 해설](../document-read-case/answers.ko.md)·[현재 실행](../document-read-case/execution.receipt.json)을 참조한다. 여섯 후보의 교육용 연결 제안이며 공식 선수/동일성 관계나 제품 인가 정책이 아니다. C10/C11의 추가 부분만 이번 모듈에 반영했고 다른 네 모듈의 추가 반영은 별도다.
+
+공유 사례는 원고의 읽기 함수·표 정의를 보존하고 공개된 표·결과에서 입력·실행기를 재구성했다. 원래 보지 못한 테스트 파일과 같은 바이트/해시라고 주장하지 않는다. 현재 메모리 DB 요청 18회·제약 거절 6건을 별도 receipt에 기록했다. 실제 인증·HTTP·동시 철회 원자성·운영 DB는 검증하지 않았다.
+
+### 원천 사실과 독자 교육 설명
+
+추가 기술 참고는 SQL 중복·NULL·WHERE·JOIN과 SQLite 외래 키의 한정된 규칙이다. 표본·스키마·입력·실습·반례는 독자 교육 자료다. 이전 기술 출처 기록은 당시 시점을 유지하고 새 관련 참고의 확인 범위만 따로 기록한다.
+
+- `editorial:reference:7fd94bb3-537c-5bd6-8f36-61ee1a0725ba` / CAP-SQLITE-FK: [SQLite — Foreign Key Support](https://www.sqlite.org/foreignkeys.html) — §2 Enabling Foreign Key Support. 2026-10-25 관련 본문 확인. 공식 시험 매핑 승인이 아니다.
+
+기존 conceptBinding·programme·mappingReferences의 판·PDF 위치를 그대로 승계했다. 공식 PDF를 새로 판독·재해시하거나 출제범위를 승인하지 않았다. 매핑은 PROPOSED/UNRESOLVED이며 전문가·저작권·정식 온톨로지/매핑·운영 공개 HOLD다.

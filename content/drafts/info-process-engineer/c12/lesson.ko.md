@@ -158,3 +158,145 @@ exit 0
 | [SH2](https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html) | DESCRIPTION; ARGUMENTS; COMMAND EXECUTION | 제한된 기술 참고 / 공식 매핑 승인 아님 |
 
 단원·내용 블록·문제·카드·실습별 원본 편집 ID·snapshot 포인터·해시는 [module.json](module.json)과 [source.snapshot.json](source.snapshot.json)에 연결했다. 학습목표 연결은 AI 편집 제안이다.
+
+
+---
+
+## draft-2 원고 보완 — 2026-10-25
+
+위 본문은 draft-1의 원문이다. 당시 문항 수·배점·문헌 취득·실행 상태는 역사 기록으로 보존했다. 기존 문항·실습·루브릭·코드·실행기·receipt·초기 snapshot·도식을 유지하고 아래 추가분과 현재 메타데이터를 함께 읽는다.
+
+이번 원본은 통합 교재 version 13이다. 선택 원본 엔티티만 별도 고정했다. 별도 개념 분류 컬렉션은 이번 반영·정식 온톨로지 승인에 포함하지 않는다.
+
+### 추가 목표 LO4
+
+인용된 파일 경로·입출력·명시적 종료 상태를 함께 확인하고 파이프라인의 최종 상태와 개별 실패를 구분한다.
+
+<a id="source-block-10"></a>
+
+### 두 번째 스크립트: 가상 파일 하나를 읽는다
+
+새 read_one_file.sh는 파일 경로 인자 하나를 받고 일반 파일이면 cat의 표준 입력 리다이렉션으로 읽어 표준 출력에 전달한다. 원본을 수정하는 명령은 넣지 않았다. 인자 수가 틀리거나 일반 파일이 아니거나 읽기 명령이 실패하면 예제에서 정한 코드로 끝낸다.
+
+이전 인사 스크립트의 exit 2와 다른 계약이다. 새 코드의 64·66·74도 모든 셸에 공통인 필수 의미로 외우지 않는다. 이 예제는 읽을 파일이 신뢰된 임시 시험 자료라는 조건에서 실행했다. 실제 파일 접근 권한·심볼릭 링크·경합·표준 출력 실패 전체를 보장하는 도구가 아니다.
+
+원고 ID: `editorial:block:bb1a01ca-2241-51c2-8bcc-8aae5b26cf7d`.
+
+<a id="source-block-11"></a>
+
+### 새 스크립트의 입출력·종료 계약
+
+| 조건 | 표준 출력 | 표준 오류 | 종료 상태 |
+| --- | --- | --- | --- |
+| 정상 일반 파일 | 파일 내용 | 없음 | 0 |
+| 인자 수가 1 아님 | 없음 | ONE_FILE_ARGUMENT_REQUIRED | 64 |
+| 일반 파일이 아님 | 없음 | REGULAR_FILE_REQUIRED | 66 |
+| cat 명령 실패 | 일부가 이미 나왔을 수도 있음 | READ_FAILED와 명령 자체의 오류 가능 | 74 |
+
+자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다.
+
+원고 ID: `editorial:block:6ab658a1-5c67-559b-b48d-e964856f4c74`.
+
+<a id="source-block-12"></a>
+
+### 경로를 인자로 유지하고 옵션 해석과 구분한다
+
+큰따옴표로 묶인 "$1"은 경로의 공백·별표를 분할·파일명 확장 대상으로 만들지 않도록 한다. 코드의 cat < "$1"은 경로를 cat의 옵션 인자로 넘기는 대신 셸이 열어 표준 입력으로 연결한다. -report.txt라는 이름도 이 예제에서는 파일 경로로 처리한다.
+
+큰따옴표가 파일 존재·읽기 권한·경로 신뢰성까지 보장하는 것은 아니다. [ -f "$1" ] 검사와 실제 읽기 사이에 대상이 달라질 수 있고, 정상 파일이라도 읽기 명령은 실패할 수 있다. 그래서 if cat ...의 결과를 보고 성공과 실패를 명시적으로 반환한다.
+
+원고 ID: `editorial:block:06385038-bbc8-5357-bffe-ad8da71c902b`.
+
+<a id="source-block-13"></a>
+
+### 교육용 파일 읽기 스크립트
+
+```sh
+#!/bin/sh
+# Original teaching contract: one regular-file operand; read without modifying it.
+if [ "$#" -ne 1 ]; then
+    printf '%s\n' 'ONE_FILE_ARGUMENT_REQUIRED' >&2
+    exit 64
+fi
+if [ ! -f "$1" ]; then
+    printf '%s\n' 'REGULAR_FILE_REQUIRED' >&2
+    exit 66
+fi
+if cat < "$1"; then
+    exit 0
+else
+    printf '%s\n' 'READ_FAILED' >&2
+    exit 74
+fi
+
+```
+
+- 패키지 read_one_file.sh와 같은 코드다. 신뢰된 PATH의 cat을 사용한다는 전제가 있다.
+- 시험은 해석기 경로로 파일을 읽어 실행했다. 직접 실행 권한·shebang 동작을 이번에 재시험한 것은 아니다.
+- 출력 중 일부가 전송된 뒤 실패하면 이미 출력한 데이터를 되돌리지 못한다. 원자적 출력 도구가 아니다.
+
+원고 ID: `editorial:block:c4ad7f9c-98ef-55b6-96e6-fc2097d3d359`.
+
+<a id="source-block-14"></a>
+
+### 같은 기대값을 두 해석기에서 대조한 결과
+
+| 사례 | 기대 종료값 | 두 해석기 결과 |
+| --- | --- | --- |
+| plain.txt | 0 | dash·Bash 모두 출력/오류/상태 일치 |
+| two words.txt | 0 | dash·Bash 모두 출력/오류/상태 일치 |
+| report*.txt | 0 | dash·Bash 모두 출력/오류/상태 일치 |
+| -report.txt | 0 | dash·Bash 모두 출력/오류/상태 일치 |
+| 학습.txt | 0 | dash·Bash 모두 출력/오류/상태 일치 |
+| missing | 66 | dash·Bash 모두 출력/오류/상태 일치 |
+| no arguments | 64 | dash·Bash 모두 출력/오류/상태 일치 |
+| two arguments | 64 | dash·Bash 모두 출력/오류/상태 일치 |
+| directory | 66 | dash·Bash 모두 출력/오류/상태 일치 |
+| injected cat failure | 74 | dash·Bash 모두 출력/오류/상태 일치 |
+
+자체 작성 교육용 자료. 각 행의 반환값과 남은 상태를 함께 확인한다.
+
+원고 ID: `editorial:block:69c41175-2572-5a61-8c4f-bcd77154dba8`.
+
+<a id="source-block-15"></a>
+
+### 마지막 명령의 성공을 앞 명령의 성공으로 바꾸지 않는다
+
+별도 관찰 명령 false | true 뒤에 곧바로 status=$?를 저장하고 출력했다. 이번 기본 호출의 dash와 Bash에서 파이프라인 상태는 0이었다. 앞 명령 false가 실패했어도 마지막 true의 상태와 다르다. pipefail을 요청하지 않은 이 두 실행 조건의 관찰이며 모든 셸·옵션의 동일 동작을 주장하지 않는다.
+
+파일 읽기 스크립트의 if cat ...은 검사할 명령을 조건에 직접 둔다. 실패를 출력 뒤의 성공한 printf 상태로 덮어쓰지 않고 exit 74로 전달한다. set -e 한 줄이나 마지막 출력만으로 모든 실패 처리가 완성된다고 설명하지 않는다.
+
+읽기 실패 분기는 임시 PATH에 둔 가상 cat이 5를 반환하도록 하여 관찰했다. 실제 권한 거부나 디스크 오류를 발생시킨 시험은 아니다. 공백·별표·앞 하이픈·한글 파일명, 누락·인자 수·디렉터리도 자체 임시 자료로 확인했고 종료 후 시험 폴더를 제거했다.
+
+원고 ID: `editorial:block:45cb5845-6b7d-5008-a96f-82de2761867b`.
+
+<a id="source-block-16"></a>
+
+### 2026-10-25 로컬 셸 예제 실행 기록
+
+**이전 원고 실행 기록.** 원형은 현재 source snapshot에 보존했다. 이전 passed 플래그·입력 파일 해시를 현재 관찰로 재사용하지 않는다. 이번 파일 읽기의 새 관찰은 file-read.receipt.json을 따른다. 초기 인사 예제는 재실행하지 않았다.
+
+원고 ID: `editorial:block:eca49bff-6a52-53f8-ae8f-e5796ef2d8f5`.
+
+<a id="additional-cards"></a>
+
+### 추가 복습 카드
+
+| ID | 앞면 | 뒷면 |
+| --- | --- | --- |
+| FC5 | 큰따옴표로 경로를 묶어도 별도로 확인할 것은? | 파일 대상·권한·신뢰성·경합과 실제 명령의 종료 결과다. |
+| FC6 | 파이프라인 0이 의미하지 않는 것은? | 모든 구성 명령의 성공을 자동으로 의미하지 않는다. 선택한 셸·옵션의 상태 규칙을 확인한다. |
+
+### 새 실행과 원고의 이전 기록
+
+[스크립트](read_one_file.sh)·[재구성 사례](file-read-cases.json)·[실행기](verify_file_read.py)·[현재 receipt](file-read.receipt.json). 자체 임시 자료의 20회 읽기·구문 2회·기본 파이프라인 2회가 일치했다. 임시 자료를 삭제했으며 초기 인사 예제의 실행은 갱신하지 않았다. 원고의 결과 표는 원고 관찰이고, 현재 결과는 새 receipt에서 구분한다.
+
+새 입력·검증기는 원고 코드·표·계약에서 명시적으로 재구성했다. 보지 못한 원래 파일·입력 바이트·해시와 같다고 주장하지 않는다. 가상 cat 반환 실패는 실제 권한·디스크·출력 장애·부분 출력 복구 시험이 아니다. 직접 실행·symlink·경합·원자적 출력·네트워크·POSIX 적합성은 검증하지 않았다.
+
+### 원천 사실과 교육 설명의 구분
+
+추가 설명의 기술 원천은 아래 선택 절이다. 설명·가상 입력·반례·문제·실습은 독자 교육 자료이며 공식 출제기준·기출문제를 복제하지 않았다. 초기 문헌 취득 기록은 당시 사실로 남겼다. 배포판 매뉴얼 확인은 POSIX 규범 전체 검증이 아니다.
+
+- `editorial:reference:a42a845f-5deb-5a6c-a7f7-42c07fad4d46` / NS-DEBIAN-DASH: [Debian bookworm — dash(1)](https://manpages.debian.org/bookworm/dash/dash.1.en.html) — Quoting; Redirections; Command Exit Status; Pipelines. 2026-10-25 관련 본문 확인. 공식 시험 범위 승인이 아니다.
+
+기존 conceptBinding·programme·mappingReferences·officialSourceRecords의 정의·판·PDF 위치를 그대로 승계했다. 공식 PDF 재판독·판 사이 의미 동등성·출제 깊이를 승인하지 않았다. 모든 연결 후보는 PROPOSED/UNRESOLVED, rights UNKNOWN, publishable=false, 전문가·저작권·정식 온톨로지/매핑·운영 공개 HOLD다.

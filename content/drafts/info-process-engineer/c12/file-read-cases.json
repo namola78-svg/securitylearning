@@ -1,0 +1,147 @@
+{
+  "format": "securitylearning.editorial-shell-file-cases",
+  "formatRevision": 1,
+  "source": {
+    "libraryFileId": "libfile_338e64b2139c8191918a1ccc58525ba9",
+    "filename": "SecurityLearning-Integrated-Handbook-24-Lessons-20261024.html",
+    "versionId": "13",
+    "modifiedAt": "2026-10-24T22:30:57.904711Z",
+    "contentRevision": "1.13-card-practice-concepts-draft",
+    "format": "SecurityLearning.EditorialLearningBundle"
+  },
+  "sourceCodeEntityId": "editorial:block:c4ad7f9c-98ef-55b6-96e6-fc2097d3d359",
+  "scenarioConstruction": "EXPLICIT_RECONSTRUCTION_FROM_SOURCE_TABLES_NOT_ORIGINAL_UNSEEN_HARNESS_BYTES",
+  "files": {
+    "plain.txt": "first\nsecond\n",
+    "two words.txt": "space path\n",
+    "report*.txt": "literal star\n",
+    "-report.txt": "leading hyphen\n",
+    "학습.txt": "독자 실습 자료\n",
+    "report-other.txt": "glob decoy\n"
+  },
+  "directories": [
+    "subdir"
+  ],
+  "cases": [
+    {
+      "id": "F1",
+      "label": "plain.txt",
+      "args": [
+        "plain.txt"
+      ],
+      "expectedExit": 0,
+      "expectedStdout": "first\nsecond\n",
+      "expectedStderr": "",
+      "injectCatFailure": false
+    },
+    {
+      "id": "F2",
+      "label": "two words.txt",
+      "args": [
+        "two words.txt"
+      ],
+      "expectedExit": 0,
+      "expectedStdout": "space path\n",
+      "expectedStderr": "",
+      "injectCatFailure": false
+    },
+    {
+      "id": "F3",
+      "label": "report*.txt",
+      "args": [
+        "report*.txt"
+      ],
+      "expectedExit": 0,
+      "expectedStdout": "literal star\n",
+      "expectedStderr": "",
+      "injectCatFailure": false
+    },
+    {
+      "id": "F4",
+      "label": "-report.txt",
+      "args": [
+        "-report.txt"
+      ],
+      "expectedExit": 0,
+      "expectedStdout": "leading hyphen\n",
+      "expectedStderr": "",
+      "injectCatFailure": false
+    },
+    {
+      "id": "F5",
+      "label": "학습.txt",
+      "args": [
+        "학습.txt"
+      ],
+      "expectedExit": 0,
+      "expectedStdout": "독자 실습 자료\n",
+      "expectedStderr": "",
+      "injectCatFailure": false
+    },
+    {
+      "id": "F6",
+      "label": "missing",
+      "args": [
+        "missing"
+      ],
+      "expectedExit": 66,
+      "expectedStdout": "",
+      "expectedStderr": "REGULAR_FILE_REQUIRED\n",
+      "injectCatFailure": false
+    },
+    {
+      "id": "F7",
+      "label": "no arguments",
+      "args": [],
+      "expectedExit": 64,
+      "expectedStdout": "",
+      "expectedStderr": "ONE_FILE_ARGUMENT_REQUIRED\n",
+      "injectCatFailure": false
+    },
+    {
+      "id": "F8",
+      "label": "two arguments",
+      "args": [
+        "plain.txt",
+        "two words.txt"
+      ],
+      "expectedExit": 64,
+      "expectedStdout": "",
+      "expectedStderr": "ONE_FILE_ARGUMENT_REQUIRED\n",
+      "injectCatFailure": false
+    },
+    {
+      "id": "F9",
+      "label": "directory",
+      "args": [
+        "subdir"
+      ],
+      "expectedExit": 66,
+      "expectedStdout": "",
+      "expectedStderr": "REGULAR_FILE_REQUIRED\n",
+      "injectCatFailure": false
+    },
+    {
+      "id": "F10",
+      "label": "injected cat failure",
+      "args": [
+        "plain.txt"
+      ],
+      "expectedExit": 74,
+      "expectedStdout": "",
+      "expectedStderr": "READ_FAILED\n",
+      "injectCatFailure": true
+    }
+  ],
+  "fakeCatText": "#!/bin/sh\nexit 5\n",
+  "pipelineCommand": "false | true; status=$?; printf \"%s\\n\" \"$status\"",
+  "pipelineExpected": {
+    "exit": 0,
+    "stdout": "0\n",
+    "stderr": ""
+  },
+  "scope": "SELF_CREATED_DISPOSABLE_FIXTURES_ONLY",
+  "rightsStatus": "UNKNOWN",
+  "publicationDecision": "HOLD",
+  "publishable": false
+}

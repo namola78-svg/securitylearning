@@ -44,11 +44,21 @@ jobs:
       - name: ESLint
         run: npm run lint
 
+      - name: CPython 3.12 for hash-locked Python regressions
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install hash-locked Python regression dependencies
+        working-directory: .
+        run: |
+          python -m venv "$RUNNER_TEMP/web-python"
+          "$RUNNER_TEMP/web-python/bin/python" -E -s -m pip --isolated install --disable-pip-version-check --only-binary=:all: --require-hashes -r content/validation/schema-engine-linux-cp312.lock
+          "$RUNNER_TEMP/web-python/bin/python" -E -s -m pip check
       - name: Synthetic ontology and DTO V1 tests
         working-directory: .
         run: |
-          python3 --version
-          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          "$RUNNER_TEMP/web-python/bin/python" -E -s -B --version
+          "$RUNNER_TEMP/web-python/bin/python" -E -s -B -m unittest discover -s tests -p 'test_*.py' -v
 
       - name: TypeScript check
         run: npm run typecheck
