@@ -65,6 +65,8 @@ class SharedChecker(Checker):
         self.require(semantic_hash(snapshot["entities"]) == snapshot["entitiesSha256"],
                      "SNAPSHOT_HASH_MISMATCH", sfile)
         self.unique(snapshot["entities"], "id", sfile, "/entities")
+        for i, entity in enumerate(snapshot["entities"]):
+            self.source_kind(entity, sfile, "/entities/" + str(i))
         entities = {e["id"]: e for e in snapshot["entities"]}
         self.require(set(snapshot["source"]["entityPointers"]) == set(entities),
                      "SNAPSHOT_POINTER_SET_MISMATCH", sfile)

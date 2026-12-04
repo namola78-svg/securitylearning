@@ -23,6 +23,9 @@ BUNDLE_PATH = "ontology/QNET_INFO_PROCESS_ENGINEER_REVISED_DRAFTS_20261020.json"
 REVIEW_PATH = "ontology/QNET_INFO_PROCESS_ENGINEER_VERSIONED_REVIEW_WORKSHEET_20261023.json"
 BUNDLE_BLOB = "39991e71476f53247f6335194806c80c72c50789"
 CATALOG_SHA256 = "f3176948554a07dd5323f19a6444e3532541aa953d5a9842aaf2d4c9d0e8f6a9"
+SOURCE_KINDS = {"lesson": "Lesson", "objective": "LearningObjective", "block": "ContentBlock",
+                "question": "Question", "flashcard": "Flashcard", "practice": "PracticalExercise",
+                "reference": "TechnicalReference"}
 
 
 def semantic_hash(value):
@@ -104,7 +107,7 @@ class Checker:
     def read(self, path):
         path.resolve().relative_to(self.content.resolve())
         if path not in self.cache:
-            self.inputs[str(path.relative_to(self.root))] = hashlib.sha256(path.read_bytes()).hexdigest()
+            self.inputs[path.relative_to(self.root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
             self.cache[path] = strict_json(path) if path.suffix == ".json" else path.read_text(encoding="utf-8")
         return self.cache[path]
 
@@ -161,7 +164,18 @@ class Checker:
                     self.require(valid,
                                  "AUTHORITY_ESCALATION", file, at + "/" + key)
 
-    def source_ref(self, node, module, base, file, at):
+    def source_kind(self, entity, file, at, expected_kind=None):
+        """Check captured type and stable ID namespace, without interpreting text."""
+        eid = entity.get("id")
+        match = re.fullmatch(r"editorial:([^:]+):[^:]+", eid) if isinstance(eid, str) else None
+        declared = SOURCE_KINDS.get(match[1]) if match else None
+        self.require(declared is not None and entity.get("kind") == declared,
+                     "SOURCE_ENTITY_KIND_MISMATCH", file, at)
+        if expected_kind:
+            self.require(entity.get("kind") == declared == expected_kind,
+                         "SOURCE_ROLE_KIND_MISMATCH", file, at)
+
+    def source_ref(self, node, module, base, file, at, expected_kind=None):
         """Accept both historical local pointers and original bundle pointers.
 
         entityPointers is authoritative for the latter. Never index the compact
@@ -187,6 +201,7 @@ class Checker:
                 if len(matches) != 1:
                     raise ValueError("source entity missing or ambiguous")
                 entity = matches[0]
+                self.source_kind(entity, file, at, expected_kind)
                 self.require(r.get("entitySha256") == semantic_hash(entity), "SOURCE_ENTITY_HASH_MISMATCH", file, at)
                 if "sourceObjectiveIds" in node:
                     self.require(node["sourceObjectiveIds"] == entity.get("objectiveIds"),
@@ -292,13 +307,15 @@ class Checker:
         self.require(q["moduleId"] == m["moduleId"] and q["moduleRevision"] == m["revision"]
                      and q["locale"] == m["locale"], "MODULE_PRACTICE_MISMATCH", practice_path)
         self.ontology(m, file)
-        for coll in (m["learningObjectives"], m.get("contentBlocks", []), q["questions"], q["exercises"]):
+        for coll, source_kind in ((m["learningObjectives"], "LearningObjective"),
+                                  (m.get("contentBlocks", []), "ContentBlock"),
+                                  (q["questions"], "Question"), (q["exercises"], "PracticalExercise")):
             self.unique(coll, "id", file, "local IDs")
             for item in coll:
                 eid = item["sourceEntityId"]
                 self.require(eid not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", file, item["id"])
                 self.editorial_ids.add(eid)
-                self.source_ref(item, m, base, file, item["id"])
+                self.source_ref(item, m, base, file, item["id"], source_kind)
                 if item.get("lessonAnchor"):
                     self.local(base, m["files"]["lesson"], file, item["id"], item["lessonAnchor"])
                 if item.get("file"):
@@ -306,9 +323,9 @@ class Checker:
         if "editorialEntityId" in m:
             self.require(m["editorialEntityId"] not in self.editorial_ids, "DUPLICATE_EDITORIAL_ID", file)
             self.editorial_ids.add(m["editorialEntityId"])
-        self.source_ref(m["integratedSource"], m, base, file, "/integratedSource")
+        self.source_ref(m["integratedSource"], m, base, file, "/integratedSource", "Lesson")
         for i, source in enumerate(m["technicalSources"]):
-            self.source_ref(source, m, base, file, "/technicalSources/" + str(i))
+            self.source_ref(source, m, base, file, "/technicalSources/" + str(i), "TechnicalReference")
         # Older integratedSource records are snapshot-level rather than entity-level.
         snap_path, snapshot = self.local(base, m["integratedSource"].get("snapshotFile"), file)
         if isinstance(snapshot, dict):
@@ -349,7 +366,11 @@ class Checker:
                                  "ASSET_POINTER_TARGET_MISMATCH", file, a["id"])
                 except (ValueError, KeyError, IndexError, TypeError) as exc:
                     self.error("ASSET_POINTER_INVALID", file, a["id"], str(exc))
-            self.source_ref(a, m, base, file, "/assetReviewRecords/" + a["id"])
+            role = next((kind for pattern, kind in ((r"Q[0-9]+(?:-EXPLANATION)?", "Question"),
+                        (r"EX[0-9]+(?:-EXPLANATION)?", "PracticalExercise"), (r"FC[0-9]+", "Flashcard"),
+                        (r"B[0-9]+", "ContentBlock"), (r"LESSON", "Lesson"))
+                         if re.fullmatch(pattern, a["id"])), None)
+            self.source_ref(a, m, base, file, "/assetReviewRecords/" + a["id"], role)
             if "conceptBindingRef" in a:
                 self.require(a["conceptBindingRef"] == "#/conceptBinding" and a.get("programmeRef") == "#/programme",
                              "ASSET_BINDING_MISMATCH", file, a["id"])
@@ -377,7 +398,7 @@ class Checker:
                         self.require(recorded, "OBJECTIVE_SOURCE_MISMATCH", practice_path, at)
                         if recorded:
                             self.warnings.append({"code": "PRESERVED_OBJECTIVE_VARIANT_REVIEW_HOLD",
-                                                  "file": str(practice_path.relative_to(self.root)), "at": at})
+                                                  "file": practice_path.relative_to(self.root).as_posix(), "at": at})
                     self.require(all(x in objectives.values() for x in item["sourceObjectiveIds"]),
                                  "SOURCE_OBJECTIVE_REFERENCE_INVALID", practice_path, at)
             self.require(bool(item.get("prompt")) or (bool(item.get("scenario")) and bool(item.get("instructions"))),
@@ -429,6 +450,8 @@ class Checker:
                 continue
             self.protected(snap, snapfile)
             self.unique(snap["entities"], "id", snapfile, "/entities")
+            for i, entity in enumerate(snap["entities"]):
+                self.source_kind(entity, snapfile, "/entities/" + str(i))
             self.require(semantic_hash(snap["entities"]) == snap["entitiesSha256"],
                          "SNAPSHOT_HASH_MISMATCH", snapfile)
             entity_ids = {e["id"] for e in snap["entities"]}
