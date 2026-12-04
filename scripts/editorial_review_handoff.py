@@ -33,7 +33,7 @@ def build_packet(root=ROOT):
     entries = []
 
     def record(path):
-        relevant_inputs[str(path.relative_to(root))] = sha256(path)
+        relevant_inputs[path.relative_to(root).as_posix()] = sha256(path)
 
     for warning in sorted(validation["warnings"], key=lambda w: (w["file"], w["at"])):
         if warning["code"] != WARNING:
@@ -86,7 +86,7 @@ def build_packet(root=ROOT):
             "reviewId": "OV-" + candidate + "-" + local["id"],
             "candidateId": candidate, "moduleId": module["moduleId"], "moduleRevision": module["revision"],
             "questionId": local["id"], "sourceEntityId": local["sourceEntityId"],
-            "practiceFile": warning["file"], "moduleFile": str(module_path.relative_to(root)),
+            "practiceFile": warning["file"], "moduleFile": module_path.relative_to(root).as_posix(),
             "answerRef": local["answerRef"], "answerSection": anchor_section(answers, local["id"].lower()),
             "repositoryQuestion": local_text, "capturedSourceQuestion": source_text,
             "fieldNameCorrespondence": field_map,
@@ -99,7 +99,7 @@ def build_packet(root=ROOT):
             "objectives": objective_rows,
             "sourceReference": ref, "legacySourceReference": legacy_ref,
             "sourceEntitySha256": semantic_hash(source),
-            "reconciliationFile": str(reconcile_path.relative_to(root)),
+            "reconciliationFile": reconcile_path.relative_to(root).as_posix(),
             "reconciliationEntrySha256": semantic_hash(variant),
             "definitionContext": {k: module["conceptBinding"][k]
                                   for k in ("candidateId", "definitionRevision", "definitionKo", "commit", "path", "jsonPointer")},
