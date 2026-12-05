@@ -1,0 +1,93 @@
+name: Ontology transition evidence
+
+on:
+  pull_request:
+    branches: [main, 'docs/qnet-source-only-20261022']
+    paths:
+      - 'ontology/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/ontology-transition-evidence.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Transition evidence / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - name: Check out the exact PR head
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Record execution source and file hashes
+        env:
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, platform, subprocess
+          from pathlib import Path
+
+          output = Path('ci-evidence')
+          output.mkdir()
+          subprocess.run(['git', 'diff', '--exit-code'], check=True)
+          subprocess.run(['git', 'diff', '--cached', '--exit-code'], check=True)
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          expected = os.environ['EXPECTED_HEAD_SHA']
+          tracked = subprocess.check_output(['git', 'ls-files', '-z']).split(b'\0')
+          hashes = {}
+          for entry in tracked:
+              if not entry:
+                  continue
+              path = entry.decode('utf-8')
+              data = Path(path).read_bytes()
+              hashes[path] = {
+                  'sha256': hashlib.sha256(data).hexdigest(),
+                  'git_blob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest(),
+              }
+          report = {
+              'checked_out_sha': actual,
+              'expected_pr_head_sha': expected,
+              'head_matches': actual == expected,
+              'checked_out_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+              'event_sha': os.environ['GITHUB_SHA'],
+              'event_ref': os.environ['GITHUB_REF'],
+              'event_name': os.environ['GITHUB_EVENT_NAME'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'pr_number': os.environ['PR_NUMBER'],
+              'python': platform.python_version(),
+              'scope': 'LOCAL_POLICY_ONLY_NO_APPROVAL_PROMOTION',
+              'actor_authentication': 'UNVERIFIED',
+              'expert_approval': 'NOT_GRANTED',
+              'publication': 'HOLD',
+              'files': hashes,
+          }
+          (output / 'source-manifest.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+          assert report['head_matches'], 'Checkout differs from the requested PR head'
+          PY
+      - name: Run all local policy regressions
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee ci-evidence/unittest.log
+      - name: Preserve source identity and actual test output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ontology-transition-${{ matrix.python }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-evidence/
+          if-no-files-found: error
+          retention-days: 30
